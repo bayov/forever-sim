@@ -1,0 +1,100 @@
+{
+  "title": "Enhancement Phase 1 BiS",
+  "class": "shaman",
+  "spec_label": "Enhancement",
+  "role": "dps",
+  "list": "ui/enhancement_shaman/bis/level60_phase1.bis.json",
+  "request": "tools/dps_report/req/shaman__enhancement-level60.json",
+  "player": "tools/bis_page/data/enhancement_shaman/player.json",
+  "race": "RaceOrc",
+  "professions": ["Engineering", "Leatherworking"],
+  "status": "{dps} DPS · {dur}s · Orc · Barrow Deeps, Hyjal Summit, Onyxia · every unlock",
+  "loss": {"unit": "DPS", "label": "DPS", "what": "behind the BiS pick"},
+  "hit_toggle": true,
+  "weights_run": "run:Bayov-EU PvP:enh:bis",
+  "talents": {
+    "trees": "ui/core/talents/trees/shaman.json",
+    "client_trees": "tools/forever_talents/client/shaman.json",
+    "note": "Tidal Focus 2 gives 2% hit. With 6% from gear that reaches the 8% melee cap. Improved Stormstrike 2 stays for mana."
+  },
+  "consumables": {
+    "slots": "tools/bis_page/data/enhancement_shaman/consumables/slots.json",
+    "items": "tools/bis_page/data/enhancement_shaman/consumables/items.json",
+    "iters": 100000,
+    "casts_iters": 2000,
+    "hit_weight": "hitAbove",
+    "zone_label": "Hyjal",
+    "share": {"full_secs": 600, "kept": 0.95, "lost": 0.80},
+    "gold_default": 4
+  },
+  "bis": {
+    "slot_names": {"head": "Head", "neck": "Neck", "shoulder": "Shoulder", "back": "Back", "chest": "Chest", "wrist": "Wrist",
+                   "hands": "Hands", "waist": "Waist", "legs": "Legs", "feet": "Feet", "finger": "Rings", "trinket": "Trinkets",
+                   "mainhand": "Main hand", "offhand": "Off hand", "ranged": "Totem"},
+    "cell_names": {"finger1": "Ring", "finger2": "Ring", "trinket1": "Trinket", "trinket2": "Trinket", "mainhand": "Two hand",
+                   "offhand": "Off hand", "ranged": "Totem"},
+    "empty_notes": {"offhand": "Two hand"},
+    "doll": {"left": ["head", "neck", "shoulder", "back", "chest", "wrist"],
+             "right": ["hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2"],
+             "weapons": ["mainhand", "offhand", "ranged"]},
+    "set_slots": [["head", "Head"], ["neck", "Neck"], ["shoulder", "Shoulder"], ["back", "Back"], ["chest", "Chest"],
+                  ["wrist", "Wrist"], ["hands", "Hands"], ["waist", "Waist"], ["legs", "Legs"], ["feet", "Feet"],
+                  ["finger", "Ring"], ["trinket", "Trinket"], ["mainhand", "Main hand"], ["offhand", "Off hand"], ["ranged", "Totem"]],
+    "set_words": ["Five Thunders", "Bloodmail", "Devilsaur", "Spiritcaller"],
+    "sheet": [["Strength", "Strength", 0], ["Agility", "Agility", 0], ["Stamina", "Stamina", 0], ["Intellect", "Intellect", 0],
+              ["Spirit", "Spirit", 0], ["AttackPower", "Attack power", 0], ["MeleeCrit", "Melee crit", 2, "%"],
+              ["MeleeHit", "Melee hit", 1, "%"], ["SpellPower", "Spell power", 0], ["SpellCrit", "Spell crit", 2, "%"],
+              ["SpellHit", "Spell hit", 1, "%"], ["MP5", "MP5", 0], ["Health", "Health", 0], ["Mana", "Mana", 0],
+              ["Armor", "Armor", 0]],
+    "hit_stat": "MeleeHit",
+    "score_unit": "AP",
+    "note_fixes": [
+      ["Pristine Black Diamond ~\\d+g", "Pristine Black Diamond ~6g"],
+      ["(Skipped for now|Five Thunders \\d+ kept) \\(user, [\\d-]+\\)( · )?", ""],
+      ["\\(item level 65, (set \\d+)\\)", "(\\1)"],
+      ["( · )?open from Phase 0 \\(user, [\\d-]+\\)", ""]
+    ]
+  },
+  "plan": {
+    "character": {"race": "RaceOrc", "professions": ["Engineering", "Leatherworking"]},
+    "owned": [22150, 18317, 13376, 227022, 14615, 14614, 227020, 14616, 275968, 272437, 11815, 270225, 14022, 280074,
+              18370, 280032, 19120, 10455, 13171, 13209, 272433, 227018],
+    "owned_note": "bags and bank on 2026-12-11 (the gear export has only worn items)",
+    "side": "Horde",
+    "iters": 15000,
+    "bulk_ranks": 8,
+    "min_gain": 0.5,
+    "game_list": "sim:enhancement_shaman:60",
+    "turnins_done": true,
+    "turnin_vendor_gold": 95,
+    "slot_names": {"ranged": "Totem"},
+    "phase": "Phase 1",
+    "note": "One swap per row, so gains don't add up. A Five Thunders swap breaks the set, so those slots show little."
+  },
+  "raids": {
+    "list": [
+      {"key": "OnyxiasLair", "name": "Onyxia's Lair", "size": "40-man"},
+      {"key": "BarrowDeeps", "name": "The Barrow Deeps", "size": "10-man"},
+      {"key": "HyjalSummit", "name": "Hyjal Summit", "size": "20-man"},
+      {"key": "?", "name": "Raid unknown"}
+    ],
+    "wiki_data": "bayovui/addons/BayovWikiDungeons/Data.lua",
+    "bis_data": "bayovui/addons/BayovCore/UpgradesBiSData.lua",
+    "raidloot": "bayovui/data/wiki/raidloot.json",
+    "wowtbc_loot": "assets/db_inputs/wowtbc_raid_loot.json",
+    "usable": {"class_id": 7, "class": "shaman", "armor": [1, 2, 3],
+               "weapon_types": [1, 2, 3, 4, 8], "weapon_names": ["axe", "dagger", "fist weapon", "mace", "staff"],
+               "off_hand": false, "ranged_types": [7], "ranged_names": ["totem"]},
+    "craft_from": {"15410": [15138]},
+    "note": "One swap per row, so gains don't add up. Rings and trinkets replace your weaker one."
+  },
+  "tabs": [
+    {"id": "bis", "label": "BiS"},
+    {"id": "plan", "label": "Plan"},
+    {"id": "raids", "label": "Raids"},
+    {"id": "trinkets", "label": "Trinkets"},
+    {"id": "enchants", "label": "Enchants"},
+    {"id": "talents", "label": "Talents"},
+    {"id": "consumables", "label": "Consumables"}
+  ]
+}

@@ -187,6 +187,9 @@ func TestMixedTeam(t *testing.T) {
 			tanks, healers, fillers int
 			line                    float64
 		}{2, 1, 0, 0} // no fillers in the tank role
+		if c.boss == "dusksong" {
+			want.healers = 2 // 39.5% of the logs' healing on her tanks since client 1.60.1.71619 (healscore TestSplitTeams)
+		}
 		if c.role == "tank" {
 			want.line = healscore.TankLineDeaths
 		} else {
@@ -380,9 +383,12 @@ func TestDruidInnervatesThePriest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Dusksong's whole kill at the logs' damage takes the priest under the druid's line (35% mana).
+	// Dusksong's whole kill at the logs' damage took the priest under the druid's line (35% mana) when it
+	// ran 310 s; since client 1.60.1.71619 her kills run 197 s and the priest keeps its mana, so the fight
+	// is the old kill's length.
 	b := raidBench(t, "druid_restoration_raid", "dusksong")
 	b.StandIns, b.O.Healers, b.O.Fillers, b.O.Iterations = stand, 3, 15, 5
+	b.O.Duration = 310
 	req, err := b.Request(1, false)
 	if err != nil {
 		t.Fatal(err)

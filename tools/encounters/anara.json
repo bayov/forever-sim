@@ -1,26 +1,26 @@
 {
  "name": "Anara Chillwind",
- "source": "[logs: Forever] Melee 3,706 to 4,030 before armor under the bench's raid debuffs, a swing every 2.22 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-16 to 2026-12-16): the median of 65 normal hits' unmitigatedAmount (3,867), the 5th to 95th percentile of each hit over its own kill's median (64 hits) stretched to an even roll, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 3,012 weapon damage, spread 0.108, a 1.85 s swing. Length: the main tank's time on him a kill, median 86 s (10th to 90th percentile 58 to 107). Abilities from the logs: the logs' abilities on the tank that no event stands for (Starfall 6: 5.6 of 211 landed a second) spread over the logged ones, their rates times 1.027; Lunar Fire 1270650 0.83 a minute of tanking (6 hit, 1 resist: 86% of them land, the event's share), first at 20 s then every 79.7 s, reaching the tank 86% of the time (share) (1.05 hits landing a fight on average, the logs' 1.05), the template's 2,719 to 2,836 (7 hits, unmitigated 2,750, 2,816, 2,847 at the 5th, 50th and 95th percentile); Umbral Fire 1270651 1.07 a minute of tanking (6 hit, 3 resist: 67% of them land, the event's share), first at 58 s then every 25.5 s, reaching the tank 66% of the time (share) (1.05 hits landing a fight on average, the logs' 1.05), 3,077 to 3,240 unmitigated from 9 hits; Lunar Venting 1271100 0.48 a minute of tanking, first at 35 s once, reaching the tank 70% of the time (share) (0.70 hits landing a fight on average, the logs' 0.70), the template's 1,675 to 1,675 (4 hits, unmitigated 1,675, 1,675, 1,675 at the 5th, 50th and 95th percentile); Umbral Venting 1271047 0.12 a minute of tanking, first at 70 s once, reaching the tank 21% of the time (share) (0.18 hits landing a fight on average, the logs' 0.18), the template's 2,791 to 2,791 (1 hits, unmitigated not logged); None 1293991 ticks 2.39 a minute of tanking, 8 ticks 1 s apart an application (a new one restarts it), first at 75 s once, reaching the tank 69% of the time (share) (3.51 ticks landing a fight on average, the logs' 3.51), 140 to 156 unmitigated from 20 hits; Lunar Mark 1271351 ticks 0.48 a minute of tanking, 6 ticks 1 s apart an application (a new one restarts it), first at 7 s once, reaching the tank 12% of the time (share) (0.70 ticks landing a fight on average, the logs' 0.70), the template's 762 to 802 (4 hits, unmitigated 686, 703, 713 at the 5th, 50th and 95th percentile); Lunar Cascade 1294848 0.24 a minute of tanking (1 resist, 1 hit: 50% of them land, the event's share), first at 50 s once, reaching the tank 18% of the time (share) (0.18 hits landing a fight on average, the logs' 0.18), the template's 1,410 to 1,561 (2 hits, unmitigated 1,489, 1,489, 1,489 at the 5th, 50th and 95th percentile); Lunar Expulsion 1270830 0.72 a minute of tanking, first at 6 s then every 102.8 s (1.05 hits landing a fight on average, the logs' 1.05), the template's 3,642 to 3,822 (6 hits, unmitigated not logged); Umbral Expulsion 1271008 0.60 a minute of tanking, first at 60 s once, reaching the tank 88% of the time (share) (0.88 hits landing a fight on average, the logs' 0.88), the template's 3,536 to 3,896 (5 hits, unmitigated not logged); Umbral Mark 1271352 ticks 0.60 a minute of tanking, 1 ticks 3 s apart an application (a new one restarts it), first at 56 s once, reaching the tank 88% of the time (share) (0.88 ticks landing a fight on average, the logs' 0.88), the template's 1,679 to 1,755 (5 hits, unmitigated 1,696, 1,711, 1,735 at the 5th, 50th and 95th percentile); tank swaps every 20 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 9 to 60 s; 3 swaps a kill, tankSwaps). Abilities: Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,725 to 2,812) and Umbral Fire 1270651 (Shadow, 3,085 to 3,228), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,675) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 142 to 150 a tick, 8 ticks a second apart, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The logs are all after the December 11 hotfix, which cut Singularity and Starfall 35% and made them resistible. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events). Gravity Well on the tank keeps the first kills' (2026-12-12 and 13) once-a-fight hit and share: it reached her main tank once in those 6 kills and never in the 6 of 2026-12-16 that the rest is mined from (the December 15 hotfix left it alone).",
- "abilitiesSource": "Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,725 to 2,812) and Umbral Fire 1270651 (Shadow, 3,085 to 3,228), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,675) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 142 to 150 a tick, 8 ticks a second apart, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The logs are all after the December 11 hotfix, which cut Singularity and Starfall 35% and made them resistible. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events). Gravity Well on the tank keeps the first kills' (2026-12-12 and 13) once-a-fight hit and share: it reached her main tank once in those 6 kills and never in the 6 of 2026-12-16 that the rest is mined from (the December 15 hotfix left it alone).",
+ "source": "[logs: Forever] Melee 3,325 to 4,394 before armor under the bench's raid debuffs, a swing every 2.10 s on the tank: Warcraft Logs, 6 kills on WoW Forever (Normal, 2026-12-26 to 2026-12-27): the median of 50 normal hits' unmitigatedAmount (3,860), the 5th to 95th percentile of each hit over its own kill's median (48 hits) stretched to an even roll centred on that median, and the swings a second while he was on the main tank. Taken back through the debuffs the bench puts on him (attack power 805 to 601, -37 a swing, attack speed 0.833): 2,706 weapon damage, spread 0.395, a 1.75 s swing. Length: the main tank's time on him a kill, median 62 s (10th to 90th percentile 47 to 80). Abilities from the logs: every ability the logs show on the tank has an event; Lunar Fire 1270650 0.79 a minute of tanking (2 hit, 1 resist, 1 miss, 1 block: 60% of them land, the event's share), first at 9 s once, reaching the tank 49% of the time (share) (0.49 hits landing a fight on average, the logs' 0.49), the template's 2,356 to 2,458 (5 hits, unmitigated 2,451, 2,460, 2,469 at the 5th, 50th and 95th percentile); Umbral Fire 1270651 1.11 a minute of tanking (3 hit, 2 resist, 1 miss, 1 block: 57% of them land, the event's share), first at 46 s then every 27.9 s, reaching the tank 57% of the time (share) (0.66 hits landing a fight on average, the logs' 0.66), the template's 3,077 to 3,240 (7 hits, unmitigated 3,119, 3,137, 3,143 at the 5th, 50th and 95th percentile); Lunar Venting 1271100 0.63 a minute of tanking, first at 22 s once, reaching the tank 66% of the time (share) (0.66 hits landing a fight on average, the logs' 0.66), the template's 1,302 to 1,302 (4 hits, unmitigated 1,302, 1,302, 1,302 at the 5th, 50th and 95th percentile); Umbral Venting 1271047 0.95 a minute of tanking, first at 47 s then every 30.2 s (0.98 hits landing a fight on average, the logs' 0.98), the template's 2,791 to 2,791 (6 hits, unmitigated not logged); Singularity 1293991 ticks 0.32 a minute of tanking, 9 ticks 1 s apart an application (a new one restarts it), first at 56 s once, reaching the tank 7% of the time (share) (0.33 ticks landing a fight on average, the logs' 0.33), the template's 140 to 155 (2 hits, unmitigated not logged); Lunar Mark 1271351 ticks 0.95 a minute of tanking, 6 ticks 1 s apart an application (a new one restarts it), first at 11 s once, reaching the tank 16% of the time (share) (0.98 ticks landing a fight on average, the logs' 0.98), the template's 685 to 721 (6 hits, unmitigated 689, 710, 716 at the 5th, 50th and 95th percentile); Lunar Cascade 1294848 0.16 a minute of tanking, first at 40 s once, reaching the tank 16% of the time (share) (0.16 hits landing a fight on average, the logs' 0.16), the template's 1,413 to 1,563 (1 hits, unmitigated 1,506, 1,506, 1,506 at the 5th, 50th and 95th percentile); Lunar Expulsion 1270830 0.79 a minute of tanking, first at 22 s once, reaching the tank 82% of the time (share) (0.82 hits landing a fight on average, the logs' 0.82), the template's 2,918 to 3,032 (5 hits, unmitigated 2,928, 2,928, 2,928 at the 5th, 50th and 95th percentile); Umbral Expulsion 1271008 0.16 a minute of tanking, first at 46 s once, reaching the tank 17% of the time (share) (0.16 hits landing a fight on average, the logs' 0.16), the template's 2,854 to 3,110 (1 hits, unmitigated not logged); Umbral Mark 1271352 ticks 0.63 a minute of tanking, 1 ticks 3 s apart an application (a new one restarts it), first at 44 s once, reaching the tank 69% of the time (share) (0.66 ticks landing a fight on average, the logs' 0.66), the template's 1,177 to 1,233 (4 hits, unmitigated 1,174, 1,212, 1,231 at the 5th, 50th and 95th percentile); Starfall 1294728 0.48 a minute of tanking, first at 21 s once, reaching the tank 49% of the time (share) (0.49 hits landing a fight on average, the logs' 0.49), the template's 2,475 to 2,475 (3 hits, unmitigated not logged); tank swaps every 22 s, the median hold (a tank taking him to the next tank taking him, 10th to 90th percentile 11 to 50 s; 3 swaps a kill, tankSwaps). Abilities: Mined from 6 kills of 2026-12-26 and 27, after client 1.60.1.71619 (live 2026-12-22), which cut Lunar Fire 13% (base points 75 to 65), Lunar and Umbral Expulsion 20% (100 to 80), Lunar Venting 22% (45 to 35), Umbral Mark 30% (50 to 35) and Starfall 30% (95 to 66.5), slowed Singularity's ticks from 0.5 s to 1 s and cut Lunar Mark's targets 4 to 3: the raid side's kills dealt each (Lunar Expulsion 3,641 to 3,807 before armor became 2,918 to 3,032, Umbral Expulsion 3,611 to 3,896 became 2,854 to 3,110, Lunar Venting 1,675 became 1,302, Umbral Mark 1,677 to 1,762 became 1,177 to 1,233, Starfall 3,535 became 2,475; Singularity ticks a second; Lunar Mark on 17% of the non-tanks a cast, 22% before), and her melee stayed as it was. Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,356 to 2,458: the first kills' 2,719 to 2,836 times the client's 65/75, which the 2 hits of these kills, 2,451, bear out) and Umbral Fire 1270651 (Shadow, 3,077 to 3,240, unchanged: 3 hits at 3,119 to 3,143), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,302) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 140 to 155 a tick, 9 ticks a second apart, the raid's, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on), Starfall 1294728 (Arcane, on the main tank 3 times in these kills, never before) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events), as the tank's few hits can't give a roll. Gravity Well on the tank keeps the first kills' (2026-12-12 and 13) once-a-fight share: it reached her main tank once in those 6 kills, never in the 6 of 2026-12-16 and once in these (3,907, the same hit).",
+ "abilitiesSource": "Mined from 6 kills of 2026-12-26 and 27, after client 1.60.1.71619 (live 2026-12-22), which cut Lunar Fire 13% (base points 75 to 65), Lunar and Umbral Expulsion 20% (100 to 80), Lunar Venting 22% (45 to 35), Umbral Mark 30% (50 to 35) and Starfall 30% (95 to 66.5), slowed Singularity's ticks from 0.5 s to 1 s and cut Lunar Mark's targets 4 to 3: the raid side's kills dealt each (Lunar Expulsion 3,641 to 3,807 before armor became 2,918 to 3,032, Umbral Expulsion 3,611 to 3,896 became 2,854 to 3,110, Lunar Venting 1,675 became 1,302, Umbral Mark 1,677 to 1,762 became 1,177 to 1,233, Starfall 3,535 became 2,475; Singularity ticks a second; Lunar Mark on 17% of the non-tanks a cast, 22% before), and her melee stayed as it was. Her Lunar (Arcane) and Umbral (Shadow) halves on the tank: Lunar Fire 1270650 (Arcane, 2,356 to 2,458: the first kills' 2,719 to 2,836 times the client's 65/75, which the 2 hits of these kills, 2,451, bear out) and Umbral Fire 1270651 (Shadow, 3,077 to 3,240, unchanged: 3 hits at 3,119 to 3,143), and their DoTs' pulses, Lunar Venting 1271100 (Arcane, 1,302) and Umbral Venting 1271047 (Shadow, 2,791: the logs give it no unmitigated amount on the tank, so the raid's), one every 4 s, as hits; Singularity 1293991 (Shadow, 140 to 155 a tick, 9 ticks a second apart, the raid's, on the tanks). Schools from Warcraft Logs, the abilities from the client's spell text. The raid's abilities that reached the main tank, at the logs' rate on it: Lunar Mark 1271351 (Arcane, 6 ticks a second apart), Lunar Cascade 1294848 (Arcane), Lunar Expulsion 1270830 (Arcane) and Umbral Expulsion 1271008 (Shadow), the DoTs' ending bursts, Umbral Mark 1271352 (Shadow, one tick 3 s on), Starfall 1294728 (Arcane, on the main tank 3 times in these kills, never before) and Gravity Well 1294928 (Shadow), their damage the raid's unmitigated (the raid side's events), as the tank's few hits can't give a roll. Gravity Well on the tank keeps the first kills' (2026-12-12 and 13) once-a-fight share: it reached her main tank once in those 6 kills, never in the 6 of 2026-12-16 and once in these (3,907, the same hit).",
  "reports": [
-  "B8mjChTny6FxQtNc:44",
-  "Pd9tx6KaGCnXfRyJ:42",
-  "ahTxXkR9CfPKFv21:39",
-  "4LzaWBJtr3kxNF9C:27",
-  "3MbT2FaxZ8PqCyvD:22",
-  "yXv7WtPYJ6VKbmCA:46"
+  "Dr4T2X7N3tHfCm8j:47",
+  "6NTymkVGBb714xhP:41",
+  "LHFqmynPYRjZw2fM:39",
+  "VjYL42Z9Fk3acWrD:32",
+  "CM1BwanJdjpDTgNP:32",
+  "z6DRk1bMYKndwmqr:6"
  ],
  "warcraftLogs": {
   "site": "forever",
   "encounter": 3341,
   "zone": "Hyjal Summit",
   "difficulty": "Normal",
-  "mined": "tools/encounters/logs/forever_hyjal_tank_dec16.json"
+  "mined": "tools/encounters/logs/forever_hyjal_tank_dec23.json"
  },
- "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,010 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The halves' order isn't kept: each ability comes at the logs' rate over the main tank's time on her (first uses after half of it move to half). Every ability the logs show on the main tank is an event (none spread over the others): an ability under once a main tank's time on her comes once at its first use, with a share that lands the logs' rate, and a share of one that lands as often as the logs' (Umbral Fire: 5 of 9 fully resisted). Two tanks trade her in 5 of the 6 kills (tankSwaps: 3 or 4 swaps a kill, a hold of about 30 s), so tankSwapSeconds.",
+ "notes": "The boss is a level 63 Classic-style boss (805 attack power as the Classic files had, not measured; 3,010 armor measured from the logs: the kept share of the main tanks' normal physical hits at 12+ s into Sunder Armor's 5 stacks, with Faerie Fire/Curse of Recklessness as one 505 slot, through A/(A+400+85x63) (R-ENC, 2026-12-21)), of no creature type (Warcraft Logs doesn't say it). Hyjal Summit is a natural flask zone. The halves' order isn't kept: each ability comes at the logs' rate over the main tank's time on her (first uses after half of it move to half). Every ability the logs show on the main tank is an event (none spread over the others): an ability under once a main tank's time on her comes once at its first use, with a share that lands the logs' rate, and a share of one that lands as often as the logs' (Umbral Fire: 2 of 7 fully resisted). Two tanks trade her in every one of the 6 kills (tankSwaps: 3 swaps a kill, the median, a hold of about 22 s), so tankSwapSeconds.",
  "encounter": {
-  "duration": 86,
-  "durationVariation": 25,
+  "duration": 62,
+  "durationVariation": 17,
   "naturalFlaskZone": true,
   "targets": [
    {
@@ -75,23 +75,21 @@
      0,
      0
     ],
-    "minBaseDamage": 3012.2,
-    "damageSpread": 0.1076,
-    "swingSpeed": 1.85,
-    "tankSwapSeconds": 20
+    "minBaseDamage": 2705.6,
+    "damageSpread": 0.3952,
+    "swingSpeed": 1.75,
+    "tankSwapSeconds": 22
    }
   ],
   "raidDamage": [
    {
     "spellId": 1270650,
     "school": "SpellSchoolArcane",
-    "minDamage": 2719,
-    "maxDamage": 2836,
+    "minDamage": 2356,
+    "maxDamage": 2458,
     "who": "BossTarget",
-    "firstAt": 19.9,
-    "share": 0.857,
-    "everySeconds": 79.7,
-    "spreadSeconds": 15.9
+    "firstAt": 8.7,
+    "share": 0.491
    },
    {
     "spellId": 1270651,
@@ -99,19 +97,19 @@
     "minDamage": 3077,
     "maxDamage": 3240,
     "who": "BossTarget",
-    "firstAt": 58.1,
-    "share": 0.663,
-    "everySeconds": 25.5,
-    "spreadSeconds": 5.1
+    "firstAt": 45.5,
+    "share": 0.57,
+    "everySeconds": 27.9,
+    "spreadSeconds": 5.6
    },
    {
     "spellId": 1271100,
     "school": "SpellSchoolArcane",
-    "minDamage": 1675,
-    "maxDamage": 1675,
+    "minDamage": 1302,
+    "maxDamage": 1302,
     "who": "BossTarget",
-    "firstAt": 35.3,
-    "share": 0.702
+    "firstAt": 22.2,
+    "share": 0.655
    },
    {
     "spellId": 1271047,
@@ -119,69 +117,69 @@
     "minDamage": 2791,
     "maxDamage": 2791,
     "who": "BossTarget",
-    "firstAt": 69.7,
-    "share": 0.213
+    "firstAt": 47.2,
+    "everySeconds": 30.2,
+    "spreadSeconds": 6.0
    },
    {
     "spellId": 1293991,
     "school": "SpellSchoolShadow",
     "minDamage": 140,
-    "maxDamage": 156,
+    "maxDamage": 155,
     "who": "Tanks",
-    "ticks": 8,
+    "ticks": 9,
     "tickSeconds": 1,
-    "firstAt": 74.6,
-    "share": 0.686
+    "firstAt": 55.8,
+    "share": 0.068
    },
    {
     "spellId": 1271351,
     "school": "SpellSchoolArcane",
-    "minDamage": 762,
-    "maxDamage": 802,
+    "minDamage": 685,
+    "maxDamage": 721,
     "who": "BossTarget",
     "ticks": 6,
     "tickSeconds": 1,
-    "firstAt": 6.6,
-    "share": 0.117
+    "firstAt": 10.6,
+    "share": 0.164
    },
    {
     "spellId": 1294848,
     "school": "SpellSchoolArcane",
-    "minDamage": 1410,
-    "maxDamage": 1561,
+    "minDamage": 1413,
+    "maxDamage": 1563,
     "who": "BossTarget",
-    "firstAt": 49.8,
-    "share": 0.176
+    "firstAt": 39.8,
+    "share": 0.164
    },
    {
     "spellId": 1270830,
     "school": "SpellSchoolArcane",
-    "minDamage": 3642,
-    "maxDamage": 3822,
+    "minDamage": 2918,
+    "maxDamage": 3032,
     "who": "BossTarget",
-    "firstAt": 5.5,
-    "everySeconds": 102.8,
-    "spreadSeconds": 20.6
+    "firstAt": 22.5,
+    "share": 0.819
    },
    {
     "spellId": 1271008,
     "school": "SpellSchoolShadow",
-    "minDamage": 3536,
-    "maxDamage": 3896,
+    "minDamage": 2854,
+    "maxDamage": 3110,
     "who": "BossTarget",
-    "firstAt": 60.3,
-    "share": 0.878
+    "firstAt": 45.8,
+    "share": 0.168
    },
    {
     "spellId": 1271352,
     "school": "SpellSchoolShadow",
-    "minDamage": 1679,
-    "maxDamage": 1755,
+    "minDamage": 1177,
+    "maxDamage": 1233,
     "who": "BossTarget",
     "ticks": 1,
     "tickSeconds": 3,
-    "firstAt": 55.7,
-    "share": 0.878
+    "firstAt": 43.9,
+    "share": 0.693
    },
    {
     "spellId": 1294928,
@@ -193,56 +191,48 @@
     "share": 0.186
    },
    {
-    "spellId": 1271351,
+    "spellId": 1294728,
     "school": "SpellSchoolArcane",
-    "minDamage": 685,
-    "maxDamage": 720,
-    "who": "NotTanks",
-    "share": 0.222,
-    "firstAt": 14.5,
-    "ticks": 6,
-    "tickSeconds": 1.0,
-    "everySeconds": 72.63,
-    "randomTiming": true
+    "minDamage": 2475,
+    "maxDamage": 2475,
+    "who": "BossTarget",
+    "firstAt": 20.7,
+    "share": 0.491
    },
    {
     "spellId": 1294848,
     "school": "SpellSchoolArcane",
-    "minDamage": 1417,
-    "maxDamage": 1561,
+    "minDamage": 1413,
+    "maxDamage": 1563,
     "who": "NotTanks",
-    "firstAt": 70.2,
-    "everySeconds": 180.1,
+    "share": 0.887,
+    "firstAt": 70.3,
+    "everySeconds": 76.82,
     "randomTiming": true
    },
    {
-    "spellId": 1270830,
+    "spellId": 1271351,
     "school": "SpellSchoolArcane",
-    "minDamage": 3641,
-    "maxDamage": 3807,
+    "minDamage": 685,
+    "maxDamage": 721,
     "who": "NotTanks",
-    "share": 0.322,
-    "firstAt": 28.3
+    "share": 0.167,
+    "firstAt": 14.5,
+    "ticks": 6,
+    "tickSeconds": 1.0,
+    "everySeconds": 50.99,
+    "randomTiming": true
    },
    {
     "spellId": 1294728,
     "school": "SpellSchoolArcane",
-    "minDamage": 3535,
-    "maxDamage": 3535,
+    "minDamage": 2475,
+    "maxDamage": 2475,
     "who": "NotTanks",
-    "share": 0.139,
-    "firstAt": 24.1,
-    "everySeconds": 121.29,
+    "share": 0.167,
+    "firstAt": 24.3,
+    "everySeconds": 31.05,
     "randomTiming": true
-   },
-   {
-    "spellId": 1271008,
-    "school": "SpellSchoolShadow",
-    "minDamage": 3611,
-    "maxDamage": 3896,
-    "who": "NotTanks",
-    "share": 0.227,
-    "firstAt": 96.5
    },
    {
     "spellId": 1271047,
@@ -250,20 +240,66 @@
     "minDamage": 2791,
     "maxDamage": 2791,
     "who": "NotTanks",
-    "share": 0.305,
-    "firstAt": 125.1
+    "share": 0.496,
+    "firstAt": 97.5
+   },
+   {
+    "spellId": 1271352,
+    "school": "SpellSchoolShadow",
+    "minDamage": 1177,
+    "maxDamage": 1233,
+    "who": "NotTanks",
+    "share": 0.118,
+    "firstAt": 86.6,
+    "ticks": 2,
+    "tickSeconds": 3.0,
+    "everySeconds": 51.23,
+    "randomTiming": true
    },
    {
     "spellId": 1294914,
     "school": "SpellSchoolShadow",
-    "minDamage": 342,
-    "maxDamage": 3480,
+    "minDamage": 402,
+    "maxDamage": 2281,
     "who": "NotTanks",
-    "share": 0.056,
-    "firstAt": 89.6,
+    "share": 0.059,
+    "firstAt": 92.2,
     "ticks": 1,
     "tickSeconds": 2.0,
-    "everySeconds": 7.85,
+    "everySeconds": 6.76,
+    "randomTiming": true
+   },
+   {
+    "spellId": 1271100,
+    "school": "SpellSchoolArcane",
+    "minDamage": 1302,
+    "maxDamage": 1302,
+    "who": "NotTanks",
+    "share": 0.389,
+    "firstAt": 30.3,
+    "everySeconds": 4979.86,
+    "randomTiming": true
+   },
+   {
+    "spellId": 1270830,
+    "school": "SpellSchoolArcane",
+    "minDamage": 2918,
+    "maxDamage": 3032,
+    "who": "NotTanks",
+    "share": 0.162,
+    "firstAt": 43.4
+   },
+   {
+    "spellId": 1271414,
+    "school": "SpellSchoolArcane",
+    "minDamage": 467,
+    "maxDamage": 992,
+    "who": "NotTanks",
+    "share": 0.056,
+    "firstAt": 54.0,
+    "ticks": 1,
+    "tickSeconds": 2.0,
+    "everySeconds": 7.17,
     "randomTiming": true
    },
    {
@@ -272,32 +308,19 @@
     "minDamage": 140,
     "maxDamage": 155,
     "who": "NotTanks",
-    "share": 0.25,
-    "firstAt": 125.1,
-    "ticks": 18,
-    "tickSeconds": 0.5
+    "share": 0.282,
+    "firstAt": 117.9,
+    "ticks": 9,
+    "tickSeconds": 1.0
    },
    {
-    "spellId": 1271352,
+    "spellId": 1271008,
     "school": "SpellSchoolShadow",
-    "minDamage": 1677,
-    "maxDamage": 1762,
+    "minDamage": 2854,
+    "maxDamage": 3110,
     "who": "NotTanks",
-    "share": 0.111,
-    "firstAt": 86.7,
-    "ticks": 2,
-    "tickSeconds": 3.0,
-    "everySeconds": 96.23,
-    "randomTiming": true
-   },
-   {
-    "spellId": 1271100,
-    "school": "SpellSchoolArcane",
-    "minDamage": 1675,
-    "maxDamage": 1675,
-    "who": "NotTanks",
-    "share": 0.192,
-    "firstAt": 46.6
+    "share": 0.081,
+    "firstAt": 99.3
    },
    {
     "spellId": 1294928,
@@ -305,23 +328,8 @@
     "minDamage": 3907,
     "maxDamage": 3907,
     "who": "NotTanks",
-    "share": 0.056,
-    "firstAt": 125.1,
-    "everySeconds": 140.02,
-    "randomTiming": true
-   },
-   {
-    "spellId": 1271414,
-    "school": "SpellSchoolArcane",
-    "minDamage": 490,
-    "maxDamage": 541,
-    "who": "NotTanks",
-    "share": 0.056,
-    "firstAt": 23.6,
-    "ticks": 2,
-    "tickSeconds": 2.0,
-    "everySeconds": 54.11,
-    "randomTiming": true
+    "share": 0.045,
+    "firstAt": 117.9
    }
   ],
   "reach": {
@@ -332,9 +340,9 @@
  },
  "healing": {
   "healers": 4,
-  "hpsEach": 223,
-  "castSeconds": 3.17,
-  "notes": "From WoW Forever's logs (6 kills): while the boss was on the main tank, 4 healers had 5% or more of its healing (the median kill), and the healing it took from others was 891 a second with overheal and absorbs (60% of the heals effective), 1.26 heals and HoT ticks a second, against 592 damage taken a second. The tank's own heals (6% of its healing) are left out. Main tanks: Druid 3, Paladin 3."
+  "hpsEach": 231,
+  "castSeconds": 3.36,
+  "notes": "From WoW Forever's logs (6 kills): while the boss was on the main tank, 4 healers had 5% or more of its healing (the median kill), and the healing it took from others was 923 a second with overheal and absorbs (65% of the heals effective), 1.19 heals and HoT ticks a second, against 630 damage taken a second. The tank's own heals (1% of its healing) are left out. Main tanks: Paladin 3, Druid 2, Warrior 1."
  },
  "raidHealing": {
   "raidSize": 20,
@@ -343,123 +351,123 @@
   "dtpsAddTanks": 0,
   "healers": 4,
   "healersRange": [
-   3,
+   4,
    5
   ],
   "healerClasses": {
-   "Priest": 1.67,
-   "Druid": 1.33,
-   "Shaman": 0.83,
-   "Paladin": 0.5
+   "Priest": 1.5,
+   "Druid": 1.17,
+   "Paladin": 1.0,
+   "Shaman": 0.67
   },
-  "hpsEachHealer": 724,
-  "raidHps": 1867,
-  "raidHpsWithOverheal": 3953,
-  "hpsOnTanks": 551,
-  "hpsOnOthers": 1317,
-  "hpsOnOthersWithOverheal": 2724,
-  "dtpsEachOther": 76.4,
-  "dtpsEachOtherUnmitigated": 79.8,
-  "dtpsEachOtherModeled": 79.8,
+  "hpsEachHealer": 655,
+  "raidHps": 2040,
+  "raidHpsWithOverheal": 3452,
+  "hpsOnTanks": 684,
+  "hpsOnOthers": 1346,
+  "hpsOnOthersWithOverheal": 2290,
+  "dtpsEachOther": 80.9,
+  "dtpsEachOtherUnmitigated": 84.4,
+  "dtpsEachOtherModeled": 84.4,
   "schoolsEachOther": {
    "Shadow": {
-    "landed": 25.5,
-    "unmitigated": 28.2,
-    "landedShare": 0.91
+    "landed": 21.4,
+    "unmitigated": 24.2,
+    "landedShare": 0.88
    },
    "Arcane": {
-    "landed": 50.0,
-    "unmitigated": 51.7,
+    "landed": 58.7,
+    "unmitigated": 60.2,
     "landedShare": 0.97
    }
   },
-  "dtpsTanks": 582,
-  "deathsOthersPerKill": 2.33,
+  "dtpsTanks": 712,
+  "deathsOthersPerKill": 2,
   "deathsTanksPerKill": 0.33,
   "killsWithoutDeath": "1/6",
   "fightSeconds": [
-   128,
-   139,
-   171
+   114,
+   131,
+   167
   ],
-  "notes": "What WoW Forever raids had on Anara Chillwind (6 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 4 healers by Warcraft Logs' healer role (83% of the healing), each 724 HPS with overheal. The raid healed 1,867 a second (551 on the tanks, 1,317 on the rest, 52% overheal on the rest). Each non-tank took 76.4 a second after mitigation, 79.8 before it (dtpsEachOtherUnmitigated: the unmitigated amount of what landed), 79.8 of that in the events (dtpsEachOtherModeled: without the abilities left out); schoolsEachOther is each school's landed and unmitigated damage a second on each, and the share that landed (the logs' armor and resistances, which the bench's players have their own of). Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
+  "notes": "What WoW Forever raids had on Anara Chillwind (6 kills, Warcraft Logs): the median kill's raid of 20 with 2 tanks (0 of them on adds, who took 0 a second together, not in the events), 4 healers by Warcraft Logs' healer role (82% of the healing), each 655 HPS with overheal. The raid healed 2,040 a second (684 on the tanks, 1,346 on the rest, 41% overheal on the rest). Each non-tank took 80.9 a second after mitigation, 84.4 before it (dtpsEachOtherUnmitigated: the unmitigated amount of what landed), 84.4 of that in the events (dtpsEachOtherModeled: without the abilities left out); schoolsEachOther is each school's landed and unmitigated damage a second on each, and the share that landed (the logs' armor and resistances, which the bench's players have their own of). Fight length is the 10th percentile, median and 90th percentile kill. For the healing sim to check its healer counts against."
  },
- "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 6 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid_dec16.json): the abilities that dealt 0.5% or more of the non-tanks' damage taken in 10% or more of the kills, 100.0% of its unmitigated amount together, their rates scaled by 1.000 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Each rate is the one at which the engine's casts (one at the first cast, then waits at random) deal the logs' unmitigated damage a second on each non-tank over the bench's 139 s fight, the logs' median kill; what lands is the bench players' armor and resistances' to say. Lunar Mark 1271351 ticks from Anara Chillwind (23% of the non-tanks' damage, in 6 of 6 kills): 685 to 720 unmitigated, the 5th to 95th percentile stretched to an even roll; 22% of the non-tanks a cast (10th to 90th percentile 17 to 22), 17.8 unmitigated a second on each (101% of it landing in the logs), so a cast every 72.63 s at random after the first (the logs count 1.4 casts a minute), the first at 15 s (median) of a 139 s kill, 6 ticks 1.0 s apart. Lunar Cascade 1294848 from Anara Chillwind (19% of the non-tanks' damage, in 6 of 6 kills): 1,417 to 1,561 unmitigated, the 5th to 95th percentile stretched to an even roll; 100% of the non-tanks a cast (10th to 90th percentile 5 to 100), 14.8 unmitigated a second on each (101% of it landing in the logs), so a cast every 180.1 s at random after the first (the logs count 1.2 casts a minute), the first at 70 s (median) of a 139 s kill. Lunar Expulsion 1270830 from Anara Chillwind (10% of the non-tanks' damage, in 4 of 6 kills): 3,641 to 3,807 unmitigated, the 5th to 95th percentile stretched to an even roll; 50% of the non-tanks a cast (10th to 90th percentile 19 to 54), 8.6 unmitigated a second on each (92% of it landing in the logs), so one cast a kill on 32% of them (under one cast a kill in the logs) (the logs count 0.3 casts a minute), the first at 28 s (median) of a 139 s kill. Starfall 1294728 from Anara Chillwind (8% of the non-tanks' damage, in 4 of 6 kills): 3,535 to 3,535 unmitigated, the 5th to 95th percentile stretched to an even roll; 14% of the non-tanks a cast (10th to 90th percentile 6 to 18), 6.9 unmitigated a second on each (85% of it landing in the logs), so a cast every 121.29 s at random after the first (the logs count 0.7 casts a minute), the first at 24 s (median) of a 139 s kill. Umbral Expulsion 1271008 from Anara Chillwind (7% of the non-tanks' damage, in 3 of 6 kills): 3,611 to 3,896 unmitigated, the 5th to 95th percentile stretched to an even roll; 36% of the non-tanks a cast (10th to 90th percentile 18 to 52), 6.1 unmitigated a second on each (88% of it landing in the logs), so one cast a kill on 23% of them (under one cast a kill in the logs) (the logs count 0.3 casts a minute), the first at 96 s (median) of a 139 s kill. Umbral Venting 1271047 from Anara Chillwind (7% of the non-tanks' damage, in 3 of 6 kills): 2,791 to 2,791 unmitigated, the 5th to 95th percentile stretched to an even roll; 89% of the non-tanks a cast (10th to 90th percentile 36 to 89), 6.1 unmitigated a second on each (84% of it landing in the logs), so one cast a kill on 30% of them (under one cast a kill in the logs) (the logs count 0.2 casts a minute), the first at 129 s (median) of a 139 s kill, moved to 125 s so it comes in the median kill. Umbral Collapse 1294914 ticks from Umbral Void (6% of the non-tanks' damage, in 6 of 6 kills): 342 to 3,480 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 21), 5.3 unmitigated a second on each (92% of it landing in the logs), so a cast every 7.85 s at random after the first (the logs count 1.4 casts a minute), the first at 90 s (median) of a 139 s kill, 1 ticks 2.0 s apart. ? 1293991 ticks from Anara Chillwind (6% of the non-tanks' damage, in 2 of 6 kills): 140 to 155 unmitigated, the 5th to 95th percentile stretched to an even roll; 83% of the non-tanks a cast (10th to 90th percentile 79 to 88), 4.8 unmitigated a second on each (90% of it landing in the logs), so one cast a kill on 25% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 143 s (median) of a 139 s kill, moved to 125 s so it comes in the median kill, 18 ticks 0.5 s apart. Umbral Mark 1271352 ticks from Anara Chillwind (5% of the non-tanks' damage, in 6 of 6 kills): 1,677 to 1,762 unmitigated, the 5th to 95th percentile stretched to an even roll; 11% of the non-tanks a cast (10th to 90th percentile 11 to 17), 4.1 unmitigated a second on each (100% of it landing in the logs), so a cast every 96.23 s at random after the first (the logs count 0.8 casts a minute), the first at 87 s (median) of a 139 s kill, 2 ticks 3.0 s apart. Lunar Venting 1271100 from Anara Chillwind (3% of the non-tanks' damage, in 3 of 6 kills): 1,675 to 1,675 unmitigated, the 5th to 95th percentile stretched to an even roll; 36% of the non-tanks a cast (10th to 90th percentile 14 to 43), 2.3 unmitigated a second on each (90% of it landing in the logs), so one cast a kill on 19% of them (under one cast a kill in the logs) (the logs count 0.3 casts a minute), the first at 47 s (median) of a 139 s kill. ? 1294928 from Umbral Void (2% of the non-tanks' damage, in 3 of 6 kills): 3,907 to 3,907 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 11), 1.7 unmitigated a second on each (94% of it landing in the logs), so a cast every 140.02 s at random after the first (the logs count 0.3 casts a minute), the first at 126 s (median) of a 139 s kill, moved to 125 s so it comes in the median kill. Collapsing Star 1271414 ticks from Anara Chillwind (2% of the non-tanks' damage, in 4 of 6 kills): 490 to 541 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 11), 1.3 unmitigated a second on each (104% of it landing in the logs), so a cast every 54.11 s at random after the first (the logs count 0.9 casts a minute), the first at 24 s (median) of a 139 s kill, 2 ticks 2.0 s apart. Together they deal 79.9 unmitigated a second on each non-tank over a median kill, against 79.8 in the logs without the abilities left out (79.8 with them; 76.4 landed).",
+ "raidSource": "[logs: WoW Forever] The raidDamage events with who NotTanks: Warcraft Logs, 6 kills (tools/warcraftlogs/wclcli.py raid, tools/encounters/logs/forever_hyjal_raid_dec23.json): the abilities that dealt 0.5% or more of the non-tanks' damage taken in 10% or more of the kills, 100.0% of its unmitigated amount together, their rates scaled by 1.000 for the rest. Each is a share of the non-tanks, so the file fits any raid size. Each rate is the one at which the engine's casts (one at the first cast, then waits at random) deal the logs' unmitigated damage a second on each non-tank over the bench's 131 s fight, the logs' median kill; what lands is the bench players' armor and resistances' to say. Lunar Cascade 1294848 from Anara Chillwind (22% of the non-tanks' damage, in 6 of 6 kills): 1,413 to 1,563 unmitigated, the 5th to 95th percentile stretched to an even roll; 89% of the non-tanks a cast (10th to 90th percentile 33 to 100), 18.0 unmitigated a second on each (100% of it landing in the logs), so a cast every 76.82 s at random after the first (the logs count 1.0 casts a minute), the first at 70 s (median) of a 131 s kill. Lunar Mark 1271351 ticks from Anara Chillwind (21% of the non-tanks' damage, in 6 of 6 kills): 685 to 721 unmitigated, the 5th to 95th percentile stretched to an even roll; 17% of the non-tanks a cast (10th to 90th percentile 11 to 18), 17.1 unmitigated a second on each (101% of it landing in the logs), so a cast every 50.99 s at random after the first (the logs count 1.5 casts a minute), the first at 14 s (median) of a 131 s kill, 6 ticks 1.0 s apart. Starfall 1294728 from Anara Chillwind (16% of the non-tanks' damage, in 6 of 6 kills): 2,475 to 2,475 unmitigated, the 5th to 95th percentile stretched to an even roll; 17% of the non-tanks a cast (10th to 90th percentile 8 to 50), 14.0 unmitigated a second on each (91% of it landing in the logs), so a cast every 31.05 s at random after the first (the logs count 1.2 casts a minute), the first at 24 s (median) of a 131 s kill. Umbral Venting 1271047 from Anara Chillwind (11% of the non-tanks' damage, in 5 of 6 kills): 2,791 to 2,791 unmitigated, the 5th to 95th percentile stretched to an even roll; 61% of the non-tanks a cast (10th to 90th percentile 34 to 68), 10.6 unmitigated a second on each (82% of it landing in the logs), so one cast a kill on 50% of them (under one cast a kill in the logs) (the logs count 0.4 casts a minute), the first at 97 s (median) of a 131 s kill. Umbral Mark 1271352 ticks from Anara Chillwind (5% of the non-tanks' damage, in 6 of 6 kills): 1,177 to 1,233 unmitigated, the 5th to 95th percentile stretched to an even roll; 12% of the non-tanks a cast (10th to 90th percentile 11 to 17), 3.8 unmitigated a second on each (102% of it landing in the logs), so a cast every 51.23 s at random after the first (the logs count 0.7 casts a minute), the first at 87 s (median) of a 131 s kill, 2 ticks 3.0 s apart. Umbral Collapse 1294914 ticks from Umbral Void (5% of the non-tanks' damage, in 6 of 6 kills): 402 to 2,281 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 22), 3.8 unmitigated a second on each (102% of it landing in the logs), so a cast every 6.76 s at random after the first (the logs count 1.6 casts a minute), the first at 92 s (median) of a 131 s kill, 1 ticks 2.0 s apart. Lunar Venting 1271100 from Anara Chillwind (5% of the non-tanks' damage, in 2 of 6 kills): 1,302 to 1,302 unmitigated, the 5th to 95th percentile stretched to an even roll; 39% of the non-tanks a cast (10th to 90th percentile 29 to 59), 3.9 unmitigated a second on each (94% of it landing in the logs), so a cast every 4979.86 s at random after the first (the logs count 0.4 casts a minute), the first at 30 s (median) of a 131 s kill. Lunar Expulsion 1270830 from Anara Chillwind (4% of the non-tanks' damage, in 3 of 6 kills): 2,918 to 3,032 unmitigated, the 5th to 95th percentile stretched to an even roll; 28% of the non-tanks a cast (10th to 90th percentile 23 to 46), 3.7 unmitigated a second on each (95% of it landing in the logs), so one cast a kill on 16% of them (under one cast a kill in the logs) (the logs count 0.2 casts a minute), the first at 43 s (median) of a 131 s kill. Collapsing Star 1271414 ticks from Anara Chillwind (4% of the non-tanks' damage, in 6 of 6 kills): 467 to 992 unmitigated, the 5th to 95th percentile stretched to an even roll; 6% of the non-tanks a cast (10th to 90th percentile 6 to 11), 3.5 unmitigated a second on each (100% of it landing in the logs), so a cast every 7.17 s at random after the first (the logs count 2.3 casts a minute), the first at 54 s (median) of a 131 s kill, 1 ticks 2.0 s apart. Singularity 1293991 ticks from Anara Chillwind (3% of the non-tanks' damage, in 2 of 6 kills): 140 to 155 unmitigated, the 5th to 95th percentile stretched to an even roll; 86% of the non-tanks a cast (10th to 90th percentile 83 to 88), 2.9 unmitigated a second on each (83% of it landing in the logs), so one cast a kill on 28% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 143 s (median) of a 131 s kill, moved to 118 s so it comes in the median kill, 9 ticks 1.0 s apart. Umbral Expulsion 1271008 from Anara Chillwind (2% of the non-tanks' damage, in 2 of 6 kills): 2,854 to 3,110 unmitigated, the 5th to 95th percentile stretched to an even roll; 25% of the non-tanks a cast (10th to 90th percentile 10 to 41), 1.9 unmitigated a second on each (74% of it landing in the logs), so one cast a kill on 8% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 99 s (median) of a 131 s kill. ? 1294928 from Anara Chillwind (1% of the non-tanks' damage, in 2 of 6 kills): 3,907 to 3,907 unmitigated, the 5th to 95th percentile stretched to an even roll; 12% of the non-tanks a cast (10th to 90th percentile 7 to 16), 1.3 unmitigated a second on each (86% of it landing in the logs), so one cast a kill on 4% of them (under one cast a kill in the logs) (the logs count 0.1 casts a minute), the first at 119 s (median) of a 131 s kill, moved to 118 s so it comes in the median kill. Together they deal 84.5 unmitigated a second on each non-tank over a median kill, against 84.4 in the logs without the abilities left out (84.4 with them; 80.9 landed).",
  "raidReports": [
-  "3MbT2FaxZ8PqCyvD:22",
-  "4LzaWBJtr3kxNF9C:27",
-  "B8mjChTny6FxQtNc:44",
-  "Pd9tx6KaGCnXfRyJ:42",
-  "ahTxXkR9CfPKFv21:39",
-  "yXv7WtPYJ6VKbmCA:46"
+  "6NTymkVGBb714xhP:41",
+  "CM1BwanJdjpDTgNP:32",
+  "Dr4T2X7N3tHfCm8j:47",
+  "LHFqmynPYRjZw2fM:39",
+  "VjYL42Z9Fk3acWrD:32",
+  "z6DRk1bMYKndwmqr:6"
  ],
  "tankSwaps": {
   "kills": 6,
   "killSeconds": [
-   128.0,
-   139.0,
-   171.0
+   114.0,
+   131.0,
+   167.0
   ],
   "tanks": 2.0,
   "stretches": [
-   3.0,
+   4.0,
    5.5,
-   7.0
+   6.0
   ],
   "stretchSeconds": [
-   7.6,
-   13.4,
-   43.9
+   8.4,
+   12.9,
+   33.4
   ],
   "gapSeconds": [
-   1.3,
-   6.2,
-   19.7
+   0.5,
+   9.1,
+   26.4
   ],
   "meleeSeconds": [
-   96.0,
-   100.0,
-   125.0
+   73.0,
+   82.0,
+   115.0
   ],
-  "mainTankShare": 0.75,
+  "mainTankShare": 0.71,
   "swaps": [
-   0.0,
+   1.0,
    3.0,
-   4.0
+   4.5
   ],
   "holdSeconds": [
-   8.6,
-   20.0,
-   60.1
+   11.2,
+   21.8,
+   50.4
   ],
   "retakeHealth": [
-   0.73,
-   0.93,
+   0.69,
+   0.9,
    1.0
   ],
   "handoffHealth": [
-   0.4,
-   0.86,
+   0.57,
+   0.83,
    0.92
   ],
   "gapSecondsLogs": [
-   1.3,
-   6.2,
-   21.3
+   0.5,
+   9.1,
+   21.6
   ],
   "meleeShare": [
-   0.72,
-   0.72
+   0.63,
+   0.63
   ],
-  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank_dec16.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps). handoffBelow is the health share under which the stretch's tank hands the boss over at once (the engine's Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, 2026-12-14) to the logs' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and 0.24, 0.57, 0.89; the sim's tanks run lower, which no threshold moves), with the gaps' 90th percentile raised to 76 s to keep his melee at the logs' 43% of the kill (handoffs come with no gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong's tank never handed her over.",
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank_dec23.json, wclcli.py tank --swaps): every player the boss swung at 10 times or more and for 5% or more of his swings is a tank. A gap counts the wait before his first stretch and after his last when over 2 s; gapSecondsLogs are its percentiles, gapSeconds the same with the 90th set so the engine's model melees the logs' share of the kill (meleeShare: the logs', the model's; from_logs.py fit_gaps). handoffBelow is the health share under which the stretch's tank hands the boss over at once (the engine's Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 150 fights a setting) to the logs' handoffHealth and stretchSeconds. On Gharalis it is 0, none, since client 1.60.1.71619 cut his damage: the logs' tanks give him up at 0.55, 0.86 and 0.98 of their health, and the bench's, with no threshold, end their stretches at 0.75, 0.91 and 1.00, in stretches of 6.4, 10.0 and 27.3 s, 5 a kill (the logs: 7.0, 10.0 and 27.2 s, 6 a kill). A threshold under 0.5 never fires (0.5 hands him over 0.07 times a kill), and 0.7, 0.6 times a kill, shortens the stretches (5.7, 9.4, 22.9 s) away from the logs. (The 2026-12-14 fit of the kills before it was 0.1: its tanks ran low.) The gaps' 90th percentile is 40 s, set in the bench so he melees the logs' 42% of the kill (0.42 in the bench; the logs' own 43 s gave 0.39, 60.8 s from fit_gaps 0.34). On Kathris and Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill on the kills of 2026-12-14), so they have none; Dusksong's tank never handed her over.",
   "handoffBelow": 0
  },
  "reactiveHealing": {
-  "tanking": 837,
+  "tanking": 824,
   "tankingBleeding": 0,
-  "off": 484,
+  "off": 389,
   "offBleeding": 0,
   "bleedSpellIds": [],
-  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank_dec16.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. tanking 520 s, off 359 s. The tank bench's death chance heals at these."
+  "source": "Warcraft Logs, 6 kills (tools/encounters/logs/forever_hyjal_tank_dec23.json, wclcli.py tank --swaps, heal_states): the healing others put on the main tank a second, with overheal and absorbs, in each of its states over the whole kill, sampled every 0.5 s: tanking (the boss swung at it within 2 s) or off the boss, bleeding (a tick of bleedSpellIds within 1 s) or clean. tanking 406 s, off 418 s. The tank bench's death chance heals at these."
  }
 }

@@ -66,19 +66,19 @@ func TestCarrySearchCaps(t *testing.T) {
 }
 
 // Dusksong's own line leaves out Ruination's kills, damage the raid side leaves out as unhealable:
-// 6.67 deaths a kill in the logs, 11 of them in 6 kills to Ruination. Every scored boss shares the
-// pooled lines: (2 + 8 + 29 + 14) other deaths in 22 kills, net of Ruination, and the tanks' 3 (Kathris 1,
-// Anara 2). Gharalis and Anara are their 6 kills of 2026-12-16, after the December 15 hotfix (they were 9 and 28
-// other deaths, and the tanks 4, in the first kills).
+// 2.17 deaths a kill in the logs, 3 of them in 6 kills to Ruination. Every scored boss shares the
+// pooled lines: (12 + 18 + 10 + 12) other deaths in 37 kills, net of Ruination, and the tanks' 9 (Kathris 7,
+// Anara 2). All four are their kills of 2026-12-26 and 27, after client 1.60.1.71619 (before: 53 other deaths and
+// 3 tank deaths in 22 kills, Dusksong's 6.67 a kill with 11 to Ruination).
 func TestPooledLines(t *testing.T) {
 	tank, other, err := PooledDeaths("../encounters")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := 53.0 / 22; math.Abs(other-want) > 1e-9 {
+	if want := 52.0 / 37; math.Abs(other-want) > 1e-9 {
 		t.Errorf("pooled other deaths %.4f a kill, want %.4f", other, want)
 	}
-	if want := 3.0 / 22; math.Abs(tank-want) > 1e-9 {
+	if want := 9.0 / 37; math.Abs(tank-want) > 1e-9 {
 		t.Errorf("pooled tank deaths %.4f a kill, want %.4f", tank, want)
 	}
 	for _, boss := range ScoredBosses {
@@ -90,7 +90,7 @@ func TestPooledLines(t *testing.T) {
 			t.Errorf("%s: lines %.4f / %.4f, want the pooled %.4f / %.4f", boss, l.OthersPerKill, l.TanksPerKill, other, tank)
 		}
 		if boss == "dusksong" {
-			if want := 6.67 - 11.0/6; math.Abs(l.BossOthersPerKill-want) > 0.01 {
+			if want := 2.17 - 3.0/6; math.Abs(l.BossOthersPerKill-want) > 0.01 {
 				t.Errorf("Dusksong's own others' deaths a kill %.3f, want %.3f", l.BossOthersPerKill, want)
 			}
 		}
@@ -155,8 +155,9 @@ func TestBossSeedsApart(t *testing.T) {
 }
 
 // The split team (2026-12-21): the raid's 4 healers split between the roles by the logs' healing on
-// the tanks, 1 on the tanks and 3 on the raid on every Hyjal boss (Dusksong's 34% is 1.3 of the 4),
-// all 4 in the both role; -team logs keeps the logs' whole count in each role (Dusksong's 5).
+// the tanks, 1 on the tanks and 3 on the raid on every Hyjal boss but Dusksong, whose 39.5% since client
+// 1.60.1.71619 is 1.6 of the 4, so 2 and 2 (34% and 1 and 3 before), all 4 in the both role; -team logs keeps the
+// logs' whole count in each role (4, but 5 on Dusksong's tanks since the patch, 5 in both roles before).
 func TestSplitTeams(t *testing.T) {
 	for _, c := range []struct {
 		boss               string
@@ -164,10 +165,10 @@ func TestSplitTeams(t *testing.T) {
 		logsTank, logsRaid int
 		shareLo, shareHi   float64
 	}{
-		{"gharalis", 1, 3, 4, 4, 4, 0.27, 0.29},
-		{"kathris", 1, 3, 4, 4, 4, 0.26, 0.28},
-		{"dusksong", 1, 3, 4, 5, 5, 0.33, 0.34},
-		{"anara", 1, 3, 4, 4, 4, 0.29, 0.30},
+		{"gharalis", 1, 3, 4, 4, 4, 0.26, 0.27},
+		{"kathris", 1, 3, 4, 4, 4, 0.23, 0.25},
+		{"dusksong", 2, 2, 4, 5, 4, 0.39, 0.40},
+		{"anara", 1, 3, 4, 4, 4, 0.33, 0.34},
 	} {
 		f, err := LoadFight(filepath.Join("../encounters", c.boss+".json"))
 		if err != nil {

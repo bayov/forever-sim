@@ -1,0 +1,259 @@
+{
+ "_about": "The Consumables tab config: slots (what stacks in game) in page order before grouping, each item with what it gives and how we value it (stats: times the stat weights, sim: [with job, without job] from the cons_sims step), notes, which one the list uses (cur), uses per fight for one-use items (uses: a casts step job, or every N seconds), and the sim jobs (dotted paths into the request, player. for the player, null to remove). groups and extra follow BayovCore's consumes checklist for the Raid profile (Checklist.lua blocks and sortFacts), bc_names are its row names.",
+ "groups": [["Recovery", ["potion", "rune"]], ["Combat", ["explosive"]], ["Buffs 1h+", ["flask", "int", "surv", "alcohol", "sp"]], ["Buffs <1h", ["crit", "agi", "str", "spirit", "ap", "chili", "mana", "fire", "nature", "food", "mh"]]],
+ "extra": {"sapper": 1, "immolation": 1, "flurry": 1, "crystal": 1, "roids": 2, "scorpok": 2, "cortex": 2, "gizzard": 2, "lung": 2, "zanza": 2, "shadow": 3, "frost": 3, "hit": 3, "bogling": 3, "arthas": 3},
+ "bc_names": {"rune": "Dark Rune", "explosive": "Explosives", "agi": "Agility", "str": "Strength", "int": "Intellect", "crit": "2% crit elixir", "spirit": "Spirit", "ap": "Attack power", "chili": "Dragonbreath Chili", "mana": "Mageblood Elixir", "sp": "Spell damage", "fire": "Elixir of Fire Power", "nature": "Elixir of Nature Power", "food": "Well Fed food", "mh": "Weapon enchant", "alcohol": "Raptor Punch"},
+ "slots": [
+  {"key": "flask", "title": "Flask", "items": [
+   {"id": 13512, "what": "+150 spell power", "sim": ["base", "flask_none"], "cur": true},
+   {"id": 13511, "what": "+2000 max mana", "sim": ["flask_FlaskOfDistilledWisdom", "flask_none"]},
+   {"id": 274275, "what": "+30 Stamina · +2% expertise in Hyjal", "stats": {}, "zone_stats": {"Expertise": 2}, "note": "The 2% works only in Mount Hyjal and the Barrow Deeps"},
+   {"id": 274274, "what": "+30 Stamina · +2% crit in Hyjal", "stats": {}, "zone_stats": {"Crit": 2}, "note": "The 2% works only in Mount Hyjal and the Barrow Deeps"},
+   {"id": 274276, "what": "+30 Stamina · +2% haste in Hyjal", "stats": {}, "zone_sim": ["flaskzone_FlaskOfNaturalSwiftness", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps"},
+   {"id": 274273, "what": "+30 Stamina · +2% hit in Hyjal", "stats": {}, "zone_stats": {"Hit": 2}, "note": "The 2% works only in Mount Hyjal and the Barrow Deeps"},
+   {"id": 13510, "what": "+1200 health", "stats": {}},
+   {"id": 13513, "what": "+25 all resistances", "stats": {}}
+  ]},
+  {"key": "food", "title": "Food", "items": [
+   {"id": 13928, "what": "+1% crit", "stats": {"Crit": 1}, "note": "Forever made it 1% crit", "cur": true},
+   {"id": 13934, "what": "+40 attack power", "stats": {"AttackPower": 40}},
+   {"id": 13933, "what": "+28 spell power", "stats": {"SpellPower": 28}},
+   {"id": 20452, "what": "+20 Strength", "stats": {"Strength": 20}},
+   {"id": 13927, "what": "+30 attack power", "stats": {"AttackPower": 30}},
+   {"id": 250065, "what": "+15 Strength", "stats": {"Strength": 15}},
+   {"id": 13931, "what": "+22 spell power", "stats": {"SpellPower": 22}, "note": "Forever made it spell power"},
+   {"id": 250069, "what": "+20 Agility", "stats": {"Agility": 20}},
+   {"id": 250075, "what": "+20 Intellect", "stats": {"Intellect": 20}, "note": "Food Intellect stacks with Arcane Brilliance"},
+   {"id": 18254, "what": "+15 Intellect", "stats": {"Intellect": 15}, "note": "Food Intellect stacks with Arcane Brilliance"},
+   {"id": 274971, "what": "+14 spell power", "stats": {"SpellPower": 14}},
+   {"id": 18045, "what": "+15 Agility", "stats": {"Agility": 15}},
+   {"id": 13810, "what": "+10 Strength", "stats": {"Strength": 10}},
+   {"id": 250074, "what": "+10 Strength", "stats": {"Strength": 10}},
+   {"id": 8364, "what": "+20 attack power", "stats": {"AttackPower": 20}},
+   {"id": 21217, "what": "+7 spell power", "stats": {"SpellPower": 7}},
+   {"id": 13851, "what": "+10 Agility", "stats": {"Agility": 10}},
+   {"id": 3728, "what": "+10 Agility", "stats": {"Agility": 10}},
+   {"id": 249876, "what": "+20 Spirit", "stats": {"Spirit": 20}},
+   {"id": 21023, "what": "+25 Stamina", "stats": {}},
+   {"id": 250068, "what": "+20 Stamina", "stats": {}}
+  ]},
+  {"key": "chili", "title": "Dragonbreath Chili", "items": [
+   {"id": 12217, "what": "5% on melee hit: 61-69 Fire · 10s cooldown", "sim": ["base", "chili_none"], "note": "Its own buff, stacks with Well Fed", "cur": true}
+  ]},
+  {"key": "crit", "title": "2% crit elixir", "note": "Only one counts · blocks its stat elixir", "items": [
+   {"id": 13452, "what": "+25 Agility · +2% crit", "stats": {"Agility": 25, "Crit": 2}, "blocks": "agi"},
+   {"id": 250351, "what": "+25 Strength · +2% crit", "stats": {"Strength": 25, "Crit": 2}, "blocks": "str"},
+   {"id": 250337, "what": "+25 Intellect · +2% crit", "stats": {"Crit": 2}, "note": "Arcane Brilliance overwrites elixir Intellect, so only the crit counts", "blocks": "int"},
+   {"id": 250338, "what": "+25 Spirit · +2% crit", "stats": {"Crit": 2}, "note": "Divine Spirit overwrites elixir Spirit, so only the crit counts", "cur": true, "blocks": "spirit"},
+   {"id": 250348, "what": "+25 Spirit · +2% crit", "stats": {"Crit": 2}, "note": "Divine Spirit overwrites elixir Spirit, so only the crit counts", "blocks": "spirit"}
+  ]},
+  {"key": "agi", "title": "Agility elixir", "items": [
+   {"id": 250328, "what": "+25 Agility · +25 Intellect", "stats": {"Agility": 25}, "note": "Arcane Brilliance overwrites elixir Intellect, so only the Agility counts", "cur": true},
+   {"id": 9187, "what": "+25 Agility", "stats": {"Agility": 25}},
+   {"id": 10309, "what": "+17 Agility", "stats": {"Agility": 17}, "note": "Scroll IV, shares the Agility elixir slot"},
+   {"id": 8949, "what": "+15 Agility", "stats": {"Agility": 15}},
+   {"id": 3390, "what": "+8 Agility", "stats": {"Agility": 8}}
+  ]},
+  {"key": "str", "title": "Strength elixir", "items": [
+   {"id": 12451, "what": "+30 Strength", "stats": {"Strength": 30}, "cur": true},
+   {"id": 9206, "what": "+25 Strength", "stats": {"Strength": 25}, "note": "Same buff as Juju Power"},
+   {"id": 250350, "what": "+18 Strength · +18 Agility", "stats": {"Strength": 18}, "note": "Its Agility adds nothing beside a 25 Agility elixir"},
+   {"id": 10310, "what": "+17 Strength", "stats": {"Strength": 17}, "note": "Scroll IV, shares the Strength slot"},
+   {"id": 250349, "what": "+10 Strength", "stats": {"Strength": 10}},
+   {"id": 3391, "what": "+8 Strength", "stats": {"Strength": 8}},
+   {"id": 6662, "what": "+8 Strength", "stats": {"Strength": 8}}
+  ]},
+  {"key": "ap", "title": "Attack power", "items": [
+   {"id": 12460, "what": "+40 attack power", "stats": {"AttackPower": 40}, "cur": true},
+   {"id": 12820, "what": "+35 attack power", "stats": {"AttackPower": 35}, "note": "Same buff as Juju Might"},
+   {"id": 246948, "what": "+35 attack power", "stats": {"AttackPower": 35}}
+  ]},
+  {"key": "roids", "title": "R.O.I.D.S.", "items": [
+   {"id": 8410, "what": "+25 Strength", "stats": {"Strength": 25}, "note": "Blasted Lands buff, stacks with the others", "cur": true}
+  ]},
+  {"key": "scorpok", "title": "Scorpok Assay", "items": [
+   {"id": 8412, "what": "+25 Agility", "stats": {"Agility": 25}, "note": "Blasted Lands buff, stacks with the others"}
+  ]},
+  {"key": "cortex", "title": "Cerebral Cortex", "items": [
+   {"id": 8423, "what": "+25 Intellect", "stats": {"Intellect": 25}, "note": "The sim stacks it with Arcane Brilliance, unchecked in game"}
+  ]},
+  {"key": "gizzard", "title": "Gizzard Gum", "items": [
+   {"id": 8424, "what": "+25 Spirit", "stats": {"Spirit": 25}, "note": "Blasted Lands buff, stacks with the others"}
+  ]},
+  {"key": "lung", "title": "Lung Juice Cocktail", "items": [
+   {"id": 8411, "what": "+25 Stamina", "stats": {}, "note": "Blasted Lands buff, stacks with the others"}
+  ]},
+  {"key": "zanza", "title": "Zanza", "items": [
+   {"id": 20079, "what": "+50 Stamina · +50 Spirit", "stats": {"Spirit": 50}}
+  ]},
+  {"key": "sp", "title": "Arcane elixir", "items": [
+   {"id": 13454, "what": "+35 spell power", "stats": {"SpellPower": 35}, "cur": true},
+   {"id": 9155, "what": "+20 spell power", "stats": {"SpellPower": 20}},
+   {"id": 250342, "what": "+15 spell power", "stats": {"SpellPower": 15}},
+   {"id": 247754, "what": "+5 spell power", "stats": {"SpellPower": 5}}
+  ]},
+  {"key": "nature", "title": "Nature power", "items": [
+   {"id": 250343, "what": "+40 Nature spell power", "stats": {"NaturePower": 40}, "cur": true}
+  ]},
+  {"key": "fire", "title": "Fire power", "items": [
+   {"id": 6373, "what": "+10 Fire spell power", "stats": {"FirePower": 10}, "cur": true},
+   {"id": 21546, "what": "+40 Holy spell power", "stats": {}, "note": "Forever made it Holy power"}
+  ]},
+  {"key": "shadow", "title": "Shadow power", "items": [
+   {"id": 9264, "what": "+40 Shadow spell power", "sim": ["base", "shadowpow_none"], "note": "Only Shadow Oil procs deal Shadow damage", "cur": true}
+  ]},
+  {"key": "frost", "title": "Frost power", "items": [
+   {"id": 17708, "what": "+15 Frost spell power", "sim": ["frostpow_on", "base"], "note": "We deal no Frost damage"}
+  ]},
+  {"key": "mana", "title": "Mana regen elixir", "items": [
+   {"id": 250341, "what": "+20 mana per 5s", "sim": ["base", "mana_none"], "cur": true},
+   {"id": 20007, "what": "+12 mana per 5s", "sim": ["mana_MagebloodPotion", "mana_none"]},
+   {"id": 250336, "what": "+10 mana per 5s", "sim": ["mana_ElixirOfWickedRegeneration", "mana_none"]}
+  ]},
+  {"key": "int", "title": "Intellect elixir", "items": [
+   {"id": 9179, "what": "+25 Intellect", "stats": {}, "note": "Arcane Brilliance overwrites elixir Intellect", "cur": true},
+   {"id": 250354, "what": "+10 Intellect", "stats": {}, "note": "Arcane Brilliance overwrites elixir Intellect"}
+  ]},
+  {"key": "spirit", "title": "Spirit elixir", "items": [
+   {"id": 250347, "what": "+18 Spirit", "stats": {}, "note": "Divine Spirit overwrites elixir Spirit"}
+  ]},
+  {"key": "hit", "title": "Hit food", "items": [
+   {"id": 23327, "what": "+2% hit", "stats": {"Hit": 2}, "note": "Hit is past the cap, worth its past-cap weight"},
+   {"id": 22237, "what": "+2% hit", "stats": {"Hit": 2}, "note": "Hit is past the cap, worth its past-cap weight"}
+  ]},
+  {"key": "alcohol", "title": "Drink", "items": [
+   {"id": 5342, "what": "+4 Intellect · -5 Stamina", "stats": {"Intellect": 4}},
+   {"id": 21151, "what": "+15 Stamina", "stats": {}},
+   {"id": 18269, "what": "+10 Stamina", "stats": {}},
+   {"id": 18284, "what": "+25 Spirit · -5 Intellect", "stats": {"Spirit": 25, "Intellect": -5}}
+  ]},
+  {"key": "mh", "title": "Main hand oil or stone", "note": "Stacks with Windfury Weapon", "kept": true, "items": [
+   {"id": 12404, "what": "+8 weapon damage", "sim": ["mh_DenseSharpeningStone", "mh_none"]},
+   {"id": 18262, "what": "+2% crit on main hand attacks", "sim": ["mh_ElementalSharpeningStone", "mh_none"]},
+   {"id": 7964, "what": "+6 weapon damage", "sim": ["mh_SolidSharpeningStone", "mh_none"]},
+   {"id": 20749, "what": "+36 spell power · +1% spell crit", "sim": ["mh_BrilliantWizardOil", "mh_none"]},
+   {"id": 3824, "what": "15% on hit: Shadow Bolt 63-71", "sim": ["base", "mh_none"], "cur": true},
+   {"id": 20750, "what": "+24 spell power", "sim": ["mh_WizardOil", "mh_none"]},
+   {"id": 3829, "what": "10% on hit: Frostbolt", "sim": ["mh_FrostOil", "mh_none"]},
+   {"id": 20748, "what": "+15 mana per 5s · +30 healing", "sim": ["mh_BrilliantManaOil", "mh_none"]},
+   {"id": 20747, "what": "+10 mana per 5s · +20 healing", "sim": ["mh_LesserManaOil", "mh_none"]},
+   {"id": 23122, "what": "+99 attack power vs Undead", "sim": ["mh_ConsecratedSharpeningStone", "mh_none"], "note": "The list boss is not Undead"},
+   {"id": 23123, "what": "+58 spell power vs Undead", "sim": ["mh_BlessedWizardOil", "mh_none"], "note": "The list boss is not Undead"},
+   {"id": 12643, "what": "+8 weapon damage, blunt only", "sim": ["mh_DenseWeightstone", "mh_none"], "note": "Doesn't fit the axe"}
+  ]},
+  {"key": "potion", "title": "Potion", "note": "2 min shared cooldown", "use": true, "uses": {"job": "pot_MajorFrenzyPotion", "id": 250943, "src": "2 min cooldown, as simmed"}, "items": [
+   {"id": 13444, "what": "1350-2250 mana", "sim": ["base", "pot_none"], "cur": true, "uses": {"job": "base"}},
+   {"id": 13443, "what": "900-1500 mana", "sim": ["pot_SuperiorManaPotion", "pot_none"], "uses": {"job": "pot_SuperiorManaPotion"}},
+   {"id": 6149, "what": "700-900 mana", "sim": ["pot_GreaterManaPotion", "pot_none"]},
+   {"id": 250943, "what": "+80 attack power", "sim": ["pot_MajorFrenzyPotion", "pot_none"], "uses": {"job": "pot_MajorFrenzyPotion"}},
+   {"id": 250942, "what": "+56 attack power", "sim": ["pot_SuperiorFrenzyPotion", "pot_none"]},
+   {"id": 250941, "what": "+40 attack power", "sim": ["pot_GreaterFrenzyPotion", "pot_none"]},
+   {"id": 250940, "what": "+28 attack power", "sim": ["pot_FrenzyPotion", "pot_none"]},
+   {"id": 250937, "what": "+47 spell power", "sim": ["pot_MajorSpellblastingPotion", "pot_none"]},
+   {"id": 250936, "what": "+33 spell power", "sim": ["pot_SuperiorSpellblastingPotion", "pot_none"]},
+   {"id": 250935, "what": "+23 spell power", "sim": ["pot_GreaterSpellblastingPotion", "pot_none"]},
+   {"id": 250953, "what": "Fire damage burst", "sim": ["pot_DragonfirePotion", "pot_none"], "uses": {"job": "pot_DragonfirePotion"}},
+   {"id": 250951, "what": "Nature damage cloud", "sim": ["pot_CausticSmogPotion", "pot_none"]},
+   {"id": 13442, "what": "Rage, no use to a shaman", "stats": {}, "note": "The sim crashes on it for a shaman"},
+   {"id": 13446, "what": "1050-1750 health", "stats": {}},
+   {"id": 250955, "what": "Beasts only", "stats": {}, "note": "Not in the sim"},
+   {"id": 250954, "what": "Elementals only", "stats": {}, "note": "Not in the sim"}
+  ]},
+  {"key": "rune", "title": "Rune", "note": "2 min cooldown, apart from potions", "use": true, "uses": {"job": "base", "id": 12662, "src": "2 min cooldown, as simmed"}, "items": [
+   {"id": 12662, "what": "900-1500 mana for health", "sim": ["base", "conj_none"], "cur": true, "uses": {"job": "base"}},
+   {"id": 20520, "what": "900-1500 mana for health", "sim": ["base", "conj_none"], "note": "Same effect as Demonic Rune"},
+   {"id": 4381, "what": "96-160 mana · 5 min", "sim": ["conj_ConjuredMinorRecombobulator", "conj_none"], "note": "A trinket, it needs a trinket slot", "uses": {"job": "conj_ConjuredMinorRecombobulator"}},
+   {"id": 9421, "what": "Health", "stats": {}}
+  ]},
+  {"key": "sapper", "title": "Goblin Sapper Charge", "use": true, "items": [
+   {"id": 10646, "what": "450-750 Fire around you · 5 min", "sim": ["base", "sapper_none"], "note": "Engineering", "cur": true, "uses": {"job": "base"}}
+  ]},
+  {"key": "explosive", "title": "Explosive", "note": "1 min shared cooldown", "use": true, "uses": {"job": "filler_ExplosiveThoriumGrenade", "id": 15993, "src": "shared cooldown, as simmed"}, "items": [
+   {"id": 4395, "what": "394-506 Fire", "sim": ["base", "filler_none"], "cur": true, "uses": {"job": "base"}},
+   {"id": 260817, "what": "225-675 Fire", "sim": ["filler_ExplosiveEZThroDarkBomb", "filler_none"], "note": "No profession needed"},
+   {"id": 18641, "what": "340-460 Fire", "sim": ["filler_ExplosiveDenseDynamite", "filler_none"], "uses": {"job": "filler_ExplosiveDenseDynamite"}},
+   {"id": 260814, "what": "340-460 Fire", "sim": ["filler_ExplosiveSAFTCleverDynamite", "filler_none"], "note": "No profession needed", "uses": {"job": "filler_ExplosiveDenseDynamite", "id": 18641}},
+   {"id": 15993, "what": "300-500 Fire", "sim": ["filler_ExplosiveThoriumGrenade", "filler_none"], "uses": {"job": "filler_ExplosiveThoriumGrenade"}},
+   {"id": 260816, "what": "300-500 Fire", "sim": ["filler_ExplosiveEZThroThoriumGrenade", "filler_none"], "note": "No profession needed"},
+   {"id": 284868, "what": "300-500 Holy", "sim": ["filler_ExplosiveHolyHandGrenade", "filler_none"]},
+   {"id": 10507, "what": "213-287 Fire", "sim": ["filler_ExplosiveSolidDynamite", "filler_none"]}
+  ]},
+  {"key": "immolation", "title": "Oil of Immolation", "note": "Own 3s cooldown · reuse when it ends", "use": true, "items": [
+   {"id": 8956, "what": "250 Fire around you · 15s", "sim": ["oil_on", "base"], "note": "Hits only within 5 yd · no GCD", "cur": true, "uses": {"job": "oil_on"}}
+  ]},
+  {"key": "flurry", "title": "Juju Flurry", "use": true, "items": [
+   {"id": 12450, "what": "+3% attack speed 20s · 1 min", "sim": ["flurry_on", "base"], "uses": {"job": "flurry_on", "spell": 16322}}
+  ]},
+  {"key": "bogling", "title": "Physical damage +1", "note": "Bogling Root and Minor Force don't stack", "items": [
+   {"id": 5206, "what": "+1 physical damage per hit", "sim": ["bogling_on", "base"]},
+   {"id": 247755, "what": "+1 physical damage per hit", "sim": ["bogling_on", "base"]}
+  ]},
+  {"key": "crystal", "title": "Crystal Yield", "use": true, "items": [
+   {"id": 11565, "what": "Boss armor -200 for 2 min", "sim": ["crystal_on", "base"], "note": "Thrown on the boss, stacks with Sunder", "uses": {"every": 120, "src": "2 min debuff kept up"}}
+  ]},
+  {"key": "arthas", "title": "Gift of Arthas", "items": [
+   {"id": 9088, "what": "Boss takes +8 physical damage", "stats": {}, "note": "Procs when the boss hits you, so only the tank can make it work"}
+  ]},
+  {"key": "surv", "title": "No DPS", "note": "Survival only", "items": [
+   {"id": 13445, "what": "+450 armor", "stats": {}},
+   {"id": 250329, "what": "+500 armor · +400 health", "stats": {}},
+   {"id": 250335, "what": "+400 health", "stats": {}},
+   {"id": 3825, "what": "+120 health", "stats": {}},
+   {"id": 20004, "what": "+20 health per 5s", "stats": {}},
+   {"id": 250333, "what": "+40 healing", "stats": {}},
+   {"id": 13461, "what": "Absorbs Arcane damage", "stats": {}},
+   {"id": 13457, "what": "Absorbs Fire damage", "stats": {}}
+  ]}
+ ],
+ "jobs": {
+  "base": {},
+  "sapper_none": {"player.consumes.sapperExplosive": null},
+  "filler_none": {"player.consumes.fillerExplosive": null},
+  "filler_ExplosiveSolidDynamite": {"player.consumes.fillerExplosive": "ExplosiveSolidDynamite"},
+  "filler_ExplosiveDenseDynamite": {"player.consumes.fillerExplosive": "ExplosiveDenseDynamite"},
+  "filler_ExplosiveThoriumGrenade": {"player.consumes.fillerExplosive": "ExplosiveThoriumGrenade"},
+  "filler_ExplosiveEZThroDarkBomb": {"player.consumes.fillerExplosive": "ExplosiveEZThroDarkBomb"},
+  "filler_ExplosiveEZThroThoriumGrenade": {"player.consumes.fillerExplosive": "ExplosiveEZThroThoriumGrenade"},
+  "filler_ExplosiveHolyHandGrenade": {"player.consumes.fillerExplosive": "ExplosiveHolyHandGrenade"},
+  "filler_ExplosiveSAFTCleverDynamite": {"player.consumes.fillerExplosive": "ExplosiveSAFTCleverDynamite"},
+  "oil_on": {"player.consumes.miscConsumes.oilOfImmolation": true},
+  "pot_none": {"player.consumes.defaultPotion": null},
+  "pot_SuperiorManaPotion": {"player.consumes.defaultPotion": "SuperiorManaPotion"},
+  "pot_GreaterManaPotion": {"player.consumes.defaultPotion": "GreaterManaPotion"},
+  "pot_MajorFrenzyPotion": {"player.consumes.defaultPotion": "MajorFrenzyPotion"},
+  "pot_SuperiorFrenzyPotion": {"player.consumes.defaultPotion": "SuperiorFrenzyPotion"},
+  "pot_GreaterFrenzyPotion": {"player.consumes.defaultPotion": "GreaterFrenzyPotion"},
+  "pot_FrenzyPotion": {"player.consumes.defaultPotion": "FrenzyPotion"},
+  "pot_MajorSpellblastingPotion": {"player.consumes.defaultPotion": "MajorSpellblastingPotion"},
+  "pot_SuperiorSpellblastingPotion": {"player.consumes.defaultPotion": "SuperiorSpellblastingPotion"},
+  "pot_GreaterSpellblastingPotion": {"player.consumes.defaultPotion": "GreaterSpellblastingPotion"},
+  "pot_DragonfirePotion": {"player.consumes.defaultPotion": "DragonfirePotion"},
+  "pot_CausticSmogPotion": {"player.consumes.defaultPotion": "CausticSmogPotion"},
+  "conj_none": {"player.consumes.defaultConjured": null},
+  "conj_ConjuredMinorRecombobulator": {"player.consumes.defaultConjured": "ConjuredMinorRecombobulator"},
+  "bogling_on": {"player.consumes.miscConsumes.boglingRoot": true},
+  "chili_none": {"player.consumes.dragonBreathChili": null},
+  "mh_none": {"player.consumes.mainHandImbue": null},
+  "mh_FrostOil": {"player.consumes.mainHandImbue": "FrostOil"},
+  "mh_DenseSharpeningStone": {"player.consumes.mainHandImbue": "DenseSharpeningStone"},
+  "mh_SolidSharpeningStone": {"player.consumes.mainHandImbue": "SolidSharpeningStone"},
+  "mh_ElementalSharpeningStone": {"player.consumes.mainHandImbue": "ElementalSharpeningStone"},
+  "mh_ConsecratedSharpeningStone": {"player.consumes.mainHandImbue": "ConsecratedSharpeningStone"},
+  "mh_BrilliantWizardOil": {"player.consumes.mainHandImbue": "BrilliantWizardOil"},
+  "mh_WizardOil": {"player.consumes.mainHandImbue": "WizardOil"},
+  "mh_BrilliantManaOil": {"player.consumes.mainHandImbue": "BrilliantManaOil"},
+  "mh_LesserManaOil": {"player.consumes.mainHandImbue": "LesserManaOil"},
+  "mh_BlessedWizardOil": {"player.consumes.mainHandImbue": "BlessedWizardOil"},
+  "mh_DenseWeightstone": {"player.consumes.mainHandImbue": "DenseWeightstone"},
+  "flurry_on": {"player.consumes.miscConsumes.jujuFlurry": true},
+  "mana_none": {"player.consumes.manaRegenElixir": null},
+  "mana_MagebloodPotion": {"player.consumes.manaRegenElixir": "MagebloodPotion"},
+  "mana_ElixirOfWickedRegeneration": {"player.consumes.manaRegenElixir": "ElixirOfWickedRegeneration"},
+  "flask_none": {"player.consumes.flask": null},
+  "flask_FlaskOfDistilledWisdom": {"player.consumes.flask": "FlaskOfDistilledWisdom"},
+  "flaskzone_FlaskOfNaturalSwiftness": {"player.consumes.flask": "FlaskOfNaturalSwiftness", "encounter.naturalFlaskZone": true},
+  "shadowpow_none": {"player.consumes.shadowPowerBuff": null},
+  "frostpow_on": {"player.consumes.frostPowerBuff": "ElixirOfFrostPower"},
+  "crystal_on": {"raid.debuffs.crystalYield": true}
+ }
+}
