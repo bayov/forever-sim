@@ -105,11 +105,23 @@ func (shaman *Shaman) newLightningBoltSpellConfig(rank int) core.SpellConfig {
 		shaman.applyStormstrike(spell, target, result)
 		shaman.spendStormstrike(sim, target, result)
 
+		// Under Forever only a bolt that lands can overload, and the overload goes off at its impact
+		// (user ruling 2026-12-27, as wowsims/forever has it; EV-0137: the overload hits a median
+		// 0.64 s after the bolt lands, and the Clearcasting its launch rolls comes at the impact).
+		// Landed is read before DealDamage, which hands the result back to the pool. Outside
+		// Forever every cast rolls at the cast, as before.
+		overload := shaman.LightningBoltOverload[rank]
 		spell.WaitTravelTime(sim, func(sim *core.Simulation) {
+			landed := result.Landed()
 			spell.DealDamage(sim, result)
+			if shaman.Env.IsForever() && landed {
+				shaman.tryLightningOverload(sim, target, spell, overload)
+			}
 		})
 
-		shaman.tryLightningOverload(sim, target, spell, shaman.LightningBoltOverload[rank])
+		if !shaman.Env.IsForever() {
+			shaman.tryLightningOverload(sim, target, spell, overload)
+		}
 	}
 
 	return spell

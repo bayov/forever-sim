@@ -203,6 +203,39 @@ func TestForeverGhostlyStrikeOpener(t *testing.T) {
 	}
 }
 
+// Under Forever an avoided Ghostly Strike gives neither the dodge buff nor the opener; one that
+// lands gives both (user ruling 2026-12-27).
+func TestForeverGhostlyStrikeAvoided(t *testing.T) {
+	sim, rogue := newForeverRogueSim(t, subtletyPresetTalents, 18805, 18805, 1)
+	if rogue.GhostlyStrike == nil {
+		t.Fatal("the talents give no Ghostly Strike")
+	}
+	target := rogue.CurrentTarget
+	dodge := rogue.GetAura("Ghostly Strike Buff")
+	table := rogue.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand]
+	savedMiss := table.BaseMissChance
+	defer func() { table.BaseMissChance = savedMiss }()
+	for _, lands := range []bool{false, true} {
+		// Every strike misses, or none does (and it can't be dodged or parried from behind with
+		// the expertise).
+		table.BaseMissChance = core.TernaryFloat64(lands, -1, 2)
+		rogue.PseudoStats.InFrontOfTarget = false
+		rogue.AddStatDynamic(sim, stats.Expertise, 100*core.ExpertiseRatingPerExpertiseChance)
+		rogue.GhostlyStrike.CD.Reset()
+		rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
+		rogue.SetGCDTimer(sim, sim.CurrentTime)
+		rogue.GhostlyStrike.Cast(sim, target)
+		rogue.AddStatDynamic(sim, stats.Expertise, -100*core.ExpertiseRatingPerExpertiseChance)
+		metrics := rogue.GhostlyStrike.SpellMetrics()[target.UnitIndex]
+		if landed := metrics.Hits+metrics.Crits > 0; landed != lands {
+			t.Fatalf("Ghostly Strike landed %v, want %v", landed, lands)
+		}
+		if dodge.IsActive() != lands || rogue.GhostlyStrikeOpenerAura.IsActive() != lands {
+			t.Errorf("strike landed %v: dodge buff up %v, opener up %v", lands, dodge.IsActive(), rogue.GhostlyStrikeOpenerAura.IsActive())
+		}
+	}
+}
+
 // Ghostly Strike's weapon damage is normalized under Forever (client spell 14278's
 // E_NORMALIZED_WEAPON_DMG, user ruling 2026-12-23): with Brutality Blade, a 2.5 sec sword, it adds
 // attack power at 2.4 sec. The added attack power keeps the two speeds' ranges apart.

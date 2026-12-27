@@ -616,3 +616,28 @@ Agility +17 to +18 of the 2026-12-01 runs was the elixir rule (Settled).
   6ecfe4d08), as theirs (`sim/core/racials.go:448-500`). Drain DPS equal on the Undead builds (Affliction 11.7 and
   11.7, Destruction Fire 16.0 and 16.2, Shadow 12.4 and 12.4, Smite 11.6 and 11.6). Both use the client's 30% for
   casters; our raw logs read casters 30.7% and melee 19.6% right after the cooldown is ready (2026-12-25), the client's rates. Apart: theirs also rolls on the Arcane Missiles channel cast (`sim/mage/arcane_missiles.go:45`), ours only on the waves; the channel cast drains 1 of 1,625 times, so ours is right.
+- The druid's percent damage rows multiply under Forever: Moonfire's ticks with Moon and Stars 2 and Genesis 5
+  are 1.1 x 1.1 = 1.21, and Rake's bleed with Savage Fury 2 and Genesis 5 too (theirs `core/spell_mod.go:1217-1223`,
+  fef2bcaebd and 810101380a). Ours since 2026-12-27 (user ruling, `sim/druid/talents.go` addPercentMod); before,
+  they added (1.20): Balance 0.9 and Feral 1.0 for theirs.
+- An avoided Ghostly Strike gives neither its dodge buff nor its Ambush and Garrote opener; one that lands gives
+  both. Ours since 2026-12-27 (user ruling, `sim/rogue/ghostly_strike.go`); before, every strike gave both
+  (Subtlety 0.5 for ours).
+- Lightning Bolt overloads only when it lands, rolled and launched at its impact (theirs
+  `sim/shaman/lightning_bolt.go:21-35`, EV-0137: the overload hits a median 0.64 s after its bolt). Ours since
+  2026-12-27 (user ruling, `sim/shaman/lightning_bolt.go`); before, every cast rolled at the cast (our Elemental
+  goldens: level 60 966.7 to 966.2, Phase 1 678.6 to 672.9).
+- Weakness Analyzer's charge stays through a Searing Totem crit (theirs: the totem's attack has no proc mask the
+  charge hears). Ours since 2026-12-27 (user ruling, `sim/common/item_effects.go`, SpellFlagCastFromTotem); before,
+  the totem's crit spent it (Elemental about 0.3 for ours). Both give the totem's bolt the 5% crit.
+- Eventide Blade (278221): 26 spell damage against Undead beside its 98 (the foreverchanges.pro tooltip of 71542).
+  Ours since 2026-12-27 (user ruling, `sim/common/forever_phase1_items.go`). Theirs takes it from its item rows.
+- Wildstalker Armor's 4-piece: the 36 against Beasts is melee and ranged attack power since client 71542 (spell
+  1380440; theirs 0f81cfdca6). Ours since 2026-12-27 (user ruling, `sim/hunter/item_sets_pve.go`); before, melee
+  alone. The other five Tier 1 sets with a creature type 4-piece gained the same ranged half in 71542 (their
+  0f81cfdca6), not checked in ours.
+- Idol of the Wild Court (278460): every Wrath crit adds 1 s to Insect Swarm on its target (3 s on a Beast), up to
+  the Swarm's full duration left, and a Swarm that then ends between two ticks deals a whole tick at its end
+  (theirs `sim/druid/item_idols.go:110-151`, EV-0306). Ours since 2026-12-27 (user ruling, `sim/druid/items.go`);
+  before, no effect. Not worn by the presets. Theirs also stretches the Swarm's hit debuff with the dot, as ours
+  does (the debuff follows the dot).

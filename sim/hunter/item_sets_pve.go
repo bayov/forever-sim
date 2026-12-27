@@ -318,8 +318,10 @@ var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 			}
 		})
 	},
-	// 36 melee attack power against Beasts (aura 102, melee only), and +24 Attack Power since push
-	// 114864 (core.ForeverTier1AttackPower).
+	// 36 attack power against Beasts, and +24 Attack Power since push 114864
+	// (core.ForeverTier1AttackPower). The 36 was melee alone (aura 102); client 1.60.1.71542 adds the
+	// same 36 as ranged attack power (spell 1380440, aura 131; wowsims/forever 0f81cfdca6), which the
+	// sim takes since 2026-12-27 (user ruling 2026-12-27, from the 2026-12-26 comparison).
 	4: func(agent core.Agent) {
 		c := agent.GetCharacter()
 		c.AddStats(core.ForeverTier1AttackPower)
@@ -332,12 +334,14 @@ var wildstalkerArmorBonuses = map[int32]core.ApplyEffect{
 				for _, target := range beasts {
 					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand].BonusAttackPowerTaken += 36
 					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeOffHand].BonusAttackPowerTaken += 36
+					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeRanged].BonusAttackPowerTaken += 36
 				}
 			},
 			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 				for _, target := range beasts {
 					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand].BonusAttackPowerTaken -= 36
 					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeOffHand].BonusAttackPowerTaken -= 36
+					c.AttackTables[target.UnitIndex][proto.CastType_CastTypeRanged].BonusAttackPowerTaken -= 36
 				}
 			},
 		}))
