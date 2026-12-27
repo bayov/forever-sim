@@ -12104,7 +12104,7 @@
      ]
     },
     {
-     "title": "Feral Druids: attacks and totem hits in Cat or Bear Form no longer trigger weapon procs or enchants",
+     "title": "Feral Druids: special attacks and totem hits in Cat or Bear Form no longer trigger weapon procs or enchants",
      "kind": "sim",
      "note": "Only the form's regular swings do. It looks like a game bug.",
      "classes": [
@@ -12428,19 +12428,6 @@
      "commits": [
       "c26a35e0783b27752ebd4ddfc51ad25309f4ff63"
      ]
-    },
-    {
-     "title": "Protection Warrior: the max threat and balanced tank builds are Tauren",
-     "kind": "race",
-     "classes": [
-      "Warrior"
-     ],
-     "races": [
-      "Tauren"
-     ],
-     "commits": [
-      "9a0d28a2ff60c36089a8f810d87fbebc3881fac4"
-     ]
     }
    ],
    "internal": [
@@ -12515,6 +12502,10 @@
     {
      "commit": "cb5ad2bd07277d0d9c22677251bfccf9a64c6417",
      "why": "developer notes and report text only"
+    },
+    {
+     "commit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
+     "why": "announced in an earlier update (Warden tanks are Tauren in every preset)"
     }
    ],
    "source": {

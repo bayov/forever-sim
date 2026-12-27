@@ -969,3 +969,4 @@ One line per pass, newest last: `<UTC time> | <auditor> | pass <n> | master <sha
 2026-12-09 19:02 | tank_fairness | pass 56 | master bdc5bc098 | quiet | warrior/bear lose score; ranking unchanged
 2026-12-27 17:17 | client_update | pass 21 | master b0fbf9381 | 2 new findings | 71346 -> 71619 + Dec 16-23 hotfixes; hunter T1 4P ranged AP, pet creature-type AP
 2026-12-27 17:17 | mechanics | pass 134 | master b0fbf9381 | 5 new findings | aura-65 no-stack misses Spellstone/Nature's Grace/Warchief's; WCB ranged haste; T1 4P ranged; PI self-half; Eureka note
+2026-12-27 22:34 | results | pass 138 | master 092384d94 | 4 new findings | every >1% move traced; Shadow Oil no longer best imbue; two wrong Changes lines; spell haste display
