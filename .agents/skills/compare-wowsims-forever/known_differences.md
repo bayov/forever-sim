@@ -266,6 +266,7 @@ The miss floor is in the Mage table.
 | Difference | Ours | Theirs | Status, DPS |
 |---|---|---|---|
 | Soulrip Staff on Hurricane's cast | Rolls nothing: Hurricane has no cast landing in ours (`sim/druid/hurricane.go`); Blizzard's and Rain of Fire's cast roll it once an enemy on 1 s since 2026-12-23 (`sim/common/forever_phase1_items.go` RollsOnAreaCast, `core.AreaChannelCastHits`), and no wave rolls it | Hurricane's cast rolls it like Blizzard's (`spelldata.RegisterAreaCastLanding` in `sim/druid/hurricane.go:37`, `castTimePPM` in `sim/common/forever/items_weapons.go:~1384`) | Open: Blizzard and Rain of Fire match since 2026-12-23 (user ruling, Forever's Warcraft Logs: 54 channels on 222 enemies). No druid build wears the staff, so no DPS |
+| When the rotation uses Oil of Immolation | Under Forever, in melee and with Autocast Other Cooldowns, right after a main-hand swing once Fire Shield is down, since its use restarts the swing (`registerOilOfImmolationCD`, `sim/core/consumes.go`, 2026-12-27) | An on-use consumable the rotation casts when its APL says (`consumable_potion.go:17-23`, `consumables_potions_auto_gen.go:116`); their APLs' timing not checked | Choice. No preset uses the Oil; a use mid-swing costs the main hand the part of the swing gone by (half a swing on average), and waiting for the swing costs the Oil up to about 10% of its uses |
 | Bolt's Charged Eyeball's share on the wearer | 25% since 2026-12-22 (`sim/common/item_effects.go`, user ruling 2026-12-22); 30% before (36 of the user's 117) | 25% (`sim/common/forever/items_trinkets.go:466`, EV-0202: 26.3% [25.3, 27.4] of 6,831) | **Settled 2026-12-22: ours changed to match.** Open, theirs' evidence is far stronger and excludes 30%; our 2026-12-21 logs (25.7%, 20.6 to 31.6) agree with theirs. About 0.45 on Enhancement wearing it (from notes.md's 0.9 per 10 points); no caster build wears it |
 | Cannonball Runner's Cannon Fire crits | 0.5% crit for double since 2026-12-22 (`sim/common/item_effects.go`, user ruling; 4.8%, 7/146, before) | None: crits deal a normal hit (`sim/common/forever/items_cannonball_runner.go:35`, EV-0288) | Re-check 2026-12-22: every crit reads amount = 2.0 x unmitigatedAmount (about 2,600 hits); crit rate 12/2,597 in dungeons (0.46%), 4/131 in raids, which their 11/2,243 matches, so ours dropped to 0.5%. Settled for the bonus, ours right: EV-0288 reads `unmitigatedAmount`, which leaves the crit bonus out. 2 crits on Hyjal bosses (2026-12-21) read `amount`/`unmitigated` 2.20 and 1.91 against 1.10 and 0.95 on normal hits on the same targets. Their bug, not reported. The rate is open (theirs counts 11 of 2,243, 0.5%; ours 4.8%). About 0.1 DPS |
 | Right Tusk of Umbrinoth's rate and damage | 1 PPM, a usual Classic proc's, on landed melee and ranged hits against Demons, 368 to 416 (the Wowhead Forever tooltip; `sim/common/forever_phase1_items.go`, `rightTuskPPM`) | 1.75 PPM, Demons only, and hits that deal no damage roll it (EV-0337); damage from the spell row 1309323, 392 with variance 0.25 (343 to 441) | Open (2026-12-27, user ruling to keep ours): EV-0337 is one rogue, 1.76 [1.42, 2.18] from 87 procs. No build wears it against Demons, so no DPS |
@@ -342,6 +343,19 @@ A gap on one of these is a regression.
   its `IgnoreHaste` was a Season of Discovery carryover, kept for Classic); before, Elemental 1.0 for
   theirs.
 - Explosive reach 10 yd.
+- Elemental Sharpening Stone's 2% crit reaches both hands' attacks whichever weapon it is on, two stones
+  4%, no ranged or spell crit (their EV-0310, a sheet test, `consumable_imbues.go:19-22`). Ours since
+  2026-12-27 (user ruling, Forever's Warcraft Logs: main-hand-only minus off-hand-only stone +0.4 points
+  [-2.9, +3.3] against -5.6 for own hand only; `addForeverWeaponCrit` in `sim/core/consumes.go`); before,
+  ours gave each stone to its own hand only (their older 90a276c26a): the DPS warrior golden with an
+  off-hand stone 913.6 to 928.5 for ours, no preset.
+- Which instants restart the melee swing timer (their EV-0334, which keeps EV-0088's throws): Oil of
+  Immolation and the healing potions do, the main hand a full swing and the off hand half of one
+  (theirs `InstantResetsCombatTimers`, `restartMeleeSwings`); mana and rage potions, Healthstones and
+  explosives don't. Ours since 2026-12-27 (user ruling, Forever's Warcraft Logs: healing potions about
+  130 of 131, the Oil 13 of 13; `restartMeleeSwings` in `sim/core/attack.go`); before, ours kept the
+  swing for both. Ours' other Forever instants with `SpellFlagResetAttackSwing` leave the off hand half
+  a swing too (none on a dual wielder). No preset.
 - Windfury Totem ICD 100 ms, extra attacks don't reset the swing.
 - Windfury Totem's +246 attack power reaches the totem's hit alone (Forever's Warcraft Logs: since the Nov
   13-14 hotfixes the sheet attack power never rises with the strike, 2 of about 14,300 events, while the

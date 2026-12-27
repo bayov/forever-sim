@@ -1145,6 +1145,27 @@ func (aa *AutoAttacks) StopMeleeUntil(sim *Simulation, readyAt time.Duration, de
 	}
 }
 
+// restartMeleeSwings is an instant cast that restarts the melee swing timer under Forever: the main
+// hand waits a full swing from the cast and the off hand half of one (user ruling 2026-12-27;
+// wowsims/forever EV-0334, dual wielders after a Healing Potion: 207 off hands waited half a swing,
+// 22 a full one; their attack.go restartMeleeSwings). A pending extra attack still swings at once,
+// as in StopMeleeUntil.
+func (aa *AutoAttacks) restartMeleeSwings(sim *Simulation) {
+	if !aa.AutoSwingMelee {
+		return
+	}
+	aa.StopMeleeUntil(sim, sim.CurrentTime, false)
+	if aa.IsDualWielding && aa.oh.extraAttacksPending == 0 {
+		aa.oh.swingAt = sim.CurrentTime + aa.oh.curSwingDuration/2
+		sim.rescheduleWeaponAttack(aa.oh.swingAt)
+	}
+}
+
+// meleeSwinging is whether our melee auto attacks are on and in reach of the target.
+func (aa *AutoAttacks) meleeSwinging() bool {
+	return aa.enabled && aa.AutoSwingMelee && !aa.meleeAttackOff && aa.mh.unit.DistanceFromTarget <= MaxMeleeAttackDistance
+}
+
 // A cast that ends without completing lets the swings it held land at once: their timers ran out
 // while it was underway (wowsims/forever 7146db7c30).
 func (aa *AutoAttacks) releaseMeleeHeldByCast(sim *Simulation) {

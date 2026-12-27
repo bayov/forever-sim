@@ -243,6 +243,17 @@ func (rot *APLRotation) allAPLActions() []*APLAction {
 	return Flatten(MapSlice(rot.priorityList, func(action *APLAction) []*APLAction { return action.GetAllActions() }))
 }
 
+// autocastsCooldowns is whether the priority list has an Autocast Other Cooldowns action, which
+// uses the major cooldowns the list doesn't cast itself.
+func (rot *APLRotation) autocastsCooldowns() bool {
+	for _, action := range rot.allAPLActions() {
+		if _, ok := action.impl.(*APLActionAutocastOtherCooldowns); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // Returns all action objects from the prepull as an unstructured list. Used for easily finding specific actions.
 func (rot *APLRotation) allPrepullActions() []*APLAction {
 	return Flatten(MapSlice(rot.prepullActions, func(action *APLAction) []*APLAction { return action.GetAllActions() }))
