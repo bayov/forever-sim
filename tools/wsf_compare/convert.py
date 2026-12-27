@@ -530,12 +530,25 @@ if not APL.startswith('theirs:'):
     apl['priorityList'] = extra_lines + apl['priorityList']
     # Ours sees a proc's aura and stacks only a reaction time after they land (Aura.SeenActive, SeenStacks), in every
     # auraIsActive and auraNumStacks. Theirs does only when the value asks (includeReactionTime), so it saw the fifth
-    # Maelstrom Weapon stack 200 ms before ours (Enhancement, 2026-12-07: 0.7 DPS).
+    # Maelstrom Weapon stack 200 ms before ours (Enhancement, 2026-12-07: 0.7 DPS). Ours delays only an aura a proc
+    # gave: one the rotation put up itself (a stance, Slice and Dice, Recklessness) shows at once. So the flag goes only
+    # on auras the rotation never casts; on every aura it cost theirs up to 11 DPS (Subtlety, 2026-12-26 sweep).
+    def cast_ids(n, out):
+        if isinstance(n, dict):
+            sid = (n.get('castSpell') or {}).get('spellId') if isinstance(n.get('castSpell'), dict) else None
+            if isinstance(sid, dict) and sid.get('spellId'):
+                out.add(sid['spellId'])
+            for v in n.values(): cast_ids(v, out)
+        elif isinstance(n, list):
+            for v in n: cast_ids(v, out)
+        return out
+    self_cast = cast_ids(apl, set())
     def react(n):
         if isinstance(n, dict):
             for k, v in n.items():
                 if k in ('auraIsActive', 'auraNumStacks') and isinstance(v, dict):
-                    v['includeReactionTime'] = True
+                    if (v.get('auraId') or {}).get('spellId') not in self_cast:
+                        v['includeReactionTime'] = True
                 react(v)
         elif isinstance(n, list):
             for v in n: react(v)

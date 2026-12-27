@@ -117,8 +117,10 @@ gives a wrong result. A new class or rotation may need more of the same kind.
   in a condition needs the same.
 - **Reaction time on auras:** ours sees a proc's aura and stacks a reaction time (200 ms) after
   they land in every `auraIsActive` and `auraNumStacks`; theirs only when the value sets
-  `includeReactionTime`. The converter sets it on both (since 2026-12-07; Enhancement 0.7 DPS,
-  the fifth Maelstrom Weapon stack). Theirs' random reaction and clip delays draw only with
+  `includeReactionTime`. The converter sets it on every aura the rotation never casts (since
+  2026-12-07; Enhancement 0.7 DPS, the fifth Maelstrom Weapon stack). An aura the rotation puts up
+  itself (a stance, Slice and Dice) shows at once in ours, so it gets no flag (since 2026-12-27;
+  flagging those cost theirs up to 11 DPS on Subtlety). Theirs' random reaction and clip delays draw only with
   `reactionTimeMaxMs` and `channelClipDelayMaxMs`, which the converter leaves unset.
 - **A channel and the wand:** their pass continues after a channel starts, so a wand line below it
   (Shoot has no GCD) fires and cancels the channel (Arcane 300, Shadow 330 DPS). Their wand line
