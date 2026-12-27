@@ -11,6 +11,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - evidence: aa73820ae took the spell power coefficient off Shadow Oil (s350026 26.1 -> 4.7 DPS on Enhancement, 28.7 -> 5.0 on Ret) and the imbue was not re-picked. Committed request with only mainHandImbue changed, 4,000 iterations, seed 1, 092384d94 wowsimcli. Enhancement Level 60: Shadow Oil 1162.4, Brilliant Wizard Oil 1172.7, Elemental Sharpening Stone 1170.5. Ret: 1081.2 / 1089.3 / 1089.7. Shock Ret: 1008.4 / 1017.0 / 1013.8. Sub Holy, duty and other shaman presets not measured.
 - proposed fix: re-rank the main hand imbue for these presets (Brilliant Wizard Oil or Elemental Sharpening Stone), update presets and requests, re-sim.
 - needs: worker fix
+- fixed: 2026-12-27, branch claude/consumes-recheck: all 14 requests, the Ret and Enhancement presets and mksettings take Wizard Oil and drop the Elixir of Shadow Power (0.0 without the oil). Paired, 80,000 iterations in 40 seeds: +2.3 to +3.6 Enhancement and +2.7 to +4.9 Ret over Shadow Oil; +0.2 to +1.0 and +1.3 to +3.5 over the Dense stone. Brilliant Wizard Oil and the Elemental Sharpening Stone stay out as raid-only (rule 8a, the consumables pass's Out list). Dragonbreath Chili stays everywhere (+0.5 to +5.0 over none).
 
 ### results-20261227-2: live Changes line says the Protection Warrior tank builds are Tauren; it is the Warden Shaman
 - severity: medium (wrong reader-facing text; no DPS effect)
