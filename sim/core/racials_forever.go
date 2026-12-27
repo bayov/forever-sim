@@ -141,7 +141,7 @@ func applyForeverRaceEffects(agent Agent) {
 		if on("windblessed") {
 			character.PseudoStats.MeleeSpeedMultiplier *= 1.02
 			character.PseudoStats.RangedSpeedMultiplier *= 1.02
-			character.PseudoStats.CastSpeedMultiplier *= 1.02
+			character.AddCastSpeedNotStack(1.02) // aura 65, which doesn't stack
 		}
 		if on("insight") {
 			character.mobTypeDamageAura(proto.MobType_MobTypeElemental, 1.05)
@@ -445,6 +445,10 @@ func (character *Character) registerEureka() {
 	actionID := ActionID{SpellID: 1259812}
 	healingCounts := character.Class == proto.Class_ClassPriest
 	scopes := eurekaScopes[character.Class]
+	pct, ok := eurekaPercents[character.Class]
+	if !ok {
+		pct = eurekaDefaultPercent
+	}
 
 	scopeOf := func(spell *Spell) uint8 {
 		if scopes != nil {
@@ -483,12 +487,12 @@ func (character *Character) registerEureka() {
 		},
 		OnGain: func(aura *Aura, sim *Simulation) {
 			for _, a := range affected {
-				applyEureka(a.spell, a.scope, 1)
+				applyEureka(a.spell, a.scope, pct, 1)
 			}
 		},
 		OnExpire: func(aura *Aura, sim *Simulation) {
 			for _, a := range affected {
-				applyEureka(a.spell, a.scope, -1)
+				applyEureka(a.spell, a.scope, pct, -1)
 			}
 		},
 	})
@@ -519,18 +523,18 @@ func (character *Character) registerEureka() {
 	})
 }
 
-// applyEureka adds (sign 1) or takes back (sign -1) Eureka!'s 10% on one spell. A spell whose
-// damage all counts (direct damage with no ticks, a channel, a spell covered both ways) gets
-// a 10% multiplier; Immolate or Holy Fire, covered on the hit only, get a 10% multiplier on the
-// hit only.
+// applyEureka adds (sign 1) or takes back (sign -1) Eureka!'s percents on one spell (10% less
+// cost, 10% more damage in client 1.60.1.71619, eurekaPercents). A spell whose damage all counts
+// (direct damage with no ticks, a channel, a spell covered both ways) gets the damage percent as
+// a multiplier; Immolate or Holy Fire, covered on the hit only, get it on the hit only.
 // The cost cut is its own factor too: in game each percent cost row multiplies the others
 // (wowsims/forever fef2bcaebd: Improved Wrath with Moonglow leaves a 120-mana Wrath at 45, not 30).
-func applyEureka(spell *Spell, scope uint8, sign float64) {
+func applyEureka(spell *Spell, scope uint8, pct eurekaPercent, sign float64) {
 	if scope&eurekaCost != 0 && spell.Cost != nil {
 		if sign > 0 {
-			spell.Cost.Factor *= 0.9
+			spell.Cost.Factor *= 1 + pct.Cost/100
 		} else {
-			spell.Cost.Factor /= 0.9
+			spell.Cost.Factor /= 1 + pct.Cost/100
 		}
 	}
 	direct, periodic := scope&eurekaDirect != 0, scope&eurekaPeriodic != 0
@@ -542,16 +546,21 @@ func applyEureka(spell *Spell, scope uint8, sign float64) {
 		// A factor of its own on the hit too, beside the class's percent rows (Aftermath and
 		// Agonizing Flames on Immolate multiply the impact multiplier).
 		if sign > 0 {
-			spell.ImpactDamageMultiplierAdditive *= 1.1
+			spell.ImpactDamageMultiplierAdditive *= 1 + pct.Direct/100
 		} else {
-			spell.ImpactDamageMultiplierAdditive /= 1.1
+			spell.ImpactDamageMultiplierAdditive /= 1 + pct.Direct/100
 		}
 		return
 	}
+	// Covered both ways, the two percents are the same (tools/sources/eureka.py checks it).
+	damage := 1 + pct.Direct/100
+	if !direct {
+		damage = 1 + pct.Periodic/100
+	}
 	if sign > 0 {
-		spell.DamageMultiplier *= 1.1
+		spell.DamageMultiplier *= damage
 	} else {
-		spell.DamageMultiplier /= 1.1
+		spell.DamageMultiplier /= damage
 	}
 }
 

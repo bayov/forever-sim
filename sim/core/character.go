@@ -330,9 +330,16 @@ func (character *Character) BaseEquipStats() stats.Stats {
 
 // The enchants whose attack speed is melee only. Iron Counterweight (effect 34) casts Weapon
 // Counterweight (7217), aura 319 (melee haste) alone. The other two haste enchants haste ranged
-// too: Arcanum of Rapidity (2543) is auras 319 and 140 (ranged haste), Minor Haste (931) aura 342
-// (melee and ranged). assets/db_inputs/forever_enchants.json, client 1.60.1.70938;
-// TestMeleeOnlyHasteEnchants checks every haste enchant of the database against it.
+// too, and casts: Arcanum of Rapidity (2543, spell 22841) is auras 342 (melee and ranged haste)
+// and 65 (casting) since hotfix push 115234, Minor Haste (931, spell 13928) auras 342 and 65
+// since at least client 70938. assets/db_inputs/forever_enchants.json, client 1.60.1.71619+hf;
+// TestMeleeOnlyHasteEnchants and TestCastingHasteEnchants check every haste enchant of the
+// database against it.
+//
+// An enchant's attack speed (342, 319, 140) stacks with every other. Its casting speed is
+// aura 65, A_MOD_CASTING_SPEED_NOT_STACK: only the largest of those counts (Unit.
+// AddCastSpeedNotStack), so Arcanum on head and legs with Minor Haste on the gloves is 1%, as is
+// any of them beside a tier set's 1% (1300934, 1300945, 1300951, 1300957, 1300968).
 var meleeOnlyHasteEnchants = map[int32]bool{34: true}
 
 func (character *Character) applyEquipment() {
@@ -365,7 +372,7 @@ func (character *Character) applyEquipment() {
 		}
 
 		if item.Enchant.Stats[stats.SpellHaste] != 0 {
-			character.PseudoStats.CastSpeedMultiplier *= 1 + item.Enchant.Stats[stats.SpellHaste]/100
+			character.AddCastSpeedNotStack(1 + item.Enchant.Stats[stats.SpellHaste]/100)
 		}
 
 		character.PseudoStats.BonusPhysicalDamage += item.BonusPhysicalDamage

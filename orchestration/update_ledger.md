@@ -803,6 +803,21 @@ those changed. Sources: client 71427 (tier 2), hotfix rows (tier 1) where named.
 
 Nothing modelled, so no preset moved and no paired run was needed.
 
+## Build 1.60.1.71619 and hotfix pushes 115234 and 115238: data inputs (2026-12-27)
+
+Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited against the sim yet (TASKS.md, 2026-12-27).
+
+| ID | Source | Spell / item | Change | Player-relevant | Sim | Where |
+|---|---|---|---|---|---|---|
+| SHR-71619-01 | hotfix push 115234 | Arcanum of Rapidity: SpellEffect 699498, 699499 (spell 22841), SpellItemEnchantment 2543 | Auras 319 and 140 become 342 and 65: 1% melee, ranged and casting haste | yes | landed | `tools/database/enchant_overrides.go`, `forever_enchants.json` |
+| SHR-71619-02 | hotfix push 115238 | Scarlet Judge's Mace 284072 | Item rows re-sent; item level and stat shares as our client cache had them | no | no change | the item stays in `leftover_db.json` |
+| SHR-71619-03 | client 71619 | Reliquary of Tyr 286415 | Quality 4 to 3 | no | no change | quest item, not in the database |
+| SHR-71619-04 | client 71619 | ItemEffect 97190 (Magic Candle 1399), 97921 (Sprouted Frond 5205) | Use spells become 1337177 (Fireball rank 1) and 1337178 (Lesser Heal rank 2) | no | no change | neither item is in the database |
+| SHR-71619-05 | client 71619 | Eureka! (Gnome, mage 1259817) SpellEffect misc 14 and misc 0 | Class mask word 1 adds 0x8000: Arcane Wrath (1326079 to 1326082) gets 10% less cost and 10% more direct damage | yes | landed | `sim/core/racials_forever_eureka.go`, now written by `tools/sources/eureka.py 71619+hf` |
+| SHR-71619-06 | client 71619 | Zulian Slice 24251 (Zulian Slicer 19901, ItemEffect 102799) | EffectBonusCoefficient 1 to 0 | yes | landed | `sim/common/item_effects.go` (Forever ruleset casts 24251, no spell power; was 467738 at 0.35) |
+| SHR-71619-07 | client 71619 | Bloodfang 23580, Blessing of Shahram 16599, Lightning Shield 27635, Chain Lightning 15117, Arcane Detonation 23722, Serpent's Hiss 24254, Venomhide Poison 14795 (0.25), Frostbolt 11538 | EffectBonusCoefficient to 0 | minor | no change | Bloodfang and Blessing of Shahram already have none in the sim; the others are not modelled |
+| SHR-71619-08 | client 70938 on | Minor Haste 931 (spell 13928), Arcanum of Rapidity 2543 (22841) | Aura 65 is A_MOD_CASTING_SPEED_NOT_STACK: the casting haste of all aura-65 sources doesn't stack, the largest counts (tier 2-pieces 1%, Wind Blessed 2%, Flask of Swiftness 2%, Berserking 10%, Mind Quickening Gem 33%) | yes | landed | `Unit.AddCastSpeedNotStack` (`sim/core/unit.go`), Minor Haste 1% casting in `enchant_overrides.go` |
+
 ## Per-class ledgers
 
 Each section below has five parts:

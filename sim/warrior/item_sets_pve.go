@@ -783,7 +783,7 @@ var battlegearOfGloryBonuses = map[int32]core.ApplyEffect{
 		c := agent.GetCharacter()
 		c.PseudoStats.MeleeSpeedMultiplier *= 1.01
 		c.PseudoStats.RangedSpeedMultiplier *= 1.01
-		c.PseudoStats.CastSpeedMultiplier *= 1.01
+		c.AddCastSpeedNotStack(1.01) // aura 65, which doesn't stack
 	},
 	// Reduces the cooldown of your Intimidating Shout ability by 30 sec.
 	3: func(agent core.Agent) {

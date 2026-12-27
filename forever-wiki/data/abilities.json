@@ -1534,9 +1534,9 @@
    "tab": "arms",
    "name": "Mortal Strike",
    "icon": "ability_warrior_savageblow",
-   "status": "unchanged",
+   "status": "changed",
    "fromTalent": true,
-   "desc": "A vicious strike that deals weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+   "desc": "A vicious strike that deals 150% weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
    "meta": [
     "Level 40",
     "30 Rage",
@@ -1548,7 +1548,7 @@
     {
      "t": "Rank 1",
      "l": 40,
-     "d": "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+     "d": "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
      "m": [
       "30 Rage",
       "Melee Range",
@@ -1559,7 +1559,7 @@
     {
      "t": "Rank 2",
      "l": 48,
-     "d": "A vicious strike that deals weapon damage plus 110 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+     "d": "A vicious strike that deals 150% weapon damage plus 110 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
      "m": [
       "30 Rage",
       "Melee Range",
@@ -1570,7 +1570,7 @@
     {
      "t": "Rank 3",
      "l": 54,
-     "d": "A vicious strike that deals weapon damage plus 135 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+     "d": "A vicious strike that deals 150% weapon damage plus 135 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
      "m": [
       "30 Rage",
       "Melee Range",
@@ -1581,7 +1581,7 @@
     {
      "t": "Rank 4",
      "l": 60,
-     "d": "A vicious strike that deals weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
+     "d": "A vicious strike that deals 150% weapon damage plus 160 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec.",
      "m": [
       "30 Rage",
       "Melee Range",
@@ -2014,24 +2014,22 @@
    "icon": "inv_spear_01",
    "status": "new",
    "fromTalent": true,
-   "desc": "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted.",
+   "desc": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted.",
    "meta": [
     "Level 1",
-    "15 Rage",
     "Melee Range",
     "Instant",
-    "20 sec cooldown"
+    "15 sec cooldown"
    ],
    "ranks": [
     {
      "t": "",
      "l": 1,
-     "d": "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted.",
+     "d": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted.",
      "m": [
-      "15 Rage",
       "Melee Range",
       "Instant",
-      "20 sec cooldown"
+      "15 sec cooldown"
      ]
     }
    ]
@@ -6866,7 +6864,7 @@
    "icon": "spell_frost_summonwaterelemental",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 290 mana every 3 seconds to group members within 30 yards.",
+   "desc": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 363 mana every 3 seconds to group members within 30 yards.",
    "meta": [
     "Level 1",
     "60 Mana",
@@ -6877,7 +6875,7 @@
     {
      "t": "Rank 1",
      "l": 1,
-     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards.",
+     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 110 mana every 3 seconds to group members within 30 yards.",
      "m": [
       "10 Mana",
       "Instant",
@@ -6887,7 +6885,7 @@
     {
      "t": "Rank 2",
      "l": 38,
-     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 133 mana every 3 seconds to group members within 30 yards.",
+     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 166 mana every 3 seconds to group members within 30 yards.",
      "m": [
       "20 Mana",
       "Instant",
@@ -6897,7 +6895,7 @@
     {
      "t": "Rank 3",
      "l": 48,
-     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 197 mana every 3 seconds to group members within 30 yards.",
+     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 246 mana every 3 seconds to group members within 30 yards.",
      "m": [
       "30 Mana",
       "Instant",
@@ -6907,7 +6905,7 @@
     {
      "t": "Rank 4",
      "l": 58,
-     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 290 mana every 3 seconds to group members within 30 yards.",
+     "d": "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 363 mana every 3 seconds to group members within 30 yards.",
      "m": [
       "60 Mana",
       "Instant",
@@ -7107,46 +7105,46 @@
    "icon": "spell_nature_riptide",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Heals a friendly target for 805 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",
+   "desc": "Heals a friendly target for 805 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",
    "meta": [
     "Level 40",
     "230 Mana",
     "40 yd range",
     "Instant",
-    "12 sec cooldown"
+    "8 sec cooldown"
    ],
    "ranks": [
     {
      "t": "Rank 1",
      "l": 40,
-     "d": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",
+     "d": "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",
      "m": [
       "150 Mana",
       "40 yd range",
       "Instant",
-      "12 sec cooldown"
+      "8 sec cooldown"
      ]
     },
     {
      "t": "Rank 2",
      "l": 50,
-     "d": "Heals a friendly target for 575 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",
+     "d": "Heals a friendly target for 575 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",
      "m": [
       "180 Mana",
       "40 yd range",
       "Instant",
-      "12 sec cooldown"
+      "8 sec cooldown"
      ]
     },
     {
      "t": "Rank 3",
      "l": 60,
-     "d": "Heals a friendly target for 805 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%.",
+     "d": "Heals a friendly target for 805 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%.",
      "m": [
       "230 Mana",
       "40 yd range",
       "Instant",
-      "12 sec cooldown"
+      "8 sec cooldown"
      ]
     }
    ]
@@ -9274,7 +9272,7 @@
    "icon": "spell_holy_searinglight",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Healed for 369 to 399.",
+   "desc": "Healed for 738 to 798.",
    "meta": [
     "Level 30",
     "40 yd range",
@@ -9284,7 +9282,7 @@
     {
      "t": "Rank 1",
      "l": 30,
-     "d": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally.",
+     "d": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 264 to 284 healing to an ally.",
      "m": [
       "160 Mana",
       "20 yd hostile / 40 yd friendly",
@@ -9295,7 +9293,7 @@
     {
      "t": "Rank 2",
      "l": 40,
-     "d": "Blasts the target with Holy energy, causing 175 to 189 Holy damage to an enemy, or 180 to 194 healing to an ally.",
+     "d": "Blasts the target with Holy energy, causing 175 to 189 Holy damage to an enemy, or 360 to 388 healing to an ally.",
      "m": [
       "225 Mana",
       "20 yd hostile / 40 yd friendly",
@@ -9315,7 +9313,7 @@
     {
      "t": "Rank 2",
      "l": 40,
-     "d": "Healed for 180 to 194.",
+     "d": "Healed for 360 to 388.",
      "m": [
       "40 yd range",
       "Instant"
@@ -9324,7 +9322,7 @@
     {
      "t": "Rank 3",
      "l": 48,
-     "d": "Blasts the target with Holy energy, causing 248 to 268 Holy damage to an enemy, or 266 to 286 healing to an ally.",
+     "d": "Blasts the target with Holy energy, causing 248 to 268 Holy damage to an enemy, or 531 to 573 healing to an ally.",
      "m": [
       "275 Mana",
       "20 yd hostile / 40 yd friendly",
@@ -9344,7 +9342,7 @@
     {
      "t": "Rank 3",
      "l": 48,
-     "d": "Healed for 266 to 286.",
+     "d": "Healed for 531 to 573.",
      "m": [
       "40 yd range",
       "Instant"
@@ -9353,7 +9351,7 @@
     {
      "t": "Rank 4",
      "l": 56,
-     "d": "Blasts the target with Holy energy, causing 334 to 362 Holy damage to an enemy, or 369 to 399 healing to an ally.",
+     "d": "Blasts the target with Holy energy, causing 334 to 362 Holy damage to an enemy, or 738 to 798 healing to an ally.",
      "m": [
       "325 Mana",
       "20 yd hostile / 40 yd friendly",
@@ -9373,7 +9371,7 @@
     {
      "t": "Rank 4",
      "l": 56,
-     "d": "Healed for 369 to 399.",
+     "d": "Healed for 738 to 798.",
      "m": [
       "40 yd range",
       "Instant"
@@ -9992,7 +9990,7 @@
    "desc": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 684 to 724. Only one Vigil per Paladin may be active in each party.",
    "meta": [
     "Level 40",
-    "1340 Mana",
+    "1070 Mana",
     "40 yd range",
     "1.5 sec cast",
     "6 sec cooldown"
@@ -10003,7 +10001,7 @@
      "l": 40,
      "d": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 326 to 344. Only one Vigil per Paladin may be active in each party.",
      "m": [
-      "730 Mana",
+      "585 Mana",
       "40 yd range",
       "1.5 sec cast",
       "6 sec cooldown"
@@ -10014,7 +10012,7 @@
      "l": 50,
      "d": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 487 to 514. Only one Vigil per Paladin may be active in each party.",
      "m": [
-      "1000 Mana",
+      "800 Mana",
       "40 yd range",
       "1.5 sec cast",
       "6 sec cooldown"
@@ -10025,7 +10023,7 @@
      "l": 60,
      "d": "Applies Light's Vigil to a friendly target for 30 sec. The caster's next Holy Shock on the target incurs no cooldown and heals the target and their party for 684 to 724. Only one Vigil per Paladin may be active in each party.",
      "m": [
-      "1340 Mana",
+      "1070 Mana",
       "40 yd range",
       "1.5 sec cast",
       "6 sec cooldown"
@@ -10437,9 +10435,8 @@
    "icon": "spell_holy_greaterblessingoflight",
    "status": "new",
    "fromTalent": true,
-   "desc": "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 175, and your Holy Shock by up to 345. Only one Oath of Light may be sworn by the Paladin at any one time.",
+   "desc": "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 350, and your Holy Shock by up to 600. Only one Oath of Light may be sworn by the Paladin at any one time.",
    "meta": [
-    "8% base Mana",
     "40 yd range",
     "Instant"
    ],
@@ -10447,9 +10444,8 @@
     {
      "t": "",
      "l": 0,
-     "d": "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 175, and your Holy Shock by up to 345. Only one Oath of Light may be sworn by the Paladin at any one time.",
+     "d": "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 350, and your Holy Shock by up to 600. Only one Oath of Light may be sworn by the Paladin at any one time.",
      "m": [
-      "8% base Mana",
       "40 yd range",
       "Instant"
      ]
@@ -14517,7 +14513,7 @@
     {
      "t": "Rank 1",
      "l": 6,
-     "d": "Draws on the soul of the party member to shield them, absorbing 48 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 62 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "45 Mana",
       "40 yd range",
@@ -14528,7 +14524,7 @@
     {
      "t": "Rank 2",
      "l": 12,
-     "d": "Draws on the soul of the party member to shield them, absorbing 92 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 120 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "80 Mana",
       "40 yd range",
@@ -14539,7 +14535,7 @@
     {
      "t": "Rank 3",
      "l": 18,
-     "d": "Draws on the soul of the party member to shield them, absorbing 162 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 210 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "130 Mana",
       "40 yd range",
@@ -14550,7 +14546,7 @@
     {
      "t": "Rank 4",
      "l": 24,
-     "d": "Draws on the soul of the party member to shield them, absorbing 236 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 307 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "175 Mana",
       "40 yd range",
@@ -14561,7 +14557,7 @@
     {
      "t": "Rank 5",
      "l": 30,
-     "d": "Draws on the soul of the party member to shield them, absorbing 302 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 393 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "210 Mana",
       "40 yd range",
@@ -14572,7 +14568,7 @@
     {
      "t": "Rank 6",
      "l": 36,
-     "d": "Draws on the soul of the party member to shield them, absorbing 381 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 495 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "250 Mana",
       "40 yd range",
@@ -14583,7 +14579,7 @@
     {
      "t": "Rank 7",
      "l": 42,
-     "d": "Draws on the soul of the party member to shield them, absorbing 485 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 582 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "300 Mana",
       "40 yd range",
@@ -14594,7 +14590,7 @@
     {
      "t": "Rank 8",
      "l": 48,
-     "d": "Draws on the soul of the party member to shield them, absorbing 608 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 700 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "355 Mana",
       "40 yd range",
@@ -14605,7 +14601,7 @@
     {
      "t": "Rank 9",
      "l": 54,
-     "d": "Draws on the soul of the party member to shield them, absorbing 769 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
+     "d": "Draws on the soul of the party member to shield them, absorbing 822 damage. Lasts 30 sec. While the shield holds, spellcasting will not be interrupted by damage. Once shielded, the target cannot be shielded again for 15 sec.",
      "m": [
       "425 Mana",
       "40 yd range",
@@ -16091,7 +16087,7 @@
    "icon": "spell_holy_powerinfusion",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.",
+   "desc": "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec.",
    "meta": [
     "Level 40",
     "20% base Mana",
@@ -16103,7 +16099,7 @@
     {
      "t": "",
      "l": 40,
-     "d": "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec.",
+     "d": "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec.",
      "m": [
       "20% base Mana",
       "30 yd range",
@@ -16253,7 +16249,7 @@
    "icon": "spell_holy_penance",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Launches a volley of holy light at the target, causing 92 Holy damage to an enemy, or 425 healing to an ally, instantly and every 1 sec for 2 sec.",
+   "desc": "Launches a volley of holy light at the target, causing 92 Holy damage to an enemy, or 850 healing to an ally, instantly and every 1 sec for 2 sec.",
    "meta": [
     "Level 30",
     "385 Mana",
@@ -16265,7 +16261,7 @@
     {
      "t": "Rank 1",
      "l": 30,
-     "d": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec.",
+     "d": "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 260 healing to an ally, instantly and every 1 sec for 2 sec.",
      "m": [
       "150 Mana",
       "36 yd hostile / 40 yd friendly",
@@ -16276,7 +16272,7 @@
     {
      "t": "Rank 2",
      "l": 40,
-     "d": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 209 healing to an ally, instantly and every 1 sec for 2 sec.",
+     "d": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 409 healing to an ally, instantly and every 1 sec for 2 sec.",
      "m": [
       "220 Mana",
       "36 yd hostile / 40 yd friendly",
@@ -16287,7 +16283,7 @@
     {
      "t": "Rank 2",
      "l": 40,
-     "d": "Healing for 209 every 1 sec. for 2 sec.",
+     "d": "Healing for 409 every 1 sec. for 2 sec.",
      "m": [
       "40 yd range",
       "Instant"
@@ -16305,7 +16301,7 @@
     {
      "t": "Rank 3",
      "l": 50,
-     "d": "Launches a volley of holy light at the target, causing 72 Holy damage to an enemy, or 279 healing to an ally, instantly and every 1 sec for 2 sec.",
+     "d": "Launches a volley of holy light at the target, causing 72 Holy damage to an enemy, or 547 healing to an ally, instantly and every 1 sec for 2 sec.",
      "m": [
       "270 Mana",
       "36 yd hostile / 40 yd friendly",
@@ -16316,7 +16312,7 @@
     {
      "t": "Rank 3",
      "l": 50,
-     "d": "Healing for 279 every 1 sec. for 2 sec.",
+     "d": "Healing for 547 every 1 sec. for 2 sec.",
      "m": [
       "40 yd range",
       "Instant"
@@ -16334,7 +16330,7 @@
     {
      "t": "Rank 4",
      "l": 60,
-     "d": "Healing for 425 every 1 sec for 2 sec.",
+     "d": "Healing for 850 every 1 sec for 2 sec.",
      "m": [
       "40 yd range",
       "Instant"
@@ -16352,7 +16348,7 @@
     {
      "t": "Rank 4",
      "l": 60,
-     "d": "Launches a volley of holy light at the target, causing 92 Holy damage to an enemy, or 425 healing to an ally, instantly and every 1 sec for 2 sec.",
+     "d": "Launches a volley of holy light at the target, causing 92 Holy damage to an enemy, or 850 healing to an ally, instantly and every 1 sec for 2 sec.",
      "m": [
       "385 Mana",
       "36 yd hostile / 40 yd friendly",
@@ -16974,7 +16970,7 @@
    "icon": "spell_fire_flamebolt",
    "status": "unchanged",
    "fromTalent": false,
-   "desc": "Hurls a fiery ball that causes 425 to 541 Fire damage and an additional 60 Fire damage over 8 sec.",
+   "desc": "Hurls a fiery ball that causes 480 to 612 Fire damage and an additional 60 Fire damage over 8 sec.",
    "meta": [
     "Level 1",
     "410 Mana",
@@ -16985,7 +16981,7 @@
     {
      "t": "Rank 1",
      "l": 1,
-     "d": "Hurls a fiery ball that causes 15 to 23 Fire damage and an additional 2 Fire damage over 4 sec.",
+     "d": "Hurls a fiery ball that causes 16 to 25 Fire damage and an additional 2 Fire damage over 4 sec.",
      "m": [
       "30 Mana",
       "35 yd range",
@@ -16995,7 +16991,7 @@
     {
      "t": "Rank 2",
      "l": 6,
-     "d": "Hurls a fiery ball that causes 27 to 39 Fire damage and an additional 3 Fire damage over 6 sec.",
+     "d": "Hurls a fiery ball that causes 31 to 44 Fire damage and an additional 3 Fire damage over 6 sec.",
      "m": [
       "45 Mana",
       "35 yd range",
@@ -17005,7 +17001,7 @@
     {
      "t": "Rank 3",
      "l": 12,
-     "d": "Hurls a fiery ball that causes 45 to 61 Fire damage and an additional 6 Fire damage over 6 sec.",
+     "d": "Hurls a fiery ball that causes 52 to 70 Fire damage and an additional 6 Fire damage over 6 sec.",
      "m": [
       "65 Mana",
       "35 yd range",
@@ -17015,7 +17011,7 @@
     {
      "t": "Rank 4",
      "l": 18,
-     "d": "Hurls a fiery ball that causes 68 to 93 Fire damage and an additional 12 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 77 to 105 Fire damage and an additional 12 Fire damage over 8 sec.",
      "m": [
       "95 Mana",
       "35 yd range",
@@ -17025,7 +17021,7 @@
     {
      "t": "Rank 5",
      "l": 24,
-     "d": "Hurls a fiery ball that causes 108 to 143 Fire damage and an additional 16 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 122 to 162 Fire damage and an additional 16 Fire damage over 8 sec.",
      "m": [
       "140 Mana",
       "35 yd range",
@@ -17035,7 +17031,7 @@
     {
      "t": "Rank 6",
      "l": 30,
-     "d": "Hurls a fiery ball that causes 138 to 182 Fire damage and an additional 24 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 156 to 206 Fire damage and an additional 24 Fire damage over 8 sec.",
      "m": [
       "185 Mana",
       "35 yd range",
@@ -17045,7 +17041,7 @@
     {
      "t": "Rank 7",
      "l": 36,
-     "d": "Hurls a fiery ball that causes 171 to 222 Fire damage and an additional 24 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 193 to 250 Fire damage and an additional 24 Fire damage over 8 sec.",
      "m": [
       "220 Mana",
       "35 yd range",
@@ -17055,7 +17051,7 @@
     {
      "t": "Rank 8",
      "l": 42,
-     "d": "Hurls a fiery ball that causes 213 to 275 Fire damage and an additional 32 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 241 to 311 Fire damage and an additional 32 Fire damage over 8 sec.",
      "m": [
       "260 Mana",
       "35 yd range",
@@ -17065,7 +17061,7 @@
     {
      "t": "Rank 9",
      "l": 48,
-     "d": "Hurls a fiery ball that causes 272 to 348 Fire damage and an additional 40 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 307 to 393 Fire damage and an additional 40 Fire damage over 8 sec.",
      "m": [
       "305 Mana",
       "35 yd range",
@@ -17075,7 +17071,7 @@
     {
      "t": "Rank 10",
      "l": 54,
-     "d": "Hurls a fiery ball that causes 339 to 431 Fire damage and an additional 48 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 383 to 488 Fire damage and an additional 48 Fire damage over 8 sec.",
      "m": [
       "350 Mana",
       "35 yd range",
@@ -17085,7 +17081,7 @@
     {
      "t": "Rank 11",
      "l": 60,
-     "d": "Hurls a fiery ball that causes 397 to 505 Fire damage and an additional 56 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 448 to 572 Fire damage and an additional 56 Fire damage over 8 sec.",
      "m": [
       "395 Mana",
       "35 yd range",
@@ -17095,7 +17091,7 @@
     {
      "t": "Rank 12",
      "l": 60,
-     "d": "Hurls a fiery ball that causes 425 to 541 Fire damage and an additional 60 Fire damage over 8 sec.",
+     "d": "Hurls a fiery ball that causes 480 to 612 Fire damage and an additional 60 Fire damage over 8 sec.",
      "m": [
       "410 Mana",
       "35 yd range",
@@ -17256,7 +17252,7 @@
     {
      "t": "Rank 1",
      "l": 20,
-     "d": "Absorbs 162 Fire damage. Lasts 30 sec.",
+     "d": "Absorbs 211 Fire damage. Lasts 30 sec.",
      "m": [
       "85 Mana",
       "Instant",
@@ -17266,7 +17262,7 @@
     {
      "t": "Rank 2",
      "l": 30,
-     "d": "Absorbs 285 Fire damage. Lasts 30 sec.",
+     "d": "Absorbs 369 Fire damage. Lasts 30 sec.",
      "m": [
       "135 Mana",
       "Instant",
@@ -17276,7 +17272,7 @@
     {
      "t": "Rank 3",
      "l": 40,
-     "d": "Absorbs 463 Fire damage. Lasts 30 sec.",
+     "d": "Absorbs 602 Fire damage. Lasts 30 sec.",
      "m": [
       "195 Mana",
       "Instant",
@@ -17286,7 +17282,7 @@
     {
      "t": "Rank 4",
      "l": 50,
-     "d": "Absorbs 668 Fire damage. Lasts 30 sec.",
+     "d": "Absorbs 768 Fire damage. Lasts 30 sec.",
      "m": [
       "255 Mana",
       "Instant",
@@ -17312,7 +17308,7 @@
    "icon": "spell_nature_starfall",
    "status": "unchanged",
    "fromTalent": false,
-   "desc": "Launches Arcane Missiles at the enemy, causing 209 Arcane damage each second for 5 sec.",
+   "desc": "Launches Arcane Missiles at the enemy, causing 236 Arcane damage each second for 5 sec.",
    "meta": [
     "Level 8",
     "655 Mana",
@@ -17323,7 +17319,7 @@
     {
      "t": "Rank 1",
      "l": 8,
-     "d": "Launches Arcane Missiles at the enemy, causing 25 Arcane damage each second for 3 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 28 Arcane damage each second for 3 sec.",
      "m": [
       "85 Mana",
       "30 yd range",
@@ -17333,7 +17329,7 @@
     {
      "t": "Rank 2",
      "l": 16,
-     "d": "Launches Arcane Missiles at the enemy, causing 35 Arcane damage each second for 4 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 39 Arcane damage each second for 4 sec.",
      "m": [
       "140 Mana",
       "30 yd range",
@@ -17343,7 +17339,7 @@
     {
      "t": "Rank 3",
      "l": 24,
-     "d": "Launches Arcane Missiles at the enemy, causing 49 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 55 Arcane damage each second for 5 sec.",
      "m": [
       "235 Mana",
       "30 yd range",
@@ -17353,7 +17349,7 @@
     {
      "t": "Rank 4",
      "l": 32,
-     "d": "Launches Arcane Missiles at the enemy, causing 68 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 78 Arcane damage each second for 5 sec.",
      "m": [
       "320 Mana",
       "30 yd range",
@@ -17363,7 +17359,7 @@
     {
      "t": "Rank 5",
      "l": 40,
-     "d": "Launches Arcane Missiles at the enemy, causing 98 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 110 Arcane damage each second for 5 sec.",
      "m": [
       "410 Mana",
       "30 yd range",
@@ -17373,7 +17369,7 @@
     {
      "t": "Rank 6",
      "l": 48,
-     "d": "Launches Arcane Missiles at the enemy, causing 133 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 151 Arcane damage each second for 5 sec.",
      "m": [
       "500 Mana",
       "30 yd range",
@@ -17383,7 +17379,7 @@
     {
      "t": "Rank 7",
      "l": 56,
-     "d": "Launches Arcane Missiles at the enemy, causing 175 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 197 Arcane damage each second for 5 sec.",
      "m": [
       "595 Mana",
       "30 yd range",
@@ -17393,7 +17389,7 @@
     {
      "t": "Rank 8",
      "l": 56,
-     "d": "Launches Arcane Missiles at the enemy, causing 209 Arcane damage each second for 5 sec.",
+     "d": "Launches Arcane Missiles at the enemy, causing 236 Arcane damage each second for 5 sec.",
      "m": [
       "655 Mana",
       "30 yd range",
@@ -17770,7 +17766,7 @@
     {
      "t": "Rank 1",
      "l": 22,
-     "d": "Absorbs 162 Frost damage. Lasts 30 sec.",
+     "d": "Absorbs 211 Frost damage. Lasts 30 sec.",
      "m": [
       "85 Mana",
       "Instant",
@@ -17780,7 +17776,7 @@
     {
      "t": "Rank 2",
      "l": 32,
-     "d": "Absorbs 284 Frost damage. Lasts 30 sec.",
+     "d": "Absorbs 369 Frost damage. Lasts 30 sec.",
      "m": [
       "135 Mana",
       "Instant",
@@ -17790,7 +17786,7 @@
     {
      "t": "Rank 3",
      "l": 42,
-     "d": "Absorbs 463 Frost damage. Lasts 30 sec.",
+     "d": "Absorbs 602 Frost damage. Lasts 30 sec.",
      "m": [
       "195 Mana",
       "Instant",
@@ -17800,7 +17796,7 @@
     {
      "t": "Rank 4",
      "l": 52,
-     "d": "Absorbs 668 Frost damage. Lasts 30 sec.",
+     "d": "Absorbs 768 Frost damage. Lasts 30 sec.",
      "m": [
       "255 Mana",
       "Instant",
@@ -17826,7 +17822,7 @@
    "icon": "spell_fire_fireball",
    "status": "unchanged",
    "fromTalent": false,
-   "desc": "Blasts the enemy for 417 to 489 Fire damage.",
+   "desc": "Blasts the enemy for 454 to 533 Fire damage.",
    "meta": [
     "Level 6",
     "340 Mana",
@@ -17838,7 +17834,7 @@
     {
      "t": "Rank 1",
      "l": 6,
-     "d": "Blasts the enemy for 27 to 35 Fire damage.",
+     "d": "Blasts the enemy for 30 to 39 Fire damage.",
      "m": [
       "40 Mana",
       "20 yd range",
@@ -17849,7 +17845,7 @@
     {
      "t": "Rank 2",
      "l": 14,
-     "d": "Blasts the enemy for 57 to 69 Fire damage.",
+     "d": "Blasts the enemy for 62 to 75 Fire damage.",
      "m": [
       "75 Mana",
       "20 yd range",
@@ -17860,7 +17856,7 @@
     {
      "t": "Rank 3",
      "l": 22,
-     "d": "Blasts the enemy for 97 to 117 Fire damage.",
+     "d": "Blasts the enemy for 105 to 128 Fire damage.",
      "m": [
       "115 Mana",
       "20 yd range",
@@ -17871,7 +17867,7 @@
     {
      "t": "Rank 4",
      "l": 30,
-     "d": "Blasts the enemy for 157 to 187 Fire damage.",
+     "d": "Blasts the enemy for 172 to 204 Fire damage.",
      "m": [
       "165 Mana",
       "20 yd range",
@@ -17882,7 +17878,7 @@
     {
      "t": "Rank 5",
      "l": 38,
-     "d": "Blasts the enemy for 226 to 268 Fire damage.",
+     "d": "Blasts the enemy for 246 to 292 Fire damage.",
      "m": [
       "220 Mana",
       "20 yd range",
@@ -17893,7 +17889,7 @@
     {
      "t": "Rank 6",
      "l": 46,
-     "d": "Blasts the enemy for 316 to 372 Fire damage.",
+     "d": "Blasts the enemy for 344 to 406 Fire damage.",
      "m": [
       "280 Mana",
       "20 yd range",
@@ -17904,7 +17900,7 @@
     {
      "t": "Rank 7",
      "l": 54,
-     "d": "Blasts the enemy for 417 to 489 Fire damage.",
+     "d": "Blasts the enemy for 454 to 533 Fire damage.",
      "m": [
       "340 Mana",
       "20 yd range",
@@ -18086,7 +18082,7 @@
    "icon": "spell_fire_soulburn",
    "status": "unchanged",
    "fromTalent": false,
-   "desc": "Scorch the enemy for 167 to 196 Fire damage.",
+   "desc": "Scorch the enemy for 186 to 219 Fire damage.",
    "meta": [
     "Level 22",
     "150 Mana",
@@ -18097,7 +18093,7 @@
     {
      "t": "Rank 1",
      "l": 22,
-     "d": "Scorch the enemy for 38 to 46 Fire damage.",
+     "d": "Scorch the enemy for 43 to 52 Fire damage.",
      "m": [
       "50 Mana",
       "30 yd range",
@@ -18107,7 +18103,7 @@
     {
      "t": "Rank 2",
      "l": 28,
-     "d": "Scorch the enemy for 54 to 64 Fire damage.",
+     "d": "Scorch the enemy for 61 to 72 Fire damage.",
      "m": [
       "65 Mana",
       "30 yd range",
@@ -18117,7 +18113,7 @@
     {
      "t": "Rank 3",
      "l": 34,
-     "d": "Scorch the enemy for 67 to 79 Fire damage.",
+     "d": "Scorch the enemy for 74 to 88 Fire damage.",
      "m": [
       "80 Mana",
       "30 yd range",
@@ -18127,7 +18123,7 @@
     {
      "t": "Rank 4",
      "l": 40,
-     "d": "Scorch the enemy for 90 to 106 Fire damage.",
+     "d": "Scorch the enemy for 100 to 118 Fire damage.",
      "m": [
       "100 Mana",
       "30 yd range",
@@ -18137,7 +18133,7 @@
     {
      "t": "Rank 5",
      "l": 46,
-     "d": "Scorch the enemy for 112 to 131 Fire damage.",
+     "d": "Scorch the enemy for 125 to 147 Fire damage.",
      "m": [
       "115 Mana",
       "30 yd range",
@@ -18147,7 +18143,7 @@
     {
      "t": "Rank 6",
      "l": 52,
-     "d": "Scorch the enemy for 143 to 169 Fire damage.",
+     "d": "Scorch the enemy for 160 to 190 Fire damage.",
      "m": [
       "135 Mana",
       "30 yd range",
@@ -18157,7 +18153,7 @@
     {
      "t": "Rank 7",
      "l": 58,
-     "d": "Scorch the enemy for 167 to 196 Fire damage.",
+     "d": "Scorch the enemy for 186 to 219 Fire damage.",
      "m": [
       "150 Mana",
       "30 yd range",
@@ -18307,7 +18303,7 @@
     {
      "t": "Rank 1",
      "l": 20,
-     "d": "Absorbs 120 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
+     "d": "Absorbs 144 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
      "m": [
       "40 Mana",
       "Instant"
@@ -18316,7 +18312,7 @@
     {
      "t": "Rank 2",
      "l": 28,
-     "d": "Absorbs 210 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
+     "d": "Absorbs 252 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
      "m": [
       "60 Mana",
       "Instant"
@@ -18325,7 +18321,7 @@
     {
      "t": "Rank 3",
      "l": 36,
-     "d": "Absorbs 300 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
+     "d": "Absorbs 360 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
      "m": [
       "80 Mana",
       "Instant"
@@ -18334,7 +18330,7 @@
     {
      "t": "Rank 4",
      "l": 44,
-     "d": "Absorbs 390 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
+     "d": "Absorbs 468 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
      "m": [
       "100 Mana",
       "Instant"
@@ -18343,7 +18339,7 @@
     {
      "t": "Rank 5",
      "l": 52,
-     "d": "Absorbs 480 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
+     "d": "Absorbs 518 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.",
      "m": [
       "120 Mana",
       "Instant"
@@ -18526,7 +18522,7 @@
    "icon": "spell_fire_fireball02",
    "status": "unchanged",
    "fromTalent": true,
-   "desc": "Hurls an immense fiery boulder that causes 520 to 646 Fire damage and an additional 212 Fire damage over 12 sec.",
+   "desc": "Hurls an immense fiery boulder that causes 577 to 717 Fire damage and an additional 212 Fire damage over 12 sec.",
    "meta": [
     "Level 20",
     "440 Mana",
@@ -18537,7 +18533,7 @@
     {
      "t": "Rank 1",
      "l": 20,
-     "d": "Hurls an immense fiery boulder that causes 101 to 131 Fire damage and an additional 44 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 112 to 146 Fire damage and an additional 44 Fire damage over 12 sec.",
      "m": [
       "125 Mana",
       "35 yd range",
@@ -18547,7 +18543,7 @@
     {
      "t": "Rank 2",
      "l": 24,
-     "d": "Hurls an immense fiery boulder that causes 126 to 162 Fire damage and an additional 56 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 140 to 180 Fire damage and an additional 56 Fire damage over 12 sec.",
      "m": [
       "150 Mana",
       "35 yd range",
@@ -18557,7 +18553,7 @@
     {
      "t": "Rank 3",
      "l": 30,
-     "d": "Hurls an immense fiery boulder that causes 180 to 227 Fire damage and an additional 76 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 200 to 252 Fire damage and an additional 76 Fire damage over 12 sec.",
      "m": [
       "195 Mana",
       "35 yd range",
@@ -18567,7 +18563,7 @@
     {
      "t": "Rank 4",
      "l": 36,
-     "d": "Hurls an immense fiery boulder that causes 230 to 289 Fire damage and an additional 100 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 255 to 321 Fire damage and an additional 100 Fire damage over 12 sec.",
      "m": [
       "240 Mana",
       "35 yd range",
@@ -18577,7 +18573,7 @@
     {
      "t": "Rank 5",
      "l": 42,
-     "d": "Hurls an immense fiery boulder that causes 291 to 364 Fire damage and an additional 124 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 323 to 403 Fire damage and an additional 124 Fire damage over 12 sec.",
      "m": [
       "285 Mana",
       "35 yd range",
@@ -18587,7 +18583,7 @@
     {
      "t": "Rank 6",
      "l": 48,
-     "d": "Hurls an immense fiery boulder that causes 368 to 456 Fire damage and an additional 152 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 407 to 506 Fire damage and an additional 152 Fire damage over 12 sec.",
      "m": [
       "335 Mana",
       "35 yd range",
@@ -18597,7 +18593,7 @@
     {
      "t": "Rank 7",
      "l": 54,
-     "d": "Hurls an immense fiery boulder that causes 448 to 555 Fire damage and an additional 184 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 497 to 616 Fire damage and an additional 184 Fire damage over 12 sec.",
      "m": [
       "385 Mana",
       "35 yd range",
@@ -18607,7 +18603,7 @@
     {
      "t": "Rank 8",
      "l": 60,
-     "d": "Hurls an immense fiery boulder that causes 520 to 646 Fire damage and an additional 212 Fire damage over 12 sec.",
+     "d": "Hurls an immense fiery boulder that causes 577 to 717 Fire damage and an additional 212 Fire damage over 12 sec.",
      "m": [
       "440 Mana",
       "35 yd range",
@@ -18808,7 +18804,7 @@
     {
      "t": "Rank 1",
      "l": 40,
-     "d": "Shield yourself, absorbing 448 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+     "d": "Shield yourself, absorbing 537 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
      "m": [
       "305 Mana",
       "Instant",
@@ -18818,7 +18814,7 @@
     {
      "t": "Rank 2",
      "l": 46,
-     "d": "Shield yourself, absorbing 561 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+     "d": "Shield yourself, absorbing 673 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
      "m": [
       "360 Mana",
       "Instant",
@@ -18828,7 +18824,7 @@
     {
      "t": "Rank 3",
      "l": 52,
-     "d": "Shield yourself, absorbing 693 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+     "d": "Shield yourself, absorbing 762 damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
      "m": [
       "420 Mana",
       "Instant",
@@ -19670,7 +19666,7 @@
    "icon": "spell_arcane_blast",
    "status": "changed",
    "fromTalent": true,
-   "desc": "Blasts the target with energy, dealing 218 to 254 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+   "desc": "Blasts the target with energy, dealing 249 to 289 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
    "meta": [
     "Level 20",
     "15% base Mana",
@@ -19681,7 +19677,7 @@
     {
      "t": "Rank 1",
      "l": 20,
-     "d": "Blasts the target with energy, dealing 34 to 38 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+     "d": "Blasts the target with energy, dealing 38 to 44 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
      "m": [
       "15% base Mana",
       "30 yd range",
@@ -19691,7 +19687,7 @@
     {
      "t": "Rank 2",
      "l": 30,
-     "d": "Blasts the target with energy, dealing 79 to 90 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+     "d": "Blasts the target with energy, dealing 89 to 103 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
      "m": [
       "15% base Mana",
       "30 yd range",
@@ -19701,7 +19697,7 @@
     {
      "t": "Rank 3",
      "l": 40,
-     "d": "Blasts the target with energy, dealing 101 to 117 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+     "d": "Blasts the target with energy, dealing 115 to 132 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
      "m": [
       "15% base Mana",
       "30 yd range",
@@ -19711,7 +19707,7 @@
     {
      "t": "Rank 4",
      "l": 50,
-     "d": "Blasts the target with energy, dealing 166 to 191 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+     "d": "Blasts the target with energy, dealing 190 to 218 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
      "m": [
       "15% base Mana",
       "30 yd range",
@@ -19721,7 +19717,7 @@
     {
      "t": "Rank 5",
      "l": 60,
-     "d": "Blasts the target with energy, dealing 218 to 254 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
+     "d": "Blasts the target with energy, dealing 249 to 289 Arcane damage. Each time you cast Arcane Blast, you gain 12% of your Intellect as Spell Damage and the mana cost of Arcane Blast is increased by 100%. Effect stacks up to 4 times and lasts 18 sec from time of initial application.",
      "m": [
       "15% base Mana",
       "30 yd range",
@@ -19915,7 +19911,7 @@
    "icon": "ability_mage_netherwindpresence",
    "status": "new",
    "fromTalent": true,
-   "desc": "Launches a projectile of pure Arcane energy at the enemy target, causing 406 to 496 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+   "desc": "Launches a projectile of pure Arcane energy at the enemy target, causing 483 to 591 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
    "meta": [
     "Level 25",
     "395 Mana",
@@ -19927,7 +19923,7 @@
     {
      "t": "Rank 1",
      "l": 25,
-     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 122 to 146 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 146 to 174 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
      "m": [
       "140 Mana",
       "30 yd range",
@@ -19938,7 +19934,7 @@
     {
      "t": "Rank 2",
      "l": 36,
-     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 194 to 231 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 230 to 275 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
      "m": [
       "220 Mana",
       "30 yd range",
@@ -19949,7 +19945,7 @@
     {
      "t": "Rank 3",
      "l": 48,
-     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 296 to 357 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 353 to 425 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
      "m": [
       "305 Mana",
       "30 yd range",
@@ -19960,7 +19956,7 @@
     {
      "t": "Rank 4",
      "l": 60,
-     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 406 to 496 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
+     "d": "Launches a projectile of pure Arcane energy at the enemy target, causing 483 to 591 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.",
      "m": [
       "395 Mana",
       "30 yd range",
@@ -21935,7 +21931,7 @@
     {
      "t": "Rank 1",
      "l": 14,
-     "d": "Transfers 10 health every 1 second from the target to the caster. Lasts 5 sec.",
+     "d": "Transfers 12 health every 1 second from the target to the caster. Lasts 5 sec.",
      "m": [
       "55 Mana",
       "20 yd range",
@@ -21945,7 +21941,7 @@
     {
      "t": "Rank 2",
      "l": 22,
-     "d": "Transfers 14 health every 1 second from the target to the caster. Lasts 5 sec.",
+     "d": "Transfers 17 health every 1 second from the target to the caster. Lasts 5 sec.",
      "m": [
       "85 Mana",
       "20 yd range",
@@ -21955,7 +21951,7 @@
     {
      "t": "Rank 3",
      "l": 30,
-     "d": "Transfers 22 health every 1 second from the target to the caster. Lasts 5 sec.",
+     "d": "Transfers 26 health every 1 second from the target to the caster. Lasts 5 sec.",
      "m": [
       "135 Mana",
       "20 yd range",
@@ -21965,7 +21961,7 @@
     {
      "t": "Rank 4",
      "l": 38,
-     "d": "Transfers 28 health every 1 second from the target to the caster. Lasts 5 sec.",
+     "d": "Transfers 34 health every 1 second from the target to the caster. Lasts 5 sec.",
      "m": [
       "185 Mana",
       "20 yd range",
@@ -21975,7 +21971,7 @@
     {
      "t": "Rank 5",
      "l": 46,
-     "d": "Transfers 39 health every 1 second from the target to the caster. Lasts 5 sec.",
+     "d": "Transfers 43 health every 1 second from the target to the caster. Lasts 5 sec.",
      "m": [
       "240 Mana",
       "20 yd range",

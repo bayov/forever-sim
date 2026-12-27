@@ -149,7 +149,7 @@ func init() {
 			ActionID: actionID,
 			Label:    "Mind Quickening",
 			Duration: duration,
-		}).AttachMultiplyCastSpeed(&mage.Unit, 1.33)
+		}).AttachCastSpeedNotStack(&mage.Unit, 1.33) // 23723, aura 65
 
 		spell := mage.RegisterSpell(core.SpellConfig{
 			ActionID: actionID,
