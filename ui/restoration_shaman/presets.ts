@@ -192,7 +192,7 @@ export const DefaultDebuffs = Debuffs.create({
 
 export const OtherDefaults = {
 	distanceFromTarget: 20,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,
 	race: Race.RaceSkyborneWindshaper,

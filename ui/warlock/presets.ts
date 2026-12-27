@@ -496,7 +496,7 @@ export const OtherDefaults = {
 	distanceFromTarget: 30,
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	race: Race.RaceUndead,
 };
 

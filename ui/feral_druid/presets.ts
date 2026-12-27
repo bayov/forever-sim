@@ -305,7 +305,7 @@ export const DefaultDebuffs = Debuffs.create({
 // An engineer and an alchemist like the other level 60 presets. Engineering gives the cat the Goblin
 // Sapper Charge, which works in Cat Form; nothing Alchemy makes does, so that one is free to change.
 export const OtherDefaults = {
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	distanceFromTarget: 5,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,

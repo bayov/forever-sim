@@ -321,7 +321,7 @@ export const DefaultDebuffs = Debuffs.create({
 // The distance and the channel clip delay are the ones the DPS Report sims with.
 export const OtherDefaults = {
 	distanceFromTarget: 20,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,
 	race: Race.RaceSkyborneWindshaper,

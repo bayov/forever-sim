@@ -483,7 +483,7 @@ export const DefaultDebuffs = Debuffs.create({
 // 1089.2). Tauren, whose Endurance lost its hit and crit damage, is last everywhere.
 export const OtherDefaults = {
 	distanceFromTarget: 5,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,
 	race: Race.RaceOrc,

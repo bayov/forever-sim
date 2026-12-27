@@ -441,7 +441,7 @@ export const DistanceBeastMastery = 12;
 export const DistanceMarksmanship = 25;
 export const OtherDefaults = {
 	distanceFromTarget: DistanceMarksmanship,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	profession1: Profession.Engineering,
 	profession2: Profession.Alchemy,
 	race: Race.RaceNightElf,

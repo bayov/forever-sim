@@ -491,7 +491,7 @@ export const OtherDefaults = {
 	profession2: Profession.Blacksmithing,
 	race: Race.RaceUndead,
 	distanceFromTarget: 5,
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 };
 
 ///////////////////////////////////////////////////////////////////////////

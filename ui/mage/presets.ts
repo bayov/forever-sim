@@ -459,7 +459,7 @@ export const DistanceFire = 30;
 export const DistanceFrost = 30;
 export const DistanceArcane = 20;
 export const OtherDefaults = {
-	channelClipDelay: 50,
+	channelClipDelay: 115,
 	distanceFromTarget: DistanceFrostfire,
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
