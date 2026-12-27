@@ -59,6 +59,36 @@ func revelationLevelShare(level int32, learnLevel int) float64 {
 	return max(0, min(1, float64(learnLevel+32-int(level))/20))
 }
 
+// revelationNoShare are the spells that keep none of Revelation's chance: Touch of the Grave's procs
+// (1260189, 1260201) and its drain (1260198). Under Forever's Warcraft Logs (user ruling 2026-12-27)
+// 2 of 552 landed non-crit drains gave it (0.36%), where the full chance would give about 50. Before,
+// the drain had no rank, so it kept the full chance. Other spells with no rank keep it, so a high
+// level class spell without one still rolls. The item procs lean the same way (Soul Link 0 of 142,
+// Reeking Miasma 0 of 123, Flametongue 0 of 53, Windfury 0 of 25), which is left open.
+var revelationNoShare = map[int32]bool{1260189: true, 1260198: true, 1260201: true}
+
+// revelationDotOnly are casts that only put up a dot but lack SpellFlagPureDot: Insect Swarm's ranks
+// and Siphon Life's. Like Corruption, Shadow Word: Pain and Bane of Agony (PureDot), they don't spend
+// Revelation (user ruling 2026-12-27, Forever's Warcraft Logs: Siphon Life 0 of 10 casts with it
+// up, Insect Swarm 2 of 16, against Corruption 0 of 51, Shadow Word: Pain 0 of 20, Bane of Agony 1
+// of 25). Before, these two spent it.
+var revelationDotOnly = map[int32]bool{
+	5570: true, 24974: true, 24975: true, 24976: true, 24977: true, // Insect Swarm
+	18265: true, 18879: true, 18880: true, 18881: true, // Siphon Life
+}
+
+// revelationLingers are Fireball's and Pyroblast's ranks: a cast of one spends Revelation at the end
+// of its moment, not at once, so an instant cast in the same ms crits by it too. Under Forever's
+// Warcraft Logs (user ruling 2026-12-27) an instant in the same ms as the hard cast that spent it
+// crit 8 of 8 times after Fireball and 13 of 15 after Pyroblast, but at its normal rate after
+// Scorch (13 of 42), Arcane Blast (5 of 31), Arcane Wrath (3 of 13) and Frostbolt (10 of 18). A game
+// quirk with no rule behind it that we know of.
+var revelationLingers = map[int32]bool{
+	133: true, 143: true, 145: true, 3140: true, 8400: true, 8401: true, 8402: true, // Fireball
+	10148: true, 10149: true, 10150: true, 10151: true, 25306: true,
+	11366: true, 12505: true, 12522: true, 12523: true, 12524: true, 12525: true, 12526: true, 18809: true, // Pyroblast
+}
+
 func init() {
 	core.AddEffectsToTest = false
 
@@ -420,8 +450,21 @@ func init() {
 	//
 	// What spends the charge (EV-0028, EV-0149): the cast of a spell it reaches, as the cast
 	// completes, so every target an area spell hits crits and a spell in flight keeps its crit.
-	// Since the hotfix of 2026-11-25 a channel's first tick spends it and only that tick crits.
-	// Before it, the logs (R-0048) showed every tick of the channel crit.
+	// Under Forever it goes at once (user ruling 2026-12-27, Forever's Warcraft Logs: 3,428 of
+	// 3,553 buffs drop in the ms of the cast that spent them), so an instant in the same ms gets
+	// none of it, except after Fireball or Pyroblast (revelationLingers). Before, every cast spent
+	// it at the end of its moment, so any instant in the same ms crit by it too. A cast that only
+	// puts up a dot doesn't spend it (Corruption 0 of 51, Shadow Word: Pain 0 of 20, Bane of Agony 1
+	// of 25), where one with a direct hit does (Immolate 37 of 37, Moonfire 12 of 12, Flame Shock 6
+	// of 6). Since the hotfix of 2026-11-25 a channel's first tick spends it and only that tick
+	// crits. Before it, the logs (R-0048) showed every tick of the channel crit.
+	//
+	// The crit reaches a cast's direct hits, not the ticks of its dot or of any other dot (user
+	// ruling 2026-12-27, Forever's Warcraft Logs: dot ticks crit 14.73% with it up, 296 of 2,009,
+	// against 14.96% with it down, Fireball's, Pyroblast's, Immolate's, Moonfire's, Insect Swarm's,
+	// Flame Shock's, Shadow Word: Pain's and the warlock dots' alike, and the dot of the cast that
+	// spent it ticks as usual). Before, the +100% sat on the whole spell, so its ticks read it as
+	// well. A channel's ticks are its hits and keep it.
 	core.AddWeaponEffect(RevelationEffectID, func(agent core.Agent, _ proto.ItemSlot) {
 		character := agent.GetCharacter()
 		if character.HasAura("Revelation Weapon") {
@@ -462,6 +505,9 @@ func init() {
 			if fireNova(spell) {
 				return true
 			}
+			if revelationDotOnly[spell.ActionID.SpellID] {
+				return false
+			}
 			if !spell.ProcMask.Matches(core.ProcMaskSpellDamage) || spell.ProcMask.Matches(core.ProcMaskMeleeOrRanged) {
 				return false
 			}
@@ -496,13 +542,17 @@ func init() {
 			return core.Ternary(spell.Rank > 0, spell.RequiredLevel, 0)
 		}
 		roll := func(sim *core.Simulation, spell *core.Spell) bool {
+			if revelationNoShare[spell.ActionID.SpellID] {
+				return false
+			}
 			return sim.Proc(chance*revelationLevelShare(character.Level, learnLevel(spell)), "Revelation")
 		}
 
 		var buff *core.Aura
-		// The buff comes and goes at the end of the moment that gave or spent it, so a wave (the
-		// targets of one area cast, or of one tick of an area channel) is all one: no target of
-		// the wave that gave it crits by it, and every target of the wave that spent it does.
+		// The buff comes at the end of the moment that gave it, so no target of the wave that gave
+		// it (the targets of one area cast, or of one tick of an area channel) crits by it. A
+		// channel's tick or a missile spends it at the end of its moment too, so every target of
+		// that wave crits. A cast spends it as it completes, after all its targets were hit.
 		later := func(sim *core.Simulation, action func(*core.Simulation)) {
 			core.StartDelayedAction(sim, core.DelayedActionOptions{DoAt: sim.CurrentTime, OnAction: action})
 		}
@@ -517,6 +567,12 @@ func init() {
 				buff.Deactivate(sim)
 			})
 		}
+		spendNow := func(sim *core.Simulation, aura *core.Aura) {
+			if spending || aura.StartedAt() == sim.CurrentTime {
+				return
+			}
+			aura.Deactivate(sim)
+		}
 		// The channel the buff reaches that we're in, or nil.
 		channel := func() *core.Dot {
 			if dot := character.ChanneledDot; dot != nil && dot.IsActive() && buffed(dot.Spell) {
@@ -528,29 +584,64 @@ func init() {
 		// its channel ends, so they're noted as they launch.
 		missiles := map[*core.Spell]bool{}
 
+		// The crit a spell gets from it. A channel has it on the whole spell while the buff is up,
+		// so its ticks crit. Any other spell has it only while its effects run (its direct hits,
+		// as Shatter does it in sim/mage/talents.go), so its dot's ticks, which come later, don't
+		// read it. Under Forever a dot ticks live (Dot.liveTick), so one the cast puts up ticks
+		// without it once the buff is gone. Effects are wrapped as the buff first comes, once every
+		// spell is set up, and stay wrapped.
+		bonus := float64(100 * core.SpellCritRatingPerCritChance)
+		wrapped := map[*core.Spell]bool{}
+		wrap := func(spell *core.Spell) {
+			if wrapped[spell] {
+				return
+			}
+			wrapped[spell] = true
+			applyEffects := spell.ApplyEffects
+			spell.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+				if !buff.IsActive() {
+					applyEffects(sim, target, spell)
+					return
+				}
+				spell.BonusCritRating += bonus
+				applyEffects(sim, target, spell)
+				spell.BonusCritRating -= bonus
+			}
+		}
+
 		buff = character.RegisterAura(core.Aura{
 			Label:    "Revelation",
 			ActionID: core.ActionID{SpellID: RevelationEffectID},
 			Duration: time.Second * 15,
 			OnGain: func(aura *core.Aura, sim *core.Simulation) {
 				for _, spell := range character.Spellbook {
-					if buffed(spell) {
-						spell.BonusCritRating += 100 * core.SpellCritRatingPerCritChance
+					if !buffed(spell) {
+						continue
+					}
+					if spell.Flags.Matches(core.SpellFlagChanneled) {
+						spell.BonusCritRating += bonus
+					} else {
+						wrap(spell)
 					}
 				}
 			},
 			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
 				for _, spell := range character.Spellbook {
-					if buffed(spell) {
-						spell.BonusCritRating -= 100 * core.SpellCritRatingPerCritChance
+					if buffed(spell) && spell.Flags.Matches(core.SpellFlagChanneled) {
+						spell.BonusCritRating -= bonus
 					}
 				}
 			},
-			// A cast spends it as it completes, so every target of an area spell crits. A channel
-			// spends it on its first tick instead (below).
+			// A cast spends it as it completes, after every target of an area spell was hit. Under
+			// Forever it goes at once, but Fireball and Pyroblast leave it to the end of the moment
+			// (revelationLingers). A channel spends it on its first tick instead (below).
 			OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
 				if spell.Flags.Matches(core.SpellFlagAPL) && buffed(spell) && !spell.Flags.Matches(core.SpellFlagChanneled) {
-					spend(sim, aura)
+					if character.Env.IsForever() && !revelationLingers[spell.ActionID.SpellID] {
+						spendNow(sim, aura)
+					} else {
+						spend(sim, aura)
+					}
 				}
 			},
 			// Since the hotfix of 2026-11-25 a channel's first tick takes the charge, and only that
