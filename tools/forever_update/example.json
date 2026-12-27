@@ -46,11 +46,41 @@
         }
       ]
     },
-    "Paladin": {
-      "changes": []
+    "Warrior": {
+      "changes": [
+        {
+          "name": "Improved Berserker Rage",
+          "value": "now breaks roots",
+          "kind": "fix",
+          "status": "tracker",
+          "repeat": true
+        }
+      ]
     },
-    "Rogue": {
-      "changes": []
+    "Priest": {
+      "changes": [
+        {
+          "name": "Twin Disciplines",
+          "value": "now raises Mind Flay",
+          "kind": "buff",
+          "status": "tracker",
+          "repeat": true
+        },
+        {
+          "name": "Shadow Word: Death",
+          "value": "Shadowform and Twin Disciplines apply",
+          "kind": "buff",
+          "status": "tracker",
+          "repeat": true
+        },
+        {
+          "name": "Mind Vision",
+          "value": "no longer stops enemy drinking",
+          "kind": "fix",
+          "status": "tracker",
+          "repeat": true
+        }
+      ]
     }
   },
   "items": {
@@ -254,17 +284,6 @@
   },
   "otherNote": "No official balance changes. These fixes are queued for the next beta build (~Oct 15) on the testers' bug tracker, dev-marked fixed. (may repeat yesterday)",
   "other": {
-    "Warrior": {
-      "changes": [
-        {
-          "name": "Improved Berserker Rage",
-          "value": "now breaks roots",
-          "kind": "fix",
-          "status": "tracker",
-          "repeat": true
-        }
-      ]
-    },
     "Hunter": {
       "changes": [
         {
@@ -303,31 +322,6 @@
         {
           "name": "Frost Channeling",
           "value": "lowers threat (was raising it)",
-          "kind": "fix",
-          "status": "tracker",
-          "repeat": true
-        }
-      ]
-    },
-    "Priest": {
-      "changes": [
-        {
-          "name": "Twin Disciplines",
-          "value": "now raises Mind Flay",
-          "kind": "buff",
-          "status": "tracker",
-          "repeat": true
-        },
-        {
-          "name": "Shadow Word: Death",
-          "value": "Shadowform and Twin Disciplines apply",
-          "kind": "buff",
-          "status": "tracker",
-          "repeat": true
-        },
-        {
-          "name": "Mind Vision",
-          "value": "no longer stops enemy drinking",
           "kind": "fix",
           "status": "tracker",
           "repeat": true
@@ -477,7 +471,7 @@
       "hot": true
     },
     {
-      "tag": "Paladin",
+      "tag": "Items",
       "text": "**Icemetal Barbute** is now Str + Int plate at 40, a Ret leveling helm."
     },
     {

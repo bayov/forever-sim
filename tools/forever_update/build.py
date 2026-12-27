@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLTIP_URL = 'https://nether.wowhead.com/forever/tooltip/{kind}/{id}?dataEnv=16&locale=0'
 ICON_URL = 'https://wow.zamimg.com/images/wow/icons/large/{name}.jpg'
-CLASSES = ['Shaman', 'Paladin', 'Rogue', 'Warrior', 'Hunter', 'Mage', 'Priest', 'Warlock', 'Druid']
+CLASSES = ['Shaman', 'Warrior', 'Priest', 'Paladin', 'Rogue', 'Hunter', 'Mage', 'Warlock', 'Druid']
 STATUSES = {'official', 'hotfix', 'blue', 'interview', 'client', 'datamined', 'tracker', 'tooltip', 'unclear'}
 KINDS = {'buff', 'nerf', 'change', 'fix', 'new'}
 PR_STATES = {'open', 'draft', 'none', 'blocked'}

@@ -21,8 +21,8 @@ labels, items Wowhead doesn't have yet). Fix them before publishing. Tooltips an
 | Tab | Shows |
 |---|---|
 | (top) | **What matters today**: the TL;DR, at most 5 points |
-| Today | Big changes, the **Sim changes** checklist (what to change, where, old → new, and its state), then one card each for Shaman, Paladin and Rogue: **class changes only**. Each card links to its items. |
-| Items | Revealed/hidden counters, then every newly revealed or changed item as a game tooltip. You can filter by class (S/P/R by default). |
+| Today | Big changes, the **Sim changes** checklist (what to change, where, old → new, and its state), then one card each for Shaman, Warrior and Priest: **class changes only**. Each card links to its items. |
+| Items | Revealed/hidden counters, then every newly revealed or changed item as a game tooltip. You can filter by class (S/W/P by default). |
 | Sim | PR status and link, the newest build vs the sim's build, PR changes, a per-spec DPS impact chart, "needs your call" items and TASKS.md items |
 | Others | Class changes for the other six classes |
 | News | Everything else, then the sources |
@@ -58,12 +58,12 @@ Keep it short: `tldr` has at most 5 one-line points, every `take` is one line of
 
   "big": [ { "title": "...", "text": "...", "ref": "i:18671", "old": "35", "new": "90", "kind": "buff", "status": "client" } ],
 
-  "classes": {                                // Shaman, Paladin, Rogue: always all three, even if empty
+  "classes": {                                // Shaman, Warrior, Priest: always all three, even if empty
     "Shaman": { "summary": "optional one line", "changes": [ CHANGE, ... ] },
-    "Paladin": { "changes": [] },
-    "Rogue": { "changes": [] }
+    "Warrior": { "changes": [] },
+    "Priest": { "changes": [] }
   },
-  "other": { "Warrior": { "changes": [ CHANGE ] }, ... },    // only classes with changes
+  "other": { "Hunter": { "changes": [ CHANGE ] }, ... },    // only classes with changes
   "otherNote": "optional line above the other classes",
 
   "items": {
@@ -106,7 +106,7 @@ Keep it short: `tldr` has at most 5 one-line points, every `take` is one line of
 
 ```jsonc
 { "id": 18671,                                      // required; the tooltip comes from Wowhead Forever
-  "who": ["Shaman", "Paladin", "Rogue", "Ele Shaman"],   // required; class names, optionally with a spec in front
+  "who": ["Shaman", "Warrior", "Priest", "Ele Shaman"],   // required; class names, optionally with a spec in front
   "kind": "new|buff|nerf|change",                   // default: new, or change when "changed" is set
   "status": "client",                               // default client
   "changed": [["Fire proc", "35", "90"]],          // Classic → Forever differences, shown in the tooltip

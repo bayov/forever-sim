@@ -330,8 +330,8 @@ details.more > div { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-size: 
   // "**bold**" in report text becomes <b>; everything else stays plain text.
   const rich = (s) => String(s ?? '').split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? el('b', { text: p }) : p));
   const icon = (name, cls = 'ico', alt = '') => (name && ICONS[name] ? el('img', { class: cls, src: ICONS[name], alt, loading: 'lazy', decoding: 'async' }) : null);
-  const CLASSES = ['Shaman', 'Paladin', 'Rogue', 'Warrior', 'Hunter', 'Mage', 'Priest', 'Warlock', 'Druid'];
-  const MAIN = ['Shaman', 'Paladin', 'Rogue'];
+  const CLASSES = ['Shaman', 'Warrior', 'Priest', 'Paladin', 'Rogue', 'Hunter', 'Mage', 'Warlock', 'Druid'];
+  const MAIN = ['Shaman', 'Warrior', 'Priest'];
   const cvar = (c) => `var(--${String(c).toLowerCase()}, var(--gold))`;
   const baseClass = (w) => CLASSES.find((c) => String(w).toLowerCase().includes(c.toLowerCase())) || null;
   const classIcon = (c, cls = 'ico') => icon('classicon_' + String(c).toLowerCase(), cls, c);
@@ -501,10 +501,10 @@ details.more > div { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-size: 
 
   // ---------- tabs ----------
   const fresh = (l) => arr(l).filter((c) => !c.repeat).length;
-  const spr = MAIN.reduce((n, c) => n + fresh(R.classes?.[c]?.changes), 0);
+  const mineCls = MAIN.reduce((n, c) => n + fresh(R.classes?.[c]?.changes), 0);
   const otherN = Object.values(R.other || {}).reduce((n, v) => n + fresh(v.changes), 0);
   const TABS = [
-    { id: 'today', label: 'Today', n: arr(R.big).length + spr },
+    { id: 'today', label: 'Today', n: arr(R.big).length + mineCls },
     { id: 'items', label: 'Items', n: items.length },
     { id: 'sim', label: 'Sim', n: arr(R.simTodo).length || arr(R.sim?.changes).length },
     { id: 'classes', label: 'Others', n: otherN },
@@ -515,8 +515,8 @@ details.more > div { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-size: 
   const pr = R.sim?.pr || {};
   const mineN = items.filter((it) => it.who.some((w) => MAIN.includes(baseClass(w)))).length;
   const tiles = arr(R.kpis).length ? R.kpis : [
-    { k: 'Shaman · Paladin · Rogue', v: String(spr), s: 'class changes', tab: 'today' },
-    { k: 'Items revealed', v: String(items.length), s: mineN ? `${mineN} for S/P/R` : 'none for S/P/R', tab: 'items' },
+    { k: 'Shaman · Warrior · Priest', v: String(mineCls), s: 'class changes', tab: 'today' },
+    { k: 'Items revealed', v: String(items.length), s: mineN ? `${mineN} for S/W/P` : 'none for S/W/P', tab: 'items' },
     { k: 'Other classes', v: String(otherN), s: 'changes', tab: 'classes' },
     { k: 'Pull request', v: pr.number ? '#' + pr.number : pr.state === 'blocked' ? 'Blocked' : 'None', s: pr.state ? pr.state : 'no sim change', tab: 'sim' },
   ];
@@ -568,7 +568,7 @@ details.more > div { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-size: 
       }
     }
     { const tc = todoCard('🛠 Sim changes'); if (tc) p.append(tc); }
-    p.append(sec('⚔️ Shaman · Paladin · Rogue'));
+    p.append(sec('⚔️ Shaman · Warrior · Priest'));
     p.append(el('div', { class: 'grid' }, MAIN.map((c) => classCard(c, R.classes?.[c], true))));
     p.append(el('div', { class: 'card' }, el('p', { class: 'note', text: 'Labels — tap any chip, name or icon for details.' }), legend()));
   }
@@ -595,14 +595,14 @@ details.more > div { margin-top: 0.5rem; display: grid; gap: 0.4rem; font-size: 
       it.take ? el('div', { class: 'take' }, rich(it.take)) : null);
   };
   const drawItems = () => {
-    const opts = [['mine', 'Shaman · Paladin · Rogue', null], ['all', 'All', null], ...CLASSES.map((c) => [c, c, classIcon(c)])];
+    const opts = [['mine', 'Shaman · Warrior · Priest', null], ['all', 'All', null], ...CLASSES.map((c) => [c, c, classIcon(c)])];
     const count = (f) => (f === 'all' ? items.length : f === 'mine' ? items.filter((it) => it.who.some((w) => MAIN.includes(baseClass(w)))).length : itemsFor(f).length);
     filterBar.replaceChildren(...opts.filter(([f]) => f === 'all' || f === 'mine' || count(f)).map(([f, label, ic]) =>
       el('button', { class: 'fchip', 'aria-pressed': String(filter === f), onclick: () => setFilter(f) }, ic, label, el('span', { class: 'n', text: String(count(f)) }))));
     const list = items.filter((it) => filter === 'all' || (filter === 'mine' ? it.who.some((w) => MAIN.includes(baseClass(w))) : it.who.some((w) => baseClass(w) === filter)));
     const rank = (it) => Math.min(...it.who.map((w) => { const i = CLASSES.indexOf(baseClass(w)); return i < 0 ? 99 : i; }), 99);
     list.sort((a, b) => (a.repeat ? 1 : 0) - (b.repeat ? 1 : 0) || rank(a) - rank(b));
-    itemGrid.replaceChildren(...(list.length ? list.map(itemCard) : [el('div', { class: 'empty', text: filter === 'mine' ? 'Nothing new for Shaman, Paladin or Rogue.' : 'No items for this filter.' })]));
+    itemGrid.replaceChildren(...(list.length ? list.map(itemCard) : [el('div', { class: 'empty', text: filter === 'mine' ? 'Nothing new for Shaman, Warrior or Priest.' : 'No items for this filter.' })]));
   };
   {
     const p = pages.items, I = R.items || {};
