@@ -813,6 +813,9 @@ Inputs only. The 268 spells `db2diff.py 71542 71619` lists are not audited again
 | SHR-71619-02 | hotfix push 115238 | Scarlet Judge's Mace 284072 | Item rows re-sent; item level and stat shares as our client cache had them | no | no change | the item stays in `leftover_db.json` |
 | SHR-71619-03 | client 71619 | Reliquary of Tyr 286415 | Quality 4 to 3 | no | no change | quest item, not in the database |
 | SHR-71619-04 | client 71619 | ItemEffect 97190 (Magic Candle 1399), 97921 (Sprouted Frond 5205) | Use spells become 1337177 (Fireball rank 1) and 1337178 (Lesser Heal rank 2) | no | no change | neither item is in the database |
+| SHR-71619-05 | client 71619 | Eureka! (Gnome, mage 1259817) SpellEffect misc 14 and misc 0 | Class mask word 1 adds 0x8000: Arcane Wrath (1326079 to 1326082) gets 10% less cost and 10% more direct damage | yes | landed | `sim/core/racials_forever_eureka.go`, now written by `tools/sources/eureka.py 71619+hf` |
+| SHR-71619-06 | client 71619 | Zulian Slice 24251 (Zulian Slicer 19901, ItemEffect 102799) | EffectBonusCoefficient 1 to 0 | yes | landed | `sim/common/item_effects.go` (Forever ruleset casts 24251, no spell power; was 467738 at 0.35) |
+| SHR-71619-07 | client 71619 | Bloodfang 23580, Blessing of Shahram 16599, Lightning Shield 27635, Chain Lightning 15117, Arcane Detonation 23722, Serpent's Hiss 24254, Venomhide Poison 14795 (0.25), Frostbolt 11538 | EffectBonusCoefficient to 0 | minor | no change | Bloodfang and Blessing of Shahram already have none in the sim; the others are not modelled |
 
 ## Per-class ledgers
 
