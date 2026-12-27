@@ -12,12 +12,15 @@ const FireballRanks = 12
 var FireballSpellId = [FireballRanks + 1]int32{0, 133, 143, 145, 3140, 8400, 8401, 8402, 10148, 10149, 10150, 10151, 25306}
 
 // Damage at each rank's cap (or at 60), its growth per level up to there, and the spell power
-// coefficient, from the Forever client (1.60.1.70338, wago.tools SpellEffect and SpellLevels).
-// Forever cut the top ranks hard: rank 12 is 425 to 541 (Classic 596 to 760) with a 60 damage
-// DoT (Classic 76), at the same full coefficient. The low ranks keep close to full coefficients
-// instead of the 1.12 penalty for spells learned below level 20.
-var FireballBaseDamage = [FireballRanks + 1][]float64{{0}, {14.62, 22.98}, {27.08, 39.32}, {44.92, 61.88}, {67.7, 93.5}, {107.11, 144.09}, {137.41, 182.99}, {169.6, 222.8}, {211.83, 275.77}, {270.3, 348.9}, {337.23, 432.37}, {396.57, 505.43}, {424.58, 541.42}}
-var FireballScaling = [FireballRanks + 1]core.RankScaling{{}, {5, 0.2}, {10, 0.3}, {16, 0.6}, {22, 0.9}, {28, 1.4}, {34, 1.8}, {40, 2.3}, {46, 2.2}, {52, 2.4}, {58, 2.7}, {}, {}}
+// coefficient, from the Forever client (1.60.1.70338, wago.tools SpellEffect and SpellLevels; the
+// direct damage from 1.60.1.71542). Forever cut the top ranks: rank 12 is 480 to 612 (Classic 596
+// to 760) with a 60 damage DoT (Classic 76), at the same full coefficient. The low ranks keep close
+// to full coefficients instead of the 1.12 penalty for spells learned below level 20. The Dec 22
+// hotfix (71542) raised every rank's direct damage and most ranks' growth per level, not the DoT:
+// ranks 11 and 12 were 397 to 505 and 425 to 541 (user ruling 2026-12-27, Forever's Warcraft Logs:
+// rank 11 447 -> 504 at 60; rank 12 not measured).
+var FireballBaseDamage = [FireballRanks + 1][]float64{{0}, {16.18, 25.42}, {30.35, 44.05}, {51.15, 70.45}, {76.44, 105.56}, {121.43, 163.37}, {155.25, 206.75}, {191.38, 251.42}, {239.8, 312.2}, {305.39, 394.21}, {381.58, 489.22}, {448.44, 571.56}, {479.96, 612.04}}
+var FireballScaling = [FireballRanks + 1]core.RankScaling{{}, {5, 0.2}, {10, 0.3}, {16, 0.7}, {22, 1}, {28, 1.6}, {34, 2}, {40, 2.6}, {46, 2.5}, {52, 2.7}, {58, 3.1}, {}, {}}
 var FireballDotDamage = [FireballRanks + 1]float64{0, 2, 3, 6, 12, 16, 24, 24, 32, 40, 48, 56, 60}
 var FireballSpellCoeff = [FireballRanks + 1]float64{0, .429, .571, .714, .857, 1, 1, 1, 1, 1, 1, 1, 1}
 var FireballCastTime = [FireballRanks + 1]int32{0, 1500, 2000, 2500, 3000, 3500, 3500, 3500, 3500, 3500, 3500, 3500, 3500}

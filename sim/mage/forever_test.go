@@ -259,8 +259,8 @@ func TestMageArcaneWrath(t *testing.T) {
 		t.Fatalf("%d Arcane Wrath casts, want 1", metrics.Casts)
 	}
 	// No gear: the spell damage is all from the mana, and there are no damage modifiers.
-	low := 405.67 + 0.05*mage.MaxMana()
-	high := 496.33 + 0.05*mage.MaxMana()
+	low := 483.03 + 0.05*mage.MaxMana()
+	high := 590.97 + 0.05*mage.MaxMana()
 	damage := metrics.TotalDamage
 	if metrics.Crits > 0 {
 		damage /= 1.5 + arcaneWrath.CritDamageBonus
@@ -426,6 +426,56 @@ func TestMageRankTuning(t *testing.T) {
 		if math.Abs(low-c.low) > 1e-9 || math.Abs(high-c.high) > 1e-9 {
 			t.Errorf("Frostbolt rank %d at 60: %.2f to %.2f, want %.2f to %.2f", c.rank, low, high, c.low, c.high)
 		}
+	}
+}
+
+// The Dec 22 hotfix (client 1.60.1.71542) direct damage of the Fire and Arcane nukes, every rank
+// with its growth per level (user ruling 2026-12-27, Forever's Warcraft Logs). The base points are
+// the client's, so the middle of each roll at a level is base points plus growth times the levels
+// past the base level, up to the rank's cap.
+func TestMageDec22HotfixDamage(t *testing.T) {
+	check := func(name string, rank int, level int32, scaling core.RankScaling, damage []float64, want float64) {
+		t.Helper()
+		mid := scaling.At(damage[0], level)
+		if len(damage) > 1 {
+			mid = (mid + scaling.At(damage[1], level)) / 2
+		}
+		if math.Abs(mid-want) > 0.01 {
+			t.Errorf("%s rank %d at %d: middle %.2f, want %.2f", name, rank, level, mid, want)
+		}
+	}
+	missile := func(rank int) []float64 { return []float64{ArcaneMissilesBaseTickDamage[rank]} }
+	for _, c := range []struct {
+		name    string
+		rank    int
+		level   int32
+		scaling core.RankScaling
+		damage  []float64
+		want    float64
+	}{
+		{"Arcane Blast", 5, 60, ArcaneBlastScaling[5], ArcaneBlastBaseDamage[5], 269},
+		{"Arcane Blast", 1, 20, ArcaneBlastScaling[1], ArcaneBlastBaseDamage[1], 36},
+		{"Arcane Wrath", 4, 60, ArcaneWrathScaling[4], ArcaneWrathBaseDamage[4], 537},
+		{"Arcane Wrath", 3, 50, ArcaneWrathScaling[3], ArcaneWrathBaseDamage[3], 357 + 2.9*2},
+		{"Arcane Missiles", 7, 60, ArcaneMissilesScaling[7], missile(7), 197},
+		{"Arcane Missiles", 8, 60, ArcaneMissilesScaling[8], missile(8), 236},
+		{"Arcane Missiles", 3, 24, ArcaneMissilesScaling[3], missile(3), 53},
+		{"Fireball", 11, 60, FireballScaling[11], FireballBaseDamage[11], 510},
+		{"Fireball", 12, 60, FireballScaling[12], FireballBaseDamage[12], 546},
+		{"Fireball", 10, 55, FireballScaling[10], FireballBaseDamage[10], 423 + 3.1},
+		{"Fireball", 1, 1, FireballScaling[1], FireballBaseDamage[1], 20},
+		{"Fire Blast", 7, 60, FireBlastScaling[7], FireBlastBaseDamage[7], 493.5},
+		{"Fire Blast", 7, 54, FireBlastScaling[7], FireBlastBaseDamage[7], 477},
+		{"Scorch", 7, 60, ScorchScaling[7], ScorchBaseDamage[7], 199 + 1.9*2},
+		{"Scorch", 7, 58, ScorchScaling[7], ScorchBaseDamage[7], 199},
+		{"Pyroblast", 8, 60, PyroblastScaling[8], PyroblastBaseDamage[8], 647},
+		{"Pyroblast", 7, 54, PyroblastScaling[7], PyroblastBaseDamage[7], 534},
+	} {
+		check(c.name, c.rank, c.level, c.scaling, c.damage, c.want)
+	}
+	// The hotfix left the DoTs alone.
+	if FireballDotDamage[12] != 60 || PyroblastDotDamage[8] != 212 {
+		t.Errorf("Fireball rank 12 DoT %.0f, Pyroblast rank 8 DoT %.0f, want 60 and 212", FireballDotDamage[12], PyroblastDotDamage[8])
 	}
 }
 

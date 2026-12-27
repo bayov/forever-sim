@@ -12,9 +12,12 @@ const PyroblastRanks = 8
 var PyroblastSpellId = [PyroblastRanks + 1]int32{0, 11366, 12505, 12522, 12523, 12524, 12525, 12526, 18809}
 
 // Damage at each rank's cap (or at 60) and its growth per level up to there, from the Forever
-// client (1.60.1.70338). Rank 8 is 520 to 646 plus 212 over 12 sec (Classic 716 to 890 plus 268).
-var PyroblastBaseDamage = [PyroblastRanks + 1][]float64{{0}, {99.73, 132.27}, {124.79, 163.61}, {178.41, 228.79}, {228.19, 290.61}, {288.87, 365.53}, {365.5, 458.5}, {445.69, 557.11}, {519.84, 646.16}}
-var PyroblastScaling = [PyroblastRanks + 1]core.RankScaling{{}, {24, 1.5}, {30, 1.7}, {36, 2.1}, {42, 2.4}, {48, 2.7}, {54, 3}, {60, 3.4}, {}}
+// client (1.60.1.70338; the direct damage from 1.60.1.71542). Rank 8 is 577 to 717 plus 212 over
+// 12 sec (Classic 716 to 890 plus 268). The Dec 22 hotfix (71542) raised every rank's direct
+// damage and growth per level, not the DoT: rank 8 was 520 to 646 (user ruling 2026-12-27,
+// Forever's Warcraft Logs: 584 -> 657.6 at 60).
+var PyroblastBaseDamage = [PyroblastRanks + 1][]float64{{0}, {110.74, 146.86}, {138.81, 181.99}, {197.87, 253.73}, {253.53, 322.87}, {320.47, 405.53}, {405.25, 508.35}, {494.94, 618.66}, {576.9, 717.1}}
+var PyroblastScaling = [PyroblastRanks + 1]core.RankScaling{{}, {24, 1.7}, {30, 1.9}, {36, 2.3}, {42, 2.7}, {48, 3}, {54, 3.3}, {60, 3.8}, {}}
 var PyroblastDotDamage = [PyroblastRanks + 1]float64{0, 44, 56, 76, 100, 124, 152, 184, 212}
 var PyroblastManaCost = [PyroblastRanks + 1]float64{0, 125, 150, 195, 240, 285, 335, 385, 440}
 var PyroblastLevel = [PyroblastRanks + 1]int{0, 20, 24, 30, 36, 42, 48, 54, 60}
