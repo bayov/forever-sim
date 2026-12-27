@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71542", "fetched": "2026-12-21T21:41Z", "source": "client beta 1.60.1.71542 (wago.tools)", "tool": "tools/sources/enchants.py"},
+"meta": {"build": "1.60.1.71619+hf", "fetched": "2026-12-27T14:44Z", "source": "client beta 1.60.1.71619+hf (wago.tools)", "tool": "tools/sources/enchants.py"},
 "enchants": {
 "2152": {"enchant": 15, "item": 2304, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 8, "Stamina": 1}},
 "2165": {"enchant": 8481, "item": 2313, "name": "Stamina +$k2 and Armor +$k1", "stats": {"BonusArmor": 16, "Stamina": 2}},
@@ -200,7 +200,7 @@
 "22750": {"enchant": 2505, "name": "Healing Spells +55", "stats": {"HealingPower": 55, "SpellDamage": 19}},
 "22779": {"enchant": 2523, "name": "+3% Hit", "other": ["spell 22780 aura 54"], "stats": {}},
 "22793": {"enchant": 2523, "item": 18283, "name": "+3% Hit", "other": ["spell 22780 aura 54"], "stats": {}},
-"22840": {"enchant": 2543, "name": "Attack Speed +1%", "other": ["spell 22841 aura 319", "spell 22841 aura 140"], "stats": {}},
+"22840": {"enchant": 2543, "name": "Haste +1%", "other": ["spell 22841 aura 342", "spell 22841 aura 65"], "stats": {}},
 "22844": {"enchant": 2544, "name": "Healing and Spell Damage +8", "stats": {"SpellPower": 8}},
 "22846": {"enchant": 2545, "name": "Dodge +1%", "other": ["spell 22847 aura 49"], "stats": {}},
 "23141": {"enchant": 1900, "name": "Crusader", "other": ["proc spell 20007", "spell 458112 aura 42"], "stats": {}},

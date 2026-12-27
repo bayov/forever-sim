@@ -330,8 +330,9 @@ func (character *Character) BaseEquipStats() stats.Stats {
 
 // The enchants whose attack speed is melee only. Iron Counterweight (effect 34) casts Weapon
 // Counterweight (7217), aura 319 (melee haste) alone. The other two haste enchants haste ranged
-// too: Arcanum of Rapidity (2543) is auras 319 and 140 (ranged haste), Minor Haste (931) aura 342
-// (melee and ranged). assets/db_inputs/forever_enchants.json, client 1.60.1.70938;
+// too: Arcanum of Rapidity (2543) is auras 342 (melee and ranged haste) and 65 (casting) since
+// hotfix push 115234, Minor Haste (931) aura 342.
+// assets/db_inputs/forever_enchants.json, client 1.60.1.71619+hf;
 // TestMeleeOnlyHasteEnchants checks every haste enchant of the database against it.
 var meleeOnlyHasteEnchants = map[int32]bool{34: true}
 
