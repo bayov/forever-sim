@@ -27,6 +27,8 @@ import check_files  # noqa: E402
 # under 1% together on the Hyjal bosses, is spread over these (fill).
 MIN_SHARE = 0.005
 MIN_FIGHTS = 0.1
+# The share of the kills an add tank's ability must be in (add_tank_events): more than one kill in ten.
+ADD_TANK_FIGHTS = 0.2
 # Hitting at least this share of the non-tanks a cast is hitting them all.
 ALL = 0.9
 # An ability whose median first cast comes after the bench's fight is over (Kathris's Shriek, at 274 s in the one
@@ -124,7 +126,12 @@ def event_of(row, fights, fill, kill, schools):
         share = (share or 1) * want / once
         every = 0
     else:
-        lo_e, hi_e = 0.05, 1e6
+        # A ticking event deals most at some rate and less at a faster one, whose casts restart its DoTs before they
+        # tick: bisect on the slow side of that peak (Gharalis's 24-tick Boiling Scream of the 71619 kills went to
+        # the fast side, a cast every 0.05 s that never ticked).
+        grid = [0.05 * 1.05 ** k for k in range(int(math.log(1e6 / 0.05) / math.log(1.05)) + 1)]
+        lo_e = max(grid, key=lambda e: per_target(ev['firstAt'], e, kill, share, ticks, tick_s)) if ticks else 0.05
+        hi_e = 1e6
         for _ in range(100):
             mid = (lo_e * hi_e) ** 0.5
             got = per_target(ev['firstAt'], mid, kill, share, ticks, tick_s) * hit / kill
@@ -159,8 +166,11 @@ def add_tank_events(m, d, kill):
     """The add tanks' damage (wclraid.py add_tank_abilities): the tank of an enemy the logs don't mark a boss, such as
     Sylvestris Dusksong herself, whom some raids give a tank of her own. Events with who Tanks at the rate of the
     logs over all kills' time (most kills had no add tank), for a bench to put on a tank of its own. Each ability with
-    5% or more of it; a hit's unmitigated amount is the file's own event of that spell, or the logs' mean."""
-    rows = m.get('add_tank_abilities') or []
+    5% or more of it, in ADD_TANK_FIGHTS of the kills or more; a hit's unmitigated amount is the
+    file's own event of that spell, or the logs' mean. The kill share keeps out a stray: Gharalis has no adds, and in
+    one of the 10 kills of client 1.60.1.71619 a tank took Kathris's swings and a few Boiling Screams, which gave his
+    file an add tank's melee once a fight."""
+    rows = [r for r in m.get('add_tank_abilities') or [] if r['fights'] >= ADD_TANK_FIGHTS * m['fights']]
     tot = sum(r['raw_dtps'] for r in rows)
     if not tot:
         return None

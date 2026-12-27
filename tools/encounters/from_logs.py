@@ -54,27 +54,34 @@ BOSSES = {
     # logs' rates alone don't give (gharalis.json abilitiesSource). Rotting Spit's hit and DoT take the logs' rates.
     # 'schools' overrides Warcraft Logs' school of a spell with the client's (both scripts read it).
     # 'handoff' is the health share under which a stretch's tank hands him over (tankSwaps.handoffBelow) and 'gap90'
-    # the gaps' 90th percentile with those handoffs on, both fit in the tank bench (warrior Balanced, 100 to 150
-    # fights a setting, 2026-12-14): see handoff_text.
+    # the gaps' 90th percentile, both fit in the tank bench (warrior Balanced, 150 fights a setting, client
+    # 1.60.1.71619): see HANDOFF_TEXT.
     'gharalis': {'ids': {'forever': 3345}, 'length': 'stint', 'weapon': {}, 'swap': True, 'log': [1263733, 1263738],
-                 'handoff': 0.1, 'gap90': 76.0,
+                 'handoff': 0, 'gap90': 40.0,
                  # raid_from_logs.py leaves this off the non-tanks: the tank side has his swings.
                  'raid_skip': {1: 'his melee on players the logs don\'t call tanks (a third tank taking him for a few '
-                                  'swings at a swap, in 3 of the 6 kills of 2026-12-16): his swings are the tank side\'s'}},
+                                  'swings at a swap: 1% of the non-tanks\' damage in the 10 kills of client 1.60.1.71619): his '
+                                  'swings are the tank side\'s'}},
     # Rotting Spit (1263733, 1263738) takes Warcraft Logs' school, Shadow: the 1.60.1.71427 client's SpellMisc
     # SchoolMask is 32 for both (1263733 was 8, Nature, in 71346; 1263738 was already 32), and every kill since
     # 2026-12-12 logs both as Shadow. Until 2026-12-16 'schools' set both to Nature from the tooltip text.
     # Kathris's Shrouding Bolt is set by hand (not in 'log'): 60% of the bolts on his tanks came while he meleed nobody,
     # so its rate is the kill's, not a minute of tanking, and each landed bolt raised the next on that tank by about 10%
     # (kathris.json abilitiesSource).
+    # Shriek 1269546 is set by hand too (not in 'log'): it reached his main tank twice in the 24 kills of 2026-12-13
+    # and never in the 15 since client 1.60.1.71619, which didn't change it, so it keeps the 24 kills' hit and share.
+    # Still 'swap' after client 1.60.1.71619, though one tank held him for the whole kill in 9 of its 12 kills (swaps a
+    # kill 0, 0 and 2 at the 10th, 50th and 90th percentile): tankSwapSeconds is the median hold of the 3 kills that
+    # swapped, and it switches on the benches' kill-long fight of his stretches and gaps, where every stretch goes to
+    # the main tank (mainTankShare 1.0), as in the median kill. Without it the bench's fight is 31 s of tanking with
+    # his once-a-kill casts in each, which put 2.3 times the logs' ability damage on the tank (check_files).
     'kathris': {'ids': {'forever': 3346}, 'length': 'tanking', 'weapon': {}, 'swap': True,
-                'log': [1269546, 1289435, 1269554]},
-    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {}, 'log': [1272982, 1307008, 1272962],
-                 # What the logs' main tanks took from the hand-set events the miner can't see (she isn't marked a boss),
-                 # for check_files.py: landed uses a minute of tanking and the unmitigated hit (dusksong.json abilitiesSource).
-                 'tank_extra': {1272941: (5.88, 2413, 'Shoot: 137 of 151 uses landed in 23.3 minutes of tanking'),
-                                1272771: (0.386, 9303, 'Charged Shot: 9 landed in 23.3 minutes of tanking')},
-                 # raid_from_logs.py leaves these off the non-tanks. Her Shoot and Charged Shot are on the tank by hand.
+                'log': [1289435, 1269554]},
+    # Her own Shoot 1272941 and Charged Shot 1272771 take the logs' rates too: the miner has seen them on her main tanks
+    # since the kills of client 1.60.1.71619 (its boss abilities left them out before, and they were set by hand).
+    'dusksong': {'ids': {'forever': 3340}, 'length': 'tanking', 'weapon': {},
+                 'log': [1272982, 1307008, 1272962, 1272941, 1272771],
+                 # raid_from_logs.py leaves these off the non-tanks.
                  'raid_skip': {
                      1272771: 'it hits her target (in the logs 47 of 81 on a tank and most of the rest on paladins and '
                               'druids, her first target before the Stormwraith comes), so it is a BossTarget event of the tank side',
@@ -85,7 +92,9 @@ BOSSES = {
               # Gravity Well 1294928 is set by hand (not in 'log'): it hit her main tank once in the 6 kills of
               # 2026-12-12 and 13 and never in the 6 after the December 15 hotfix (which didn't change it), so it
               # keeps the first kills' hit and rate (anara.json abilitiesSource).
-              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352]},
+              # Starfall 1294728 reached her main tank in the kills of client 1.60.1.71619 (3 in 6), so it has an event too.
+              'log': [1270650, 1270651, 1271100, 1271047, 1293991, 1271351, 1294848, 1270830, 1271008, 1271352,
+                      1294728]},
     # The Classic bosses the benches used until 2026-12-13 (tools/encounters/classic).
     'magmadar': {'ids': {'sod': 100664, 'anniversary': 50664, 'era': 50664}, 'length': 'fight', 'weapon': {}},
     'golemagg': {'ids': {'sod': 100670, 'anniversary': 50670, 'era': 50670}, 'length': 'fight',
@@ -366,18 +375,20 @@ def fit_gaps(sw):
 
 HANDOFF_TEXT = (
     'handoffBelow is the health share under which the stretch\'s tank hands the boss over at once (the engine\'s '
-    'Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 100 to 150 fights a setting, '
-    '2026-12-14) to the logs\' handoffHealth and stretchSeconds: on Gharalis 0.1, which gives stretches of 4.1, 10.4 '
-    'and 19.2 s, 8.0 a kill, and handoff health of 0.05, 0.47 and 0.86 (the logs: 6.0, 11.3, 23.6 s, 8 a kill, and '
-    '0.24, 0.57, 0.89; the sim\'s tanks run lower, which no threshold moves), with '
-    'the gaps\' 90th percentile raised to 76 s to keep his melee at the logs\' 43% of the kill (handoffs come with no '
-    'gap). A higher threshold ended stretches too early and handed him back and forth. On Kathris and Anara no '
-    'threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill), so they have none; Dusksong\'s tank '
-    'never handed her over.')
+    'Target.tank_swap_handoff_health), fit in the tank bench (warrior Balanced, 150 fights a setting) to the logs\' '
+    'handoffHealth and stretchSeconds. On Gharalis it is 0, none, since client 1.60.1.71619 cut his damage: the '
+    'logs\' tanks give him up at 0.55, 0.86 and 0.98 of their health, and the bench\'s, with no threshold, end '
+    'their stretches at 0.75, 0.91 and 1.00, in stretches of 6.4, 10.0 and 27.3 s, 5 a kill (the logs: 7.0, 10.0 and '
+    '27.2 s, 6 a kill). A threshold under 0.5 never fires (0.5 hands him over 0.07 times a kill), and 0.7, 0.6 times '
+    'a kill, shortens the stretches (5.7, 9.4, 22.9 s) away from the logs. (The 2026-12-14 fit of the kills before '
+    'it was 0.1: its tanks ran low.) The gaps\' 90th percentile is 40 s, set in the bench so he melees the logs\' '
+    '42% of the kill (0.42 in the bench; the logs\' own 43 s gave 0.39, 60.8 s from fit_gaps 0.34). On Kathris and '
+    'Anara no threshold moved the fit (0.1 to 0.3 handed off 0.1 to 0.4 times a kill on the kills of 2026-12-14), so '
+    'they have none; Dusksong\'s tank never handed her over.')
 
 
-# What meleeShare is with a boss's handoffs on (gap90): the share the gaps' 90th was fit to, assumed, not measured.
-HANDOFF_SHARE = 'assumed the logs\' (fit 2026-12-14, warrior Balanced); meleeShare[1] is the model without handoffs'
+# What meleeShare is with gap90: the share the gaps' 90th was fit to in the tank bench, not this model's.
+HANDOFF_SHARE = 'the logs\' 0.42, fit in the tank bench (warrior Balanced, client 1.60.1.71619); meleeShare[1] is this script\'s model'
 
 
 def swap_stats(sw, min_swings=3):
@@ -426,9 +437,15 @@ def swap_stats(sw, min_swings=3):
 
 def melee_from(m, st):
     """The file's minBaseDamage, damageSpread and swingSpeed from the log's normal hits."""
-    # The roll within a kill, around the median over all kills: the spread between raids is
-    # their debuffs, which the bench sets itself.
+    # The roll within a kill, centred on the median over all kills: the spread between raids is
+    # their debuffs, which the bench sets itself. The width is the 5th to 95th percentile of each hit over its own
+    # kill's median, stretched; its centre is the median itself, the hit check_files counts every swing at. Centred
+    # on the stretched percentiles instead, a lopsided spread moved the mean off the logs' hits: the kills of client
+    # 1.60.1.71619 put Anara's hits at about 3,600 and 4,600 in the same kill (0.81 to 1.04 of its median), which
+    # dealt 7% under the logs, and Gharalis's at 0.97 to 1.22, 10% over.
     lo, hi = stretch(m['unmitigated_median'] * m['unmitigated_rel_p05'], m['unmitigated_median'] * m['unmitigated_rel_p95'])
+    half = (hi - lo) / 2
+    lo, hi = m['unmitigated_median'] - half, m['unmitigated_median'] + half
     k = 1 + st['attackPower'] * st['apCoefficient']
     dd = st['damageDone']
     base = (lo / dd - st['flatDamage']) / k
@@ -585,6 +602,8 @@ def main():
             ab_text.append(f'tank swaps every {target["tankSwapSeconds"]} s, the median hold (a tank taking him to the next '
                            f'tank taking him, 10th to 90th percentile {ts["holdSeconds"][0]:.0f} to {ts["holdSeconds"][2]:.0f} s; '
                            f'{ts["swaps"][1]:.0f} swaps a kill, tankSwaps)')
+        else:
+            target.pop('tankSwapSeconds', None)
 
         # The healing on the main tank.
         h = m['file_healing']
@@ -609,7 +628,7 @@ def main():
                  f'a swing every {gap:.2f} s on the tank: Warcraft Logs, {m["fights"]} kills on {site["label"]} '
                  f'({diff}{when}): the median of {m["unmitigated_hits"]} normal hits\' unmitigatedAmount '
                  f'({fmt(m["unmitigated_median"])}), the 5th to 95th percentile of each hit over its own kill\'s median '
-                 f'({m["unmitigated_rel_hits"]} hits) stretched to an even roll, and the swings a second while he was on the main tank. '
+                 f'({m["unmitigated_rel_hits"]} hits) stretched to an even roll centred on that median, and the swings a second while he was on the main tank. '
                  f'Taken back through the debuffs the bench puts on him (attack power {st["baseAttackPower"]:.0f} to '
                  f'{st["attackPower"]:.0f}, {st["flatDamage"]:+.0f} a swing, attack speed {st["attackSpeed"]:.3f}): '
                  f'{fmt(base)} weapon damage, spread {spread:.3f}, a {swing:.2f} s swing. '

@@ -1,6 +1,9 @@
 package tankscore
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -91,18 +94,14 @@ func TestInGapsAndStacks(t *testing.T) {
 // health (the health the logs' healing keeps it at), and Kathris's bolts in a gap go to the tank
 // with fewer of their stacks, so both tanks take them.
 func TestHandoffAndFewestStacks(t *testing.T) {
-	enc, err := LoadEncounter("../encounters/gharalis.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	below := enc.TankSwaps.HandoffBelow
-	if below <= 0 {
-		t.Fatalf("gharalis.json has no handoffBelow")
-	}
+	// Since client 1.60.1.71619 cut his damage, the bench's tank stays as healthy as the logs' with no threshold, so
+	// the file has none (handoffBelow 0) and the rule is tested on a copy with one.
+	const below = 0.8
+	file := withHandoff(t, "../encounters/gharalis.json", below)
 	hand := regexp.MustCompile(`\[Target 1\] Hands off \(.* at ([\d.]+) health\)`)
 	handoffs := 0
 	for seed := int64(1); seed <= 8; seed++ {
-		for _, line := range strings.Split(encounterLog(t, "../encounters/gharalis.json", seed), "\n") {
+		for _, line := range strings.Split(encounterLog(t, file, seed), "\n") {
 			if m := hand.FindStringSubmatch(line); m != nil {
 				handoffs++
 				if share, _ := strconv.ParseFloat(m[1], 64); share > below+0.005 {
@@ -131,4 +130,27 @@ func TestHandoffAndFewestStacks(t *testing.T) {
 	if mt, other := on["#1"], on["#2"]; other == 0 || float64(mt)/float64(mt+other) > 0.65 {
 		t.Errorf("Kathris's bolts: %d on the main tank, %d on the other; the fewest-stacks rule spreads them about evenly", mt, other)
 	}
+}
+
+// withHandoff writes a copy of an encounter file with tankSwaps.handoffBelow set to below.
+func withHandoff(t *testing.T, file string, below float64) string {
+	t.Helper()
+	data, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d map[string]any
+	if err := json.Unmarshal(data, &d); err != nil {
+		t.Fatal(err)
+	}
+	d["tankSwaps"].(map[string]any)["handoffBelow"] = below
+	out, err := json.Marshal(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), filepath.Base(file))
+	if err := os.WriteFile(path, out, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return path
 }

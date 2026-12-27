@@ -5,11 +5,12 @@ Boss fights for the tank bench (`tools/tankbench -encounter`) and the heal bench
 (docs/tank_sim.md, docs/healing_sim.md).
 
 - **The benches' bosses** (`tools/dps_report/tankheal.py` BOSSES, every one scored in both modes) are
-  four Hyjal Summit bosses from WoW Forever's own logs (2026-12-13), the ones that do something special,
+  four Hyjal Summit bosses from WoW Forever's own logs (picked 2026-12-13, mined again from kills of 2026-12-26
+  and 27, after client 1.60.1.71619 cut their damage: docs/tank_sim.md), the ones that do something special,
   picked from the logs (the user: "only include an encounter if it's special. Use logs to choose"):
-  `gharalis.json` (Vicious Bite's 12k hit and stacking bleed, Boiling Scream on everyone, tank swaps),
-  `kathris.json` (Shrouding Bolt's stacking Shadow hits, tank swaps), `dusksong.json` (the longest
-  single-tank fight, Rupture's stacking bleed, spiky random hits on the raid) and `anara.json` (Arcane
+  `gharalis.json` (Vicious Bite's 7k hit and its bleed, Boiling Scream on everyone, tank swaps),
+  `kathris.json` (Shrouding Bolt's growing Shadow hits), `dusksong.json` (the longest
+  tank fight, Rupture's stacking bleed, spiky random hits on the raid) and `anara.json` (Arcane
   and Shadow on the tank, Lunar Cascade on nearly everyone). Left out as plain or overlapping: Bandalar,
   Time-Lost Battalion, Old Gloomlurker, Ancient of Decay, Elder Minderel; Tracker Stillwind and Council
   of Thorns (armor shred, four bosses at once, too few kills); Nythus and The Wild King (no kills yet).
@@ -56,9 +57,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   time between one stretch's end and the next's start (he melees nobody: casting, moving, an intermission), and
   the wait before his first stretch and after his last when over 2 s, with its 90th percentile set so the engine's
   model melees the logs' share of the kill (`gapSecondsLogs` the logs' own percentiles, `meleeShare` the logs' share
-  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set with his handoffs on, `gap90`, which this model
-  doesn't have: his `meleeShare` is the model's without them, and `meleeShareHandoffs` says the share with them is
-  assumed to be the logs', from the bench fit, not measured); `handoffBelow`
+  and the model's, from_logs.py `fit_gaps`; Gharalis's 90th is set in the tank bench, `gap90`, since the engine
+  melees less of his kill than this model at the same gaps: his `meleeShare` is the model's, and `meleeShareHandoffs`
+  says the bench's is the logs'); `handoffBelow`
   the health share under which a stretch's tank hands him over at once (`Target.tank_swap_handoff_health`, fit in the
   tank bench, from_logs.py `HANDOFF_TEXT`);
   `meleeSeconds` his stretches' total a kill (Gharalis melees 90 s of a 210 s kill); `mainTankShare` the main tank's
@@ -74,8 +75,9 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   from `--bleed`), `off` the boss and `offBleeding`. A state the logs held under 60 s is 0 and heals at the clean
   rate. The tank bench's Death column, the report's "dies at real raid healing", heals at these
   (docs/tank_sim.md); healing needed stays on `healing`'s flat stream.
-- **`addTank`** (Dusksong): what the add tanks took (the tank of an enemy the logs don't mark a boss: Sylvestris
-  herself, given a tank of her own in 2 of 6 kills), as events with `who` Tanks at the logs' rate over every kill's
+- **`addTank`** (none since client 1.60.1.71619): what the add tanks took (the tank of an enemy the logs don't mark a
+  boss: Sylvestris herself, given a tank of her own in 2 of 6 kills of 2026-12-12 and 13), its abilities in a fifth
+  of the kills or more, as events with `who` Tanks at the logs' rate over every kill's
   time, `dtps` landed and `dtpsUnmitigated` a second. The proto has no `who` for one tank but the boss's target, so
   they stay out of `encounter.raidDamage`: a bench with a tank for her gives that tank these; the tank bench leaves
   them out.
@@ -84,8 +86,8 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   `raid_skip` leaves out (what the NotTanks events deal), and **`schoolsEachOther`** each school's landed and
   unmitigated damage on each non-tank a second and the share that landed, the logs' mitigation.
 - A tank-side event's **`share`** on BossTarget (a group of one) is the chance a cast reaches the tank: the share of
-  the logs' uses that landed (the engine's events can't be resisted whole, and Shrouding Bolt was in 10 of 28 on the
-  main tanks), times, for an ability under once a fight, how often it came at all.
+  the logs' uses that landed (the engine's events can't be resisted whole, and Shrouding Bolt was in 16 of 68 on the
+  tanks), times, for an ability under once a fight, how often it came at all.
 
 - A boss's abilities on the tank are `raid_damage` events with `who` BossTarget or Tanks. A
   melee one (Mortal Strike, Cleave, Hateful Strike) sets `melee`, so it rolls the tank's
@@ -95,16 +97,17 @@ The fields outside `encounter` that a bench reads (protojson can't hold them in 
   bleed: the logs' bites left it after a hit or a block, never after a dodge, parry or miss; as two
   events with their own timers the bleed came without its bite, and after the avoided 32%). A spell the
   boss casts while meleeing nobody sets `inGaps`, so it lands in a swap fight's gaps on the tank he last
-  meleed, at the kill's rate (Kathris's Shrouding Bolt: 142 of the 236 bolts on his tanks), and one whose
-  hits raise its next on the same player sets `stackMultiplier` and `maxStacks` (the bolt, 0.1 a landed
-  bolt, up to 10).
+  meleed, at the kill's rate (Kathris's Shrouding Bolt: 51 of the 68 bolts on his tanks in the kills since client
+  1.60.1.71619, 142 of 236 before), and one whose hits raise its next on the same player sets `stackMultiplier` and
+  `maxStacks` (the bolt, 0.09 a landed bolt, up to 10: since the patch a stand-in for a growth by the cast, as its
+  debuff falls off before the next bolt on a tank).
 - **Sources, best first** (docs/data_sources.md): WoW Forever's own Warcraft Logs (site `forever`,
   since its raids opened); for a Classic boss, Season of Discovery, then the Anniversary realms
   (Vanilla, then TBC), then Classic Era, then the private server cores (the user, 2026-11-02).
   `tools/warcraftlogs/wclcli.py tank` reads a boss's damage on its main tank and the tank's
   healing from logs.
 - **What the miner can't express** is fixed by hand in the template and said in `notes`: a
-  stacking DoT is one event a stack (Rupture's two), a tank swap is the target's
+  stacking DoT is one event a stack (Rupture's three), a tank swap is the target's
   `tankSwapSeconds` (the heal bench's tank role then has two tanks, and the tank bench trades the boss between the
   tank and a copy of it) with the logs' swaps in `tankSwaps`, and Kathris's Shrouding Bolt (in the gaps, stacking)
   and Gharalis's Vicious Bite (with its bleed) are set by hand.
@@ -121,15 +124,12 @@ here, the Anniversary realms' in `classic/`, the other sites' in `classic/<site>
 
 ```sh
 W="python3 tools/warcraftlogs/wclcli.py"
-$W --site forever raid tools/encounters/logs/forever_hyjal_sample_k.json --difficulty 3 --top 30 \
-    -o tools/encounters/logs/forever_hyjal_raid.json
-# Gharalis and Anara from the kills after the December 15 hotfix (forever_hyjal_sample_dec16_k.json, below).
-$W --site forever raid tools/encounters/logs/forever_hyjal_sample_dec16_k.json --difficulty 3 --top 30 \
-    --encounter 3341 --encounter 3345 -o tools/encounters/logs/forever_hyjal_raid_dec16.json
-python3 tools/encounters/raid_from_logs.py --site forever --boss dusksong --boss kathris \
-    tools/encounters/logs/forever_hyjal_raid.json
-python3 tools/encounters/raid_from_logs.py --site forever --boss gharalis --boss anara \
-    tools/encounters/logs/forever_hyjal_raid_dec16.json
+# All four from the kills after client 1.60.1.71619 (forever_hyjal_sample_dec23_k.json, below). The earlier
+# mines (forever_hyjal_raid.json, forever_hyjal_raid_dec16.json) stay in logs/ for comparison.
+$W --site forever raid tools/encounters/logs/forever_hyjal_sample_dec23_k.json --difficulty 3 --top 30 \
+    -o tools/encounters/logs/forever_hyjal_raid_dec23.json
+python3 tools/encounters/raid_from_logs.py --site forever --boss gharalis --boss kathris --boss dusksong --boss anara \
+    tools/encounters/logs/forever_hyjal_raid_dec23.json
 python3 tools/encounters/raid_from_logs.py --site anniversary tools/encounters/logs/anniversary_*_raid.json
 python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_*_raid.json
 ```
@@ -166,6 +166,26 @@ python3 tools/encounters/raid_from_logs.py --site sod tools/encounters/logs/sod_
   ticks where the next cast restarts it. Later the same day Gharalis's bite leaves its bleed only where it lands (the
   tank side 3,646, -4.3%: the one-stretch fight cuts more of the bleed than the logs' tanking did), and Kathris's
   Shrouding Bolt, at the kill's rate in the gaps too, is left out on both sides (2,246 against 2,170, +3.5%).
+
+  Mined again from the kills after client 1.60.1.71619 (2026-12-27), against those kills:
+
+  | Boss | Non-tank | logs | Tank | logs |
+  |---|---|---|---|---|
+  | Gharalis | 91.2 | 90.8 | 2,504 (-2.1%) | 2,557 |
+  | Kathris | 64.0 | 63.5 | 2,247 (-0.1%) | 2,248 |
+  | Dusksong | 85.5 | 85.3 | 2,291 (-0.2%) | 2,297 |
+  | Anara | 84.5 | 84.4 | 2,019 (-0.6%) | 2,030 |
+
+  The first pass had three tank sides past 5% (Kathris -6.0%, Dusksong -5.4%, Anara -7.3%), and all three were
+  the melee: the new kills' hits spread unevenly around each kill's median (Anara's hits sat at about 3,600 and
+  4,600 in the same kill), so the even roll from_logs.py stretched from each hit over its kill's median (5th to 95th
+  percentile) centred 6 to 8% under the median, and Gharalis's 10% over it. The roll keeps that width now and is
+  centred on the median over all kills, the hit check_files counts each logged swing at, so the bench's melee deals
+  the logs' normal hits a second; the percentiles' centre was the spread's shape, not the hits' level. Two
+  abilities were short too: Gharalis's Boiling Scream hit on the tank had no event (it was left to the raid side,
+  whose events reach only the non-tanks: 45 a second of tanking), and Dusksong's Rupture's two bleed events on 8 s
+  timers restarted before their 4 ticks landed (53 ticks a fight, the logs' 73), which three events every 11.9 s
+  fix.
 - **The mitigation gap.** The logs' non-tanks kept (`schoolsEachOther.landedShare`): Physical 0.69 on Gharalis
   and 0.56 on Dusksong, Nature 0.97, Shadow 0.80 on Kathris and 0.88 on Anara, Arcane 0.98. The heal bench
   (`-role raid`, 2 holy priests and 7 affliction warlocks, which absorb nothing) lands 99.1, 60.9, 74.9 and 94.2 a
@@ -229,18 +249,26 @@ $W --site sod sample -o tools/encounters/logs/sod_mc_sample.json --zone 2012 --r
 # What the bosses did to their main tanks, Normal difficulty only.
 $W --site sod tank tools/encounters/logs/sod_mc_sample.json --difficulty 3 \
     --encounter 100664 --encounter 100670 --encounter 100672 -o tools/encounters/logs/sod_mc.json
-# Gharalis and Anara since the December 15 hotfix (Boiling Scream's ticks 20% less, Lunar Mark's 10%): 6 kills
+# (Before client 1.60.1.71619: Kathris and Dusksong were written from the two mines above, Gharalis and Anara from
+# these.) Gharalis and Anara since the December 15 hotfix (Boiling Scream's ticks 20% less, Lunar Mark's 10%): 6 kills
 # each of 2026-12-16 (from 04:22 UTC; the hotfix's hour isn't given, so none of the 15th), a raid's duplicate uploads
 # dropped, the six earliest raids a boss.
 $W --site forever sample -o tools/encounters/logs/forever_hyjal_sample_dec16.json --zone 3002 --since 2026-12-16 --reports 50
 $W --site forever tank tools/encounters/logs/forever_hyjal_sample_dec16_k.json --difficulty 3 --encounter 3341 \
     --encounter 3345 --swaps 3341 --swaps 3345 --bleed 3345:1263129 -o tools/encounters/logs/forever_hyjal_tank_dec16.json
+# All four since client 1.60.1.71619 (live 2026-12-22; the damage cuts in docs/tank_sim.md): the zone's 40 newest
+# reports from 2026-12-23 (all of 2026-12-26 and 27), a raid's duplicate uploads dropped, 6 raids a boss and 10 for
+# Gharalis (his melee fell) and 15 for Kathris (he melees 30 s a kill): forever_hyjal_sample_dec23_k.json.
+$W --site forever sample -o tools/encounters/logs/forever_hyjal_sample_dec23.json --zone 3002 --since 2026-12-23 \
+    --reports 40 --class Priest
+$W --site forever tank tools/encounters/logs/forever_hyjal_sample_dec23_k.json --difficulty 3 --swaps 3340 \
+    --swaps 3341 --swaps 3345 --swaps 3346 --bleed 3345:1263129 -o tools/encounters/logs/forever_hyjal_tank_dec23.json
 # Into the files (it runs tankbench -boss-stats for the debuffs). Two files with as many kills of a boss stop the run,
-# so each boss is written from its own.
-python3 tools/encounters/from_logs.py --site forever --boss dusksong --boss kathris \
-    tools/encounters/logs/forever_hyjal_tank.json tools/encounters/logs/forever_hyjal_tank_kathris.json
-python3 tools/encounters/from_logs.py --site forever --boss gharalis --boss anara \
-    tools/encounters/logs/forever_hyjal_tank_dec16.json
+# so each boss is written from its own. Then set the hand-set events (Vicious Bite, Boiling Scream on the tanks,
+# Shrouding Bolt, Shriek, Gravity Well) and the tank events with under 8 hits from the raid side (their files'
+# abilitiesSource), and run from_logs.py again so each file's source carries them.
+python3 tools/encounters/from_logs.py --site forever --boss gharalis --boss kathris --boss dusksong --boss anara \
+    tools/encounters/logs/forever_hyjal_tank_dec23.json
 python3 tools/encounters/check_files.py   # after raid_from_logs.py: every file against the logs within 5%
 python3 tools/encounters/from_logs.py --site anniversary tools/encounters/logs/anniversary_*.json
 python3 tools/encounters/from_logs.py --site sod tools/encounters/logs/sod_*.json

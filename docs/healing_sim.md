@@ -488,6 +488,21 @@ and Anara from 6 kills each of 2026-12-16. Their raid sides changed:
 | Gharalis | 134.8 → 115.9 | 5 → 4 | 1.5 → 0.33 | 210 → 178 s |
 | Anara | 102.2 → 79.8 | 5 → 4 | 4.7 → 2.3 | 167 → 139 s |
 
+**Client 1.60.1.71619** (live 2026-12-22; docs/tank_sim.md) cut most of the four bosses' spell damage, and all four
+are mined again from kills of 2026-12-26 and 27 (10, 15, 6 and 6 kills). Their raid sides:
+
+| Boss | Non-tank damage, unmitigated, per second | Raid healers | Deaths of others a kill | Kill |
+|---|---|---|---|---|
+| Gharalis | 115.9 → 91.3 | 4 → 4 | 0.33 → 1.2 | 178 → 170 s |
+| Kathris | 70.9 → 63.5 | 4 → 4 | 2.0 → 1.2 | 261 → 187 s |
+| Dusksong | 109.6 → 90.6 | 5 → 4 | 6.7 → 2.2 | 310 → 197 s |
+| Anara | 79.8 → 84.4 | 4 → 4 | 2.3 → 2.0 | 139 → 131 s |
+
+Anara's raid took a little more a second in these kills despite the cuts (not looked into).
+Kathris's raid side has two new small events (Malady from his Fragmented Souls in 3 of the 15 kills, Aura of Fear),
+both Shadow. raid_from_logs.py's rate solver now bisects on the slow side of a ticking event's peak: Gharalis's
+Scream DoT, 24 ticks an application in these kills, had gone to a cast every 0.05 s that never ticked.
+
 The table above is of the first kills.
 
 ## The score (2026-12-13)
