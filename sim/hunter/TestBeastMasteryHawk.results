@@ -68,7 +68,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.00085
-  weights: 5.85944
+  weights: 5.5028
   weights: 10.27608
   weights: 0
   weights: 0
@@ -155,7 +155,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1201.50417
+  dps: 1201.11967
   tps: 844.43024
   dtps: 1.7965
  }
