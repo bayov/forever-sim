@@ -51,16 +51,22 @@ the subagents that need them: name them in the brief, don't read them yourself.
 
 ## 2. Roles
 
-All work runs as local subagents (Agent tool), one focused job each, with the model named.
-Cloud sessions only for parallel full regenerations (regenerate-dps-report). No standing
-workers, no scheduled check-ins. Briefs: `reference.md` "Briefs".
+Light work runs as local subagents (Agent tool), one focused job each, with the model named:
+status, modelling, review, triage, auditors, report jobs. Heavy sims run in cloud sessions,
+each on a machine of its own (this one has 4 CPUs): the parallel re-sim (regenerate-dps-report),
+the gear re-rank's sims (B6), and any tuning sweep or search expected past about 30 minutes of
+sims. A cloud worker pushes its results to a branch and the main session reads them from git;
+its message back is a convenience (`reference.md` "Cloud workers"). No standing workers.
+Briefs: `reference.md` "Briefs".
 
 | Role | Model | Block |
 |---|---|---|
 | Status readers: web, repo | Sonnet ×2 | B1 |
 | Class worker per class, in a worktree | Opus (model), Sonnet (re-tune) | B3 |
 | Patch-note reviewer | Opus | B3, before any merge of a post reading |
-| Guide reader, gear sim, per class | Sonnet | B6 |
+| Guide reader per class | Sonnet | B6 |
+| Gear sims per class, a cloud session each | Sonnet | B6 |
+| Tuning sweeps past ~30 min of sims, a cloud session | Sonnet | B3, B14 |
 | Auditors (`orchestration/audit/passes/<id>.md`) | the registry's | B5 |
 | Findings triage | Sonnet | B13 |
 | Pre-deploy checker | Sonnet | B11 |

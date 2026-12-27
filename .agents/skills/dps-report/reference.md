@@ -100,13 +100,35 @@ grinds included.
 2. **Guides.** Every guide item (the reader's file) must be in the pool and reach the full
    sims; one missing from the pool is a pool bug to fix or record with its reason.
 3. **Scored shortlist**, then **full sims** decide every pick (screen, paired confirm,
-   whole-set search for set bonuses, enchants after).
+   whole-set search for set bonuses, enchants after). The sims run in one cloud session per
+   class ("Cloud workers"): the guide reader's file is committed to the round's branch first,
+   so the worker reads it from git.
 4. **Lists, gear sets, requests.** The run writes the list and the set (`GEAR_ONLY=1`
    rewrites sets from lists); the report's requests wear the set, the other faction's copy
    for race rows. Re-sim what moved (B7).
 5. **Auditor.** One Sonnet subagent runs `passes/gear.md`, `passes/tank_gear.md` and
    `passes/healer_gear.md` as one pass (picks against the pool at the phase,
    `tools/audit/gear/phase0_check.py`), then fairness if B5 lists it.
+
+## Cloud workers (heavy sims)
+
+For the gear round's sims, a tuning sweep or a search past about 30 minutes of sims, and the
+parallel re-sim (its own steps: regenerate-dps-report "Parallel full regeneration").
+1. Commit and push everything the worker reads; pin that SHA. Pick a run id `<date>-<topic>`.
+2. `create_session` per part: `source_url` the repo, `source_revision` the SHA, model Sonnet
+   (Opus only when the worker must judge a design), a title `<run> <part>`, tags
+   `["dps-report", "<run>"]`. Its prompt says: what to run and with what limits, to run long
+   commands in the background with `timeout: 7200000`, to commit its outputs and a short
+   `RESULT.md` (numbers, commands, failures) to the branch `claude/<run>-<part>` and push only
+   that branch, never master; no publish, deploy or merge; then `send_message` this session
+   (`get_session` gives its id) a five-line summary, and on a failure, push what it has and
+   report the same way.
+3. Results come from git: `git fetch origin 'claude/<run>-*'` and read each `RESULT.md`. A
+   worker's message may not arrive (on 2026-12-20 every worker's message was refused for device
+   trust), and this session can't be woken on a timer. So tell the user what is running and how
+   long it should take; when they next write, or a message arrives, read `get_session`
+   (`status_bucket`) for each worker and fetch its branch. Don't poll.
+4. Merge the branches yourself after review, then `archive_session` each finished worker.
 
 ## Auditors (B5)
 

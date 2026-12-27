@@ -186,8 +186,10 @@ The coordinator (this session):
    anything else, and do not touch master (the worker pushes only its slot `dash-raw/slot/<session>`, a fast-forward
    made with git plumbing). On a failure, report it the same way and stop.
 4. Meanwhile run `pipeline.sh bins` here (publish sims the sample fights with them), then wait for the hand-backs. A
-   hand-back wakes the session; don't poll. Schedule at most one fallback check-in (`send_later`, 90 min or more
-   ahead) that reads `get_session` of each worker before any transcript.
+   hand-back wakes the session; don't poll. A worker's message may not arrive (refused for device trust on
+   2026-12-20), and a session that only trusted devices can use can't be woken by `send_later`: tell the user how
+   long the run takes, and when they next write, read `get_session` of each worker and `parallel.py slots`, which
+   show the finished parts in git.
 5. When every worker has reported success: with `DASH_DIR` set, `python3 tools/dps_report/parallel.py merge <run>`.
    It fetches every planned slot, refuses a slot that holds another run or another commit than the plan's, parts made
    with other sim inputs, other binaries (STAMP.json inputHash and sha256s), another `DASH_SPLITS` or a Healing preset
