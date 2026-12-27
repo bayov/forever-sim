@@ -119,6 +119,11 @@ The end-of-run `timing.py` summary now covers the Tanking and Healing benches an
 `tankheal.py bins` took. `publish` writes every output
 (datasets, Changes data, sample fights, provenance, raw packs, removed presets dropped);
 set `SIM_COMMIT=<rev>` if the sims didn't run at HEAD. `merge.mjs` is for hand repairs only.
+`publish` stops (`publish_guard.py`) when a build outside the ids changed against origin/master,
+before it records anything (hydrate first; `DASH_GUARD_SKIP=<reason>` only for a change meant to
+move other rows, like `build_data.py` or text), and at its end when `stale.mjs` still lists a
+stale build or Tanking or Healing preset (`DASH_ALLOW_STALE=<reason>` only when the user scoped
+the run).
 
 `run` and `resume` also sim the Tanking and Healing modes when nothing DPS is stale or with
 `TANKHEAL=1`; `publish` builds their datasets, and for a mode simmed since its last publish
@@ -143,7 +148,8 @@ Settings come from `orchestration/standards.md`: 20,000+ iterations, the generic
 Every change needs a public line (standards 30). `python3 tools/dps_report/changes.py check`
 lists commits since the live update's start that change build inputs and no line covers.
 Add lines to the live update in `tools/dps_report/changes/updates.json`, or mark a commit
-`internal` with a reason when no player would care. Then `changes.py build`.
+`internal` with a reason when no player would care. Before every commit and deploy:
+`changes.py check --strict && changes.py build` (`--strict` exits 1 while a commit is uncovered).
 
 The lines ship: plain game terms, no commit ids, dates of our work, session or audit names,
 ruling references or file paths. Sources are public links, primary first: Blizzard's posts,
@@ -209,6 +215,8 @@ runs must not overlap: they share the slots, and the merge refuses whatever the 
 - Open `dist/dps_report.html` the same way (it holds the whole page, so a `file://` URL or any
   static server works) and spot-check one page per mode.
 - Page changed: also check `npx vite serve` at `/forever/dps_report/`.
+- Hand the tour and the public-line review to one Sonnet subagent (dps-report `reference.md`,
+  "Pre-deploy checker"), so the screenshots and logs stay out of your context.
 - Run `go run -tags=with_db ./tools/raid_sim_data` and commit `ui/raid_sim/data/` with the
   report. Then `go run -tags=with_db ./tools/compsearch -stale` lists comp searches whose
   builds changed: name them in the reply, re-run only if the user asks.
@@ -219,6 +227,9 @@ Commit `ui/dps_report/data/`, `datasets.json`, `provenance.json`, `tools/dps_rep
 and `tools/dps_report/changes/` together, with any pipeline changes, on a local branch from
 origin/master. If origin/master changed any of them meanwhile, don't hand-merge: take
 master's, `hydrate` again, re-run `stale.mjs`, re-sim what it adds, and `publish` again.
+When a merge of origin/master touches `proto/`, regenerate the protos before you build, test or
+push: `PATH=$PATH:$HOME/go/bin protoc -I=./proto --go_out=./sim/core ./proto/*.proto` and
+`make ui/core/proto/api.ts`.
 Except `tools/dps_report/changes/updates.json`: merge it by hand, keeping both sides' lines,
 and let `publish` regenerate the rest.
 

@@ -1,8 +1,11 @@
 # The audit loop
 
 The DPS report's auditors (results, rotations, gear, consumables, mechanics, fairness,
-and client updates for each new Forever build) run as one scheduled routine. Every run is a **fresh cloud session** that reads everything it needs
-from this directory, so no auditor carries a growing context from pass to pass.
+and client updates for each new Forever build). The loop is **no longer scheduled** (last run
+2026-12-09): the `dps-report` skill runs it on demand at the end of a pass that changed sim
+inputs (its B5), with `gate.py --changes-only` and only the auditors due, never `--force` for
+all. Every pass is a fresh subagent that reads everything it needs from this directory, so no
+auditor carries a growing context from pass to pass.
 
 Why: on 2026-10-17 the seven auditors lived in their own long-running sessions with 150k to 700k
 tokens of context each. Every wake re-read that context, so a quiet "nothing changed" pass cost
@@ -21,7 +24,7 @@ $2 to $6, and the auditors cost about $85 a day while nothing moved (token audit
 | `reports/<id>.md` | The latest pass report per auditor, overwritten each pass. |
 | `ref/<id>/` | Small reference outputs a pass compares against (sim summaries, budget tables). |
 | `log.md` | One line per pass, newest last. |
-| `ROUTINE.md` | The routine's prompt and settings. |
+| `ROUTINE.md` | The retired routine's prompt and settings, for bringing it back. |
 | `tools/audit/` | The scripts: `gate.py` (who is due), `setup.sh`, `build_cli.sh`, `run_reqs.py`, `compare_runs.py`, `commit_state.sh`, and per-auditor helpers in `tools/audit/<id>/`. The client tables and the newest build come from `tools/sources/wago.py`. |
 
 The role briefs (what each auditor is for, at length) stay where they were:
@@ -31,17 +34,19 @@ no longer apply.
 
 ## A run
 
-This is what the routine session does, start to finish. Run every command from the repo root.
+This is what a pass does, start to finish (a dps-report pass runs steps 2 and 4 to 6 with
+`--changes-only`, and its sim passes read the report's fresh outputs instead of step 4's run:
+the skill's `reference.md` "Auditors"). Run every command from the repo root.
 
 1. **Set up.** `git fetch -q origin --prune && git checkout -q -B audit-run origin/master`, then
    `source tools/audit/setup.sh`. Work on that throwaway `audit-run` branch: never on the checkout's own
    `master`, which can be a stale copy that has diverged from `origin/master` (that stopped the first test
    run). Leave any other local branches and commits alone. If the repo isn't checked out, or
    `git push --dry-run origin HEAD:master` is refused, reply in one line saying which and stop.
-2. **Gate.** `git fetch -q origin --prune`, then `python3 tools/audit/gate.py` (a short table) and
-   `python3 tools/audit/gate.py --json > $AUDIT_WORK/gate.json`. It needs no model: due means a
+2. **Gate.** `git fetch -q origin --prune`, then `python3 tools/audit/gate.py --changes-only` (a short table) and
+   `python3 tools/audit/gate.py --changes-only --json > $AUDIT_WORK/gate.json`. It needs no model: due means a
    watched file changed on master since that auditor's last pass, a newer client build appeared on
-   wago.tools, or a periodic check is due (see `auditors.json`).
+   wago.tools, or (without `--changes-only`, for a scheduled loop) a periodic check is due (see `auditors.json`).
 3. **Nothing due.** Run `python3 tools/audit/gate.py --advance`, then
    `tools/audit/commit_state.sh "Audit loop: quiet run"`, and reply with one line:
    `Audit loop <UTC time>: nothing due (master <sha>).` Stop.
@@ -66,7 +71,8 @@ This is what the routine session does, start to finish. Run every command from t
    > Reply in at most 10 lines.
 
    Passes without sims can run side by side in the background. Run sim passes one at a time:
-   they share the CPUs.
+   they share the CPUs. When gear, tank_gear and healer_gear are due together, one subagent runs the
+   three pass docs as one pass.
 6. **Record.** For each pass, append one line to `log.md`:
    `<UTC date time> | <id> | pass <n> | master <sha> | <quiet / N new findings / error: ...> | <one-line summary>`.
    Skipped auditors get no log line. Then `python3 tools/audit/gate.py --advance` (moves the auditors that weren't
@@ -75,7 +81,7 @@ This is what the routine session does, start to finish. Run every command from t
    it is the baseline the next movement check compares against. Then
    `tools/audit/commit_state.sh "Audit loop: <ids> (<N> new findings)" <owned docs of the auditors that ran>`,
    ending the commit message with your session's attribution trailer. Never commit anything else.
-7. **Reply.** Your last message is the phone notification, 2 to 4 lines:
+7. **Reply.** 2 to 4 lines to the session that started the pass:
    - which auditors ran and why, in a few words (and which were skipped because nothing moved);
    - the new findings, one line each with severity, or "no new findings"; a finding marked `needs: user ruling` leads
      with "Needs your call:" so it reaches the user, not just the findings file;
@@ -83,7 +89,7 @@ This is what the routine session does, start to finish. Run every command from t
      `https://github.com/bayov/forever-sim/blob/master/orchestration/audit/findings/<id>.md`.
 
    Don't message other sessions, don't schedule anything, and don't act on findings: fixing them is
-   the orchestrator's job (`.agents/skills/dps-report`, block B13), started by the user.
+   the orchestrator's job (`.agents/skills/dps-report`, block B13).
 
 ## Running a pass by hand
 
@@ -98,8 +104,8 @@ From any session: `source tools/audit/setup.sh`, then follow steps 2 to 6 with
   the two headings. The next run picks it up.
 - **Watched paths:** edit `watch` / `exclude` (git globs). `python3 tools/audit/gate.py` shows the
   effect right away.
-- **Cadence:** the routine runs every 6 hours (`ROUTINE.md`). A quiet run costs well under a dollar:
-  the session reads this file, runs the gate and stops.
+- **Cadence:** none; a dps-report pass runs the gate at its end. `ROUTINE.md` has the settings to
+  schedule it again.
 - **Pausing one auditor:** set `"enabled": false` in `auditors.json`.
 
 ## Keeping passes cheap
@@ -114,5 +120,4 @@ These rules are in `PASS.md` for the passes; they apply to any agent session in 
 - **Message only when it matters.** Findings go to `findings/<id>.md`. Nothing is sent to other
   sessions, and quiet passes write one log line.
 - **Pick the model for the job.** Mechanical passes (results, gear, consumables) run on Sonnet. Passes
-  that judge mechanics or balance (rotations, mechanics, fairness, client updates) run on Opus. Rank tuning is disabled (2026-10-17). The
-  run session itself is Sonnet.
+  that judge mechanics or balance (rotations, mechanics, fairness, client updates) run on Opus.

@@ -2,7 +2,7 @@
 
 These are the actual handoffs used on 2026-10-13 to build and change the dashboard. Reuse them as templates:
 - `$SCR` was the orchestrator's scratchpad, where the pipeline lived then. The pipeline is now in `tools/dps_report/` (see its README). Point new handoffs there, or copy it into a scratch directory.
-- `<DASHBOARD_ARTIFACT_ID>` is the dashboard artifact. Its URL is in `../../state.json`.
+- `<DASHBOARD_ARTIFACT_ID>` is the dashboard artifact. Its URL is in `../../state_history.json`.
 - Replace `<the attribution trailer lines your session prompt specifies>` with the trailer from the running session's prompt.
 
 | Template | Use for |
