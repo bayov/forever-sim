@@ -318,26 +318,20 @@ func imbueStats(env *Environment, imbue proto.WeaponImbue) stats.Stats {
 	return stats.Stats{}
 }
 
-// addForeverWeaponCrit is Forever's Elemental Sharpening Stone, Critical Weapon +2 (22755): its
-// crit reaches only the attacks made with the weapon the stone is on, not ranged attacks or spells
-// (wowsims/forever 90a276c26a, 002fddc3f2). The main hand's goes on the sheet's melee crit and is
-// taken back off the off hand's attacks and the ranged ones; the off hand's goes on its attacks.
-func addForeverWeaponCrit(character *Character, isMh bool, crit float64) {
+// addForeverWeaponCrit is Forever's Elemental Sharpening Stone, Critical Weapon +2 (22755): each
+// stone adds its crit to the attacks of both hands, whichever weapon it is on, so two stones give
+// 4%, and it reaches neither ranged attacks nor spells (user ruling 2026-12-27; Forever's Warcraft
+// Logs, hands told apart by their damage: main-hand-only minus off-hand-only stone crit +0.4 points
+// (95% -2.9 to +3.3) where a stone for its own hand only predicts -5.6; wowsims/forever EV-0310, the
+// sheet's melee crit +2% from an off-hand stone, +4% from two). Before, it reached only the attacks
+// of its own weapon (wowsims/forever 90a276c26a, 002fddc3f2). It goes on the sheet's melee crit and
+// is taken back off the ranged attacks.
+func addForeverWeaponCrit(character *Character, crit float64) {
 	bonus := crit * CritRatingPerCritChance
-	if isMh {
-		character.AddStat(stats.MeleeCrit, bonus)
-		character.OnSpellRegistered(func(spell *Spell) {
-			offHandOnly := spell.ProcMask.Matches(ProcMaskMeleeOH) && !spell.ProcMask.Matches(ProcMaskMeleeMH)
-			ranged := spell.CastType == proto.CastType_CastTypeRanged || spell.ProcMask.Matches(ProcMaskRanged)
-			if offHandOnly || ranged {
-				spell.BonusCritRating -= bonus
-			}
-		})
-		return
-	}
+	character.AddStat(stats.MeleeCrit, bonus)
 	character.OnSpellRegistered(func(spell *Spell) {
-		if spell.ProcMask.Matches(ProcMaskMeleeOH) {
-			spell.BonusCritRating += bonus
+		if spell.CastType == proto.CastType_CastTypeRanged || spell.ProcMask.Matches(ProcMaskRanged) {
+			spell.BonusCritRating -= bonus
 		}
 	})
 }
@@ -369,7 +363,7 @@ func addImbueStats(character *Character, imbue proto.WeaponImbue, isMh bool, sha
 			addImbueWeaponDamage(character, isMh, imbue)
 		case proto.WeaponImbue_ElementalSharpeningStone:
 			if character.Env.IsForever() {
-				addForeverWeaponCrit(character, isMh, 2)
+				addForeverWeaponCrit(character, 2)
 			} else if character.weaponEffectsWork() {
 				character.AddStats(stats.Stats{
 					stats.MeleeCrit: 2 * CritRatingPerCritChance,
@@ -1602,6 +1596,11 @@ const oilOfImmolationRadius = 5
 // 21.9 misses (standard deviation 4.5). Their yellow melee attacks never missed. So the oil rolls
 // the plain spell table, like any other spell. Bosses never resisted part of a tick, but adds did.
 // Crits were 19.6% of the landed ticks, at 1.5x.
+//
+// Under Forever the use restarts the melee swing timer, the main hand a full swing and the off hand
+// half of one (user ruling 2026-12-27; Forever's Warcraft Logs, 13 of 13 uses restarted it;
+// wowsims/forever EV-0334, 2,993 of 3,005). So in melee we use it right after a main-hand swing,
+// when the restart costs the main hand nothing, and not the moment Fire Shield ends.
 func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 	character := agent.GetCharacter()
 	if consumes.MiscConsumes == nil || !consumes.MiscConsumes.OilOfImmolation || character.Level < 31 {
@@ -1630,9 +1629,10 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 		},
 	})
 
+	forever := character.Env.IsForever()
 	oil := character.RegisterSpell(SpellConfig{
 		ActionID: OilOfImmolationActionID,
-		Flags:    SpellFlagNoOnCastComplete,
+		Flags:    SpellFlagNoOnCastComplete | Ternary(forever, SpellFlagResetAttackSwing, 0),
 		ProcMask: ProcMaskEmpty,
 
 		Cast: CastConfig{
@@ -1659,15 +1659,49 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 		},
 	})
 
+	aa := &character.AutoAttacks
 	character.AddMajorCooldown(MajorCooldown{
 		Spell: oil,
 		Type:  CooldownTypeDPS,
-		ShouldActivate: func(_ *Simulation, character *Character) bool {
-			return !oil.AOEDot().IsActive() && character.canUseItemsInForm()
+		ShouldActivate: func(sim *Simulation, character *Character) bool {
+			if oil.AOEDot().IsActive() || !character.canUseItemsInForm() {
+				return false
+			}
+			return !forever || !aa.meleeSwinging() || aa.mh.lastSwingAt == sim.CurrentTime
 		},
-		// Fire Shield ends and forms change only with events.
+		// Fire Shield ends, forms change and the main hand swings only with events.
 		ShouldActivateNeedsEvent: true,
 	})
+
+	if !forever {
+		return
+	}
+	// The rotation may not look at its cooldowns right after a swing, so the swing asks for the
+	// oil itself, once its hit is done. A rotation that casts the oil itself, or no cooldowns,
+	// keeps it.
+	autocasts := false
+	queued := false
+	character.RegisterResetEffect(func(_ *Simulation) {
+		queued = false
+		autocasts = character.Rotation != nil && character.Rotation.autocastsCooldowns()
+	})
+	useAfterSwing := func(sim *Simulation) {
+		queued = false
+		if mcd := character.GetMajorCooldown(OilOfImmolationActionID); mcd != nil && mcd.tryActivateInternal(sim, character) {
+			character.UpdateMajorCooldowns()
+		}
+	}
+	MakePermanent(character.RegisterAura(Aura{
+		Label: "Oil of Immolation After Swing",
+		OnSpellHitDealt: func(_ *Aura, sim *Simulation, spell *Spell, _ *SpellResult) {
+			if !autocasts || queued || !spell.ProcMask.Matches(ProcMaskMeleeMH) || aa.mh.lastSwingAt != sim.CurrentTime ||
+				oil.AOEDot().IsActive() || !oil.IsReady(sim) {
+				return
+			}
+			queued = true
+			StartDelayedAction(sim, DelayedActionOptions{DoAt: sim.CurrentTime, OnAction: useAfterSwing})
+		},
+	}))
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -1764,6 +1798,18 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 
 	cdDuration := time.Minute * 2
 
+	// Under Forever a healing potion restarts the melee swing timer, the main hand a full swing and
+	// the off hand half of one, while a Healthstone keeps it (user ruling 2026-12-27; Forever's
+	// Warcraft Logs, every rank: about 130 of 131 uses restarted it; wowsims/forever EV-0334, Healing
+	// Potion 17534 616 of 618, Major Healthstone 5 of 199). Mana and rage potions keep it too.
+	var resetsSwing SpellFlag
+	if character.Env.IsForever() {
+		switch itemId {
+		case 858, 929, 1710, 3928, 13446:
+			resetsSwing = SpellFlagResetAttackSwing
+		}
+	}
+
 	actionID := ActionID{ItemID: itemId}
 	healthMetrics := character.NewHealthMetrics(actionID)
 
@@ -1775,7 +1821,7 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 		},
 		Spell: character.GetOrRegisterSpell(SpellConfig{
 			ActionID: actionID,
-			Flags:    SpellFlagNoOnCastComplete,
+			Flags:    SpellFlagNoOnCastComplete | resetsSwing,
 			Cast: CastConfig{
 				CD: Cooldown{
 					Timer:    cdTimer,

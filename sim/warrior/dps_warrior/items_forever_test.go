@@ -267,7 +267,8 @@ func TestForeverAnnihilatorArmorShatter(t *testing.T) {
 	}
 }
 
-// Forever's Elemental Sharpening Stone crits only the attacks of the weapon it is on.
+// Forever's Elemental Sharpening Stone crits the attacks of both hands, whichever weapon it is on,
+// and two stones stack (user ruling 2026-12-27; Forever's Warcraft Logs and wowsims/forever EV-0310).
 func TestForeverElementalSharpeningStoneHand(t *testing.T) {
 	stone := proto.WeaponImbue_ElementalSharpeningStone
 	for _, c := range []struct {
@@ -275,9 +276,9 @@ func TestForeverElementalSharpeningStoneHand(t *testing.T) {
 		consumes *proto.Consumes
 		mh, oh   float64
 	}{
-		{"main hand", &proto.Consumes{MainHandImbue: stone}, 2, 0},
-		{"off hand", &proto.Consumes{OffHandImbue: stone}, 0, 2},
-		{"both", &proto.Consumes{MainHandImbue: stone, OffHandImbue: stone}, 2, 2},
+		{"main hand", &proto.Consumes{MainHandImbue: stone}, 2, 2},
+		{"off hand", &proto.Consumes{OffHandImbue: stone}, 2, 2},
+		{"both", &proto.Consumes{MainHandImbue: stone, OffHandImbue: stone}, 4, 4},
 	} {
 		_, plain := newWarriorWithGear(t, proto.Ruleset_RulesetForever, 11902, 2164, &proto.Consumes{}, &proto.Debuffs{})
 		_, war := newWarriorWithGear(t, proto.Ruleset_RulesetForever, 11902, 2164, c.consumes, &proto.Debuffs{})
