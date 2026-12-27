@@ -706,3 +706,59 @@ func TestWarlockLifeTapImprovedOnlyMana(t *testing.T) {
 		t.Errorf("Life Tap gave %.1f mana, want %.1f", got, want*1.2)
 	}
 }
+
+// TestWarlockDemonsFollowOwnerHaste checks that under Forever a demon casts at the warlock's cast
+// speed and swings at its melee speed, as they stand when it comes out and as they change after
+// (user ruling 2026-12-27; Forever's Warcraft Logs: the Imp's Firebolt casts x0.91 under the owner's
+// Berserking, and Minor Haste on the owner speeds the demons' casts and swings by 1%).
+func TestWarlockDemonsFollowOwnerHaste(t *testing.T) {
+	// Major Spellstone hastes the warlock's casts before the pull.
+	sim, lock := newWarlockSim(t, "", &proto.WarlockOptions{Summon: proto.WarlockOptions_Imp, WeaponImbue: proto.WarlockOptions_Spellstone})
+	firebolt := lock.Imp.GetSpell(core.ActionID{SpellID: 11763})
+	base := firebolt.DefaultCast.CastTime
+	ownerSpeed := lock.PseudoStats.CastSpeedMultiplier
+	if ownerSpeed <= 1 {
+		t.Fatalf("the warlock's cast speed is x%.3f with Major Spellstone, want above 1", ownerSpeed)
+	}
+	castTime := func() float64 { return firebolt.CastTime().Seconds() }
+	if got, want := castTime(), base.Seconds()/ownerSpeed; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Firebolt casts in %.4f s at the warlock's x%.3f, want %.4f", got, ownerSpeed, want)
+	}
+	lock.MultiplyCastSpeed(1.1)
+	if got, want := castTime(), base.Seconds()/ownerSpeed/1.1; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Firebolt casts in %.4f s with the warlock's cast speed up 10%%, want %.4f", got, want)
+	}
+	lock.MultiplyCastSpeed(1 / 1.1)
+	if got, want := castTime(), base.Seconds()/ownerSpeed; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Firebolt casts in %.4f s after the 10%% ran out, want %.4f", got, want)
+	}
+
+	// An aura-65 effect larger than the Spellstone's (Berserking's 10%) replaces it in the warlock's
+	// cast speed (AddCastSpeedNotStack), and the Imp follows the owner's total.
+	lock.AddCastSpeedNotStack(1.1)
+	if lock.PseudoStats.CastSpeedMultiplier <= ownerSpeed {
+		t.Fatalf("the warlock's cast speed is x%.4f with a 10%% aura-65 effect, want above x%.4f", lock.PseudoStats.CastSpeedMultiplier, ownerSpeed)
+	}
+	if got, want := castTime(), base.Seconds()/lock.PseudoStats.CastSpeedMultiplier; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Firebolt casts in %.4f s with a 10%% aura-65 effect on the warlock, want %.4f", got, want)
+	}
+	lock.RemoveCastSpeedNotStack(1.1)
+	if got, want := castTime(), base.Seconds()/ownerSpeed; math.Abs(got-want) > 1e-6 {
+		t.Errorf("Firebolt casts in %.4f s after the aura-65 effect ran out, want %.4f", got, want)
+	}
+
+	// The Succubus swings at the warlock's melee speed, and the Imp keeps none of it once dismissed.
+	swing := lock.Succubus.SwingSpeed()
+	lock.Imp.Disable(sim, false)
+	lock.Succubus.Enable(sim, lock.Succubus)
+	if lock.Imp.PseudoStats.CastSpeedMultiplier != 1 {
+		t.Errorf("the dismissed Imp keeps cast speed x%.4f, want x1", lock.Imp.PseudoStats.CastSpeedMultiplier)
+	}
+	lock.MultiplyAttackSpeed(sim, 1.01)
+	if got, want := lock.Succubus.SwingSpeed(), swing*lock.SwingSpeed(); math.Abs(got-want) > 1e-9 {
+		t.Errorf("the Succubus swings at x%.4f with the warlock's melee speed up 1%%, want x%.4f", got, want)
+	}
+	if got, want := lock.Succubus.PseudoStats.CastSpeedMultiplier, lock.PseudoStats.CastSpeedMultiplier; math.Abs(got-want) > 1e-9 {
+		t.Errorf("the Succubus casts at x%.4f, want the warlock's x%.4f", got, want)
+	}
+}

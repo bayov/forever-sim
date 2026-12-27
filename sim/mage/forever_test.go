@@ -270,22 +270,28 @@ func TestMageArcaneWrath(t *testing.T) {
 	}
 }
 
-// Client 1.60.1.71619 added Arcane Wrath to the Gnome's Eureka! (spell 1259817, class mask word 1
-// bit 0x8000 on its cost and direct damage effects): every rank costs 10% less and hits 10% harder.
+// The Gnome's Eureka! takes 10% off Arcane Wrath's cost and adds 10% to its damage: hotfix push
+// 115188 widened Eureka!'s class masks to Arcane Wrath, and client 1.60.1.71619 has them (spell
+// 1259817, word 1 bit 0x8000 on its cost and direct damage effects; wowsims/forever 2d4b96fd2d).
+// Every rank must exist.
 func TestMageEurekaArcaneWrath(t *testing.T) {
 	sim, mage := newMageSim(t, "00000520310001")
 	eureka := mage.GetAura("Eureka!")
-	for rank, spell := range mage.ArcaneWrath {
-		if spell == nil {
-			continue
+	if eureka == nil {
+		t.Fatal("the Gnome mage has no Eureka!")
+	}
+	for rank := 1; rank <= ArcaneWrathRanks; rank++ {
+		arcaneWrath := mage.ArcaneWrath[rank]
+		if arcaneWrath == nil {
+			t.Fatalf("no Arcane Wrath rank %d", rank)
 		}
-		cost, mult := spell.Cost.GetCurrentCost(), spell.DamageMultiplier
+		cost, damage := arcaneWrath.Cost.GetCurrentCost(), arcaneWrath.DamageMultiplier
 		eureka.Activate(sim)
-		if got, want := spell.Cost.GetCurrentCost(), cost*0.9; math.Abs(got-want) > 1e-6 {
-			t.Errorf("Arcane Wrath rank %d costs %.1f under Eureka!, want %.1f", rank, got, want)
+		if got, want := arcaneWrath.Cost.GetCurrentCost(), cost*0.9; math.Abs(got-want) > 1e-6 {
+			t.Errorf("rank %d costs %.1f with Eureka!, want %.1f", rank, got, want)
 		}
-		if got, want := spell.DamageMultiplier, mult*1.1; math.Abs(got-want) > 1e-9 {
-			t.Errorf("Arcane Wrath rank %d does %.4f times the damage under Eureka!, want %.4f", rank, got, want)
+		if got, want := arcaneWrath.DamageMultiplier, damage*1.1; math.Abs(got-want) > 1e-9 {
+			t.Errorf("rank %d does %.4f times the damage with Eureka!, want %.4f", rank, got, want)
 		}
 		eureka.Deactivate(sim)
 	}
