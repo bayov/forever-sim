@@ -170,6 +170,38 @@ def dps_right(dl, is_pick, unit='DPS'):
     return f'<b class="gain bad">−{dl:.1f} {unit}</b>'
 
 
+def dps_text(dl, unit='DPS'):
+    """A DPS delta as plain text, for the dim second line in the Score sort."""
+    if dl < -SAME:
+        return f'+{-dl:.1f} {unit}'
+    if abs(dl) < SAME:
+        return 'Same'
+    return f'\u2212{dl:.1f} {unit}'
+
+
+def per_view(views, f, same=False):
+    """One value per hit view, in .vu / .vo spans the hit toggle shows one at a time. With one view, or
+    when every view gives the same text (same=True), it is the bare value."""
+    texts = [f(v) for v in views]
+    if len(views) == 1 or (same and len(set(texts)) == 1):
+        return texts[0]
+    return ''.join(f'<span class="v{v[0]}">{t}</span>' for v, t in zip(views, texts))
+
+
+def sort_right(views, dls, sc, is_pick, unit='DPS'):
+    """A BiS tab row's right column, once for each sort. The Sim sort (.bys) shows the DPS delta big and
+    the Score under it. The Score sort (.byc) shows the Score big and the DPS delta under it. The page
+    shows the one that matches the Sort toggle (.bw[data-sort])."""
+    def score(v):
+        return f'{sc[v]:.1f}'
+    sc_txt = f'Score {per_view(views, score, same=True)}' if sc else None
+    sim = (per_view(views, lambda v: dps_right(dls[v], is_pick, unit))
+           + f'<span class="sub2 sc">{sc_txt or "no score"}</span>')
+    big = f'<b class="gain{" gold" if is_pick else ""}">{sc_txt or "No score"}</b>'
+    small = '' if is_pick else f'<span class="sub2 sc">{per_view(views, lambda v: dps_text(dls[v], unit), same=True)}</span>'
+    return f'<span class="bys">{sim}</span><span class="byc">{big}{small}</span>'
+
+
 def fmt_hit(h):
     return ('%.1f' % h).rstrip('0').rstrip('.') + '% hit'
 

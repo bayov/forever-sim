@@ -30,6 +30,42 @@ class BisListTest(unittest.TestCase):
         self.assertEqual(bislist.rank_text(3, -5, False, 1000), '#3 · 0.5% over BiS')
 
 
+class SortRightTest(unittest.TestCase):
+    """The row's big number follows the Sort toggle: the DPS delta in Sim, the Score in Score."""
+    V2 = ('under', 'over')
+
+    def test_sim_shows_the_dps_big_and_score_score_big(self):
+        html = bislist.sort_right(('under',), {'under': 13.0}, {'under': 107.14, 'over': 107.14, 'hit': 1.1}, False)
+        sim, score = html.split('<span class="byc">')
+        self.assertIn('<b class="gain bad">\u221213.0 DPS</b>', sim)
+        self.assertIn('<span class="sub2 sc">Score 107.1</span>', sim)
+        self.assertIn('<b class="gain">Score 107.1</b>', score)
+        self.assertIn('<span class="sub2 sc">\u221213.0 DPS</span>', score)
+        # the item's hit is in its tooltip, not on the row
+        self.assertNotIn('hit', html)
+
+    def test_a_pick_is_bis_in_sim_and_its_score_in_score(self):
+        html = bislist.sort_right(('under',), {'under': 0}, {'under': 50.0, 'over': 50.0, 'hit': 0}, True)
+        sim, score = html.split('<span class="byc">')
+        self.assertIn('<b class="gain gold">BiS</b>', sim)
+        self.assertEqual(score, '<b class="gain gold">Score 50.0</b></span>')
+
+    def test_hit_views_split_only_where_they_differ(self):
+        html = bislist.sort_right(self.V2, {'under': 2.0, 'over': -3.0}, {'under': 80.0, 'over': 80.0, 'hit': 1}, False)
+        sim, score = html.split('<span class="byc">')
+        self.assertIn('<span class="vu"><b class="gain bad">\u22122.0 DPS</b></span><span class="vo"><b class="gain good">+3.0 DPS</b></span>', sim)
+        self.assertIn('Score 80.0</span>', sim)
+        self.assertIn('<b class="gain">Score 80.0</b>', score)
+        self.assertIn('<span class="vu">\u22122.0 DPS</span><span class="vo">+3.0 DPS</span>', score)
+        two = bislist.sort_right(self.V2, {'under': 1, 'over': 1}, {'under': 80.0, 'over': 79.0, 'hit': 1}, False)
+        self.assertIn('Score <span class="vu">80.0</span><span class="vo">79.0</span>', two)
+
+    def test_no_score(self):
+        html = bislist.sort_right(('under',), {'under': 0}, None, False)
+        self.assertIn('<span class="sub2 sc">no score</span>', html)
+        self.assertIn('<b class="gain">No score</b><span class="sub2 sc">Same</span>', html)
+
+
 class HitViewTest(unittest.TestCase):
     def test_hit_under_the_cap_is_worth_more_in_the_over_view(self):
         # the set sits at 7%: an item with 1% more hit gains 1% under an 8% cap

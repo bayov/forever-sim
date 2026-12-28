@@ -344,6 +344,8 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 }
 /* Hit ranking and sort toggles (BayovCore's "Hit < 8%" / "Hit 8%+" and Sim / Score) */
 .bw[data-hit="under"] .vo, .bw[data-hit="over"] .vu { display: none; }
+.rt .bys, .rt .byc { display: flex; flex-direction: column; align-items: flex-end; }
+.bw[data-sort="sim"] .byc, .bw[data-sort="score"] .bys { display: none; }
 .ph { flex-wrap: wrap; row-gap: 4px; }
 .ctl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; margin-left: auto; }
 .seg button { white-space: nowrap; }
@@ -491,7 +493,7 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var ctl = seg.dataset.ctl;
-      if (ctl === 'hit') { hitView = b.dataset.v; if (bw) bw.dataset.hit = hitView; } else sortKey = b.dataset.v;
+      if (ctl === 'hit') { hitView = b.dataset.v; if (bw) bw.dataset.hit = hitView; } else { sortKey = b.dataset.v; if (bw) bw.dataset.sort = sortKey; }
       document.querySelectorAll('.pane .vseg[data-ctl="' + ctl + '"] button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); });
       reorder(); hide();
     });

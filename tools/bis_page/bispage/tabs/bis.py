@@ -84,7 +84,8 @@ class Tab:
     def scored_rows(self, slot, lst):
         """A slot's list with BayovCore's two rankings for hit and the stat weight score. Each row carries
         both views (.vu under the cap, .vo over it) and its ranks and scores, so the page's toggles
-        reorder it without a rebuild."""
+        reorder it without a rebuild. Its right column has the DPS delta and the Score, and the one the
+        Sort toggle sorts by is the big number (bislist.sort_right). The item's hit is in its tooltip."""
         R, SC, V = self.R, self.SC, self.views
         pk = bislist.picks_of(slot, lst)
         vw = SC.views(slot, lst, pk)
@@ -97,20 +98,14 @@ class Tab:
             for view in V:
                 self.ranks[self.rank_key(key, view)] = self.scored_block(x, is_pick, sc, vw, i, view, sit) + bislist.src_tip(x)
             rk = ''.join(f'<span class="v{v[0]}">#{vw[v]["rank"][i]}</span>' for v in V)
-            right = ''.join(f'<span class="v{v[0]}">{bislist.dps_right(vw[v]["loss"][i] - vw[v]["ref"], is_pick, R.unit)}</span>' for v in V)
-            if sc:
-                two = len(V) > 1 and abs(sc['under'] - sc['over']) > 0.05
-                scs = ''.join(f'<span class="v{v[0]}">{sc[v]:.1f}</span>' for v in V) if two else f'{sc["under"]:.1f}'
-                hit = ' · ' + bislist.fmt_hit(sc['hit']) if sc['hit'] and SC.hit_views else ''
-                sub = f'<span class="sub2 sc">Score {scs}{hit}</span>'
-            else:
-                sub = '<span class="sub2 sc">no score</span>'
+            dls = {v: vw[v]['loss'][i] - vw[v]['ref'] for v in V}
+            right = bislist.sort_right(V, dls, sc, is_pick, R.unit)
             attrs = ' '.join(f'data-r{v[0]}="{vw[v]["rank"][i]}" data-s{v[0]}="{sc[v]:.2f}"' if sc else f'data-r{v[0]}="{vw[v]["rank"][i]}"' for v in V)
             dim = ' out' if x.get('avail') in ('out', 'skipped') else ''
             rows.append(f'''<div class="br{dim}{" pk" if is_pick else ""}" data-tip="{x["id"]}|{key}" {attrs}>
   <span class="rk">{rk}</span>{R.item_icon(x["id"])}
   <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick, slot, sit)}</div><div class="l2">{R.src_line(x)}</div></div>
-  <div class="rt">{right}{sub}</div>
+  <div class="rt">{right}</div>
 </div>''')
         return ''.join(rows)
 
@@ -224,6 +219,7 @@ class Tab:
             sets_html = ('<script type="application/json" id="bis-sets">' + self.set_data() + '</script>'
                          + '<script>' + asset('bis_sets.js') + '</script>')
         hit = ' data-hit="under"' if self.SC.hit_views else ''
+        hit += ' data-sort="sim"'
         return f'''<section id="bis" role="tabpanel" aria-labelledby="tab-bis">
   <div class="bw"{hit}>
     <div class="bw-bar"><span class="bw-title">BiS · {esc(self.R.rank_label)}</span><span class="bw-status">{self.status()}</span></div>
