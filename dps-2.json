@@ -1,6 +1,6 @@
 {
  "mode": "dps",
- "commit": "f02d917a716cd0489480140fc2effbb3ad99e2f9",
+ "commit": "83822ddfc2deadc1d900aed72e0c2542eb0549c0",
  "splits": 4,
  "ids": [
   "hunter__marksmanship",
@@ -23,13 +23,13 @@
   2,
   5
  ],
- "seconds": 527,
+ "seconds": 512,
  "stamp": {
-  "inputHash": "aeadc6c9275f75ab94739a9b5efa2fbe22893280804d9d3ac30097608ebd0ed5",
+  "inputHash": "eb8e981aa4be3bb320633a7c3382c43f61c91c93714bb525cb0cd61334bd71da",
   "go": "go version go1.27.5 linux/amd64",
   "binaries": {
-   "dashstats": "9305110161e73b1d5d9636901656dc348af6cef7144231ceeea1ba6f6308ace6",
-   "wowsimcli": "8d2522b813ea87bfb1ed5b3743a4d0755480fc5dd07684152b69f9626f613e35"
+   "dashstats": "8c63743636707b498b40fe572f2a5695870891b1dc3911bc9c870efc41335a67",
+   "wowsimcli": "979c00d78ac4e4ebd4963ec9bf353e79247dc44f74f1592e5d8903a6eea4c973"
   }
  }
 }
