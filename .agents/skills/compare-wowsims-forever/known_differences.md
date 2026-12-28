@@ -359,7 +359,16 @@ A gap on one of these is a regression.
   explosives don't. Ours since 2026-12-27 (user ruling, Forever's Warcraft Logs: healing potions about
   130 of 131, the Oil 13 of 13; `restartMeleeSwings` in `sim/core/attack.go`); before, ours kept the
   swing for both. Ours' other Forever instants with `SpellFlagResetAttackSwing` leave the off hand half
-  a swing too (none on a dual wielder). No preset.
+  a swing too (none on a dual wielder). No preset. Since 2026-12-28 (user ruling, Forever's Warcraft
+  Logs), Forever only: Barkskin restarts it too, as in theirs (our logs 47 of 47; `sim/druid/barkskin.go`;
+  the tank bench's bear 753.7 to 748.9 DPS); a completed hard cast that resets the swing leaves the off
+  hand half a swing, as theirs `cast.go:131-132` (our logs' 5 dual-wield Slams all half, their Slam 114
+  to 2; ours gave a full one before); and a restart before the pull delays the first swings (ours skipped
+  it before the auto attacks were on). Before the pull the two still differ a little on the off hand:
+  ours moves each hand's first swing to at least the cast plus a full swing (main hand) or half a swing
+  (off hand), keeping the later of that and the pull's own desync; theirs moves the main hand to the
+  cast plus a full swing and keeps the off hand at its opening half a swing into the pull
+  (`attack.go:1150-1170`). No preset uses a restarting instant before the pull.
 - Windfury Totem ICD 100 ms, extra attacks don't reset the swing.
 - Windfury Totem's +246 attack power reaches the totem's hit alone (Forever's Warcraft Logs: since the Nov
   13-14 hotfixes the sheet attack power never rises with the strike, 2 of about 14,300 events, while the

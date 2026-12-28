@@ -135,11 +135,12 @@ func stepSwingSim(t *testing.T, sim *Simulation, until time.Duration) {
 	}
 }
 
-// Under Forever completing a cast starts a full swing on each hand, at the attack speed the cast
-// completes with, and no swing lands while it is underway (wowsims/forever 4fb2849945,
-// 7146db7c30).
+// Under Forever completing a cast starts a full main-hand swing and half an off-hand one, at the
+// attack speed the cast completes with, and no swing lands while it is underway (wowsims/forever
+// 4fb2849945, 7146db7c30; the off hand's half swing, user ruling 2026-12-28: 5 dual-wield Slams in
+// our logs, EV-0334's Slam 114 against 2).
 func TestForeverCompletedCastResetsSwingTimer(t *testing.T) {
-	t.Run("the next swings land one full swing after the cast", func(t *testing.T) {
+	t.Run("the next swings land a full and half a swing after the cast", func(t *testing.T) {
 		sim, fc := setupSwingResetSim(t, proto.Ruleset_RulesetForever)
 		aa := &fc.AutoAttacks
 		mhPrevious, ohPrevious := aa.mh.lastSwingAt, aa.oh.lastSwingAt
@@ -154,7 +155,7 @@ func TestForeverCompletedCastResetsSwingTimer(t *testing.T) {
 		if expected := castEnd + aa.MainhandSwingSpeed(); aa.MainhandSwingAt() != expected {
 			t.Fatalf("MH swing: expected %v, got %v", expected, aa.MainhandSwingAt())
 		}
-		if expected := castEnd + aa.OffhandSwingSpeed(); aa.OffhandSwingAt() != expected {
+		if expected := castEnd + aa.OffhandSwingSpeed()/2; aa.OffhandSwingAt() != expected {
 			t.Fatalf("OH swing: expected %v, got %v", expected, aa.OffhandSwingAt())
 		}
 	})
@@ -288,7 +289,7 @@ func TestForeverCompletedCastResetsSwingTimer(t *testing.T) {
 		if expected := castEnd + aa.MainhandSwingSpeed(); aa.MainhandSwingAt() != expected {
 			t.Fatalf("MH swing: expected %v, got %v", expected, aa.MainhandSwingAt())
 		}
-		if expected := castEnd + aa.OffhandSwingSpeed(); aa.OffhandSwingAt() != expected {
+		if expected := castEnd + aa.OffhandSwingSpeed()/2; aa.OffhandSwingAt() != expected {
 			t.Fatalf("OH swing: expected the cast to reset it to %v, got %v", expected, aa.OffhandSwingAt())
 		}
 	})

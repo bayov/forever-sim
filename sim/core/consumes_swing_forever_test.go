@@ -126,3 +126,78 @@ func TestForeverOilOfImmolationAfterMainHandSwing(t *testing.T) {
 		}
 	}
 }
+
+// Under Forever a restarting instant used before the pull delays each hand's first swing as it
+// would mid-fight, the main hand a full swing from the use and the off hand half of one, never
+// bringing one forward; a completed hard cast before the pull does the same, and Classic leaves
+// the pull's swings alone (user ruling 2026-12-28; casts flagged to restart with no swing in the
+// 10 sec before swung within 0.6 of a swing about 0.2% of the time).
+func TestForeverPrePullCastRestartsSwingTimer(t *testing.T) {
+	setup := func(ruleset proto.Ruleset) (*Simulation, *FakeSwingCaster) {
+		sim := NewSim(&proto.RaidSimRequest{
+			SimOptions: &proto.SimOptions{RandomSeed: 100, Ruleset: ruleset},
+			Raid: &proto.Raid{
+				Parties: []*proto.Party{{
+					Players: []*proto.Player{{
+						Name:      "Paladin",
+						Class:     proto.Class_ClassPaladin,
+						Level:     60,
+						Consumes:  &proto.Consumes{DefaultPotion: proto.Potions_MajorHealingPotion},
+						Buffs:     &proto.IndividualBuffs{},
+						Spec:      &proto.Player_RetributionPaladin{},
+						Equipment: &proto.EquipmentSpec{},
+						Rotation:  &proto.APLRotation{Type: proto.APLRotation_TypeAPL},
+					}},
+					Buffs: &proto.PartyBuffs{},
+				}},
+			},
+			Encounter: &proto.Encounter{
+				Targets:  []*proto.Target{{Name: "target", Level: 63, MobType: proto.MobType_MobTypeHumanoid}},
+				Duration: 180,
+			},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		fc := sim.Raid.Parties[0].Players[0].(*FakeSwingCaster)
+		return sim, fc
+	}
+
+	for _, ruleset := range []proto.Ruleset{proto.Ruleset_RulesetForever, proto.Ruleset_RulesetClassic} {
+		forever := ruleset == proto.Ruleset_RulesetForever
+		for _, c := range []struct {
+			name string
+			at   time.Duration
+			cast func(sim *Simulation, fc *FakeSwingCaster)
+		}{
+			{"Major Healing Potion", -time.Second, func(sim *Simulation, fc *FakeSwingCaster) {
+				fc.GetSpell(ActionID{ItemID: 13446}).Cast(sim, fc.CurrentTarget)
+			}},
+			{"a completed hard cast", -time.Second, func(sim *Simulation, fc *FakeSwingCaster) {
+				fc.Resetting.Cast(sim, fc.CurrentTarget)
+				fc.Hardcast.OnComplete(sim, fc.CurrentTarget)
+			}},
+			// Long enough before the pull that the restart has run out by then.
+			{"Major Healing Potion 10s out", -10 * time.Second, func(sim *Simulation, fc *FakeSwingCaster) {
+				fc.GetSpell(ActionID{ItemID: 13446}).Cast(sim, fc.CurrentTarget)
+			}},
+		} {
+			sim, fc := setup(ruleset)
+			aa := &fc.AutoAttacks
+			mhPull, ohPull := aa.mh.swingAt, aa.oh.swingAt
+			sim.CurrentTime = c.at
+			c.cast(sim, fc)
+
+			wantMH, wantOH := mhPull, ohPull
+			if forever {
+				wantMH = max(mhPull, c.at+aa.mh.curSwingDuration)
+				wantOH = max(ohPull, c.at+aa.oh.curSwingDuration/2)
+			}
+			if aa.mh.swingAt != wantMH || aa.oh.swingAt != wantOH {
+				t.Errorf("%v %s at %v: MH first at %v and OH at %v, want %v and %v (at the pull %v and %v)",
+					ruleset, c.name, c.at, aa.mh.swingAt, aa.oh.swingAt, wantMH, wantOH, mhPull, ohPull)
+			}
+			if forever && c.at == -time.Second && wantMH == mhPull {
+				t.Errorf("%v %s: expected the restart to delay the first main-hand swing", ruleset, c.name)
+			}
+		}
+	}
+}
