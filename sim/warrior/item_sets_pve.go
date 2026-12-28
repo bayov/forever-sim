@@ -173,7 +173,11 @@ var ItemSetVindicatorsBattlegear = core.NewItemSet(core.ItemSet{
 //                            Phase 4 Item Sets - AQ
 ///////////////////////////////////////////////////////////////////////////
 
-// Forever keeps the layout (client ItemSetSpell for set 511).
+// Forever keeps the layout (client ItemSetSpell for set 511). Checked 2026-12-27 on client
+// 1.60.2.71567: ItemSet 511 still lists the eight pieces (21994 to 22001) and ItemSetSpell rows 1892
+// to 1895 give 18679 at 2, 27419 at 4, 14049 at 6 and 14803 at 8, so the set stays ungated.
+// wowsims/forever has no set 511, as its item database leaves these pieces out (it models only
+// the reissue, set 1778).
 var ItemSetBattlegearOfHeroism = core.NewItemSet(core.ItemSet{
 	ID:   511,
 	Name: "Battlegear of Heroism",

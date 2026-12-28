@@ -5053,7 +5053,9 @@ func init() {
 	//
 	// The buff is aura 290 (crit chance with everything) with one charge. Its proc flags are
 	// every kind of hit we deal except periodic ones, so the first melee, ranged or spell crit of
-	// ours that isn't a tick takes it off. That crit still had the 5%.
+	// ours that isn't a tick takes it off. That crit still had the 5%. A totem's attack (Searing
+	// Totem's bolt) is the totem's hit, not ours, so its crit leaves the charge (user ruling
+	// 2026-12-27, as wowsims/forever has it: the totem's attack carries no proc mask the charge hears).
 	core.NewItemEffect(WeaknessAnalyzer, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
@@ -5064,7 +5066,7 @@ func init() {
 			stats.Stats{stats.MeleeCrit: 5 * core.CritRatingPerCritChance, stats.SpellCrit: 5 * core.SpellCritRatingPerCritChance},
 			time.Second*20, func(aura *core.Aura) {
 				aura.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-					if result.DidCrit() {
+					if result.DidCrit() && !spell.Flags.Matches(core.SpellFlagCastFromTotem) {
 						aura.Deactivate(sim)
 					}
 				}

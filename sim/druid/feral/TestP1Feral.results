@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestP1Feral-Phase1-StatWeights-Default"
  value: {
-  weights: 0.68167
-  weights: 0.84214
+  weights: 0.68258
+  weights: 0.84319
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.28165
-  weights: 1.57472
-  weights: 9.61693
+  weights: 0.28202
+  weights: 1.57679
+  weights: 9.62634
   weights: 0
   weights: 0
   weights: 0
@@ -99,462 +99,462 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-BalanceSynthetic(Phase1)"
  value: {
-  dps: 1003.92183
-  tps: 735.05907
+  dps: 1004.85833
+  tps: 735.72531
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-BalanceSyntheticSpellPowerTrinket(Phase1)-998015"
  value: {
-  dps: 1048.15217
-  tps: 766.59619
+  dps: 1049.15367
+  tps: 767.31012
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-CenarionRaiment"
  value: {
-  dps: 799.61533
-  tps: 587.74932
+  dps: 800.33133
+  tps: 588.25578
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Champion'sRefuge"
  value: {
-  dps: 846.027
-  tps: 622.50904
+  dps: 846.79367
+  tps: 623.05259
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Champion'sSanctuary"
  value: {
-  dps: 923.40283
-  tps: 677.80278
+  dps: 924.2755
+  tps: 678.41998
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Champion'sWildhide"
  value: {
-  dps: 851.30867
-  tps: 626.7267
+  dps: 852.08267
+  tps: 627.27461
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralSynthetic(Phase1)"
  value: {
-  dps: 1059.94217
-  tps: 775.03018
+  dps: 1060.95683
+  tps: 775.75168
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralTankSynthetic(Phase1)"
  value: {
-  dps: 1034.50917
-  tps: 757.00674
+  dps: 1035.4875
+  tps: 757.70071
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralTankSyntheticArmorTrinket(Phase1)-990815"
  value: {
-  dps: 1048.15217
-  tps: 766.59619
+  dps: 1049.15367
+  tps: 767.31012
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralheartRaiment"
  value: {
-  dps: 897.04417
-  tps: 657.4688
+  dps: 897.8885
+  tps: 658.06671
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FeralheartRaiment-1667"
  value: {
-  dps: 906.80433
-  tps: 664.28768
+  dps: 907.65433
+  tps: 664.89227
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FieldMarshal'sRefuge"
  value: {
-  dps: 846.027
-  tps: 622.19409
+  dps: 846.79367
+  tps: 622.73765
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FieldMarshal'sSanctuary"
  value: {
-  dps: 956.21033
-  tps: 701.12505
+  dps: 957.12567
+  tps: 701.77622
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-FieldMarshal'sWildhide"
  value: {
-  dps: 861.57933
-  tps: 633.89962
+  dps: 862.36433
+  tps: 634.45746
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperEclipse"
  value: {
-  dps: 861.1075
-  tps: 633.18442
+  dps: 861.87767
+  tps: 633.73322
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperFerocity"
  value: {
-  dps: 1022.33517
-  tps: 752.20477
+  dps: 1023.3315
+  tps: 752.91066
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperRage"
  value: {
-  dps: 960.29517
-  tps: 704.12884
+  dps: 961.20733
+  tps: 704.77536
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-GrovekeeperRaiment"
  value: {
-  dps: 851.32133
-  tps: 625.22209
+  dps: 852.09533
+  tps: 625.77001
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Haruspex'sGarb"
  value: {
-  dps: 934.64633
-  tps: 684.99097
+  dps: 935.51417
+  tps: 685.60637
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-LieutenantCommander'sRefuge"
  value: {
-  dps: 846.027
-  tps: 622.50904
+  dps: 846.79367
+  tps: 623.05259
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-LieutenantCommander'sSanctuary"
  value: {
-  dps: 923.40283
-  tps: 677.80278
+  dps: 924.2755
+  tps: 678.41998
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-LieutenantCommander'sWildhide"
  value: {
-  dps: 851.30867
-  tps: 626.7267
+  dps: 852.08267
+  tps: 627.27461
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-RestorationDruidSynthetic(Phase1)"
  value: {
-  dps: 995.08417
-  tps: 728.73107
+  dps: 996.01567
+  tps: 729.39281
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-StormrageRaiment"
  value: {
-  dps: 806.53617
-  tps: 591.85154
+  dps: 807.26517
+  tps: 592.36602
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-SymbolsofUnendingLife"
  value: {
-  dps: 932.104
-  tps: 683.66676
+  dps: 933.06117
+  tps: 684.34709
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Warlord'sRefuge"
  value: {
-  dps: 846.027
-  tps: 622.19409
+  dps: 846.79367
+  tps: 622.73765
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Warlord'sSanctuary"
  value: {
-  dps: 956.74667
-  tps: 701.50104
+  dps: 957.662
+  tps: 702.15272
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-AllItems-Warlord'sWildhide"
  value: {
-  dps: 861.57933
-  tps: 633.89962
+  dps: 862.36433
+  tps: 634.45746
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Average-Default"
  value: {
-  dps: 1071.46024
-  tps: 783.01068
+  dps: 1072.48487
+  tps: 783.73837
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 770.83083
-  tps: 567.38221
+  dps: 771.85467
+  tps: 568.11255
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 746.445
-  tps: 550.06956
+  dps: 747.4705
+  tps: 550.7999
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 781.1925
-  tps: 573.38418
+  dps: 782.2325
+  tps: 574.12043
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 552.3195
-  tps: 407.13759
+  dps: 553.04317
+  tps: 407.65295
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 531.57983
-  tps: 392.40338
+  dps: 532.3015
+  tps: 392.91874
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 591.34
-  tps: 439.51496
+  dps: 592.09833
+  tps: 440.05207
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 771.99433
-  tps: 568.20883
+  dps: 773.02083
+  tps: 568.94113
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 747.60883
-  tps: 550.89618
+  dps: 748.63567
+  tps: 551.62848
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 783.15667
-  tps: 574.78015
+  dps: 784.19833
+  tps: 575.51798
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 553.40467
-  tps: 407.90737
+  dps: 554.12933
+  tps: 408.42382
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 532.66433
-  tps: 393.17316
+  dps: 533.38733
+  tps: 393.6896
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 593.09083
-  tps: 440.75715
+  dps: 593.8525
+  tps: 441.29536
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 770.83083
-  tps: 567.38221
+  dps: 771.85467
+  tps: 568.11255
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 746.445
-  tps: 550.06956
+  dps: 747.4705
+  tps: 550.7999
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 781.1925
-  tps: 573.38418
+  dps: 782.2325
+  tps: 574.12043
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 552.3195
-  tps: 407.13759
+  dps: 553.04317
+  tps: 407.65295
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 531.57983
-  tps: 392.40338
+  dps: 532.3015
+  tps: 392.91874
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-NightElf-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 591.34
-  tps: 439.51496
+  dps: 592.09833
+  tps: 440.05207
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 763.50417
-  tps: 562.2028
+  dps: 764.51483
+  tps: 562.92156
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 739.4795
-  tps: 545.14273
+  dps: 740.49083
+  tps: 545.86148
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 765.13917
-  tps: 561.96362
+  dps: 766.1425
+  tps: 562.67848
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 547.1765
-  tps: 403.67945
+  dps: 547.89217
+  tps: 404.18991
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 526.55317
-  tps: 389.03779
+  dps: 527.26867
+  tps: 389.54825
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-NoBleed-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 574.22333
-  tps: 428.86217
+  dps: 574.94333
+  tps: 429.3835
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 764.5405
-  tps: 562.93831
+  dps: 765.55333
+  tps: 563.65893
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 740.51583
-  tps: 545.87823
+  dps: 741.52967
+  tps: 546.59885
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 767.69667
-  tps: 563.7797
+  dps: 768.70167
+  tps: 564.4965
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 548.109
-  tps: 404.34201
+  dps: 548.8265
+  tps: 404.8537
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 527.4875
-  tps: 389.70035
+  dps: 528.20433
+  tps: 390.21203
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 576.62
-  tps: 430.56248
+  dps: 577.3425
+  tps: 431.08562
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 763.50417
-  tps: 562.2028
+  dps: 764.51483
+  tps: 562.92156
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 739.4795
-  tps: 545.14273
+  dps: 740.49083
+  tps: 545.86148
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 765.13917
-  tps: 561.96362
+  dps: 766.1425
+  tps: 562.67848
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 547.1765
-  tps: 403.67945
+  dps: 547.89217
+  tps: 404.18991
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 526.55317
-  tps: 389.03779
+  dps: 527.26867
+  tps: 389.54825
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-Settings-Tauren-level60_phase1_synthetic-Flower-Aoe-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 574.22333
-  tps: 428.86217
+  dps: 574.94333
+  tps: 429.3835
  }
 }
 dps_results: {
  key: "TestP1Feral-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 553.12767
-  tps: 396.71815
+  dps: 554.23283
+  tps: 397.50258
  }
 }

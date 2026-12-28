@@ -50,9 +50,16 @@ type Pet struct {
 
 	// The pet swings at its owner's melee speed on top of its own while it is out (the hunter's pet
 	// under Forever): what changes the owner's melee or attack speed changes the pet's, its ranged
-	// speed does not. Set before the pet is first enabled.
+	// speed does not. The warlock's melee demons too. Set before the pet is first enabled.
 	FollowsOwnerMeleeSpeed bool
 	inheritedMeleeSpeed    float64
+
+	// The pet casts at its owner's cast speed on top of its own while it is out (the warlock's demons
+	// under Forever): the owner's cast speed as it stands when the pet comes out, and each change to
+	// it after (MultiplyCastSpeed, which AddCastSpeedNotStack's aura-65 changes go through too). Set
+	// before the pet is first enabled.
+	FollowsOwnerCastSpeed bool
+	inheritedCastSpeed    float64
 
 	// The pet swings at its owner's ranged speed while it is out, without what the owner's attack
 	// speed effects add (the Summon Hawk hawks). Set at construction.
@@ -178,6 +185,11 @@ func (pet *Pet) Enable(sim *Simulation, petAgent PetAgent) {
 	if pet.FollowsOwnerMeleeSpeed {
 		pet.enableDynamicMeleeSpeed(sim)
 	}
+	if pet.FollowsOwnerCastSpeed {
+		pet.inheritedCastSpeed = 1
+		pet.dynamicCastSpeedInheritance(pet.Owner.PseudoStats.CastSpeedMultiplier)
+		pet.Owner.DynamicCastSpeedPets = append(pet.Owner.DynamicCastSpeedPets, pet)
+	}
 
 	// Call onEnable callbacks before enabling auto swing
 	// to not have to reorder PAs multiple times
@@ -253,6 +265,12 @@ func (pet *Pet) enableDynamicMeleeSpeed(sim *Simulation) {
 	pet.Owner.DynamicMeleeSpeedPets = append(pet.Owner.DynamicMeleeSpeedPets, pet)
 }
 
+// Multiplies the pet's cast speed by a change in its owner's cast speed.
+func (pet *Pet) dynamicCastSpeedInheritance(amount float64) {
+	pet.inheritedCastSpeed *= amount
+	pet.MultiplyCastSpeed(amount)
+}
+
 // Multiplies the pet's melee speed by a change in its owner's ranged speed.
 func (pet *Pet) dynamicRangedSpeedInheritance(sim *Simulation, amount float64) {
 	pet.inheritedRangedSpeed *= amount
@@ -289,6 +307,13 @@ func (pet *Pet) Disable(sim *Simulation) {
 	pet.AutoAttacks.CancelAutoSwing(sim)
 	pet.focusBar.disable(sim)
 	pet.enabled = false
+
+	if pet.FollowsOwnerCastSpeed {
+		if idx := slices.Index(pet.Owner.DynamicCastSpeedPets, pet); idx != -1 {
+			pet.Owner.DynamicCastSpeedPets = removeBySwappingToBack(pet.Owner.DynamicCastSpeedPets, idx)
+		}
+		pet.dynamicCastSpeedInheritance(1 / pet.inheritedCastSpeed)
+	}
 
 	if pet.FollowsOwnerRangedSpeed {
 		if idx := slices.Index(pet.Owner.DynamicRangedSpeedPets, pet); idx != -1 {

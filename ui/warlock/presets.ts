@@ -496,6 +496,10 @@ export const OtherDefaults = {
 	distanceFromTarget: 30,
 	profession1: Profession.Engineering,
 	profession2: Profession.Tailoring,
+	// The gap from a channel's end to the next cast. The client queues a spell behind a hard cast but not behind a
+	// channel, so even the top players wait: Warcraft Logs, 34 top-ranked Affliction warlocks after a full Wrack,
+	// median 128 ms [105, 150], while the same players chain hard casts at 0 ms. 115 ms is the user's ruling of
+	// 2026-12-27, as for Shadow; it was 50. wowsims/forever draws 100-250 ms (EV-0255).
 	channelClipDelay: 115,
 	race: Race.RaceOrc,
 };

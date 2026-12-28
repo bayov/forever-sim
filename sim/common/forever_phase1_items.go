@@ -76,6 +76,7 @@ const (
 	AmalgamationSplitter        = 280207
 	BurizaDoKyanon              = 278957
 	FeatherstormLongbow         = 278219
+	EventideBlade               = 278221
 )
 
 // registerIfKnown runs register only when the item database has the item. A Phase 1 item whose
@@ -159,6 +160,10 @@ func init() {
 		// From its Wowhead Forever tooltip (dataEnv 16, 2026-12-18).
 		{WebwovenSash, beast, 28},
 		{FootpadsOfFinalJudgment, humanoid, 30},
+		// Eventide Blade (Anara Chillwind, Hyjal Summit): "up to 26" against Undead on its
+		// foreverchanges.pro tooltip (build 1.60.1.71542), beside its 98 spell power. The sim left
+		// it out until 2026-12-27 (user ruling 2026-12-27, from the 2026-12-26 comparison).
+		{EventideBlade, undead, 26},
 	} {
 		registerIfKnown(e.id, func() { core.NewMobTypeSpellPowerEffect(e.id, e.types, e.sp) })
 	}

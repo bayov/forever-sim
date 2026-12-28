@@ -666,7 +666,9 @@ func TestForeverWarriorProtectionValues(t *testing.T) {
 // TestForeverWarriorTwoHandedSpecialization checks that under Forever Two-Handed Weapon
 // Specialization raises all Physical damage with a two-hander and nothing else (client 70425, spell
 // 12163), but not Rend's ticks (user ruling 2026-12-26, Forever's Warcraft Logs: 849 rank 7 ticks
-// of 29 two-handed Arms warriors at 3/3 read 1.0007 of the tick without it).
+// of 29 two-handed Arms warriors at 3/3 read 1.0007 of the tick without it) nor Thunder Clap (user
+// ruling 2026-12-27: 24 non-crit hits of 5 players read 0.998), while Execute, Hamstring and
+// Overpower keep it (Execute 1.06, Hamstring 47 against 45).
 func TestForeverWarriorTwoHandedSpecialization(t *testing.T) {
 	// 2/4/6% (development notes post 9, 2026-11-02; was 1/2/3%).
 	_, war := newForeverWarriorArmed(t, "0000000003", 991016, 0)
@@ -679,6 +681,14 @@ func TestForeverWarriorTwoHandedSpecialization(t *testing.T) {
 	physical := war.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical]
 	if got := war.Rend.DamageMultiplier * physical; math.Abs(got-1) > 1e-9 {
 		t.Errorf("Rend's ticks get %.3f from the talent, want none", got)
+	}
+	if got := war.ThunderClap.DamageMultiplier * physical; math.Abs(got-1) > 1e-9 {
+		t.Errorf("Thunder Clap gets %.3f from the talent, want none", got)
+	}
+	for _, spell := range []*warrior.WarriorSpell{war.Execute, war.Hamstring, war.Overpower} {
+		if got := spell.DamageMultiplier * physical; math.Abs(got-1.06) > 1e-9 {
+			t.Errorf("%v gets %.3f from the talent, want 1.06", spell.ActionID, got)
+		}
 	}
 }
 

@@ -357,10 +357,15 @@ func (spell *Spell) makeCastFunc(config CastConfig) CastSuccessFunc {
 		}
 
 		// Non melee casts. Under Forever a cast with a cast time resets the swing when it
-		// completes instead (Hardcast.ResetsSwing); instants and channels keep this.
+		// completes instead (Hardcast.ResetsSwing); instants and channels keep this, and an
+		// instant leaves the off hand half a swing (restartMeleeSwings, EV-0334).
 		if spell.Flags.Matches(SpellFlagResetAttackSwing) && spell.Unit.AutoAttacks.enabled && !(sim.IsForever() && spell.CurCast.CastTime > 0) {
-			restartMeleeAt := sim.CurrentTime + spell.CurCast.CastTime
-			spell.Unit.AutoAttacks.StopMeleeUntil(sim, restartMeleeAt, false)
+			if sim.IsForever() && spell.CurCast.CastTime == 0 && !spell.Flags.Matches(SpellFlagChanneled) {
+				spell.Unit.AutoAttacks.restartMeleeSwings(sim)
+			} else {
+				restartMeleeAt := sim.CurrentTime + spell.CurCast.CastTime
+				spell.Unit.AutoAttacks.StopMeleeUntil(sim, restartMeleeAt, false)
+			}
 		}
 
 		// Hardcasts
@@ -481,6 +486,12 @@ func (spell *Spell) makeCastFuncSimple() CastSuccessFunc {
 			spell.Unit.Log(sim, "Casting %s (Cost = %0.03f, Cast Time = %s, Effective Time = %s)",
 				spell.ActionID, 0.0, "0s", "0s")
 			spell.Unit.Log(sim, "Completed cast %s", spell.ActionID)
+		}
+
+		// An instant with no cast config (Oil of Immolation, the healing potions) restarts the swing
+		// as makeCastFunc's instants do.
+		if spell.Flags.Matches(SpellFlagResetAttackSwing) && sim.IsForever() && spell.Unit.AutoAttacks.enabled {
+			spell.Unit.AutoAttacks.restartMeleeSwings(sim)
 		}
 
 		spell.applyEffects(sim, target)

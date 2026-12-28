@@ -38,6 +38,15 @@ func (warrior *Warrior) registerThunderClapSpell() {
 		return aura
 	})
 
+	damageMultiplier := core.TernaryFloat64(has5pcConq, 1.5, 1)
+	// Under Forever Thunder Clap skips Two-Handed Weapon Specialization, which the Physical school
+	// multiplier carries, as Rend's ticks do (user ruling 2026-12-27; Forever's Warcraft Logs: 24
+	// non-crit hits of 5 two-handed warriors at 3/3 read 0.998 of the formula without the talent,
+	// while Execute reads 1.06 and Hamstring 47 against 45, so those keep it).
+	if warrior.Env.IsForever() && warrior.twoHandSpecPhysical > 0 {
+		damageMultiplier /= warrior.twoHandSpecPhysical
+	}
+
 	results := make([]*core.SpellResult, min(4, warrior.Env.GetNumTargets()))
 
 	warrior.ThunderClap = warrior.RegisterSpell(stanceMask, core.SpellConfig{
@@ -64,7 +73,7 @@ func (warrior *Warrior) registerThunderClapSpell() {
 
 		CritDamageBonus: warrior.impale(),
 
-		DamageMultiplier: core.TernaryFloat64(has5pcConq, 1.5, 1),
+		DamageMultiplier: damageMultiplier,
 		// EV-0048: under Forever its threat is 1 x its damage with no flat bonus (0.9965 to 0.9994 at 1
 		// to 4 targets). Classic keeps 2.5.
 		ThreatMultiplier: core.TernaryFloat64(warrior.Env.IsForever(), 1, 2.5),
