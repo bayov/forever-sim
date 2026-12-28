@@ -14,7 +14,7 @@ import time
 TOOL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOL)
 
-from bispage import core, page  # noqa: E402
+from bispage import core, gamegear, page  # noqa: E402
 
 
 def main():
@@ -32,6 +32,10 @@ def main():
     ap.add_argument('--live-files', help="the live artifact's file list (JSON list or one path a line), "
                                          'for the manifest of files to remove')
     ap.add_argument('--jobs', type=int, help='parallel sims (default all cores)')
+    ap.add_argument('--gear-from-game', nargs='?', const=gamegear.DEFAULT_GAME, metavar='DIR',
+                    help="read the user's newest worn gear, bags and bank from BayovCore's SavedVariables in the "
+                         f'game folder (read-only, default {gamegear.DEFAULT_GAME}) instead of the committed export. '
+                         'The swap sims rerun on the new gear')
     a = ap.parse_args()
 
     spec = core.load_spec(a.spec)
@@ -40,6 +44,8 @@ def main():
         refresh = [f[:-3] for f in os.listdir(os.path.join(TOOL, 'bispage', 'steps')) if f.endswith('.py') and f != '__init__.py']
     t0 = time.time()
     ctx = core.Ctx(spec, a.cache, wow=a.wow, offline=a.offline, refresh=refresh, reuse=a.reuse, jobs=a.jobs)
+    if a.gear_from_game:
+        gamegear.apply(ctx, gamegear.load(ctx, a.gear_from_game))
     tabs = page.build_tabs(ctx, only=set(a.tabs.split(',')) if a.tabs else None)
     html, tips = page.assemble(ctx, tabs)
     live = None

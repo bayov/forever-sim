@@ -2,14 +2,20 @@
 character sheet, and per slot the list ranked by the sim, with BayovCore's stat weight score and its two hit
 views (under and over the hit cap), the slot's enchants, Situational BiS items and the near BiS sets.
 
-Reads the list, its sets and effects files (ctx), the character sheet step (steps/struct.py) and the stat
-weights (score.py). Config: the spec's "bis" object (see specs/enhancement_shaman.json).
+Like BayovCore, it also compares each row with the user's own gear (mygear.py): Worn, Bags and Bank badges,
+a "Wearing:" line per worn item, the gain over what is worn, notes under each paper doll slot and the
+gear's status line. The "My gear | BiS" toggle in the window bar switches the rows' numbers, the doll's notes
+and the status between that and the BiS pick. My gear is the default, as in game.
+
+Reads the list, its sets and effects files (ctx), the character sheet step (steps/struct.py), the stat
+weights (score.py), and for the user's gear the player export and the bulk step's swap sims (Plan's).
+Config: the spec's "bis" object (see specs/enhancement_shaman.json).
 """
 import json
 import os
 
-from bispage import bislist, score, sitbis
-from bispage.bislist import esc
+from bispage import bislist, mygear, score, sitbis
+from bispage.bislist import esc, per_view
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
 
@@ -30,6 +36,9 @@ class Tab:
         self.views = self.SC.views_list
         self.ranks = {}
         self.cells = {c['cell']: c for c in bislist.doll_cells(self.lst)}
+        self.G = mygear.MyGear(ctx, self.SC, ctx.step('bulk')) if ctx.spec.get('player') and ctx.spec.get('plan') else None
+        self.vws = {}
+        self.mine = {}
 
     # ------------------------------------------------------------ tooltip rank blocks
     def scored_block(self, x, is_pick, sc, vw, i, view, sit=None):
@@ -76,6 +85,21 @@ class Tab:
         st = f'<div class="tt-sit">{sitbis.tip_html(sit)}</div>' if sit else ''
         return '<div class="tt-rk"><table>' + ''.join(rows) + '</table>' + st + '</div>'
 
+    def mine_tip(self, g):
+        """BayovCore's first tooltip line (Worn, In your bags, In your bank) and the gain over what we
+        wear, by score and by the swap sim in our gear."""
+        if not g:
+            return ''
+        out = ''
+        if g['have']:
+            out += f'<div class="tt-have {"good" if g["have"] == "worn" else "hv"}">{mygear.HAVE_WORDS[g["have"]]}</div>'
+        if g['have'] != 'worn' and (g['gain'] is not None or g['sim'] is not None):
+            bits = ([f'Score {mygear.delta_text(g["gain"])}'] if g['gain'] is not None else []) + (
+                [f'Sim {bislist.dps_text(-g["sim"], self.R.unit)}'] if g['sim'] is not None else ['not simmed'])
+            out += (f'<div class="tt-rk"><table><tr><td class="q">Over {esc(self.G.worn_name(g["vs"]))}</td>'
+                    f'<th>{" · ".join(bits)}</th></tr></table></div>')
+        return out
+
     def rank_key(self, key, view):
         """Rank keys carry the hit view ("p:head:1:under") when the spec has the hit toggle."""
         return f'{key}:{view}' if self.SC.hit_views else key
@@ -89,6 +113,7 @@ class Tab:
         R, SC, V = self.R, self.SC, self.views
         pk = bislist.picks_of(slot, lst)
         vw = SC.views(slot, lst, pk)
+        self.vws[slot] = vw
         rows = []
         for i, x in enumerate(lst):
             is_pick = x in pk
@@ -102,9 +127,22 @@ class Tab:
             right = bislist.sort_right(V, dls, sc, is_pick, R.unit)
             attrs = ' '.join(f'data-r{v[0]}="{vw[v]["rank"][i]}" data-s{v[0]}="{sc[v]:.2f}"' if sc else f'data-r{v[0]}="{vw[v]["rank"][i]}"' for v in V)
             dim = ' out' if x.get('avail') in ('out', 'skipped') else ''
+            g = self.G.entry(slot, x) if self.G else None
+            self.mine[(slot, x['id'])] = g
+            if g:
+                for view in V:
+                    k = self.rank_key(key, view)
+                    self.ranks[k] = self.mine_tip(g) + self.ranks[k]
+                if g['gain'] is not None and g['have'] != 'worn':
+                    attrs += f' data-g="{g["gain"]:.3f}"'
+                right = (f'<span class="bb">{right}</span><span class="bm">'
+                         f'{mine_right(g, sc, V, R.unit)}</span>')
+            icon = R.item_icon(x["id"])
+            if g and g['have']:
+                icon = icon.replace('class="bi"', f'class="bi {"worn" if g["have"] == "worn" else "hv"}"', 1)
             rows.append(f'''<div class="br{dim}{" pk" if is_pick else ""}" data-tip="{x["id"]}|{key}" {attrs}>
-  <span class="rk">{rk}</span>{R.item_icon(x["id"])}
-  <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick, slot, sit)}</div><div class="l2">{R.src_line(x)}</div></div>
+  <span class="rk">{rk}</span>{icon}
+  <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick, slot, sit)}{have_chip(g)}</div><div class="l2">{R.src_line(x)}</div></div>
   <div class="rt">{right}</div>
 </div>''')
         return ''.join(rows)
@@ -122,8 +160,28 @@ class Tab:
                 '<button type="button" data-v="score" title="Sorted by stat weights. Misses set bonuses and weapon speed.">Score</button></div>')
         return out
 
+    def wearing_lines(self, slot, lst):
+        """BayovCore's wearingLines: "Wearing: <item> · #17 · 2.0% behind" for each worn item of the slot,
+        "not listed" for one the list doesn't have, and "Nothing worn"."""
+        if not self.G:
+            return []
+        vw, pk, out = self.vws[slot], bislist.picks_of(slot, lst), []
+        idx = {x['id']: i for i, x in enumerate(lst)}
+        for iid in self.G.worn_ids(slot):
+            i = idx.get(iid)
+            if i is None:
+                where = 'not listed'
+            else:
+                where = per_view(self.views, lambda v: esc(bislist.rank_text(
+                    vw[v]['rank'][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.dps)), same=True)
+                if lst[i] in pk:
+                    where = f'<span class="gold">{where}</span>'
+            out.append(f'<div class="pn">Wearing: <span class="q{self.R.q(iid)}">{esc(self.G.worn_name(iid))}</span> · {where}</div>')
+        return out or ['<div class="pn">Nothing worn</div>']
+
     def pane(self, slot, lst):
         R = self.R
+        rows = self.scored_rows(slot, lst)
         pk = bislist.picks_of(slot, lst)
         by_id = {c['id']: c for c in self.cells.values() if c.get('id')}
         notes = []
@@ -135,17 +193,53 @@ class Tab:
         if sits:
             notes.append(f'<div class="pn"><span class="sitc">{sitbis.TAG}:</span> ' + ' · '.join(
                 f'<span class="q{R.q(x["id"])}">{esc(x["name"])}</span> {sitbis.conds_text(c)}' for x, c in sits) + '</div>')
+        notes += self.wearing_lines(slot, lst)
         el = self.lst['enchants'].get(slot)
         seg = ('<div class="seg" role="group" aria-label="List"><button type="button" class="on" data-view="items">Items</button>'
                '<button type="button" data-view="ench">Enchants</button></div>' if el else '')
         return f'''<div class="pane" data-slot="{slot}" hidden>
   <div class="ph"><h3>{self.cfg["slot_names"].get(slot, slot)}</h3><div class="ctl">{self.segs()}{seg}</div></div>
   {''.join(notes)}
-  <div class="blist" data-view="items">{self.scored_rows(slot, lst)}</div>
+  <div class="blist" data-view="items">{rows}</div>
   {f'<div class="blist" data-view="ench" hidden>{R.ench_rows(slot, el)}</div>' if el else ''}
 </div>'''
 
     # ------------------------------------------------------------ paper doll
+    def cell_notes(self, slot):
+        """BayovCore's cellNotes for a slot's doll cells, one per pick: a tick and "Worn" when we wear
+        the pick, "Equip #N" for the best upgrade in our bags or bank, or else where the item we wear
+        ranks ("#17", "Not listed", "Empty") and the best gain we could still get."""
+        lst = self.lst['slots'].get(slot) or []
+        pk = bislist.picks_of(slot, lst)
+        worn = self.G.worn_ids(slot)
+        pick_ids = {p['id'] for p in pk}
+        others = [i for i in worn if i not in pick_ids]
+        rank = self.vws[slot]['under']['rank']
+        idx = {x['id']: i for i, x in enumerate(lst)}
+        gains = [(self.mine.get((slot, x['id'])) or {}, i) for i, x in enumerate(lst)]
+        own = [(g, i) for g, i in gains if g.get('have') in ('bags', 'bank', 'owned') and (g.get('gain') or 0) >= mygear.MIN_GAIN
+               and lst[i].get('avail') not in ('out', 'skipped')]
+        own.sort(key=lambda t: -t[0]['gain'])
+        equip = own[0] if own else None
+        best = sorted((g['gain'] for g, i in gains if not g.get('have') and (g.get('gain') or 0) >= mygear.MIN_GAIN
+                       and lst[i].get('avail') not in ('out', 'skipped')), reverse=True)
+        notes, oi = [], 0
+        for p in pk:
+            if p['id'] in worn:
+                notes.append(('worn', '<span class="good">\u2713 Worn</span>'))
+            elif equip:
+                notes.append(('', f'<span class="hv">Equip #{rank[equip[1]]}</span>'))
+                equip = None
+            else:
+                iid = others[oi] if oi < len(others) else None
+                i = idx.get(iid)
+                where = ('Empty' if not iid else 'Not listed' if i is None else 'BiS' if lst[i] in pk or lst[i].get('bis')
+                         else f'#{rank[i]}')
+                g = best[oi] if oi < len(best) else None
+                oi += 1
+                notes.append(('', where + (f' · <span class="good">{mygear.percent_text(g)}</span>' if g else '')))
+        return notes
+
     def cell(self, name):
         R = self.R
         c = self.cells[name]
@@ -156,7 +250,15 @@ class Tab:
                     f'<span class="cn dim">{label}</span><span class="cnote dim">{esc(note)}</span></span></button>')
         en = c.get('enchantName')
         note = esc(en.replace('Enchant ', '')) if en else '<span class="dim">No enchant</span>'
-        return (f'<button type="button" class="cell" data-slot="{c["slot"]}" data-tip="{c["id"]}"><span class="frame">{R.item_icon(c["id"], 34)}</span>'
+        frame = ''
+        if self.G:
+            k = 1 if name in ('finger2', 'trinket2') else 0
+            notes = self.cell_notes(c['slot'])
+            if k < len(notes):
+                note = f'<span class="bm">{notes[k][1]}</span><span class="bb">{note}</span>'
+            have = self.G.have.get(c['id'])
+            frame = ' worn' if have == 'worn' else ' hv' if have else ''
+        return (f'<button type="button" class="cell" data-slot="{c["slot"]}" data-tip="{c["id"]}"><span class="frame{frame}">{R.item_icon(c["id"], 34)}</span>'
                 f'<span class="ct"><span class="cn q{R.q(c["id"])}">{esc(c["name"])}</span><span class="cnote">{note}</span></span></button>')
 
     def sheet(self):
@@ -198,6 +300,45 @@ class Tab:
             bits.insert(0, f'{self.set_hit:.1f}% hit')
         if ctx.sets:
             bits.append(f'{len(ctx.sets["sets"])} BiS sets within {ctx.sets.get("threshold_pct", 0.5):g}%')
+        out = ' · '.join(b for b in bits if b)
+        if not self.G:
+            return out
+        return f'<span class="bb">{out}</span><span class="bm" data-tip="b:gear" tabindex="0">{self.mine_status()}</span>'
+
+    def mine_status(self):
+        """BayovCore's status line for our gear: "7.0% hit · 9/14 slots · +18.4% to gain · 2 to equip",
+        and the date of the gear export."""
+        G, lst = self.G, self.lst['slots']
+        done = total = equip = 0
+        pieces, worn_sc = [], {}
+        for slot, v in lst.items():
+            pk = bislist.picks_of(slot, v)
+            if not v or not pk:
+                continue
+            total += 1
+            done += all(p['id'] in G.worn_ids(slot) for p in pk)
+            worn_sc[slot] = G.worn_scores(slot)
+            n_own = 0
+            for x in v:
+                g = self.mine.get((slot, x['id'])) or {}
+                if g.get('gain') is None or x.get('avail') in ('out', 'skipped'):
+                    continue
+                if g.get('have') in ('bags', 'bank', 'owned'):
+                    n_own += g['gain'] >= mygear.MIN_GAIN
+                elif not g.get('have'):
+                    pieces.append({'slot': slot, 'gain': g['gain'], 'score': g['score']})
+            equip += min(n_own, bislist.slot_count(slot))
+        tot = mygear.total_gain(pieces, worn_sc, G.per)
+        bits = [f'{G.H:.1f}% hit' if self.SC.hit_views else '', f'{done}/{total} slots',
+                f'<span class="good">{mygear.percent_text(tot)} to gain</span>' if tot > 0 else '',
+                f'{equip} to equip' if equip else '', f'gear {gear_day(G.date)}' if G.date else '']
+        u, d = self.R.unit, self.ctx
+        tip = (f'<b>Your gear</b><br>Gains are over what you wear: Score by the stat weights at your {G.H:.1f}% hit, '
+               f'Sim swaps the item into your gear ({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).'
+               + (f'<br>Your gear sims {G.cur:.1f} {esc(u)}.' if G.cur else '')
+               + f'<br><span class="dim">Gear: {esc(G.source_text())}'
+               + (f'<br>Bags and bank: {esc(G.owned_date)}' if G.owned_date else '') + '</span>')
+        self.R.tips['b:gear'] = tip
         return ' · '.join(b for b in bits if b)
 
     def foot(self):
@@ -205,6 +346,10 @@ class Tab:
         t = (f"Click a slot for its ranked list. {self.R.unit} is behind the BiS pick, on the list's score "
              f"({bislist.secs(ctx.dur)}, uses valued on a {bislist.secs(ctx.use_dur)} fight). Hover a row for its tooltip and condition ranks."
              f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, with its procs and use.")
+        if self.G:
+            t += ("<br>My gear shows each row's gain over what you wear, as BayovCore does. "
+                  f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
+                  "and the items you have. Score is the stat weight gain at your hit.")
         if ctx.sets:
             t += (f"<br>BiS marks every item of a set within {ctx.sets.get('threshold_pct', 0.5):g}% of the top set. "
                   "Click the tag for the best set with that item.")
@@ -220,9 +365,15 @@ class Tab:
                          + '<script>' + asset('bis_sets.js') + '</script>')
         hit = ' data-hit="under"' if self.SC.hit_views else ''
         hit += ' data-sort="sim"'
+        base_seg = ''
+        if self.G:
+            hit += ' data-base="mine"'
+            base_seg = ('<div class="seg bseg" role="group" aria-label="Compare with">'
+                        '<button type="button" class="on" aria-pressed="true" data-v="mine" title="Gains over the gear you wear, as in BayovCore.">My gear</button>'
+                        '<button type="button" aria-pressed="false" data-v="bis" title="Gains over the BiS pick.">BiS</button></div>')
         return f'''<section id="bis" role="tabpanel" aria-labelledby="tab-bis">
   <div class="bw"{hit}>
-    <div class="bw-bar"><span class="bw-title">BiS · {esc(self.R.rank_label)}</span><span class="bw-status">{self.status()}</span></div>
+    <div class="bw-bar"><span class="bw-title">BiS · {esc(self.R.rank_label)}</span>{base_seg}<span class="bw-status">{self.status()}</span></div>
     <div class="bw-body">
       <div class="doll">
         <div class="dcol">{''.join(self.cell(s) for s in doll['left'])}</div>
@@ -243,8 +394,58 @@ class Tab:
         return []
 
 
+# ---------------------------------------------------------------- the user's gear
+def gear_day(date):
+    """"Dec 11" from the export's "2026-12-11 19:12:37"."""
+    import datetime
+    d = datetime.datetime.strptime(date[:10], '%Y-%m-%d')
+    return f'{d.strftime("%b")} {d.day}'
+
+
+def have_chip(g):
+    """BayovCore's badge after the name: Worn in green, Bags or Bank in blue."""
+    if not g or not g.get('have'):
+        return ''
+    h = g['have']
+    return f'<span class="ch ch-{"worn" if h == "worn" else "hv"}">{mygear.BADGES[h]}</span>'
+
+
+def mine_right(g, sc, views, unit):
+    """A row's right column over our gear, once for each sort. Sim: the swap sim's DPS gain in our gear
+    big ("Not simmed" past the bulk step's ranks), the Score under it. Score: BayovCore's gain by the stat
+    weights big ("+0.8%"), the Score under it. A worn item has no gain, as in game."""
+    sc_txt = f'Score {per_view(views, lambda v: f"{sc[v]:.1f}", same=True)}' if sc else 'no score'
+    small = f'<span class="sub2 sc">{sc_txt}</span>'
+    if g['have'] == 'worn':
+        return f'<span class="bys"><b class="gain"></b>{small}</span><span class="byc"><b class="gain"></b>{small}</span>'
+    if g['sim'] is None:
+        sim = '<b class="gain dim">Not simmed</b>'
+    else:
+        dl = -g['sim']
+        sim = bislist.dps_right(dl, False, unit)
+    p = g['gain']
+    cls = '' if p is None else ' good' if p >= mygear.MIN_GAIN else ' bad' if p <= -0.05 else ''
+    score = f'<b class="gain{cls}">{mygear.delta_text(p) if p is not None else "No score"}</b>'
+    return f'<span class="bys">{sim}{small}</span><span class="byc">{score}{small}</span>'
+
+
+MINE_CSS = """/* The user's gear (BayovCore: Worn in green, Bags and Bank in blue) and the My gear | BiS toggle */
+.bw[data-base="mine"] .bb, .bw[data-base="bis"] .bm { display: none !important; }
+.rt .bb, .rt .bm, .cnote .bb, .cnote .bm { display: contents; }
+.bw .hv { color: var(--w-accent); }
+.ch-worn { color: var(--w-good); background: rgba(92,219,143,.12); }
+.ch-hv { color: var(--w-accent); background: rgba(77,184,255,.12); }
+.bi.worn, .frame.worn { border-color: var(--w-good); }
+.bi.hv, .frame.hv { border-color: var(--w-accent); }
+.bseg { align-self: center; }
+.bw-status .bm[data-tip] { cursor: help; }
+#tt .tt-have { margin-top: 6px; }
+#tt .tt-have.good { color: #5cdb8f; } #tt .tt-have.hv { color: #4db8ff; }
+"""
+
+
 def build(ctx, tab_cfg):
     t = Tab(ctx)
     page = t.html()
-    css = sitbis.CSS + '#tt .tt-sit { margin-top: 4px; }\n' + (asset('bis_sets.css') if ctx.sets else '')
+    css = sitbis.CSS + '#tt .tt-sit { margin-top: 4px; }\n' + (asset('bis_sets.css') if ctx.sets else '') + (MINE_CSS if t.G else '')
     return {'html': page, 'css': css, 'tips': t.R.tips, 'ranks': t.ranks}

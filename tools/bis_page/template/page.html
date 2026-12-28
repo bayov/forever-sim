@@ -481,14 +481,20 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
   });
   // BiS tab: the ranking for hit (under or over the cap) and the sort (Sim or Score), one choice
   // for every slot. Rows carry both views' ranks (data-ru, data-ro) and scores (data-su, data-so).
+  // Compared with the user's gear (My gear), Score sorts by the gain over what is worn (data-g), as
+  // BayovCore does, with the worn item and rows without a gain after the rest.
   var bw = document.querySelector('#bis .bw');
   function reorder() {
-    var v = hitView[0], byScore = sortKey === 'score';
+    var v = hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
     document.querySelectorAll('.pane .blist[data-view="items"]').forEach(function (l) {
       var rows = Array.prototype.slice.call(l.querySelectorAll('.br'));
       rows.sort(function (a, b) {
         var ra = +a.dataset['r' + v], rb = +b.dataset['r' + v];
-        if (byScore) {
+        if (byScore && mine) {
+          var ga = a.dataset.g, gb = b.dataset.g;
+          if ((ga != null) !== (gb != null)) return ga != null ? -1 : 1;
+          if (ga != null && +ga !== +gb) return gb - ga;
+        } else if (byScore) {
           var sa = a.dataset['s' + v], sb = b.dataset['s' + v];
           if ((sa != null) !== (sb != null)) return sa != null ? -1 : 1;
           if (sa != null && +sa !== +sb) return sb - sa;
@@ -506,6 +512,14 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
       document.querySelectorAll('.pane .vseg[data-ctl="' + ctl + '"] button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); });
       reorder(); hide();
     });
+  });
+  // BiS tab: My gear | BiS, the baseline of the rows' gains, the doll's notes and the status.
+  var bseg = bw && bw.querySelector('.bseg');
+  if (bseg) bseg.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    bw.dataset.base = b.dataset.v;
+    bseg.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    reorder(); hide();
   });
   reorder();
   // Enchants tab: collapsible slots, "+N more"

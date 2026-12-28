@@ -5,7 +5,8 @@ Builds a spec's BiS page (today the "Enhancement Phase 1 BiS" artifact) into a f
 ```sh
 make sim/core/proto/api.pb.go          # once in a fresh checkout, so the Go tools build
 python3 tools/bis_page/build.py --spec enhancement_shaman --out tmp/bis_page/out/enhancement_shaman \
-    [--live-files LIST] [--refresh bulk,raids_sim | all] [--reuse] [--offline] [--wow DIR] [--jobs N]
+    [--live-files LIST] [--refresh bulk,raids_sim | all] [--reuse] [--offline] [--wow DIR] [--jobs N] \
+    [--gear-from-game [GAME_DIR]]
 ```
 
 The folder gets `index.html`, `tips.json` (tooltips), `icons.css` (every icon, inlined once) and
@@ -17,8 +18,10 @@ Other tools here:
 
 - `compare.py LIVE_DIR OUT_DIR [--tab id]` diffs two builds tab by tab, ignoring whitespace and how icons are
   embedded.
-- `screenshot.sh OUT_DIR SHOTS_DIR [tab ...]` takes one headless Chrome screenshot of each tab.
-- Tests: `python3 tools/bis_page/tests/test_framework.py`, `test_tabs.py` and `test_planraids.py`.
+- `screenshot.sh OUT_DIR SHOTS_DIR [tab ...]` takes one headless Chrome screenshot of each tab. `WIDTH=360`,
+  `NAME=neck_bis` and `SHOT_JS="..."` (clicks after the tab opens) take one view of one tab.
+- Tests: `python3 tools/bis_page/tests/test_framework.py`, `test_tabs.py`, `test_planraids.py` and
+  `test_mygear.py`.
 
 ## What it needs
 
@@ -32,7 +35,7 @@ Other tools here:
   `wow.zamimg.com`, and the Forever client tables from wago.tools if they aren't in `~/.cache/wow-data`
   yet (tools/sources/wago.py). Everything fetched is kept in `tmp/bis_page/shared`, so later runs (and
   `--offline`) work without it.
-- No game folder and no files outside the two repos. So it can run in a cloud session, if that session
+- No game folder (unless `--gear-from-game`) and no files outside the two repos. So it can run in a cloud session, if that session
   can clone the wow repo and reach Wowhead.
 
 ## Inputs, by kind
@@ -50,8 +53,25 @@ From the repo, read on every build:
 
 Committed next to the code, under `data/<spec>/`, because nothing else holds them:
 
-- `player.json` is the user's gear export, which Plan and Raids sim against. Replace it when the gear
-  changes. Bags and bank aren't in it, so items owned elsewhere go in the config's `plan.owned`.
+- `player.json` is the user's gear export, which Plan and Raids sim against and the BiS tab compares with
+  (My gear). Replace it when the gear changes. Bags and bank aren't in it, so items owned elsewhere go in
+  the config's `plan.owned`, with `plan.owned_where` (bags or bank, for the BiS tab's badges) and
+  `plan.owned_date`.
+
+## The user's gear from the game
+
+`--gear-from-game [GAME_DIR]` (default `/mnt/d/Gaming/World of Warcraft`) reads the newest worn gear, bags
+and bank from BayovCore's SavedVariables instead of `player.json` and the config's owned list. It only
+reads the game folder. It finds the character by the GUID in `player.json`:
+
+- Worn gear: `BayovExportHistory.lua` (the login snapshots and gear swaps). The records go into a scratch
+  archive in the cache and `logcheck -player-out` builds the player, the way `player.json` was made.
+- Bags and bank: `BayovCoreDB.modules.inventory.chars[<name>]` in `BayovCore.lua`, with the name looked up
+  by GUID in `BayovLedgerData.lua`'s register.
+
+WoW writes these files only on /reload, logout or exit. The gear changes the swap sims' inputs, so
+`bulk` and `raids_sim` rerun (about 15 minutes). To keep the gear, copy
+`tmp/bis_page/<spec>/game/player.json` over `data/<spec>/player.json` and the owned lists into the config.
 - `consumables/slots.json` is the consumables config: slots, items, how each is valued, sim jobs and rules.
   It is long, so it has its own file.
 - `consumables/items.json` holds the consumables' sources and prices. The research and auction house scans
