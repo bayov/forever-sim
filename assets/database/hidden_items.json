@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71619", "fetched": "2026-12-27T14:45Z", "source": "client 1.60.1.71619 Item and ItemSparse tables, and forever_revealed.json of 2026-12-27T14:39Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
+"meta": {"build": "1.60.1.71619", "fetched": "2026-12-28T12:04Z", "source": "client 1.60.1.71619 Item and ItemSparse tables, and forever_revealed.json of 2026-12-27T22:28Z, and the reveals BayovCore saw in game", "tool": "tools/sources/hidden.py"},
 "counts": {"hidden": 6659, "hiddenGear": 1580, "inSimWithClassicStats": 1408, "inSimPartly": 3, "inSimFromWowhead": 2, "foreverNotInSim": 165, "revealedNotInSim": 5, "revealedGear": 5833},
 "items": {
 "913": {"name": "Huge Ogre Sword", "simStats": "classic", "slot": "two-hand", "sources": [], "state": "hidden"},
@@ -1589,8 +1589,6 @@
 "289302": {"name": "Quel'Serrar", "simStats": "wowhead", "slot": "main hand", "sources": ["Wowhead"], "state": "hidden"}
 },
 "reveals": [
-{"id": 14867, "name": "Warleader's Leggings", "slot": "legs", "inventoryType": 7, "ilvl": 62, "quality": 2, "date": null},
-{"id": 278685, "name": "Armplates of Dominion", "slot": "wrist", "inventoryType": 9, "ilvl": 75, "quality": 4, "date": null},
 {"id": 271923, "name": "Expeditionary's Cape", "slot": "back", "inventoryType": 16, "ilvl": 33, "quality": 3, "requiredLevel": 28, "date": "2026-09-29"},
 {"id": 271927, "name": "Rebels' Rugged Reaper", "slot": "two-hand", "inventoryType": 17, "ilvl": 33, "quality": 3, "requiredLevel": 28, "date": "2026-09-29"},
 {"id": 271931, "name": "Clever Expeditionary's Spellblade", "slot": "main hand", "inventoryType": 21, "ilvl": 33, "quality": 3, "requiredLevel": 28, "date": "2026-09-29"},
@@ -4041,7 +4039,7 @@
 {"id": 12554, "name": "Hands of the Exalted Herald", "slot": "hands", "inventoryType": 10, "ilvl": 59, "quality": 3, "requiredLevel": 54, "date": "2026-11-09 12:51"},
 {"id": 11815, "name": "Hand of Justice", "slot": "trinket", "inventoryType": 12, "ilvl": 58, "quality": 3, "requiredLevel": 53, "date": "2026-11-09 13:16"},
 {"id": 11675, "name": "Shadefiend Boots", "slot": "feet", "inventoryType": 8, "ilvl": 55, "quality": 3, "requiredLevel": 50, "date": "2026-11-09 13:25"},
-{"id": 284072, "name": "Scarlet Judge's Mace", "slot": "one-hand", "inventoryType": 13, "ilvl": 62, "quality": 0, "requiredLevel": 57, "date": "2026-11-09 13:26"},
+{"id": 284072, "name": "Scarlet Judge's Mace", "slot": "one-hand", "inventoryType": 13, "ilvl": 62, "quality": 3, "requiredLevel": 57, "date": "2026-11-09 13:26"},
 {"id": 11623, "name": "Spritecaster Cape", "slot": "back", "inventoryType": 16, "ilvl": 52, "quality": 3, "requiredLevel": 47, "date": "2026-11-09 13:39"},
 {"id": 11662, "name": "Ban'thok Sash", "slot": "waist", "inventoryType": 6, "ilvl": 54, "quality": 3, "requiredLevel": 49, "date": "2026-11-09 13:39"},
 {"id": 11803, "name": "Force of Magma", "slot": "two-hand", "inventoryType": 17, "ilvl": 56, "quality": 3, "requiredLevel": 51, "date": "2026-11-09 13:39"},
@@ -7421,5 +7419,7 @@
 {"id": 280212, "name": "Band of Fallen Ambition", "slot": "finger", "inventoryType": 11, "ilvl": 72, "quality": 4, "requiredLevel": 60, "date": "2026-12-20 18:15"},
 {"id": 280573, "name": "Right Tusk of Umbrinoth", "slot": "trinket", "inventoryType": 12, "ilvl": 72, "quality": 4, "requiredLevel": 60, "date": "2026-12-20 18:15"},
 {"id": 278987, "name": "Doomwarden Spaulders", "slot": "shoulder", "inventoryType": 3, "ilvl": 72, "quality": 4, "requiredLevel": 60, "date": "2026-12-20 23:22"},
-{"id": 286014, "name": "Ravenlock's War Horn", "slot": "trinket", "inventoryType": 12, "ilvl": 65, "quality": 4, "requiredLevel": 60, "date": "2026-12-20 23:34"}
+{"id": 286014, "name": "Ravenlock's War Horn", "slot": "trinket", "inventoryType": 12, "ilvl": 65, "quality": 4, "requiredLevel": 60, "date": "2026-12-20 23:34"},
+{"id": 14867, "name": "Warleader's Leggings", "slot": "legs", "inventoryType": 7, "ilvl": 62, "quality": 2, "requiredLevel": 57, "date": "2026-12-23 18:50"},
+{"id": 278685, "name": "Armplates of Dominion", "slot": "wrist", "inventoryType": 9, "ilvl": 75, "quality": 4, "requiredLevel": 60, "date": "2026-12-24 10:50"}
 ]}
