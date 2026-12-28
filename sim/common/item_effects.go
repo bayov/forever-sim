@@ -131,6 +131,8 @@ const (
 	EskhandarsLeftClaw         = 18202
 	EskhandarsRightClaw        = 18203
 	MarksmanBands              = 18296
+	TrueaimGauntlets           = 13255
+	InfernalTricksterLeggings  = 17754
 	FiendishMachete            = 18310
 	RazorGauntlets             = 18326
 	QuelSerrar                 = 18348
@@ -3986,17 +3988,42 @@ func init() {
 			},
 		})
 
-		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
+		// Under Forever only a melee hit that deals damage rolls, and Lacerate's direct hit never does
+		// (user ruling 2026-12-28, Forever's Warcraft Logs): no procs from Sunder Armor (0 of 666),
+		// Demoralizing Shout or Roar (0 of 370), Faerie Fire (0 of 56), Taunt or Growl (0 of 90),
+		// fully absorbed white swings (0 of 47), Lacerate's hit (0 of 186) or its ticks (0 of 461),
+		// Thorns (0 of 637) or Deep Wounds (0 of 328). Ticks and Thorns don't roll in the sim anyway.
+		// Before, every landed melee hit rolled, a hit for 0 damage too.
+		forever := character.Env.IsForever()
+		trigger := core.ProcTrigger{
 			Name:              "Heroism Trigger",
 			Callback:          core.CallbackOnSpellHitDealt,
 			Outcome:           core.OutcomeLanded,
 			ProcMask:          core.ProcMaskMelee,
 			SpellFlagsExclude: core.SpellFlagSuppressEquipProcs,
+			Harmful:           forever,
 			PPM:               2,
 			Handler: func(sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
 				procSpell.Cast(sim, spell.Unit)
 			},
-		})
+		}
+		aura := core.Aura{
+			Label:    trigger.Name,
+			Duration: core.NeverExpires,
+			OnReset: func(aura *core.Aura, sim *core.Simulation) {
+				aura.Activate(sim)
+			},
+		}
+		core.ApplyProcTriggerCallback(&character.Unit, &aura, trigger)
+		if forever {
+			roll := aura.OnSpellHitDealt
+			aura.OnSpellHitDealt = func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if !slices.Contains(foreverLacerateSpellIDs, spell.ActionID.SpellID) {
+					roll(aura, sim, spell, result)
+				}
+			}
+		}
+		character.GetOrRegisterAura(aura)
 	})
 
 	// https://www.wowhead.com/classic/item=19289/darkmoon-card-maelstrom
@@ -5347,10 +5374,25 @@ func init() {
 	// Equip: Improves your chance to hit with ranged weapons by 1.0%. Forever's Marksman Bands,
 	// Stoneshatter and Sash of the Grand Hunt (client 1.60.1.70938 item sweep, and the Sash's
 	// tooltip from a loot). The game sends no stat for the line, so the items carry no hit. It
-	// is ranged only, like Biznick's Accurascope, and doesn't reach the hunter's pet.
+	// is ranged only, like Biznick's Accurascope, and reaches the hunter's pets too (pet.go).
 	for _, itemID := range []int32{MarksmanBands, Stoneshatter, SashOfTheGrandHunt} {
 		core.NewItemEffect(itemID, func(agent core.Agent) {
 			agent.GetCharacter().AddBonusRangedHitRating(1 * core.MeleeHitRatingPerHitChance)
+		})
+	}
+
+	// Forever's Trueaim Gauntlets give 3% hit with ranged weapons and Infernal Trickster Leggings
+	// 1% (client 1.60.1.71619: equip spells 1301127 and 1294769, "Increased Hit Chance - Ranged",
+	// aura 54 of 3 and 1), in place of their Classic bow, crossbow and gun skill (user ruling
+	// 2026-12-28; the sim had neither before).
+	for _, item := range []struct {
+		id  int32
+		hit float64
+	}{{TrueaimGauntlets, 3}, {InfernalTricksterLeggings, 1}} {
+		core.NewItemEffect(item.id, func(agent core.Agent) {
+			if character := agent.GetCharacter(); character.Env.IsForever() {
+				character.AddBonusRangedHitRating(item.hit * core.MeleeHitRatingPerHitChance)
+			}
 		})
 	}
 
@@ -5624,6 +5666,10 @@ func thornsArcaneDamageEffect(agent core.Agent, itemID int32, itemName string, d
 }
 
 var minorArmorReductionEffectCategory = "MinorArmorReduction"
+
+// foreverLacerateSpellIDs are Forever's Lacerate ranks (sim/druid/bear_attacks.go), whose direct
+// hit never procs Darkmoon Card: Heroism.
+var foreverLacerateSpellIDs = []int32{1328617, 1328616, 414644, 1235826, 1235827}
 
 // PunctureArmorAura is Bashguuder's and Rivenspike's debuff (17315), in the minor armor slot with
 // Faerie Fire and Curse of Recklessness. Under Forever it takes 100 a stack (client 1.60.1.70938,

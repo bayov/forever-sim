@@ -190,6 +190,11 @@ var foreverWeaponSkills = map[int32]map[proto.WeaponSkill]float64{
 	18296: {}, // Marksman Bands, Classic +2 bows, crossbows and guns.
 	22207: {}, // Sash of the Grand Hunt, Classic +2 bows, crossbows and guns.
 	18388: {}, // Stoneshatter, Classic +4 crossbows.
+	// Trueaim Gauntlets and Infernal Trickster Leggings: client 1.60.1.71619 has only their
+	// ranged hit (equip spells 1301127, 3%, and 1294769, 1%) and no skill stat in ItemSparse
+	// (wago_db2_items.csv). User ruling 2026-12-28.
+	13255: {}, // Trueaim Gauntlets, Classic +8 bows, crossbows and guns.
+	17754: {}, // Infernal Trickster Leggings, Classic +4 bows.
 }
 
 // Equip stats that Wowhead's jsonequip and forever_seen_in_game.json don't carry: "+2 Weapon

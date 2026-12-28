@@ -253,6 +253,7 @@ The miss floor is in the Mage table.
 | Raid damage taken | Pushes back Starfire and Wrath | None | Choice. Balance 5.0, Balance Wrath 3.6 (2026-11-22); Feral, Retribution 0 |
 | Shadowmeld into Ravage | Night Elf Shadowmeld in combat opens Ravage | Ravage and Pounce need Prowl (no source) | Closed 2026-12-05: the sim now follows Blizzard's 2026-11-10 hotfix ("Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce") and wowsims/forever, and Shadowmeld no longer opens the rogue's Ambush or Garrote either (client 71309: they need the Stealth form). Still "confirm in game" in notes.md. The earlier Feral 19.3 and Subtlety about 11 gaps from this are gone |
 | Darkmoon Card: Maelstrom on Feral | Cat specials roll it on the main-hand auto attack's speed, the 1.0 paw, since 2026-12-27 (user ruling, Forever's Warcraft Logs; `sim/core/attack.go` PPMManager `druidSpecialsOnSwing`); before, at the item's 3.9 speed: 5.5 hits a fight | At the 1.0 paw: 3.0 | **Settled 2026-12-27: ours changed to match** (Settled list: equip procs on form specials). Before, Feral 6.7 for ours (2026-12-03) |
+| Darkmoon Card: Heroism on Lacerate's hit | Lacerate's direct hit never rolls it under Forever, since 2026-12-28 (user ruling, Forever's Warcraft Logs: 0 of 186 hits; `sim/common/item_effects.go` DarkmoonCardHeroism, `foreverLacerateSpellIDs`); both now roll only hits that deal damage (0 of 666 Sunder Armors, 0 of 47 fully absorbed swings) | Rolls it: `RequireDamageDealt` only, with a TODO for Thunder Clap and Lacerate (`sim/common/forever/items_trinkets.go:247-276`, EV-0291) | Ours right on the logs. Not measured; no preset wears the card. Ours doesn't roll Thunder Clap either. Both keep about 2 PPM (theirs 2.2); our logs read about 4 PPM on Dec 12-13 (3 wearers, Hyjal) and about 2 on Dec 23: open |
 | Wrath rank 8 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/druid/wrath.go`); x1.085 before (`druid_wrath8_tuning`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 4,728 level 60 hits from 50 players read x0.996 [0.989, 1.012], in and out of Moonkin Form. Before, Balance Wrath 3.1 for ours (2026-12-01); the fix moved our Wrath request -8.2 (920.1 to 911.9), Balance -2.2 |
 | Insect Swarm on Balance Wrath | 3.3 more | 1.2 misses in 13.3 casts | Not traced (2026-12-01) |
 | Innervate | Autocast at low mana | Only a rotation line | Choice. Balance about 0.6 for ours (2026-11-22) |
@@ -325,6 +326,16 @@ A gap on one of these is a regression.
   2026-12-08 to 24 reports). Ours since 2026-12-27 (user ruling, our logs: hawk miss 0.22%, dodge 4.80% of
   13,104 swings); from 0ad046879 to then ours took no expertise and hit took misses, dodges and parries off
   alike. Neither sim parries pets, which the logs show (tamed pet 0.73%, hawk 1.25%): open.
+- The hunter's ranged-only hit (Biznick's Accurascope, Trueaim Gauntlets, Marksman Bands, Stoneshatter, Sash of
+  the Grand Hunt, Infernal Trickster Leggings) reaches the tamed pet and the hawk as the rest of the hunter's hit
+  (theirs `sim/hunter/pets.go:179` inheritedHit, used at `pets.go:149` and `summon_hawk.go:81`). Ours since
+  2026-12-28 (user ruling, Forever's Warcraft Logs: pets' base miss fits 8.1% [7.95, 8.2] only with it counted;
+  `sim/hunter/pet.go` makeStatInheritance, `summon_hawk.go` hawkStatInheritance, `Unit.BonusRangedHitRating`);
+  before, it stayed off both. No preset with a pet wears any.
+- Trueaim Gauntlets (13255) +3% and Infernal Trickster Leggings (17754) +1% hit with ranged weapons (client
+  71619 spells 1301127 and 1294769, EquipSubclass 262156), and no weapon skill: theirs from the spell rows. Ours
+  since 2026-12-28 (user ruling, `sim/common/item_effects.go`, `foreverWeaponSkills` in
+  tools/database/forever_wowhead.go); before, no hit and their Classic bow, crossbow and gun skill.
 - Pet melee haste: the pet swings at its owner's melee and attack speed (Rapid Fire, Quick Strikes,
   Wind Blessed), times its own (Frenzy, Cobra Reflexes); ranged haste (Quick Shots) doesn't reach
   it. Ours since 2026-11-12 (their d729b13992, Nov 8 log).
@@ -686,3 +697,10 @@ Agility +17 to +18 of the 2026-12-01 runs was the elixir rule (Settled).
   Demon), up to Rake's full 9 s left, and a Rake that then ends between two ticks deals a whole tick at its end
   (theirs `sim/druid/item_idols.go:153-173`, EV-0331). Ours since 2026-12-28 (user ruling, `sim/druid/items.go`);
   before, no effect.
+- Totem of Elders (278963): every Fire Nova hit that deals damage adds 1 s to Flame Shock on its target (3 s on
+  a Beast), to at most 12 s left (the spell's own duration, Call of Flame's ticks left out), which shortens a
+  21 s shock hit early, and a shock that then ends between two ticks deals a whole tick at its end (theirs
+  `sim/shaman/item_totems.go:152-183`, `Dot.ExtendExpiry`, EV-0306). Ours since 2026-12-28 (user ruling, Forever's
+  Warcraft Logs: 25 of 84 applications ended exactly at the last hit + 12, 63 of 64 short ends ticked whole;
+  `sim/shaman/items.go`, `core.DotExtender`, which the two idols now share); before, any landed hit pushed the
+  end with no cap and no end tick. Not worn by the presets.

@@ -117,7 +117,7 @@ func (hunter *Hunter) hawkWeaponAP() float64 {
 // 2026-11-25 to 11-26, after the hotfix that raised it; at Ferocity 5 hawks crit 22.8% of 119,911
 // and tamed pets 23.8% under 60, 27.7% and 28.9% at 60, 0.2 to 2.5 points under the tamed pet at
 // every rank. It was half the hunter's before, b89878e6f9). Its melee hit and expertise are the
-// hunter's, as the tamed pet's are, on the usual table: since the 2026-12-08 hotfix hit takes off
+// hunter's, as the tamed pet's are (its ranged-only hit included since 2026-12-28, pet.go), on the usual table: since the 2026-12-08 hotfix hit takes off
 // only misses and expertise only dodges (user ruling 2026-12-27; wowsims/forever's EV-0074
 // recount, 1,430 reports of 2026-12-08 to 24; our Forever logs: hawks missed 0.22% and were
 // dodged 4.80% of 13,104 swings, the dodges flat with hit). Before, the sim took the earlier
@@ -130,7 +130,7 @@ func (hunter *Hunter) hawkStatInheritance(ownerStats stats.Stats) stats.Stats {
 	return stats.Stats{
 		stats.AttackPower: 0.8 * (ownerStats[stats.RangedAttackPower] + hunter.hawkWeaponAP()),
 		stats.MeleeCrit:   ownerStats[stats.MeleeCrit],
-		stats.MeleeHit:    ownerStats[stats.MeleeHit],
+		stats.MeleeHit:    ownerStats[stats.MeleeHit] + hunter.BonusRangedHitRating(),
 		stats.Expertise:   ownerStats[stats.Expertise],
 		stats.Armor:       0.3 * ownerStats[stats.Armor],
 	}

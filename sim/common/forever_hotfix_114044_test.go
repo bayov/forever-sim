@@ -118,3 +118,49 @@ func TestForeverOnyxiaBloodTalisman(t *testing.T) {
 		t.Errorf("Onyxia Blood Talisman has %v, want %v", talisman.Stats.FlatString(), want.FlatString())
 	}
 }
+
+// Under Forever Darkmoon Card: Heroism rolls only on melee hits that deal damage, and never on
+// Lacerate's direct hit (user ruling 2026-12-28, Forever's Warcraft Logs: 0 procs from 666 Sunder
+// Armors and 186 Lacerate hits). On Classic a landed hit for 0 rolls as before.
+func TestForeverDarkmoonCardHeroismOnlyFromDamage(t *testing.T) {
+	const n = 20000
+	for _, c := range []struct {
+		name    string
+		ruleset proto.Ruleset
+		spellID int32 // 0 is the main hand's white swing
+		damage  float64
+		procs   bool
+	}{
+		{"Forever swing", proto.Ruleset_RulesetForever, 0, 100, true},
+		{"Forever swing for 0", proto.Ruleset_RulesetForever, 0, 0, false},
+		{"Forever Lacerate", proto.Ruleset_RulesetForever, 1235827, 100, false},
+		{"Classic swing for 0", proto.Ruleset_RulesetClassic, 0, 0, true},
+	} {
+		specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
+		for i := range specs {
+			specs[i] = &proto.ItemSpec{}
+		}
+		specs[proto.ItemSlot_ItemSlotMainHand].Id = 19352 // Chromatically Tempered Sword, no effect
+		specs[proto.ItemSlot_ItemSlotTrinket1].Id = common.DarkmoonCardHeroism
+		s, ch := newWarriorWearing(t, c.ruleset, specs, proto.MobFamily_MobFamilyUnknown)
+		heal := ch.GetSpell(core.ActionID{SpellID: 23689})
+		if heal == nil {
+			t.Fatalf("%s: no Heroism heal with the card", c.name)
+		}
+		spell := ch.AutoAttacks.MHAuto()
+		if c.spellID != 0 {
+			spell = &core.Spell{ActionID: core.ActionID{SpellID: c.spellID}, ProcMask: core.ProcMaskMeleeMHSpecial, Unit: &ch.Unit}
+		}
+		target := s.GetTargetUnit(0)
+		for range n {
+			ch.OnSpellHitDealt(s, spell, &core.SpellResult{Target: target, Outcome: core.OutcomeHit, Damage: c.damage})
+		}
+		var casts int32
+		for _, m := range heal.SpellMetrics() {
+			casts += m.Casts
+		}
+		if got := casts > 0; got != c.procs {
+			t.Errorf("%s: %d heals from %d hits, want procs %v", c.name, casts, n, c.procs)
+		}
+	}
+}

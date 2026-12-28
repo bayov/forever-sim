@@ -113,17 +113,34 @@ func init() {
 	// Equip: Fire Nova damage extends the duration of your Flame Shock on the target by 1 sec.
 	// Against Beasts, this duration is extended by an additional 2 sec.
 	//
-	// The client (1308939) has the two as dummy auras of 1000 and 2000 ms. Each Fire Nova hit on a
-	// target with our Flame Shock pushes the shock's end back. The ticks keep their 3 sec rhythm, so
-	// the extra time gives one more tick only once it reaches the next tick (on a Beast, 3 sec is
-	// one more tick from every hit).
+	// The client (1308939) has the two as dummy auras of 1000 and 2000 ms. Each Fire Nova hit that
+	// deals damage on a target with our Flame Shock moves the shock's end by the extension, to at
+	// most 12 sec left after the hit (Flame Shock's own duration, without Call of Flame's ticks), so
+	// an early hit on a 21 sec shock shortens it. The ticks keep their 3 sec rhythm, and a shock
+	// that then ends between two ticks deals one whole tick at its end. User ruling 2026-12-28, from
+	// Forever's Warcraft Logs (4 wearers, 84 applications): 25 with an early first hit ended exactly
+	// at the last hit + 12, 81 of 84 at or below min(21 + hits, last hit + 12), and 63 of 64 ends
+	// between ticks dealt a whole tick there; without the totem, 54 stay at 21 sec. Before, every
+	// landed hit pushed the end back with no cap and no tick at a short end.
 	core.RegisterItemConditions(TotemOfElders, core.MobTypeCondition(proto.MobType_MobTypeBeast))
 	core.NewItemEffect(TotemOfElders, func(agent core.Agent) {
 		shaman := agent.(ShamanAgent).GetShaman()
+		const longest = 12 * time.Second
+		extender := core.NewDotExtender()
 		core.MakePermanent(shaman.RegisterAura(core.Aura{
 			Label: "Totem of Elders",
+			OnInit: func(aura *core.Aura, sim *core.Simulation) {
+				for _, flameShock := range shaman.FlameShock {
+					if flameShock == nil {
+						continue
+					}
+					for _, target := range shaman.Env.Encounter.TargetUnits {
+						extender.Watch(flameShock.Dot(target))
+					}
+				}
+			},
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-				if !result.Landed() || !slices.Contains(shaman.FireNovaHits, spell) {
+				if !result.Landed() || result.Damage <= 0 || !slices.Contains(shaman.FireNovaHits, spell) {
 					return
 				}
 				extension := time.Second
@@ -134,9 +151,7 @@ func init() {
 					if flameShock == nil {
 						continue
 					}
-					if dot := flameShock.Dot(result.Target); dot != nil && dot.IsActive() {
-						dot.UpdateExpires(sim, dot.ExpiresAt()+extension)
-					}
+					extender.Extend(sim, flameShock.Dot(result.Target), extension, longest)
 				}
 			},
 		}))

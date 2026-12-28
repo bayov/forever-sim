@@ -8,8 +8,10 @@ import (
 	"github.com/wowsims/classic/sim/common"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/sim/core/simsignals"
 	"github.com/wowsims/classic/sim/core/stats"
 	"github.com/wowsims/classic/sim/shaman"
+	googleProto "google.golang.org/protobuf/proto"
 )
 
 func withMobType(mobType proto.MobType) func(*proto.RaidSimRequest) {
@@ -162,26 +164,70 @@ func TestForeverPhase1TerrainEquips(t *testing.T) {
 	}
 }
 
-// Totem of Elders: each Fire Nova hit on a target with our Flame Shock moves the shock's end 1 sec
-// later, 3 sec on a Beast.
+// Totem of Elders (user ruling 2026-12-28, Forever's Warcraft Logs): each Fire Nova hit that deals
+// damage on a target with our Flame Shock moves the shock's end 1 sec later, 3 sec on a Beast, to at
+// most 12 sec left after the hit, which shortens a Call of Flame shock hit early. A shock that then
+// ends between two ticks deals a whole tick at its end.
 func TestForeverTotemOfElders(t *testing.T) {
-	for _, tc := range []struct {
-		mobType   proto.MobType
-		extension time.Duration
+	for _, c := range []struct {
+		name    string
+		talents string
+		mobType proto.MobType
+		hitAt   time.Duration // after the shock
+		damage  float64
+		end     time.Duration // after the shock
+		ticks   int32
 	}{
-		{proto.MobType_MobTypeUnknown, time.Second},
-		{proto.MobType_MobTypeBeast, 3 * time.Second},
+		{"1 sec", stormstrike, proto.MobType_MobTypeUnknown, 4 * time.Second, 100, 13 * time.Second, 5},
+		{"3 sec on a Beast", stormstrike, proto.MobType_MobTypeBeast, 4 * time.Second, 100, 15 * time.Second, 5},
+		{"capped at 12 sec left", stormstrike, proto.MobType_MobTypeBeast, 1 * time.Second, 100, 13 * time.Second, 5},
+		{"no damage", stormstrike, proto.MobType_MobTypeUnknown, 4 * time.Second, 0, 12 * time.Second, 4},
+		{"shortens a Call of Flame shock", "000003-000000000001", proto.MobType_MobTypeUnknown, 2 * time.Second, 100, 14 * time.Second, 5},
 	} {
-		sim, enh := newTrinketSimWith(t, withItems(map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotRanged: shaman.TotemOfElders},
-			withMobType(tc.mobType)), 1, 100)
-		target := enh.CurrentTarget
+		player := newOrcShaman(60, c.talents, &proto.EnhancementShaman_Options{})
+		for range proto.ItemSlot_ItemSlotRanged + 1 {
+			player.Equipment.Items = append(player.Equipment.Items, &proto.ItemSpec{})
+		}
+		player.Equipment.Items[proto.ItemSlot_ItemSlotRanged].Id = shaman.TotemOfElders
+		target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
+		target.MobType = c.mobType
+		sim := core.NewSim(&proto.RaidSimRequest{
+			Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+			Encounter:  &proto.Encounter{Duration: 100, Targets: []*proto.Target{target}},
+			SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1, ExactDamage: true},
+		}, simsignals.CreateSignals())
+		sim.Reset()
+		sim.PrePull()
+		enh := sim.Raid.Parties[0].Players[0].(*EnhancementShaman)
+		advance := func(until time.Duration) {
+			sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+			for sim.CurrentTime < until && !sim.Step() {
+			}
+		}
+		unit := enh.CurrentTarget
 		flameShock := topRank(t, "Flame Shock", enh.FlameShock)
-		dot := flameShock.Dot(target)
+		dot := flameShock.Dot(unit)
+		advance(time.Second)
+		start := sim.CurrentTime
 		dot.Apply(sim)
-		before := dot.ExpiresAt()
-		landHit(sim, topRank(t, "Fire Nova hit", enh.FireNovaHits), target, false)
-		if got := dot.ExpiresAt() - before; got != tc.extension {
-			t.Errorf("vs %s: Flame Shock lasts %v longer, want %v", tc.mobType, got, tc.extension)
+		if c.talents != stormstrike && dot.Duration != 21*time.Second {
+			t.Fatalf("%s: Flame Shock lasts %v, want 21s with Call of Flame", c.name, dot.Duration)
+		}
+		advance(start + c.hitAt)
+		hit := topRank(t, "Fire Nova hit", enh.FireNovaHits)
+		result := hit.NewResult(unit)
+		result.Outcome = core.OutcomeHit
+		result.Damage = c.damage
+		hit.DealDamage(sim, result)
+		if got := dot.ExpiresAt() - start; got != c.end {
+			t.Errorf("%s: Flame Shock ends %v after it went up, want %v", c.name, got, c.end)
+		}
+		advance(start + c.end + time.Millisecond)
+		if dot.IsActive() {
+			t.Errorf("%s: Flame Shock still up after its end", c.name)
+		}
+		if got := flameShock.SpellMetrics()[unit.UnitIndex].Ticks; got != c.ticks {
+			t.Errorf("%s: Flame Shock ticked %d times, want %d", c.name, got, c.ticks)
 		}
 	}
 }

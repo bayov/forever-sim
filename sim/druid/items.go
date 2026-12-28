@@ -31,51 +31,6 @@ const (
 	IdolOfPrimalAttraction = 278969
 )
 
-// dotExtender moves running dots' ends later for the idols that extend a dot on a hit (Idol of the
-// Wild Court, Idol of Primal Attraction), as wowsims/forever's logs read them (EV-0306, EV-0331):
-// the end moves up to the dot's full duration left, the ticks keep their rhythm, and a dot that
-// then ends between two ticks deals one whole tick at its end.
-type dotExtender struct {
-	// The end an extension gave each dot, when it falls between two ticks.
-	shortEnds map[*core.Dot]time.Duration
-}
-
-func newDotExtender() *dotExtender {
-	return &dotExtender{shortEnds: map[*core.Dot]time.Duration{}}
-}
-
-// watch gives the dot its whole tick at an end between two ticks. Call it in an aura's OnInit.
-func (de *dotExtender) watch(dot *core.Dot) {
-	if dot == nil {
-		return
-	}
-	dot.ApplyOnExpire(func(_ *core.Aura, sim *core.Simulation) {
-		end, ok := de.shortEnds[dot]
-		delete(de.shortEnds, dot)
-		// A recast before the end takes the dot off early and deals no tick.
-		if ok && sim.CurrentTime >= end && dot.NextTickAt() > end {
-			dot.TickCount++
-			dot.TickOnce(sim)
-		}
-	})
-}
-
-// extend moves a running dot's end by extension, to at most its full duration left.
-func (de *dotExtender) extend(sim *core.Simulation, dot *core.Dot, extension time.Duration) {
-	if dot == nil || !dot.IsActive() {
-		return
-	}
-	end := sim.CurrentTime + min(dot.RemainingDuration(sim)+extension, dot.Duration)
-	dot.UpdateExpires(sim, end)
-	if (end-dot.NextTickAt())%dot.TickPeriod() != 0 {
-		de.shortEnds[dot] = end
-		// Auras run out at the next event, so one at the end puts the tick there.
-		sim.AddPendingAction(&core.PendingAction{NextActionAt: end, OnAction: func(*core.Simulation) {}})
-	} else {
-		delete(de.shortEnds, dot)
-	}
-}
-
 func init() {
 	core.AddEffectsToTest = false
 
@@ -138,13 +93,13 @@ func init() {
 	core.RegisterItemConditions(IdolOfTheWildCourt, core.MobTypeCondition(proto.MobType_MobTypeBeast))
 	core.NewItemEffect(IdolOfTheWildCourt, func(agent core.Agent) {
 		druid := agent.(DruidAgent).GetDruid()
-		extender := newDotExtender()
+		extender := core.NewDotExtender()
 		core.MakePermanent(druid.RegisterAura(core.Aura{
 			Label: "Idol of the Wild Court",
 			OnInit: func(aura *core.Aura, sim *core.Simulation) {
 				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
 					for _, target := range druid.Env.Encounter.TargetUnits {
-						extender.watch(swarm.Dot(target))
+						extender.Watch(swarm.Dot(target))
 					}
 				}
 			},
@@ -157,7 +112,9 @@ func init() {
 					extension += 2 * time.Second
 				}
 				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
-					extender.extend(sim, swarm.Dot(result.Target), extension)
+					if dot := swarm.Dot(result.Target); dot != nil {
+						extender.Extend(sim, dot, extension, dot.Duration)
+					}
 				}
 			},
 		}))
@@ -178,7 +135,7 @@ func init() {
 		if !druid.Env.IsForever() {
 			return
 		}
-		extender := newDotExtender()
+		extender := core.NewDotExtender()
 		core.MakePermanent(druid.RegisterAura(core.Aura{
 			Label: "Idol of Primal Attraction",
 			OnInit: func(aura *core.Aura, sim *core.Simulation) {
@@ -186,7 +143,7 @@ func init() {
 					return
 				}
 				for _, target := range druid.Env.Encounter.TargetUnits {
-					extender.watch(druid.Rake.Dot(target))
+					extender.Watch(druid.Rake.Dot(target))
 				}
 			},
 			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
@@ -197,7 +154,9 @@ func init() {
 				if result.Target.MobType == proto.MobType_MobTypeDemon {
 					extension += 2 * time.Second
 				}
-				extender.extend(sim, druid.Rake.Dot(result.Target), extension)
+				if dot := druid.Rake.Dot(result.Target); dot != nil {
+					extender.Extend(sim, dot, extension, dot.Duration)
+				}
 			},
 		}))
 	})

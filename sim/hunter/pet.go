@@ -428,19 +428,24 @@ func (hp *HunterPet) moveToward(sim *core.Simulation, distance float64) {
 // always 0 here, where every weapon skill is at the maximum.
 // The pet takes the hunter's ranged hit as melee hit and 17/8 of it as spell hit, so Lightning Breath
 // doesn't roll from 0% hit (forever-bugs #394, wowsims/forever 9ce48b6aba). The hunter's ranged hit
-// is its MeleeHit; the ranged-only hit of Biznick's Accurascope (3%) and of Marksman Bands,
-// Stoneshatter and Sash of the Grand Hunt (1% each) doesn't reach the pet.
+// is its MeleeHit plus its ranged-only hit (BonusRangedHitRating: Biznick's Accurascope and Trueaim
+// Gauntlets 3%, Marksman Bands, Stoneshatter, Sash of the Grand Hunt and Infernal Trickster
+// Leggings 1% each), as wowsims/forever's inheritedHit has it (user ruling 2026-12-28, Forever's
+// Warcraft Logs: with each hunter's full hit rebuilt, pets' base miss fits 8.1% [7.95, 8.2] with
+// the ranged-only hit counted and worse without it, and a hunter at 8.6% hit, 4 of it ranged-only,
+// had 0 of 3,074 pet swings miss, where 3.4% would without it). Before, it didn't reach the pet.
 // Classic pets inherit nothing.
 func (hunter *Hunter) makeStatInheritance() core.PetStatInheritance {
 	return func(ownerStats stats.Stats) stats.Stats {
 		if !hunter.Env.IsForever() {
 			return stats.Stats{}
 		}
-		hitPercent := ownerStats[stats.MeleeHit] / core.MeleeHitRatingPerHitChance
+		hit := ownerStats[stats.MeleeHit] + hunter.BonusRangedHitRating()
+		hitPercent := hit / core.MeleeHitRatingPerHitChance
 		return stats.Stats{
 			stats.AttackPower: 0.1 * ownerStats[stats.RangedAttackPower],
 			stats.MeleeCrit:   ownerStats[stats.MeleeCrit],
-			stats.MeleeHit:    ownerStats[stats.MeleeHit],
+			stats.MeleeHit:    hit,
 			stats.SpellHit:    hitPercent * 17 / 8 * core.SpellHitRatingPerHitChance,
 			// The 15 October dev notes: "Pets now correctly benefit from Expertise." No hunter gear
 			// or talent gives any, so this is worth nothing today.

@@ -142,6 +142,10 @@ type Unit struct {
 
 	PseudoStats stats.PseudoStats
 
+	// The ranged-only hit rating AddBonusRangedHitRating put on the unit's ranged spells, which a
+	// Forever hunter's pets inherit too.
+	bonusRangedHitRating float64
+
 	currentPowerBar PowerBarType
 	healthBar
 	manaBar
@@ -551,12 +555,20 @@ func (unit *Unit) MultiplyAttackSpeed(sim *Simulation, amount float64) {
 	unit.AutoAttacks.UpdateSwingTimers(sim)
 }
 
+// AddBonusRangedHitRating gives the unit's ranged spells amount more hit rating, which its hit
+// stat doesn't show (BonusRangedHitRating keeps the total).
 func (unit *Unit) AddBonusRangedHitRating(amount float64) {
+	unit.bonusRangedHitRating += amount
 	unit.OnSpellRegistered(func(spell *Spell) {
 		if spell.CastType == proto.CastType_CastTypeRanged {
 			spell.BonusHitRating += amount
 		}
 	})
+}
+
+// BonusRangedHitRating is the ranged-only hit rating AddBonusRangedHitRating gave the unit.
+func (unit *Unit) BonusRangedHitRating() float64 {
+	return unit.bonusRangedHitRating
 }
 
 func (unit *Unit) AddBonusRangedCritRating(amount float64) {
