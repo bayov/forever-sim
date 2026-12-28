@@ -815,6 +815,12 @@ func init() {
 		character.AddBonusRangedHitRating(3)
 	})
 
+	// SAF-T Ultra Precision Scope: +2% crit with ranged attacks only, not melee or spells
+	// (client 1.60.1.71619, enchant 8720, spell 1310308 aura 290).
+	core.AddWeaponEffect(8720, func(agent core.Agent, _ proto.ItemSlot) {
+		agent.GetCharacter().AddBonusRangedCritRating(2 * core.CritRatingPerCritChance)
+	})
+
 	// Gloves - Threat
 	core.NewEnchantEffect(2613, func(agent core.Agent) {
 		character := agent.GetCharacter()
