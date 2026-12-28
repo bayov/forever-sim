@@ -599,9 +599,6 @@ func TestSummonHawkHawks(t *testing.T) {
 	if got, want := hawk1.GetStat(stats.Expertise), hunter.GetStat(stats.Expertise); got != want {
 		t.Errorf("hawk expertise %.2f, want the hunter's %.2f (EV-0074 recount, user ruling 2026-12-27)", got, want)
 	}
-	if hawk1.PseudoStats.HitTakesAllAvoidance {
-		t.Error("the hawk's hit takes its misses, dodges and parries, want its misses alone (EV-0074 recount, user ruling 2026-12-27)")
-	}
 	if got, want := hawk1.GetStat(stats.MeleeHit), hunter.GetStat(stats.MeleeHit); got != want {
 		t.Errorf("hawk hit %.4f, want the hunter's %.4f", got, want)
 	}

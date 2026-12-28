@@ -670,3 +670,7 @@ Agility +17 to +18 of the 2026-12-01 runs was the elixir rule (Settled).
   (theirs `sim/druid/item_idols.go:110-151`, EV-0306). Ours since 2026-12-27 (user ruling, `sim/druid/items.go`);
   before, no effect. Not worn by the presets. Theirs also stretches the Swarm's hit debuff with the dot, as ours
   does (the debuff follows the dot).
+- Idol of Primal Attraction (278969): every Shred that deals damage adds 1 s to Rake on its target (3 s on a
+  Demon), up to Rake's full 9 s left, and a Rake that then ends between two ticks deals a whole tick at its end
+  (theirs `sim/druid/item_idols.go:153-173`, EV-0331). Ours since 2026-12-28 (user ruling, `sim/druid/items.go`);
+  before, no effect.

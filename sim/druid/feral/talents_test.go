@@ -412,6 +412,63 @@ func TestCatIdolOfTheDream(t *testing.T) {
 	}
 }
 
+// TestCatIdolOfPrimalAttraction checks the idol (278969, user ruling 2026-12-28, wowsims/forever's
+// EV-0331): a Shred that deals damage moves Rake's end 1 sec later, 3 sec on a Demon, up to Rake's
+// full 9 sec left, and a Rake that then ends between two ticks deals a whole tick at its end.
+func TestCatIdolOfPrimalAttraction(t *testing.T) {
+	for _, c := range []struct {
+		name    string
+		idol    bool
+		mobType proto.MobType
+		shredAt time.Duration // after Rake goes up
+		landed  bool
+		end     time.Duration // after Rake goes up
+		ticks   int32
+	}{
+		{"no idol", false, proto.MobType_MobTypeHumanoid, 4 * time.Second, true, 9 * time.Second, 3},
+		{"1 sec", true, proto.MobType_MobTypeHumanoid, 4 * time.Second, true, 10 * time.Second, 4},
+		// It ends on a tick, so no tick of its own at the end.
+		{"3 sec on a Demon", true, proto.MobType_MobTypeDemon, 4 * time.Second, true, 12 * time.Second, 4},
+		{"capped at 9 sec left", true, proto.MobType_MobTypeDemon, 1 * time.Second, true, 10 * time.Second, 4},
+		{"dodged Shred", true, proto.MobType_MobTypeHumanoid, 4 * time.Second, false, 9 * time.Second, 3},
+	} {
+		item := int32(0)
+		if c.idol {
+			item = druid.IdolOfPrimalAttraction
+		}
+		sim, cat := newCatSimWith(t, "", int(proto.ItemSlot_ItemSlotRanged), item, &proto.FeralDruid_Options{})
+		unit := cat.CurrentTarget
+		unit.MobType = c.mobType
+		advance := func(until time.Duration) {
+			sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+			for sim.CurrentTime < until && !sim.Step() {
+			}
+		}
+		advance(time.Second)
+		start := sim.CurrentTime
+		rake := cat.Rake.Dot(unit)
+		rake.Apply(sim)
+		advance(start + c.shredAt)
+		shred := cat.Shred.NewResult(unit)
+		if c.landed {
+			shred.Outcome, shred.Damage = core.OutcomeHit, 100
+		} else {
+			shred.Outcome = core.OutcomeDodge
+		}
+		cat.Shred.DealDamage(sim, shred)
+		if got := rake.ExpiresAt() - start; got != c.end {
+			t.Errorf("%s: Rake ends %s after it went up, want %s", c.name, got, c.end)
+		}
+		advance(start + c.end + time.Millisecond)
+		if rake.IsActive() {
+			t.Errorf("%s: Rake still up after its end", c.name)
+		}
+		if got := cat.Rake.SpellMetrics()[unit.UnitIndex].Ticks; got != c.ticks {
+			t.Errorf("%s: Rake ticked %d times, want %d", c.name, got, c.ticks)
+		}
+	}
+}
+
 // TestCatPrepullClearcasting checks that the prepull_clearcasting option opens the fight with
 // Clearcasting, which went up a global cooldown before the pull, and Omen of Clarity's 10 sec
 // cooldown running from then.
