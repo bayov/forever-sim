@@ -12428,6 +12428,57 @@
      "commits": [
       "c26a35e0783b27752ebd4ddfc51ad25309f4ff63"
      ]
+    },
+    {
+     "title": "Retribution and Enhancement now use Wizard Oil instead of Shadow Oil, whose hit no longer grows with spell power: about 2 to 5 more DPS.",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Shaman"
+     ],
+     "commits": [
+      "2665a91f70b7da61fd43bda028d3b39309e1ddb9"
+     ]
+    },
+    {
+     "title": "Holy-talent and Shock Retribution are now Dwarf, Feral is now a Windshaper Skyborne and Affliction is now an Orc, each the stronger race for it.",
+     "kind": "sim",
+     "classes": [
+      "Paladin",
+      "Druid",
+      "Warlock"
+     ],
+     "commits": [
+      "d803c372a73c4b9c7ba8585a302c9158d3c89821"
+     ]
+    },
+    {
+     "title": "Retribution and Holy-talent Retribution now eat Smoked Desert Dumplings instead of Lobster Stew for a little more damage.",
+     "kind": "sim",
+     "classes": [
+      "Paladin"
+     ],
+     "commits": [
+      "d803c372a73c4b9c7ba8585a302c9158d3c89821"
+     ]
+    },
+    {
+     "title": "Spell haste on the stat sheet no longer adds up enchant bonuses that don't stack; your damage is unchanged.",
+     "kind": "sim",
+     "commits": [
+      "d803c372a73c4b9c7ba8585a302c9158d3c89821"
+     ]
+    },
+    {
+     "title": "Every class now waits 115 ms after a channeled spell ends before its next cast (was 50 ms for all but priests), as measured on Warcraft Logs.",
+     "kind": "rotation",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "4d74bac52b1dd8b3ba60155a19447ad3a04c108f"
+     ]
     }
    ],
    "internal": [
