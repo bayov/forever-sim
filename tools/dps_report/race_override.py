@@ -81,8 +81,9 @@ def has_gear(ov):
 
 def faction_set(ov):
     """Whether the override's gear set is the preset's set for the other faction (race_gear.py's `<gearSet>_horde` or
-    `_alliance`): gear the race wears because of its faction, not tuned around any racial."""
-    return bool(ov and (ov.get('gearSet') or '').endswith(('_horde', '_alliance')))
+    `_alliance`, or the unsuffixed set of a preset that wears one of those): gear the race wears because of its
+    faction, not tuned around any racial."""
+    return bool(ov and (ov.get('factionSet') or (ov.get('gearSet') or '').endswith(('_horde', '_alliance'))))
 
 
 def racial_gear(ov):
@@ -133,7 +134,11 @@ def load(bid, race, meta=None):
         return None
     p = own_path(bid, race)
     if os.path.exists(p):
-        return dict(json.load(open(p)), file=os.path.basename(p))
+        ov = dict(json.load(open(p)), file=os.path.basename(p))
+        gs = ov.get('gearSet')
+        if gs and meta.get('gearSet') in (gs + '_horde', gs + '_alliance'):
+            ov['factionSet'] = True
+        return ov
     base = meta.get('baseBuild')
     if not base or not os.path.exists(own_path(base, race)):
         return None
