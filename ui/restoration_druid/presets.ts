@@ -108,7 +108,7 @@ export const DefaultOptions = RestorationDruidOptions.create({
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
 // Arcane Elixir's spell damage doesn't heal), Flask of Supreme Power, the phase 1 oils only (Brilliant Wizard and
-// Brilliant Mana Oil are Zandalar vendor formulas).
+// Brilliant Mana Oil have no Forever source, auction or logged user).
 // The druid takes the Wicked Smoothie (20 Spirit), Flask of Distilled Wisdom and the Lesser Mana Oil in both roles
 // (docs/healing_druid.md, the split teams re-tune: Supreme Power's spell power heals nothing under Forever).
 export const DefaultConsumes = Consumes.create({

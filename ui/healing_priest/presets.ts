@@ -135,11 +135,10 @@ export const DefaultOptions = HealingPriestOptions.create({});
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
 // Arcane Elixir's spell damage doesn't heal), Flask of Distilled Wisdom (Supreme Power's spell power heals nothing
-// since the flask fix; re-tuned 2026-12-21, docs/healing_priest.md), any oil other players
-// can sell (2026-12-28: the Brilliant ones too).
-// The priests take Runn Tum Tuber Surprise (15 Intellect); Holy takes Brilliant Mana Oil (+0.5% damage carried
-// over Wizard Oil on the raid and Lesser Mana Oil on the tank), Discipline keeps Lesser Mana Oil
-// (DisciplineConsumes: no oil gains past the noise).
+// since the flask fix; re-tuned 2026-12-21, docs/healing_priest.md), the phase 1 oils only (Brilliant Wizard and
+// Brilliant Mana Oil have no Forever source, auction or logged user).
+// The priests take Runn Tum Tuber Surprise (15 Intellect); the raid healer the Wizard Oil, the tank healers the
+// Lesser Mana Oil (TankHealerConsumes).
 export const DefaultConsumes = Consumes.create({
 	defaultConjured: Conjured.ConjuredDemonicRune,
 	defaultPotion: Potions.MajorManaPotion,
@@ -147,14 +146,14 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodRunnTumTuberSurprise,
 	healingPowerBuff: HealingPowerBuff.GreaterClericsElixir,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.BrilliantManaOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	spiritElixir: SpiritElixir.ElixirOfSages,
 	zanzaBuff: ZanzaBuff.CerebralCortexCompound,
 });
-export const DisciplineConsumes = Consumes.create({ ...DefaultConsumes, mainHandImbue: WeaponImbue.LesserManaOil });
+export const TankHealerConsumes = Consumes.create({ ...DefaultConsumes, mainHandImbue: WeaponImbue.LesserManaOil });
 const DefaultConsumables = PresetUtils.makePresetEncounter('Healer consumables', undefined, { consumes: DefaultConsumes });
-const DisciplineConsumables = PresetUtils.makePresetEncounter('Discipline consumables', undefined, { consumes: DisciplineConsumes });
+const TankHealerConsumables = PresetUtils.makePresetEncounter('Tank healer consumables', undefined, { consumes: TankHealerConsumes });
 
 // The shared level 60 raid buffs and debuffs, as the Restoration shaman's.
 export const DefaultRaidBuffs = RaidBuffs.create({
@@ -221,7 +220,7 @@ export const PresetBuildHolyTankHealer = PresetUtils.makePresetBuild('Holy tank 
 	gear: DefaultGear,
 	talents: TalentsHoly,
 	rotation: APLHolyTankHealer,
-	encounter: DefaultConsumables,
+	encounter: TankHealerConsumables,
 });
 
 export const PresetBuildHolyRaidHealer = PresetUtils.makePresetBuild('Holy raid healer', {
@@ -243,7 +242,7 @@ export const PresetBuildDisciplineTankHealer = PresetUtils.makePresetBuild('Disc
 	gear: DefaultGear,
 	talents: TalentsDiscipline,
 	rotation: APLDisciplineTankHealer,
-	encounter: DisciplineConsumables,
+	encounter: TankHealerConsumables,
 });
 
 ///////////////////////////////////////////////////////////////////////////

@@ -5,7 +5,7 @@ Each variant changes one thing; bench it with bench.sh at the base's seed and co
 import copy,json,os,sys
 FLASKS=['FlaskOfTheTitans','FlaskOfSupremePower','FlaskOfNaturalPrecision','FlaskOfNaturalAccuracy','FlaskOfNaturalAggression','FlaskOfNaturalSwiftness']
 FOODS=['FoodSmokedDesertDumpling','FoodDirgesKickChimaerokChops','FoodNightfinSoup','FoodTenderWolfSteak','FoodGrilledSquid']
-ZANZA=['SpiritOfZanza','ROIDS','GroundScorpokAssay']
+ZANZA=['ROIDS','GroundScorpokAssay','LungJuiceCocktail']  # no Zanza potions in Phase 1 (standards 8a)
 # enchant effect ids by slot index (items list): head 0, neck 1, back 3, chest 4, wrist 5, hands 6, legs 8, feet 9, MH 14, OH 15
 ENCH={0:[1503,1506,1507,1508],8:[1503,1506,1507,1508],1:[1249019,1249059],3:[1219587,1889],4:[1891,1892],
       5:[1885,1248665,1886],6:[1248640,1887],9:[1887,929]}

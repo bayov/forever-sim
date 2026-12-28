@@ -172,19 +172,19 @@ export const DefaultConsumes = Consumes.create({
 	// Natural flasks' zones (the encounter's naturalFlaskZone), beats the Titans by 380 to 660.
 	flask: Flask.FlaskOfNaturalPrecision,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
-	// The stone goes on the main hand: a shield can't hold one. The Dense Sharpening Stone is the best stone a phase-1 player can get (the Elemental is raid-only, tank_fairness-20261112-1); the Dense Weightstone is -12.
+	// The stone goes on the main hand: a shield can't hold one. The Dense Sharpening Stone is the best stone a phase-1 player can get (the Elemental is within noise of it, 2026-12-28); the Dense Weightstone is -12.
 	mainHandImbue: WeaponImbue.DenseSharpeningStone,
 	strengthBuff: StrengthBuff.JujuPower,
-	// Round 4's raid set (docs/tank_warrior.md, Round 4 consumables, the full raid set): Spirit of Zanza (+78 to +161 over
-	// none; Balanced and Max survival), Rumsey Rum Black Label (+11 to +48) and the Goblin Sapper Charge (Engineering;
+	// Round 4's raid set (docs/tank_warrior.md, Round 4 consumables, the full raid set): the Ground Scorpok Assay (+20 to +47 over
+	// none; Balanced and Max survival; Spirit of Zanza isn't in Phase 1, standards 8a), Rumsey Rum Black Label (+11 to +48) and the Goblin Sapper Charge (Engineering;
 	// +181 to +212: its threat at the pull; the rotations throw it after the trinkets). Thrown explosives lose (their
 	// 1 sec cast at the pull costs 270 to 430), so none is taken (standards 11).
-	zanzaBuff: ZanzaBuff.SpiritOfZanza,
+	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 	alcohol: Alcohol.AlcoholRumseyRumBlackLabel,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 });
 
-// Max threat takes R.O.I.D.S. in the Zanza slot (+30 over Spirit of Zanza, +19 to +23 over Ground Scorpok Assay).
+// Max threat takes R.O.I.D.S. in the Zanza slot (+19 to +23 over Ground Scorpok Assay).
 export const MaxThreatConsumes = Consumes.create({
 	...DefaultConsumes,
 	zanzaBuff: ZanzaBuff.ROIDS,

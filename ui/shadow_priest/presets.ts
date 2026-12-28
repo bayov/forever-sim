@@ -320,7 +320,7 @@ export const DefaultOptions = Options.create({
 //   crit elixirs (Mongoose, Grizzly, Owl, Sages, Whale); the Elixir of Sages on top of the Owl
 //   would add 13.9. Spirit adds nothing, so the Spirit elixir slot stays empty. Greater Arcane Elixir is worth 16.0, Elixir of Shadow Power 18.3.
 // - Major Spellblasting Potion (47 spell damage for 30 sec) +8.2 over the Major Mana Potion.
-// - Brilliant Wizard Oil, +9 to +15 over Wizard Oil (which is +11 over none); other players can sell it.
+// - Wizard Oil +11. Brilliant Wizard Oil would be 12.5 ahead, but Forever's Phase 1 doesn't have it (standards 8a).
 //   Shadow Oil and Dragonbreath Chili add nothing.
 // - Flask of Supreme Power is 68 ahead of the Flask of Distilled Wisdom.
 // - Cerebral Cortex Compound (25 Intellect, a Blasted Lands quest) +3.2 at 120 / 180 / 300 sec.
@@ -334,7 +334,7 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodLobsterStew,
 	intellectElixir: IntellectElixir.ElixirOfTheOwl,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	zanzaBuff: ZanzaBuff.CerebralCortexCompound,

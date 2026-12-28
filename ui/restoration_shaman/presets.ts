@@ -127,13 +127,13 @@ export const DefaultTalents = TalentsRestorationTank;
 //                                 Options
 ///////////////////////////////////////////////////////////////////////////
 
-// No shaman imbue: the main hand carries a Brilliant Mana Oil.
+// No shaman imbue: the main hand carries an oil.
 export const DefaultOptions = RestorationShamanOptions.create({});
 
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
-// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil are
-// Zandalar vendor formulas).
+// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil have
+// no Forever source, auction or logged user).
 // The shaman takes Runn Tum Tuber Surprise (15 Intellect) and the Wizard Oil in both roles, and Flask of Distilled
 // Wisdom (2026-12-21): Flask of Supreme Power's 150 is spell damage only, which heals nothing, and the 2,000 mana
 // carries 3.4% more on the tank side and 0.5% on the raid (docs/healing_shaman.md).

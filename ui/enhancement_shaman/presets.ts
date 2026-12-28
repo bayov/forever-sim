@@ -665,8 +665,8 @@ const PresetBuildOptions = { shamanImbue: WeaponImbue.WindfuryWeapon };
 // Since the Dec 22 hotfix Shadow Oil's proc gains no spell power. Re-picked 2026-12-27 (10000
 // iterations on each report request): Wizard Oil is +2.3 to +3.6 over Shadow Oil and +0.2 to +1.0
 // over the Dense Sharpening Stone, and the Elixir of Shadow Power, which was only for the oil, is out.
-// Since raid-made consumables count when tradeable (2026-12-28): Brilliant Wizard Oil is +5.5 to +7.3
-// over Wizard Oil (the Elemental Sharpening Stone +4.5 to +6.1).
+// Re-picked 2026-12-28 among Phase 1 consumables (standards 8a): the Elemental Sharpening Stone is
+// +5.3 to +5.5 over Wizard Oil on the report requests.
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfCunning,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
@@ -689,7 +689,7 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodGrilledSquid,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,

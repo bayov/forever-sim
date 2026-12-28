@@ -109,16 +109,19 @@ Then make variants with `python3 -I tools/audit/consumables/var.py base.json out
 
 ## Standing checks (what scan.sh and the review enforce)
 
-- **Raid-made consumables are fair when tradeable or used by top players** (rule 8a, UPDATED 2026-12-28 user ruling:
-  "all tradeable ones" and "all that are used on warcraftlogs by top players too"):
-  - In: any consumable that doesn't bind (buyable from other players), or that top Forever players use on Warcraft
-    Logs, whatever its recipe's source: e.g. Brilliant Wizard Oil, Brilliant Mana Oil, Elemental Sharpening Stone,
-    Mageblood Potion. Check the bind and, where it binds, the logs.
-  - Still out: Enchant Weapon - Spell Power 2504 (MC formula; an enchant, not an item), Arcanum of Focus 2544 (ZG; out
-    unless it proves tradeable or logged), Talisman of Ephemeral Power (MC, gear), Fire-toasted Bun (holiday item, unless
-    tradeable and on sale).
-  - Allowed: Cerebral Cortex Compound (Blasted Lands quest); Elixir of Frost Power (holiday recipe, but the elixir
-    is tradeable); Mighty Intellect 2568 (Thorium Brotherhood Revered, borderline).
+- **Consumables must be in Forever's Phase 1** (rule 8a, UPDATED 2026-12-28 user rulings: "We're only using what's
+  available in phase 1 of WoW Forever", and "maybe WoW Forever has some of ZG's items from other sources ... you have
+  to check logs, you have to check the auction house, and you have to check Warcraft logs"):
+  - In, when any one holds: a Phase 1 source in Forever; a listing on Forever's auction house; a user in Forever
+    Warcraft Logs. Tradeable counts only for an item that exists in Phase 1. A Zul'Gurub or Zandalar source in Classic
+    doesn't decide it.
+  - Out, all three empty (checked 2026-12-28): Spirit / Sheen / Swiftness of Zanza, Brilliant Wizard Oil, Brilliant
+    Mana Oil, Mageblood Potion. Recheck when a new phase opens.
+  - In (checked): Elemental Sharpening Stone (auction house, logs); Arcanum of Focus 2544 (a Dire Maul enchant, logs).
+  - Still out: Enchant Weapon - Spell Power 2504 (MC formula; an enchant, not an item), Talisman of Ephemeral Power
+    (MC, gear), Fire-toasted Bun (holiday item, unless it is on sale or logged).
+  - Allowed: Cerebral Cortex Compound and the other Blasted Lands buffs (quests); Elixir of Frost Power (holiday recipe,
+    but the elixir is tradeable); Mighty Intellect 2568 (Thorium Brotherhood Revered, borderline).
 - **Trinkets:** DPS presets wear the real trinkets of their Phase 0 list (standards 8a, 43), which the gear pass
   checks. Tanks and healers keep synthetic 99xxxx trinkets. Relics are fine (Undermine vendor Pix Xizzix).
 - **At most one** of the five +2% crit elixirs (Mongoose, Grizzly, Owl, Sages, Whale) per Consumes preset.

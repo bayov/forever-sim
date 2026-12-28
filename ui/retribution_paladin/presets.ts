@@ -394,8 +394,8 @@ export const DefaultOptions = RetributionPaladinOptions.create({
 // Since the Dec 22 hotfix Shadow Oil's proc gains no spell power. Re-picked 2026-12-27 (10000
 // iterations on each report request): Wizard Oil is +2.7 to +4.9 over Shadow Oil and +1.3 to +3.5
 // over the Dense Weightstone, and the Elixir of Shadow Power, which was only for the oil, is out.
-// Since raid-made consumables count when tradeable (2026-12-28): the Elemental Sharpening Stone is
-// +5.3 / +5.1 over Wizard Oil on Level 60 / sub Holy (Brilliant Wizard Oil +4.9).
+// Since 2026-12-28 (standards 8a): the Elemental Sharpening Stone is over Wizard Oil on every build, +5.3 /
+// +5.1 on Level 60 / sub Holy, +2.5 on Shock and +2.9 vs Undead.
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfCunning,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
@@ -428,12 +428,7 @@ export const DefaultConsumes = Consumes.create({
 	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });
-// Shock and vs Undead also take Brilliant Wizard Oil over the stone (+5.7 and +6.4 against +2.4 and +2.8).
-export const LobsterConsumes = Consumes.create({
-	...DefaultConsumes,
-	food: Food.FoodLobsterStew,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
-});
+export const LobsterConsumes = Consumes.create({ ...DefaultConsumes, food: Food.FoodLobsterStew });
 
 // The level 60 raid (tools/rotopt/mksettings): both paladin blessings, Kings, Judgement of the
 // Crusader and of Wisdom from another paladin, every debuff, Curse of the Elements (10% Holy

@@ -305,8 +305,8 @@ export const TallstriderOptions = HunterOptions.create({
 // The ranged specs take Major Mana Potion (Major Frenzy Potion falls behind once the mana runs
 // out), Demonic Rune, Greater Mageblood Elixir (ahead of
 // Mageblood Potion) and Flask of Distilled Wisdom. Beast Mastery and Marksmanship put an Elemental
-// Sharpening Stone on the two-hander (+2.9 to +7.2); Lone Wolf, with no pet, would take Brilliant
-// Mana Oil (+1.8, the stone +1.1), as its request does. No pet consumables: Forever pets take no player buffs,
+// Sharpening Stone on the two-hander (+2.9 to +7.2); Lone Wolf, with no pet, would take Lesser
+// Mana Oil (+1.3, 0.3 over the stone), as its request does. No pet consumables: Forever pets take no player buffs,
 // and Juju and the pet scrolls are player-cast buffs on the pet (they would add 17 to Beast
 // Mastery if Forever allows them).
 export const DefaultConsumes = Consumes.create({

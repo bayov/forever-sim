@@ -147,9 +147,9 @@ export const DefaultOptions = EnhancementShamanOptions.create({
 
 // The tank bench's consumables (tools/tankbench/req/shaman_warden_*.json), searched per preset with the full raid
 // treatment (orchestration/standards.md item 11; docs/tank_shaman.md, Round 5). Every tank takes the same armor and
-// health elixirs (tank_fairness-20261104-1). Rockbiter Weapon stays on the main hand, and Brilliant Wizard Oil goes
-// beside it (2026-12-28: +12 to +22 at the three presets, Wizard Oil +7 to +13; the shaman imbue stacks with an oil
-// under Forever, as for Enhancement). The Greater Stoneshield Potion goes with the APLs' potion action (autocast never drinks a defensive
+// health elixirs (tank_fairness-20261104-1). Rockbiter Weapon stays on the main hand, and an Elemental Sharpening
+// Stone goes beside it (2026-12-28: +2.7 / +1.8 over Wizard Oil at Balanced / Max threat, level at Max survival; the
+// shaman imbue stacks with a stone or oil under Forever, as for Enhancement). The Greater Stoneshield Potion goes with the APLs' potion action (autocast never drinks a defensive
 // potion). Balanced is the default. Balanced takes no Demonic Rune since it costs life (2026-12-21: +6.3 / +7.5, then
 // +10.3 on the final rotation); Max threat and Max survival keep it (without it -11.4 and -2.2).
 export const BalancedConsumes = Consumes.create({
@@ -163,15 +163,16 @@ export const BalancedConsumes = Consumes.create({
 	food: Food.FoodDirgesKickChimaerokChops,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	strengthBuff: StrengthBuff.JujuPower,
-	zanzaBuff: ZanzaBuff.SpiritOfZanza,
+	zanzaBuff: ZanzaBuff.LungJuiceCocktail,
 });
-// Max threat takes the Flask of Natural Precision and the Ground Scorpok Assay for Spirit of Zanza. Balanced and Max
+// Balanced and Max survival take the Lung Juice Cocktail (Spirit of Zanza isn't in Phase 1, standards 8a: +3 / +7 over
+// the Ground Scorpok Assay). Max threat takes the Flask of Natural Precision and the Assay. Balanced and Max
 // survival take the Flask of the Titans since the Nov 10 shaman notes (2026-11-12, 10,000 iterations, seeds 1 / 2:
 // Balanced +13.5 / +19.0, Max survival +254.6 / +230.3 over Natural Precision; Supreme Power loses at Max threat).
 export const MaxThreatConsumes = Consumes.create({
@@ -299,7 +300,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
 	tooltip:
-		'Scored with survival weighed at 1 (docs/tank_sim.md). Tauren, Lightning Shield, Lightning Bolt at 5 Maelstrom Weapon stacks, Mana Spring Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, Greater Stoneshield Potion on cooldown, no Demonic Rune.',
+		'Scored with survival weighed at 1 (docs/tank_sim.md). Tauren, Lightning Shield, Lightning Bolt at 5 Maelstrom Weapon stacks, Mana Spring Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Lung Juice Cocktail, Greater Stoneshield Potion on cooldown, no Demonic Rune.',
 	gear: GearLevel60SyntheticArmorTrinketBalanced,
 	talents: TalentsLevel60Tank,
 	rotation: APLLevel60Balanced,
@@ -309,7 +310,7 @@ export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
 	tooltip:
-		'Scored with survival weighed at 3 (docs/tank_sim.md). Tauren, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Healing Stream Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Spirit of Zanza, the Demonic Rune, Greater Stoneshield Potion on cooldown, no Mageblood.',
+		'Scored with survival weighed at 3 (docs/tank_sim.md). Tauren, Maelstrom Weapon 5 and Lightning Bolt at 5 stacks, Healing Stream Totem, Searing Totem and Fire Nova in the last 60 sec, the armor trinket held for the last 25 sec, Superior Deflection on the wrists. Consumables: Flask of the Titans, Lung Juice Cocktail, the Demonic Rune, Greater Stoneshield Potion on cooldown, no Mageblood.',
 	gear: GearLevel60SyntheticArmorTrinket,
 	talents: TalentsLevel60TankMaxSurvival,
 	rotation: APLLevel60MaxSurvival,

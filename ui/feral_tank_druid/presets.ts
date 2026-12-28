@@ -153,8 +153,9 @@ export const DefaultRotation = DruidRotation.create({
 // Weightstone on the mace, and the Mighty Rage Potion at the pull. Round 4: the Goblin Sapper Charge (Engineering;
 // usable in Bear Form, tank_mechanics-15) gains 180 to 300; every filler explosive (Goblin Land Mine, EZ-Thro Dark
 // Bomb or Thorium Grenade) loses 4 to 18 after it, so there is none. Round 5 (Consumables, round 5): Rumsey Rum
-// Black Label (+6 to +76) and Spirit of Zanza at Balanced and Max survival (R.O.I.D.S. at Max threat; the Blasted
-// Lands buffs share the Zanza slot).
+// Black Label (+6 to +76) and the Ground Scorpok Assay at Balanced and Max survival (R.O.I.D.S. at Max threat; the
+// Blasted Lands buffs share a slot). Spirit of Zanza isn't in Phase 1 (standards 8a, 2026-12-28); the Assay is
+// +20 / +43 over an empty slot, level with the Lung Juice Cocktail.
 export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
 	alcohol: Alcohol.AlcoholRumseyRumBlackLabel,
@@ -166,14 +167,14 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodSmokedDesertDumpling,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
 	// +2.5 Balanced and +1.0 Max threat over the Dense Weightstone, level at Max survival (2026-12-28, 10,000
-	// iterations; raid-made consumables count when other players can sell them).
+	// iterations; the stone is on the Phase 1 auction house and in the logs).
 	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	strengthBuff: StrengthBuff.JujuPower,
-	zanzaBuff: ZanzaBuff.SpiritOfZanza,
+	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 
-// Max threat takes R.O.I.D.S. for Spirit of Zanza (+41).
+// Max threat takes R.O.I.D.S. for the Assay.
 export const MaxThreatConsumes = Consumes.create({
 	...DefaultConsumes,
 	zanzaBuff: ZanzaBuff.ROIDS,
@@ -282,7 +283,7 @@ export const EncounterLevel60Tank = PresetUtils.makePresetEncounter(
 	},
 );
 
-// The same fight with Max threat's consumables (R.O.I.D.S. for Spirit of Zanza).
+// The same fight with Max threat's consumables (R.O.I.D.S. for the Ground Scorpok Assay).
 export const EncounterLevel60TankMaxThreat = PresetUtils.makePresetEncounter('Generic boss, tanking (Max threat)', EncounterLevel60Tank.encounter, {
 	tanks: EncounterLevel60Tank.tanks,
 	healingModel: EncounterLevel60Tank.healingModel,
@@ -309,7 +310,7 @@ export const EncounterLevel60TankMaxSurvival = PresetUtils.makePresetEncounter('
 // was a Tauren (Endurance's 5% health) until the user's ruling of 2026-12-08: on its legal Alliance Phase 0 set the
 // Night Elf leads the Tauren (on the Horde copy) by 39.3 (2.5), paired over the same 40,000 fights.
 export const PresetBuildMaxThreat = PresetUtils.makePresetBuild('Max threat', {
-	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Strength enchants on the head, legs, wrist and weapon; Enrage under 80 Rage; Maul from 65 Rage; Lacerate kept up from 5 sec left; Barkskin on cooldown from 20 sec in; R.O.I.D.S. for Spirit of Zanza.',
+	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Strength enchants on the head, legs, wrist and weapon; Enrage under 80 Rage; Maul from 65 Rage; Lacerate kept up from 5 sec left; Barkskin on cooldown from 20 sec in; R.O.I.D.S. for the Ground Scorpok Assay.',
 	gear: GearLevel60Phase1SyntheticMaxThreat,
 	talents: TalentsBear,
 	rotation: APLMaxThreat,
