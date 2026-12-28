@@ -243,4 +243,10 @@ var EnchantOverrides = []*proto.UIEnchant{
 	{EffectId: 663, ItemId: 10546, SpellId: 12459, Name: "Deadly Scope", Quality: proto.ItemQuality_ItemQualityRare, Stats: stats.Stats{}.ToFloatArray(), Type: proto.ItemType_ItemTypeRanged},
 	{EffectId: 664, ItemId: 10548, SpellId: 12460, Name: "Sniper Scope", Quality: proto.ItemQuality_ItemQualityRare, Stats: stats.Stats{}.ToFloatArray(), Type: proto.ItemType_ItemTypeRanged},
 	{EffectId: 2523, ItemId: 18283, SpellId: 22779, Name: "Biznicks 247x128 Accurascope", Quality: proto.ItemQuality_ItemQualityRare, Stats: stats.Stats{}.ToFloatArray(), Type: proto.ItemType_ItemTypeRanged},
+	// Forever's scope (client 1.60.1.71619): item 279272 casts 1307050, which puts enchant 8720 on a
+	// bow, gun or crossbow. The enchant's spell 1310308 is aura 290, +2% crit with ranged weapons.
+	// Its schematic (279321, Engineering 300) is Barrow Deeps loot; the scope itself isn't bound.
+	// No stats here: they would give melee and spells the crit too (sim/common/enchant_effects.go).
+	// No ItemId, like the Forever kits: gen_db has no item tooltip for it.
+	{EffectId: 8720, SpellId: 1307050, Name: "SAF-T Ultra Precision Scope", Quality: proto.ItemQuality_ItemQualityRare, Stats: stats.Stats{}.ToFloatArray(), Type: proto.ItemType_ItemTypeRanged},
 }
