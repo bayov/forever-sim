@@ -48,9 +48,6 @@ func init() {
 			// (they were 4.3 to 6.2 at 180 sec at 5 yd). The EZ-Thro Dark Bomb lost 5.6 to 6.7 on
 			// Shadow and tied on Smite (+0.4) at 25 yd, so no explosive.
 			player.DistanceFromTarget = 22
-			// 115 ms from a channel's end to the next cast, the presets' (user ruling 2026-12-27; Warcraft
-			// Logs median 116 ms after a full Mind Flay, against 1 ms between hard casts).
-			player.ChannelClipDelayMs = 115
 		},
 	}
 	// Shadow + Holy adds Greater Mageblood (ui/shadow_priest/presets.ts ConsumesHoly): the Holy

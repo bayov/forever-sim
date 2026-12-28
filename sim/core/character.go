@@ -336,10 +336,8 @@ func (character *Character) BaseEquipStats() stats.Stats {
 // TestMeleeOnlyHasteEnchants and TestCastingHasteEnchants check every haste enchant of the
 // database against it.
 //
-// An enchant's attack speed (342, 319, 140) stacks with every other. Its casting speed is
-// aura 65, A_MOD_CASTING_SPEED_NOT_STACK: only the largest of those counts (Unit.
-// AddCastSpeedNotStack), so Arcanum on head and legs with Minor Haste on the gloves is 1%, as is
-// any of them beside a tier set's 1% (1300934, 1300945, 1300951, 1300957, 1300968).
+// An enchant's attack speed (342, 319, 140) and its casting speed (65) multiply with every other
+// (Unit.MultiplyCastSpeed): Arcanum on head and legs with Minor Haste on the gloves is 1.01^3.
 var meleeOnlyHasteEnchants = map[int32]bool{34: true}
 
 func (character *Character) applyEquipment() {
@@ -351,14 +349,6 @@ func (character *Character) applyEquipment() {
 		equipStats = character.addEquipRatings(equipStats)
 		equipStats = character.unifyEquipHitAndCrit(equipStats)
 	}
-	// The enchants' casting speed doesn't stack (AddCastSpeedNotStack below), so the SpellHaste
-	// stat, which only shows it, counts the largest one too.
-	sum, largest := 0.0, 0.0
-	for _, item := range character.Equipment {
-		sum += item.Enchant.Stats[stats.SpellHaste]
-		largest = max(largest, item.Enchant.Stats[stats.SpellHaste])
-	}
-	equipStats[stats.SpellHaste] -= sum - largest
 	character.AddStats(equipStats)
 	character.equipStatsApplied = true
 
@@ -380,7 +370,7 @@ func (character *Character) applyEquipment() {
 		}
 
 		if item.Enchant.Stats[stats.SpellHaste] != 0 {
-			character.AddCastSpeedNotStack(1 + item.Enchant.Stats[stats.SpellHaste]/100)
+			character.PseudoStats.CastSpeedMultiplier *= 1 + item.Enchant.Stats[stats.SpellHaste]/100
 		}
 
 		character.PseudoStats.BonusPhysicalDamage += item.BonusPhysicalDamage

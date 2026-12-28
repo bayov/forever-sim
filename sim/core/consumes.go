@@ -120,7 +120,7 @@ func applyNaturalFlask(character *Character, flask proto.Flask) {
 	case proto.Flask_FlaskOfNaturalSwiftness:
 		character.PseudoStats.MeleeSpeedMultiplier *= 1.02
 		character.PseudoStats.RangedSpeedMultiplier *= 1.02
-		character.AddCastSpeedNotStack(1.02) // aura 65, which doesn't stack
+		character.PseudoStats.CastSpeedMultiplier *= 1.02 // aura 65, multiplies with the rest (Unit.MultiplyCastSpeed)
 	}
 }
 

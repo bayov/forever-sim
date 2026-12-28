@@ -9,9 +9,10 @@ import (
 	"github.com/wowsims/classic/sim/core/simsignals"
 )
 
-// Spellstone's haste and Berserking are both aura 65, which doesn't stack: a Forever Troll has
-// the larger of the two alone.
-func TestSpellstoneDoesNotStackWithBerserking(t *testing.T) {
+// Spellstone's haste and Berserking are both aura 65, which multiplies with every other casting
+// speed under Forever (Unit.MultiplyCastSpeed; the logs show it for the haste enchants, not for
+// this pair).
+func TestSpellstoneStacksWithBerserking(t *testing.T) {
 	newTroll := func(imbue proto.WarlockOptions_WeaponImbue) (*core.Simulation, *DpsWarlock) {
 		player := &proto.Player{
 			Race:      proto.Race_RaceTroll,
@@ -38,8 +39,8 @@ func TestSpellstoneDoesNotStackWithBerserking(t *testing.T) {
 	}
 	berserking := lock.GetAura("Berserking (10)")
 	berserking.Activate(sim)
-	if got := speed(); math.Abs(got-1.1) > 1e-9 {
-		t.Errorf("Spellstone and Berserking make casts x%.6f faster, want x1.10", got)
+	if got := speed(); math.Abs(got-1.02*1.1) > 1e-9 {
+		t.Errorf("Spellstone and Berserking make casts x%.6f faster, want x%.4f", got, 1.02*1.1)
 	}
 	berserking.Deactivate(sim)
 	if got := speed(); math.Abs(got-1.02) > 1e-9 {

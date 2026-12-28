@@ -387,18 +387,6 @@ func (parentAura *Aura) AttachMultiplyAttackSpeed(unit *Unit, value float64) *Au
 	return parentAura
 }
 
-// Adds an A_MOD_CASTING_SPEED_NOT_STACK (aura 65) casting speed to a parent Aura: only the
-// largest of those on the unit counts (Unit.AddCastSpeedNotStack).
-// Note: Only use when parent aura is used through RegisterAura() not GetOrRegisterAura. Otherwise this might apply multiple times.
-func (parentAura *Aura) AttachCastSpeedNotStack(unit *Unit, multiplier float64) *Aura {
-	parentAura.ApplyOnGain(func(aura *Aura, sim *Simulation) {
-		unit.AddCastSpeedNotStack(multiplier)
-	}).ApplyOnExpire(func(aura *Aura, sim *Simulation) {
-		unit.RemoveCastSpeedNotStack(multiplier)
-	})
-	return parentAura
-}
-
 // Adds a Cast Speed Multiplier Stat to a parent Aura
 // Note: Only use when parent aura is used through RegisterAura() not GetOrRegisterAura. Otherwise this might apply multiple times.
 func (parentAura *Aura) AttachMultiplyCastSpeed(unit *Unit, value float64) *Aura {

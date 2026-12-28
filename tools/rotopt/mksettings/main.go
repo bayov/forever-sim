@@ -187,6 +187,9 @@ func main() {
 		Rotation:           core.GetAplRotation(setup.uiDir+"/apls", *apl).Rotation,
 		DistanceFromTarget: 5,
 		ReactionTimeMs:     200,
+		// 115 ms from a channel's end to the next cast for every class, the presets' (user rulings
+		// 2026-12-27; Warcraft Logs medians after a full channel: Mind Flay 116 ms, Arcane Missiles
+		// 146, Wrack 128, against 0 to 1 ms between hard casts).
 		ChannelClipDelayMs: 115,
 	}
 	if setup.professions[0] != proto.Profession_ProfessionUnknown {

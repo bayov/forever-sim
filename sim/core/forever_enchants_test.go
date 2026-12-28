@@ -100,8 +100,8 @@ func TestMeleeOnlyHasteEnchants(t *testing.T) {
 
 // Every enchant whose client spell has aura 65 (A_MOD_CASTING_SPEED_NOT_STACK) gives casting
 // speed, its SpellHaste, and no other enchant does: Arcanum of Rapidity (2543) and Minor Haste
-// (931) at 1% (forever_enchants.json). applyEquipment puts it on through AddCastSpeedNotStack,
-// so only the largest counts (TestCastingHasteDoesNotStack in sim/hunter).
+// (931) at 1% (forever_enchants.json). applyEquipment multiplies them with every other casting
+// speed (TestCastingHasteStacks in sim/hunter).
 func TestCastingHasteEnchants(t *testing.T) {
 	raw, err := os.ReadFile("../../assets/db_inputs/forever_enchants.json")
 	if err != nil {
