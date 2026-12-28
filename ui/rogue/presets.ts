@@ -388,8 +388,8 @@ export const P1Consumes = Consumes.create({
 	// Swiftness 13 to 26 and Aggression 25 to 31 behind.
 	flask: Flask.FlaskOfNaturalPrecision,
 	food: Food.FoodFlankAuPoivre,
-	mainHandImbue: WeaponImbue.DenseSharpeningStone,
-	offHandImbue: WeaponImbue.DenseSharpeningStone,
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
+	offHandImbue: WeaponImbue.ElementalSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
@@ -408,18 +408,14 @@ export const DefaultConsumes = {
 // Combat Daggers drinks the Flask of Natural Accuracy: its 5% hit does more for the white hits (the
 // dual wield cap is 27%) than Precision's expertise, on the 9% set too (+0.1 to +0.6 at 120 / 180 / 300
 // sec on five of the six seed set and length pairs, 0.4 behind on the sixth; 770.3 against 769.7 at 180 sec).
-// The Combat builds hold a mace in the off hand, which takes a Dense Weightstone: a sharpening stone
-// goes on an edged weapon only (the stones' SpellEquippedItems), and the weightstone adds the same 8.
+// Both blades and the Combat builds' off hand mace take an Elemental Sharpening Stone, which fits any
+// melee weapon.
 export const P1CombatDaggersConsumes = Consumes.create({
 	...P1Consumes,
 	flask: Flask.FlaskOfNaturalAccuracy,
-	offHandImbue: WeaponImbue.DenseWeightstone,
 });
 
-export const P1CombatSwordsConsumes = Consumes.create({
-	...P1Consumes,
-	offHandImbue: WeaponImbue.DenseWeightstone,
-});
+export const P1CombatSwordsConsumes = P1Consumes;
 
 // The shared level 60 raid (both blessings, every debuff but Curse of Shadow), with the rogue in a melee
 // group: Battle Shout, Strength of Earth and Windfury Totem, and Grace of Air from a second shaman in the raid as well (the user's ruling 2026-10-16, "both totems": client 1.60.1.70425 lets Grace of Air stack with Windfury Totem and makes both raid-wide).

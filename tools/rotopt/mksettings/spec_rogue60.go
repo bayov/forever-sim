@@ -28,9 +28,8 @@ func rogueLevel60Raid(raidBuffs *proto.RaidBuffs, _ *proto.IndividualBuffs, debu
 // Assay is 4.9 ahead of R.O.I.D.S. The caster elixirs are left out, as for the warrior and
 // the feral druid: Flask of Supreme Power and Greater Arcane Elixir add 8 DPS, all of it
 // through Dragonbreath Chili scaling with spell power, and no rogue drinks them. The Elixir
-// of the Mongoose is the one +2% crit elixir. Both blades carry a Dense Sharpening Stone (+8
-// damage): Forever's poisons are class imbues beside it (see rogueWithSpec). Elemental Sharpening
-// Stone's plans are Molten Core only.
+// of the Mongoose is the one +2% crit elixir. Both weapons carry an Elemental Sharpening Stone (+2%
+// melee crit each, +9 to +23 over two Dense stones): Forever's poisons are class imbues beside it (see rogueWithSpec).
 func rogueLevel60Consumes() *proto.Consumes {
 	return &proto.Consumes{
 		AgilityElixir:     proto.AgilityElixir_ElixirOfTheMongoose,
@@ -41,8 +40,8 @@ func rogueLevel60Consumes() *proto.Consumes {
 		FillerExplosive:   proto.Explosive_ExplosiveGoblinLandMine,
 		Flask:             proto.Flask_FlaskOfNaturalPrecision,
 		Food:              proto.Food_FoodFlankAuPoivre,
-		MainHandImbue:     proto.WeaponImbue_DenseSharpeningStone,
-		OffHandImbue:      proto.WeaponImbue_DenseSharpeningStone,
+		MainHandImbue:     proto.WeaponImbue_ElementalSharpeningStone,
+		OffHandImbue:      proto.WeaponImbue_ElementalSharpeningStone,
 		SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
 		StrengthBuff:      proto.StrengthBuff_JujuPower,
 		ZanzaBuff:         proto.ZanzaBuff_GroundScorpokAssay,

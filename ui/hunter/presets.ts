@@ -303,8 +303,10 @@ export const TallstriderOptions = HunterOptions.create({
 // Marksmanship and Lone Wolf, fairness-20261207-4),
 // Flank au Poivre and Elixir of Greater Intellect.
 // The ranged specs take Major Mana Potion (Major Frenzy Potion falls behind once the mana runs
-// out), Demonic Rune, Greater Mageblood Elixir (Mageblood Potion's recipe only comes from
-// Zandalar) and Flask of Distilled Wisdom. No pet consumables: Forever pets take no player buffs,
+// out), Demonic Rune, Greater Mageblood Elixir (ahead of
+// Mageblood Potion) and Flask of Distilled Wisdom. Beast Mastery and Marksmanship put an Elemental
+// Sharpening Stone on the two-hander (+2.9 to +7.2); Lone Wolf, with no pet, would take Brilliant
+// Mana Oil (+1.8, the stone +1.1), as its request does. No pet consumables: Forever pets take no player buffs,
 // and Juju and the pet scrolls are player-cast buffs on the pet (they would add 17 to Beast
 // Mastery if Forever allows them).
 export const DefaultConsumes = Consumes.create({
@@ -339,8 +341,8 @@ export const DefaultConsumes = Consumes.create({
 });
 
 // Survival never runs short of mana, so the rune, Mageblood and the flask do nothing for it. It
-// takes Major Frenzy Potion (+5.9), Dragonbreath Chili (+3.2) and a Dense Sharpening Stone on each
-// weapon (+9.2, measured on the swords; Elemental Sharpening Stone's plans only drop in Molten Core). Fire-toasted Bun's 2%
+// takes Major Frenzy Potion (+5.9), Dragonbreath Chili (+3.2) and an Elemental Sharpening Stone on
+// each weapon (+19.8 to +20.9 over two Dense stones). Fire-toasted Bun's 2%
 // hit would add 9, but Forever's is a seasonal item that expires 14 days after looting.
 export const SurvivalConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
@@ -359,8 +361,8 @@ export const SurvivalConsumes = Consumes.create({
 	// Frenzy Potion stays 1.0 ahead of the Dragonfire Potion and 1.4 of Caustic Smog.
 	flask: Flask.FlaskOfNaturalPrecision,
 	food: Food.FoodFlankAuPoivre,
-	mainHandImbue: WeaponImbue.DenseSharpeningStone,
-	offHandImbue: WeaponImbue.DenseSharpeningStone,
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
+	offHandImbue: WeaponImbue.ElementalSharpeningStone,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	strengthBuff: StrengthBuff.JujuPower,

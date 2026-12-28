@@ -165,7 +165,9 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfNaturalPrecision,
 	food: Food.FoodSmokedDesertDumpling,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
-	mainHandImbue: WeaponImbue.DenseWeightstone,
+	// +2.5 Balanced and +1.0 Max threat over the Dense Weightstone, level at Max survival (2026-12-28, 10,000
+	// iterations; raid-made consumables count when other players can sell them).
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	strengthBuff: StrengthBuff.JujuPower,
 	zanzaBuff: ZanzaBuff.SpiritOfZanza,

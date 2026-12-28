@@ -272,6 +272,7 @@ CONSUME_ICON = {'scroll of imbue greater flame': 'inv_10_inscription2_repcontrac
                 'conjured rogue thistle tea': 'inv_drink_milk_05', 'goblin sapper': 'spell_fire_selfdestruct', 'explosive goblin land mine': 'inv_shield_08',
                 'lobster stew': 'inv_drink_17', 'grilled squid': 'inv_misc_fish_13', 'smoked desert dumpling': 'inv_misc_food_64',
                 'flank au poivre': 'inv_misc_food_65', 'wizard oil': 'inv_potion_105', 'shadow oil': 'inv_potion_23',
+                'brilliant wizard oil': 'inv_potion_105', 'brilliant mana oil': 'inv_potion_100', 'elemental sharpening stone': 'inv_stone_02',
                 'dense sharpening stone': 'inv_stone_sharpeningstone_05', 'instant poison': 'ability_poisons', 'deadly poison': 'ability_rogue_dualweild',
                 'cerebral cortex compound': 'inv_potion_32', 'ground scorpok assay': 'inv_misc_dust_02', 'roids': 'inv_stone_15',
                 'alchemy': 'trade_alchemy', 'blacksmithing': 'trade_blacksmithing', 'engineering': 'trade_engineering', 'leatherworking': 'inv_misc_armorkit_17',
