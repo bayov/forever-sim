@@ -6,7 +6,7 @@
   "isDefault": false,
   "pr": 104,
   "race": "Orc",
-  "talents": "05500023035001351-0050003201-034",
+  "talents": "05500021035201351-0050003201-034",
   "treeNames": [
     "Affliction",
     "Demonology",
@@ -33,6 +33,7 @@
     "Shadow Mastery",
     "Malevolence",
     "Pandemic",
+    "Nightfall",
     "Demonic Sacrifice",
     "Ruin"
   ],
@@ -46,8 +47,9 @@
     "Death Coil, then Searing Pain, when the filler would not land before the fight ends",
     "Troll Berserking right before a Shadow Bolt, so the haste goes on cast spells, not instants",
     "Siphon Life when it is down",
-    "Wrack whenever nothing above it is due: while it channels, Corruption, Siphon Life and Bane of Agony tick twice as fast",
-    "Shadow Bolt as the filler (in practice only the pre-pull cast: Wrack takes every free GCD)"
+    "Shadow Bolt while Shadow Trance (Nightfall) is up, when it is instant",
+    "Wrack whenever nothing above it is due: while it channels, Corruption, Siphon Life and Bane of Agony tick twice as fast. It is cut when Corruption or Bane of Agony drops, so that goes up again at once, as top players do (Warcraft Logs, 2026-12-28)",
+    "Shadow Bolt as the filler (in practice only the pre-pull cast: Wrack takes every free GCD Shadow Trance doesn't)"
   ],
   "consumes": [
     "Flask of Supreme Power",

@@ -150,9 +150,13 @@ export const RotationLevel60Destruction = PresetUtils.makePresetAPLRotation('Des
 // channelled whenever nothing else is due. Since hotfix 113766 (2026-11-10) the three tick twice as
 // fast while Wrack channels, so Bane of Agony replaces Bane of Doom (whose one tick it doesn't speed
 // up) and Corruption is recast 2.5 sec before it runs out: 956.2 to 1077.1 at 180 sec (rotopt).
+// Since 2026-12-28 (user ruling, Forever's Warcraft Logs of 34 top Affliction warlocks), as top players play it: Shadow
+// Bolt while Shadow Trance (Nightfall) is up, above Wrack, and Wrack cut when Corruption or Bane of Agony drops (the
+// players cut it at 55% and 65% of the ticks where one is due, 6% with nothing due). Not cut for Shadow Trance: that
+// lost 7 DPS. The Shadow Bolt line needs the Nightfall talent, or it casts Shadow Bolt always.
 export const RotationLevel60Affliction = PresetUtils.makePresetAPLRotation('Affliction', Level60AfflictionAPL, {
 	group: 'Synthetic',
-	tooltip: 'The Level 60 rotation for the Affliction talents: Corruption, Bane of Agony and Siphon Life kept up, Wrack channelled whenever nothing else is due.',
+	tooltip: 'The Level 60 rotation for the Affliction talents: Corruption, Bane of Agony and Siphon Life kept up, Shadow Bolt on Shadow Trance, Wrack channelled whenever nothing else is due and cut when Corruption or Bane of Agony drops.',
 });
 export const RotationLevel60AfflictionShadowBolt = PresetUtils.makePresetAPLRotation('Affliction Shadow Bolt', Level60AfflictionShadowBoltAPL, {
 	group: 'Synthetic',
@@ -296,12 +300,18 @@ export const TalentsLevel60Destruction = PresetUtils.makePresetTalents('Destruct
 // Phase 0 gear (2026-11-24, step 4): the talent search at 180 sec on the Phase 0 set (6% spell hit), no Immolate,
 // moved Fel Concentration 1 to 3 and Aftermath 4 into Improved Shadow Bolt 3: +3.7 / +3.4 / +2.8 at 120 / 180 / 300 sec
 // (20,000 iterations), was 05500021035001351-0050003201-005004.
+// Nightfall 2/2 since 2026-12-28 (user ruling, Forever's Warcraft Logs: 32 of 34 top Affliction warlocks show Shadow
+// Trance, and every Shadow Bolt they cast mid-Wrack was an instant under it; wowsims/forever's aff_wrack build takes it
+// too): Fel Concentration 3 to 1 for Nightfall 0 to 2, with the rotation's Shadow Bolt under Shadow Trance and Wrack cut
+// when Corruption or Bane of Agony drops. 994.1 to 1043.4 on the report request at 180 sec (20,000 iterations; 1046.7
+// with no channel delay after a cut, the same day), was 05500023035001351-0050003201-034. The tree is legal (16 points
+// before the Nightfall row, 23 before Siphon Life's).
 export const TalentsLevel60Affliction = PresetUtils.makePresetTalents(
 	'Affliction',
-	SavedTalents.create({ talentsString: '05500023035001351-0050003201-034' }),
+	SavedTalents.create({ talentsString: '05500021035201351-0050003201-034' }),
 	{
 		group: 'Synthetic',
-		tooltip: 'Deep Affliction with Wrack and Siphon Life, the Imp sacrificed for 15% Shadow damage.',
+		tooltip: 'Deep Affliction with Wrack, Siphon Life and Nightfall, the Imp sacrificed for 15% Shadow damage.',
 	},
 );
 // Shadow Bolt Affliction (the Affliction preset until round 70753), the best build with 30 points in Affliction: Shadow Mastery, Pandemic, Malevolence and

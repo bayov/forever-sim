@@ -109,6 +109,16 @@ func (warlockRotation) Knobs() []Knob {
 		// Agony, not Doom, since hotfix 113766), 3 while Corruption, Siphon Life and the bane are up
 		// (Soul Siphon counts all three), 4 whenever nothing above it is due.
 		{Name: "wrack", Default: 0, Min: 0, Max: 4, Step: 1},
+		// Shadow Bolt while Shadow Trance (Nightfall's proc) is up, when it is instant, above Wrack and
+		// the filler. Top Affliction players do (user ruling 2026-12-28: 32 of 34 logged show Shadow
+		// Trance, and every Shadow Bolt mid-Wrack was an instant under it). A build without Nightfall
+		// must keep this at 0: the sim drops a condition on an aura the character doesn't have, so the
+		// line would cast Shadow Bolt always.
+		{Name: "trance", Default: 0, Min: 0, Max: 1, Step: 1},
+		// With wrack 4, cut Wrack when Corruption or Bane of Agony drops, so it goes up again at once: the logged
+		// players cut Wrack at 55% and 65% of the ticks where one is due, 6% with nothing due (user
+		// ruling 2026-12-28).
+		{Name: "wrackCut", Default: 0, Min: 0, Max: 1, Step: 1},
 		// The filler: 1 Shadow Bolt, 2 Incinerate while Immolate is up and Shadow Bolt
 		// otherwise, 3 Searing Pain, 4 Drain Life, 5 Drain Soul.
 		{Name: "filler", Default: 1, Min: 1, Max: 5, Step: 1},
@@ -222,6 +232,9 @@ func (warlockRotation) Build(k Knobs) *proto.APLRotation {
 	case 2:
 		items = append(items, cast(lockSoulFire, auraIsActive(lockDecimation), "Soul Fire while Decimation cuts its cast."))
 	}
+	if k["trance"] == 1 {
+		items = append(items, cast(lockShadowBolt, auraIsActive(lockShadowTrance), "Shadow Bolt while Shadow Trance (Nightfall) is up: it is instant then."))
+	}
 	switch k["wrack"] {
 	case 1:
 		items = append(items, cast(lockWrack, and(dotIsActive(lockCorruption), or(dotIsActive(lockBaneOfAgony), dotIsActive(lockBaneOfDoom))), "Wrack while Corruption and the bane are up."))
@@ -230,7 +243,12 @@ func (warlockRotation) Build(k Knobs) *proto.APLRotation {
 	case 3:
 		items = append(items, cast(lockWrack, and(dotIsActive(lockCorruption), dotIsActive(lockSiphonLife), or(dotIsActive(lockBaneOfAgony), dotIsActive(lockBaneOfDoom))), "Wrack while Corruption, Siphon Life and the bane are up."))
 	case 4:
-		items = append(items, cast(lockWrack, nil, "Wrack whenever nothing above it is due."))
+		if k["wrackCut"] == 1 {
+			items = append(items, channel(lockWrack, nil, or(not(dotIsActive(lockCorruption)), not(dotIsActive(lockBaneOfAgony))),
+				"Wrack whenever nothing above it is due, cut when Corruption or Bane of Agony drops so it goes up again at once."))
+		} else {
+			items = append(items, cast(lockWrack, nil, "Wrack whenever nothing above it is due."))
+		}
 	}
 	if k["lifeTapEnd"] == 1 {
 		items = append(items, cast(lockLifeTap, and(lt(remainingTime(), seconds(3)), lt(currentManaPercent(), num(0.5))), "Life Tap at the very end is free."))

@@ -67,7 +67,7 @@ gen level60_destruction "$base,filler=1,conflagrate=1,siphonLife=0,soulLink=0,do
 # and wrack=1 to 4 (Wrack whenever nothing above it is due; Shadow Bolt is left as the pre-pull cast,
 # +2.9): 956.2 to 1077.1. Knob searches at 120 and 300 sec from there and the
 # talent search at 180 moved nothing.
-gen level60_affliction "$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0"
+gen level60_affliction "$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0,trance=1,wrackCut=1"
 # Shadow Bolt Affliction (the Affliction preset before round 70753), the Succubus out.
 gen level60_affliction_shadow_bolt "$base,filler=1,conflagrate=0,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
 # Destruction fire: Incinerate while Immolate is up, Conflagrate on cooldown, Immolate and
@@ -79,7 +79,7 @@ gen level60_destruction_fire "$base,filler=2,conflagrate=1,siphonLife=0,soulLink
 # preset per build. Under Forever the curse has its own slot, so the bane stays.
 K_demonology="$base,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0"
 K_destruction="$base,filler=1,conflagrate=1,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
-K_affliction="$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0"
+K_affliction="$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0,trance=1,wrackCut=1"
 K_destruction_fire="$base,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4"
 for spec in demonology destruction affliction destruction_fire; do
 	eval dutyKnobs=\$K_$spec
