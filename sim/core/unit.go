@@ -3,7 +3,6 @@ package core
 import (
 	"fmt"
 	"math"
-	"slices"
 	"strings"
 	"time"
 
@@ -122,11 +121,6 @@ type Unit struct {
 
 	// Cast speed without any temporary effects.
 	initialCastSpeed float64
-
-	// The casting speed multipliers of the A_MOD_CASTING_SPEED_NOT_STACK (aura 65) effects on
-	// the unit, of which only the largest counts (AddCastSpeedNotStack).
-	castSpeedNotStack        []float64
-	initialCastSpeedNotStack []float64
 
 	// Melee swing speed without any temporary effects.
 	initialMeleeSwingSpeed float64
@@ -467,6 +461,15 @@ func (unit *Unit) updateCastSpeed() {
 	unit.CastSpeed = 1 / unit.PseudoStats.CastSpeedMultiplier
 }
 
+// MultiplyCastSpeed multiplies the unit's cast speed by amount (1 + the percent / 100). Under
+// Forever every casting speed effect multiplies with the others, the client's aura 65
+// (A_MOD_CASTING_SPEED_NOT_STACK: the haste enchants, the tier 2-pieces' 1%, Berserking, the
+// natural flask, Wind Blessed, Spellstone, Nature's Grace, Warchief's Blessing, Mind Quickening)
+// too, despite its name. Forever's Warcraft Logs (notes.md, Mage): a 2.0 s Lightning Bolt or Chain
+// Heal casts in 2000-2005 ms bare, 1984 with Minor Haste, 1962-1966 with an Arcanum of Rapidity on
+// head and legs (4 shamans; no-stack would be 1984) and 1946 with all three (1.01^3; 1984 no-stack),
+// as rank 10 Frostbolt reads 2505 / 2479 / 2456 / 2431 ms with none, one, two and three. The
+// owner's pets that follow its cast speed (Pet.FollowsOwnerCastSpeed) get each change.
 func (unit *Unit) MultiplyCastSpeed(amount float64) {
 	unit.PseudoStats.CastSpeedMultiplier *= amount
 	unit.updateCastSpeed()
@@ -474,40 +477,6 @@ func (unit *Unit) MultiplyCastSpeed(amount float64) {
 	for _, pet := range unit.DynamicCastSpeedPets {
 		pet.dynamicCastSpeedInheritance(amount)
 	}
-}
-
-// AddCastSpeedNotStack puts on a casting speed effect of the client's aura 65,
-// A_MOD_CASTING_SPEED_NOT_STACK. Those don't stack with each other: of every such effect on the
-// unit only the largest counts, while the other casting speed effects multiply with it. Arcanum
-// of Rapidity on head and legs and Minor Haste on the gloves are 1% together, not 3%, and
-// Berserking's 10% takes over from them while it lasts. multiplier is 1 + the percent / 100.
-// RemoveCastSpeedNotStack takes it off again.
-func (unit *Unit) AddCastSpeedNotStack(multiplier float64) {
-	before := unit.castSpeedNotStackMax()
-	unit.castSpeedNotStack = append(unit.castSpeedNotStack, multiplier)
-	if after := unit.castSpeedNotStackMax(); after != before {
-		unit.MultiplyCastSpeed(after / before)
-	}
-}
-
-func (unit *Unit) RemoveCastSpeedNotStack(multiplier float64) {
-	before := unit.castSpeedNotStackMax()
-	i := slices.Index(unit.castSpeedNotStack, multiplier)
-	if i < 0 {
-		panic(fmt.Sprintf("no casting speed effect of x%v to take off", multiplier))
-	}
-	unit.castSpeedNotStack = slices.Delete(unit.castSpeedNotStack, i, i+1)
-	if after := unit.castSpeedNotStackMax(); after != before {
-		unit.MultiplyCastSpeed(after / before)
-	}
-}
-
-func (unit *Unit) castSpeedNotStackMax() float64 {
-	largest := 1.0
-	for _, m := range unit.castSpeedNotStack {
-		largest = max(largest, m)
-	}
-	return largest
 }
 func (unit *Unit) ApplyCastSpeed(dur time.Duration) time.Duration {
 	return time.Duration(float64(dur) * unit.CastSpeed)
@@ -626,7 +595,6 @@ func (unit *Unit) finalize() {
 	unit.initialStatsWithoutDeps = unit.stats
 	unit.initialPseudoStats = unit.PseudoStats
 	unit.initialCastSpeed = unit.CastSpeed
-	unit.initialCastSpeedNotStack = slices.Clone(unit.castSpeedNotStack)
 	unit.initialMeleeSwingSpeed = unit.SwingSpeed()
 	unit.initialRangedSwingSpeed = unit.RangedSwingSpeed()
 
@@ -670,7 +638,6 @@ func (unit *Unit) reset(sim *Simulation, _ Agent) {
 	unit.statsWithoutDeps = unit.initialStatsWithoutDeps
 	unit.stats = unit.initialStats
 	unit.PseudoStats = unit.initialPseudoStats
-	unit.castSpeedNotStack = append(unit.castSpeedNotStack[:0], unit.initialCastSpeedNotStack...)
 	unit.auraTracker.reset(sim)
 	// Spellbook needs to be reset AFTER auras.
 	for _, spell := range unit.Spellbook {

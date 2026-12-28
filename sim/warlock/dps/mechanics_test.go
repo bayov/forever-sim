@@ -733,20 +733,6 @@ func TestWarlockDemonsFollowOwnerHaste(t *testing.T) {
 		t.Errorf("Firebolt casts in %.4f s after the 10%% ran out, want %.4f", got, want)
 	}
 
-	// An aura-65 effect larger than the Spellstone's (Berserking's 10%) replaces it in the warlock's
-	// cast speed (AddCastSpeedNotStack), and the Imp follows the owner's total.
-	lock.AddCastSpeedNotStack(1.1)
-	if lock.PseudoStats.CastSpeedMultiplier <= ownerSpeed {
-		t.Fatalf("the warlock's cast speed is x%.4f with a 10%% aura-65 effect, want above x%.4f", lock.PseudoStats.CastSpeedMultiplier, ownerSpeed)
-	}
-	if got, want := castTime(), base.Seconds()/lock.PseudoStats.CastSpeedMultiplier; math.Abs(got-want) > 1e-6 {
-		t.Errorf("Firebolt casts in %.4f s with a 10%% aura-65 effect on the warlock, want %.4f", got, want)
-	}
-	lock.RemoveCastSpeedNotStack(1.1)
-	if got, want := castTime(), base.Seconds()/ownerSpeed; math.Abs(got-want) > 1e-6 {
-		t.Errorf("Firebolt casts in %.4f s after the aura-65 effect ran out, want %.4f", got, want)
-	}
-
 	// The Succubus swings at the warlock's melee speed, and the Imp keeps none of it once dismissed.
 	swing := lock.Succubus.SwingSpeed()
 	lock.Imp.Disable(sim, false)

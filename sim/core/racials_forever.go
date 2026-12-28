@@ -141,7 +141,7 @@ func applyForeverRaceEffects(agent Agent) {
 		if on("windblessed") {
 			character.PseudoStats.MeleeSpeedMultiplier *= 1.02
 			character.PseudoStats.RangedSpeedMultiplier *= 1.02
-			character.AddCastSpeedNotStack(1.02) // aura 65, which doesn't stack
+			character.PseudoStats.CastSpeedMultiplier *= 1.02 // aura 65, multiplies with the rest (Unit.MultiplyCastSpeed)
 		}
 		if on("insight") {
 			character.mobTypeDamageAura(proto.MobType_MobTypeElemental, 1.05)

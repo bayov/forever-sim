@@ -258,7 +258,7 @@ var grovekeeperFerocityBonuses = map[int32]core.ApplyEffect{
 		c := agent.GetCharacter()
 		c.PseudoStats.MeleeSpeedMultiplier *= 1.01
 		c.PseudoStats.RangedSpeedMultiplier *= 1.01
-		c.AddCastSpeedNotStack(1.01) // aura 65, which doesn't stack
+		c.PseudoStats.CastSpeedMultiplier *= 1.01 // aura 65, multiplies with the rest (Unit.MultiplyCastSpeed)
 	},
 	// Hibernate can be cast in Cat Form, faster, with a 15 sec cooldown.
 	3: func(agent core.Agent) {

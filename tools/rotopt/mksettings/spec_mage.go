@@ -59,9 +59,6 @@ func mageSpec(staffImbue proto.Mage_Options_StaffImbue, distance float64) *specS
 				Options: &proto.Mage_Options{Armor: proto.Mage_Options_MageArmor, StaffImbue: staffImbue},
 			}}
 			player.DistanceFromTarget = distance
-			// 115 ms from a channel's end to the next cast, the presets' (user ruling 2026-12-27; Warcraft
-			// Logs median 146 ms after a full Arcane Missiles, against 0 between hard casts).
-			player.ChannelClipDelayMs = 115
 		},
 	}
 }

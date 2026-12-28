@@ -56,8 +56,8 @@ type Pet struct {
 
 	// The pet casts at its owner's cast speed on top of its own while it is out (the warlock's demons
 	// under Forever): the owner's cast speed as it stands when the pet comes out, and each change to
-	// it after (MultiplyCastSpeed, which AddCastSpeedNotStack's aura-65 changes go through too). Set
-	// before the pet is first enabled.
+	// it after (Unit.MultiplyCastSpeed, which every casting speed effect goes through). Set before
+	// the pet is first enabled.
 	FollowsOwnerCastSpeed bool
 	inheritedCastSpeed    float64
 

@@ -65,9 +65,6 @@ func init() {
 				// Sapper Charge only reaches 10 yd, so it is out (5.5 to 9.3 at 180 sec at 5 yd), and
 				// the bolts take their flight time. The EZ-Thro Dark Bomb lost 5 to 7 at 25 yd.
 				player.DistanceFromTarget = 30
-				// 115 ms from a channel's end to the next cast, the presets' (user ruling 2026-12-27; Warcraft
-				// Logs median 128 ms after a full Wrack, against 0 between hard casts).
-				player.ChannelClipDelayMs = 115
 			},
 		}
 	}

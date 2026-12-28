@@ -248,21 +248,13 @@ func (druid *Druid) applyNaturesGrace() {
 			affectedSpells = append(druid.damageSpells(), druid.healSpells()...)
 		},
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
-			if druid.Env.IsForever() {
-				druid.AddCastSpeedNotStack(1.1) // aura 65, which doesn't stack
-			} else {
-				druid.MultiplyCastSpeed(1.1)
-			}
+			druid.MultiplyCastSpeed(1.1)
 			for _, spell := range affectedSpells {
 				spell.DefaultCast.GCD -= gcdCut
 			}
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-			if druid.Env.IsForever() {
-				druid.RemoveCastSpeedNotStack(1.1)
-			} else {
-				druid.MultiplyCastSpeed(1 / 1.1)
-			}
+			druid.MultiplyCastSpeed(1 / 1.1)
 			for _, spell := range affectedSpells {
 				spell.DefaultCast.GCD += gcdCut
 			}

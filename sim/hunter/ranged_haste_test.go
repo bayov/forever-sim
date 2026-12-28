@@ -113,11 +113,13 @@ func TestMeleeOnlyHasteEnchant(t *testing.T) {
 	}
 }
 
-// Casting speed from aura 65 (A_MOD_CASTING_SPEED_NOT_STACK) doesn't stack: Arcanum of Rapidity
-// on head and legs (22841) and Minor Haste on the gloves (13928) give 1% casting speed together,
-// and none beside the synthetic set's 2-piece (1300945, also 1%), while their melee and ranged
-// haste (aura 342) stacks, 1.01 each. Berserking's 10% then takes over from the 1%.
-func TestCastingHasteDoesNotStack(t *testing.T) {
+// Casting speed from aura 65 (A_MOD_CASTING_SPEED_NOT_STACK) multiplies with every other casting
+// speed despite its name: Arcanum of Rapidity on head and legs (22841) and Minor Haste on the gloves
+// (13928) give 1.01^3 together, and 1.01 more beside the synthetic set's 2-piece (1300945, also 1%),
+// as their melee and ranged haste (aura 342) does. Forever's Warcraft Logs: a 2.0 s Lightning Bolt
+// or Chain Heal at 2000-2005 ms bare, 1984 with one, 1962-1966 with two Arcanums, 1946 with all
+// three (notes.md, Mage).
+func TestCastingHasteStacks(t *testing.T) {
 	strip := func(player *proto.Player) {
 		player.Equipment = &proto.EquipmentSpec{Items: make([]*proto.ItemSpec, 17)}
 		for i := range player.Equipment.Items {
@@ -135,39 +137,32 @@ func TestCastingHasteDoesNotStack(t *testing.T) {
 		player.Equipment.Items[proto.ItemSlot_ItemSlotLegs].Enchant = 2543
 		player.Equipment.Items[proto.ItemSlot_ItemSlotHands].Enchant = 931
 	}
-	sim, hunter := newHasteSim(t, enchanted)
-	if got := hunter.PseudoStats.CastSpeedMultiplier / base.PseudoStats.CastSpeedMultiplier; math.Abs(got-1.01) > 1e-9 {
-		t.Errorf("two Arcanums and Minor Haste make the casting speed x%.6f, want x1.01", got)
+	hunter := newHasteHunter(t, enchanted)
+	three := 1.01 * 1.01 * 1.01
+	if got := hunter.PseudoStats.CastSpeedMultiplier / base.PseudoStats.CastSpeedMultiplier; math.Abs(got-three) > 1e-9 {
+		t.Errorf("two Arcanums and Minor Haste make the casting speed x%.6f, want x%.6f", got, three)
 	}
-	// The SpellHaste stat, which the stat sheets show, counts them once too.
-	if got := hunter.GetStat(stats.SpellHaste) - base.GetStat(stats.SpellHaste); got != 1 {
-		t.Errorf("two Arcanums and Minor Haste show %.1f%% spell haste, want 1%%", got)
+	if got := base.CastSpeed / hunter.CastSpeed; math.Abs(got-three) > 1e-9 {
+		t.Errorf("two Arcanums and Minor Haste make casts x%.6f faster, want x%.6f", got, three)
 	}
-	if got, want := hunter.SwingSpeed()/base.SwingSpeed(), 1.01*1.01*1.01; math.Abs(got-want) > 1e-9 {
-		t.Errorf("two Arcanums and Minor Haste make the melee speed x%.6f, want x%.6f", got, want)
+	// The SpellHaste stat, which the stat sheets show, adds them.
+	if got := hunter.GetStat(stats.SpellHaste) - base.GetStat(stats.SpellHaste); got != 3 {
+		t.Errorf("two Arcanums and Minor Haste show %.1f%% spell haste, want 3%%", got)
 	}
-	if got, want := hunter.RangedSwingSpeed()/base.RangedSwingSpeed(), 1.01*1.01*1.01; math.Abs(got-want) > 1e-9 {
-		t.Errorf("two Arcanums and Minor Haste make the ranged speed x%.6f, want x%.6f", got, want)
+	if got := hunter.SwingSpeed() / base.SwingSpeed(); math.Abs(got-three) > 1e-9 {
+		t.Errorf("two Arcanums and Minor Haste make the melee speed x%.6f, want x%.6f", got, three)
+	}
+	if got := hunter.RangedSwingSpeed() / base.RangedSwingSpeed(); math.Abs(got-three) > 1e-9 {
+		t.Errorf("two Arcanums and Minor Haste make the ranged speed x%.6f, want x%.6f", got, three)
 	}
 
 	set := newHasteHunter(t, nil)
 	setEnchanted := newHasteHunter(t, func(player *proto.Player) {
 		player.Equipment.Items[proto.ItemSlot_ItemSlotHead].Enchant = 2543
 	})
-	if got := setEnchanted.PseudoStats.CastSpeedMultiplier / set.PseudoStats.CastSpeedMultiplier; math.Abs(got-1) > 1e-9 {
-		t.Errorf("Arcanum beside the set's 1%% makes the casting speed x%.6f more, want x1", got)
+	if got := setEnchanted.PseudoStats.CastSpeedMultiplier / set.PseudoStats.CastSpeedMultiplier; math.Abs(got-1.01) > 1e-9 {
+		t.Errorf("Arcanum beside the set's 1%% makes the casting speed x%.6f more, want x1.01", got)
 	}
-
-	before := hunter.CastSpeed
-	hunter.AddCastSpeedNotStack(1.1)
-	if got := before / hunter.CastSpeed; math.Abs(got-1.1/1.01) > 1e-9 {
-		t.Errorf("a 10%% aura 65 effect over the enchants' 1%% makes casts x%.6f faster, want x%.6f", got, 1.1/1.01)
-	}
-	hunter.RemoveCastSpeedNotStack(1.1)
-	if math.Abs(hunter.CastSpeed-before) > 1e-12 {
-		t.Errorf("the cast speed is %.6f after the 10%% went, want %.6f", hunter.CastSpeed, before)
-	}
-	_ = sim
 }
 
 // A Forever pet's focus comes back 10 a second times Bestial Discipline, faster by each of the

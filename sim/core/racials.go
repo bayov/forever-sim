@@ -208,12 +208,7 @@ func makeBerserkingCooldown(character *Character, customPercentage float64, time
 					berserkingHaste = 1 + calcBerserkingPct()
 				}
 
-				if forever {
-					// Aura 65 doesn't stack: it takes over from the gear's 1% casting speed.
-					character.AddCastSpeedNotStack(berserkingHaste)
-				} else {
-					character.MultiplyCastSpeed(berserkingHaste)
-				}
+				character.MultiplyCastSpeed(berserkingHaste)
 				character.MultiplyAttackSpeed(sim, berserkingHaste)
 
 				if sim.Log != nil {
@@ -221,11 +216,7 @@ func makeBerserkingCooldown(character *Character, customPercentage float64, time
 				}
 			},
 			OnExpire: func(aura *Aura, sim *Simulation) {
-				if forever {
-					character.RemoveCastSpeedNotStack(berserkingHaste)
-				} else {
-					character.MultiplyCastSpeed(1 / berserkingHaste)
-				}
+				character.MultiplyCastSpeed(1 / berserkingHaste)
 				character.MultiplyAttackSpeed(sim, 1/berserkingHaste)
 			},
 		})
