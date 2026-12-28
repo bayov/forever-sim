@@ -15,6 +15,7 @@ import {
 	HealthElixir,
 	IndividualBuffs,
 	MobType,
+	ManaRegenElixir,
 	Potions,
 	Profession,
 	Race,
@@ -182,9 +183,11 @@ export const BalancedConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodNightfinSoup,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
-	// Wizard Oil (24 spell power) beats the Elemental Sharpening Stone by 19 to 20 at every weight (10,000 iterations,
-	// seeds 1 and 2, tank_fairness-20261111-1).
-	mainHandImbue: WeaponImbue.WizardOil,
+	// Brilliant Wizard Oil is +4.5 to +13 over Wizard Oil, which beats the Elemental Sharpening Stone (2026-12-28,
+	// 3,000 iterations; raid-made consumables count when other players can sell them).
+	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	// +3.2 at Balanced; level at Max survival, -0.3 at Max threat.
+	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	strengthBuff: StrengthBuff.JujuPower,
@@ -195,6 +198,7 @@ export const BalancedConsumes = Consumes.create({
 // +21.5 / +12.3 (3,000 iterations, seeds 1 / 2, paladin Phase 0 notes 2026-11-26).
 export const MaxThreatConsumes = Consumes.create({
 	...BalancedConsumes,
+	manaRegenElixir: ManaRegenElixir.ManaRegenElixirUnknown,
 });
 
 // Max survival eats Dirge's Kickin' Chimaerok Chops (25 Stamina). It took the Flask of the Titans on the Phase 0 set
@@ -203,6 +207,7 @@ export const MaxThreatConsumes = Consumes.create({
 export const MaxSurvivalConsumes = Consumes.create({
 	...BalancedConsumes,
 	food: Food.FoodDirgesKickChimaerokChops,
+	manaRegenElixir: ManaRegenElixir.ManaRegenElixirUnknown,
 });
 
 export const DefaultConsumes = BalancedConsumes;

@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from bispage import gamegear, mygear  # noqa: E402
+from bispage import gamegear, mygear, score  # noqa: E402
 from bispage.tabs import bis  # noqa: E402
 
 RUN = {'cap': 8.0, 'below': 75.0, 'above': 15.0, 'flat': 75.0}
@@ -60,6 +60,53 @@ class GainTest(unittest.TestCase):
         self.assertAlmostEqual(mygear.total_gain(pieces, {'finger': [40, 60]}, 50), 1.2)
 
 
+class HitViewTest(unittest.TestCase):
+    """The gains follow the hit toggle, not our hit now (user, 2026-12-28)."""
+
+    def test_score_gain_counts_all_hit_on_the_views_side(self):
+        # A neck with 1.1% hit (base 63) over a worn one with 1% hit (base 48.8 - 15 = 33.8). Under the cap
+        # both hits are at 75, over it at 15. 50 points is 1%.
+        under = mygear.side_gain(63, 1.1, 33.8, 1.0, 75, 50)
+        over = mygear.side_gain(63, 1.1, 33.8, 1.0, 15, 50)
+        self.assertAlmostEqual(under, (63 + 82.5 - 33.8 - 75) / 50)
+        self.assertAlmostEqual(over, (63 + 16.5 - 33.8 - 15) / 50)
+
+    def test_score_gain_of_an_item_without_hit_over_one_with_hit(self):
+        # A neck without hit loses the worn neck's 1% at 75 under the cap, and only at 15 over it.
+        self.assertAlmostEqual(mygear.side_gain(107, 0, 34.8, 1.0, 75, 50), (107 - 109.8) / 50)
+        self.assertAlmostEqual(mygear.side_gain(107, 0, 34.8, 1.0, 15, 50), (107 - 49.8) / 50)
+
+    def test_sim_at_the_cap_losing_hit(self):
+        # Our gear sims at 8.0% hit, the cap. The swap takes 1% hit away, so the sim counted it as hit
+        # under the cap. Over the cap it is worth k (14.2) less, so the swap gains that much more.
+        self.assertAlmostEqual(mygear.sim_view(4.8, -1, 8.0, 8.0, 14.2, 'under'), 4.8)
+        self.assertAlmostEqual(mygear.sim_view(4.8, -1, 8.0, 8.0, 14.2, 'over'), 4.8 + 14.2)
+
+    def test_sim_at_the_cap_adding_hit(self):
+        # The swap adds 0.1% hit past the cap, which the sim counted over the cap. Under it, it is
+        # worth 0.1 * k more.
+        self.assertAlmostEqual(mygear.sim_view(6.3, 0.1, 8.0, 8.0, 14.2, 'under'), 6.3 + 1.42)
+        self.assertAlmostEqual(mygear.sim_view(6.3, 0.1, 8.0, 8.0, 14.2, 'over'), 6.3)
+
+    def test_sim_under_the_cap_crossing_it(self):
+        # At 7.5% hit a swap with 1% more hit lands half under the cap and half over it.
+        self.assertAlmostEqual(mygear.sim_view(10, 1, 7.5, 8.0, 20, 'under'), 10 + 20 * 0.5)
+        self.assertAlmostEqual(mygear.sim_view(10, 1, 7.5, 8.0, 20, 'over'), 10 - 20 * 0.5)
+
+    def test_sim_view_mirrors_the_bis_views_loss(self):
+        # A gain is a negative loss, and the two views agree with score.view_loss on every side.
+        for d in (-1.5, -0.3, 0, 0.4, 2):
+            for H in (6.0, 7.7, 8.0, 9.2):
+                for v in ('under', 'over'):
+                    self.assertAlmostEqual(mygear.sim_view(3.0, d, H, 8.0, 14.2, v),
+                                           -score.view_loss(-3.0, d, H, 8.0, 14.2, v))
+
+    def test_an_item_with_the_same_hit_is_the_same_in_both_views(self):
+        for v in ('under', 'over'):
+            self.assertAlmostEqual(mygear.sim_view(3.2, 0, 8.0, 8.0, 14.2, v), 3.2)
+        self.assertAlmostEqual(mygear.side_gain(60, 1, 40, 1, 75, 50), mygear.side_gain(60, 1, 40, 1, 15, 50))
+
+
 class RowTest(unittest.TestCase):
     SC = {'under': 107.14, 'over': 100.0, 'hit': 1}
 
@@ -69,15 +116,27 @@ class RowTest(unittest.TestCase):
         self.assertIn('Score <span class="vu">107.1</span><span class="vo">100.0</span>', html)
 
     def test_sim_big_in_sim_sort_and_score_gain_big_in_score_sort(self):
-        html = bis.mine_right({'have': None, 'gain': 0.84, 'sim': 6.3}, self.SC, ('under',), 'DPS')
+        html = bis.mine_right({'have': None, 'gain': {'under': 0.84}, 'sim': {'under': 6.3}}, self.SC, ('under',), 'DPS')
         sim, score = html.split('<span class="byc">')
         self.assertIn('+6.3 DPS', sim)
         self.assertIn('<b class="gain good">+0.8%</b>', score)
 
     def test_rows_past_the_bulk_ranks_are_not_simmed(self):
-        html = bis.mine_right({'have': None, 'gain': -0.4, 'sim': None}, self.SC, ('under',), 'DPS')
+        html = bis.mine_right({'have': None, 'gain': {'under': -0.4}, 'sim': None}, self.SC, ('under',), 'DPS')
         self.assertIn('Not simmed', html)
         self.assertIn('<b class="gain bad">−0.4%</b>', html)
+
+    def test_gains_in_both_hit_views(self):
+        g = {'have': None, 'gain': {'under': 0.66, 'over': 0.54}, 'sim': {'under': 7.7, 'over': 6.3}}
+        sim, sc = bis.mine_right(g, self.SC, ('under', 'over'), 'DPS').split('<span class="byc">')
+        self.assertIn('<span class="vu"><b class="gain good">+7.7 DPS</b></span><span class="vo"><b class="gain good">+6.3 DPS</b></span>', sim)
+        self.assertIn('<span class="vu"><b class="gain good">+0.7%</b></span><span class="vo"><b class="gain good">+0.5%</b></span>', sc)
+
+    def test_one_gain_when_both_views_agree(self):
+        g = {'have': None, 'gain': {'under': 0.37, 'over': 0.37}, 'sim': {'under': 3.2, 'over': 3.2}}
+        html = bis.mine_right(g, self.SC, ('under', 'over'), 'DPS')
+        self.assertNotIn('class="vu"><b', html)
+        self.assertIn('<b class="gain good">+3.2 DPS</b>', html)
 
     def test_badges(self):
         self.assertIn('>Worn<', bis.have_chip({'have': 'worn'}))

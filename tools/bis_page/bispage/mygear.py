@@ -1,22 +1,32 @@
 """The user's own gear on the BiS tab, the way BayovCore's BiS window shows it (wow repo:
-Modules/UpgradesBiSUI.lua badgesOf, wearingLines, cellNotes and layoutStatus, Upgrades.lua M.compare and
-M.hitFix, UpgradesPlan.lua P.percent, P.delta and P.total).
+Modules/UpgradesBiSUI.lua badgesOf, wearingLines, cellNotes and layoutStatus, Upgrades.lua M.compare,
+M.sideScore and M.hitFix, UpgradesPlan.lua P.gain, P.percent, P.delta and P.total).
 
-In game each row's gain is over what we wear, by the stat weights: the item's score less the score of
-the worn item it replaces, over what 1% of our DPS is worth in points. Hit counts at our hit now against
-the cap, so the gain doesn't follow the hit toggle. A ring or trinket replaces the weaker one we wear, and
-a weapon replaces both hands. The page adds the sim's view of the same swap: the bulk step's sim of our
-gear with that one item in (Plan's numbers), for the rows it sims.
+Each row's gain is over what we wear, by the stat weights: the item's score less the score of the worn
+item it replaces, over what 1% of our DPS is worth in points. A ring or trinket replaces the weaker one we
+wear (by the flat score, as M.compare picks it), and a weapon replaces both hands.
+
+The gains follow the hit toggle, not our hit now (user, 2026-12-28). The page is for building gear sets,
+so we want to know what an item is worth when the set is under the hit cap and when it is over it. In
+"Hit < 8%" all hit (the item's and the worn item's) counts at the weight under the cap, and in "Hit 8%+"
+at the weight over it. That is M.sideScore's rule, the one BayovCore's item tooltip uses too.
+
+The page adds the sim's view of the same swap: the bulk step's sim of our gear with that one item in
+(Plan's numbers), for the rows it sims. That sim ran at our real hit (hit_now, about 8% for the Dec 11
+gear), so we move its gain to each view the way the BiS view moves the list's losses (score.view_loss):
+the hit the swap adds or takes away is re-priced as if it all landed under the cap, or all over it.
+
+A spec without the hit toggle has one view, and then both gains are at our hit now, as before.
 
 The gear is the spec's player export (or --gear-from-game), and bags and bank are plan.owned, with
 plan.owned_where saying which of the two each is in.
 
-The math is in plain functions (hit_fix, gain_pct, percent_text, delta_text, total_gain) so tests can
-call them with small numbers.
+The math is in plain functions (hit_fix, gain_pct, side_gain, sim_view, percent_text, delta_text,
+total_gain) so tests can call them with small numbers.
 """
 import re
 
-from bispage import bislist, swapsim
+from bispage import bislist, score, swapsim
 
 MIN_GAIN = 0.01  # percent: P.MIN_GAIN is 0.0001 of the whole
 HAVE_WORDS = {'worn': 'Worn', 'bags': 'In your bags', 'bank': 'In your bank', 'owned': 'In your bags or bank'}
@@ -36,6 +46,19 @@ def hit_fix(d, H, cap, below, above, flat):
 def gain_pct(new, old, d, H, run, per):
     """The gain in percent of our DPS (M.compare): new and old are flat scores, d the hit the swap adds."""
     return (new + hit_fix(d, H, run['cap'], run['below'], run['above'], run['flat']) - old) / per
+
+
+def side_gain(new_base, new_hit, old_base, old_hit, w, per):
+    """The gain in percent of our DPS in one hit view (M.sideScore): every 1% hit, the item's and the worn
+    item's, counts at that view's weight w. *_base are the scores without hit."""
+    return ((new_base + new_hit * w) - (old_base + old_hit * w)) / per
+
+
+def sim_view(gain, d, H, cap, k, view):
+    """A swap sim's DPS gain moved to one hit view. The sim ran at our hit H, and the swap changes our hit
+    by d. As in score.view_loss (the BiS view's losses), hit the swap adds over the cap is worth k DPS a
+    percent more under the cap, and hit it takes away under the cap is worth k less over it."""
+    return -score.view_loss(-gain, d, H, cap, k, view)
 
 
 def percent_text(p):
@@ -60,8 +83,8 @@ def total_gain(pieces, worn_scores, per):
     """P.total: the best upgrade of each slot added up, and for a ring or trinket slot the second best
     too, but only what its score adds over the stronger item we wear there.
 
-    pieces: [{'slot', 'gain' (percent), 'score' (with our hit fixed)}], items we don't have yet.
-    worn_scores: {slot: [flat scores of the worn items]}."""
+    pieces: [{'slot', 'gain' (percent), 'score'}], items we don't have yet, in one hit view.
+    worn_scores: {slot: [scores of the worn items]}, in the same view."""
     by = {}
     for p in pieces:
         if p['gain'] > 0:
@@ -78,7 +101,8 @@ def total_gain(pieces, worn_scores, per):
 
 # ---------------------------------------------------------------- the user's gear for one spec
 class MyGear:
-    """Worn and owned items, and each list entry's gain over what we wear (by score and by sim).
+    """Worn and owned items, and each list entry's gain over what we wear in each hit view (by score and by
+    sim).
 
     SC is the tab's score.Scorer. bulk is the bulk step's result (or None)."""
 
@@ -97,8 +121,11 @@ class MyGear:
                 self.have[x['id']] = 'worn'
         self.run = {'cap': SC.cap, 'below': SC.below, 'above': SC.above, 'flat': SC.w.get('Hit', SC.below)}
         self.per = SC.pts_per_pct
+        self.views = SC.views_list
         self.H = self.hit_now()
         self.cur = None
+        # The best swap sim of each (slot, item): (DPS gain, the equipment index it went in). A ring or
+        # trinket is simmed in each of its two slots, and we keep the better one, as Plan does.
         self.sim = {}
         if bulk:
             self.cur = bulk['current'][0]
@@ -106,7 +133,13 @@ class MyGear:
                 if r.get('dps') is None:
                     continue
                 k = (r['slot'], r['id'])
-                self.sim[k] = max(self.sim.get(k, -1e9), r['dps'] - self.cur)
+                g = r['dps'] - self.cur
+                if k not in self.sim or g > self.sim[k][0]:
+                    self.sim[k] = (g, r['idx'])
+
+    def weight(self, view):
+        """What 1% hit is worth in points in a hit view."""
+        return self.run['above'] if view == 'over' else self.run['below']
 
     # ---- scores
     def parts(self, iid, suffix, slot):
@@ -116,10 +149,13 @@ class MyGear:
             return None
         return s['under'] - s['hit'] * self.SC.below, s['hit']
 
-    def flat(self, iid, suffix, slot):
-        """BayovCore's flat score: hit at the Hit weight."""
-        p = self.parts(iid, suffix, slot)
-        return None if p is None else p[0] + p[1] * self.run['flat']
+    def worn_parts(self, i, slot=None):
+        """parts() of the item worn at equipment index i ((0, 0) for an empty slot or one not in db.json)."""
+        w = self.worn[i]
+        if not w.get('id'):
+            return 0.0, 0.0
+        slot = slot or bislist.list_slot(bislist.EQUIP_SLOTS[i])
+        return self.parts(w['id'], w.get('randomSuffix'), slot) or (0.0, 0.0)
 
     def hit_now(self):
         """Our melee hit in the export's gear: the BiS set's sheet hit, less its items' hit, plus ours.
@@ -130,7 +166,7 @@ class MyGear:
                 hit -= (self.parts(c['id'], c.get('suffix'), c['slot']) or (0, 0))[1]
         for i, x in enumerate(self.worn):
             if x.get('id'):
-                hit += (self.parts(x['id'], x.get('randomSuffix'), bislist.list_slot(bislist.EQUIP_SLOTS[i])) or (0, 0))[1]
+                hit += self.worn_parts(i)[1]
         return hit
 
     # ---- worn items
@@ -152,35 +188,31 @@ class MyGear:
         return self.ctx.item(iid)['name'] if iid else 'an empty slot'
 
     def baseline(self, slot, x):
-        """(flat score, hit, the item id it replaces) of what a list entry replaces, or None when we
-        wear it. Rings and trinkets: the weaker one we wear (an empty slot scores 0). Main hand: both
-        hands."""
+        """(points without hit, hit, the item id it replaces) of what a list entry replaces, or None when
+        we wear it. Rings and trinkets: the weaker one we wear by the flat score, as M.compare picks it
+        (an empty slot scores 0). Main hand: both hands."""
         if x['id'] in {w.get('id') for w in self.worn}:
             return None
         if slot == 'mainhand':
-            sc, hit, ids = 0.0, 0.0, []
+            base, hit, ids = 0.0, 0.0, []
             for i in (swapsim.INDEXES['mainhand'] + swapsim.INDEXES.get('offhand', [])):
-                w = self.worn[i]
-                if w.get('id'):
-                    p = self.parts(w['id'], w.get('randomSuffix'), 'mainhand' if i == swapsim.INDEXES['mainhand'][0] else 'offhand')
-                    if p:
-                        sc += p[0] + p[1] * self.run['flat']
-                        hit += p[1]
-                    ids.append(w['id'])
-            return sc, hit, ids[0] if ids else None
+                if self.worn[i].get('id'):
+                    p = self.worn_parts(i, 'mainhand' if i == swapsim.INDEXES['mainhand'][0] else 'offhand')
+                    base, hit = base + p[0], hit + p[1]
+                    ids.append(self.worn[i]['id'])
+            return base, hit, ids[0] if ids else None
         best = None
         for i, iid in self.worn_in(slot):
-            w = self.worn[i]
-            p = self.parts(iid, w.get('randomSuffix'), slot) if iid else (0.0, 0.0)
-            p = p or (0.0, 0.0)
-            sc = p[0] + p[1] * self.run['flat']
-            if best is None or sc < best[0]:
-                best = (sc, p[1], iid)
-        return best
+            p = self.worn_parts(i, slot)
+            flat = p[0] + p[1] * self.run['flat']
+            if best is None or flat < best[0]:
+                best = (flat, p[0], p[1], iid)
+        return best[1:] if best else None
 
     def entry(self, slot, x):
-        """{'have', 'gain' (percent by score or None), 'score' (with our hit fixed), 'sim' (DPS in our gear
-        or None), 'vs' (id it replaces)} of a list entry."""
+        """{'have', 'vs' (id it replaces), 'gain', 'score', 'sim'} of a list entry. gain (percent by
+        score), score (the item's score) and sim (DPS in our gear) are {view: value}, or None when we
+        can't tell (no score, or past the bulk step's ranks)."""
         out = {'have': self.have.get(x['id']), 'gain': None, 'score': None, 'sim': None, 'vs': None}
         base = self.baseline(slot, x)
         if base is None:
@@ -190,16 +222,33 @@ class MyGear:
         old, old_hit, vs = base
         out['vs'] = vs
         if p is not None:
-            new = p[0] + p[1] * self.run['flat']
-            d = p[1] - old_hit
-            out['gain'] = gain_pct(new, old, d, self.H, self.run, self.per)
-            out['score'] = new + hit_fix(d, self.H, self.run['cap'], self.run['below'], self.run['above'], self.run['flat'])
-        out['sim'] = self.sim.get((slot, x['id']))
+            out['gain'], out['score'] = {}, {}
+            for v in self.views:
+                if self.SC.hit_views:
+                    w = self.weight(v)
+                    out['gain'][v] = side_gain(p[0], p[1], old, old_hit, w, self.per)
+                    out['score'][v] = p[0] + p[1] * w
+                else:
+                    # No hit toggle: hit counts at our hit now against the cap, as M.compare does.
+                    f, d = self.run['flat'], p[1] - old_hit
+                    out['gain'][v] = gain_pct(p[0] + p[1] * f, old + old_hit * f, d, self.H, self.run, self.per)
+                    out['score'][v] = p[0] + p[1] * f + hit_fix(d, self.H, self.run['cap'], self.run['below'],
+                                                               self.run['above'], f)
+        s = self.sim.get((slot, x['id']))
+        if s is not None:
+            g, i = s
+            if self.SC.hit_views and p is not None:
+                d = p[1] - self.worn_parts(i, slot)[1]
+                out['sim'] = {v: sim_view(g, d, self.H, self.SC.cap, self.SC.k, v) for v in self.views}
+            else:
+                out['sim'] = {v: g for v in self.views}
         return out
 
-    def worn_scores(self, slot):
+    def worn_scores(self, slot, view):
+        """The scores of the items we wear in a slot, in a hit view."""
         out = []
         for i, iid in self.worn_in(slot):
             if iid:
-                out.append(self.flat(iid, self.worn[i].get('randomSuffix'), slot) or 0.0)
+                p = self.worn_parts(i, slot)
+                out.append(p[0] + p[1] * (self.weight(view) if self.SC.hit_views else self.run['flat']))
         return out

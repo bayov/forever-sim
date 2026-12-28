@@ -147,8 +147,9 @@ export const DefaultOptions = EnhancementShamanOptions.create({
 
 // The tank bench's consumables (tools/tankbench/req/shaman_warden_*.json), searched per preset with the full raid
 // treatment (orchestration/standards.md item 11; docs/tank_shaman.md, Round 5). Every tank takes the same armor and
-// health elixirs (tank_fairness-20261104-1). Rockbiter Weapon stays on the main hand: a stone or oil in its place loses
-// about 1,900. The Greater Stoneshield Potion goes with the APLs' potion action (autocast never drinks a defensive
+// health elixirs (tank_fairness-20261104-1). Rockbiter Weapon stays on the main hand, and Brilliant Wizard Oil goes
+// beside it (2026-12-28: +12 to +22 at the three presets, Wizard Oil +7 to +13; the shaman imbue stacks with an oil
+// under Forever, as for Enhancement). The Greater Stoneshield Potion goes with the APLs' potion action (autocast never drinks a defensive
 // potion). Balanced is the default. Balanced takes no Demonic Rune since it costs life (2026-12-21: +6.3 / +7.5, then
 // +10.3 on the final rotation); Max threat and Max survival keep it (without it -11.4 and -2.2).
 export const BalancedConsumes = Consumes.create({
@@ -162,6 +163,7 @@ export const BalancedConsumes = Consumes.create({
 	food: Food.FoodDirgesKickChimaerokChops,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
+	mainHandImbue: WeaponImbue.BrilliantWizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
@@ -178,7 +180,8 @@ export const MaxThreatConsumes = Consumes.create({
 	flask: Flask.FlaskOfNaturalPrecision,
 	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
-// Max survival leaves out the Greater Mageblood Elixir (a tie there). The Mageblood Potion is raid-only (tank_fairness-20261112-1).
+// Max survival leaves out the Greater Mageblood Elixir (a tie there). The Mageblood Potion is behind the Greater Mageblood
+// Elixir (tank_fairness-20261112-1).
 export const MaxSurvivalConsumes = Consumes.create({
 	...BalancedConsumes,
 	defaultConjured: Conjured.ConjuredDemonicRune,

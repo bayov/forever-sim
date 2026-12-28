@@ -41,7 +41,7 @@ func retSpec() *specSetup {
 				// so set it by hand after making them.
 				Food:            proto.Food_FoodSmokedDesertDumpling,
 				IntellectElixir: proto.IntellectElixir_ElixirOfTheOwl,
-				MainHandImbue:   proto.WeaponImbue_WizardOil,
+				MainHandImbue:   proto.WeaponImbue_ElementalSharpeningStone,
 				ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir,
 				SapperExplosive: proto.SapperExplosive_SapperGoblinSapper,
 				// Goblin Land Mine since 2026-12-07 (fairness-20261125-2, paired 10k): Ret +7.6, Shock

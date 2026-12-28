@@ -56,14 +56,14 @@
     "Flank au Poivre",
     "Dragonbreath Chili",
     "Major Frenzy Potion",
-    "Dense Sharpening Stone (main hand and off hand)",
+    "Elemental Sharpening Stone (main hand and off hand)",
     "Goblin Sapper",
     "Goblin Land Mine"
   ],
   "caveats": [
     "The pet gets 10% of the hunter's ranged attack power on top of its own 254, plus the hunter's crit and hit (from beta pet sheets).",
     "Assumed: Raptor Strike rank 8 adds 96, halfway between the client and Era.",
-    "Left out: Fire-toasted Bun (+9, seasonal) and Elemental Sharpening Stone (Molten Core plans).",
+    "Left out: Fire-toasted Bun (+9, seasonal).",
     "Crit per Agility is Classic's level 60 rate (0.0189% per point), from Forever's game files.",
     "Pet hits scale with attack speed, as seen on a level 17 pet. A 1.0s raptor would add about 2 DPS (Savage Rend), but none that fast is known.",
     "Survival never shoots, so the ranged weapon doesn't matter.",

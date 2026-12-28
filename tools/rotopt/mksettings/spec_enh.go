@@ -17,7 +17,8 @@ func init() {
 		},
 		consumes: func() *proto.Consumes {
 			// The Level 60 preset's consumes (ui/enhancement_shaman/presets.ts). Under Forever the
-			// shaman imbue is a class option, so the main hand holds Wizard Oil beside it. The Goblin
+			// shaman imbue is a class option, so the main hand holds Brilliant Wizard Oil beside it
+			// (+7.3 over Wizard Oil; the Elemental Sharpening Stone is +4.5). The Goblin
 			// Land Mine as the filler explosive since 2026-11-25: its cast reset the swing and lost
 			// before (standards 11, 2026-10-23), and a throw now keeps the swing (EV-0088).
 			return &proto.Consumes{
@@ -31,7 +32,7 @@ func init() {
 				Flask:             proto.Flask_FlaskOfSupremePower,
 				Food:              proto.Food_FoodGrilledSquid,
 				IntellectElixir:   proto.IntellectElixir_ElixirOfGreaterIntellect,
-				MainHandImbue:     proto.WeaponImbue_WizardOil,
+				MainHandImbue:     proto.WeaponImbue_BrilliantWizardOil,
 				ManaRegenElixir:   proto.ManaRegenElixir_GreaterMagebloodElixir,
 				NaturePowerBuff:   proto.NaturePowerBuff_ElixirOfNaturePower,
 				SapperExplosive:   proto.SapperExplosive_SapperGoblinSapper,
