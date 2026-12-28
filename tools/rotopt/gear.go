@@ -91,7 +91,19 @@ func pinGear(pool [][]gearOption, equipment *proto.EquipmentSpec, pins []int32) 
 			continue
 		}
 		if worn := equipment.Items[slot]; worn != nil && !slices.Contains(pins, worn.Id) {
-			worn.Id, worn.RandomSuffix = options[i].spec.Id, options[i].spec.RandomSuffix
+			// The two ring slots (and the two trinket slots) have the same options. When one of
+			// them already wears a pin, this one takes a pin the set doesn't wear yet. Without
+			// that, pinning Blackhand's Breadth and Chained Essence of Eranikus on a set that
+			// wore the Breadth and Heart of Wyrmthalak put the Breadth in both slots (2026-12-28).
+			k := slices.IndexFunc(options, func(o gearOption) bool {
+				return slices.Contains(pins, o.spec.Id) && !slices.ContainsFunc(equipment.Items, func(w *proto.ItemSpec) bool {
+					return w != nil && w.Id == o.spec.Id
+				})
+			})
+			if k < 0 {
+				k = i
+			}
+			worn.Id, worn.RandomSuffix = options[k].spec.Id, options[k].spec.RandomSuffix
 		}
 	}
 }

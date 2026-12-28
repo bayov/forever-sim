@@ -521,3 +521,19 @@ func TestPinGear(t *testing.T) {
 		t.Errorf("starting hands = %d, want 20133", equipment.Items[1].Id)
 	}
 }
+
+// Two pins on a pair of trinket slots: the slot that wears neither pin takes the pin the other slot
+// doesn't wear, never a second copy of the one it does.
+func TestPinGearPairedSlots(t *testing.T) {
+	trinkets := []gearOption{
+		{spec: &proto.ItemSpec{Id: 13965}, name: "Blackhand's Breadth"},
+		{spec: &proto.ItemSpec{Id: 22321}, name: "Heart of Wyrmthalak"},
+		{spec: &proto.ItemSpec{Id: 10455}, name: "Chained Essence of Eranikus"},
+	}
+	pool := [][]gearOption{slices.Clone(trinkets), slices.Clone(trinkets)}
+	equipment := &proto.EquipmentSpec{Items: []*proto.ItemSpec{{Id: 13965}, {Id: 22321}}}
+	pinGear(pool, equipment, []int32{13965, 10455})
+	if a, b := equipment.Items[0].Id, equipment.Items[1].Id; a != 13965 || b != 10455 {
+		t.Errorf("starting trinkets = %d and %d, want 13965 and 10455", a, b)
+	}
+}
