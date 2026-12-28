@@ -127,8 +127,8 @@ export const RaidSimConsumes = Consumes.create({
 
 // Each healer preset takes the consumables that score best on its own bench objective (healbench damage carried,
 // mean of the 7 boss files in its role; docs/healing_sim.md, Consumables): Greater Cleric's Elixir (healing; the
-// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil are
-// Zandalar vendor formulas). The paladin takes Flask of Distilled Wisdom since the split-team re-tune (2026-12-21):
+// Arcane Elixir's spell damage doesn't heal), the phase 1 oils only (Brilliant Wizard and Brilliant Mana Oil have
+// no Forever source, auction or logged user). The paladin takes Flask of Distilled Wisdom since the split-team re-tune (2026-12-21):
 // Supreme Power's spell power heals nothing.
 // The paladin takes Runn Tum Tuber Surprise (15 Intellect); the tank healer the Wizard Oil, the raid healer the
 // Lesser Mana Oil (RaidHealerConsumes).

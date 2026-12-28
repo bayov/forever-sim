@@ -168,8 +168,9 @@ export const DefaultOptions = ProtectionPaladinOptions.create({
 });
 
 // Round 4 (2026-11-04, orchestration/tank_handoff/paladin/round4, docs/tank_paladin.md "Round 4 consumables"): the full
-// raid consumable set (orchestration/standards.md item 11), searched per preset. Balanced is the default: Spirit of
-// Zanza, Rumsey Rum Black Label and the Goblin Sapper Charge (Engineering) on the standard set.
+// raid consumable set (orchestration/standards.md item 11), searched per preset. Balanced is the default: Ground
+// Scorpok Assay (Spirit of Zanza isn't in Phase 1, standards 8a, 2026-12-28), Rumsey Rum Black
+// Label and the Goblin Sapper Charge (Engineering) on the standard set.
 export const BalancedConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
 	alcohol: Alcohol.AlcoholRumseyRumBlackLabel,
@@ -183,19 +184,18 @@ export const BalancedConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodNightfinSoup,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
-	// Brilliant Wizard Oil is +4.5 to +13 over Wizard Oil, which beats the Elemental Sharpening Stone (2026-12-28,
-	// 3,000 iterations; raid-made consumables count when other players can sell them).
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	// Wizard Oil beats the Elemental Sharpening Stone by 3 to 9 (2026-12-28, 3,000 iterations). Brilliant Wizard Oil
+	// isn't in Phase 1 (standards 8a).
+	mainHandImbue: WeaponImbue.WizardOil,
 	// +3.2 at Balanced; level at Max survival, -0.3 at Max threat.
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,
 	strengthBuff: StrengthBuff.JujuPower,
-	zanzaBuff: ZanzaBuff.SpiritOfZanza,
+	zanzaBuff: ZanzaBuff.GroundScorpokAssay,
 });
 
-// Max threat takes Balanced's consumables. On the Phase 0 set the Spirit of Zanza beats the Ground Scorpok Assay by
-// +21.5 / +12.3 (3,000 iterations, seeds 1 / 2, paladin Phase 0 notes 2026-11-26).
+// Max threat takes Balanced's consumables. The Assay is +8 over an empty slot there, +4 over R.O.I.D.S.
 export const MaxThreatConsumes = Consumes.create({
 	...BalancedConsumes,
 	manaRegenElixir: ManaRegenElixir.ManaRegenElixirUnknown,

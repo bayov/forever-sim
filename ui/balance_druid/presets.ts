@@ -207,8 +207,8 @@ export const DefaultOptions = BalanceDruidOptions.create({
 	innervateTarget: UnitReference.create({ type: UnitReference_Type.Self }),
 });
 
-// The level 60 consumables. A raid-made one counts when other players can buy it: Brilliant Wizard
-// Oil is +17 to +18 over Wizard Oil. The five
+// The level 60 consumables, Forever Phase 1 only (standards 8a): Wizard Oil, since Brilliant
+// Wizard Oil has no Forever source, no auction and no logged user. The five
 // +2% crit elixirs (Mongoose, Grizzly, Owl, Sages, Whale) are one elixir in the client, so the
 // moonkin takes one: Elixir of Sages with Elixir of Greater Intellect, level with the Owl and
 // Greater Spirit at 180 sec and 1.3 ahead at 300. If both crit elixirs stacked, the Owl would
@@ -227,7 +227,7 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodLobsterStew,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	// No Goblin Sapper Charge: it only reaches 10 yd (2026-11-01) and the moonkin stands at 36 yd. It was

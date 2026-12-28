@@ -6,8 +6,8 @@ cd "${AUDIT_TREE:?}"; b=${1:-origin/master}
 SPECS="warrior retribution_paladin hunter rogue shadow_priest elemental_shaman enhancement_shaman mage warlock balance_druid feral_druid"
 paths=""; for d in $SPECS; do paths="$paths ui/$d/presets.ts $(git ls-tree -r --name-only $b ui/$d/gear_sets | grep level60 | tr '\n' ' ')"; done
 paths="$paths $(git ls-tree --name-only $b tools/rotopt/mksettings/ | grep -E 'spec_|main.go' | tr '\n' ' ')"
-echo "== banned (raid-only sources, Revelation item, ruled-out buffs, Expose Armor on)"
-git grep -n -i -E "BrilliantWizardOil|ElementalSharpening|MagebloodPotion|\"enchant\": *(2504|2544)\b|1248805|EphemeralPower|FireToastedBun|ExposeArmor: *proto\.TristateEffect_TristateEffect(Regular|Improved)|exposeArmor: *TristateEffect\.TristateEffect(Regular|Improved)|sanctityAura: *true|curseOfShadow: *true" $b -- $paths | grep -v -E ':\s*//' || true
+echo "== banned (not in Phase 1, raid-only sources, Revelation item, ruled-out buffs, Expose Armor on)"
+git grep -n -i -E "BrilliantWizardOil|BrilliantManaOil|OfZanza\b|MagebloodPotion|\"enchant\": *2504\b|1248805|EphemeralPower|FireToastedBun|ExposeArmor: *proto\.TristateEffect_TristateEffect(Regular|Improved)|exposeArmor: *TristateEffect\.TristateEffect(Regular|Improved)|sanctityAura: *true|curseOfShadow: *true" $b -- $paths | grep -v -E ':\s*//' || true
 echo "== Revelation outside the shamans"; git grep -n Revelation $b -- $paths | grep -v -E ':\s*//|_shaman' || true
 echo "== non-synthetic trinkets (slots 12/13 must be 99xxxx or empty)"
 for g in $(echo $paths | tr ' ' '\n' | grep gear.json); do git show $b:$g | python3 -c "

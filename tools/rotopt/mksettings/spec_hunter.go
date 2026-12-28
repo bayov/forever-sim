@@ -22,7 +22,7 @@ func init() {
 	lwConsumes := lw.consumes
 	lw.consumes = func() *proto.Consumes {
 		c := lwConsumes()
-		c.MainHandImbue = proto.WeaponImbue_BrilliantManaOil
+		c.MainHandImbue = proto.WeaponImbue_LesserManaOil
 		return c
 	}
 	lw.withSpec = func(player *proto.Player) {
@@ -98,7 +98,7 @@ func hunterSpec(distance float64, melee bool, raid func(*proto.RaidBuffs, *proto
 // Potion (+5.9), Dragonbreath Chili (+3.2) and an Elemental Sharpening Stone on each weapon (+19.8
 // to +20.9 over two Dense stones; the sim keeps Windfury Totem in its own slot). On the two-hander
 // Beast Mastery takes the Elemental stone (+6.1 to +7.2) and Marksmanship too (+2.9 to +3.4); Lone
-// Wolf takes Brilliant Mana Oil (+1.8, the stone +1.1).
+// Wolf takes Lesser Mana Oil (+1.3, 0.3 over the stone).
 // Fire-toasted Bun (+9 for Survival) is left out: Forever's is a seasonal item that expires 14
 // days after looting (item 23327). No pet consumables: Forever pets take no player buffs, and
 // Juju and the scrolls are player-cast buffs on the pet (orchestrator ruling; they were +17 for
@@ -126,7 +126,7 @@ func hunterConsumes(melee bool) *proto.Consumes {
 		consumes.OffHandImbue = proto.WeaponImbue_ElementalSharpeningStone
 	} else {
 		// The stone's 2% melee crit counts for the pet and the weaves. Lone Wolf has no pet and takes
-		// Brilliant Mana Oil instead (below).
+		// Lesser Mana Oil instead (below).
 		consumes.MainHandImbue = proto.WeaponImbue_ElementalSharpeningStone
 		consumes.DefaultPotion = proto.Potions_MajorManaPotion
 		consumes.DefaultConjured = proto.Conjured_ConjuredDemonicRune

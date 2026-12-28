@@ -402,12 +402,14 @@ const PresetBuildOptionsSuccubus = {
 // The level 60 consumables. On 2026-10-12 we tried every consumable the sim applies in each slot
 // on the Demonology build at 180 sec: Goblin Sapper +4.1 (Engineering), Cerebral Cortex Compound
 // +10.7 (a Blasted Lands quest), Demonic Rune +15.8, Elixir of Shadow Power +23.3 and Wizard Oil
-// +15.7 (Brilliant Wizard Oil, which other players can sell, is +15 to +19 over it and is taken). With Forever's elixirs and foods simulated: a character takes one of the five +2% crit
+// +15.7. With Forever's elixirs and foods simulated: a character takes one of the five +2% crit
 // elixirs (Mongoose, Grizzly, Owl, Sages, Whale are role variants of one elixir), and Elixir of
 // Sages with Elixir of Greater Intellect is 0.1 to 0.6 ahead of Elixir of the Owl with Elixir of
 // Greater Spirit on every build (Sages' Spirit feeds Life Tap). Greater Mageblood Elixir is +1.9
 // over Mageblood Potion, Lobster Stew +3.9 over Nightfin Soup, and Major Spellblasting Potion 12.9
-// behind Major Mana Potion. Under Forever the Spellstone is an imbue that stacks with an oil. Elixir of Greater Firepower is Forever's Elixir of Holy Power, so the plain
+// behind Major Mana Potion. Under Forever the Spellstone is an imbue that stacks with an oil. The presets model
+// Forever's launch Phase 1, when no vanilla raid is open, so Brilliant Wizard Oil (no Forever source,
+// auction or logged user, standards 8a) is out. Elixir of Greater Firepower is Forever's Elixir of Holy Power, so the plain
 // Elixir of Firepower takes the slot, for Immolate and Conflagrate. Flask of Distilled Wisdom (-88)
 // lost. Explosives are taken only when they gain (standards 11): on every preset (2026-10-24, 120 / 180
 // / 300 sec, both seed sets) the Goblin Sapper alone was ahead of none by 2.7 to 7.6 at 5 yd, and adding
@@ -424,7 +426,7 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodLobsterStew,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.BrilliantWizardOil,
+	mainHandImbue: WeaponImbue.WizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	shadowPowerBuff: ShadowPowerBuff.ElixirOfShadowPower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,

@@ -28,8 +28,8 @@ func init() {
 			// is 0.1 to 0.6 ahead of Elixir of the Owl with Elixir of Greater Spirit on every build
 			// (Sages' Spirit feeds Life Tap), Greater
 			// Mageblood Elixir +1.9 over Mageblood Potion, Lobster Stew +3.9 over Nightfin Soup, and
-			// Major Spellblasting Potion 12.9 behind Major Mana Potion. Brilliant Wizard Oil is +15 to +19 over
-			// Wizard Oil and can be bought from other players. Elixir of
+			// Major Spellblasting Potion 12.9 behind Major Mana Potion. Forever's Phase 1 has no
+			// vanilla raid open, so Brilliant Wizard Oil (no Forever source, auction or log) is out. Elixir of
 			// Greater Firepower is Forever's Elixir of Holy Power, so the plain Elixir of Firepower
 			// takes the slot. Goblin Land Mine (-7) and Flask of Distilled Wisdom (-88) lost.
 			consumes: func() *proto.Consumes {
@@ -40,7 +40,7 @@ func init() {
 					Flask:           proto.Flask_FlaskOfSupremePower,
 					Food:            proto.Food_FoodLobsterStew,
 					IntellectElixir: proto.IntellectElixir_ElixirOfGreaterIntellect,
-					MainHandImbue:   proto.WeaponImbue_BrilliantWizardOil,
+					MainHandImbue:   proto.WeaponImbue_WizardOil,
 					ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir,
 					ShadowPowerBuff: proto.ShadowPowerBuff_ElixirOfShadowPower,
 					SpellPowerBuff:  proto.SpellPowerBuff_GreaterArcaneElixir,
