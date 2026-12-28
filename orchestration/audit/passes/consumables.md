@@ -109,10 +109,14 @@ Then make variants with `python3 -I tools/audit/consumables/var.py base.json out
 
 ## Standing checks (what scan.sh and the review enforce)
 
-- **No raid-only sources** (rule 8a, launch Phase 1):
-  - Out: Brilliant Wizard Oil and Brilliant Mana Oil (Zandalar vendor formulas), Elemental Sharpening Stone (MC plans), Enchant Weapon - Spell Power 2504 (MC
-    formula), Arcanum of Focus 2544 (ZG), Mageblood Potion (Zandalar vendor), Talisman of Ephemeral Power (MC),
-    Fire-toasted Bun (holiday item).
+- **Raid-made consumables are fair when tradeable or used by top players** (rule 8a, UPDATED 2026-12-28 user ruling:
+  "all tradeable ones" and "all that are used on warcraftlogs by top players too"):
+  - In: any consumable that doesn't bind (buyable from other players), or that top Forever players use on Warcraft
+    Logs, whatever its recipe's source: e.g. Brilliant Wizard Oil, Brilliant Mana Oil, Elemental Sharpening Stone,
+    Mageblood Potion. Check the bind and, where it binds, the logs.
+  - Still out: Enchant Weapon - Spell Power 2504 (MC formula; an enchant, not an item), Arcanum of Focus 2544 (ZG; out
+    unless it proves tradeable or logged), Talisman of Ephemeral Power (MC, gear), Fire-toasted Bun (holiday item, unless
+    tradeable and on sale).
   - Allowed: Cerebral Cortex Compound (Blasted Lands quest); Elixir of Frost Power (holiday recipe, but the elixir
     is tradeable); Mighty Intellect 2568 (Thorium Brotherhood Revered, borderline).
 - **Trinkets:** DPS presets wear the real trinkets of their Phase 0 list (standards 8a, 43), which the gear pass
