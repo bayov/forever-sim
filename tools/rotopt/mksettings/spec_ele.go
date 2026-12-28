@@ -23,7 +23,7 @@ func init() {
 				Flask:           proto.Flask_FlaskOfSupremePower,
 				Food:            proto.Food_FoodLobsterStew,
 				IntellectElixir: proto.IntellectElixir_ElixirOfGreaterIntellect,
-				MainHandImbue:   proto.WeaponImbue_WizardOil,
+				MainHandImbue:   proto.WeaponImbue_BrilliantWizardOil,
 				ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir,
 				NaturePowerBuff: proto.NaturePowerBuff_ElixirOfNaturePower,
 				// No Goblin Sapper Charge: it only reaches 10 yd and the shaman stands at 20 yd.

@@ -153,6 +153,8 @@ func TestMakeTankParryHaste(t *testing.T) {
 		var swings []int32
 		for _, haste := range []bool{false, true} {
 			rsr := scoredRequest(t, path, 600)
+			// The bear's DTPS gap is under the noise of scoredRequest's 20 iterations.
+			rsr.SimOptions.Iterations = 500
 			for _, target := range rsr.Encounter.Targets {
 				target.ParryHaste = haste
 			}

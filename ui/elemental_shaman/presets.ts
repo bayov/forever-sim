@@ -227,7 +227,8 @@ export const DefaultOptions = ElementalShamanOptions.create({});
 // Spellblasting Potion loses to the Major Mana Potion (-6). A character takes one of the five 2%
 // crit elixirs (the standard): the Sages with Elixir of Greater Intellect, a tie with the Owl
 // and Elixir of Greater Spirit (0.4 behind). If Forever lets them stack, the Owl on top of the
-// Sages would add about 10. Brilliant Wizard Oil would add 10.8, but its recipe is from Zul'Gurub.
+// Sages would add about 10. Brilliant Wizard Oil, which other players can sell, is +15.6 to +15.7 over Wizard Oil
+// and is taken.
 export const DefaultConsumes = Consumes.create({
 	defaultConjured: Conjured.ConjuredDemonicRune,
 	// The Caustic Smog Potion (range 20) is +4.4 over the Major Mana Potion at 180 sec. Mana Tide
@@ -246,7 +247,7 @@ export const DefaultConsumes = Consumes.create({
 	flask: Flask.FlaskOfSupremePower,
 	food: Food.FoodLobsterStew,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.WizardOil,
+	mainHandImbue: WeaponImbue.BrilliantWizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	naturePowerBuff: NaturePowerBuff.ElixirOfNaturePower,
 	spellPowerBuff: SpellPowerBuff.GreaterArcaneElixir,

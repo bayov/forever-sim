@@ -19,8 +19,8 @@ func init() {
 		// Nightfin Soup, the Goblin Sapper Charge added 3.7 at 5 yd (a filler explosive costs a GCD
 		// and loses 4), the Elixir of the Owl 16.4 over the Elixir of Wisdom (one 2% crit elixir a
 		// character, Sages would add 13.9), the Major Spellblasting Potion 8.2 over the Major
-		// Mana Potion and Cerebral Cortex Compound 3.2. Brilliant Wizard Oil would be 12.5 ahead of Wizard Oil but is a
-		// Zul'Gurub recipe, Shadow Oil and Dragonbreath Chili add nothing. Mana never runs out
+		// Mana Potion and Cerebral Cortex Compound 3.2. Brilliant Wizard Oil is +9 to +15
+		// over Wizard Oil and can be bought from other players. Shadow Oil and Dragonbreath Chili add nothing. Mana never runs out
 		// in a raid fight (about 25 min to empty), so Mageblood is left out.
 		consumes: func() *proto.Consumes {
 			return &proto.Consumes{
@@ -29,7 +29,7 @@ func init() {
 				Flask:           proto.Flask_FlaskOfSupremePower,
 				Food:            proto.Food_FoodLobsterStew,
 				IntellectElixir: proto.IntellectElixir_ElixirOfTheOwl,
-				MainHandImbue:   proto.WeaponImbue_WizardOil,
+				MainHandImbue:   proto.WeaponImbue_BrilliantWizardOil,
 				ShadowPowerBuff: proto.ShadowPowerBuff_ElixirOfShadowPower,
 				SpellPowerBuff:  proto.SpellPowerBuff_GreaterArcaneElixir,
 				ZanzaBuff:       proto.ZanzaBuff_CerebralCortexCompound,

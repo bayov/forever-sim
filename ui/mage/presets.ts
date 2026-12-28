@@ -348,7 +348,7 @@ export const DefaultTalents = TalentsLevel60Frostfire;
 // Forever has no Molten Armor.
 //
 // Forever's mage-only staff imbue scrolls (the Comprehension skill, client 70338 items 277500 to
-// 277502) go in the class imbue slot, so they stack with Wizard Oil. Each build takes its best:
+// 277502) go in the class imbue slot, so they stack with the oil. Each build takes its best:
 // Greater Flame (+20 Fire) for Frostfire and Fire, Greater Frost (+20 Frost) for Frost, Precision
 // (+1% spell crit) for Arcane. Report assumption mage_imbue_scrolls, user ruling 2026-10-15: the
 // scrolls are in the game, though foreverchanges.pro lists them as hidden. At 180 sec they add
@@ -361,9 +361,8 @@ export const FrostOptions = MageOptions.create({ ...DefaultOptions, staffImbue: 
 export const ArcaneOptions = MageOptions.create({ ...DefaultOptions, staffImbue: StaffImbue.ImbuePrecision });
 
 // The level 60 consumables. On 2026-10-12 we tried every consumable the sim applies in each slot
-// on all four builds at 180 sec. The presets model Forever's launch, with no raid open, so nothing
-// that only a raid sells: Wizard Oil in place of Brilliant Wizard Oil (Zandalar Tribe, Wizard Oil
-// is 12 to 16 over none). Cerebral Cortex Compound is a Blasted Lands quest. A character takes one
+// on all four builds at 180 sec. A raid-made consumable counts when other players
+// can buy it: Brilliant Wizard Oil, +13 to +20 over Wizard Oil. Cerebral Cortex Compound is a Blasted Lands quest. A character takes one
 // of Forever's +2% crit elixirs (Mongoose, Grizzly, Owl, Sages, Whale: the client makes them role
 // variants of one elixir). Elixir of Sages (25 Spirit, 2% crit) with Elixir of Greater Intellect
 // is 0.3 to 1 ahead of the Owl with Greater Spirit, and Elixir of the Owl on top would add 10 to
@@ -384,7 +383,7 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodLobsterStew,
 	frostPowerBuff: FrostPowerBuff.ElixirOfFrostPower,
 	intellectElixir: IntellectElixir.ElixirOfGreaterIntellect,
-	mainHandImbue: WeaponImbue.WizardOil,
+	mainHandImbue: WeaponImbue.BrilliantWizardOil,
 	manaRegenElixir: ManaRegenElixir.GreaterMagebloodElixir,
 	spiritElixir: SpiritElixir.ElixirOfSages,
 	// No Goblin Sapper Charge: it only reaches 10 yd (2026-11-01) and the mage stands at 20 or 30 yd.

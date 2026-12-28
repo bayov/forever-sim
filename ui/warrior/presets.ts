@@ -373,9 +373,9 @@ const PresetBuildOptionsArms = { ...PresetBuildOptionsFury, stance: WarriorStanc
 // The flask was Flask of the Titans, which does nothing for the
 // DPS, until the natural flasks (2026-10-23, below).
 //
-// The presets only take what Phase 1 can get without a raid that is not open yet. Elemental
-// Sharpening Stone's plans drop only in Molten Core, so the swords get Dense Sharpening Stones (10
-// and 13 behind). The Smoked Desert Dumplings come from an AQ quest. They stand in for Forever's own
+// A raid-made consumable counts when other players can buy it or top players use it: each weapon takes
+// an Elemental Sharpening Stone (+7 to +10 on a two-hander, +27 on both of Fury's weapons, over Dense
+// stones). The Smoked Desert Dumplings come from an AQ quest. They stand in for Forever's own
 // +20 Strength foods (Bear Bruscitti and Steaming Stag Steak in client 70338), which the sim does not
 // have yet.
 export const DefaultConsumes = Consumes.create({
@@ -391,8 +391,8 @@ export const DefaultConsumes = Consumes.create({
 	// and the Dragonfire Potion (1039.5, 1011.5).
 	flask: Flask.FlaskOfNaturalPrecision,
 	food: Food.FoodSmokedDesertDumpling,
-	mainHandImbue: WeaponImbue.DenseSharpeningStone,
-	offHandImbue: WeaponImbue.DenseSharpeningStone,
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
+	offHandImbue: WeaponImbue.ElementalSharpeningStone,
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 	// Goblin Land Mine since 2026-12-07: a throw keeps the swing since EV-0088 (2026-11-25), and on the
 	// report requests it gains +2.2 Fury, +2.1 Fury 2H, +1.6 Arms (+1.1 dragonkin), paired 10k

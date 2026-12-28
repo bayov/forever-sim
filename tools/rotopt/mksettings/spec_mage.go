@@ -8,9 +8,8 @@ import "github.com/wowsims/classic/sim/core/proto"
 // Improved Scorch and Winter's Chill are the mage's own under Forever, so the raid gives none.
 //
 // The consumes are the same for every spec but Frost (spec_mage_frost.go). On 2026-10-12 we tried every consumable the sim applies
-// in each slot on the four searched builds (180 sec, 20000 iterations). The presets model
-// Forever's launch, with no raid open, so nothing that only a raid sells: Wizard Oil in place of
-// Brilliant Wizard Oil (Zandalar Tribe). Cerebral Cortex Compound is a Blasted Lands quest.
+// in each slot on the four searched builds (180 sec, 20000 iterations). A raid-made consumable counts when other players
+// can buy it: Brilliant Wizard Oil (+13 to +20 over Wizard Oil). Cerebral Cortex Compound is a Blasted Lands quest.
 // One +2% crit elixir a character: Elixir of Sages with Elixir of Greater Intellect is 0.3 to 1
 // ahead of the Owl with Greater Spirit (the Owl on top would be 10 to 21 more). Greater Mageblood
 // Elixir is 0 to 6 and Lobster
@@ -21,7 +20,7 @@ import "github.com/wowsims/classic/sim/core/proto"
 // Distilled Wisdom is 75 to 90 behind Supreme Power. A Goblin Land Mine costs 2 to 11 (its throw
 // takes a GCD), and Mage Armor is 8 to 17 ahead of Ice Armor.
 //
-// Each spec also takes its staff imbue scroll, which stacks with Wizard Oil: Greater Flame for
+// Each spec also takes its staff imbue scroll, which stacks with the oil: Greater Flame for
 // Frostfire and Fire, Greater Frost for Frost, Precision for Arcane (report assumption
 // mage_imbue_scrolls, user ruling 2026-10-15: the scrolls are in the game).
 //
@@ -44,7 +43,7 @@ func mageSpec(staffImbue proto.Mage_Options_StaffImbue, distance float64) *specS
 				Flask:           proto.Flask_FlaskOfSupremePower,
 				Food:            proto.Food_FoodLobsterStew,
 				IntellectElixir: proto.IntellectElixir_ElixirOfGreaterIntellect,
-				MainHandImbue:   proto.WeaponImbue_WizardOil,
+				MainHandImbue:   proto.WeaponImbue_BrilliantWizardOil,
 				ManaRegenElixir: proto.ManaRegenElixir_GreaterMagebloodElixir,
 				SpiritElixir:    proto.SpiritElixir_ElixirOfSages,
 				// No Goblin Sapper Charge: it only reaches 10 yd and the mage stands at 20 or 30 yd.

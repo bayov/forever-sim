@@ -215,8 +215,8 @@ export const DefaultOptions = FeralDruidOptions.create({
 // is 6 ahead only through the chili's fire damage. Forever lets a druid use potions, Thistle Tea
 // and Rage potions in form, and makes weapon imbues work on a cat (Blizzard's World of Warcraft:
 // Forever class deep dive, Druid): on the cat with its weapon's damage, at 180 sec, Dense
-// Weightstone (the mace's stone) is 4.9 ahead of no stone (Elemental Sharpening Stone would be
-// 9.5, but its plans only drop in Molten Core), Thistle Tea 8.0 ahead of the
+// Weightstone (the mace's stone) is 4.9 ahead of no stone (the Elemental Sharpening Stone, which other
+// players can sell, is 4.4 behind the Weightstone), Thistle Tea 8.0 ahead of the
 // Demonic Rune (12.2 drunk at 25 Energy or less, sim/druid/thistle_tea.go), and the Mighty Rage
 // Potion's 60 Strength 6.3 ahead of the Major Mana Potion (Major Frenzy Potion 5.0), also at 300
 // sec. Since 2026-11-25 the Goblin Land Mine: a throw keeps the swing timer and EZ-Thro Dark Bomb, a stun,
