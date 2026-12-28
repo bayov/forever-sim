@@ -100,7 +100,7 @@
    {"id": 21546, "what": "+40 Holy spell power", "stats": {}, "note": "Forever made it Holy power"}
   ]},
   {"key": "shadow", "title": "Shadow power", "items": [
-   {"id": 9264, "what": "+40 Shadow spell power", "sim": ["base", "shadowpow_none"], "note": "Only Shadow Oil procs deal Shadow damage", "cur": true}
+   {"id": 9264, "what": "+40 Shadow spell power", "sim": ["shadowpow_on", "base"], "note": "Only Shadow Oil procs deal Shadow damage"}
   ]},
   {"key": "frost", "title": "Frost power", "items": [
    {"id": 17708, "what": "+15 Frost spell power", "sim": ["frostpow_on", "base"], "note": "We deal no Frost damage"}
@@ -129,10 +129,10 @@
   ]},
   {"key": "mh", "title": "Main hand oil or stone", "note": "Stacks with Windfury Weapon", "kept": true, "items": [
    {"id": 12404, "what": "+8 weapon damage", "sim": ["mh_DenseSharpeningStone", "mh_none"]},
-   {"id": 18262, "what": "+2% crit on main hand attacks", "sim": ["mh_ElementalSharpeningStone", "mh_none"]},
+   {"id": 18262, "what": "+2% crit on main hand attacks", "sim": ["base", "mh_none"], "cur": true},
    {"id": 7964, "what": "+6 weapon damage", "sim": ["mh_SolidSharpeningStone", "mh_none"]},
    {"id": 20749, "what": "+36 spell power · +1% spell crit", "sim": ["mh_BrilliantWizardOil", "mh_none"]},
-   {"id": 3824, "what": "15% on hit: Shadow Bolt 63-71", "sim": ["base", "mh_none"], "cur": true},
+   {"id": 3824, "what": "15% on hit: Shadow Bolt 63-71", "sim": ["mh_ShadowOil", "mh_none"]},
    {"id": 20750, "what": "+24 spell power", "sim": ["mh_WizardOil", "mh_none"]},
    {"id": 3829, "what": "10% on hit: Frostbolt", "sim": ["mh_FrostOil", "mh_none"]},
    {"id": 20748, "what": "+15 mana per 5s · +30 healing", "sim": ["mh_BrilliantManaOil", "mh_none"]},
@@ -241,6 +241,7 @@
   "mh_ConsecratedSharpeningStone": {"player.consumes.mainHandImbue": "ConsecratedSharpeningStone"},
   "mh_BrilliantWizardOil": {"player.consumes.mainHandImbue": "BrilliantWizardOil"},
   "mh_WizardOil": {"player.consumes.mainHandImbue": "WizardOil"},
+  "mh_ShadowOil": {"player.consumes.mainHandImbue": "ShadowOil"},
   "mh_BrilliantManaOil": {"player.consumes.mainHandImbue": "BrilliantManaOil"},
   "mh_LesserManaOil": {"player.consumes.mainHandImbue": "LesserManaOil"},
   "mh_BlessedWizardOil": {"player.consumes.mainHandImbue": "BlessedWizardOil"},
@@ -253,6 +254,7 @@
   "flask_FlaskOfDistilledWisdom": {"player.consumes.flask": "FlaskOfDistilledWisdom"},
   "flaskzone_FlaskOfNaturalSwiftness": {"player.consumes.flask": "FlaskOfNaturalSwiftness", "encounter.naturalFlaskZone": true},
   "shadowpow_none": {"player.consumes.shadowPowerBuff": null},
+  "shadowpow_on": {"player.consumes.shadowPowerBuff": "ElixirOfShadowPower"},
   "frostpow_on": {"player.consumes.frostPowerBuff": "ElixirOfFrostPower"},
   "crystal_on": {"raid.debuffs.crystalYield": true}
  }
