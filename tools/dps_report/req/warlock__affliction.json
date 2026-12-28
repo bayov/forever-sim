@@ -88,7 +88,7 @@
               "blessingOfKings": true,
               "blessingOfWisdom": "TristateEffectImproved"
             },
-            "talentsString": "05500023035001351-0050003201-034",
+            "talentsString": "05500021035201351-0050003201-034",
             "level": 60,
             "profession1": "Engineering",
             "profession2": "Tailoring",
@@ -301,11 +301,56 @@
                   }
                 },
                 {
-                  "notes": "Wrack whenever nothing above it is due.",
+                  "notes": "Shadow Bolt while Shadow Trance (Nightfall) is up: it is instant then.",
                   "action": {
+                    "condition": {
+                      "auraIsActive": {
+                        "auraId": {
+                          "spellId": 17941
+                        }
+                      }
+                    },
                     "castSpell": {
                       "spellId": {
+                        "spellId": 11661
+                      }
+                    }
+                  }
+                },
+                {
+                  "notes": "Wrack whenever nothing above it is due, cut when Corruption or Bane of Agony drops so it goes up again at once.",
+                  "action": {
+                    "channelSpell": {
+                      "spellId": {
                         "spellId": 1316697
+                      },
+                      "interruptIf": {
+                        "or": {
+                          "vals": [
+                            {
+                              "not": {
+                                "val": {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 11672
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "not": {
+                                "val": {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 11713
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
                       }
                     }
                   }
