@@ -357,12 +357,16 @@ func (spell *Spell) makeCastFunc(config CastConfig) CastSuccessFunc {
 		}
 
 		// Non melee casts. Under Forever a cast with a cast time resets the swing when it
-		// completes instead (Hardcast.ResetsSwing); instants and channels keep this, and an
-		// instant leaves the off hand half a swing (restartMeleeSwings, EV-0334).
-		if spell.Flags.Matches(SpellFlagResetAttackSwing) && spell.Unit.AutoAttacks.enabled && !(sim.IsForever() && spell.CurCast.CastTime > 0) {
+		// completes instead (Hardcast.ResetsSwing), with the off hand half a swing as after an
+		// instant (restartMeleeSwings, EV-0334); instants and channels keep this. An instant cast
+		// before the pull restarts the swing too, delaying the first swings (user ruling
+		// 2026-12-28).
+		if spell.Flags.Matches(SpellFlagResetAttackSwing) && !(sim.IsForever() && spell.CurCast.CastTime > 0) {
 			if sim.IsForever() && spell.CurCast.CastTime == 0 && !spell.Flags.Matches(SpellFlagChanneled) {
-				spell.Unit.AutoAttacks.restartMeleeSwings(sim)
-			} else {
+				if spell.Unit.AutoAttacks.enabled || sim.CurrentTime < 0 {
+					spell.Unit.AutoAttacks.restartMeleeSwings(sim)
+				}
+			} else if spell.Unit.AutoAttacks.enabled {
 				restartMeleeAt := sim.CurrentTime + spell.CurCast.CastTime
 				spell.Unit.AutoAttacks.StopMeleeUntil(sim, restartMeleeAt, false)
 			}
@@ -399,7 +403,7 @@ func (spell *Spell) makeCastFunc(config CastConfig) CastSuccessFunc {
 					}
 
 					if resetsSwing {
-						spell.Unit.AutoAttacks.StopMeleeUntil(sim, sim.CurrentTime, false)
+						spell.Unit.AutoAttacks.restartMeleeSwings(sim)
 					}
 
 					if spell.Cost != nil {
@@ -489,8 +493,8 @@ func (spell *Spell) makeCastFuncSimple() CastSuccessFunc {
 		}
 
 		// An instant with no cast config (Oil of Immolation, the healing potions) restarts the swing
-		// as makeCastFunc's instants do.
-		if spell.Flags.Matches(SpellFlagResetAttackSwing) && sim.IsForever() && spell.Unit.AutoAttacks.enabled {
+		// as makeCastFunc's instants do, before the pull too.
+		if spell.Flags.Matches(SpellFlagResetAttackSwing) && sim.IsForever() && (spell.Unit.AutoAttacks.enabled || sim.CurrentTime < 0) {
 			spell.Unit.AutoAttacks.restartMeleeSwings(sim)
 		}
 

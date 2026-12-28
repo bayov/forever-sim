@@ -1145,13 +1145,28 @@ func (aa *AutoAttacks) StopMeleeUntil(sim *Simulation, readyAt time.Duration, de
 	}
 }
 
-// restartMeleeSwings is an instant cast that restarts the melee swing timer under Forever: the main
-// hand waits a full swing from the cast and the off hand half of one (user ruling 2026-12-27;
-// wowsims/forever EV-0334, dual wielders after a Healing Potion: 207 off hands waited half a swing,
-// 22 a full one; their attack.go restartMeleeSwings). A pending extra attack still swings at once,
+// restartMeleeSwings is a cast that restarts the melee swing timer under Forever, an instant or a
+// completed hard cast: the main hand waits a full swing from the cast and the off hand half of one
+// (user ruling 2026-12-27; wowsims/forever EV-0334, dual wielders after a Healing Potion: 207 off
+// hands waited half a swing, 22 a full one; their attack.go restartMeleeSwings). After a completed
+// hard cast too (user ruling 2026-12-28): 5 dual-wield Slams in our logs, all half; EV-0334's Slam
+// 114 half against 2 full, War Stomp 102 against 7. A pending extra attack still swings at once,
 // as in StopMeleeUntil.
+//
+// Before the auto attacks start, a restart delays each hand's first swing the same way, never
+// bringing it forward (user ruling 2026-12-28; of casts flagged to restart with no swing in the 10
+// sec before, about 0.2% swung within 0.6 of a swing: Totemic Call 1 of 970, Repentance 1 of 52,
+// Barkskin 0 of 18, healing potions 0 of 10, where 452 of 598 instants that don't restart did;
+// their attack.go restartMeleeSwings applies it before the pull too).
 func (aa *AutoAttacks) restartMeleeSwings(sim *Simulation) {
 	if !aa.AutoSwingMelee {
+		return
+	}
+	if !aa.enabled {
+		aa.mh.swingAt = max(aa.mh.swingAt, sim.CurrentTime+aa.mh.curSwingDuration)
+		if aa.IsDualWielding {
+			aa.oh.swingAt = max(aa.oh.swingAt, sim.CurrentTime+aa.oh.curSwingDuration/2)
+		}
 		return
 	}
 	aa.StopMeleeUntil(sim, sim.CurrentTime, false)

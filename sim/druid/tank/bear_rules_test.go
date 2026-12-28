@@ -667,6 +667,24 @@ func TestBarkskin(t *testing.T) {
 	}
 }
 
+// TestBarkskinRestartsSwing: under Forever Barkskin restarts the swing timer, the next swing a full
+// swing after it (user ruling 2026-12-28; our logs, 47 of 47 casts; wowsims/forever EV-0334).
+func TestBarkskinRestartsSwing(t *testing.T) {
+	sim, bear := newBear(t, bearOpts{})
+	advance(sim, time.Second)
+	aa := &bear.AutoAttacks
+	if due := aa.MainhandSwingAt(); due <= sim.CurrentTime || due >= sim.CurrentTime+aa.MainhandSwingSpeed() {
+		t.Fatalf("the bear's next swing is due at %s at %s, want it mid-swing", due, sim.CurrentTime)
+	}
+	ready(bear, bear.Barkskin)
+	if !bear.Barkskin.Cast(sim, bear.CurrentTarget) {
+		t.Fatal("Barkskin didn't cast")
+	}
+	if want := sim.CurrentTime + aa.MainhandSwingSpeed(); aa.MainhandSwingAt() != want {
+		t.Errorf("after Barkskin at %s the next swing is due at %s, want %s", sim.CurrentTime, aa.MainhandSwingAt(), want)
+	}
+}
+
 // TestBash: 8983 at 46: a 4 sec stun, 10 Rage, 1 min cooldown; Brutal Impact 0.5 sec more stun and
 // 15 sec less cooldown a point.
 func TestBash(t *testing.T) {
