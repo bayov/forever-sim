@@ -12557,6 +12557,10 @@
     {
      "commit": "9a0d28a2ff60c36089a8f810d87fbebc3881fac4",
      "why": "announced in an earlier update (Warden tanks are Tauren in every preset)"
+    },
+    {
+     "commit": "bbef3f001671caa7fb33bf39d3bff3f9e25c95c4",
+     "why": "race sim script fix, the published numbers were simmed with it"
     }
    ],
    "source": {
