@@ -365,7 +365,8 @@ func TestDruidTranquility(t *testing.T) {
 // modifiers. 20% of base mana, 15 sec cooldown.
 func TestDruidSwiftmend(t *testing.T) {
 	talents := map[string]int{"swiftmend": 1, "naturesSplendor": 1}
-	l := runDruidLog(t, druidRaid(t, talents, 0, castAt(smID, "Tank", ""), castAt(rjTop, "Tank", hotOff(rjTop, "Tank"))))
+	rsr := druidRaid(t, talents, 0, castAt(smID, "Tank", ""), castAt(rjTop, "Tank", hotOff(rjTop, "Tank")))
+	l := runDruidLog(t, rsr)
 	sm := l.directs(smID)
 	if len(sm) < 8 {
 		t.Fatalf("%d Swiftmends", len(sm))
@@ -388,9 +389,13 @@ func TestDruidSwiftmend(t *testing.T) {
 		t.Errorf("Swiftmend cost %.1f, want 20%% of base mana", c.cost)
 	}
 	// Swiftmend leaves its Rejuvenation on (Forever; news 24301515, healer_mechanics-20261104-2): the
-	// HoT ticks on after each Swiftmend, and every Rejuvenation runs all 5 of its ticks.
+	// HoT ticks on after each Swiftmend, and every Rejuvenation runs all 5 of its ticks. A Swiftmend in
+	// the fight's last 3 sec is skipped, because the fight can end before the next tick.
 	ticks := l.ticks(rjTop)
 	for _, s := range l.casts[smID] {
+		if s.at+3.01 > rsr.Encounter.Duration {
+			continue
+		}
 		ticked := false
 		for _, h := range ticks {
 			ticked = ticked || (h.at > s.at && h.at <= s.at+3.01)
