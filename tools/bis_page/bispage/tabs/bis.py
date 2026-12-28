@@ -4,7 +4,7 @@ views (under and over the hit cap), the slot's enchants, Situational BiS items a
 
 Like BayovCore, it also compares each row with the user's own gear (mygear.py): Worn, Bags and Bank badges,
 a "Wearing:" line per worn item, the gain over what is worn, notes under each paper doll slot and the
-gear's status line. The "My gear | BiS" toggle in the window bar switches the rows' numbers, the doll's notes
+gear's status line. The gains follow the hit toggle, like the rest of the tab (mygear.py says why). The "My gear | BiS" toggle in the window bar switches the rows' numbers, the doll's notes
 and the status between that and the BiS pick. My gear is the default, as in game.
 
 Reads the list, its sets and effects files (ctx), the character sheet step (steps/struct.py), the stat
@@ -85,17 +85,17 @@ class Tab:
         st = f'<div class="tt-sit">{sitbis.tip_html(sit)}</div>' if sit else ''
         return '<div class="tt-rk"><table>' + ''.join(rows) + '</table>' + st + '</div>'
 
-    def mine_tip(self, g):
+    def mine_tip(self, g, view):
         """BayovCore's first tooltip line (Worn, In your bags, In your bank) and the gain over what we
-        wear, by score and by the swap sim in our gear."""
+        wear in one hit view, by score and by the swap sim in our gear."""
         if not g:
             return ''
         out = ''
         if g['have']:
             out += f'<div class="tt-have {"good" if g["have"] == "worn" else "hv"}">{mygear.HAVE_WORDS[g["have"]]}</div>'
         if g['have'] != 'worn' and (g['gain'] is not None or g['sim'] is not None):
-            bits = ([f'Score {mygear.delta_text(g["gain"])}'] if g['gain'] is not None else []) + (
-                [f'Sim {bislist.dps_text(-g["sim"], self.R.unit)}'] if g['sim'] is not None else ['not simmed'])
+            bits = ([f'Score {mygear.delta_text(g["gain"][view])}'] if g['gain'] is not None else []) + (
+                [f'Sim {bislist.dps_text(-g["sim"][view], self.R.unit)}'] if g['sim'] is not None else ['not simmed'])
             out += (f'<div class="tt-rk"><table><tr><td class="q">Over {esc(self.G.worn_name(g["vs"]))}</td>'
                     f'<th>{" · ".join(bits)}</th></tr></table></div>')
         return out
@@ -132,9 +132,9 @@ class Tab:
             if g:
                 for view in V:
                     k = self.rank_key(key, view)
-                    self.ranks[k] = self.mine_tip(g) + self.ranks[k]
+                    self.ranks[k] = self.mine_tip(g, view) + self.ranks[k]
                 if g['gain'] is not None and g['have'] != 'worn':
-                    attrs += f' data-g="{g["gain"]:.3f}"'
+                    attrs += ''.join(f' data-g{v[0]}="{g["gain"][v]:.3f}"' for v in V)
                 right = (f'<span class="bb">{right}</span><span class="bm">'
                          f'{mine_right(g, sc, V, R.unit)}</span>')
             icon = R.item_icon(x["id"])
@@ -208,20 +208,30 @@ class Tab:
     def cell_notes(self, slot):
         """BayovCore's cellNotes for a slot's doll cells, one per pick: a tick and "Worn" when we wear
         the pick, "Equip #N" for the best upgrade in our bags or bank, or else where the item we wear
-        ranks ("#17", "Not listed", "Empty") and the best gain we could still get."""
+        ranks ("#17", "Not listed", "Empty") and the best gain we could still get. Each note is in both
+        hit views (per_view), since the ranks and gains follow the toggle."""
+        by_view = [self.cell_notes_in(slot, v) for v in self.views]
+        out = []
+        for k in range(len(by_view[0])):
+            cls = by_view[0][k][0]
+            out.append((cls, per_view(self.views, lambda v: by_view[self.views.index(v)][k][1], same=True)))
+        return out
+
+    def cell_notes_in(self, slot, view):
         lst = self.lst['slots'].get(slot) or []
         pk = bislist.picks_of(slot, lst)
         worn = self.G.worn_ids(slot)
         pick_ids = {p['id'] for p in pk}
         others = [i for i in worn if i not in pick_ids]
-        rank = self.vws[slot]['under']['rank']
+        rank = self.vws[slot][view]['rank']
         idx = {x['id']: i for i, x in enumerate(lst)}
+        gain = lambda g: (g.get('gain') or {}).get(view)
         gains = [(self.mine.get((slot, x['id'])) or {}, i) for i, x in enumerate(lst)]
-        own = [(g, i) for g, i in gains if g.get('have') in ('bags', 'bank', 'owned') and (g.get('gain') or 0) >= mygear.MIN_GAIN
+        own = [(g, i) for g, i in gains if g.get('have') in ('bags', 'bank', 'owned') and (gain(g) or 0) >= mygear.MIN_GAIN
                and lst[i].get('avail') not in ('out', 'skipped')]
-        own.sort(key=lambda t: -t[0]['gain'])
+        own.sort(key=lambda t: -gain(t[0]))
         equip = own[0] if own else None
-        best = sorted((g['gain'] for g, i in gains if not g.get('have') and (g.get('gain') or 0) >= mygear.MIN_GAIN
+        best = sorted((gain(g) for g, i in gains if not g.get('have') and (gain(g) or 0) >= mygear.MIN_GAIN
                        and lst[i].get('avail') not in ('out', 'skipped')), reverse=True)
         notes, oi = [], 0
         for p in pk:
@@ -306,35 +316,47 @@ class Tab:
         return f'<span class="bb">{out}</span><span class="bm" data-tip="b:gear" tabindex="0">{self.mine_status()}</span>'
 
     def mine_status(self):
-        """BayovCore's status line for our gear: "7.0% hit · 9/14 slots · +18.4% to gain · 2 to equip",
-        and the date of the gear export."""
+        """BayovCore's status line for our gear: "8.0% hit · 9/14 slots · +18.4% to gain · 2 to equip",
+        and the date of the gear export. What there is to gain and to equip follows the hit toggle. The hit
+        is our hit now, which the sim gains start from."""
         G, lst = self.G, self.lst['slots']
-        done = total = equip = 0
-        pieces, worn_sc = [], {}
+        done = total = 0
+        equip = {v: 0 for v in self.views}
+        pieces = {v: [] for v in self.views}
+        worn_sc = {v: {} for v in self.views}
         for slot, v in lst.items():
             pk = bislist.picks_of(slot, v)
             if not v or not pk:
                 continue
             total += 1
             done += all(p['id'] in G.worn_ids(slot) for p in pk)
-            worn_sc[slot] = G.worn_scores(slot)
-            n_own = 0
-            for x in v:
-                g = self.mine.get((slot, x['id'])) or {}
-                if g.get('gain') is None or x.get('avail') in ('out', 'skipped'):
-                    continue
-                if g.get('have') in ('bags', 'bank', 'owned'):
-                    n_own += g['gain'] >= mygear.MIN_GAIN
-                elif not g.get('have'):
-                    pieces.append({'slot': slot, 'gain': g['gain'], 'score': g['score']})
-            equip += min(n_own, bislist.slot_count(slot))
-        tot = mygear.total_gain(pieces, worn_sc, G.per)
+            for view in self.views:
+                worn_sc[view][slot] = G.worn_scores(slot, view)
+                n_own = 0
+                for x in v:
+                    g = self.mine.get((slot, x['id'])) or {}
+                    if g.get('gain') is None or x.get('avail') in ('out', 'skipped'):
+                        continue
+                    if g.get('have') in ('bags', 'bank', 'owned'):
+                        n_own += g['gain'][view] >= mygear.MIN_GAIN
+                    elif not g.get('have'):
+                        pieces[view].append({'slot': slot, 'gain': g['gain'][view], 'score': g['score'][view]})
+                equip[view] += min(n_own, bislist.slot_count(slot))
+        tot = {v: mygear.total_gain(pieces[v], worn_sc[v], G.per) for v in self.views}
+        def gains(v):
+            return ' · '.join(b for b in [f'<span class="good">{mygear.percent_text(tot[v])} to gain</span>' if tot[v] > 0 else '',
+                                          f'{equip[v]} to equip' if equip[v] else ''] if b)
         bits = [f'{G.H:.1f}% hit' if self.SC.hit_views else '', f'{done}/{total} slots',
-                f'<span class="good">{mygear.percent_text(tot)} to gain</span>' if tot > 0 else '',
-                f'{equip} to equip' if equip else '', f'gear {gear_day(G.date)}' if G.date else '']
+                per_view(self.views, gains, same=True) if any(gains(v) for v in self.views) else '',
+                f'gear {gear_day(G.date)}' if G.date else '']
         u, d = self.R.unit, self.ctx
-        tip = (f'<b>Your gear</b><br>Gains are over what you wear: Score by the stat weights at your {G.H:.1f}% hit, '
-               f'Sim swaps the item into your gear ({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).'
+        if self.SC.hit_views:
+            how = (f'All hit counts on the side of the cap the Hit toggle shows. Sim swaps the item into your gear '
+                   f'at your {G.H:.1f}% hit ({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).')
+        else:
+            how = (f'Score by the stat weights at your {G.H:.1f}% hit, Sim swaps the item into your gear '
+                   f'({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).')
+        tip = (f'<b>Your gear</b><br>Gains are over what you wear. {how}'
                + (f'<br>Your gear sims {G.cur:.1f} {esc(u)}.' if G.cur else '')
                + f'<br><span class="dim">Gear: {esc(G.source_text())}'
                + (f'<br>Bags and bank: {esc(G.owned_date)}' if G.owned_date else '') + '</span>')
@@ -349,7 +371,7 @@ class Tab:
         if self.G:
             t += ("<br>My gear shows each row's gain over what you wear, as BayovCore does. "
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
-                  "and the items you have. Score is the stat weight gain at your hit.")
+                  "and the items you have. Score is the stat weight gain. Both follow the Hit toggle.")
         if ctx.sets:
             t += (f"<br>BiS marks every item of a set within {ctx.sets.get('threshold_pct', 0.5):g}% of the top set. "
                   "Click the tag for the best set with that item.")
@@ -411,9 +433,10 @@ def have_chip(g):
 
 
 def mine_right(g, sc, views, unit):
-    """A row's right column over our gear, once for each sort. Sim: the swap sim's DPS gain in our gear
-    big ("Not simmed" past the bulk step's ranks), the Score under it. Score: BayovCore's gain by the stat
-    weights big ("+0.8%"), the Score under it. A worn item has no gain, as in game."""
+    """A row's right column over our gear, once for each sort and in each hit view. Sim: the swap sim's
+    DPS gain in our gear big ("Not simmed" past the bulk step's ranks), the Score under it. Score:
+    BayovCore's gain by the stat weights big ("+0.8%"), the Score under it. A worn item has no gain, as in
+    game."""
     sc_txt = f'Score {per_view(views, lambda v: f"{sc[v]:.1f}", same=True)}' if sc else 'no score'
     small = f'<span class="sub2 sc">{sc_txt}</span>'
     if g['have'] == 'worn':
@@ -421,12 +444,13 @@ def mine_right(g, sc, views, unit):
     if g['sim'] is None:
         sim = '<b class="gain dim">Not simmed</b>'
     else:
-        dl = -g['sim']
-        sim = bislist.dps_right(dl, False, unit)
-    p = g['gain']
-    cls = '' if p is None else ' good' if p >= mygear.MIN_GAIN else ' bad' if p <= -0.05 else ''
-    score = f'<b class="gain{cls}">{mygear.delta_text(p) if p is not None else "No score"}</b>'
-    return f'<span class="bys">{sim}{small}</span><span class="byc">{score}{small}</span>'
+        sim = per_view(views, lambda v: bislist.dps_right(-g['sim'][v], False, unit), same=True)
+
+    def score(v):
+        p = g['gain'][v] if g['gain'] is not None else None
+        cls = '' if p is None else ' good' if p >= mygear.MIN_GAIN else ' bad' if p <= -0.05 else ''
+        return f'<b class="gain{cls}">{mygear.delta_text(p) if p is not None else "No score"}</b>'
+    return f'<span class="bys">{sim}{small}</span><span class="byc">{per_view(views, score, same=True)}{small}</span>'
 
 
 MINE_CSS = """/* The user's gear (BayovCore: Worn in green, Bags and Bank in blue) and the My gear | BiS toggle */

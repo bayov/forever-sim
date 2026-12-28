@@ -481,8 +481,8 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
   });
   // BiS tab: the ranking for hit (under or over the cap) and the sort (Sim or Score), one choice
   // for every slot. Rows carry both views' ranks (data-ru, data-ro) and scores (data-su, data-so).
-  // Compared with the user's gear (My gear), Score sorts by the gain over what is worn (data-g), as
-  // BayovCore does, with the worn item and rows without a gain after the rest.
+  // Compared with the user's gear (My gear), Score sorts by the gain over what is worn in the hit view
+  // (data-gu, data-go), as BayovCore does, with the worn item and rows without a gain after the rest.
   var bw = document.querySelector('#bis .bw');
   function reorder() {
     var v = hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
@@ -491,7 +491,7 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
       rows.sort(function (a, b) {
         var ra = +a.dataset['r' + v], rb = +b.dataset['r' + v];
         if (byScore && mine) {
-          var ga = a.dataset.g, gb = b.dataset.g;
+          var ga = a.dataset['g' + v], gb = b.dataset['g' + v];
           if ((ga != null) !== (gb != null)) return ga != null ? -1 : 1;
           if (ga != null && +ga !== +gb) return gb - ga;
         } else if (byScore) {
