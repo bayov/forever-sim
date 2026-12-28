@@ -27,7 +27,54 @@ const (
 	TalonsOfWrath        = 249441
 	MysticMushroom       = 249396
 	IdolOfTheWildCourt   = 278460
+
+	IdolOfPrimalAttraction = 278969
 )
+
+// dotExtender moves running dots' ends later for the idols that extend a dot on a hit (Idol of the
+// Wild Court, Idol of Primal Attraction), as wowsims/forever's logs read them (EV-0306, EV-0331):
+// the end moves up to the dot's full duration left, the ticks keep their rhythm, and a dot that
+// then ends between two ticks deals one whole tick at its end.
+type dotExtender struct {
+	// The end an extension gave each dot, when it falls between two ticks.
+	shortEnds map[*core.Dot]time.Duration
+}
+
+func newDotExtender() *dotExtender {
+	return &dotExtender{shortEnds: map[*core.Dot]time.Duration{}}
+}
+
+// watch gives the dot its whole tick at an end between two ticks. Call it in an aura's OnInit.
+func (de *dotExtender) watch(dot *core.Dot) {
+	if dot == nil {
+		return
+	}
+	dot.ApplyOnExpire(func(_ *core.Aura, sim *core.Simulation) {
+		end, ok := de.shortEnds[dot]
+		delete(de.shortEnds, dot)
+		// A recast before the end takes the dot off early and deals no tick.
+		if ok && sim.CurrentTime >= end && dot.NextTickAt() > end {
+			dot.TickCount++
+			dot.TickOnce(sim)
+		}
+	})
+}
+
+// extend moves a running dot's end by extension, to at most its full duration left.
+func (de *dotExtender) extend(sim *core.Simulation, dot *core.Dot, extension time.Duration) {
+	if dot == nil || !dot.IsActive() {
+		return
+	}
+	end := sim.CurrentTime + min(dot.RemainingDuration(sim)+extension, dot.Duration)
+	dot.UpdateExpires(sim, end)
+	if (end-dot.NextTickAt())%dot.TickPeriod() != 0 {
+		de.shortEnds[dot] = end
+		// Auras run out at the next event, so one at the end puts the tick there.
+		sim.AddPendingAction(&core.PendingAction{NextActionAt: end, OnAction: func(*core.Simulation) {}})
+	} else {
+		delete(de.shortEnds, dot)
+	}
+}
 
 func init() {
 	core.AddEffectsToTest = false
@@ -91,23 +138,13 @@ func init() {
 	core.RegisterItemConditions(IdolOfTheWildCourt, core.MobTypeCondition(proto.MobType_MobTypeBeast))
 	core.NewItemEffect(IdolOfTheWildCourt, func(agent core.Agent) {
 		druid := agent.(DruidAgent).GetDruid()
-		// The end a crit gave each Swarm, when it falls between two ticks.
-		shortEnds := map[*core.Dot]time.Duration{}
+		extender := newDotExtender()
 		core.MakePermanent(druid.RegisterAura(core.Aura{
 			Label: "Idol of the Wild Court",
 			OnInit: func(aura *core.Aura, sim *core.Simulation) {
 				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
 					for _, target := range druid.Env.Encounter.TargetUnits {
-						dot := swarm.Dot(target)
-						dot.ApplyOnExpire(func(_ *core.Aura, sim *core.Simulation) {
-							end, ok := shortEnds[dot]
-							delete(shortEnds, dot)
-							// A recast before the end takes the Swarm off early and deals no tick.
-							if ok && sim.CurrentTime >= end && dot.NextTickAt() > end {
-								dot.TickCount++
-								dot.TickOnce(sim)
-							}
-						})
+						extender.watch(swarm.Dot(target))
 					}
 				}
 			},
@@ -120,20 +157,47 @@ func init() {
 					extension += 2 * time.Second
 				}
 				for _, swarm := range druid.balanceSpells(druid.InsectSwarm) {
-					dot := swarm.Dot(result.Target)
-					if dot == nil || !dot.IsActive() {
-						continue
-					}
-					end := sim.CurrentTime + min(dot.RemainingDuration(sim)+extension, dot.Duration)
-					dot.UpdateExpires(sim, end)
-					if (end-dot.NextTickAt())%dot.TickPeriod() != 0 {
-						shortEnds[dot] = end
-						// Auras run out at the next event, so one at the end puts the tick there.
-						sim.AddPendingAction(&core.PendingAction{NextActionAt: end, OnAction: func(*core.Simulation) {}})
-					} else {
-						delete(shortEnds, dot)
-					}
+					extender.extend(sim, swarm.Dot(result.Target), extension)
 				}
+			},
+		}))
+	})
+
+	// https://www.wowhead.com/forever/item=278969/idol-of-primal-attraction
+	// Equip: Shred damage extends the duration of your Rake on the target by 1 sec. Against Demons,
+	// this duration is extended by an additional 2 sec.
+	//
+	// The client (1309062, a melee ability proc of chance 100) has the two as dummy auras of 1000 and
+	// 2000 ms. The sim takes it since 2026-12-28 (user ruling 2026-12-28) as wowsims/forever's
+	// EV-0331 measured it (Warcraft Logs, 4 wearers): every Shred that deals damage moves our Rake's
+	// end on its target later, up to Rake's full 9 sec left after the Shred, and a Rake that then
+	// ends between two ticks deals one whole tick at its end. The ticks keep their 3 sec rhythm.
+	core.RegisterItemConditions(IdolOfPrimalAttraction, core.MobTypeCondition(proto.MobType_MobTypeDemon))
+	core.NewItemEffect(IdolOfPrimalAttraction, func(agent core.Agent) {
+		druid := agent.(DruidAgent).GetDruid()
+		if !druid.Env.IsForever() {
+			return
+		}
+		extender := newDotExtender()
+		core.MakePermanent(druid.RegisterAura(core.Aura{
+			Label: "Idol of Primal Attraction",
+			OnInit: func(aura *core.Aura, sim *core.Simulation) {
+				if druid.Rake == nil {
+					return
+				}
+				for _, target := range druid.Env.Encounter.TargetUnits {
+					extender.watch(druid.Rake.Dot(target))
+				}
+			},
+			OnSpellHitDealt: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if spell.SpellCode != SpellCode_DruidShred || !result.Landed() || result.Damage <= 0 || druid.Rake == nil {
+					return
+				}
+				extension := time.Second
+				if result.Target.MobType == proto.MobType_MobTypeDemon {
+					extension += 2 * time.Second
+				}
+				extender.extend(sim, druid.Rake.Dot(result.Target), extension)
 			},
 		}))
 	})
