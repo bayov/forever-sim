@@ -12788,6 +12788,10 @@
     {
      "commit": "5a61bcd2cf4928a94ff2124f6cef01274c54b5cc",
      "why": "test only"
+    },
+    {
+     "commit": "7c0d30f309cb93bd0261d188fefbf9d4bb18ac03",
+     "why": "new +10 gloves enchant rows; no report preset wears them yet"
     }
    ],
    "source": {
