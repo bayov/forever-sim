@@ -20,7 +20,8 @@ STATS = {'Strength': 'Strength', 'Agility': 'Agility', 'Intellect': 'Intellect',
          'SpellPower': 'SpellPower', 'SpellDamage': 'SpellPower', 'FirePower': 'FirePower',
          'FrostPower': 'FrostPower', 'NaturePower': 'NaturePower', 'MP5': 'MP5',
          'SpellPenetration': 'SpellPen', 'MeleeHit': 'Hit', 'SpellHit': 'Hit', 'MeleeCrit': 'Crit',
-         'SpellCrit': 'Crit', 'AttackPower': 'AttackPower', 'Expertise': 'Expertise'}
+         'SpellCrit': 'Crit', 'AttackPower': 'AttackPower', 'Expertise': 'Expertise',
+         'MeleeHaste': 'AttackSpeed', 'SpellHaste': 'CastSpeed'}
 # Forever has no ratings: Classic items with hit or crit rating count it as flat percent at these rates.
 HIT_RATING, CRIT_RATING = 10.0, 14.0
 VIEWS = ('under', 'over')
@@ -136,6 +137,11 @@ class Scorer:
         db = json.load(open(ctx.path('assets/database/db.json')))
         self.suffixes = {s['id']: s for s in db.get('randomSuffixes') or []}
         self.order = stat_order(open(ctx.path('sim/core/stats/stats.go')).read())
+        # Enchants by their effect ID (a list entry's id), with the spell, since Classic effects like
+        # 927 are shared by more than one enchant.
+        self.enchants = {}
+        for e in db.get('enchants') or []:
+            self.enchants.setdefault(e['effectId'], []).append(e)
         self.fx = json.load(open(ctx.effects_path)) if os.path.exists(ctx.effects_path) else {'items': {}, 'dps': 1}
         self.pts_per_pct = 0.01 * self.run['dps'] / self.per
 
@@ -156,6 +162,17 @@ class Scorer:
             base += fx['points']
         hit = st.get('Hit', 0)
         return {'under': base + hit * self.below, 'over': base + hit * self.above, 'hit': hit, 'fx': fx}
+
+    def enchant_score(self, x):
+        """An enchant list entry's points, as BayovCore's E.score: its stats times the weights, hit at
+        hitBelow. None for one with no stats our weights count (a proc like Crusader, or Stamina)."""
+        es = self.enchants.get(x['id']) or []
+        e = next((e for e in es if e.get('spellId') == x.get('spell')), es[0] if es else None)
+        if not e:
+            return None
+        st = item_stats(e, self.order)
+        pts = base_score(st, self.w) + st.get('Hit', 0) * self.below
+        return pts if pts > 0 else None
 
     def score_hit(self, x):
         st = self.stats_of(x['id'], x.get('suffix')) or {}

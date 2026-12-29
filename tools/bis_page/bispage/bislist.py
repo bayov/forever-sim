@@ -356,9 +356,14 @@ class Rows:
         return (f'<b class="q1">{esc(x["name"])}</b><br><span class="q2">{esc(x.get("effect", ""))}</span>'
                 + (f'<br><span class="dim">{esc(note)}</span>' if note else ''))
 
-    def ench_rows(self, slot, lst, limit=None):
+    def ench_rows(self, slot, lst, limit=None, score=None, worn=()):
         """An enchant list's rows (the BiS tab's Enchants view and the Enchants tab). With a limit, rows
-        past it start hidden under a "+N more" button."""
+        past it start hidden under a "+N more" button.
+
+        The BiS tab passes `score` (Scorer.enchant_score) and `worn` (the enchant IDs we wear in the slot),
+        as BayovCore's Enchants pane has them. Each row then carries its list rank and its score
+        (data-ru, data-su), so the Sim and Score toggle reorders it like the items, and the enchant we
+        wear gets a Worn badge. A row with no score (a proc) goes after the scored ones in Score order."""
         pk = ench_picks(lst)
         rows = []
         for n, x in enumerate(lst, 1):
@@ -371,9 +376,15 @@ class Rows:
             av = '<span class="ch ch-doubt">Doubtful</span>' if x.get('avail') == 'doubtful' else ''
             more = ' more' if limit is not None and n > limit and not is_pick else ''
             href = f'item={x["item"]}' if x.get('item') else f'spell={x["spell"]}'
-            rows.append(f'''<div class="br er{" pk" if is_pick else ""}{more}" data-tip="{tipkey}"{" hidden" if more else ""}>
+            attrs = ''
+            if score:
+                sc = score(x)
+                attrs = f' data-ru="{n}" data-ro="{n}"' + (f' data-su="{sc:.2f}" data-so="{sc:.2f}"' if sc is not None else '')
+                right += f'<span class="sub2 sc">{f"Score {sc:.1f}" if sc is not None else "no score"}</span>'
+            wc = '<span class="ch ch-worn">Worn</span>' if x['id'] in worn else ''
+            rows.append(f'''<div class="br er{" pk" if is_pick else ""}{more}" data-tip="{tipkey}"{attrs}{" hidden" if more else ""}>
   <img class="bi" src="{self.ico(self.ench_icon(x))}" alt="" loading="lazy" width="28" height="28">
-  <div class="nm"><div class="l1"><a class="q1" href="https://www.wowhead.com/forever/{href}" target="_blank" rel="noopener">{esc(x["name"])}</a>{'<span class="ch ch-bis">BiS</span>' if is_pick else ''}{av}</div><div class="l2">{' · '.join(b for b in bits if b)}</div></div>
+  <div class="nm"><div class="l1"><a class="q1" href="https://www.wowhead.com/forever/{href}" target="_blank" rel="noopener">{esc(x["name"])}</a>{'<span class="ch ch-bis">BiS</span>' if is_pick else ''}{av}{wc}</div><div class="l2">{' · '.join(b for b in bits if b)}</div></div>
   <div class="rt">{right}</div>
 </div>''')
         hidden = sum(1 for r in rows if ' more"' in r)

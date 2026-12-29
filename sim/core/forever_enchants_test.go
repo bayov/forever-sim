@@ -31,6 +31,12 @@ func TestForeverHighLevelEnchants(t *testing.T) {
 		{1213626, "Gloves Arcane Power", stats.Stats{stats.ArcanePower: 20}},
 		{1248645, "Gloves Natural Power", stats.Stats{stats.NaturePower: 20}},
 		{1248640, "Gloves Superior Strength", stats.Stats{stats.Strength: 15}},
+		// Forever's +10, apart from the +7 boots and bracer enchants that keep effects 1887
+		// and 927.
+		{20012, "Gloves Greater Agility", stats.Stats{stats.Agility: 10}},
+		{20013, "Gloves Greater Strength", stats.Stats{stats.Strength: 10}},
+		{1887, "Boots Greater Agility", stats.Stats{stats.Agility: 7}},
+		{927, "Bracer Greater Strength", stats.Stats{stats.Strength: 7}},
 		{1219587, "Cloak Agility", stats.Stats{stats.Agility: 5}},
 		{1219579, "Off-Hand Wisdom", stats.Stats{stats.Intellect: 6, stats.Spirit: 5}},
 		{1254966, "Mystic Rugged Armor Kit", stats.Stats{stats.SpellPower: 6, stats.BonusArmor: 40}},

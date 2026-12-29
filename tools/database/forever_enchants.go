@@ -110,6 +110,14 @@ var ForeverEnchants = []*proto.UIEnchant{
 	// Gloves.
 	foreverEnchant(13815, "Enchant Gloves - Agility", proto.ItemType_ItemTypeHands),
 	foreverEnchant(13887, "Enchant Gloves - Strength", proto.ItemType_ItemTypeHands),
+	// Greater Agility and Greater Strength went from +7 to +10 (client enchants 8206 and 8207).
+	//
+	// Classic gave them effects 1887 and 927, which they shared with Boots Greater Agility and
+	// Bracer Greater Strength, and those two are still +7. The sim knows an enchant by its effect
+	// ID alone, so the gloves need IDs of their own. Without them the BiS ranking simmed both at
+	// +7 and listed each one tied with the plain +7 enchant (2026-12-29).
+	foreverEnchant(20012, "Enchant Gloves - Greater Agility", proto.ItemType_ItemTypeHands),
+	foreverEnchant(20013, "Enchant Gloves - Greater Strength", proto.ItemType_ItemTypeHands),
 	foreverEnchant(1248640, "Enchant Gloves - Superior Strength", proto.ItemType_ItemTypeHands),
 	foreverEnchant(1213622, "Enchant Gloves - Holy Power", proto.ItemType_ItemTypeHands),
 	foreverEnchant(1213626, "Enchant Gloves - Arcane Power", proto.ItemType_ItemTypeHands),

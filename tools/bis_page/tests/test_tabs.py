@@ -66,6 +66,18 @@ class SortRightTest(unittest.TestCase):
         self.assertIn('<b class="gain">No score</b><span class="sub2 sc">Same</span>', html)
 
 
+class HasteScoreTest(unittest.TestCase):
+    def test_haste_counts_as_bayovcore_attack_and_cast_speed(self):
+        # Enchant Gloves - Minor Haste (effect 931) in db.json: 1% melee and spell haste. BayovCore reads
+        # it as AttackSpeed and CastSpeed, and scored it 0 before the weights had haste (2026-12-29).
+        order = ['Strength', 'Agility'] + ['X'] * 13 + ['SpellHaste'] + ['X'] * 4 + ['MeleeHaste']
+        stats = [0] * 21
+        stats[15] = stats[20] = 1
+        st = score.item_stats({'stats': stats}, order)
+        self.assertEqual(st, {'AttackSpeed': 1, 'CastSpeed': 1})
+        self.assertAlmostEqual(score.base_score(st, {'AttackSpeed': 26.0, 'Strength': 2.2}), 26.0)
+
+
 class HitViewTest(unittest.TestCase):
     def test_hit_under_the_cap_is_worth_more_in_the_over_view(self):
         # the set sits at 7%: an item with 1% more hit gains 1% under an 8% cap

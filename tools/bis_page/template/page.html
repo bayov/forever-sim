@@ -483,14 +483,17 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
   // for every slot. Rows carry both views' ranks (data-ru, data-ro) and scores (data-su, data-so).
   // Compared with the user's gear (My gear), Score sorts by the gain over what is worn in the hit view
   // (data-gu, data-go), as BayovCore does, with the worn item and rows without a gain after the rest.
+  // The Enchants views sort the same way: the sim's enchant ranking, or the enchant's score (BayovCore's
+  // Enchants pane follows the BiS tab's Sim and Score switch too).
   var bw = document.querySelector('#bis .bw');
   function reorder() {
     var v = hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
-    document.querySelectorAll('.pane .blist[data-view="items"]').forEach(function (l) {
+    document.querySelectorAll('.pane .blist').forEach(function (l) {
+      var ench = l.dataset.view === 'ench';
       var rows = Array.prototype.slice.call(l.querySelectorAll('.br'));
       rows.sort(function (a, b) {
         var ra = +a.dataset['r' + v], rb = +b.dataset['r' + v];
-        if (byScore && mine) {
+        if (byScore && mine && !ench) {
           var ga = a.dataset['g' + v], gb = b.dataset['g' + v];
           if ((ga != null) !== (gb != null)) return ga != null ? -1 : 1;
           if (ga != null && +ga !== +gb) return gb - ga;
