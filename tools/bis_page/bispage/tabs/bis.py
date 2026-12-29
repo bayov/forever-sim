@@ -14,7 +14,7 @@ Config: the spec's "bis" object (see specs/enhancement_shaman.json).
 import json
 import os
 
-from bispage import bislist, mygear, score, sitbis
+from bispage import bislist, mygear, score, sitbis, swapsim
 from bispage.bislist import esc, per_view
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
@@ -195,14 +195,34 @@ class Tab:
                 f'<span class="q{R.q(x["id"])}">{esc(x["name"])}</span> {sitbis.conds_text(c)}' for x, c in sits) + '</div>')
         notes += self.wearing_lines(slot, lst)
         el = self.lst['enchants'].get(slot)
+        worn = self.worn_enchants(slot)
         seg = ('<div class="seg" role="group" aria-label="List"><button type="button" class="on" data-view="items">Items</button>'
                '<button type="button" data-view="ench">Enchants</button></div>' if el else '')
         return f'''<div class="pane" data-slot="{slot}" hidden>
   <div class="ph"><h3>{self.cfg["slot_names"].get(slot, slot)}</h3><div class="ctl">{self.segs()}{seg}</div></div>
   {''.join(notes)}
   <div class="blist" data-view="items">{rows}</div>
-  {f'<div class="blist" data-view="ench" hidden>{R.ench_rows(slot, el)}</div>' if el else ''}
+  {f'<div class="blist" data-view="ench" hidden>{self.ench_wearing(el, worn)}{R.ench_rows(slot, el, score=self.SC.enchant_score, worn=worn)}</div>' if el else ''}
 </div>'''
+
+    def worn_enchants(self, slot):
+        """The enchant IDs on what we wear in the slot (two for rings), as the sim has them."""
+        if not self.G:
+            return []
+        return [self.G.worn[i].get('enchant') for i in swapsim.INDEXES.get(slot, []) if self.G.worn[i].get('enchant')]
+
+    def ench_wearing(self, el, worn):
+        """BayovCore's line over its Enchants pane, for an enchant we wear that the list doesn't rank
+        ("Wearing: Minor Speed · not ranked"), or that we wear none. A ranked one has its Worn badge."""
+        if not self.G:
+            return ''
+        ranked = {x['id'] for x in el}
+        names = {e['effectId']: e['name'] for es in self.SC.enchants.values() for e in es}
+        out = [f'<div class="pn">Wearing: {esc(names.get(e, f"enchant {e}").replace("Enchant ", ""))} · not ranked</div>'
+               for e in worn if e not in ranked]
+        if not worn:
+            out.append('<div class="pn">Wearing: <span class="dim">No enchant</span></div>')
+        return ''.join(out)
 
     # ------------------------------------------------------------ paper doll
     def cell_notes(self, slot):
