@@ -11990,7 +11990,7 @@
     {
      "title": "Hyjal bosses updated for the latest damage cuts",
      "kind": "game",
-     "note": "Hyjal bosses updated for the latest damage cuts, measured from kills since the patch: Gharalis's bite, bleed, Boiling Scream and melee hit softer (his melee about 30% lower), and his tanks no longer hand him over early. Kathris, Dusksong and Anara are re-measured the same way. Every boss's tank and raid damage now matches the logs within about 2%.",
+     "note": "Measured from kills since the patch: Gharalis's bite, bleed, Boiling Scream and melee hit softer (his melee about 30% lower), and his tanks no longer hand him over early. Kathris, Dusksong and Anara are re-measured the same way. Every boss's tank and raid damage now matches the logs within about 2%.",
      "source": {
       "label": "Warcraft Logs",
       "url": "https://sod.warcraftlogs.com/"
@@ -12452,12 +12452,12 @@
       "8cf12c06da7ce2497db09cc6446409fb75efd227",
       "16efbbcbffea116e92ac49cbcfab5ade0fdddd34"
      ],
-     "note": "Warriors, rogues, Retribution, Enhancement, Survival, and the Beast Mastery and Marksmanship hunters, who weave in melee, put an Elemental Sharpening Stone on their weapons instead of a Dense Sharpening Stone, Dense Weightstone or Shadow Oil. Its 2% melee crit counts for both hands' attacks whichever weapon carries it, so two stones give 4%; it gives no ranged or spell crit. Retribution and Enhancement drop the Elixir of Shadow Power with the Shadow Oil, Lone Wolf adds Lesser Mana Oil, and Feral keeps the Dense Weightstone. Zul'Gurub's consumables (the Zanza potions, Brilliant Wizard Oil, Brilliant Mana Oil and Mageblood Potion) stay out, since Forever has no Zul'Gurub yet."
+     "note": "Damage-dealing warriors, rogues, Retribution, Enhancement, Survival, and the Beast Mastery and Marksmanship hunters, who weave in melee, put an Elemental Sharpening Stone on their weapons instead of a Dense Sharpening Stone, Dense Weightstone or Shadow Oil. Its 2% melee crit counts for both hands' attacks whichever weapon carries it, so two stones give 4%; it gives no ranged or spell crit. Retribution and Enhancement drop the Elixir of Shadow Power with the Shadow Oil, Lone Wolf adds Lesser Mana Oil, and Feral keeps the Dense Weightstone. Zul'Gurub's consumables (the Zanza potions, Brilliant Wizard Oil, Brilliant Mana Oil and Mageblood Potion) stay out, since Forever has no Zul'Gurub yet."
     },
     {
      "title": "Tanks drink Ground Scorpok Assay or Lung Juice Cocktail instead of Spirit of Zanza",
      "kind": "consumes",
-     "note": "Spirit of Zanza comes only from Zul'Gurub, which Forever doesn't have yet. Warrior, Paladin and Bear tanks drink Ground Scorpok Assay, Warden tanks Lung Juice Cocktail. Bear and Warden tanks also put an Elemental Sharpening Stone on their weapon, and the balanced Protection Paladin drinks a Greater Mageblood Elixir.",
+     "note": "Spirit of Zanza comes only from Zul'Gurub, which Forever doesn't have yet. Where they drank Spirit of Zanza, Warrior, Paladin and Bear tanks now drink Ground Scorpok Assay (the max-threat Warrior and Bear keep R.O.I.D.S.), Warden tanks Lung Juice Cocktail. Bear and Warden tanks also put an Elemental Sharpening Stone on their weapon, and the balanced Protection Paladin drinks a Greater Mageblood Elixir.",
      "classes": [
       "Warrior",
       "Paladin",
@@ -12659,7 +12659,7 @@
      ]
     },
     {
-     "title": "Retribution and Holy-talent Retribution now eat Smoked Desert Dumplings instead of Lobster Stew for a little more damage.",
+     "title": "Retribution and Holy-talent Retribution now eat Smoked Desert Dumplings instead of Lobster Stew for a little more damage (the vs Undead build keeps the stew).",
      "kind": "sim",
      "classes": [
       "Paladin"
@@ -12669,7 +12669,7 @@
      ]
     },
     {
-     "title": "Every class now waits 115 ms after a channeled spell ends before its next cast (was 50 ms for all but priests), as measured on Warcraft Logs.",
+     "title": "Every class now waits 115 ms after a channeled spell ends before its next cast (was 50 ms), as measured on Shadow Priests' Mind Flay in Warcraft Logs.",
      "kind": "rotation",
      "source": {
       "label": "Warcraft Logs",
