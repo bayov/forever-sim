@@ -12682,6 +12682,21 @@
       "176ccc51ab93ea456290dcb3b4fdc678a7d77000"
      ],
      "note": "A channel the rotation cuts short to cast something else is followed by that cast at once."
+    },
+    {
+     "title": "Lone Wolf hunters' gloves now carry the +10 Greater Agility enchant Forever buffed it to",
+     "kind": "gear",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "wago.tools enchant rows",
+      "url": "https://wago.tools/db2/SpellItemEnchantment?build=1.60.1.71619&filter%5BID%5D=exact%3A8206"
+     },
+     "commits": [
+      "500ede6f2a95890673ff28fa602be6e99e5e3e5f",
+      "164f139859948f4a0901985559f0dee7c249385b"
+     ]
     }
    ],
    "internal": [

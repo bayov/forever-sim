@@ -210,11 +210,11 @@
 			}
 		},
 		"hunter__lone-wolf": {
-			"commit": "83822ddfc2deadc1d900aed72e0c2542eb0549c0",
-			"recordedAt": "2026-12-29T18:13:36.104Z",
+			"commit": "164f139859948f4a0901985559f0dee7c249385b",
+			"recordedAt": "2026-12-29T18:42:47.197Z",
 			"iterations": 20000,
 			"by": "sim",
-			"simCommit": "83822ddfc2deadc1d900aed72e0c2542eb0549c0",
+			"simCommit": "164f139859948f4a0901985559f0dee7c249385b",
 			"format": 3,
 			"inputs": {
 				"sim/core": "019d51ac96b85ece90d4cfcde741cd6ce8b11d88c7e1ae50ad15ba0e96348d6d",
@@ -238,13 +238,13 @@
 				"tools/dps_report/dashpaths.py": "41a58605538146a125e5cbe1d998eb7a29e2636870f11a3bd219bd55440ea38e",
 				"sim/hunter": "8f7cd1617a43166c7f6e1fa3fcff9ca763c086d37b80e4cac8c2dee4d72d2e0c",
 				"sim/*.go": "faa546bc2dd3c92a2df460b36af0243e65065c5d9d6d119b7f1dc4a5cc06ef3d",
-				"tools/dps_report/req/hunter__lone-wolf.json": "0251067640f9dbfd25d5d6f0fcdb83b4b1545efc4df01580b7e1ac70283b41c1",
+				"tools/dps_report/req/hunter__lone-wolf.json": "ea0a5c06ea89034c1802309c847fc971f15594792a6592f0136158d9488415a3",
 				"tools/dps_report/req/hunter__lone-wolf.meta.json (sim fields)": "f9bd498a5c2d5a1d265481683ce9d31176f4fd68cf1a86810ccc136429b1f510",
-				"tools/dps_report/req/races/hunter__lone-wolf.Orc.json": "efc428407a04bb71622409054f80b6cc99745de2",
-				"tools/dps_report/req/races/hunter__lone-wolf.SkyborneWindshaper.json": "c7fb3f5fc7e7b14e14e7ddf2bee629889d984dca",
-				"tools/dps_report/req/races/hunter__lone-wolf.Tauren.json": "802e9c3defb1fd28474835a93a599e4ef654fd7e",
-				"tools/dps_report/req/races/hunter__lone-wolf.Troll.json": "3bce979b1eda8a2efeba27b800aaf2e253c916ef",
-				"assets/database (the entries it wears)": "ba6c58f46e79d1931b1c5be584df27fb29957354183cea2eb36a627c1aa66b74"
+				"tools/dps_report/req/races/hunter__lone-wolf.Orc.json": "955c298ab241ed91abcad2f8c117bb23ad485137",
+				"tools/dps_report/req/races/hunter__lone-wolf.SkyborneWindshaper.json": "9805436b8326dbd2dcc5002407a6842b210b66a5",
+				"tools/dps_report/req/races/hunter__lone-wolf.Tauren.json": "0568e583d6127390554febf3a1167c4b8a164046",
+				"tools/dps_report/req/races/hunter__lone-wolf.Troll.json": "d4e9c6615bafb46036b5d0528d91a28147a891b6",
+				"assets/database (the entries it wears)": "8bd806cd32af017ead1a7fa15d2ebb3b5ae946d246970a175929372079cdb661"
 			}
 		},
 		"hunter__marksmanship": {
