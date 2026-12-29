@@ -11932,7 +11932,8 @@
      ],
      "commits": [
       "1799a38f6ddbf580bdd2ac9391578cf59dd9b68c",
-      "becd6682faa37e317ef3497c1d94df40f27a1f3b"
+      "becd6682faa37e317ef3497c1d94df40f27a1f3b",
+      "7466b9192f97cab385e4a953eea8a5e4c7465cfb"
      ]
     },
     {
@@ -11943,14 +11944,20 @@
      ]
     },
     {
-     "title": "Casting-speed bonuses of 1% from Arcanum of Rapidity and Minor Haste no longer stack",
+     "title": "Arcanum of Rapidity and Minor Haste also give 1% casting speed each, and casting-speed bonuses stack",
      "kind": "game",
-     "note": "Arcanum of Rapidity and Minor Haste also give 1% casting speed. Casting-speed bonuses of this kind don't stack, so only the largest counts: two Arcanums, Minor Haste and a tier set's 1% give 1% together, and Berserking, a Flask of Natural Swiftness, Spellstone, Nature's Grace or Warchief's Blessing replaces them while active.",
+     "note": "Combat logs show casting-speed bonuses multiplying together: two Arcanums and Minor Haste give about 3%, and a tier set's bonus, Berserking, a Flask of Natural Swiftness, Spellstone, Nature's Grace or Warchief's Blessing adds on top of them. Spell haste on the stat sheet counts the enchants.",
      "commits": [
       "d2f7cc98410ea45c51baa8a6c84ccc6d247a9ae1",
       "43f2904bd5cddfc75080874228197432e7fcf8d7",
-      "870d6bafb5b4d825872ab3df16aa3650326527b5"
-     ]
+      "870d6bafb5b4d825872ab3df16aa3650326527b5",
+      "7466b9192f97cab385e4a953eea8a5e4c7465cfb",
+      "176ccc51ab93ea456290dcb3b4fdc678a7d77000"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     }
     },
     {
      "title": "Warchief's Blessing and Might of Stormwind now also speed up ranged attacks.",
@@ -12430,14 +12437,213 @@
      ]
     },
     {
-     "title": "Retribution and Enhancement now use Wizard Oil instead of Shadow Oil, whose hit no longer grows with spell power: about 2 to 5 more DPS.",
-     "kind": "sim",
+     "title": "Melee builds use the Elemental Sharpening Stone; casters keep Wizard Oil",
+     "kind": "consumes",
      "classes": [
+      "Warrior",
+      "Rogue",
       "Paladin",
+      "Shaman",
+      "Hunter"
+     ],
+     "commits": [
+      "2665a91f70b7da61fd43bda028d3b39309e1ddb9",
+      "1ee7e503a64b15ab026d493b29513b4440cc51c4",
+      "8cf12c06da7ce2497db09cc6446409fb75efd227",
+      "16efbbcbffea116e92ac49cbcfab5ade0fdddd34"
+     ],
+     "note": "Warriors, rogues, Retribution, Enhancement, Survival, and the Beast Mastery and Marksmanship hunters, who weave in melee, put an Elemental Sharpening Stone on their weapons instead of a Dense Sharpening Stone, Dense Weightstone or Shadow Oil. Its 2% melee crit counts for both hands' attacks whichever weapon carries it, so two stones give 4%; it gives no ranged or spell crit. Retribution and Enhancement drop the Elixir of Shadow Power with the Shadow Oil, Lone Wolf adds Lesser Mana Oil, and Feral keeps the Dense Weightstone. Zul'Gurub's consumables (the Zanza potions, Brilliant Wizard Oil, Brilliant Mana Oil and Mageblood Potion) stay out, since Forever has no Zul'Gurub yet."
+    },
+    {
+     "title": "Tanks drink Ground Scorpok Assay or Lung Juice Cocktail instead of Spirit of Zanza",
+     "kind": "consumes",
+     "note": "Spirit of Zanza comes only from Zul'Gurub, which Forever doesn't have yet. Warrior, Paladin and Bear tanks drink Ground Scorpok Assay, Warden tanks Lung Juice Cocktail. Bear and Warden tanks also put an Elemental Sharpening Stone on their weapon, and the balanced Protection Paladin drinks a Greater Mageblood Elixir.",
+     "classes": [
+      "Warrior",
+      "Paladin",
+      "Druid",
       "Shaman"
      ],
      "commits": [
-      "2665a91f70b7da61fd43bda028d3b39309e1ddb9"
+      "8cf12c06da7ce2497db09cc6446409fb75efd227",
+      "16efbbcbffea116e92ac49cbcfab5ade0fdddd34"
+     ]
+    },
+    {
+     "title": "Hunters wear the SAF-T Ultra Precision Scope, and Marksmanship and Lone Wolf take Buriza-Do Kyanon",
+     "kind": "gear",
+     "note": "The scope gives 2% crit with ranged attacks, more than the Sniper Scope's damage, on the Beast Mastery, Marksmanship and Lone Wolf builds. With it, Buriza-Do Kyanon overtakes the Crystalstring Hornbow.",
+     "classes": [
+      "Hunter"
+     ],
+     "commits": [
+      "b2ee5e1deb34a261a98b82306472ac24ce809e3d",
+      "f8056181144c98ce87db02dc742a7abf951b82ea"
+     ]
+    },
+    {
+     "title": "Affliction Warlocks take Nightfall, cast Shadow Bolt on Shadow Trance and cut Wrack short to renew their curses",
+     "kind": "rotation",
+     "note": "Two points move from Fel Concentration to Nightfall. The instant Shadow Bolt of a Shadow Trance comes before Wrack, and Wrack is cut short when Corruption or Bane of Agony is down, as top Affliction players do in combat logs.",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "d4cb4ca83ee92ee545b7086048616a8c7716e614"
+     ]
+    },
+    {
+     "title": "Warlock demons attack and cast faster with their master's haste",
+     "kind": "sim",
+     "note": "Melee demons swing at the warlock's attack speed, and every demon casts at the warlock's casting speed.",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "7466b9192f97cab385e4a953eea8a5e4c7465cfb"
+     ]
+    },
+    {
+     "title": "Barkskin, Oil of Immolation and healing potions restart the swing timer",
+     "kind": "sim",
+     "note": "The main hand waits a full swing and the off hand half of one. The off hand also waits half a swing after a hard cast that restarts the swing, such as Slam, and a swing-restarting ability used before the pull delays the first swings the same way.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "1ee7e503a64b15ab026d493b29513b4440cc51c4",
+      "4af965294eb775f047889bccee495991b0b21c2e"
+     ]
+    },
+    {
+     "title": "Warriors: Thunder Clap no longer gains from Two-Handed Weapon Specialization",
+     "kind": "sim",
+     "note": "Execute, Hamstring and Overpower keep the bonus.",
+     "classes": [
+      "Warrior"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "1ee7e503a64b15ab026d493b29513b4440cc51c4"
+     ]
+    },
+    {
+     "title": "Hunters: Lacerating Strikes' bleed is weaker against bosses, and the hawk and pets get their master's ranged hit",
+     "kind": "sim",
+     "note": "Against level 63 targets the bleed deals 36.7% of the Mongoose Bite (40% below that level), as combat logs measure. Summon Hawk takes its master's expertise and the usual hit table, and pets inherit hit that counts for ranged attacks only. Trueaim Gauntlets give 3% and Infernal Trickster Leggings 1% ranged hit.",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "2654346795c2f427902520272ed02a3963083a51",
+      "d4426966fd9b4e9284e5c939e01d3b93499bf068"
+     ]
+    },
+    {
+     "title": "Feral Druids: item procs such as Heart of Wyrmthalak's roll on the paw's attack speed",
+     "kind": "sim",
+     "note": "Chance-per-minute procs of equipped items from Cat and Bear Form attacks go by the form's attack speed (1.0 sec in Cat Form, 2.5 sec in Bear Form) instead of the weapon's. Weapon procs and enchants still come only from the form's regular swings. The Feral and rogue rotations no longer open with Shadowmeld, which isn't stealth for Ravage, Pounce or Ambush since a November hotfix.",
+     "classes": [
+      "Druid",
+      "Rogue"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "436f21be3d842cfa4ed694da320cb26e762edd53"
+     ]
+    },
+    {
+     "title": "Druids: Idol of Primal Attraction and Idol of the Wild Court extend Rake and Insect Swarm",
+     "kind": "sim",
+     "note": "Each Shred that deals damage moves Rake's end 1 sec later (3 sec on a Demon), and each Wrath crit moves Insect Swarm's 1 sec later (3 sec on a Beast), up to the spell's full duration left. One that then ends between two ticks deals a whole tick at its end.",
+     "classes": [
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "e1892716aad3ea15d0932164db622ce55f020a67",
+      "da9da470d47b2707f986f516a61d4021d925445b"
+     ]
+    },
+    {
+     "title": "Druids: Genesis multiplies with Moon and Stars and Savage Fury",
+     "kind": "sim",
+     "note": "Moonfire's ticks with Moon and Stars and Genesis, and Rake's bleed with Savage Fury and Genesis, deal 21% more, not 20%.",
+     "classes": [
+      "Druid"
+     ],
+     "commits": [
+      "da9da470d47b2707f986f516a61d4021d925445b"
+     ]
+    },
+    {
+     "title": "Totem of Elders: each Fire Nova hit extends Flame Shock by 1 sec, to at most 12 sec left",
+     "kind": "sim",
+     "note": "3 sec on a Beast. A Flame Shock lengthened by Call of Flame can end sooner, and a shock that ends between two ticks deals a whole tick at its end.",
+     "classes": [
+      "Shaman"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "d4426966fd9b4e9284e5c939e01d3b93499bf068"
+     ]
+    },
+    {
+     "title": "Elemental Shamans: Lightning Bolt overloads only when it lands, at its impact",
+     "kind": "sim",
+     "note": "Weakness Analyzer's charge is no longer spent by a totem's crit.",
+     "classes": [
+      "Shaman"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "da9da470d47b2707f986f516a61d4021d925445b"
+     ]
+    },
+    {
+     "title": "Rogues: Ghostly Strike's dodge bonus and opener come only with a strike that lands",
+     "kind": "sim",
+     "classes": [
+      "Rogue"
+     ],
+     "commits": [
+      "da9da470d47b2707f986f516a61d4021d925445b"
+     ]
+    },
+    {
+     "title": "Darkmoon Card: Heroism procs only from melee hits that deal damage, Eventide Blade gives 26 spell damage against Undead, and the Wildstalker Armor 4-piece's attack power against Beasts counts for shots",
+     "kind": "sim",
+     "commits": [
+      "d4426966fd9b4e9284e5c939e01d3b93499bf068",
+      "da9da470d47b2707f986f516a61d4021d925445b"
      ]
     },
     {
@@ -12463,13 +12669,6 @@
      ]
     },
     {
-     "title": "Spell haste on the stat sheet no longer adds up enchant bonuses that don't stack; your damage is unchanged.",
-     "kind": "sim",
-     "commits": [
-      "d803c372a73c4b9c7ba8585a302c9158d3c89821"
-     ]
-    },
-    {
      "title": "Every class now waits 115 ms after a channeled spell ends before its next cast (was 50 ms for all but priests), as measured on Warcraft Logs.",
      "kind": "rotation",
      "source": {
@@ -12477,8 +12676,12 @@
       "url": "https://sod.warcraftlogs.com/"
      },
      "commits": [
-      "4d74bac52b1dd8b3ba60155a19447ad3a04c108f"
-     ]
+      "4d74bac52b1dd8b3ba60155a19447ad3a04c108f",
+      "7466b9192f97cab385e4a953eea8a5e4c7465cfb",
+      "d4cb4ca83ee92ee545b7086048616a8c7716e614",
+      "176ccc51ab93ea456290dcb3b4fdc678a7d77000"
+     ],
+     "note": "A channel the rotation cuts short to cast something else is followed by that cast at once."
     }
    ],
    "internal": [
@@ -12561,6 +12764,30 @@
     {
      "commit": "bbef3f001671caa7fb33bf39d3bff3f9e25c95c4",
      "why": "race sim script fix, the published numbers were simmed with it"
+    },
+    {
+     "commit": "d8f2f8ec0f9f8ae06777e0fef251779652c24744",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "a28e5c465b77b0d23854f43d5ac904b91be29201",
+     "why": "test expectations, report hashes and the raid sim's build list"
+    },
+    {
+     "commit": "42c322bad65f671834ebc75d7edf5ed5984a6e83",
+     "why": "BiS search tool fix, no report request changes"
+    },
+    {
+     "commit": "d0058fb61acb0576c3eeafa2b1f4edc02e827a08",
+     "why": "Enhancement BiS list re-rank, the report's requests don't change"
+    },
+    {
+     "commit": "33759f0cb7db727782080f3a257507f4972e4ee5",
+     "why": "item reveal dates only"
+    },
+    {
+     "commit": "5a61bcd2cf4928a94ff2124f6cef01274c54b5cc",
+     "why": "test only"
     }
    ],
    "source": {
