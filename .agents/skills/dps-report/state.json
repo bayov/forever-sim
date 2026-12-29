@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-27",
- "summary": "The sim is on client 1.60.1.71542 (client cache, enchants, racials and revealed items f99822eac; client item facts 5f2289510; item DB 7da149bfb; goldens cdcc73727; report re-sim of the builds the 71542 item changes touched fa9a1d54a, all 2026-12-21/22). BayovCore handled client 1.60.1.71619 on 2026-12-23 (wow repo bayovui/docs/handled.json), so 71619 is not taken in the sim yet; wago.tools also lists 1.60.2.71567 (2026-12-27 gate.py). The report's data is master b24b3fac6 (2026-12-22, 68 builds at 170 s, both Tanking and Healing modes), deployed 2026-12-22 (tank/heal wave 5, e4826ceea; deploy id not recorded). Since then master took 48 sim and proto commits, none published: Dec 22 mage hotfix damage (492e8298f), hotfix push 114504 creature dps for pets (b84b46873), the Warcraft Logs batches 8 to 11 (weapon proc rates and new procs, Revelation, Death Mark, Holy Shield, Spell Penetration, warrior, paladin, hunter, rogue fixes), Feral weapon procs (790380430) and the Shadow 115 ms channel delay (a52c7907a, user ruling 2026-12-27). At a52c7907a stale.mjs lists 68 of 68 builds and every Tanking and Healing preset stale, and changes.py check finds 51 of 119 input commits with no public line in the live update.",
- "foreverClientBuild": "1.60.1.71542",
- "bayovCoreClientBuild": "1.60.1.71619 (handled 2026-12-23)",
- "newestClientBuildSeen": "1.60.1.71619 (the user's client); wago.tools lists 1.60.2.71567",
- "hotfixesTakenSince71542": [
-  "492e8298f mage: Dec 22 hotfix damage for the Fire and Arcane nukes",
-  "b84b46873 pets: hotfix push 114504's creature dps (72.5435)"
- ],
- "reportData": {
-  "commit": "master b24b3fac6",
-  "date": "2026-12-22",
-  "builds": 68,
-  "fightSecs": 170,
-  "rawPacks": "tools/dps_report/raw/ (68 packs, plus raw/bench/{tank,heal}.tgz)"
- },
- "reportSite": {
-  "url": "https://forever-dps.pages.dev",
-  "cloudflareProject": "forever-dps",
-  "deploy": "make dps-report-deploy (tools/dps_report/deploy_pages.py)",
-  "publishedFrom": "master at b24b3fac6 or later (no report data changed after it)",
-  "date": "2026-12-22",
-  "deployId": "not recorded",
-  "analytics": "Cloudflare Web Analytics enabled by the user 2026-10-28 (dashboard: Analytics & Logs > Web Analytics, site forever-dps.pages.dev); Pages injects the beacon, deploy_pages.py's live check strips it. The session token has no analytics read permission."
- },
- "liveUpdate": "2026-12-21-build-71542 (game): Client 71542, checks against Forever's combat logs, 2:50 fights, and the tank and healer re-tune",
- "auditLoop": "not scheduled since 2026-12-09 (last orchestration/audit/log.md line); B5 runs gate.py --changes-only at the end of a pass. At fc89e4989 every auditor is due from the backlog.",
- "bayovCore": {
-  "simCommit": null,
-  "wowCommit": null,
-  "date": null,
-  "note": "B14 has not run yet: the first one rebuilds every builder."
- },
- "openItems": [
-  "Forever pets should take unflagged party totems (Mana Spring; wowsims/forever b4e9d673bd, d065ccb94c), about 0 DPS",
-  "Intermittent 'send on closed channel' panic in sim/core/simsignals (bulksim.go getRankedResults ~280-290)",
-  "DPS report events view at phone width clips the Typical/Lucky/Unlucky row",
-  "Still open, need a log: rage k at level 60, 1% spell miss floor, extra attacks vs swing timer, Eviscerate AP share, Maelstrom Weapon rate (two weak data points), race stat offsets, and the rest in alignment_round_2026-10-23.md 'Still open'",
-  "APL duration x fractional constant truncates to 0 (sim/core/apl_values_operators.go)",
-  "Shaman req metas carry pre-round published.dps (report data correct)",
-  "Wildstalker caveat numbers not re-measured; stale druid_rip_31plus text in spec_assumptions.md",
-  "4 unstamped comp searches (m1_10_class_buffs, m1_20, m1_20_class_buffs, m1_40_class_buffs)",
-  "Report assumption warr_uw_queued (assumptions_def.py) still says a queued Heroic Strike or Cleave procs Unbridled Wrath; stale since 9173d08 (white swings only)",
-  "compsearch drops.json: furious_howl on hunter__survival-wolf removed by hand (TestDropsAreUnread fails with it); the next -drops run may add it back"
- ],
- "history": "state_history.json in this folder: the notes up to 2026-11-22 and the retired branches, artifact and merges (not read in a pass)"
+  "updated": "2026-12-29",
+  "summary": "The sim is on client 1.60.1.71542 (client cache, enchants, racials and revealed items f99822eac; client item facts 5f2289510; item DB 7da149bfb; goldens cdcc73727; report re-sim of the builds the 71542 item changes touched fa9a1d54a, all 2026-12-21/22). BayovCore handled client 1.60.1.71619 on 2026-12-23 (wow repo bayovui/docs/handled.json), so 71619 is not taken in the sim yet; wago.tools also lists 1.60.2.71567 (2026-12-27 gate.py). The report's data is master b24b3fac6 (2026-12-22, 68 builds at 170 s, both Tanking and Healing modes), deployed 2026-12-22 (tank/heal wave 5, e4826ceea; deploy id not recorded). Since then master took 48 sim and proto commits, none published: Dec 22 mage hotfix damage (492e8298f), hotfix push 114504 creature dps for pets (b84b46873), the Warcraft Logs batches 8 to 11 (weapon proc rates and new procs, Revelation, Death Mark, Holy Shield, Spell Penetration, warrior, paladin, hunter, rogue fixes), Feral weapon procs (790380430) and the Shadow 115 ms channel delay (a52c7907a, user ruling 2026-12-27). At a52c7907a stale.mjs lists 68 of 68 builds and every Tanking and Healing preset stale, and changes.py check finds 51 of 119 input commits with no public line in the live update.",
+  "foreverClientBuild": "1.60.1.71619",
+  "bayovCoreClientBuild": "1.60.1.71619 (handled 2026-12-23)",
+  "newestClientBuildSeen": "1.60.1.71619 (the user's client); wago.tools lists 1.60.2.71567",
+  "hotfixesTakenSince71542": [
+    "492e8298f mage: Dec 22 hotfix damage for the Fire and Arcane nukes",
+    "b84b46873 pets: hotfix push 114504's creature dps (72.5435)"
+  ],
+  "reportData": {
+    "commit": "master 06c0c2b9e",
+    "date": "2026-12-29",
+    "builds": 68,
+    "fightSecs": 170,
+    "rawPacks": "tools/dps_report/raw/ (68 packs, plus raw/bench/{tank,heal}.tgz)"
+  },
+  "reportSite": {
+    "url": "https://forever-dps.pages.dev",
+    "cloudflareProject": "forever-dps",
+    "deploy": "make dps-report-deploy (tools/dps_report/deploy_pages.py)",
+    "publishedFrom": "master 06c0c2b9e",
+    "date": "2026-12-29",
+    "deployId": "32d38c09",
+    "analytics": "Cloudflare Web Analytics enabled by the user 2026-10-28 (dashboard: Analytics & Logs > Web Analytics, site forever-dps.pages.dev); Pages injects the beacon, deploy_pages.py's live check strips it. The session token has no analytics read permission."
+  },
+  "liveUpdate": "2026-12-27-build-71619 (game): client 71619, casting-speed bonuses stack, SAF-T scope, Phase 1 consumables (no Zul'Gurub), batch 12 and 13 mechanics",
+  "auditLoop": "not scheduled since 2026-12-09 (last orchestration/audit/log.md line); B5 runs gate.py --changes-only at the end of a pass. At fc89e4989 every auditor is due from the backlog.",
+  "bayovCore": {
+    "simCommit": "06c0c2b9e",
+    "wowCommit": "b947a7406",
+    "date": "2026-12-29",
+    "note": "B14 after the 71619 intake, haste stacking, SAF-T scope and the Phase 1 consumables ruling: Enhancement Elemental Sharpening Stone, Protection Warrior Ground Scorpok Assay. Weights unchanged (epWeights not re-simmed)."
+  },
+  "openItems": [
+    "Forever pets should take unflagged party totems (Mana Spring; wowsims/forever b4e9d673bd, d065ccb94c), about 0 DPS",
+    "Intermittent 'send on closed channel' panic in sim/core/simsignals (bulksim.go getRankedResults ~280-290)",
+    "DPS report events view at phone width clips the Typical/Lucky/Unlucky row",
+    "Still open, need a log: rage k at level 60, 1% spell miss floor, extra attacks vs swing timer, Eviscerate AP share, Maelstrom Weapon rate (two weak data points), race stat offsets, and the rest in alignment_round_2026-10-23.md 'Still open'",
+    "APL duration x fractional constant truncates to 0 (sim/core/apl_values_operators.go)",
+    "Shaman req metas carry pre-round published.dps (report data correct)",
+    "Wildstalker caveat numbers not re-measured; stale druid_rip_31plus text in spec_assumptions.md",
+    "4 unstamped comp searches (m1_10_class_buffs, m1_20, m1_20_class_buffs, m1_40_class_buffs)",
+    "Report assumption warr_uw_queued (assumptions_def.py) still says a queued Heroic Strike or Cleave procs Unbridled Wrath; stale since 9173d08 (white swings only)",
+    "compsearch drops.json: furious_howl on hunter__survival-wolf removed by hand (TestDropsAreUnread fails with it); the next -drops run may add it back"
+  ],
+  "history": "state_history.json in this folder: the notes up to 2026-11-22 and the retired branches, artifact and merges (not read in a pass)"
 }
