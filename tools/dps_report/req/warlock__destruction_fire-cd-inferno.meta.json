@@ -1,0 +1,86 @@
+{
+  "id": "warlock__destruction_fire-cd-inferno",
+  "class": "Warlock",
+  "spec": "Destruction",
+  "build": "Destruction Fire (with Infernal)",
+  "isDefault": false,
+  "pr": 104,
+  "race": "Undead",
+  "talents": "252-0050003201-0050345003101351",
+  "treeNames": [
+    "Affliction",
+    "Demonology",
+    "Destruction"
+  ],
+  "gearSet": "level60_phase1_destruction_fire",
+  "apl": "level60_destruction_fire",
+  "published": {
+    "dps": 827.2,
+    "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
+  },
+  "verify": {
+    "dps": 1056.33,
+    "stderr": 0.21,
+    "iters": 20000,
+    "ok": true,
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30"
+  },
+  "summary": "Fire Destruction with Incinerate as filler and a Firestone. It sacrifices the Succubus before the pull for 15% Fire damage, and no demon stays out. With Inferno's Infernal, summoned before the pull, for the one boss a raid night it is ready on.",
+  "keyTalents": [
+    "Incinerate",
+    "Conflagrate",
+    "Fire and Brimstone",
+    "Shadow and Flame",
+    "Aftermath",
+    "Ruin",
+    "Demonic Sacrifice",
+    "Suppression"
+  ],
+  "rotation": [
+    "Before the pull, Inferno: the Infernal lands before the pull and stays under control for 5 min, so it fights the whole boss. It melees and burns everything near it with Immolation, and the raid buffs it with Blessing of Might, Blessing of Kings and Mark of the Wild",
+    "Pre-pull: Immolate at -1.5s",
+    "Racials on cooldown, except Troll Berserking",
+    "Life Tap below 5% mana or when Incinerate costs more than the mana left",
+    "Bane of Doom with more than 60s left, so it lands before the end",
+    "Bane of Agony while Bane of Doom is on cooldown or would not land",
+    "Corruption when it is down or has under 1.5s left, with more than 15s left",
+    "Immolate when it is down or has under 1.5s left, with more than 4s left",
+    "Conflagrate on cooldown while Immolate is up",
+    "Death Coil, then Searing Pain, when the filler would not land before the fight ends",
+    "Troll Berserking right before an Incinerate or Shadow Bolt, so the haste goes on cast spells, not instants",
+    "Incinerate while Immolate is up",
+    "Shadow Bolt otherwise"
+  ],
+  "consumes": [
+    "Flask of Supreme Power",
+    "Greater Arcane Elixir",
+    "Elixir of Shadow Power",
+    "Elixir of Firepower",
+    "Elixir of Sages",
+    "Elixir of Greater Intellect",
+    "Greater Mageblood Elixir",
+    "Cerebral Cortex Compound",
+    "Lobster Stew",
+    "Wizard Oil",
+    "Major Mana Potion",
+    "Demonic Rune",
+    "Major Firestone (weapon imbue)"
+  ],
+  "caveats": [
+    "Inferno has a 1 hour cooldown, so a raider gets it on one boss a raid night. On that boss it adds 116.1 DPS at 170s (1056.3 against 940.2 for the same build without it, 20,000 iterations, seed 1).",
+    "The Infernal's numbers are from Forever's logs (top Affliction parses on Ancient of Decay): it hits for about 377 every 2.86 s and its Immolation for 55 Fire every 2 s, whatever the warlock's gear. The raid's Blessing of Might, Kings and Mark of the Wild on it add 7.6 DPS (on Affliction).",
+    "Firestone is 9.7 ahead of Spellstone. The best build with the Succubus out is 5.1 behind. Sacrificing the Imp is 69 behind, and the Felhunter 101.",
+    "Unverified: whether Incinerate's 25% bonus applies to the whole hit. Bane of Havoc's point does nothing.",
+    "How much of the warlock's stats a demon gets, and Succubus melee, come from pet sheets at levels 20 and 30, not 60.",
+    "Bane of Doom's coefficient is 4.0 (Era has 1.0). At 2.0, Shadow Bolt builds would lose about 4%. At 1.0, about 6%.",
+    "No Ahn'Qiraj book ranks, so Shadow Bolt stops at rank IX, Immolate at VII and Corruption at VI. The books would add 7 to 13 DPS.",
+    "Only the Demonheart Raiment 2-piece is active. The 5-piece added about 8 to 13 DPS on an older gear set.",
+    "Soul shards and Life Tap's health cost aren't tracked.",
+    "Demons use the warlock's spell crit, a reported Forever bug. It's worth 15 to 17 DPS."
+  ],
+  "notes": "The Destruction Fire preset with Inferno's Infernal: the request is warlock__destruction_fire's byte for byte plus WarlockOptions.infernal (sim/warlock/inferno.go, calibrated on two audits of Forever's logs). A long-cooldown variant (longCd): the report's main presets take no cooldown of 30 min or more, so this one is shown only with \"Long cooldowns\" on. The Infernal is a guardian, never the warlock's demon, so the build's own demon and Demonic Sacrifice stay as they are. Notes of the base preset: Gear re-rank 2026-12-06 (orchestration/round_notes_2026-11-11/gear_rerank_warlock_1206.md): equipment swapped in place to the re-ranked level60_phase0_destruction set (scored shortlist, no acquisition budget, Watchers signets out). Phase 0 (2026-11-24, step 4, orchestration/round_notes_2026-11-11/phase0_step4_warlock.md): wears level60_phase0_destruction (10% spell hit, cap 16%) in place of level60_phase1_synthetic_hit+1, request regenerated with mksettings -gear level60_phase0_destruction. Talents back to 252-0050003201-0050345003101351 (Suppression 5/5, Aftermath 4): +5.0 at 180s on the Phase 0 set. Earlier: Request straight from mksettings -spec destruction_fire -gear level60_phase1_synthetic -apl level60_destruction_fire -race Undead -duration 180, no edits. Demon Armor; no demon out (Summon NoSummon), sacrificed Succubus, imbue Firestone. mksettings sets distanceFromTarget 30 (standards 33 since 2026-11-02, the longest range its spells reach; 25 from 2026-11-01, 5 before) and channelClipDelayMs 50, as the UI preset does. Undead since the second 2026-10-27 race re-pick (after dev notes post 8: Orc Blood Fury 2 min, Troll Berserking 15 s, Undead Touch of the Grave 15 s; the race sweep with each race's own rotation and gear, standards 29), was Human. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. 2026-11-04 (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/warlock.md): new talents 242-0050003201-0050355003101351 (Suppression 5 to 4 (1% hit from the set's hit+1 step), Aftermath 4 to 5; was 252-0050003201-0050345003101351) on level60_phase1_synthetic_hit+1; 1002.8 / 997.8 / 977.8 at 120 / 180 / 300 s (+0.3 / +1.1 / +1.3), not yet re-verified here.",
+  "longCd": [
+    "Inferno"
+  ],
+  "baseBuild": "warlock__destruction_fire"
+}

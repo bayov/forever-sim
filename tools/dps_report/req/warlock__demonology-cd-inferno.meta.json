@@ -1,0 +1,83 @@
+{
+  "id": "warlock__demonology-cd-inferno",
+  "class": "Warlock",
+  "spec": "Demonology",
+  "build": "Demonology (with Infernal)",
+  "isDefault": false,
+  "pr": 103,
+  "race": "Orc",
+  "talents": "051-0305003131221001351-0550004",
+  "treeNames": [
+    "Affliction",
+    "Demonology",
+    "Destruction"
+  ],
+  "gearSet": "level60_phase1_demonology",
+  "apl": "level60_demonology",
+  "published": {
+    "dps": 891.5,
+    "source": "the DPS Report's main run on this request (pipeline.sh, 2026-12-03), 20,000+ iterations, 180 ± 20 s, after the mechanics sweep"
+  },
+  "verify": {
+    "dps": 1166.19,
+    "stderr": 0.36,
+    "iters": 20000,
+    "ok": true,
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30"
+  },
+  "summary": "Demonic Pact build. It sacrifices the Imp before the pull for 15% Shadow damage, then keeps the Succubus out. With Inferno's Infernal, summoned before the pull, for the one boss a raid night it is ready on.",
+  "keyTalents": [
+    "Demonic Pact",
+    "Demonic Sacrifice",
+    "Master Demonologist",
+    "Soul Link",
+    "Suppression",
+    "Demonic Knowledge",
+    "Improved Shadow Bolt",
+    "Ruin"
+  ],
+  "rotation": [
+    "Before the pull, Inferno: the Infernal lands before the pull and stays under control for 5 min, so it fights the whole boss. It melees and burns everything near it with Immolation, and the raid buffs it with Blessing of Might, Blessing of Kings and Mark of the Wild",
+    "Pre-pull: Soul Link at -6s, Life Tap at -4.5s, Shadow Bolt at -2.5s (lands just after the pull)",
+    "Racials on cooldown, except Troll Berserking",
+    "Life Tap below 5% mana or when the filler costs more than the mana left",
+    "Bane of Doom with more than 60s left, so it lands before the end",
+    "Bane of Agony while Bane of Doom is on cooldown or would not land",
+    "Corruption when it is down or has under 1.5s left, with more than 15s left",
+    "Death Coil, then Searing Pain, when the filler would not land before the fight ends",
+    "Troll Berserking right before a Shadow Bolt, so the haste goes on cast spells, not instants",
+    "Shadow Bolt as the filler"
+  ],
+  "consumes": [
+    "Flask of Supreme Power",
+    "Greater Arcane Elixir",
+    "Elixir of Shadow Power",
+    "Elixir of Firepower",
+    "Elixir of Sages",
+    "Elixir of Greater Intellect",
+    "Greater Mageblood Elixir",
+    "Cerebral Cortex Compound",
+    "Lobster Stew",
+    "Wizard Oil",
+    "Major Mana Potion",
+    "Demonic Rune",
+    "Major Spellstone (weapon imbue)"
+  ],
+  "caveats": [
+    "Inferno has a 1 hour cooldown, so a raider gets it on one boss a raid night. On that boss it adds 116.0 DPS at 170s (1166.2 against 1050.2 for the same build without it, 20,000 iterations, seed 1).",
+    "The Infernal's numbers are from Forever's logs (top Affliction parses on Ancient of Decay): it hits for about 377 every 2.86 s and its Immolation for 55 Fire every 2 s, whatever the warlock's gear. The raid's Blessing of Might, Kings and Mark of the Wild on it add 7.6 DPS (on Affliction).",
+    "Takes Suppression 5/5 for threat, on the Phase 0 set's 9% spell hit. On 2026-10-24 that was 68.1 DPS behind a 1-point build on hit gear at 180s.",
+    "Decimation's 3% comes from its tooltip and isn't tested.",
+    "How much of the warlock's stats a demon gets, and Succubus melee, come from pet sheets at levels 20 and 30, not 60.",
+    "Bane of Doom's coefficient is 4.0 (Era has 1.0). At 2.0, Shadow Bolt builds would lose about 4%. At 1.0, about 6%.",
+    "No Ahn'Qiraj book ranks, so Shadow Bolt stops at rank IX, Immolate at VII and Corruption at VI. The books would add 7 to 13 DPS.",
+    "Only the Demonheart Raiment 2-piece is active. The 5-piece added about 8 to 13 DPS on an older gear set.",
+    "Soul shards and Life Tap's health cost aren't tracked.",
+    "Demons use the warlock's spell crit, a reported Forever bug. It's worth 15 to 17 DPS."
+  ],
+  "notes": "The Demonology preset with Inferno's Infernal: the request is warlock__demonology's byte for byte plus WarlockOptions.infernal (sim/warlock/inferno.go, calibrated on two audits of Forever's logs). A long-cooldown variant (longCd): the report's main presets take no cooldown of 30 min or more, so this one is shown only with \"Long cooldowns\" on. The Infernal is a guardian, never the warlock's demon, so the build's own demon and Demonic Sacrifice stay as they are. Notes of the base preset: Gear re-rank 2026-12-06 (orchestration/round_notes_2026-11-11/gear_rerank_warlock_1206.md): equipment swapped in place to the re-ranked level60_phase0_demonology set (scored shortlist, no acquisition budget, Watchers signets out). Phase 0 (2026-11-24, step 4, orchestration/round_notes_2026-11-11/phase0_step4_warlock.md): wears level60_phase0_demonology (9% spell hit, cap 16%) in place of level60_phase1_synthetic_demonology, request regenerated with mksettings -gear level60_phase0_demonology. No Immolate (knob search on the Phase 0 set, +9.6 at 180s). Earlier: Request straight from mksettings -spec demonology -gear level60_phase1_synthetic_demonology -apl level60_demonology -race Orc -duration 180, no edits. Demon Armor; Summon Succubus, sacrificed Imp, imbue Spellstone. mksettings sets distanceFromTarget 30 (standards 33 since 2026-11-02, the longest range its spells reach; 25 from 2026-11-01, 5 before) and channelClipDelayMs 50, as the UI preset does. Orc since the second 2026-10-27 race re-pick (after dev notes post 8: Orc Blood Fury 2 min, Troll Berserking 15 s, Undead Touch of the Grave 15 s; the race sweep with each race's own rotation and gear, standards 29), was Human. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Wears Demonology's own synthetic set since 2026-11-02 (standards 34, fairness-20261031-1): the shared set's slots in Demonology's gear_targets.md mix, 130 crit rating where the shared set has 96; +6.9 / +7.2 / +7.6 at 120 / 180 / 300 s (seed 1, 20,000 iterations).",
+  "longCd": [
+    "Inferno"
+  ],
+  "baseBuild": "warlock__demonology"
+}

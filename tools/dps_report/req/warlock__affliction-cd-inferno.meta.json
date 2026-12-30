@@ -1,0 +1,85 @@
+{
+  "id": "warlock__affliction-cd-inferno",
+  "class": "Warlock",
+  "spec": "Affliction",
+  "build": "Affliction (with Infernal)",
+  "isDefault": false,
+  "pr": 104,
+  "race": "Orc",
+  "talents": "05500021035201351-0050003201-052",
+  "treeNames": [
+    "Affliction",
+    "Demonology",
+    "Destruction"
+  ],
+  "gearSet": "level60_phase1_affliction",
+  "apl": "level60_affliction",
+  "published": {
+    "dps": 935.4,
+    "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
+  },
+  "verify": {
+    "dps": 1166.27,
+    "stderr": 0.23,
+    "iters": 20000,
+    "ok": true,
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30"
+  },
+  "summary": "Deep Affliction with Wrack as the main spell, channelled back to back while Corruption, Siphon Life and Bane of Agony tick twice as fast under it, with Soul Siphon and Shadow Mastery, the Imp sacrificed for 15% Shadow damage and no demon out. With Inferno's Infernal, summoned before the pull, for the one boss a raid night it is ready on.",
+  "keyTalents": [
+    "Wrack",
+    "Siphon Life",
+    "Soul Siphon",
+    "Shadow Mastery",
+    "Malevolence",
+    "Pandemic",
+    "Nightfall",
+    "Demonic Sacrifice",
+    "Ruin"
+  ],
+  "rotation": [
+    "Before the pull, Inferno: the Infernal lands before the pull and stays under control for 5 min, so it fights the whole boss. It melees and burns everything near it with Immolation, and the raid buffs it with Blessing of Might, Blessing of Kings and Mark of the Wild",
+    "Pre-pull: Shadow Bolt at -2.5s (lands just after the pull)",
+    "Racials on cooldown, except Troll Berserking",
+    "Life Tap below 5% mana or when the filler costs more than the mana left",
+    "Bane of Agony when it is down, with more than 12s left (no Bane of Doom: Wrack speeds up Agony's ticks, not Doom's one tick)",
+    "Corruption when it is down or has less than 2.5s left, with more than 3s left",
+    "Death Coil, then Searing Pain, when the filler would not land before the fight ends",
+    "Troll Berserking right before a Shadow Bolt, so the haste goes on cast spells, not instants",
+    "Siphon Life when it is down",
+    "Shadow Bolt while Shadow Trance (Nightfall) is up, when it is instant",
+    "Wrack whenever nothing above it is due: while it channels, Corruption, Siphon Life and Bane of Agony tick twice as fast. It is cut when Corruption or Bane of Agony drops, so that goes up again at once, as top players do (Warcraft Logs, 2026-12-28)",
+    "Shadow Bolt as the filler (in practice only the pre-pull cast: Wrack takes every free GCD Shadow Trance doesn't)"
+  ],
+  "consumes": [
+    "Flask of Supreme Power",
+    "Greater Arcane Elixir",
+    "Elixir of Shadow Power",
+    "Elixir of Firepower",
+    "Elixir of Sages",
+    "Elixir of Greater Intellect",
+    "Greater Mageblood Elixir",
+    "Cerebral Cortex Compound",
+    "Lobster Stew",
+    "Wizard Oil",
+    "Major Mana Potion",
+    "Demonic Rune",
+    "Major Spellstone (weapon imbue)"
+  ],
+  "caveats": [
+    "Inferno has a 1 hour cooldown, so a raider gets it on one boss a raid night. On that boss it adds 116.3 DPS at 170s (1166.3 against 1050.0 for the same build without it, 20,000 iterations, seed 1).",
+    "The Infernal's numbers are from Forever's logs (top Affliction parses on Ancient of Decay): it hits for about 377 every 2.86 s and its Immolation for 55 Fire every 2 s, whatever the warlock's gear. The raid's Blessing of Might, Kings and Mark of the Wild on it add 7.6 DPS (on Affliction).",
+    "Wrack's numbers are server hotfix 113766's (60.2 a second at 60, 0.2002 coefficient). How its 100% faster ticks time against the damage over time spells is our reading of the developers' note (the tick timer runs twice as fast while Wrack channels and keeps its progress after; no partial tick when a spell runs out); a log would confirm it.",
+    "Bane of Agony steps up every 4 ticks and stays at 150% past its 12th tick (the extra ticks Wrack gives). If its steps instead followed the 8 s thirds of its duration, this build would lose about 11 DPS.",
+    "Shadow Bolt Affliction (warlock__affliction_shadow_bolt, the Succubus out) is 62 DPS behind at 180 s (1015.1 against 1076.9, after hotfix 113766).",
+    "Bane of Doom's coefficient is 4.0 (Era has 1.0). At 2.0, Shadow Bolt builds would lose about 4%. At 1.0, about 6%.",
+    "No Ahn'Qiraj book ranks, so Shadow Bolt stops at rank IX, Immolate at VII and Corruption at VI. The books would add 7 to 13 DPS.",
+    "Only the Demonheart Raiment 2-piece is active. The 5-piece added about 8 to 13 DPS on an older gear set.",
+    "Soul shards and Life Tap's health cost aren't tracked."
+  ],
+  "notes": "The Affliction preset with Inferno's Infernal: the request is warlock__affliction's byte for byte plus WarlockOptions.infernal (sim/warlock/inferno.go, calibrated on two audits of Forever's logs). A long-cooldown variant (longCd): the report's main presets take no cooldown of 30 min or more, so this one is shown only with \"Long cooldowns\" on. The Infernal is a guardian, never the warlock's demon, so the build's own demon and Demonic Sacrifice stay as they are. Notes of the base preset: Gear re-rank 2026-12-06 (orchestration/round_notes_2026-11-11/gear_rerank_warlock_1206.md): equipment swapped in place to the re-ranked level60_phase0_affliction set (scored shortlist, no acquisition budget, Watchers signets out). Phase 0 (2026-11-24, step 4, orchestration/round_notes_2026-11-11/phase0_step4_warlock.md): wears level60_phase0_affliction (6% spell hit, cap 16%) in place of level60_phase1_synthetic, request regenerated with mksettings -gear level60_phase0_affliction. No Immolate (knob search on the Phase 0 set, +14.0 at 180s). Talents 05500023035001351-0050003201-034 (Fel Concentration 3, Improved Shadow Bolt 3, no Aftermath), was 05500021035001351-0050003201-005004: +3.4 at 180s. Earlier: Request from mksettings -spec affliction -gear level60_phase1_synthetic -apl level60_affliction -talents 05500021035001351-0050003201-005004 -race Undead -duration 180, no edits (checked equal, round 70753). Demon Armor; no demon out, the Imp sacrificed, imbue Spellstone. mksettings sets distanceFromTarget 30 (standards 33) and channelClipDelayMs 50, as the UI preset does. The raid's Sunder Armor ramps (standard 32). Undead since round 70753: with no demon out the Orc's Command does nothing; at 180 sec, 20,000 iterations, seeds 1 / 1000003: Undead 1034.1 / 1034.0, Orc 1032.8 / 1033.3, Human 1030.7 / 1031.2 (the best Alliance race). After hotfix 113766 (2026-11-10) at 180 sec, 20,000 iterations, seed 1: Undead 1076.9, Orc 1075.7, Human 1073.6, Gnome 1068.3, Troll 1064.8; Undead stays. 2026-12-27 (fairness-20261227-2): race Orc (was Undead), paired A/B on the request, 20 x 1,000 iterations: +2.22 ± 0.08 DPS.",
+  "longCd": [
+    "Inferno"
+  ],
+  "baseBuild": "warlock__affliction"
+}
