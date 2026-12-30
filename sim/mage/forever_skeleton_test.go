@@ -97,3 +97,44 @@ func TestMageSummonedSkeleton(t *testing.T) {
 		t.Error("Classic: the Grimoire has a use")
 	}
 }
+
+// The skeleton crits 5% base, which a level 63 boss cuts to 2%: its crit is all base crit, so only
+// the 3% of the defense gap comes off, not the 1.8% aura crit suppression. It walks from the caster
+// to the target, swinging first 1.5 sec after the summon, each summon (user ruling 2026-12-30,
+// Forever's Warcraft Logs: crit 1.74% and 2.16% at level 63, first swing a median 1.35 sec in).
+func TestMageSummonedSkeletonCritAndFirstSwing(t *testing.T) {
+	sim, mage := newSkeletonSim(t, proto.Ruleset_RulesetForever, guardians.AncientCornerstoneGrimoire)
+	use := mage.GetSpell(core.ActionID{ItemID: guardians.AncientCornerstoneGrimoire})
+	skeleton := summonedSkeleton(mage)
+	target := mage.CurrentTarget
+	if target.Level != 63 {
+		t.Fatalf("target level %d, want 63", target.Level)
+	}
+	table := skeleton.AttackTables[target.UnitIndex][proto.CastType_CastTypeMainHand]
+	if got := skeleton.AutoAttacks.MHAuto().PhysicalCritChance(table); math.Abs(got-0.02) > 1e-9 {
+		t.Errorf("crit chance on the level 63 boss %.4f, want 0.02", got)
+	}
+
+	for i := range 3 {
+		start := sim.CurrentTime
+		use.CD.Reset()
+		use.Cast(sim, target)
+		if got, want := skeleton.AutoAttacks.NextAttackAt(), start+guardians.SummonedSkeletonFirstSwing; got != want {
+			t.Errorf("summon %d: first swing at %v, want %v", i, got, want)
+		}
+		swings := func() int32 { return skeleton.AutoAttacks.MHAuto().SpellMetrics()[target.UnitIndex].Casts }
+		before := swings()
+		for sim.CurrentTime < start+1400*time.Millisecond && !sim.Step() {
+		}
+		if swings() != before {
+			t.Errorf("summon %d: swung before its walk was done", i)
+		}
+		for sim.CurrentTime < start+1600*time.Millisecond && !sim.Step() {
+		}
+		if swings() != before+1 {
+			t.Errorf("summon %d: %d swings by 1.6 sec, want 1", i, swings()-before)
+		}
+		for sim.CurrentTime < start+61*time.Second && !sim.Step() {
+		}
+	}
+}

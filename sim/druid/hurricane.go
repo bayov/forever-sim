@@ -70,11 +70,14 @@ func (druid *Druid) registerHurricaneSpell() {
 				},
 				NumberOfTicks: 10,
 				TickLength:    time.Second * 1,
-				// Under Forever, cast speed shortens the ticks and Hurricane keeps its 10 s, gaining the
-				// ticks that fit (wowsims/forever's hurricane.go sets AffectedByCastSpeed without
-				// HasteReducesDuration). The user's ruling of 2026-11-18; to verify against a log.
-				AffectedByCastSpeed: druid.Env.IsForever(),
-
+				// Cast speed doesn't shorten the waves: 10 waves 1 s apart over 10 s, haste or not (user
+				// ruling 2026-12-30). In Forever's Warcraft Logs of Dec 18 to 29, two audits (26 druids, about
+				// 900 channels), the waves come 1000.0 ms [999.3, 1000.4] apart, 10 to a full channel;
+				// druids at 15% cast speed 1000.4 ms (hasted would be about 870 ms and 11 waves), with
+				// Nature's Grace up 1000.3 ms, and a wave hits as hard hasted as not (0.9999 [0.9997,
+				// 1.0003]). Our logs of Nov 7 to Dec 12 had them hasted, 0.85 to 0.87 s and 11 waves, as ours
+				// did from the user's ruling of 2026-11-18 to 2026-12-30; wowsims/forever's hurricane.go
+				// still hastes them.
 				BonusCoefficient: 0.03,
 
 				OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {

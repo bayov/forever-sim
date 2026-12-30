@@ -80,16 +80,13 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 			},
 			NumberOfTicks: 6,
 			TickLength:    time.Second * 1,
-			// Under Forever the channel keeps its full 6 s under haste: cast speed only shortens the tick
-			// period, and Volley ticks every hasted period while the 6 s last, floor(6 s / period) times
-			// (user ruling 2026-12-22; our Forever logs under Warchief's Blessing, 15% cast speed: 215 of
-			// 237 channels tick at 0.87 s against 5 of 874 without it, the channel aura still lasts 6.0 s,
-			// full channels mostly have 6 ticks, 53 against 20 with 7, and a hunter at 16.7% gets 7).
-			// Ranged haste (Quick Shots, Rapid Fire) does nothing to it. Before, and in wowsims/forever's
-			// volley.go (HasteReducesDuration), the 6 waves stayed and the channel ended sooner.
-			AffectedByCastSpeed:     hunter.Env.IsForever(),
-			KeepsDurationUnderHaste: true,
-			BonusCoefficient:        bonusCoefficient,
+			// Cast speed doesn't shorten the waves: 6 waves 1 s apart over 6 s, haste or not (user ruling
+			// 2026-12-30). In Forever's Warcraft Logs since the Dec 17 hotfix, two audits, the waves under
+			// Warchief's Blessing (15% cast speed) come 999.9 to 1000.5 ms apart, 6 of them, the last at
+			// 6.015 s, and a wave hits as hard hasted as not (0.989 [0.965, 1.008]). Our logs before it had
+			// them every 0.87 s with the channel still 6 s (user ruling 2026-12-22), as ours did from then
+			// to 2026-12-30. wowsims/forever's volley.go hastes them and shortens the channel.
+			BonusCoefficient: bonusCoefficient,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.Snapshot(target, baseDamage+rapPerTick*dot.Spell.RangedAttackPower(target, false), isRollover)
 			},
@@ -105,7 +102,7 @@ func (hunter *Hunter) getVolleyConfig(rank int) core.SpellConfig {
 		ThreatMultiplier: 1,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			// Auto Shot waits out the whole channel, its full 6 s under haste too.
+			// Auto Shot waits out the whole channel.
 			hunter.Unit.AutoAttacks.DelayRangedUntil(sim, sim.CurrentTime+spell.AOEDot().FreshDuration())
 			spell.AOEDot().Apply(sim)
 		},

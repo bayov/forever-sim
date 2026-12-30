@@ -9,11 +9,10 @@ import (
 	"github.com/wowsims/classic/sim/core/simsignals"
 )
 
-// Under Forever cast speed shortens Hurricane's ticks, rounded to the ms, and Hurricane keeps its 10 s,
-// gaining the ticks that fit: wowsims/forever's rule (dot.go CalcTickPeriod, hurricane.go), the user's
-// ruling of 2026-11-18, to verify against a log. 20% cast speed: 1 s / 1.2 = 833 ms, 10 s / 833 ms =
-// 12 ticks over 9.996 s. Moonfire's dot, which theirs leaves unhasted, keeps its 3 s ticks, and under
-// Classic rules Hurricane is unhasted.
+// Cast speed doesn't shorten Hurricane's waves: 10 waves 1 s apart over 10 s, haste or not (user ruling
+// 2026-12-30: Forever's Warcraft Logs of Dec 18 to 29 have them 1000.0 ms apart, 10 to a channel, at
+// 15% cast speed too). Moonfire's dot keeps its 3 s ticks, and under Classic rules Hurricane is
+// unhasted as well.
 func TestHurricaneCastSpeed(t *testing.T) {
 	cases := []struct {
 		name         string
@@ -24,7 +23,8 @@ func TestHurricaneCastSpeed(t *testing.T) {
 		wantDuration time.Duration
 	}{
 		{"Forever unhasted", proto.Ruleset_RulesetForever, 1, time.Second, 10, 10 * time.Second},
-		{"Forever 20% cast speed", proto.Ruleset_RulesetForever, 1.2, 833 * time.Millisecond, 12, 9996 * time.Millisecond},
+		{"Forever 15% cast speed", proto.Ruleset_RulesetForever, 1.15, time.Second, 10, 10 * time.Second},
+		{"Forever 20% cast speed", proto.Ruleset_RulesetForever, 1.2, time.Second, 10, 10 * time.Second},
 		{"Classic 20% cast speed", proto.Ruleset_RulesetClassic, 1.2, time.Second, 10, 10 * time.Second},
 	}
 	for _, c := range cases {

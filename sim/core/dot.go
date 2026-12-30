@@ -25,8 +25,9 @@ type DotConfig struct {
 
 	// Under Forever, for a dot AffectedByCastSpeed: true keeps the base duration to the ms and ticks
 	// every hasted period while it lasts, floor(base duration / period) times, so the dot can run on
-	// past its last tick (Volley); false keeps about the base duration and ticks round(base duration /
-	// period) times, ending on the last tick (wowsims/forever's Hurricane). See hastedTicks.
+	// past its last tick (Volley from 2026-12-22 to 30); false keeps about the base duration and ticks
+	// round(base duration / period) times, ending on the last tick (wowsims/forever's Hurricane). See
+	// hastedTicks.
 	KeepsDurationUnderHaste bool
 
 	// Under Forever the ticks keep the spell power, damage multipliers and crit chance that
@@ -286,7 +287,9 @@ func (dot *Dot) hastedDuration(period time.Duration, hasteTicks int32) time.Dura
 // kept the 6 waves and ended the channel at 4.998 s at 20%). Haste is read at the application, as
 // theirs does; a haste change while the dot runs does not move it. Theirs sets the flag on
 // Hurricane and Volley only, ours on Blizzard too, so every other dot and channel (Arcane Missiles,
-// Mind Flay, Drain Life, ...) ticks at its base length.
+// Mind Flay, Drain Life, ...) ticks at its base length. Since 2026-12-30 (user ruling, Forever's
+// Warcraft Logs since the Dec 17 hotfix) no spell of ours sets AffectedByCastSpeed under Forever:
+// Blizzard, Hurricane and Volley wave 1 s apart, haste or not.
 func (dot *Dot) hastedTicks() (time.Duration, int32) {
 	if !dot.AffectedByCastSpeed {
 		return dot.TickLength, 0

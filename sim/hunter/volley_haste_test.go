@@ -9,12 +9,10 @@ import (
 	"github.com/wowsims/classic/sim/core/simsignals"
 )
 
-// Under Forever Volley's channel keeps its full 6 s under haste: cast speed only shortens the tick
-// period, rounded to the ms, and Volley ticks every hasted period while the 6 s last, floor(6 s /
-// period) times (user ruling 2026-12-22, from our Forever logs: under Warchief's Blessing's 15% the
-// ticks come every 0.87 s, the channel aura still lasts 6.0 s, full channels mostly tick 6 times, and
-// a hunter at 16.7%, 0.857 s, gets 7). Auto Shot waits the whole channel. Ranged haste does not
-// shorten the ticks, and under Classic rules Volley is unhasted.
+// Cast speed doesn't shorten Volley's waves: 6 waves 1 s apart over 6 s, haste or not (user ruling
+// 2026-12-30: Forever's Warcraft Logs since the Dec 17 hotfix have the waves 999.9 to 1000.5 ms apart
+// under Warchief's Blessing's 15%, 6 of them). Auto Shot waits the whole channel. Ranged haste does
+// nothing to it either, and under Classic rules Volley is unhasted.
 func TestVolleyCastSpeed(t *testing.T) {
 	cases := []struct {
 		name        string
@@ -25,9 +23,8 @@ func TestVolleyCastSpeed(t *testing.T) {
 		wantTicks   int32
 	}{
 		{"Forever unhasted", proto.Ruleset_RulesetForever, 1, 1, time.Second, 6},
-		{"Forever 15% cast speed", proto.Ruleset_RulesetForever, 1.15, 1, 870 * time.Millisecond, 6},
-		{"Forever 16.7% cast speed", proto.Ruleset_RulesetForever, 1.167, 1, 857 * time.Millisecond, 7},
-		{"Forever 20% cast speed", proto.Ruleset_RulesetForever, 1.2, 1, 833 * time.Millisecond, 7},
+		{"Forever 15% cast speed", proto.Ruleset_RulesetForever, 1.15, 1, time.Second, 6},
+		{"Forever 20% cast speed", proto.Ruleset_RulesetForever, 1.2, 1, time.Second, 6},
 		{"Forever 20% ranged haste", proto.Ruleset_RulesetForever, 1, 1.2, time.Second, 6},
 		{"Classic 20% cast speed", proto.Ruleset_RulesetClassic, 1.2, 1, time.Second, 6},
 	}
@@ -77,14 +74,6 @@ func TestVolleyCastSpeed(t *testing.T) {
 				for sim.CurrentTime < until && !sim.Step() {
 				}
 			}
-			// Past the last tick the channel still runs until its 6 s are up.
-			runUntil(start + c.wantPeriod*time.Duration(c.wantTicks) + time.Microsecond)
-			if got := dot.TickCount; got != c.wantTicks {
-				t.Errorf("Volley sent %d waves by its last tick, want %d", got, c.wantTicks)
-			}
-			if c.wantPeriod*time.Duration(c.wantTicks) < wantDuration && !hunter.IsChanneling(sim) {
-				t.Errorf("Volley's channel ended at its last tick, before its 6 s")
-			}
 			runUntil(start + 7*time.Second)
 			if got := dot.TickCount; got != c.wantTicks {
 				t.Errorf("Volley sent %d waves, want %d", got, c.wantTicks)
@@ -96,9 +85,8 @@ func TestVolleyCastSpeed(t *testing.T) {
 	}
 }
 
-// The rotation waits out a hasted Volley's whole channel, past its last tick, and goes on when the 6 s
-// are up: under 15% cast speed the 6th and last wave comes at 5.22 s, and the next cast, Arcane Shot,
-// goes at the channel's end.
+// Under 15% cast speed the rotation waits out Volley's whole 6 s channel, waves 1 s apart, and the
+// next cast, Arcane Shot, goes at the channel's end.
 func TestVolleyHastedChannelRotationWaits(t *testing.T) {
 	spell := func(id int32) *proto.APLListItem {
 		return &proto.APLListItem{Action: &proto.APLAction{Action: &proto.APLAction_CastSpell{
@@ -140,8 +128,8 @@ func TestVolleyHastedChannelRotationWaits(t *testing.T) {
 	if volleyAt < 0 {
 		t.Fatalf("Volley was never cast")
 	}
-	if got := hunter.Volley.AOEDot().TickPeriod(); got != 870*time.Millisecond {
-		t.Fatalf("Volley ticks every %v, want 870ms", got)
+	if got := hunter.Volley.AOEDot().TickPeriod(); got != time.Second {
+		t.Fatalf("Volley ticks every %v, want 1s", got)
 	}
 	end := volleyAt + 6*time.Second
 	if arcaneAt < end || arcaneAt > end+time.Second {
