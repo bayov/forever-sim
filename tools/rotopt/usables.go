@@ -215,9 +215,6 @@ func useWindows(f useFacts) []window {
 		short.hi = min(short.hi, cd-1)
 	}
 	windows := []window{short}
-	if f.once {
-		return windows
-	}
 	several := func(uses float64) {
 		w := window{lo: (uses-1)*cd + secs + 5}
 		w.hi = min(w.lo+usablesLong, uses*cd-1)
@@ -544,10 +541,6 @@ func (u *usablesRunner) measure(src usableSource) (*usablesItem, []string) {
 			facts.cd = facts.everyUseAt
 		}
 		fit = u.fit(src, facts, enc, nil, nil)
-		if facts.once {
-			// We press it again on the first main-hand swing after it ends, half a swing on average.
-			facts.cd = facts.secs + facts.swing/2
-		}
 		facts.cd = math.Round(facts.cd)
 		use := &usablesUse{CD: facts.cd, Group: facts.group, GroupCD: facts.groupCD, Secs: facts.secs, Hits: fit.hits, Stat: facts.stat, Amount: facts.amount}
 		if src.consume != nil {

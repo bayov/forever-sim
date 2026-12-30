@@ -3731,9 +3731,11 @@ func init() {
 	core.RegisterItemConditions(BriarwoodReed, core.ConditionInMarshOrSwamp)
 
 	// https://www.wowhead.com/classic/item=11832/burst-of-knowledge
-	// Use: Reduces mana cost of all spells by 100 for 10 sec. (5 Min Cooldown)
+	// Use: Reduces mana cost of all spells by 100 for 10 sec. 6 min cooldown under Forever (client
+	// 1.60.1.71619 ItemEffect), 15 min before.
 	core.NewItemEffect(BurstOfKnowledge, func(agent core.Agent) {
 		character := agent.GetCharacter()
+		cooldown := core.TernaryDuration(character.Env.IsForever(), time.Minute*6, time.Minute*15)
 
 		aura := character.GetOrRegisterAura(core.Aura{
 			ActionID: core.ActionID{ItemID: BurstOfKnowledge},
@@ -3763,7 +3765,7 @@ func init() {
 			Cast: core.CastConfig{
 				CD: core.Cooldown{
 					Timer:    character.NewTimer(),
-					Duration: time.Minute * 15,
+					Duration: cooldown,
 				},
 			},
 

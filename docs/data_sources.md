@@ -627,6 +627,8 @@ though nothing they do is an input.
   site back to compare it with what it uploaded. `make dps-report-deploy` runs it.
 - `tools/dps_report/tankheal.py` borrows `build_data.py`'s icon fetch for the Tanking and
   Healing modes. The icons go into the report, not into an input.
+- `tools/bis_page/bispage/core.py` fetches the BiS page's icons and Wowhead's item tooltips
+  into the page's own cache. They go into the page, not into an input.
 
 ## gen_db's modes
 

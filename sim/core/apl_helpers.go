@@ -159,6 +159,10 @@ func (rot *APLRotation) GetAPLAura(sourceUnit UnitReference, auraId *proto.Actio
 		return AuraReference{}
 	}
 
+	if rot.useSwitchedOff(ProtoToActionID(auraId)) {
+		return AuraReference{}
+	}
+
 	aura := NewAuraReference(sourceUnit, auraId, rot.unit)
 	if aura.Get() == nil {
 		rot.ValidationWarning("No aura found on %s for: %s", sourceUnit.Get().Label, ProtoToActionID(auraId))
@@ -178,8 +182,29 @@ func (rot *APLRotation) GetAPLICDAura(sourceUnit UnitReference, auraId *proto.Ac
 	return aura
 }
 
+// useSwitchedOff is whether the action is the use of an item in Player.item_uses_off. The rotation
+// then reads it as the use of an item we don't wear, so a line that holds something for it holds
+// nothing. The use never goes on cooldown, and Enhancement's Rage of the Farseer waited for
+// Chained Essence of Eranikus the whole fight, at 155 of 170 seconds and not at the pull. That put
+// about 18 DPS on what the trinket's use was worth (2026-12-30).
+func (rot *APLRotation) useSwitchedOff(actionID ActionID) bool {
+	player := rot.unit.Env.Raid.GetPlayerFromUnit(rot.unit)
+	if player == nil {
+		return false
+	}
+	for item := range player.GetCharacter().itemUsesOff {
+		if use, ok := ItemUseActionID(item); actionID.ItemID == item || ok && use.SameAction(actionID) {
+			return true
+		}
+	}
+	return false
+}
+
 func (rot *APLRotation) GetAPLSpell(spellId *proto.ActionID) *Spell {
 	actionID := ProtoToActionID(spellId)
+	if rot.useSwitchedOff(actionID) {
+		return nil
+	}
 	var spell *Spell
 
 	if actionID.IsOtherAction(proto.OtherAction_OtherActionPotion) {

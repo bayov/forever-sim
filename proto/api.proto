@@ -62,7 +62,8 @@ message Player {
 	// and glanced more, glances for less and crits less.
 	int32 main_hand_skill_gap = 51;
 	int32 off_hand_skill_gap = 52;
-	// Items whose use is never pressed, by item ID. Their stats, equip effects and procs stay.
+	// Items whose use is never pressed, by item ID. Their stats, equip effects and procs stay. The
+	// rotation reads the use as one of an item we don't wear, so nothing waits for it.
 	// rotopt's gear search scores a set this way, and adds what each use is worth on its own
 	// (docs/bis_lists.md, "How uses count").
 	repeated int32 item_uses_off = 59;

@@ -119,26 +119,6 @@ func (u *usablesUse) enemies(n int) float64 {
 	return float64(n)
 }
 
-// score is the DPS the item adds on a fight of T seconds against n enemies, with its use ready r
-// seconds after the pull.
-func (it *usablesItem) score(T float64, n int, r float64) float64 {
-	total := it.Passive * T
-	if u := it.Use; u != nil {
-		first := u.Damage
-		if u.First != nil {
-			first = *u.First
-		}
-		for i := range useCount(T, r, u.CD) {
-			damage := u.Damage
-			if i == 0 {
-				damage = first
-			}
-			total += useClip(T, r, u.CD, u.Secs, i)*damage*u.enemies(n) - u.Cost
-		}
-	}
-	return total / T
-}
-
 // keyOf is an item's key in the file.
 func keyOf(id int32) string { return strconv.Itoa(int(id)) }
 

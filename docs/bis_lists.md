@@ -253,6 +253,13 @@ only its run at 170s, and an option with a use adds the 90s runs of its group (o
 pressed, and one for each use with it off). Each ranking measures its base set's values on the
 base itself. The 90s runs are at `-use-iters` (20000) with labeled random numbers (below).
 
+With a use off, the rotation reads it as the use of an item we don't wear, so nothing waits for it.
+Until 2026-12-30 it did wait, though the use never goes on cooldown: Enhancement's Rage of the Farseer
+went off at 155 of 170 seconds instead of at the pull, which put about 18 DPS on Chained Essence of
+Eranikus' use and took as much off its rank on cooldown. Enhancement's Phase 1 lists are ranked again
+since. The lists of other specs whose rotation holds a cooldown for a trinket (`castSpell` lines that
+name its item) still have that until their next ranking.
+
 A use can be worth little on a set. On the 2026-11-20 set, Adaptive Combat Assistant's use goes
 first at the pull and puts the Forever burst trinkets' shared category on cooldown for 15s, so
 Chained Essence of Eranikus goes off 15s later. Its use is worth +0.4 DPS there.

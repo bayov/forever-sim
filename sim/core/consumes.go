@@ -1660,6 +1660,10 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 	})
 
 	aa := &character.AutoAttacks
+	// A white hit lands a batch after its swing (attack.go), and the swing's timer started then.
+	justSwung := func(sim *Simulation) bool {
+		return sim.CurrentTime-aa.mh.lastSwingAt <= SpellBatchWindow
+	}
 	character.AddMajorCooldown(MajorCooldown{
 		Spell: oil,
 		Type:  CooldownTypeDPS,
@@ -1667,7 +1671,7 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 			if oil.AOEDot().IsActive() || !character.canUseItemsInForm() {
 				return false
 			}
-			return !forever || !aa.meleeSwinging() || aa.mh.lastSwingAt == sim.CurrentTime
+			return !forever || !aa.meleeSwinging() || justSwung(sim)
 		},
 		// Fire Shield ends, forms change and the main hand swings only with events.
 		ShouldActivateNeedsEvent: true,
@@ -1694,7 +1698,7 @@ func registerOilOfImmolationCD(agent Agent, consumes *proto.Consumes) {
 	MakePermanent(character.RegisterAura(Aura{
 		Label: "Oil of Immolation After Swing",
 		OnSpellHitDealt: func(_ *Aura, sim *Simulation, spell *Spell, _ *SpellResult) {
-			if !autocasts || queued || !spell.ProcMask.Matches(ProcMaskMeleeMH) || aa.mh.lastSwingAt != sim.CurrentTime ||
+			if !autocasts || queued || !spell.ProcMask.Matches(ProcMaskMeleeMH) || !justSwung(sim) ||
 				oil.AOEDot().IsActive() || !oil.IsReady(sim) {
 				return
 			}
