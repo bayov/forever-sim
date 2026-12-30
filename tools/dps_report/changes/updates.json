@@ -12795,6 +12795,74 @@
      "commits": [
       "80b67f26db085f209954cd1f19c629a0b5989aff"
      ]
+    },
+    {
+     "title": "Warriors: the main presets no longer use Recklessness. With a 30-minute cooldown you get it on one boss a night, so counting it added 45 to 65 DPS to every warrior.",
+     "kind": "rotation",
+     "classes": [
+      "Warrior"
+     ],
+     "commits": [
+      "c251e9137f2def458bff138c1eec6a282e5e0494"
+     ]
+    },
+    {
+     "title": "New \"Long cooldowns\" filter in the Ranking: versions of a build with a cooldown of 30 minutes or more, for the boss you use it on. Arms, Arms vs Dragonkin, Fury and Fury Two-Hand with Recklessness, and every warlock build with the Infernal.",
+     "kind": "sim",
+     "classes": [
+      "Warrior",
+      "Warlock"
+     ],
+     "commits": [
+      "c251e9137f2def458bff138c1eec6a282e5e0494",
+      "7c48488e4bb98aee7093c58e86811bd4bdd790d4"
+     ]
+    },
+    {
+     "title": "Warlock: Inferno's Infernal, summoned before the pull, with the raid's Might, Kings and Mark of the Wild on it, adds about 116 DPS on the one boss a night its 1-hour cooldown allows.",
+     "kind": "sim",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "50765eddd1483ce2476fad584d6977bf28310b3d",
+      "7c48488e4bb98aee7093c58e86811bd4bdd790d4"
+     ]
+    },
+    {
+     "title": "Arms now uses Spearing Strike, which gives Rage since the December 15 tuning: about +50 DPS (+20 against Dragonkin). It also uses the Sapper on cooldown and starts Heroic Strike at 80 Rage.",
+     "kind": "rotation",
+     "classes": [
+      "Warrior"
+     ],
+     "commits": [
+      "f6b993de1fe6f138ab3bbc6ef1cd403ded9d2f37"
+     ]
+    },
+    {
+     "title": "Fury warriors use the Sapper on cooldown and save Blackhand's Breadth's last use for the end of the fight: +4 DPS dual wield, +6 two-hand.",
+     "kind": "rotation",
+     "classes": [
+      "Warrior"
+     ],
+     "commits": [
+      "f6b993de1fe6f138ab3bbc6ef1cd403ded9d2f37"
+     ]
+    },
+    {
+     "title": "Goblin Land Mine is instant and goes off 13.4 seconds after you lay it, not after a 1-second cast. Builds that carry it move by up to about 3 DPS, mostly up.",
+     "kind": "sim",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "759e0f41d7fb1580a29aea8f58a6fc5dd40d53f7"
+     ]
     }
    ],
    "internal": [
@@ -12925,6 +12993,38 @@
     {
      "commit": "93247bfa8a730bbe4d62e29560611b06b2bf26e8",
      "why": "comp search and test only"
+    },
+    {
+     "commit": "93d0efbc7de4c3b1a8a3974356da89e6b3d2db57",
+     "why": "BiS usables measurement only, no report request changes"
+    },
+    {
+     "commit": "078d1d3ea3bd2daa0445e1fe010070be0c6500d9",
+     "why": "item reveal dates only"
+    },
+    {
+     "commit": "8eb71ae0491d1728d652c726d07d8195587a7228",
+     "why": "BiS usables measurement only"
+    },
+    {
+     "commit": "70dc01db1fa4c4b98f49170d29c8aa8f56201634",
+     "why": "BiS page price note only"
+    },
+    {
+     "commit": "f17e1177720b9bf66c9ac7a483e814262c0a3966",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "4d9a0dc2f7b1838a4ae099fc611b57b0f068db07",
+     "why": "BiS usables measurement only, no report request changes"
+    },
+    {
+     "commit": "8fd2a6230991e9ff878031d3476beaf08f80672f",
+     "why": "Enhancement BiS list re-rank, the report's requests don't change"
+    },
+    {
+     "commit": "056bf2c8a09b0a3720db5510f6d8a14cd0b07364",
+     "why": "no report request uses the oil, switched off item uses or Burst of Knowledge"
     }
    ],
    "source": {
