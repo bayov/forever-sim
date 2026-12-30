@@ -308,8 +308,15 @@ func (apl *APLRotation) DoNextAction(sim *Simulation) {
 	}
 
 	if apl.shouldInterruptChannel(sim) {
-		apl.unit.ChanneledDot.Cancel(sim)
+		dot := apl.unit.ChanneledDot
+		dot.Cancel(sim)
 		apl.idle = false
+		// A cut channel is followed by the clip delay, as at a tick (Dot.TickOnce). Shoot gives
+		// way at once: it stops when the next cast starts.
+		if apl.unit.ChannelClipDelay > 0 && (apl.unit.wand == nil || dot.Spell != apl.unit.wand.Shoot) && apl.unit.GCD.IsReady(sim) {
+			apl.unit.WaitUntil(sim, sim.CurrentTime+apl.unit.ChannelClipDelay)
+			return
+		}
 	}
 
 	if apl.unit.IsChanneling(sim) {

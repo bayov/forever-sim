@@ -342,14 +342,16 @@ func (dot *Dot) TickOnce(sim *Simulation) {
 				dot.Spell.Unit.WaitUntil(sim, end+dot.Spell.Unit.ChannelClipDelay)
 			}
 		} else if dot.Spell.Unit.Rotation.shouldInterruptChannel(sim) {
-			// A channel the rotation cuts to cast something else has no clip delay: the next cast
-			// starts at once, so the player pressed it before the channel stopped. The delay is
-			// for a channel that runs to its end (user ruling 2026-12-28; 34 top Affliction warlocks
-			// cut 64% of their Wracks, each cut being the next cast's start, against 128 ms after a
-			// full Wrack). The rotation looks again now, after the channel's aura is gone.
+			// A channel the rotation cuts to cast something else is followed by the clip delay, as a
+			// full one is: the player reacts to the tick before pressing the next cast (user ruling
+			// 2026-12-30, reversing 2026-12-28's no delay). In Forever's Warcraft Logs of about 20
+			// top players a spec, 286 cut Wracks came a median 344 ms after their last tick (296 ms
+			// after the later of that tick and the GCD), only 2.4% within 25 ms of it, and the next cast
+			// came a median 107 ms after 224 full Wracks. The cutting cast ends the channel, so a logged cut
+			// and that cast share a millisecond. wowsims/forever waits the delay too.
 			dot.Cancel(sim)
 			if dot.Spell.Unit.GCD.IsReady(sim) {
-				dot.Spell.Unit.WaitUntil(sim, sim.CurrentTime)
+				dot.Spell.Unit.WaitUntil(sim, sim.CurrentTime+dot.Spell.Unit.ChannelClipDelay)
 			}
 		}
 	}
