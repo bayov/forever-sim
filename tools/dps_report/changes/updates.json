@@ -12284,7 +12284,7 @@
      ]
     },
     {
-     "title": "Mages: Ignite ignores resistances, Flamestrike's hit is resisted whole or not at all, and casting speed speeds up Blizzard",
+     "title": "Mages: Ignite ignores resistances and Flamestrike's hit is resisted whole or not at all",
      "kind": "sim",
      "classes": [
       "Mage"
@@ -12680,8 +12680,7 @@
       "7466b9192f97cab385e4a953eea8a5e4c7465cfb",
       "d4cb4ca83ee92ee545b7086048616a8c7716e614",
       "176ccc51ab93ea456290dcb3b4fdc678a7d77000"
-     ],
-     "note": "A channel the rotation cuts short to cast something else is followed by that cast at once."
+     ]
     },
     {
      "title": "Lone Wolf hunters' gloves now carry the +10 Greater Agility enchant Forever buffed it to",
@@ -12696,6 +12695,105 @@
      "commits": [
       "500ede6f2a95890673ff28fa602be6e99e5e3e5f",
       "164f139859948f4a0901985559f0dee7c249385b"
+     ]
+    },
+    {
+     "title": "Arcane mages now play like the top players on Warcraft Logs: they trade three points of Accelerant and Master of Elements for Pyroblast, Improved Fire Blast and Heating Up, cast Fire Blast on cooldown and fire a quick Pyroblast at three Heating Up stacks.",
+     "kind": "rotation",
+     "classes": [
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "8268a6f06c338cf780fe6aa8f514f4d3c332e9e1"
+     ]
+    },
+    {
+     "title": "Affliction warlocks now take 5 points in Improved Shadow Bolt, as the top Affliction players do.",
+     "kind": "talents",
+     "classes": [
+      "Warlock"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "3c3de13da88f40bfb7cceed330067aa7e6e7360e"
+     ]
+    },
+    {
+     "title": "A channel cut short to cast something else now has the same 115 ms wait as one that runs out, and casting speed no longer speeds up Blizzard's waves",
+     "kind": "sim",
+     "classes": [
+      "Priest",
+      "Warlock",
+      "Mage"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "ee5ba5d08097d983c8bba585e9b5ecd32102b019"
+     ]
+    },
+    {
+     "title": "Ancient Cornerstone Grimoire and Book of the Dead now summon their skeleton",
+     "kind": "sim",
+     "note": "The skeleton fights in melee for 60 sec, on a 15 min cooldown.",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "c75ced2344c19f485fce1179646d020a6827c17d"
+     ]
+    },
+    {
+     "title": "Revelation now has an 8% chance for every class",
+     "kind": "sim",
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "c75ced2344c19f485fce1179646d020a6827c17d"
+     ]
+    },
+    {
+     "title": "Windfury Totem's extra attack never uses up a queued Heroic Strike, Cleave or Raptor Strike",
+     "kind": "sim",
+     "note": "The queued ability waits for the next real swing. The extra attack keeps its attack power and its Rage as a white hit.",
+     "classes": [
+      "Warrior",
+      "Hunter",
+      "Druid"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "2794f5b3ba2af6dd50cdfb765ae184b7627a55ed"
+     ]
+    },
+    {
+     "title": "Hunters: Aimed Shot, Multi-Shot and Summon Hawk damage corrected, and the Premier Multi-Shot gloves give Multi-Shot 4% more damage",
+     "kind": "sim",
+     "note": "Aimed Shot and Multi-Shot add 9 to their base damage. Ferocity adds flat damage to the hawk's dive instead of crit.",
+     "classes": [
+      "Hunter"
+     ],
+     "source": {
+      "label": "Warcraft Logs",
+      "url": "https://sod.warcraftlogs.com/"
+     },
+     "commits": [
+      "80b67f26db085f209954cd1f19c629a0b5989aff"
      ]
     }
    ],
@@ -12807,6 +12905,26 @@
     {
      "commit": "7c0d30f309cb93bd0261d188fefbf9d4bb18ac03",
      "why": "new +10 gloves enchant rows; no report preset wears them yet"
+    },
+    {
+     "commit": "4c5ffc1181eea1f2c08820e4d3bbab42ae1f5a26",
+     "why": "usable measurements only, no result changes"
+    },
+    {
+     "commit": "3e55c7dff06b7ca2bce04382f294a48b5ea39539",
+     "why": "measuring tool for trinket and consumable uses"
+    },
+    {
+     "commit": "752e7f04c087da97e85bbfb3a9313c039ddc1a27",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "92c397ccc96e0cf493088cbbe95a3d3ca07b8b43",
+     "why": "report hashes only"
+    },
+    {
+     "commit": "93247bfa8a730bbe4d62e29560611b06b2bf26e8",
+     "why": "comp search and test only"
     }
    ],
    "source": {
