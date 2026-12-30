@@ -8,11 +8,11 @@ wear (by the flat score, as M.compare picks it), and a weapon replaces both hand
 
 The gains follow the hit toggle, not our hit now (user, 2026-12-28). The page is for building gear sets,
 so we want to know what an item is worth when the set is under the hit cap and when it is over it. In
-"Hit < 8%" all hit (the item's and the worn item's) counts at the weight under the cap, and in "Hit 8%+"
+"Hit <8%" all hit (the item's and the worn item's) counts at the weight under the cap, and in "Hit 8%+"
 at the weight over it. That is M.sideScore's rule, the one BayovCore's item tooltip uses too.
 
-When the weights run has an expertise cap, expertise follows the same toggle ("Under caps" or "Over
-caps"), the same way as hit (user, 2026-12-30).
+When the weights run has an expertise cap, expertise has its own toggle ("Exp <4.6%" or "Exp 4.6%+"),
+and it works the same way as hit (user, 2026-12-31).
 
 The page adds the sim's view of the same swap: the bulk step's sim of our gear with that one item in
 (Plan's numbers), for the rows it sims. That sim ran at our real hit and expertise (now(), about 8% hit
@@ -147,7 +147,7 @@ class MyGear:
     def weight(self, view, stat='Hit'):
         """What 1% of a capped stat is worth in points in a view."""
         c = self.caps[stat]
-        return c['above'] if view == 'over' else c['below']
+        return c['above'] if score.side(view, stat) == 'over' else c['below']
 
     def cap_points(self, vals, view=None):
         """The points of an item's capped stats ({stat: value}): at the view's weights, or at the flat
@@ -267,7 +267,7 @@ class MyGear:
                 for v in self.views:
                     gv = g
                     for st, c in self.caps.items():
-                        gv = sim_view(gv, p[1][st] - w[st], self.cur_caps[st], c['cap'], c['k'], v)
+                        gv = sim_view(gv, p[1][st] - w[st], self.cur_caps[st], c['cap'], c['k'], score.side(v, st))
                     out['sim'][v] = gv
             else:
                 out['sim'] = {v: g for v in self.views}

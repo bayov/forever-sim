@@ -8,12 +8,13 @@ counts at hitBelow under the cap and at hitAbove over it. Damage only: Stamina a
 and set bonuses aren't in the score, as in game.
 
 Expertise has a cap of its own when the run has expertiseBelow, expertiseAbove and expertiseCap
-(statweights.py since 2026-12-30). Then it works like hit: one toggle shows both stats under their caps
-("Under caps") or both over them ("Over caps"). A run without those fields counts expertise at its flat
-weight, as before.
+(statweights.py since 2026-12-30). Then it works like hit, with a toggle of its own (user, 2026-12-31). The
+list keeps four rankings, one for each side of the two caps. A view is then two letters, hit's side and
+then expertise's: "uo" is under the hit cap and over the expertise cap. A run without those fields has the
+views "under" and "over" and counts expertise at its flat weight, as before.
 
 The math is in plain functions (item_stats, base_score, effect_points, view_loss, caps_loss, rank_views,
-side_label) so tests can feed them small dicts. Scorer puts them together for one spec.
+side, flip, side_label) so tests can feed them small dicts. Scorer puts them together for one spec.
 """
 import json
 import os
@@ -32,6 +33,8 @@ STATS = {'Strength': 'Strength', 'Agility': 'Agility', 'Intellect': 'Intellect',
 # Forever has no ratings: Classic items with hit or crit rating count it as flat percent at these rates.
 HIT_RATING, CRIT_RATING = 10.0, 14.0
 VIEWS = ('under', 'over')
+# The views of a run with an expertise cap: hit's side, then expertise's.
+CAP_VIEWS = ('uu', 'uo', 'ou', 'oo')
 # The stats with a cap, by BayovCore's name: the run's field prefix and the short name labels use.
 CAP_STATS = {'Hit': ('hit', 'Hit'), 'Expertise': ('expertise', 'Exp')}
 # The cap toggle's note when expertise has a cap. The combat logs disagree with the sim's expertise rules,
@@ -109,13 +112,29 @@ def view_loss(loss, d, set_hit, cap, k, view):
     return loss - k * (d - gain)
 
 
+def side(view, stat='Hit'):
+    """One capped stat's side of its cap in a view, 'under' or 'over'. A hit-only view ("under") is the
+    side of every stat."""
+    if view in VIEWS:
+        return view
+    return 'over' if view[0 if stat == 'Hit' else 1] == 'o' else 'under'
+
+
+def flip(view, stat='Hit'):
+    """The view with one stat on the other side of its cap: flip('uu', 'Expertise') is 'uo'."""
+    if view in VIEWS:
+        return 'over' if view == 'under' else 'under'
+    i = 0 if stat == 'Hit' else 1
+    return view[:i] + ('u' if view[i] == 'o' else 'o') + view[i + 1:]
+
+
 def caps_loss(loss, ds, caps, view):
-    """An entry's loss in one view with every capped stat moved the way view_loss moves hit. ds is
-    {stat: the entry's value less the replaced pick's}, and a stat missing from it (we can't tell which
-    pick goes) keeps the list's loss. caps is {stat: {'set', 'cap', 'k'}}."""
+    """An entry's loss in one view with every capped stat moved the way view_loss moves hit, each to its
+    own side of the view. ds is {stat: the entry's value less the replaced pick's}, and a stat missing
+    from it (we can't tell which pick goes) keeps the list's loss. caps is {stat: {'set', 'cap', 'k'}}."""
     for stat, c in caps.items():
         if ds.get(stat) is not None:
-            loss = view_loss(loss, ds[stat], c['set'], c['cap'], c['k'], view)
+            loss = view_loss(loss, ds[stat], c['set'], c['cap'], c['k'], side(view, stat))
     return loss
 
 
@@ -134,31 +153,20 @@ def rank_views(losses, pick_idx, views=VIEWS):
     return out
 
 
-def cap_label(name, cap, view):
-    """"Hit < 8%" or "Exp 4.6%+": one stat on one side of its cap."""
+def cap_label(name, cap, side):
+    """"Hit <8%" or "Exp 4.6%+": one stat on one side of its cap."""
     c = ('%.2f' % cap).rstrip('0').rstrip('.')
-    return f'{name} {c}%+' if view == 'over' else f'{name} < {c}%'
+    return f'{name} {c}%+' if side == 'over' else f'{name} <{c}%'
 
 
 def hit_label(cap, view):
-    return cap_label('Hit', cap, view)
+    return cap_label('Hit', cap, side(view))
 
 
-def caps_label(view):
-    return 'Over caps' if view == 'over' else 'Under caps'
-
-
-def side_label(caps, view, changed):
-    """The name of one side for a row: the stat's own side when the item changes only one capped stat
-    ("Hit 8%+"), "Over caps" when it changes more than one, or none of them in a run with more than one
-    cap. caps is {stat: cap} in order, changed the stats the item has."""
-    hit = [s for s in caps if s in changed]
-    if len(hit) == 1:
-        return cap_label(CAP_STATS[hit[0]][1], caps[hit[0]], view)
-    if not hit and len(caps) == 1:
-        s = next(iter(caps))
-        return cap_label(CAP_STATS[s][1], caps[s], view)
-    return caps_label(view)
+def side_label(caps, stat, view):
+    """The name of a stat's side of its cap in a view, for a row's other side: "Exp 4.6%+". caps is
+    {stat: cap}."""
+    return cap_label(CAP_STATS[stat][1], caps[stat], side(view, stat))
 
 
 class Scorer:
@@ -178,7 +186,7 @@ class Scorer:
         self.k = (self.below - self.above) * self.per  # DPS of 1% hit under the cap less over it
         self.H = set_hit
         self.hit_views = bool(ctx.spec.get('hit_toggle'))
-        self.views_list = VIEWS if self.hit_views else ('under',)
+        self.views_list = ('under',)
         self.items = ctx.db
         db = json.load(open(ctx.path('assets/database/db.json')))
         self.suffixes = {s['id']: s for s in db.get('randomSuffixes') or []}
@@ -202,6 +210,8 @@ class Scorer:
                 (self.stats_of(c['id'], c.get('suffix')) or {}).get('Expertise', 0)
                 for c in bislist.doll_cells(ctx.list) if c.get('id'))
         self.skip = tuple(self.caps)
+        if self.hit_views:
+            self.views_list = CAP_VIEWS if len(self.caps) > 1 else VIEWS
         self.E = self.caps.get('Expertise', {}).get('set', 0.0)
 
     def stats_of(self, iid, suffix=None):
@@ -211,8 +221,9 @@ class Scorer:
         return item_stats(it, self.order, self.suffixes.get(suffix) if suffix else None)
 
     def score(self, x, slot):
-        """{'under', 'over', 'hit', 'exp', 'fx'} for a list entry, or None for an item not in db.json.
-        exp is 0 in a run without an expertise cap, where expertise is in the base points."""
+        """{view: points for each view, 'hit', 'exp', 'fx'} for a list entry, or None for an item not in
+        db.json. 'under' and 'over' are always there (every stat under its cap, or every stat over it). exp
+        is 0 in a run without an expertise cap, where expertise is in the base points."""
         st = self.stats_of(x['id'], x.get('suffix'))
         if st is None:
             return None
@@ -220,11 +231,10 @@ class Scorer:
         fx = effect_points((self.fx.get('items') or {}).get(str(x['id'])), self.fx['dps'], self.pts_per_pct)
         if fx:
             base += fx['points']
-        out = {'under': base, 'over': base, 'fx': fx}
-        for stat, c in self.caps.items():
-            v = st.get(stat, 0)
-            out['under'] += v * c['below']
-            out['over'] += v * c['above']
+        out = {'fx': fx}
+        for view in set(self.views_list) | set(VIEWS):
+            out[view] = base + sum(st.get(s, 0) * (c['above'] if side(view, s) == 'over' else c['below'])
+                                   for s, c in self.caps.items())
         out['hit'] = st.get('Hit', 0)
         out['exp'] = st.get('Expertise', 0) if 'Expertise' in self.caps else 0
         return out
@@ -271,16 +281,15 @@ class Scorer:
                 losses[view].append(caps_loss(x['loss'], ds, self.caps, view))
         return rank_views(losses, [i for i, x in enumerate(lst) if x in picks], self.views_list)
 
-    def label(self, view):
-        """The toggle's name for a view: "Hit < 8%", or "Under caps" when expertise has a cap too."""
-        return caps_label(view) if len(self.caps) > 1 else hit_label(self.cap, view)
+    def label(self, stat, side_):
+        """A toggle button's name: "Hit <8%" or "Exp 4.6%+"."""
+        return cap_label(CAP_STATS[stat][1], self.caps[stat]['cap'], side_)
 
-    def both_label(self, view):
-        """Every capped stat's side of one view: "Hit < 8% · Exp < 4.6%"."""
-        return ' · '.join(cap_label(CAP_STATS[s][1], c['cap'], view) for s, c in self.caps.items())
+    def side_label(self, stat, view):
+        """The name of a stat's side in a view, for a row's other side: "Hit 8%+"."""
+        return side_label({s: c['cap'] for s, c in self.caps.items()}, stat, view)
 
-    def side_label(self, view, sc=None):
-        """The name of the other side on a row's tooltip, by the capped stats the item has (sc is its
-        score)."""
-        changed = {s for s, k in (('Hit', 'hit'), ('Expertise', 'exp')) if sc and sc.get(k)}
-        return side_label({s: c['cap'] for s, c in self.caps.items()}, view, changed)
+    def worth(self, stat, side_):
+        """What 1% of a capped stat is worth on one side of its cap, in percent of the run's DPS."""
+        c = self.caps[stat]
+        return (c['above'] if side_ == 'over' else c['below']) * self.per / self.run['dps'] * 100

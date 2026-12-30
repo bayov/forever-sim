@@ -350,14 +350,18 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
   .tabs { gap: 0; }
   .tabs button { font-size: 0.92rem; padding: 8px 7px 6px; }
 }
-/* Hit ranking and sort toggles (BayovCore's "Hit < 8%" / "Hit 8%+" and Sim / Score) */
-.bw[data-hit="under"] .vo, .bw[data-hit="over"] .vu { display: none; }
+/* Cap ranking and sort toggles (BayovCore's "Hit <8%" / "Hit 8%+", "Exp <4.6%" / "Exp 4.6%+" and Sim /
+   Score). data-hit is the view's short name: "u" or "o", or hit's side and expertise's ("uo"). */
+.bw[data-hit]:not([data-hit="u"]) .vu, .bw[data-hit]:not([data-hit="o"]) .vo,
+.bw[data-hit]:not([data-hit="uu"]) .vuu, .bw[data-hit]:not([data-hit="uo"]) .vuo,
+.bw[data-hit]:not([data-hit="ou"]) .vou, .bw[data-hit]:not([data-hit="oo"]) .voo { display: none; }
+.cseg button { font-size: 11px; padding: 1px 6px; }
 .rt .bys, .rt .byc { display: flex; flex-direction: column; align-items: flex-end; }
 .bw[data-sort="sim"] .byc, .bw[data-sort="score"] .bys { display: none; }
 .ph { flex-wrap: wrap; row-gap: 4px; }
 .ctl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; margin-left: auto; }
 .seg button { white-space: nowrap; }
-.pane.ench-on .vseg[data-ctl="hit"] { opacity: .4; pointer-events: none; }
+.pane.ench-on .vseg[data-ctl="hit"], .pane.ench-on .vseg[data-ctl="exp"] { opacity: .4; pointer-events: none; }
 .panes .br { grid-template-columns: 24px 28px minmax(0, 1fr) 84px; }
 .panes .br.er { grid-template-columns: 28px minmax(0, 1fr) 72px; }
 .sc { white-space: nowrap; }
@@ -380,7 +384,12 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 <div id="tt" hidden></div>
 <script>
 (function () {
-  var TIPS = {}, RANKS = {}, hitView = 'under', sortKey = 'sim';
+  var TIPS = {}, RANKS = {}, sortKey = 'sim';
+  // The cap view: "under" or "over" with only a hit cap, or hit's side and expertise's ("uo"). The BiS
+  // window's data-hit starts as its short name ("u" or "uu").
+  var bw0 = document.querySelector('#bis .bw'), h0 = (bw0 && bw0.dataset.hit) || 'u';
+  var sides = h0.length === 2 ? { hit: h0[0], exp: h0[1] } : { hit: h0 === 'o' ? 'over' : 'under', exp: '' };
+  var hitView = sides.hit + sides.exp;
   fetch('tips.json').then(function (r) { return r.json(); }).then(function (j) { TIPS = j.tips; RANKS = j.ranks; }).catch(function () {});
   var tt = document.getElementById('tt');
   var touch = window.matchMedia('(hover: none)');
@@ -477,15 +486,16 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
       box.classList.toggle('ench-on', b.dataset.view === 'ench');
     });
   });
-  // BiS tab: the ranking for hit (under or over the cap) and the sort (Sim or Score), one choice
-  // for every slot. Rows carry both views' ranks (data-ru, data-ro) and scores (data-su, data-so).
+  // BiS tab: the ranking for hit (under or over the cap), for expertise when it has a cap, and the sort
+  // (Sim or Score), one choice for every slot. Rows carry every view's ranks (data-ru, data-ro, or
+  // data-ruu to data-roo with expertise) and scores (data-su, data-so...).
   // Compared with the user's gear (My gear), Score sorts by the gain over what is worn in the hit view
   // (data-gu, data-go), as BayovCore does, with the worn item and rows without a gain after the rest.
   // The Enchants views sort the same way: the sim's enchant ranking, or the enchant's score (BayovCore's
   // Enchants pane follows the BiS tab's Sim and Score switch too).
   var bw = document.querySelector('#bis .bw');
   function reorder() {
-    var v = hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
+    var v = hitView.length === 2 ? hitView : hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
     document.querySelectorAll('.pane .blist').forEach(function (l) {
       var ench = l.dataset.view === 'ench';
       var rows = Array.prototype.slice.call(l.querySelectorAll('.br'));
@@ -509,7 +519,10 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var ctl = seg.dataset.ctl;
-      if (ctl === 'hit') { hitView = b.dataset.v; if (bw) bw.dataset.hit = hitView; } else { sortKey = b.dataset.v; if (bw) bw.dataset.sort = sortKey; }
+      if (ctl === 'hit' || ctl === 'exp') {
+        sides[ctl] = b.dataset.v; hitView = sides.hit + sides.exp;
+        if (bw) bw.dataset.hit = hitView.length === 2 ? hitView : hitView[0];
+      } else { sortKey = b.dataset.v; if (bw) bw.dataset.sort = sortKey; }
       document.querySelectorAll('.pane .vseg[data-ctl="' + ctl + '"] button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); });
       reorder(); hide();
     });

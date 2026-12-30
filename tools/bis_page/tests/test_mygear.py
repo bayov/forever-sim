@@ -191,6 +191,16 @@ class ExpertiseGainTest(unittest.TestCase):
         self.assertAlmostEqual(g['sim']['under'], 5.0 + 12.5 * 0.5)
         self.assertAlmostEqual(g['sim']['over'], 5.0 - 12.5 * 0.5)
 
+    def test_each_cap_has_its_own_side(self):
+        # Four views, hit's side then expertise's. Item 1 (1% expertise) replaces item 3 (1% hit).
+        g = self.gear(3)
+        g.views = score.CAP_VIEWS
+        e = g.entry('neck', {'id': 1})
+        self.assertAlmostEqual(e['gain']['uu'], (150 - 175) / 50)
+        self.assertAlmostEqual(e['gain']['uo'], (100 - 175) / 50)
+        self.assertAlmostEqual(e['gain']['ou'], (150 - 115) / 50)
+        self.assertAlmostEqual(e['gain']['oo'], (100 - 115) / 50)
+
 
 class GameGearTest(unittest.TestCase):
     def test_bags_win_over_the_bank(self):

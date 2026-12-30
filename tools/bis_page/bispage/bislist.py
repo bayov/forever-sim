@@ -184,13 +184,19 @@ def dps_text(dl, unit='DPS'):
     return f'\u2212{dl:.1f} {unit}'
 
 
+def vcode(view):
+    """A view's short name in the page's classes and data attributes: "u" for "under", "uo" as is."""
+    return view[0] if view in ('under', 'over') else view
+
+
 def per_view(views, f, same=False):
-    """One value per hit view, in .vu / .vo spans the hit toggle shows one at a time. With one view, or
-    when every view gives the same text (same=True), it is the bare value."""
+    """One value per cap view, in .vu / .vo spans (.vuo and so on with an expertise cap) the toggles show
+    one at a time. With one view, or when every view gives the same text (same=True), it is the bare
+    value."""
     texts = [f(v) for v in views]
     if len(views) == 1 or (same and len(set(texts)) == 1):
         return texts[0]
-    return ''.join(f'<span class="v{v[0]}">{t}</span>' for v, t in zip(views, texts))
+    return ''.join(f'<span class="v{vcode(v)}">{t}</span>' for v, t in zip(views, texts))
 
 
 def sort_right(views, dls, sc, is_pick, unit='DPS'):

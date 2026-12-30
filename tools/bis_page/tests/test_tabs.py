@@ -216,27 +216,38 @@ class ExpertiseCapTest(unittest.TestCase):
             for v in ('under', 'over'):
                 self.assertAlmostEqual(score.caps_loss(5, {'Hit': d}, caps, v), score.view_loss(5, d, 7, 8, 10, v))
 
-    def test_labels_name_the_stat_the_item_changes(self):
+    def test_views_name_each_stats_side(self):
+        self.assertEqual([score.side(v, 'Hit') for v in score.CAP_VIEWS], ['under', 'under', 'over', 'over'])
+        self.assertEqual([score.side(v, 'Expertise') for v in score.CAP_VIEWS], ['under', 'over', 'under', 'over'])
+        self.assertEqual(score.side('over', 'Expertise'), 'over')
+        self.assertEqual(score.flip('uu', 'Expertise'), 'uo')
+        self.assertEqual(score.flip('uo', 'Hit'), 'oo')
+        self.assertEqual(score.flip('under', 'Hit'), 'over')
+
+    def test_labels_name_the_stats_side_in_the_view(self):
         caps = {'Hit': 8.0, 'Expertise': 4.6}
-        self.assertEqual(score.side_label(caps, 'over', {'Hit'}), 'Hit 8%+')
-        self.assertEqual(score.side_label(caps, 'under', {'Hit'}), 'Hit < 8%')
-        self.assertEqual(score.side_label(caps, 'over', {'Expertise'}), 'Exp 4.6%+')
-        self.assertEqual(score.side_label(caps, 'under', {'Expertise'}), 'Exp < 4.6%')
-        self.assertEqual(score.side_label(caps, 'over', {'Hit', 'Expertise'}), 'Over caps')
-        self.assertEqual(score.side_label(caps, 'under', set()), 'Under caps')
+        self.assertEqual(score.side_label(caps, 'Hit', 'ou'), 'Hit 8%+')
+        self.assertEqual(score.side_label(caps, 'Hit', 'uo'), 'Hit <8%')
+        self.assertEqual(score.side_label(caps, 'Expertise', 'uo'), 'Exp 4.6%+')
+        self.assertEqual(score.side_label(caps, 'Expertise', 'ou'), 'Exp <4.6%')
         # a run with only the hit cap names hit, as before
-        self.assertEqual(score.side_label({'Hit': 8.0}, 'over', set()), 'Hit 8%+')
-        self.assertEqual(score.cap_label('Exp', 5.75, 'under'), 'Exp < 5.75%')
+        self.assertEqual(score.side_label({'Hit': 8.0}, 'Hit', 'over'), 'Hit 8%+')
+        self.assertEqual(score.cap_label('Exp', 5.75, 'under'), 'Exp <5.75%')
 
     def test_score_views_count_expertise_like_hit(self):
         sc = self.scorer(EXP_RUN)
+        self.assertEqual(sc.views_list, score.CAP_VIEWS)
         s = sc.score({'id': 3}, 'neck')
-        self.assertAlmostEqual(s['under'], 20 + 72 + 49)
-        self.assertAlmostEqual(s['over'], 20)
+        self.assertAlmostEqual(s['uu'], 20 + 72 + 49)
+        self.assertAlmostEqual(s['uo'], 20 + 72)
+        self.assertAlmostEqual(s['ou'], 20 + 49)
+        self.assertAlmostEqual(s['oo'], 20)
+        self.assertAlmostEqual(s['under'], s['uu'])
+        self.assertAlmostEqual(s['over'], s['oo'])
         self.assertEqual((s['hit'], s['exp']), (1, 1))
-        self.assertEqual(sc.label('under'), 'Under caps')
-        self.assertEqual(sc.both_label('over'), 'Hit 8%+ · Exp 4.6%+')
-        self.assertEqual(sc.side_label('over', sc.score({'id': 1}, 'neck')), 'Exp 4.6%+')
+        self.assertEqual(sc.label('Expertise', 'under'), 'Exp <4.6%')
+        self.assertEqual(sc.label('Hit', 'over'), 'Hit 8%+')
+        self.assertEqual(sc.side_label('Expertise', 'uo'), 'Exp 4.6%+')
         # the set's expertise is the picks': 1% on the neck and 2% on the head
         self.assertAlmostEqual(sc.E, 3.0)
 
@@ -248,8 +259,9 @@ class ExpertiseCapTest(unittest.TestCase):
         self.assertAlmostEqual(s['under'], 20 + 49 + 72)
         self.assertAlmostEqual(s['over'], 20 + 49)
         self.assertEqual(s['exp'], 0)
-        self.assertEqual(sc.label('over'), 'Hit 8%+')
-        self.assertEqual(sc.side_label('over', s), 'Hit 8%+')
+        self.assertEqual(sc.views_list, score.VIEWS)
+        self.assertEqual(sc.label('Hit', 'over'), 'Hit 8%+')
+        self.assertEqual(sc.side_label('Hit', 'over'), 'Hit 8%+')
         neck = [{'id': 1, 'loss': 0, 'bis': True}, {'id': 2, 'loss': 3.0}, {'id': 3, 'loss': 5.0}]
         vw = sc.views('neck', neck, neck[:1])
         # only hit moves the losses: k = 72 * 0.25 = 18, 0.2 of the 1% lands under the 8% cap
@@ -263,12 +275,15 @@ class ExpertiseCapTest(unittest.TestCase):
         vw = sc.views('neck', neck, neck[:1])
         kh, ke = 72 * 0.25, 49 * 0.25
         # set at 7.8% hit and 3% expertise (cap 4.6). Item 2 swaps 1% expertise for 1% hit, item 4
-        # loses the pick's 1% expertise, all of it under the cap.
+        # loses the pick's 1% expertise, all of it under the cap. Each stat moves by its own side.
         over = [0, 3.0 + kh * 0.2 - ke * 1, 5.0 + kh * 0.2, 1.0 - ke * 1]
         under = [0, 3.0 - kh * 0.8, 5.0 - kh * 0.8, 1.0]
-        self.assertEqual([round(x, 6) for x in vw['over']['loss']], [round(x, 6) for x in over])
-        self.assertEqual([round(x, 6) for x in vw['under']['loss']], [round(x, 6) for x in under])
-        self.assertEqual(vw['over']['rank'], [3, 2, 4, 1])
+        hit_over = [0, 3.0 + kh * 0.2, 5.0 + kh * 0.2, 1.0]
+        exp_over = [0, 3.0 - kh * 0.8 - ke * 1, 5.0 - kh * 0.8, 1.0 - ke * 1]
+        for v, want in (('oo', over), ('uu', under), ('ou', hit_over), ('uo', exp_over)):
+            self.assertEqual([round(x, 6) for x in vw[v]['loss']], [round(x, 6) for x in want], v)
+        self.assertEqual(vw['oo']['rank'], [3, 2, 4, 1])
+        self.assertEqual(vw['ou']['rank'], [1, 3, 4, 2])
 
     def test_enchant_score_counts_expertise_under_the_cap(self):
         sc = self.scorer(EXP_RUN)
