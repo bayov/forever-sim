@@ -6,7 +6,7 @@
   "isDefault": false,
   "pr": 98,
   "race": "Gnome",
-  "talents": "050205203100311531-5550000000001-003",
+  "talents": "050205203100311531-525000012001-003",
   "treeNames": [
     "Arcane",
     "Fire",
@@ -25,7 +25,7 @@
     "ok": true,
     "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, Phase 1 set with Tier 1 chest, gloves and legs (level60_phase1), Phase 1 rotation knobs"
   },
-  "summary": "Arcane Power build that keeps 4 Arcane Blast stacks up, for 48% of Intellect as spell damage, and casts Arcane Wrath on cooldown with Accelerant. Fireball is the filler (with Ignite), with extra Arcane Blasts on Clearcasting and while there is mana to spare. It wears the Arcane gear with Gloves - Arcane Power.",
+  "summary": "Arcane Power build that keeps 4 Arcane Blast stacks up, for 48% of Intellect as spell damage, and casts Arcane Wrath on cooldown. Like the top players in Forever's Warcraft Logs it takes Pyroblast, Improved Fire Blast and Heating Up in Fire: Fire Blast on cooldown, and a 1.5s Pyroblast on 3 Heating Up stacks. Fireball is the filler (with Ignite), with extra Arcane Blasts on Clearcasting and while there is mana to spare. It wears the Arcane gear with Gloves - Arcane Power.",
   "keyTalents": [
     "Arcane Blast",
     "Arcane Wrath",
@@ -34,7 +34,9 @@
     "Arcane Instability",
     "Arcane Power",
     "Presence of Mind",
-    "Accelerant",
+    "Pyroblast",
+    "Heating Up",
+    "Improved Fire Blast",
     "Incineration",
     "Arcane Meditation",
     "Ignite"
@@ -44,13 +46,15 @@
     "Presence of Mind for an instant Arcane Wrath whenever both are ready",
     "Arcane Power and Presence of Mind with the on-use trinket, unless the trinket won't be back in time. Other cooldowns on a free GCD. No mana gems.",
     "Fire Blast when a Fireball would not land before the end (its cast plus 0.85s, the flight from 20 yd). No Arcane Explosion: it reaches 10 yd and Arcane stands at Fire Blast's 20",
+    "Pyroblast on 3 Heating Up stacks (a 1.5s cast)",
+    "Fire Blast on cooldown above 10% mana: each adds a Heating Up stack, two on a crit",
     "Arcane Missiles on a Missile Barrage proc, ahead of the Arcane Blasts",
-    "Arcane Blast to 4 stacks. Each stack gives 12% of Intellect as spell damage, for 18s from the first.",
+    "Arcane Blast to 4 stacks, new stacks only with over 6s left on the buff. Each stack gives 12% of Intellect as spell damage, for 18s from the first.",
     "Arcane Blast on Clearcasting: the free cast goes where four stacks make the cost five times the base",
-    "Arcane Wrath on cooldown (3s cast with Accelerant)",
-    "Arcane Blast ahead of the filler while the mana is more than 75 a second of the fight left: mana the fight couldn't otherwise spend",
+    "Arcane Wrath on cooldown (3.3s cast with Accelerant 2)",
+    "Arcane Blast ahead of the filler while the mana is more than 25 a second of the fight left: mana the fight couldn't otherwise spend",
     "Fireball as filler",
-    "No Evocation",
+    "Evocation below 30% mana with more than 60s of the fight left",
     "Wand when nothing else can be cast (out of mana)"
   ],
   "consumes": [
@@ -74,5 +78,5 @@
     "Assumed: how Arcane Mind adds crit.",
     "No Ahn'Qiraj book ranks, so Fireball stops at rank XI, Frostbolt at X and Arcane Missiles at VII. The books would add 50 DPS to Frost, 30 to Arcane, 17 to Fire and 0 to Frostfire."
   ],
-  "notes": "Request written by mksettings -spec mage_arcane unchanged (shared level 60 raid with Mana Spring Totem and Blessing of Wisdom in place of Might; Mage Armor; Engineering/Tailoring). It carries the spec's staff imbue scroll (Scroll of Imbue Precision) as a mage option, as the preset does. Gnome since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Human. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Distance 20 yd since 2026-11-02 (standards 33, orchestration/caster_distance.md: Fire Blast, which its finisher casts; the finisher dropped Arcane Explosion, 10 yd), 25 before. 2026-11-04 (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/mage.md): the hit-1 step (level60_phase1_synthetic_arcane_hit-1, 17% to the 16% cap) and Flame Throwing 1 moved to Master of Elements 1 (050205203100311531-5550000000001-003); 993.5 / 969.9 / 952.1 at 120 / 180 / 300 s (+7.4 / +7.6 / +7.6), not yet re-verified here. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_mage_arcane), was level60_phase1_synthetic_arcane_hit-1 (962.3 at 180s). 2026-11-25 (Phase 0 re-rank on the new sim): the staff enchant is Enchant Weapon - Revelation (1248805), 4.1 over Spellblasting on the list after the procs batch, 830.65 to 834.05 at 180s. 2026-12-06 (gear re-rank on the scored shortlist, orchestration/round_notes_2026-11-11/gear_rerank_mage_1206.md): Ironbark Staff for Staff of Sorrow, Nacreous Shell Necklace for Lady Maye's Pendant, head enchant Lesser Arcanum of Voracity for Arcanum of Focus, 831.0 to 850.66 at 180s."
+  "notes": "Request written by mksettings -spec mage_arcane unchanged (shared level 60 raid with Mana Spring Totem and Blessing of Wisdom in place of Might; Mage Armor; Engineering/Tailoring). It carries the spec's staff imbue scroll (Scroll of Imbue Precision) as a mage option, as the preset does. Gnome since the 2026-10-27 race re-pick (the race sweep with each race's own rotation and gear, standards 29), was Human. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull and one DPS warrior casts it on its first GCD. Distance 20 yd since 2026-11-02 (standards 33, orchestration/caster_distance.md: Fire Blast, which its finisher casts; the finisher dropped Arcane Explosion, 10 yd), 25 before. 2026-11-04 (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/mage.md): the hit-1 step (level60_phase1_synthetic_arcane_hit-1, 17% to the 16% cap) and Flame Throwing 1 moved to Master of Elements 1 (050205203100311531-5550000000001-003); 993.5 / 969.9 / 952.1 at 120 / 180 / 300 s (+7.4 / +7.6 / +7.6), not yet re-verified here. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_mage_arcane), was level60_phase1_synthetic_arcane_hit-1 (962.3 at 180s). 2026-11-25 (Phase 0 re-rank on the new sim): the staff enchant is Enchant Weapon - Revelation (1248805), 4.1 over Spellblasting on the list after the procs batch, 830.65 to 834.05 at 180s. 2026-12-06 (gear re-rank on the scored shortlist, orchestration/round_notes_2026-11-11/gear_rerank_mage_1206.md): Ironbark Staff for Staff of Sorrow, Nacreous Shell Necklace for Lady Maye's Pendant, head enchant Lesser Arcanum of Voracity for Arcanum of Focus, 831.0 to 850.66 at 180s. 2026-12-30 (the top Warcraft Logs parses' build): Accelerant 3 and Master of Elements moved to Pyroblast, Improved Fire Blast 2 and Heating Up (050205203100311531-525000012001-003), with Fire Blast on cooldown and Pyroblast on 3 Heating Up stacks: 963.9 to 1045.9 at 170s, 1082.5 to 1165.1 at 75s (20,000 iterations, seed 1)."
 }

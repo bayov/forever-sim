@@ -176,8 +176,13 @@ export const APLLevel60Fire = PresetUtils.makePresetAPLRotation('Fire', Level60F
 // Since the exploratory search of 2026-11-03 Arcane Blast also goes on Clearcasting (the free cast goes
 // where four stacks make the cost five times the base), and Fireball is the filler in place of
 // Frostbolt, with the finisher's pad Fireball's flight from 20 yd (0.85 sec).
+// As the top players play it (2026-12-30, Forever's Warcraft Logs, with the Pyroblast talents): Fire
+// Blast on cooldown above 10% mana and Pyroblast at 3 Heating Up stacks (a 1.5 sec cast), both ahead
+// of the Arcane Blasts, about 8 Fire Blasts and 3 Pyroblasts a minute as in the logs. The knob search
+// at 170 sec then put Arcane Blast ahead of the filler at 25 mana a second left (75 before), stacks
+// only with over 6 sec left on the buff, and Evocation below 30% mana (tools/rotopt/mage_presets.sh).
 export const APLLevel60Arcane = PresetUtils.makePresetAPLRotation('Arcane', Level60ArcaneAPL, {
-	tooltip: 'Four Arcane Blast stacks for spell damage, Arcane Wrath on cooldown, Arcane Missiles on Missile Barrage, Fireball.',
+	tooltip: 'Four Arcane Blast stacks for spell damage, Fire Blast on cooldown, Pyroblast on 3 Heating Up stacks, Arcane Wrath on cooldown, Arcane Missiles on Missile Barrage, Fireball.',
 	group: 'Synthetic',
 });
 
@@ -329,8 +334,14 @@ export const TalentsLevel60Fire = PresetUtils.makePresetTalents('Fire', SavedTal
 // Arcane set's hit-1 step (the Gnome was 1% over the cap), the search moved Flame Throwing 1 to Master
 // of Elements 1 (050205203100311531-5550000000001-003, +0.3 / +0.6 / +0.8 on the step, small). 993.5 /
 // 969.9 / 952.1 as a Gnome (20,000 iterations, seed 1), +7.4 / +7.6 / +7.6, nearly all from the step.
-export const TalentsLevel60Arcane = PresetUtils.makePresetTalents('Arcane', SavedTalents.create({ talentsString: '050205203100311531-5550000000001-003' }), {
-	tooltip: 'Arcane to Arcane Power: four Arcane Blast stacks for spell damage, Arcane Wrath with Accelerant, Missile Barrage, Fireball with Ignite.',
+// As the top players play it (2026-12-30): the nine best Arcane parses on Forever's Warcraft Logs
+// (Ancient of Decay, Hyjal) all take 050205203100311531-525000012001-003, the same Arcane and Frost
+// with Pyroblast, Improved Fire Blast 2 and Heating Up in Fire for 3 Accelerant points and Master of
+// Elements. Fire Blast on cooldown and Pyroblast at 3 Heating Up stacks, as in the logs: 1045.9 /
+// 1165.1 at 170 / 75 sec as a Gnome (20,000 iterations, the report request), +82 / +83. Accelerant 5
+// for Incineration 3 is 3 / 10 behind, Master of Elements for an Arcane Subtlety point 9 / 15.
+export const TalentsLevel60Arcane = PresetUtils.makePresetTalents('Arcane', SavedTalents.create({ talentsString: '050205203100311531-525000012001-003' }), {
+	tooltip: 'Arcane to Arcane Power: four Arcane Blast stacks for spell damage, Arcane Wrath, Missile Barrage, and Pyroblast on Heating Up with Improved Fire Blast.',
 	group: 'Synthetic',
 });
 

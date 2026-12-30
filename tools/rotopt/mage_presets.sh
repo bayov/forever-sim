@@ -46,7 +46,18 @@ gen() {
 # +7.6 / +7.6 (orchestration/round_70753/hit_trade/mage.md).
 # Phase 1 gear (2026-12-10): Evocation below 10% mana once 60 sec of the fight are gone, where it had none.
 # +0.0 / +0.0 / +21.1 at 120 / 180 / 300 sec (20,000 iterations). At 30 sec it was -1.3 at 180 sec.
-gen mage_arcane level60_arcane "blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=10,evocationMinTime=60,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1"
+# As the top players play it (2026-12-30, Forever's Warcraft Logs of the nine best Arcane parses on
+# Ancient of Decay, all 32/16/3 with Pyroblast, Improved Fire Blast 2 and Heating Up in Fire): Fire
+# Blast on cooldown (8 a minute in the logs and here) and Pyroblast at 3 Heating Up stacks, a 1.5
+# sec cast (3 a minute in the logs and here; every logged Pyroblast took 1.33 to 1.54 sec). With
+# talents 050205203100311531-525000012001-003 it is 1039.9 / 1164.6 at 170 / 75 sec (old build and
+# rotation 963.9 / 1082.5); the knob search at 170 sec then took Arcane Blast ahead of the filler at
+# 25 mana a second left, not 75, stacks only with over 6 sec left on the buff and Evocation below
+# 30% mana: 1045.9 / 1165.1 / 1196.7 / 1084.0 at 170 / 75 / 60 / 120 sec (20,000 iterations, the
+# report request), +82 / +83 / +76 / +85. On the first knobs (5,000 iterations) Accelerant 5 for
+# Incineration 3 is 3 / 10 behind at 170 / 75 sec, Master of Elements for an Arcane Subtlety point
+# 9 / 15, and Pyroblast at 2 stacks 48 / 71.
+gen mage_arcane level60_arcane "blastFiller=25,blastClearcast=1,blastBuff=4,blastRefresh=6,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=30,evocationMinTime=60,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1,pyroStacks=3,fireBlastMana=10"
 # Scorch to 5 Fire Vulnerability stacks and again with under 9 sec left on them (5 sec until the
 # 2026-11-03 knob search, round 70753: +1.4 / +0.6 / +1.5 at 120 / 180 / 300 sec on two seed sets),
 # Pyroblast at 3 Heating Up

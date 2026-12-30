@@ -40,6 +40,12 @@ func (mageArcane) Knobs() []Knob {
 		Knob{Name: "powerWithTrinket", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Presence of Mind on Arcane Wrath, the longest cast.
 		Knob{Name: "pomWrath", Default: 0, Min: 0, Max: 1, Step: 1},
+		// Pyroblast at this many Heating Up stacks (3 is a 1.5 sec cast), 0 never, for builds
+		// with Fire's Pyroblast and Heating Up.
+		Knob{Name: "pyroStacks", Default: 0, Min: 0, Max: 3, Step: 1},
+		// Fire Blast on cooldown above this much mana, 0 never. Every Fire Blast adds a Heating Up
+		// stack (two on a crit), so three make a 1.5 sec Pyroblast.
+		Knob{Name: "fireBlastMana", Default: 0, Min: 0, Max: 80, Step: 10},
 	)
 }
 
@@ -64,6 +70,13 @@ func (mageArcane) Build(k Knobs) *proto.APLRotation {
 	// Fire Blast's 20 (standards 33). The sim doesn't hold it to its radius, so it would land
 	// from any distance.
 	items = append(items, finisherLines(k, filler, s.fireBlast)...)
+	if p := k["pyroStacks"]; p >= 1 {
+		items = append(items, cast(s.pyroblast, and(known(heatingUp, ge(auraNumStacks(heatingUp), num(p))), gt(remainingTime(), add(spellCastTime(s.pyroblast), seconds(0.5)))),
+			"Pyroblast once Heating Up has cut its cast enough. Without the talents ignore the warning on this line."))
+	}
+	if k["fireBlastMana"] > 0 {
+		items = append(items, cast(s.fireBlast, ge(currentManaPercent(), num(k["fireBlastMana"]/100)), "Fire Blast on cooldown: each one adds a Heating Up stack for Pyroblast."))
+	}
 	barrage := []*proto.APLListItem{}
 	if k["missileBarrage"] == 1 {
 		barrage = append(barrage, cast(s.arcaneMissiles, known(missileBarrage, auraIsActive(missileBarrage)), "Arcane Missiles on a Missile Barrage proc, free and twice as fast."))

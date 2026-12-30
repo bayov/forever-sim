@@ -306,9 +306,14 @@ export const TalentsLevel60Destruction = PresetUtils.makePresetTalents('Destruct
 // when Corruption or Bane of Agony drops. 994.1 to 1043.4 on the report request at 180 sec (20,000 iterations; 1046.7
 // with no channel delay after a cut, the same day), was 05500023035001351-0050003201-034. The tree is legal (16 points
 // before the Nightfall row, 23 before Siphon Life's).
+// Improved Shadow Bolt 5 since 2026-12-30 (Forever's Warcraft Logs: the top three Affliction parses on Ancient of Decay,
+// reports KNhXLmHdwpYtqyZF, N1V7nFLgHqv9wZ68 and A3FznWQ1JdYTvVcL, take Improved Shadow Bolt 5 and no Bane, as wowsims/forever's
+// aff_wrack build): Bane 4 to 2 for Improved Shadow Bolt 3 to 5. 1041.9 to 1050.2 at 170 sec and 1057.4 to 1065.3 at 75 sec
+// on the report request (20,000 iterations), was 05500021035201351-0050003201-034. Their full tree (Improved Life Tap 2
+// and Amplify Curse 1 for Fel Concentration 1 and Bane 2, 25500020135201351-0050203001-05) gives 1049.1 at 170 sec.
 export const TalentsLevel60Affliction = PresetUtils.makePresetTalents(
 	'Affliction',
-	SavedTalents.create({ talentsString: '05500021035201351-0050003201-034' }),
+	SavedTalents.create({ talentsString: '05500021035201351-0050003201-052' }),
 	{
 		group: 'Synthetic',
 		tooltip: 'Deep Affliction with Wrack, Siphon Life and Nightfall, the Imp sacrificed for 15% Shadow damage.',
