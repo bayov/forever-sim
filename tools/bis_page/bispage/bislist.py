@@ -106,6 +106,11 @@ def set0_mismatches(lst, sets):
 
 
 # ---------------------------------------------------------------- text
+def note_fixes(ctx):
+    """The spec's note fixes, then the latest auction prices for the items it names (ctx.ah_fixes)."""
+    return list((ctx.spec.get('bis') or {}).get('note_fixes') or []) + list(ctx.ah_fixes)
+
+
 def fix_note(s, fixes):
     """A list note with the spec's note fixes applied (config bis.note_fixes: [regex, replacement]).
     They fix notes the list carries over from Phase 0 or from before a hotfix."""
@@ -268,7 +273,7 @@ class Rows:
         self.dps = ctx.list['dps']
         self.sets = ctx.sets
         self.best_set = best_sets(self.sets)
-        self.fixes = self.cfg.get('note_fixes') or []
+        self.fixes = note_fixes(ctx)
         self.set_words = self.cfg.get('set_words') or []
         self.rank_label = f'{ctx.spec["spec_label"]} {ctx.list.get("level", 60)} · {ctx.list["name"]}'
         self.unit = (ctx.spec.get('loss') or {}).get('unit', 'DPS')

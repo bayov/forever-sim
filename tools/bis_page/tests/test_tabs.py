@@ -7,7 +7,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from bispage import bislist, score  # noqa: E402
+from bispage import ahprice, bislist, score  # noqa: E402
 from bispage.tabs import consumables, talents  # noqa: E402
 
 
@@ -28,6 +28,43 @@ class BisListTest(unittest.TestCase):
         self.assertEqual(bislist.rank_text(3, 0, True, 1000), 'BiS')
         self.assertEqual(bislist.rank_text(3, 10, False, 1000), '#3 · 1.0% behind')
         self.assertEqual(bislist.rank_text(3, -5, False, 1000), '#3 · 0.5% over BiS')
+
+
+class AhPriceTest(unittest.TestCase):
+    def test_the_real_lowest_is_the_price(self):
+        self.assertEqual(ahprice.price('1000,50000,900,40000,3,1000;2500,,50000,3'), (50000, 1000))
+
+    def test_a_later_higher_raw_lowest_wins(self):
+        # as for Pristine Black Diamond: the real lowest is old, the raw lowest a month newer and higher
+        self.assertEqual(ahprice.price('1794942479,140000,1798392850,149999,332,1798392850'), (149999, 1798392850))
+
+    def test_a_later_lower_raw_lowest_may_be_bait(self):
+        self.assertEqual(ahprice.price('1000,50000,1100,10000,3,1100'), (50000, 1000))
+        self.assertEqual(ahprice.price('1000,50000,100000,10000,3,1100'), (10000, 100000))
+
+    def test_no_price(self):
+        self.assertIsNone(ahprice.price(',,1000,,9,1000;2509,,28399,263'))
+
+    def test_newest_over_files_and_note_fix(self):
+        import re
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for n, row in enumerate(('1000,92098,1000,92098,4,1000', '2000,140000,2000,140000,3,2000')):
+                p = os.path.join(d, f'{n}.lua')
+                open(p, 'w').write('BayovAuctionDataDB = {\n["items"] = {\n["18335"] = "%s",\n["7"] = "1,1,1,1,1,1",\n}}\n' % row)
+                paths.append(p)
+            g, day = ahprice.latest(18335, paths)
+            self.assertEqual(g, 14.0)
+            self.assertRegex(day, r'^1970-01-01$|^\d{4}-\d\d-\d\d$')
+            self.assertIsNone(ahprice.latest(99, paths))
+        self.assertEqual(ahprice.fmt_g(14.0), '14')
+        self.assertEqual(ahprice.fmt_g(5.1), '5.1')
+        fixes = ahprice.price_fixes({'Black Diamond': 7}, None, log=lambda *_: None)
+        self.assertEqual(fixes, [])  # no scan, no fix
+        pat, rep = '(' + re.escape('Black Diamond') + r' \(?)~\d+(?:\.\d+)?g', r'\g<1>~15g'
+        self.assertEqual(bislist.fix_note('Buy Black Diamond ~75g on AH', [[pat, rep]]), 'Buy Black Diamond ~15g on AH')
+        self.assertEqual(bislist.fix_note('Black Diamond (~75g on AH)', [[pat, rep]]), 'Black Diamond (~15g on AH)')
 
 
 class SortRightTest(unittest.TestCase):

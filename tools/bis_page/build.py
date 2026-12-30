@@ -14,7 +14,7 @@ import time
 TOOL = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOL)
 
-from bispage import core, gamegear, page  # noqa: E402
+from bispage import ahprice, core, gamegear, page  # noqa: E402
 
 
 def main():
@@ -44,6 +44,8 @@ def main():
         refresh = [f[:-3] for f in os.listdir(os.path.join(TOOL, 'bispage', 'steps')) if f.endswith('.py') and f != '__init__.py']
     t0 = time.time()
     ctx = core.Ctx(spec, a.cache, wow=a.wow, offline=a.offline, refresh=refresh, reuse=a.reuse, jobs=a.jobs)
+    ctx.ah_fixes = ahprice.price_fixes((spec.get('bis') or {}).get('note_prices'), a.gear_from_game or gamegear.DEFAULT_GAME,
+                                       log=ctx.log)
     if a.gear_from_game:
         gamegear.apply(ctx, gamegear.load(ctx, a.gear_from_game))
     tabs = page.build_tabs(ctx, only=set(a.tabs.split(',')) if a.tabs else None)
