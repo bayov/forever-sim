@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from bispage import gamegear, mygear, score  # noqa: E402
+from bispage import bislist, gamegear, mygear, score  # noqa: E402
 from bispage.tabs import bis  # noqa: E402
 
 RUN = {'cap': 8.0, 'below': 75.0, 'above': 15.0, 'flat': 75.0}
@@ -146,6 +146,50 @@ class RowTest(unittest.TestCase):
 
     def test_gear_day(self):
         self.assertEqual(bis.gear_day('2026-12-11 19:12:37'), 'Dec 11')
+
+
+class ExpertiseGainTest(unittest.TestCase):
+    """Expertise follows the cap toggle like hit when the weights run has an expertise cap (2026-12-30)."""
+
+    class SC:
+        hit_views = True
+        caps = {'Hit': {'below': 75.0, 'above': 15.0, 'cap': 8.0, 'k': 15.0, 'set': 8.0, 'flat': 75.0},
+                'Expertise': {'below': 50.0, 'above': 0.0, 'cap': 4.6, 'k': 12.5, 'set': 4.1, 'flat': 50.0}}
+        # 100 base points, plus a hit and an expertise value by item id
+        ITEMS = {1: (100, 0, 1), 2: (100, 0, 0), 3: (100, 1, 0)}
+
+        def score(self, x, slot):
+            b, h, e = self.ITEMS[x['id']]
+            return {'under': b + h * 75 + e * 50, 'over': b + h * 15, 'hit': h, 'exp': e, 'fx': None}
+
+    def gear(self, worn_id, sim=None):
+        g = mygear.MyGear.__new__(mygear.MyGear)
+        g.SC = self.SC()
+        g.caps, g.per, g.views = g.SC.caps, 50.0, ('under', 'over')
+        g.run = {'cap': 8.0, 'below': 75.0, 'above': 15.0, 'flat': 75.0}
+        g.worn = [{} for _ in bislist.EQUIP_SLOTS]
+        g.worn[1] = {'id': worn_id}
+        g.have, g.cur_caps = {}, {'Hit': 8.0, 'Expertise': 4.1}
+        g.sim = sim or {}
+        return g
+
+    def test_score_gain_counts_expertise_on_the_views_side(self):
+        g = self.gear(2).entry('neck', {'id': 1})
+        self.assertAlmostEqual(g['gain']['under'], 50 / 50)
+        self.assertAlmostEqual(g['gain']['over'], 0)
+        self.assertAlmostEqual(g['score']['under'], 150)
+
+    def test_hit_for_expertise_in_both_views(self):
+        g = self.gear(3).entry('neck', {'id': 1})
+        self.assertAlmostEqual(g['gain']['under'], (150 - 175) / 50)
+        self.assertAlmostEqual(g['gain']['over'], (100 - 115) / 50)
+
+    def test_sim_gain_moves_by_the_expertise_too(self):
+        # The sim ran at 4.1% expertise. The swap adds 1%, 0.5 of it under the 4.6% cap. Under the caps
+        # the other 0.5 is worth 12.5 more a percent, over them the 0.5 under the cap is worth 12.5 less.
+        g = self.gear(2, sim={('neck', 1): (5.0, 1)}).entry('neck', {'id': 1})
+        self.assertAlmostEqual(g['sim']['under'], 5.0 + 12.5 * 0.5)
+        self.assertAlmostEqual(g['sim']['over'], 5.0 - 12.5 * 0.5)
 
 
 class GameGearTest(unittest.TestCase):

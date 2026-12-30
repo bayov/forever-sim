@@ -37,6 +37,10 @@ type Pet struct {
 	// buffs go on before Initialize.
 	IgnoresPlayerBuffs bool
 
+	// A guardian the raid buffs one by one before the pull, like Inferno's Infernal. It takes the
+	// single-target forms of the raid's buffs (applyPetBuffEffects). Set at construction.
+	TakesSingleTargetBuffs bool
+
 	OnPetEnable  OnPetEnable
 	OnPetDisable OnPetDisable
 

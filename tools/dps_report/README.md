@@ -187,8 +187,8 @@ night (Recklessness off with `recklessness=4`, tools/rotopt/warrior_presets.sh).
 `run_build.py` only, listed in the Ranking while "Long cooldowns" is on with its cooldowns as the badge and what they add
 against its base (`longCdGain`), and its base's assumption factor. Its base can be an encounter preset
 (`warrior__arms_dragonkin-cd-recklessness`): it then keeps the `encounter` too, and is listed only while "Advantaged" is
-on as well. The raid composition search (sim/compsearch) leaves it out. A Warlock Infernal variant would be
-`warlock__<spec>-cd-inferno` with `longCd: ["Inferno"]`, once the sim models it.
+on as well. The raid composition search (sim/compsearch) leaves it out. The Warlock Infernal variants are
+`warlock__<spec>-cd-inferno` with `longCd: ["Inferno"]`, their base requests with `WarlockOptions.infernal` on.
 Each assumption in `assumptions_def.py` is written for a player who hasn't read our notes: a question-style `label`
 (8 words at most), a `short` line (20 words at most) the Ranking panel shows under it, setting labels that say what each
 choice means with a `rationale` of 15 words at most, and a `desc` of 2 to 4 sentences plus its `src` (written to the
