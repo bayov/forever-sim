@@ -400,7 +400,6 @@ class Tab:
     def html(self):
         cfg, doll = self.cfg, self.cfg['doll']
         panes = ''.join(self.pane(slot, lst) for slot, lst in self.lst['slots'].items() if lst)
-        sets_l = ''.join(f'<div>{esc(x)}</div>' for x in self.set_bonuses())
         sets_html = ''
         if self.ctx.sets:
             sets_html = ('<script type="application/json" id="bis-sets">' + self.set_data() + '</script>'
@@ -419,7 +418,7 @@ class Tab:
     <div class="bw-body">
       <div class="doll">
         <div class="dcol">{''.join(self.cell(s) for s in doll['left'])}</div>
-        <div class="dmid"><div class="sheet-h">Character sheet</div>{self.sheet()}<div class="sets-h">Sets</div><div class="sets-l">{sets_l}</div></div>
+        <div class="dmid"><div class="sheet-h">Character sheet</div>{self.sheet()}</div>
         <div class="dcol">{''.join(self.cell(s) for s in doll['right'])}</div>
         <div class="dweap">{''.join(self.cell(s) for s in doll['weapons'])}</div>
       </div>
@@ -429,11 +428,6 @@ class Tab:
   <p class="bw-foot">{self.foot()}</p>
   {sets_html}
 </section>'''
-
-    def set_bonuses(self):
-        """The doll's Sets list. The old bis_struct.py never filled it (setBonuses was always empty), so the
-        live page shows the heading alone. Kept empty until we decide what it should list."""
-        return []
 
 
 # ---------------------------------------------------------------- the user's gear
