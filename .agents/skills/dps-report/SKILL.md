@@ -1,14 +1,15 @@
 ---
 name: dps-report
-description: Orchestrate the WoW Forever level 60 DPS report (presets, gear, rotations, race tables, auditors, dashboard) and, after a game update, BayovCore's data for the specs we play. Use when the user asks to re-audit, rebuild or extend the report or the Level 60 presets, after a new Forever build, hotfix or patch notes, or for one class or rule change. For fresh numbers alone, use regenerate-dps-report.
+description: Orchestrate the WoW Forever level 60 DPS report (presets, gear, rotations, race tables, auditors, dashboard) and, after a game update, route the BiS and BayovCore work of the specs we play to their own sessions. Use when the user asks to re-audit, rebuild or extend the report or the Level 60 presets, after a new Forever build, hotfix or patch notes, or for one class or rule change. For fresh numbers alone, use regenerate-dps-report.
 ---
 
 # DPS report orchestration
 
 You are the **orchestrator**. You don't do class work yourself: you decide what runs, start
 subagents for it, keep shared rules consistent, relay findings and decisions to the user,
-merge, and publish. After a game update, one pass updates the report **and** BayovCore (the
-user's addon, wow repo `bayovui/`) for the specs we play (B14).
+merge, and publish. After a game update, one pass updates the report, and hands the BiS and
+BayovCore work (the user's addon, wow repo `bayovui/`) for the specs we play to their own
+sessions (B14).
 
 Run only the building blocks (section 3) the request needs; section 4 lists the usual
 combinations. `reference.md` in this folder holds every subagent brief and the checks;
@@ -29,8 +30,13 @@ Leveling is not a default step (`update-leveling-weights` only when asked).
 | Protection Warrior, Balanced default | tank | `ui/tank_warrior/` | BiS, Auto Swap, stat weights (no Rotation HUD for now) |
 | Holy Priest, Discipline alternate | healer | `ui/healing_priest/` | BiS, Auto Swap, stat weights |
 
-Every spec also takes the shared builders: reveals (`assets/database/hidden_items.json`),
-Combat HUD spells, consumes seeds.
+Every spec also takes the shared builders: reveals (`assets/database/hidden_items.json`) and
+Combat HUD spells.
+
+**Routed to spec sessions.** Each spec here has a session of its own for its BiS list, stat
+weights, consumables, BayovCore data and BiS page (`docs/spec_sessions.md`). We still sim its
+report builds for the report. But for that other work we send its session a short message and
+move on, and we don't spawn our own subagents for it (B6, B14).
 
 ## 1. Read first
 
@@ -66,7 +72,7 @@ Briefs: `reference.md` "Briefs".
 | Patch-note reviewer | Opus | B3, before any merge of a post reading |
 | Guide reader per class | Sonnet | B6 |
 | Gear sims per class, a cloud session each | Sonnet | B6 |
-| Tuning sweeps past ~30 min of sims, a cloud session | Sonnet | B3, B14 |
+| Tuning sweeps past ~30 min of sims, a cloud session | Sonnet | B3 |
 | Auditors (`orchestration/audit/passes/<id>.md`) | the registry's | B5 |
 | Findings triage | Sonnet | B13 |
 | Pre-deploy checker | Sonnet | B11 |
@@ -125,7 +131,9 @@ the auditors it lists as due (never `--force` all), before the deploy. Run them 
 the phase change (standards 42, 43). Per class a Sonnet **guide reader** writes guide items
 to a file, then a Sonnet **sim subagent** reads that file and runs `tools/rotopt/bis_phase0.sh`
 (`reference.md` "Gear round"). Then one gear auditor pass covers gear, tank gear and
-healer gear.
+healer gear. A routed spec's list (the priest and warrior lists, which their report builds
+also wear) is not re-ranked here: route it (`docs/spec_sessions.md`). Enhancement's report
+list (`level60_phase1_report`) is ours.
 
 **B7. Report data refresh.** Run the `regenerate-dps-report` skill. `pipeline.sh publish`
 stops by itself when a build outside the re-simmed ids changed or anything is still stale
@@ -167,9 +175,11 @@ fixed by sha, or superseded, with one line why. Move the fixed and superseded on
 recommendation; hand fixes to B3 or B4.
 
 **B14. BayovCore for our specs.** Last in a Full pass, and in a Light refresh when the sim
-inputs in "Our specs" changed since state.json's `bayovCore.simCommit`. One Sonnet subagent
-in a fresh clone of bayov/wow main runs the builders, commits and pushes main; then the BiS
-page is rebuilt; then the user gets the PC hand-off as one list (`reference.md` "B14").
+inputs in "Our specs" changed since state.json's `bayovCore.simCommit`. Each spec's lists,
+weights, consumes, BayovCore data and BiS page go to its session (`docs/spec_sessions.md`):
+one message each, in the user's order when they gave one, then move on. We run only the
+shared builders (reveals, Combat HUD spells) in a fresh clone of bayov/wow main, and give
+the user the PC hand-off as one list (`reference.md` "B14").
 
 ## 4. Common workflows
 

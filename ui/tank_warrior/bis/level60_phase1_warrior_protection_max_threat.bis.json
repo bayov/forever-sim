@@ -951,8 +951,9 @@
         "dps": 2594.58,
         "loss": 28.64,
         "note": "Hyjal Summit tier set (item level 65, set 2103) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Hyjal Summit - The Wild King",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Chestguard token"
       },
       {
         "id": 278935,
@@ -1436,8 +1437,9 @@
         "dps": 2597.37,
         "loss": 25.86,
         "note": "Hyjal Summit tier set (item level 65, set 2103) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
-        "source": "Hyjal Summit tier set",
-        "caveat": "token source unknown"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Gloves token"
       },
       {
         "id": 278537,
@@ -3464,7 +3466,7 @@
         "effect": "+1% attack speed",
         "dps": 2627.35,
         "loss": -0.05,
-        "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
+        "note": "Libram ~0.5g · Pristine Black Diamond ~15g on AH"
       },
       {
         "id": 1506,
@@ -3511,7 +3513,7 @@
         "effect": "+1 Dodge",
         "dps": 2625.51,
         "loss": 1.79,
-        "note": "Libram + Pristine Black Diamond ~75g on AH"
+        "note": "Libram + Pristine Black Diamond ~15g on AH"
       },
       {
         "id": 2544,
@@ -3521,7 +3523,7 @@
         "effect": "+8 spell power",
         "dps": 2624.64,
         "loss": 2.66,
-        "note": "Libram ~18g · Pristine Black Diamond ~75g on AH"
+        "note": "Libram ~18g · Pristine Black Diamond ~15g on AH"
       }
     ],
     "neck": [
@@ -3980,7 +3982,7 @@
         "effect": "+1% attack speed",
         "dps": 2627.35,
         "loss": -0.05,
-        "note": "Libram ~0.5g · Pristine Black Diamond ~75g on AH"
+        "note": "Libram ~0.5g · Pristine Black Diamond ~15g on AH"
       },
       {
         "id": 1506,
