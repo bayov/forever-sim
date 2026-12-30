@@ -546,6 +546,11 @@ func applyBuffEffects(agent Agent, playerFaction proto.Faction, raidBuffs *proto
 
 // Applies buffs to pets.
 func applyPetBuffEffects(petAgent PetAgent, playerFaction proto.Faction, raidBuffs *proto.RaidBuffs, partyBuffs *proto.PartyBuffs, individualBuffs *proto.IndividualBuffs) {
+	if petAgent.GetPet().TakesSingleTargetBuffs {
+		applySingleTargetBuffEffects(petAgent, playerFaction, raidBuffs, individualBuffs)
+		return
+	}
+
 	// Summoned pets, like Mage Water Elemental, aren't around to receive raid buffs.
 	// Also assume that applicable world buffs are applied to the starting pet only
 	if petAgent.GetPet().IsGuardian() || !petAgent.GetPet().enabledOnStart || (petAgent.GetPet().IgnoresPlayerBuffs && petAgent.GetPet().Env.IsForever()) {
@@ -576,6 +581,25 @@ func applyPetBuffEffects(petAgent PetAgent, playerFaction proto.Faction, raidBuf
 	partyBuffs.DarkInspiration = false
 
 	applyBuffEffects(petAgent, playerFaction, raidBuffs, partyBuffs, individualBuffs)
+}
+
+// applySingleTargetBuffEffects gives a pet the single-target forms of the raid's stat buffs: Mark of
+// the Wild when the raid has Gift of the Wild, and Blessing of Kings and Blessing of Might when the
+// raid has paladins (the owner takes a blessing). Forever's players-only flag is on the raid-wide
+// forms (applyPetBuffEffects' callers, the warlock's makePet), not on these: Forever's logs show
+// Blessing of Kings (20217), Blessing of Might (19838) and Mark of the Wild (9885) put on an
+// Infernal between pulls (Warcraft Logs KNhXLmHdwpYtqyZF; its melee hit about 43 harder with
+// them). No party buff: they reach only the party's players and their pets.
+func applySingleTargetBuffEffects(petAgent PetAgent, playerFaction proto.Faction, raidBuffs *proto.RaidBuffs, individualBuffs *proto.IndividualBuffs) {
+	paladins := individualBuffs.BlessingOfKings ||
+		individualBuffs.BlessingOfMight != proto.TristateEffect_TristateEffectMissing ||
+		individualBuffs.BlessingOfWisdom != proto.TristateEffect_TristateEffectMissing
+	single := &proto.IndividualBuffs{}
+	if paladins {
+		single.BlessingOfKings = true
+		single.BlessingOfMight = proto.TristateEffect_TristateEffectRegular
+	}
+	applyBuffEffects(petAgent, playerFaction, &proto.RaidBuffs{GiftOfTheWild: raidBuffs.GiftOfTheWild}, &proto.PartyBuffs{}, single)
 }
 
 // DarkInspirationUptime is how much of a fight a Shadow priest's Dark Inspiration is up, 10 sec

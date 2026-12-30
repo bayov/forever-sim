@@ -322,7 +322,7 @@ class Plan:
         e = p['e']
         if e.get('source'):
             return ' · '.join(x for x in (e.get('caveat'), e.get('detail')) if x)
-        return bislist.fix_note(e.get('note'), (self.ctx.spec.get('bis') or {}).get('note_fixes'))
+        return bislist.fix_note(e.get('note'), bislist.note_fixes(self.ctx))
 
     def row_html(self, p, w, view):
         """One row: the item (or the item we need for it), its badges, slot, rank and way, and its gain."""

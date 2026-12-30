@@ -130,7 +130,7 @@ def write_lines(path, by_build):
 # What a build should have, so a pack never stores a build with a step missing or a failed sim.
 def expected(bid):
     m = meta(bid)
-    duty, enc = m.get('duty') or m.get('pet'), m.get('encounter')  # a pet variant gets a duty preset's steps
+    duty, enc = m.get('duty') or m.get('pet') or m.get('longCd'), m.get('encounter')  # a pet or long-cooldown variant gets a duty preset's steps
     mana = not bid.startswith(('warrior__', 'rogue__'))
     want = {'out': True, 'names': True, 'weights': not duty, 'mana': mana, 'abl': not duty}
     rv = set()
@@ -333,7 +333,12 @@ def clean(ids):
 
 def variants(ids):
     ids = list(dict.fromkeys(ids))
-    extra = [b for b in all_ids() if b not in ids and (meta(b) or {}).get('baseBuild') in ids]
+    extra = []
+    while True:  # a variant can have variants of its own (Arms · vs Dragonkin · with Recklessness)
+        more = [b for b in all_ids() if b not in ids + extra and (meta(b) or {}).get('baseBuild') in ids + extra]
+        if not more:
+            break
+        extra += more
     if extra:
         print(f'adding the variants of the given builds: {" ".join(extra)}', file=sys.stderr)
     print(' '.join(ids + extra))
@@ -341,7 +346,7 @@ def variants(ids):
 
 # The datasets made from sims alone. A build's rows in them only change when it is re-simmed.
 SIM_DATASETS = ('builds', 'races', 'lengths', 'hist', 'weights', 'mana', 'mana_summary', 'race_variants', 'assumption_dps')
-NOT_SIM = {'rank', 'rankAll', 'of', 'vsBest', 'vsFactionBest', 'factionRank', 'dutyCostPct', 'dutyCost'}
+NOT_SIM = {'rank', 'rankAll', 'of', 'vsBest', 'vsFactionBest', 'factionRank', 'dutyCostPct', 'dutyCost', 'longCdGain', 'longCdGainPct'}
 
 
 def numbers(row):

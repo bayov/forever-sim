@@ -67,7 +67,7 @@ def all_ids():
 def steps(bid):
     """The steps pipeline.sh runs for a build, in its order."""
     m = meta(bid)
-    base = not (m.get('duty') or m.get('pet'))
+    base = not (m.get('duty') or m.get('pet') or m.get('longCd'))
     out = [('run_build', ['run_build.py', bid])]
     if base:
         out.append(('weights', ['weights.py', bid]))

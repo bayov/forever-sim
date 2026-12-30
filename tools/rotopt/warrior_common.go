@@ -75,7 +75,10 @@ func warriorKnobs() []Knob {
 		// 3 while the fight's last Death Wish is up (the end-of-fight dump: with two Death Wishes
 		// the first goes at the pull without it), just ahead of the other cooldowns line, so that
 		// line's trinket waits for the GCD after it instead of going out in the same pass (the
-		// rotation auditor's pass 23).
+		// rotation auditor's pass 23). 4 never: a line that never casts it, so the other cooldowns
+		// line doesn't either. The DPS Report's main presets take 4, since its 30 min cooldown gives
+		// it to one boss a raid night; their long-cooldown variants (-cd-recklessness) keep it. 4 is
+		// outside the search's range, so a search from 4 must hold this knob.
 		{Name: "recklessness", Default: 2, Min: 0, Max: 3, Step: 1},
 		{Name: "recklessAt", Default: 15, Min: 10, Max: 30, Step: 5},
 		// Bloodrage below this much Rage.
@@ -199,6 +202,9 @@ func warriorCooldowns(k Knobs) []*proto.APLListItem {
 		items = append(items, cast(recklessness, nil, "Recklessness at the pull."))
 	case 2:
 		items = append(items, cast(recklessness, le(remainingTime(), seconds(k["recklessAt"])), ""))
+	case 4:
+		items = append(items, cast(recklessness, constant("false"),
+			"Recklessness is off: its 30 min cooldown gives it to one boss a raid night."))
 	}
 	// The wait for Death Wish: until it is ready, and when it is held for the last dwEnd seconds,
 	// until then too.
@@ -223,10 +229,14 @@ func warriorCooldowns(k Knobs) []*proto.APLListItem {
 		}
 		return hold(spell, racial)
 	}
+	elunesNote := "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line."
+	if k["recklessness"] == 4 {
+		elunesNote = "Elune's Light on cooldown. Other races can ignore the warning on this line."
+	}
 	items = append(items,
 		cast(bloodFury, racialHold(bloodFury), "Other races can ignore the warning on this line."),
 		cast(berserking, racialHold(berserking), "Other races can ignore the warning on this line."),
-		cast(elunesLight, elunesLightWhen(k), "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line."),
+		cast(elunesLight, elunesLightWhen(k), elunesNote),
 		potionLine(k, hold),
 	)
 	if k["trinketAt"] > 0 {
@@ -291,9 +301,11 @@ func lastDeathWish() value {
 //     use. (That wait is only "when Death Wish goes" for the last one: an earlier one goes as soon
 //     as holding it would cost a use, so it is no estimate of when the next Death Wish goes.)
 //
-// nil means Recklessness never goes (recklessness=3 without Death Wish).
+// nil means Recklessness never goes (recklessness=3 without Death Wish, or 4).
 func reckDue(k Knobs, within float64) value {
 	switch k["recklessness"] {
+	case 4:
+		return nil
 	case 2:
 		return le(remainingTime(), seconds(k["recklessAt"]+within))
 	case 3:

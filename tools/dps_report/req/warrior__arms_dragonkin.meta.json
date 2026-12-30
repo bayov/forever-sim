@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1093.36,
-    "stderr": 0.5,
+    "dps": 1176.28,
+    "stderr": 0.51,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, on the Phase 1 gear set (end-of-phase premise)"
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off"
   },
   "summary": "Arms with Spearing Strike and Improved Bloodrage, for a Giant or Dragonkin boss like Onyxia.",
   "advantage": "Spearing Strike does 80% more damage to Giants and Dragonkin, so it's worth casting.",
@@ -44,8 +44,7 @@
   "rotation": [
     "Pre-pull: Battle Stance, then Charge (15 Rage)",
     "Sunder Armor as the first GCD. Every warrior does this, and the tanks keep it up after",
-    "With 25s left, if Recklessness is ready and Rage is under 25, swap to Berserker Stance. Swap back after Recklessness",
-    "Recklessness in the last 25s. Racials on cooldown, but Elune's Light never during Recklessness or the 15s before it",
+    "No Recklessness: its 30 min cooldown gives it to one boss a raid night. Racials and Elune's Light on cooldown",
     "Mighty Rage Potion at the pull, the second in the last 15s. Bloodrage under 20 Rage",
     "Slam at 20+ Rage outside execute, ahead of Mortal Strike (10s cooldown with Improved Slam)",
     "Mortal Strike on cooldown",
@@ -77,9 +76,10 @@
     "Only one +2% crit elixir. A second (Grizzly) would add 10.9 DPS.",
     "Battlegear of Glory 4-piece isn't counted. It would add 8.4 DPS vs Humanoids.",
     "Booming Voice (5/5) does nothing, because the raid already has Battle Shout",
-    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate."
+    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
+    "No Recklessness, since its 30 min cooldown gives it to one boss a raid night. On that boss it adds 61.3 DPS at 170s: see Arms (vs Dragonkin) with Recklessness."
   ],
-  "notes": "Request from mksettings with the same arguments as warrior__arms except talents and APL, then the target's mobType set to MobTypeDragonkin, as the class preset's encounter does. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1135.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 965.4 to 1028.83 at 180s.",
+  "notes": "Request from mksettings with the same arguments as warrior__arms except talents and APL, then the target's mobType set to MobTypeDragonkin, as the class preset's encounter does. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1135.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 965.4 to 1028.83 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it.",
   "encounter": "Dragonkin",
   "baseBuild": "warrior__arms"
 }

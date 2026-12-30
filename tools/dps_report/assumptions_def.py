@@ -33,7 +33,8 @@ MAGE = ['mage__frostfire', 'mage__fire', 'mage__frost', 'mage__arcane']
 _REQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'req')
 ALL_BASE = sorted(f[:-5] for f in os.listdir(_REQ)
                   if f.endswith('.json') and not f.endswith('.meta.json') and '-duty-' not in f
-                  and not json.load(open(os.path.join(_REQ, f[:-5] + '.meta.json'))).get('pet'))
+                  and not json.load(open(os.path.join(_REQ, f[:-5] + '.meta.json'))).get('pet')
+                  and not json.load(open(os.path.join(_REQ, f[:-5] + '.meta.json'))).get('longCd'))
 
 
 

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Tests for the tabs' pure helpers (BiS rows, hit views, talents, consumables):
 python3 tools/bis_page/tests/test_tabs.py"""
+import json
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from bispage import bislist, score  # noqa: E402
+from bispage import ahprice, bislist, score  # noqa: E402
 from bispage.tabs import consumables, talents  # noqa: E402
 
 
@@ -28,6 +31,43 @@ class BisListTest(unittest.TestCase):
         self.assertEqual(bislist.rank_text(3, 0, True, 1000), 'BiS')
         self.assertEqual(bislist.rank_text(3, 10, False, 1000), '#3 · 1.0% behind')
         self.assertEqual(bislist.rank_text(3, -5, False, 1000), '#3 · 0.5% over BiS')
+
+
+class AhPriceTest(unittest.TestCase):
+    def test_the_real_lowest_is_the_price(self):
+        self.assertEqual(ahprice.price('1000,50000,900,40000,3,1000;2500,,50000,3'), (50000, 1000))
+
+    def test_a_later_higher_raw_lowest_wins(self):
+        # as for Pristine Black Diamond: the real lowest is old, the raw lowest a month newer and higher
+        self.assertEqual(ahprice.price('1794942479,140000,1798392850,149999,332,1798392850'), (149999, 1798392850))
+
+    def test_a_later_lower_raw_lowest_may_be_bait(self):
+        self.assertEqual(ahprice.price('1000,50000,1100,10000,3,1100'), (50000, 1000))
+        self.assertEqual(ahprice.price('1000,50000,100000,10000,3,1100'), (10000, 100000))
+
+    def test_no_price(self):
+        self.assertIsNone(ahprice.price(',,1000,,9,1000;2509,,28399,263'))
+
+    def test_newest_over_files_and_note_fix(self):
+        import re
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for n, row in enumerate(('1000,92098,1000,92098,4,1000', '2000,140000,2000,140000,3,2000')):
+                p = os.path.join(d, f'{n}.lua')
+                open(p, 'w').write('BayovAuctionDataDB = {\n["items"] = {\n["18335"] = "%s",\n["7"] = "1,1,1,1,1,1",\n}}\n' % row)
+                paths.append(p)
+            g, day = ahprice.latest(18335, paths)
+            self.assertEqual(g, 14.0)
+            self.assertRegex(day, r'^1970-01-01$|^\d{4}-\d\d-\d\d$')
+            self.assertIsNone(ahprice.latest(99, paths))
+        self.assertEqual(ahprice.fmt_g(14.0), '14')
+        self.assertEqual(ahprice.fmt_g(5.1), '5.1')
+        fixes = ahprice.price_fixes({'Black Diamond': 7}, None, log=lambda *_: None)
+        self.assertEqual(fixes, [])  # no scan, no fix
+        pat, rep = '(' + re.escape('Black Diamond') + r' \(?)~\d+(?:\.\d+)?g', r'\g<1>~15g'
+        self.assertEqual(bislist.fix_note('Buy Black Diamond ~75g on AH', [[pat, rep]]), 'Buy Black Diamond ~15g on AH')
+        self.assertEqual(bislist.fix_note('Black Diamond (~75g on AH)', [[pat, rep]]), 'Black Diamond (~15g on AH)')
 
 
 class SortRightTest(unittest.TestCase):
@@ -112,6 +152,133 @@ class ConsumablesTest(unittest.TestCase):
         tip = '<span class="q2">Use: Increases agility by 25 for 1 hour.</span>'
         self.assertEqual(consumables.buff_secs(tip), 3600)
         self.assertIsNone(consumables.buff_secs('<span>Use: Restores 900 mana.</span>'))
+
+
+# ---------------------------------------------------------------- the expertise cap (2026-12-30)
+STATS_GO = ('package stats\nconst (\n\tStrength Stat = iota\n\tAgility\n\tMeleeHit\n\tExpertise\n\tAttackPower\n'
+            '\tLen\n)\n')
+ORDER = ['Strength', 'Agility', 'MeleeHit', 'Expertise', 'AttackPower']
+HIT_RUN = {'weights': {'Strength': 2.0, 'Hit': 72.0, 'Expertise': 49.0, 'AttackPower': 1.0}, 'hitBelow': 72.0,
+           'hitAbove': 0.0, 'hitCap': 8.0, 'dpsPer': 0.25, 'dps': 1000.0}
+EXP_RUN = dict(HIT_RUN, expertiseBelow=49.0, expertiseAbove=0.0, expertiseCap=4.6)
+
+
+def stats(strength=0, hit=0, exp=0):
+    return [strength, 0, hit, exp, 0]
+
+
+class FakeCtx:
+    """What Scorer reads from a build: statweights.json, db.json and stats.go in a temp folder, the
+    spec, the item db and the list (neck: a pick with 1% expertise, one with 1% hit, one with both)."""
+
+    def __init__(self, tmp, run, toggle=True):
+        os.makedirs(os.path.join(tmp, 'bayovui/generated'), exist_ok=True)
+        os.makedirs(os.path.join(tmp, 'assets/database'), exist_ok=True)
+        os.makedirs(os.path.join(tmp, 'sim/core/stats'), exist_ok=True)
+        for rel, text in (('bayovui/generated/statweights.json', json.dumps({'run': run})),
+                          ('assets/database/db.json', '{}'), ('sim/core/stats/stats.go', STATS_GO)):
+            with open(os.path.join(tmp, rel), 'w') as f:
+                f.write(text)
+        self.tmp = tmp
+        self.spec = {'weights_run': 'run', 'hit_toggle': toggle}
+        self.effects_path = os.path.join(tmp, 'none.effects.json')
+        self.db = {1: {'stats': stats(strength=10, exp=1)}, 2: {'stats': stats(strength=10, hit=1)},
+                   3: {'stats': stats(strength=10, hit=1, exp=1)}, 4: {'stats': stats(strength=40)},
+                   5: {'stats': stats(exp=2)}}
+        neck = [{'id': 1, 'name': 'A', 'loss': 0, 'bis': True}, {'id': 2, 'name': 'B', 'loss': 3.0}]
+        self.list = {'slots': {'neck': neck, 'head': [{'id': 5, 'name': 'C', 'loss': 0, 'bis': True}]}, 'enchants': {}}
+
+    def wow_path(self, rel):
+        return os.path.join(self.tmp, rel)
+
+    path = wow_path
+
+
+class ExpertiseCapTest(unittest.TestCase):
+    def scorer(self, run, toggle=True, set_hit=7.8):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        return score.Scorer(FakeCtx(tmp, run, toggle), set_hit)
+
+    def test_caps_loss_adds_one_correction_per_stat(self):
+        caps = {'Hit': {'set': 7.8, 'cap': 8.0, 'k': 10.0}, 'Expertise': {'set': 4.1, 'cap': 4.6, 'k': 5.0}}
+        # 1% hit past 7.8%: 0.2 lands under the cap. 1% expertise past 4.1%: 0.5 lands under it.
+        self.assertAlmostEqual(score.caps_loss(2.0, {'Hit': 1, 'Expertise': 1}, caps, 'over'), 2.0 + 10 * 0.2 + 5 * 0.5)
+        self.assertAlmostEqual(score.caps_loss(2.0, {'Hit': 1, 'Expertise': 1}, caps, 'under'), 2.0 - 10 * 0.8 - 5 * 0.5)
+        # only expertise: the hit correction stays out
+        self.assertAlmostEqual(score.caps_loss(2.0, {'Expertise': 1}, caps, 'over'), 2.0 + 2.5)
+        # a stat we can't tell (rings that differ in it) keeps the list's loss for that stat
+        self.assertAlmostEqual(score.caps_loss(2.0, {}, caps, 'over'), 2.0)
+
+    def test_caps_loss_with_hit_alone_is_view_loss(self):
+        caps = {'Hit': {'set': 7, 'cap': 8, 'k': 10}}
+        for d in (-1.5, 0, 0.4, 2):
+            for v in ('under', 'over'):
+                self.assertAlmostEqual(score.caps_loss(5, {'Hit': d}, caps, v), score.view_loss(5, d, 7, 8, 10, v))
+
+    def test_labels_name_the_stat_the_item_changes(self):
+        caps = {'Hit': 8.0, 'Expertise': 4.6}
+        self.assertEqual(score.side_label(caps, 'over', {'Hit'}), 'Hit 8%+')
+        self.assertEqual(score.side_label(caps, 'under', {'Hit'}), 'Hit < 8%')
+        self.assertEqual(score.side_label(caps, 'over', {'Expertise'}), 'Exp 4.6%+')
+        self.assertEqual(score.side_label(caps, 'under', {'Expertise'}), 'Exp < 4.6%')
+        self.assertEqual(score.side_label(caps, 'over', {'Hit', 'Expertise'}), 'Over caps')
+        self.assertEqual(score.side_label(caps, 'under', set()), 'Under caps')
+        # a run with only the hit cap names hit, as before
+        self.assertEqual(score.side_label({'Hit': 8.0}, 'over', set()), 'Hit 8%+')
+        self.assertEqual(score.cap_label('Exp', 5.75, 'under'), 'Exp < 5.75%')
+
+    def test_score_views_count_expertise_like_hit(self):
+        sc = self.scorer(EXP_RUN)
+        s = sc.score({'id': 3}, 'neck')
+        self.assertAlmostEqual(s['under'], 20 + 72 + 49)
+        self.assertAlmostEqual(s['over'], 20)
+        self.assertEqual((s['hit'], s['exp']), (1, 1))
+        self.assertEqual(sc.label('under'), 'Under caps')
+        self.assertEqual(sc.both_label('over'), 'Hit 8%+ · Exp 4.6%+')
+        self.assertEqual(sc.side_label('over', sc.score({'id': 1}, 'neck')), 'Exp 4.6%+')
+        # the set's expertise is the picks': 1% on the neck and 2% on the head
+        self.assertAlmostEqual(sc.E, 3.0)
+
+    def test_run_without_expertise_fields_is_unchanged(self):
+        sc = self.scorer(HIT_RUN)
+        self.assertEqual(list(sc.caps), ['Hit'])
+        s = sc.score({'id': 3}, 'neck')
+        # expertise is in the base at its flat weight in both views
+        self.assertAlmostEqual(s['under'], 20 + 49 + 72)
+        self.assertAlmostEqual(s['over'], 20 + 49)
+        self.assertEqual(s['exp'], 0)
+        self.assertEqual(sc.label('over'), 'Hit 8%+')
+        self.assertEqual(sc.side_label('over', s), 'Hit 8%+')
+        neck = [{'id': 1, 'loss': 0, 'bis': True}, {'id': 2, 'loss': 3.0}, {'id': 3, 'loss': 5.0}]
+        vw = sc.views('neck', neck, neck[:1])
+        # only hit moves the losses: k = 72 * 0.25 = 18, 0.2 of the 1% lands under the 8% cap
+        self.assertEqual([round(x, 6) for x in vw['over']['loss']], [0, 3.0 + 18 * 0.2, 5.0 + 18 * 0.2])
+        self.assertEqual([round(x, 6) for x in vw['under']['loss']], [0, 3.0 - 18 * 0.8, 5.0 - 18 * 0.8])
+
+    def test_views_move_losses_by_hit_and_expertise(self):
+        sc = self.scorer(EXP_RUN)
+        neck = [{'id': 1, 'loss': 0, 'bis': True}, {'id': 2, 'loss': 3.0}, {'id': 3, 'loss': 5.0},
+                {'id': 4, 'loss': 1.0}]
+        vw = sc.views('neck', neck, neck[:1])
+        kh, ke = 72 * 0.25, 49 * 0.25
+        # set at 7.8% hit and 3% expertise (cap 4.6). Item 2 swaps 1% expertise for 1% hit, item 4
+        # loses the pick's 1% expertise, all of it under the cap.
+        over = [0, 3.0 + kh * 0.2 - ke * 1, 5.0 + kh * 0.2, 1.0 - ke * 1]
+        under = [0, 3.0 - kh * 0.8, 5.0 - kh * 0.8, 1.0]
+        self.assertEqual([round(x, 6) for x in vw['over']['loss']], [round(x, 6) for x in over])
+        self.assertEqual([round(x, 6) for x in vw['under']['loss']], [round(x, 6) for x in under])
+        self.assertEqual(vw['over']['rank'], [3, 2, 4, 1])
+
+    def test_enchant_score_counts_expertise_under_the_cap(self):
+        sc = self.scorer(EXP_RUN)
+        sc.enchants = {9: [{'effectId': 9, 'stats': stats(exp=1)}]}
+        self.assertAlmostEqual(sc.enchant_score({'id': 9}), 49)
+
+    def test_no_toggle_keeps_one_view(self):
+        sc = self.scorer(EXP_RUN, toggle=False)
+        neck = [{'id': 1, 'loss': 0, 'bis': True}, {'id': 2, 'loss': 3.0}]
+        self.assertEqual(sc.views('neck', neck, neck[:1])['under']['loss'], [0, 3.0])
 
 
 if __name__ == '__main__':

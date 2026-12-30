@@ -106,6 +106,9 @@ message WarlockOptions {
 	// The demon Demonic Sacrifice took before the pull. Its buff stays while another demon is
 	// out only with Demonic Pact.
 	Summon sacrificed_pet = 6;
+	// Inferno's Infernal, summoned before the pull (1 hour cooldown, so only a long-cooldown
+	// variant of a preset takes it). Off unless asked for.
+	bool infernal = 7;
 }
 
 message Warlock {

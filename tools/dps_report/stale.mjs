@@ -95,7 +95,7 @@ export const SHARED_INPUTS = [
 ];
 // files inside the inputs that the sim binary and the step scripts never read
 const IGNORED = /(_test\.go|\.results|\.results\.tmp|\.md)$|\/testdata\/|^proto\/(ui|test)\.proto$/;
-const META_FIELDS = ['class', 'spec', 'race', 'baseBuild', 'duty', 'pet', 'encounter'];
+const META_FIELDS = ['class', 'spec', 'race', 'baseBuild', 'duty', 'pet', 'encounter', 'longCd'];
 
 const args = process.argv.slice(2);
 const opt = name => {
@@ -184,9 +184,12 @@ export const fingerprint = memo((r, id) => {
 	fp[reqPath] = inputHash(r, reqPath);
 	const meta = metaAt(r, id);
 	fp[`${reqPath.slice(0, -5)}.meta.json (sim fields)`] = meta ? sha(JSON.stringify(META_FIELDS.map(k => meta[k] ?? null))) : null;
-	const base = meta?.baseBuild;
-	if (base) fp[`tools/dps_report/req/${base}.json`] = inputHash(r, `tools/dps_report/req/${base}.json`);
-	const ids = [id, base].filter(Boolean);
+	// its base build's request, and that one's base's for a variant of a variant (a long-cooldown variant of an encounter
+	// preset), whose race files it reads too (race_override.py)
+	const bases = [];
+	for (let m = meta; m?.baseBuild && !bases.includes(m.baseBuild); m = metaAt(r, m.baseBuild)) bases.push(m.baseBuild);
+	for (const base of bases) fp[`tools/dps_report/req/${base}.json`] = inputHash(r, `tools/dps_report/req/${base}.json`);
+	const ids = [id, ...bases];
 	// a race's own gear set (race_override.py `equipment`) is worn in its race sims: its database entries count too
 	const gear = equipmentOf(showJson(r, reqPath));
 	for (const f of lsTree(r, 'tools/dps_report/req/races/'))

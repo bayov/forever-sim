@@ -79,6 +79,7 @@ type buildMeta struct {
 	Duty      string          `json:"duty"`
 	BaseBuild string          `json:"baseBuild"`
 	Encounter string          `json:"encounter"`
+	LongCd    []string        `json:"longCd"`
 	Published json.RawMessage `json:"published"`
 }
 
@@ -168,6 +169,11 @@ func LoadPool(root string) (*Pool, error) {
 			continue
 		}
 		if _, ok := leftOut[m.BaseBuild]; ok {
+			continue
+		}
+		// A long-cooldown variant (Recklessness) has a cooldown of 30 min or more that a raider gets on one boss a
+		// night, so a raid isn't built around it.
+		if len(m.LongCd) > 0 {
 			continue
 		}
 		reqData, err := os.ReadFile(strings.TrimSuffix(mf, ".meta.json") + ".json")

@@ -19,13 +19,13 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1104.89,
-    "stderr": 0.42,
+    "dps": 1163.11,
+    "stderr": 0.45,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, on the Phase 1 gear set (end-of-phase premise)"
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off"
   },
-  "summary": "Dual-wield Fury (Teebu's Blazing Longsword and Flurry Axe). Saves Death Wish and Recklessness for the end of the fight.",
+  "summary": "Dual-wield Fury (Teebu's Blazing Longsword and Flurry Axe). Saves Death Wish for the end of the fight.",
   "keyTalents": [
     "Bloodthirst",
     "Flurry",
@@ -42,8 +42,8 @@
   "rotation": [
     "Start with 0 Rage. Before the pull, Battle Stance, Charge (15 Rage) and back to Berserker Stance. Battle Shout comes from the raid",
     "Sunder Armor as the first GCD. Every warrior does this, and the tanks keep it up after",
-    "Save Death Wish for the last 33s when that doesn't lose a use. Recklessness goes with the last Death Wish, and the trinket 1 GCD later. In fights with 2 Death Wishes, the first goes at the pull without Recklessness",
-    "Blood Fury and Berserking with Death Wish. Elune's Light on cooldown, but never during Recklessness or the 15s before it. Trinket on cooldown, with its last use saved for the last 30s. Mighty Rage Potion in the last 20s, and at the pull too when a second one fits",
+    "Save Death Wish for the last 33s when that doesn't lose a use. No Recklessness: its 30 min cooldown gives it to one boss a raid night",
+    "Blood Fury and Berserking with Death Wish. Elune's Light on cooldown. Trinket on cooldown, with its last use saved for the last 30s. Mighty Rage Potion in the last 20s, and at the pull too when a second one fits",
     "Bloodrage under 50 Rage",
     "Bloodthirst, then Whirlwind at 25+ Rage",
     "During execute, Execute comes first, before Bloodthirst and Whirlwind. That adds 4.1 DPS at 180s on the Phase 0 gear (it lost 4.7 on the synthetic gear's 12% hit)",
@@ -74,7 +74,8 @@
     "Battlegear of Glory 4-piece isn't counted. It would add 10.8 DPS vs Humanoids.",
     "Saving Death Wish for the last 33s adds 13.3 DPS at 180s and 26.2 at 120s. Saving the trinket for the last 30s adds 2.2 at 180s.",
     "Saving the second Mighty Rage Potion for the last 20s adds 10.4 DPS at 180s and 0.0 at 120s.",
-    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate."
+    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
+    "No Recklessness, since its 30 min cooldown gives it to one boss a raid night. On that boss it adds 51.3 DPS at 170s: see Fury Dual Wield with Recklessness."
   ],
-  "notes": "Request from mksettings -spec fury -gear level60_phase0_fury_dw -apl level60_fury -talents 30313113002-050530055120100231 -race Orc -duration 180, unedited (mksettings sets the raid hits, 2 a minute at 1500). Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1102.1 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 976.4 to 999.06 at 180s. 2026-12-07 (Phase 0 re-rank after the Windfury Totem strike and the item-proc changes, level60_phase0_fury_dw): off hand Ironwood Blade (279259) is now Flurry Axe (871); equipment edited by hand to the gear set, nothing else changed, so the request needs a re-sim."
+  "notes": "Request from mksettings -spec fury -gear level60_phase0_fury_dw -apl level60_fury -talents 30313113002-050530055120100231 -race Orc -duration 180, unedited (mksettings sets the raid hits, 2 a minute at 1500). Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1102.1 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 976.4 to 999.06 at 180s. 2026-12-07 (Phase 0 re-rank after the Windfury Totem strike and the item-proc changes, level60_phase0_fury_dw): off hand Ironwood Blade (279259) is now Flurry Axe (871); equipment edited by hand to the gear set, nothing else changed, so the request needs a re-sim. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it."
 }

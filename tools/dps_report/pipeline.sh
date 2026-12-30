@@ -62,9 +62,9 @@ ids() {  # the given ids or every request, most expensive first
 import glob, json, os, sys
 ids = sys.argv[1:] or sorted(os.path.basename(p)[:-10] for p in glob.glob('req/*.meta.json'))
 # core-minutes per base build for every step, probe included, from timing.py on the 2026-11-04 full run (labeled random
-# streams, adaptive fight counts); a duty preset or pet variant counts 0.35
+# streams, adaptive fight counts); a duty preset, pet variant or long-cooldown variant counts 0.35
 W = {'hunter': 12.1, 'warrior': 9.6, 'rogue': 6.5, 'warlock': 5.4, 'shaman': 4.7, 'mage': 4.4, 'druid': 4.3, 'paladin': 4.2, 'priest': 2.5}
-cost = lambda i: W.get(i.split('__')[0], 4) * (0.35 if any(json.load(open(f'req/{i}.meta.json')).get(k) for k in ('duty', 'pet')) else 1)
+cost = lambda i: W.get(i.split('__')[0], 4) * (0.35 if any(json.load(open(f'req/{i}.meta.json')).get(k) for k in ('duty', 'pet', 'longCd')) else 1)
 print(' '.join(sorted(ids, key=lambda i: (-cost(i), i))))
 EOF
 }
@@ -147,7 +147,7 @@ plan | run | resume)
 			--mark $ALL $([ "$cmd" = run ] && echo --clear)
 	fi
 	if [ "$cmd" = run ]; then python3 $T/rawstore.py clean $ALL; fi
-	BASE=$(for i in $ALL; do python3 -c "import json,sys; m = json.load(open('req/$i.meta.json')); sys.exit(0 if m.get('duty') or m.get('pet') else 1)" || echo $i; done)
+	BASE=$(for i in $ALL; do python3 -c "import json,sys; m = json.load(open('req/$i.meta.json')); sys.exit(0 if m.get('duty') or m.get('pet') or m.get('longCd') else 1)" || echo $i; done)
 	MANA=$(for i in $ALL; do case $i in warrior__* | rogue__*) ;; *) echo $i ;; esac; done)
 	python3 - $BASE <<EOF
 import os, sys
@@ -159,7 +159,7 @@ r = sum(1 for b in base if not json.load(open(f'req/{b}.meta.json')).get('encoun
 a = sum(1 for b in base for _ in run_assumptions.tasks(b))
 import glob
 W = {'hunter': 12.1, 'warrior': 9.6, 'rogue': 6.5, 'warlock': 5.4, 'shaman': 4.7, 'mage': 4.4, 'druid': 4.3, 'paladin': 4.2, 'priest': 2.5}
-cost = lambda i: W.get(i.split('__')[0], 4) * (0.35 if any(json.load(open(f'req/{i}.meta.json')).get(k) for k in ('duty', 'pet')) else 1)
+cost = lambda i: W.get(i.split('__')[0], 4) * (0.35 if any(json.load(open(f'req/{i}.meta.json')).get(k) for k in ('duty', 'pet', 'longCd')) else 1)
 every = [os.path.basename(p)[:-10] for p in glob.glob('req/*.meta.json')]
 # the whole 68-build set: 310 core-minutes on the 2026-11-04 full run (timing.py; the tank and healer step, about
 # 45 min wall, isn't counted)

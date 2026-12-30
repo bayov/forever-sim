@@ -121,9 +121,17 @@ def own_path(bid, race):
 
 def files(bid):
     """Every override file a build's sims read: its own, and its base build's for a variant."""
-    meta = _meta(bid)
-    ids = [bid] + ([meta['baseBuild']] if meta.get('baseBuild') else [])
+    ids = [bid] + _bases(bid)
     return sorted(p for i in ids for p in glob.glob(os.path.join(DIR, i + '.*.json')))
+
+
+def _bases(bid):
+    """A variant's base build, then that one's base, and so on (a long-cooldown variant of an encounter preset)."""
+    out, m = [], _meta(bid)
+    while m.get('baseBuild') and m['baseBuild'] not in out:
+        out.append(m['baseBuild'])
+        m = _meta(m['baseBuild'])
+    return out
 
 
 def load(bid, race, meta=None):
@@ -139,8 +147,9 @@ def load(bid, race, meta=None):
         if gs and meta.get('gearSet') in (gs + '_horde', gs + '_alliance'):
             ov['factionSet'] = True
         return ov
-    base = meta.get('baseBuild')
-    if not base or not os.path.exists(own_path(base, race)):
+    # the nearest base build with a file for this race
+    base = next((b for b in (_bases(bid) if meta.get('baseBuild') else []) if os.path.exists(own_path(b, race))), None)
+    if not base:
         return None
     ov = dict(json.load(open(own_path(base, race))), file=os.path.basename(own_path(base, race)), **{'from': base})
     mine, theirs = _player(bid), _player(base)
