@@ -1,35 +1,36 @@
 {
  "mode": "dps",
- "commit": "7805e0ada9327eaf22c3ec52b2fdaeba6025606b",
+ "commit": "0873f127268eb2a83e249806c9a44bdb82e410c0",
  "splits": 4,
  "ids": [
   "hunter__survival",
-  "rogue__combat-swords",
+  "rogue__combat-daggers",
+  "rogue__subtlety",
   "warlock__affliction",
-  "warlock__destruction",
-  "shaman__elemental-level60-mana-tide",
-  "mage__arcane",
-  "druid__balance",
+  "warlock__demonology",
+  "shaman__enhancement-imp-gw",
+  "mage__fire",
   "hunter__survival-tallstrider",
   "hunter__survival-wolf",
   "priest__smite",
+  "warlock__affliction-cd-inferno",
   "warlock__affliction-duty-curse",
   "warlock__affliction-duty-recklessness",
-  "warlock__destruction-duty-curse",
-  "warlock__destruction-duty-recklessness",
-  "druid__balance-duty-ff"
+  "warlock__demonology-cd-inferno",
+  "warlock__demonology-duty-curse",
+  "warlock__demonology-duty-recklessness"
  ],
  "shard": [
   3,
   5
  ],
- "seconds": 616,
+ "seconds": 1159,
  "stamp": {
-  "inputHash": "c6ba9055e4b4c17c81639ce1d0df0faca60fd9b228ee4c82fbe5bbed23a76391",
+  "inputHash": "558d0942c285648ff9ac520eae1b2a535b98d68682aa05009a88b6d97d5463c6",
   "go": "go version go1.27.5 linux/amd64",
   "binaries": {
-   "dashstats": "e56d359ca4352031aa22e09004518ffa2fdb0ee5b0b83ab5ff86725b891fb980",
-   "wowsimcli": "c968b40d8d90838935eac25bbb3127afedf1bdd9a6d6ea648cce529169af9216"
+   "dashstats": "8622925911f05aff0ef593b5ea7b8ea50d1447512ed9201b26aa03b8684972e7",
+   "wowsimcli": "6c7fe9cae3070a58c4065d3f6104da0452497c402128defedf16cf2d4be71228"
   }
  }
 }
