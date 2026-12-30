@@ -254,3 +254,76 @@ test('bench-fingerprint prints the per-preset inputs record-bench stores, and mo
 	assert.notEqual(r.stale('--bench-fingerprint', 'heal'), r.stale('--bench-fingerprint', 'heal', '--commit', r.base));
 	assert.throws(() => r.stale('--bench-fingerprint', 'dps'));
 });
+
+// a spec with a usables file (docs/usables.md) whose recorded inputs are current
+const USABLES_FILE = 'ui/shaman/bis/x.usables.json';
+function usablesRepo() {
+	const r = repo();
+	r.put('tools/dps_report/req/shaman__enh.json', req('Shaman', [1]));
+	r.put('tools/rotopt/phase0_specs.json', { specs: { enh: { req: 'shaman__enh', talents: '1-2-3' }, other: { req: 'mage__frost' } } });
+	r.put('tools/rotopt/usables.go', 'package main\n');
+	r.put('tools/rotopt/usables_test.go', 'package main\n');
+	r.put('tools/rotopt/usables_consumes.go', 'package main\n\t{id: 30, name: "Sapper"},\n');
+	r.put('assets/db_inputs/forever_use_items.json', { meta: { build: 'b1' }, items: { 20: { cd: 60 }, 30: { cd: 300 }, 99: { cd: 5 } } });
+	r.put('ui/shaman/bis/x.bis.json', { made: 'then', slots: { trinket: [{ id: 10, bis: true, note: 'x' }, { id: 20 }], head: [{ id: 1, bis: true }, { id: 2 }] } });
+	const file = { spec: 'enh', made: '2026-12-30', items: { 10: {}, 20: {}, 30: {} } };
+	const record = () => r.put(USABLES_FILE, { ...file, inputs: JSON.parse(r.stale('--usables-fingerprint', USABLES_FILE, '--usables-spec', 'enh')) });
+	record();
+	// from the files on disk, with no commit
+	const reasons = () => JSON.parse(r.stale('--usables', '--json')).usables.find(u => u.file === USABLES_FILE).reasons;
+	return { ...r, file, record, reasons };
+}
+
+test('a usables file is current until something it was measured with changes', () => {
+	const r = usablesRepo();
+	assert.deepEqual(r.reasons(), []);
+	assert.match(r.stale('--usables'), /0 of 1 usables files are stale/);
+	// the same content committed is the same record
+	r.commit('usables');
+	assert.deepEqual(r.reasons(), []);
+	assert.equal(r.json().usables[0].stale, false);
+
+	const cases = [
+		[() => edit(r, 'sim/core/core.go'), 'sim/core changed'],
+		[() => edit(r, 'sim/shaman/shaman.go'), 'sim/shaman changed'],
+		[() => edit(r, 'tools/rotopt/usables.go'), 'tools/rotopt/usables*.go changed'],
+		[() => r.put('tools/dps_report/req/shaman__enh.json', req('Shaman', [2])), 'tools/dps_report/req/shaman__enh.json changed'],
+		[() => r.put('tools/rotopt/phase0_specs.json', { specs: { enh: { req: 'shaman__enh', talents: '3-2-1' } } }), 'the spec (tools/rotopt/phase0_specs.json) changed'],
+		[() => r.put('assets/db_inputs/forever_use_items.json', { items: { 20: { cd: 90 }, 30: { cd: 300 } } }), 'assets/db_inputs/forever_use_items.json (their uses) changed'],
+		[() => r.put('assets/database/db.json', { items: [1, 2, 3, 10, 20, 30].map(id => ({ id, name: id === 20 ? 'new' : `item ${id}` })) }), 'assets/database (their entries) changed'],
+	];
+	for (const [change, want] of cases) {
+		change();
+		assert.deepEqual(r.reasons(), [want]);
+		r.git('checkout', '-q', '--', '.');
+	}
+	assert.deepEqual(r.reasons(), []);
+});
+
+test('changes a usables file does not depend on leave it current', () => {
+	const r = usablesRepo();
+	edit(r, 'sim/mage/mage.go');
+	edit(r, 'tools/rotopt/usables_test.go');
+	r.put('tools/rotopt/bis.go', 'package main\n');
+	r.put('tools/rotopt/phase0_specs.json', { specs: { enh: { req: 'shaman__enh', talents: '1-2-3' }, other: { req: 'mage__frost', talents: '9' } } });
+	r.put('assets/db_inputs/forever_use_items.json', { meta: { build: 'b2' }, items: { 20: { cd: 60 }, 30: { cd: 300 }, 99: { cd: 6 } } });
+	r.put('assets/database/db.json', { items: [1, 2, 3, 10, 20, 30].map(id => ({ id, name: id === 3 ? 'new' : `item ${id}` })) });
+	// new notes and losses on the list, the same picks and trinkets
+	r.put('ui/shaman/bis/x.bis.json', { made: 'now', slots: { trinket: [{ id: 20, loss: 3 }, { id: 10, bis: true }], head: [{ id: 1, bis: true }, { id: 3 }] } });
+	assert.deepEqual(r.reasons(), []);
+});
+
+test('a new pick or trinket on the lists makes a usables file stale', () => {
+	const r = usablesRepo();
+	r.put('ui/shaman/bis/x.dungeon.bis.json', { slots: { trinket: [{ id: 3, bis: true }] } });
+	const reasons = r.reasons();
+	assert.ok(reasons.includes('no entry for 3'), reasons.join());
+	assert.ok(reasons.includes('the items it covers changed'), reasons.join());
+	assert.ok(!reasons.includes("the BiS list's picks changed"), reasons.join());
+	fs.rmSync(path.join(r.dir, 'ui/shaman/bis/x.dungeon.bis.json'));
+	assert.deepEqual(r.reasons(), []);
+	r.put('ui/shaman/bis/x.bis.json', { slots: { trinket: [{ id: 10 }, { id: 20, bis: true }], head: [{ id: 1, bis: true }] } });
+	assert.deepEqual(r.reasons(), ["the BiS list's picks changed"]);
+	r.put(USABLES_FILE, r.file);
+	assert.deepEqual(r.reasons(), ['no record of its inputs']);
+});

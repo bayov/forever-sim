@@ -41,6 +41,13 @@
 // tank healer: a raid healer's raid has no tank (healbench -role raid). They are listed apart (`benches` in --json, a
 // second block in the text), so probe.py, which reads `stale`, sees DPS builds only.
 //
+// The usables files (ui/<spec>/bis/<list>.usables.json, docs/usables.md) keep their own record, `inputs` in the file: the
+// sim's packages and the class's, how rotopt measures them (tools/rotopt/usables*.go), the spec's request with its
+// rotation and its entry in tools/rotopt/phase0_specs.json (talents), the BiS list's picks, the items the file covers,
+// the database entries of both and the client's facts about their uses. A list item with no entry in the file makes it
+// stale too. --usables lists only them, from the files on disk instead of a commit, in about a second.
+// bis_phase0.sh takes the fingerprint before it measures and measures again with every new list.
+//
 // Usage:
 //   node tools/dps_report/stale.mjs [--commit <rev>] [--json]       list stale builds (default rev: HEAD)
 //   node tools/dps_report/stale.mjs --record <id...|all> [--commit <rev>] [--iterations N] [--by sim|probe|hand]
@@ -54,9 +61,15 @@
 //   node tools/dps_report/stale.mjs --bench-fingerprint <tank|heal> [--commit <rev>]
 //                                                                   print a mode's per-preset input fingerprints, the
 //                                                                   ones --record-bench records (tankheal.py --resume)
+//   node tools/dps_report/stale.mjs --usables [--commit <rev>] [--json]
+//                                                                   list the usables files, stale or ok (default: the
+//                                                                   files on disk)
+//   node tools/dps_report/stale.mjs --usables-fingerprint <file> --usables-spec <spec> [--commit <rev>]
+//                                                                   print the inputs of a usables file (bis_phase0.sh)
 import { execFileSync } from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -234,6 +247,89 @@ export const benchFingerprint = memo((r, mode, stem) => {
 	fp['assets/database (the entries it wears)'] = dbSlice(r, [...reqs.flatMap(p => equipmentOf(showJson(r, p))), ...sets.map(p => showJson(r, p))]);
 	return fp;
 });
+// The usables files: what each trinket and consumable is worth, measured once a spec (docs/usables.md)
+const USABLES = /^ui\/[^/]+\/bis\/[^/]+\.usables\.json$/;
+const USABLES_SHARED = ['sim/core', 'sim/common', 'sim/encounters', 'sim/lib', 'proto', 'go.mod', 'go.sum'];
+const CLIENT_USES = 'assets/db_inputs/forever_use_items.json';
+const CONSUMES = 'tools/rotopt/usables_consumes.go';
+// the files on disk as a git tree, made in a copy of the index, so a check or a run needs no commit
+const diskTree = memo(() => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'stale-'));
+	try {
+		const index = path.join(dir, 'index');
+		const own = path.resolve(root, git('rev-parse', '--git-path', 'index').trim());
+		if (fs.existsSync(own)) fs.copyFileSync(own, index);
+		const run = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE: index }, stdio: ['ignore', 'pipe', 'pipe'] });
+		const bis = fs
+			.readdirSync(path.join(root, 'ui'))
+			.map(d => `ui/${d}/bis`)
+			.filter(d => fs.existsSync(path.join(root, d)));
+		const inputs = ['sim', 'proto', 'go.mod', 'go.sum', 'tools/rotopt', 'tools/dps_report/req', 'assets/database/db.json', CLIENT_USES, ...bis];
+		run('add', '-A', '--', ...inputs.filter(p => fs.existsSync(path.join(root, p))));
+		return run('write-tree').trim();
+	} finally {
+		fs.rmSync(dir, { recursive: true, force: true });
+	}
+});
+const usablesRev = () => opt('--commit') || diskTree();
+const short = h => (h === null ? null : h.slice(0, 12));
+// what a usables file covers, from the lists beside it: the picks it's measured on, and its items
+const usablesLists = memo((r, file) => {
+	const base = file.slice(0, -'.usables.json'.length);
+	const lists = [`${base}.bis.json`, `${base}.dungeon.bis.json`].map(p => showJson(r, p)).filter(Boolean);
+	const trinkets = lists.flatMap(l => (l.slots?.trinket || []).map(e => e.id));
+	const effects = Object.entries(showJson(r, `${base}.effects.json`)?.items || {});
+	const uses = effects.filter(([, e]) => e.cooldown !== undefined).map(([id]) => Number(id));
+	const consumes = [...(show(r, CONSUMES) || '').matchAll(/\{id: (\d+),/g)].map(m => Number(m[1]));
+	const uniq = ids => [...new Set(ids)].sort((a, b) => a - b);
+	const picks = Object.entries(lists[0]?.slots || {}).flatMap(([slot, es]) =>
+		es.filter(e => e.bis).map(e => ({ slot, id: e.id, enchant: e.enchant, randomSuffix: e.suffix })),
+	);
+	return { picks, trinkets: uniq(trinkets), gear: uniq([...trinkets, ...uses]), consumes: uniq(consumes) };
+});
+export const usablesFingerprint = memo((r, file, spec) => {
+	const entry = showJson(r, 'tools/rotopt/phase0_specs.json')?.specs?.[spec];
+	if (!entry) throw new Error(`Unknown spec ${spec} for ${file}: it isn't in tools/rotopt/phase0_specs.json`);
+	const reqPath = entry.reqFile || `tools/dps_report/req/${entry.req}.json`;
+	const cls = (showJson(r, reqPath)?.raid?.parties?.[0]?.players?.[0]?.class || '').replace(/^Class/, '').toLowerCase();
+	const { picks, gear, consumes } = usablesLists(r, file);
+	const uses = showJson(r, CLIENT_USES)?.items || {};
+	const worn = [...new Set([...picks.map(p => p.id), ...gear])];
+	const fp = {};
+	for (const p of [...USABLES_SHARED, `sim/${cls}`, reqPath]) fp[p] = short(inputHash(r, p));
+	fp['sim/*.go'] = short(topSim(r));
+	const measure = lsTree(r, 'tools/rotopt/').filter(f => /\/usables[^/]*\.go$/.test(f.path) && !f.path.endsWith('/usables_check.go') && !IGNORED.test(f.path));
+	fp['tools/rotopt/usables*.go'] = short(sha(measure.map(f => `${f.blob} ${f.path}`).join('\n')));
+	fp['the spec (tools/rotopt/phase0_specs.json)'] = short(sha(JSON.stringify([entry.talents ?? null, reqPath])));
+	fp["the BiS list's picks"] = short(sha(JSON.stringify(picks)));
+	fp['the items it covers'] = short(sha(JSON.stringify([gear, consumes])));
+	fp['assets/database (their entries)'] = short(dbSlice(r, [{ items: worn.map(id => ({ id })) }, { items: picks.map(p => ({ ...p, id: undefined })) }]));
+	fp[`${CLIENT_USES} (their uses)`] = short(sha(JSON.stringify([...gear, ...consumes].map(id => uses[id] ?? null))));
+	return fp;
+});
+// every usables file at a revision, with why it's stale
+const checkUsables = r =>
+	lsTree(r, 'ui/')
+		.map(f => f.path)
+		.filter(p => USABLES.test(p))
+		.map(file => {
+			const { spec, made, sim, client, inputs, items } = showJson(r, file);
+			let reasons;
+			try {
+				reasons = inputs ? diff(inputs, usablesFingerprint(r, file, spec)).map(k => `${k} changed`) : ['no record of its inputs'];
+				const missing = usablesLists(r, file).trinkets.filter(id => !items?.[id]);
+				if (missing.length) reasons.push(`no entry for ${missing.join(', ')}`);
+			} catch (e) {
+				reasons = [e.message];
+			}
+			return { file, spec, made, sim, client, stale: reasons.length > 0, reasons };
+		});
+const printUsables = list => {
+	const stale = list.filter(u => u.stale);
+	console.log(`${stale.length} of ${list.length} usables files are stale (docs/usables.md).`);
+	for (const u of list) console.log(`  ${u.stale ? 'STALE' : 'ok   '} ${u.file}, made ${u.made}${u.stale ? `: ${u.reasons.join(', ')}` : ''}`);
+};
+
 const benchModes = Object.keys(BENCH).filter(m => fs.existsSync(path.join(dataDir, `${m}_builds.json`)));
 
 // results simmed with DASH_ALLOW_BIN_MISMATCH (build_bins.py), which --record and --record-bench refuse to mark current
@@ -247,6 +343,18 @@ const refuseOverridden = (names, rel) => {
 };
 
 const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => (a[k] ?? null) !== (b[k] ?? null)).sort();
+
+if (args.includes('--usables-fingerprint')) {
+	const file = path.relative(root, path.resolve(opt('--usables-fingerprint')));
+	console.log(JSON.stringify(usablesFingerprint(usablesRev(), file, opt('--usables-spec')), null, 1));
+	process.exit(0);
+}
+if (args.includes('--usables')) {
+	const list = checkUsables(usablesRev());
+	if (args.includes('--json')) console.log(JSON.stringify({ usables: list }, null, 2));
+	else printUsables(list);
+	process.exit(0);
+}
 
 // every build in the report, and every request not in it yet (a new preset)
 const published = JSON.parse(fs.readFileSync(path.join(dataDir, 'builds.json'), 'utf8')).map(b => b.id);
@@ -397,8 +505,10 @@ for (const m of benchModes) {
 	if (st.length) benches.push({ id: m, total: stems.length, presets: st.map(x => x.id), stale: st });
 }
 
+const usables = checkUsables(rev);
+
 if (args.includes('--json')) {
-	console.log(JSON.stringify({ rev, total: builds.length, stale, removed, benches }, null, 2));
+	console.log(JSON.stringify({ rev, total: builds.length, stale, removed, benches, usables }, null, 2));
 } else {
 	console.log(`${stale.length} of ${builds.length} builds are stale at ${rev}.`);
 	for (const s of stale) console.log(`  ${s.id}: ${s.reasons.join(', ')}`);
@@ -411,6 +521,7 @@ if (args.includes('--json')) {
 		for (const s of b.stale) by.set(s.reasons.join(', '), [...(by.get(s.reasons.join(', ')) || []), s.id]);
 		for (const [why, ids] of by) console.log(`    ${ids.join(' ')}: ${why}`);
 	}
+	if (usables.length) printUsables(usables);
 	if (missing.size)
 		console.log(`Fetch the recorded commits to compare them (git fetch --shallow-since=<a date before them> origin master): ${[...missing].join(' ')}`);
 }

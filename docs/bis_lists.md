@@ -631,6 +631,11 @@ slots from the main list, so rank the main list first.
 `FROM` (about 2.5 min). `EFFECTS_OUT` writes them somewhere else, and `EFFECTS_OUT=none` leaves
 them out of a full or `RANK_ONLY` run.
 
+`USABLES_ONLY=1` measures the spec's usables file instead: what each trinket and consumable is
+worth on a fight of any length against any number of enemies (docs/usables.md). A run that writes
+the spec's list or its dungeon list also measures the file again when the spec has one, about
+5 min more, and `USABLES=0` leaves it.
+
 `GEAR_ONLY=1 SPEC=<spec> tools/rotopt/bis_phase0.sh` sims nothing and writes the spec's gear set
 (`gearOut` in `phase0_specs.json`, `ui/<dir>/gear_sets/level60_phase0_<spec>.gear.json`) from the
 picks of its list (`FROM`, the list itself by default) with their enchants. Without `SPEC` it writes

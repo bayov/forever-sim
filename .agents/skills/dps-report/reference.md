@@ -204,6 +204,11 @@ One branch at a time, merged locally and pushed to master. No PRs.
 
 ## B14: BayovCore for our specs
 
+First, in this repo: `node tools/dps_report/stale.mjs --usables` lists the usables files (what
+each trinket and consumable is worth on any fight, `docs/usables.md`). Measure each stale one
+again with the command `tools/sources/stale.py` names (about 5 min a spec) and commit it, so
+the builders below take fresh numbers. B6's list runs already do it for a spec that has one.
+
 **Cloud part**, one Sonnet subagent (≤20 lines: commits, what each builder changed, any
 builder that stopped):
 1. A fresh clone of bayov/wow `main` (add the repo to the session if it lacks it); read its

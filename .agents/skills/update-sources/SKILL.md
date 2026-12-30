@@ -87,6 +87,7 @@ python3 tools/sources/hotfixes.py fetch <new> ItemSet --refresh   # the realms' 
 python3 tools/sources/revealed.py --build <new> --client "<release client>"   # the hidden items' rows
 python3 tools/sources/itemsparse.py <new>+hf                   # item sets, factions, PvP ranks, unique-equip
 python3 tools/sources/enchants.py <new>                        # enchant values
+python3 -I tools/sources/use_items.py <new>                    # items with a use, for docs/usables.md
 python3 tools/sources/racials.py <new> --write                 # racial text for the UI
 python3 tools/sources/abilities.py <new>                       # ability text for the DPS report
 python3 tools/forever_talents/import_db2.py <new>              # talent trees, prints what changes

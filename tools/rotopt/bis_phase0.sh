@@ -248,6 +248,15 @@
 # The use values at 90s (2026-11-20) add their runs to it, so expect about 20 to 25 min. A
 # RANK_ONLY SLOTS=trinket run took 2 min, and EFFECTS_ONLY 1.5 min. The uses against 4 mobs
 # (2026-11-20) made a RANK_ONLY SLOTS=trinket,mainhand run 3 min, and EFFECTS_ONLY 2.5 min.
+#
+# USABLES_ONLY=1 measures the spec's usables file instead (docs/usables.md): what each trinket and
+# consumable is worth, once, for any fight length and enemy count, on the list's picks. A run that
+# writes the spec's list or its dungeon list measures the file again when the spec has one.
+# USABLES=0 leaves it. USABLES_OUT is another path. Arguments after ours go to rotopt.
+#
+#   PHASE=1 USABLES_ONLY=1 tools/rotopt/bis_phase0.sh
+#   PHASE=1 USABLES_ONLY=1 tools/rotopt/bis_phase0.sh -usables-only 19337 -usables-se 0.2
+#   PHASE=1 USABLES_ONLY=1 tools/rotopt/bis_phase0.sh -usables-check /tmp/check.json
 set -e
 
 # The sim the list comes from: the last commit, with a + when the files differ from it. jj where
@@ -419,9 +428,12 @@ from="$(from_path "$spec")"
 pool=tools/rotopt/item_pool.json
 # Written to a temporary file and renamed, so runs started together (one per spec, up to nproc)
 # never read a half-written pool (2026-12-17: four of six parallel runs died on a jq parse error).
-pool_tmp="$pool.$$.tmp"
-go run --tags=with_db ./tools/rotopt -item-pool-write "$pool_tmp" -gear-content "$content"
-mv -f "$pool_tmp" "$pool"
+# USABLES_ONLY searches nothing, so it takes the pool as it is.
+if [ -z "$USABLES_ONLY" ]; then
+	pool_tmp="$pool.$$.tmp"
+	go run --tags=with_db ./tools/rotopt -item-pool-write "$pool_tmp" -gear-content "$content"
+	mv -f "$pool_tmp" "$pool"
+fi
 exclude="$(jq -r --argjson p "$phase" '[(.items[] | select(.phase > $p) | .id), .excluded[].id] | join(",")' "$pool")"
 # skipped is what the user leaves out of their own character for now (avail "skipped" in the hand
 # check). Only a character list ("character": true in the spec table) honours it: the search
@@ -540,6 +552,44 @@ fi
 
 jq '.raid.parties[0].players[0].rotation' "$req" >"$tmp/enh.apl.json"
 settings "$spec" >"$tmp/enh.json"
+
+# The usables file of the spec's list at PHASE (docs/usables.md), measured on that list's picks.
+# USABLES_ONLY=1 runs only this. It covers the trinkets of the list and of its dungeon list.
+usables_out="${USABLES_OUT:-${def_out%.bis.json}.usables.json}"
+dungeon_list="${def_out%.bis.json}.dungeon.bis.json"
+measure_usables() {
+	lists="$def_out"
+	if [ -f "$dungeon_list" ]; then
+		lists="$lists,$dungeon_list"
+	fi
+	jq --slurpfile list "$def_out" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' as $items | .raid.parties[0].players[0].equipment.items = $items' \
+		"$tmp/enh.json" >"$tmp/usables.json"
+	effects=""
+	if [ -f "$def_effects" ]; then
+		effects="-usables-effects $def_effects"
+	fi
+	# What the numbers depend on, for the file's stale check. Without node the file has none, and
+	# the check says so.
+	inputs=""
+	if node tools/dps_report/stale.mjs --usables-fingerprint "${def_out%.bis.json}.usables.json" --usables-spec "$spec" >"$tmp/inputs.json"; then
+		inputs="-usables-inputs $tmp/inputs.json"
+	else
+		echo "No fingerprint for $usables_out, so stale.mjs --usables will call it stale." >&2
+	fi
+	# shellcheck disable=SC2086
+	go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/usables.json" -durs "$dur" \
+		-usables-out "$usables_out" -usables-lists "$lists" $effects $inputs \
+		-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" "$@"
+}
+if [ -n "$USABLES_ONLY" ]; then
+	if [ -n "$bench" ] || [ ! -f "$def_out" ]; then
+		echo "USABLES_ONLY needs a DPS spec with a list at $def_out" >&2
+		exit 1
+	fi
+	measure_usables "$@"
+	exit 0
+fi
+
 rank_only=""
 if [ -n "$USE_READY_ONLY" ]; then
 	EFFECTS_ONLY=1
@@ -799,4 +849,10 @@ fi
 gear_out="$(gear_path "$spec")"
 if [ -z "$OUT" ] && [ "$gear_out" != none ]; then
 	jq -n --slurpfile list "$out" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' | {items: .}' >"$gear_out"
+fi
+
+# The spec's usables file, when it has one: a new list can have a new set, whose trinkets are worth
+# something else, and new trinkets. USABLES=0 skips it.
+if [ -f "$usables_out" ] && [ "${USABLES:-1}" != 0 ] && { [ "$out" = "$def_out" ] || [ "$out" = "$dungeon_list" ]; }; then
+	measure_usables
 fi

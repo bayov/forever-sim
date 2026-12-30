@@ -32,6 +32,8 @@ the registry of every source it checks.
   doesn't touch the file.
 - How old each scrape is, from its `meta` block (tools/sources/meta.py), not
   the file's modification time, which a checkout resets.
+- The usables files (ui/*/bis/*.usables.json, docs/usables.md), against the
+  inputs each records (tools/dps_report/stale.mjs --usables).
 - The daily update routine's open `forever-update/<date>` PRs (with gh).
 - With --addons, whether the installed AtlasLoot Forever changed since we read
   it: the hash of its four data files against assets/db_inputs/atlasloot_db.meta.json.
@@ -79,6 +81,7 @@ CLIENT_INPUTS = [
     ('assets/db_inputs/forever_client_items.meta.json', 'python3 tools/sources/itemsparse.py %s'),
     ('assets/db_inputs/forever_enchants.json', 'python3 tools/sources/enchants.py %s'),
     ('ui/core/forever/racials.meta.json', 'python3 tools/sources/racials.py %s --write'),
+    ('assets/db_inputs/forever_use_items.json', 'python3 -I tools/sources/use_items.py %s'),
     ('assets/db_inputs/forever_client_cache.json', 'python3 tools/sources/dbcache.py <client> --write, for each client (%s)'),
 ]
 
@@ -237,6 +240,10 @@ def check(client_build, addons=None):
     lines += revealed_lines
     todo += revealed_todo
 
+    usables_lines, usables_todo = check_usables()
+    lines += usables_lines
+    todo += usables_todo
+
     talents = talent_builds()
     if talents:
         say('  info  talent trees by class, newest build each names: %s' % ', '.join(
@@ -277,6 +284,26 @@ def check(client_build, addons=None):
         say('  %s %s, fetched %s (%d days ago)' % ('ok   ' if ok else 'OLD  ', rel, m['fetched'], age))
         if not ok:
             todo.append(refresh)
+    return lines, todo
+
+
+def check_usables():
+    """Lines and to-dos about the usables files (docs/usables.md)."""
+    try:
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'dps_report', 'stale.mjs'), '--usables', '--json'],
+                           capture_output=True, text=True, cwd=ROOT)
+        files = json.loads(r.stdout)['usables']
+    except (FileNotFoundError, ValueError, KeyError):
+        return ['  ?     the usables files, tools/dps_report/stale.mjs --usables could not check them'], []
+    lines, todo = [], []
+    for u in files:
+        if not u['stale']:
+            lines.append('  ok    %s, made %s' % (u['file'], u['made']))
+            continue
+        lines.append('  STALE %s, made %s: %s' % (u['file'], u['made'], ', '.join(u['reasons'])))
+        phase = re.search(r'level60_phase(\d+)', u['file'])
+        todo.append('SPEC=%s PHASE=%s USABLES_ONLY=1 tools/rotopt/bis_phase0.sh (about 5 min on 4 cores)' % (
+            u['spec'], phase.group(1) if phase else '0'))
     return lines, todo
 
 

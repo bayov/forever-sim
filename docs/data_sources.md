@@ -61,7 +61,7 @@ report what the client says, so they rank with it when they show client data. Th
 - **Hand-typed data names its source in a comment**, like `// source: wago
   SpellItemEnchantment 1.60.1.70425`, as bayovui does.
 - **Inputs read out of the client's tables name the build** in a meta block:
-  `forever_enchants.json`, `forever_client_items.meta.json`, `ui/core/forever/racials.meta.json`
+  `forever_enchants.json`, `forever_use_items.json`, `forever_client_items.meta.json`, `ui/core/forever/racials.meta.json`
   and `forever-wiki/data/abilities.meta.json`. The talent files have a `source` string and a
   `build` per talent.
 
@@ -178,6 +178,18 @@ report what the client says, so they rank with it when they show client data. Th
   kit recipe, with a meta block naming the build).
 - **Generator:** `gen_db -gen=db` (`ApplyClientEnchantStats`). It stops when a listed enchant
   is missing from the file or gives a stat the sim has no name for.
+- **Refresh:** each new client build. **Behind when:** `stale.py` compares the meta build with
+  the newest client build.
+
+### Items with a use: ItemEffect
+
+- **What:** what each item's use does: its cooldown, the cooldown it shares, its cast time and how
+  far it reaches. The usables file (docs/usables.md) takes the reach from it and checks the sim's
+  cooldowns and cast times against the rest.
+- **Fetcher:** `python3 -I tools/sources/use_items.py <build>` reads ItemEffect, ItemXItemEffect,
+  SpellEffect, SpellRadius, SpellMisc, SpellCastTimes, SpellCooldowns and SpellName through
+  `wago.py` into `assets/db_inputs/forever_use_items.json`: every item of `db.json` with a use, and
+  the consumables `tools/rotopt/usables_consumes.go` measures.
 - **Refresh:** each new client build. **Behind when:** `stale.py` compares the meta build with
   the newest client build.
 

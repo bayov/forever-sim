@@ -377,6 +377,14 @@ func main() {
 		}
 	}
 
+	if *usablesOut != "" {
+		if err := writeUsables(setup, template.Build(start), durations[0]); err != nil {
+			fmt.Fprintf(os.Stderr, "-usables-out: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	if *gearEvalSets != "" {
 		if len(durations) != 1 {
 			fmt.Fprintln(os.Stderr, "-gear-eval-sets needs one fight length in -durs")
