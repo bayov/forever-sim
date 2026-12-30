@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1100.75,
-    "stderr": 0.42,
+    "dps": 1163.06,
+    "stderr": 0.44,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, on the Phase 1 gear set (end-of-phase premise)"
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off, rotation and talents from tools/rotopt/warrior_presets.sh"
   },
   "summary": "Keeps Battle Shout up for its party. The raid's Battle Shout is off.",
   "keyTalents": [
@@ -46,6 +46,7 @@
     "Save Death Wish for the last 33s when that doesn't lose a use. No Recklessness: its 30 min cooldown gives it to one boss a raid night",
     "Blood Fury and Berserking with Death Wish. Elune's Light on cooldown. Trinket on cooldown, with its last use saved for the last 30s. Mighty Rage Potion in the last 20s, and at the pull too when a second one fits",
     "Bloodrage under 20 Rage",
+    "Goblin Sapper Charge on cooldown, and Goblin Land Mine right after a main hand swing, so its 1s cast costs no swing time",
     "Whirlwind at 25+ Rage, then Bloodthirst",
     "During execute, Execute comes first, before Bloodthirst and Whirlwind. That adds 4.1 DPS at 180s on the Phase 0 gear (it lost 4.7 on the synthetic gear's 12% hit)",
     "Reckless Swings on cooldown, but only when no strike is ready, since it takes a 1s GCD. The next 4 swings give 5 more Rage each",
@@ -78,7 +79,7 @@
     "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
     "No Recklessness, since its 30 min cooldown gives it to one boss a raid night."
   ],
-  "notes": "Request from mksettings -spec fury -gear level60_phase0_fury_dw -apl level60_fury_battle_shout -talents 30313113002-050530055120100231 -race Orc -duration 180, then the raid's battleShout removed (standards 23: the duty preset's own shout is the only one). Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one.8 / +1.8 / +1.0 at 120 / 180 / 300 s. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1097.2 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 971.6 to 995.4 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it.",
+  "notes": "Request from mksettings -spec fury -gear level60_phase0_fury_dw -apl level60_fury_battle_shout -talents 30313113002-050530055120100231 -race Orc -duration 180, then the raid's battleShout removed (standards 23: the duty preset's own shout is the only one). Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one.8 / +1.8 / +1.0 at 120 / 180 / 300 s. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1097.2 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 971.6 to 995.4 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it. 2026-12-30: the rotation is ui/warrior/apls/level60_fury_battle_shout.apl.json and the talents its own, both written by tools/rotopt/warrior_presets.sh (tools/dps_report/req_apl.py sync), so the request has the 2026-12-16 re-tune it had missed: the Sapper on cooldown; Blackhand's Breadth's last use is held for the last 30 s again (it was on cooldown since 2026-11-25), which wins on the Phase 1 set at 170 s.",
   "duty": "Battle Shout",
   "baseBuild": "warrior__fury"
 }

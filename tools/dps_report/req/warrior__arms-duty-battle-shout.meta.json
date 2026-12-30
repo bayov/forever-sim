@@ -6,7 +6,7 @@
   "isDefault": false,
   "pr": 4,
   "race": "Orc",
-  "talents": "30303213032215201-05050005012-2",
+  "talents": "30303213132215201-05050005012-1",
   "treeNames": [
     "Arms",
     "Fury",
@@ -19,15 +19,16 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1050.61,
-    "stderr": 0.51,
+    "dps": 1156.61,
+    "stderr": 0.52,
     "iters": 20000,
     "ok": true,
-    "note": "wowsimcli on this request, 180 ± 20 s, 20,000 iterations, seed 1, 2026-12-10, on the Phase 1 gear set (end-of-phase premise)"
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off, rotation and talents from tools/rotopt/warrior_presets.sh"
   },
   "summary": "Keeps Battle Shout up for its party. The raid's Battle Shout is off.",
   "keyTalents": [
     "Mortal Strike",
+    "Spearing Strike",
     "Bloodthrill",
     "Improved Overpower",
     "Weaponmaster",
@@ -43,13 +44,15 @@
     "Sunder Armor as the first GCD. Every warrior does this, and the tanks keep it up after",
     "No Recklessness: its 30 min cooldown gives it to one boss a raid night. Racials and Elune's Light on cooldown",
     "Mighty Rage Potion at the pull, the second in the last 15s. Bloodrage under 20 Rage",
+    "Goblin Sapper Charge on cooldown, and Goblin Land Mine right after a main hand swing, so its 1s cast costs no swing time",
     "Slam at 20+ Rage outside execute, ahead of Mortal Strike (10s cooldown with Improved Slam)",
     "Mortal Strike on cooldown",
+    "Spearing Strike on cooldown after Slam and Mortal Strike, ahead of Overpower. Since the December 15 tuning it gives 15 Rage instead of costing it",
     "Overpower at 5+ Rage after a dodge or Bloodthrill",
     "Keep Rend up outside execute. Then Execute",
-    "Mortal Strike, Overpower, Rend, Execute and Hamstring wait out the 0.1s after a main hand swing, so a Windfury Totem proc from the swing (100 ms cooldown) doesn't take their roll",
+    "Mortal Strike, Spearing Strike, Overpower, Rend, Execute and Hamstring wait out the 0.1s after a main hand swing, so a Windfury Totem proc from the swing (100 ms cooldown) doesn't take their roll",
     "Reckless Swings under 20 Rage, only when no strike is ready, since it takes a 1s GCD. The next 4 swings give 5 more Rage each",
-    "Heroic Strike at 90+ Rage and Hamstring filler at 10+, both outside execute"
+    "Heroic Strike at 80+ Rage and Hamstring filler at 10+, both outside execute"
   ],
   "consumes": [
     "Flask of Natural Aggression",
@@ -76,7 +79,7 @@
     "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
     "No Recklessness, since its 30 min cooldown gives it to one boss a raid night."
   ],
-  "notes": "Request from mksettings -spec arms -gear level60_phase0_arms -apl level60_arms_battle_shout -talents 30303213032215201-05050005012-2 -race Orc -duration 180, then the raid's battleShout removed (standards 23: the duty preset's own shout is the only one). Not the class default: the warrior UI has one spec page and its default Level 60 build is two-hand Fury (Fury Dual Wield until 2026-11-03); this is the only Arms preset. Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. 2026-11-15 (Windfury Totem rolls on every main-hand hit, standards 17): the strikes wait out the 0.1 s after a main hand swing (wfGate=1), ++0.2 / +1.3 / +0.2 and +0.3 / +1.2 / +0.7 at 120 / 180 / 300 s (seeds 1 / 1000003, 20,000 iterations). Waiting out the 0.1 s before the next swing too (wfGate=2) loses on Arms. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1074.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 932.0 to 988.47 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it.",
+  "notes": "Request from mksettings -spec arms -gear level60_phase0_arms -apl level60_arms_battle_shout -talents 30303213032215201-05050005012-2 -race Orc -duration 180, then the raid's battleShout removed (standards 23: the duty preset's own shout is the only one). Not the class default: the warrior UI has one spec page and its default Level 60 build is two-hand Fury (Fury Dual Wield until 2026-11-03); this is the only Arms preset. Raid buffs, Kings and Might, debuffs, consumes, professions (Engineering, Alchemy) and the Level 60 encounter match ui/warrior/presets.ts. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. 2026-11-15 (Windfury Totem rolls on every main-hand hit, standards 17): the strikes wait out the 0.1 s after a main hand swing (wfGate=1), ++0.2 / +1.3 / +0.2 and +0.3 / +1.2 / +0.7 at 120 / 180 / 300 s (seeds 1 / 1000003, 20,000 iterations). Waiting out the 0.1 s before the next swing too (wfGate=2) loses on Arms. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1074.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 932.0 to 988.47 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it. 2026-12-30: the rotation is ui/warrior/apls/level60_arms_battle_shout.apl.json and the talents its own, both written by tools/rotopt/warrior_presets.sh (tools/dps_report/req_apl.py sync), so the request has the 2026-12-16 re-tune it had missed: Spearing Strike for the second Improved Bloodrage point, on cooldown after Slam and Mortal Strike, the Sapper on cooldown and Heroic Strike from 80 Rage.",
   "duty": "Battle Shout",
   "baseBuild": "warrior__arms"
 }

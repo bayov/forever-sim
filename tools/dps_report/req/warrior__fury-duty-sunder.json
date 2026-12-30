@@ -114,8 +114,8 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 11578,
-                        "rank": 3
+                        "rank": 3,
+                        "spellId": 11578
                       }
                     }
                   },
@@ -142,10 +142,8 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Sunder Armor once at the pull. The tanks keep it up after.",
                   "action": {
                     "sequence": {
-                      "name": "sunder",
                       "actions": [
                         {
                           "castSpell": {
@@ -154,13 +152,19 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "name": "sunder"
                     }
-                  }
+                  },
+                  "notes": "Sunder Armor once at the pull. The tanks keep it up after."
                 },
                 {
-                  "notes": "Sunder Armor on duty for the raid: 5 stacks from the pull, then refreshed in its last 3 sec, unless it lasts the fight.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11597
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -174,17 +178,17 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "auraNumStacks": {
-                                        "sourceUnit": {
-                                          "type": "CurrentTarget"
-                                        },
                                         "auraId": {
                                           "spellId": 11597
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -194,17 +198,17 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "auraRemainingTime": {
-                                        "sourceUnit": {
-                                          "type": "CurrentTarget"
-                                        },
                                         "auraId": {
                                           "spellId": 11597
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "3s"
@@ -217,17 +221,17 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "auraRemainingTime": {
-                                  "sourceUnit": {
-                                    "type": "CurrentTarget"
-                                  },
                                   "auraId": {
                                     "spellId": 11597
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
                                   }
                                 }
                               }
@@ -235,17 +239,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11597
-                      }
                     }
-                  }
+                  },
+                  "notes": "Sunder Armor on duty for the raid: 5 stacks from the pull, then refreshed in its last 3 sec, unless it lasts the fight."
                 },
                 {
-                  "notes": "Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 12328
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -254,10 +258,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "const": {
                                         "val": "33s"
@@ -267,18 +271,14 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "spellUsesLostByDelay": {
-                                        "spellId": {
-                                          "spellId": 12328
-                                        },
                                         "delay": {
                                           "math": {
-                                            "op": "OpSub",
                                             "lhs": {
                                               "remainingTime": {}
                                             },
+                                            "op": "OpSub",
                                             "rhs": {
                                               "const": {
                                                 "val": "33s"
@@ -290,9 +290,13 @@
                                           "const": {
                                             "val": "30s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 12328
                                         }
                                       }
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -310,13 +314,9 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 12328
-                      }
                     }
-                  }
+                  },
+                  "notes": "Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -345,101 +345,12 @@
                   "notes": "Recklessness is off: its 30 min cooldown gives it to one boss a raid night."
                 },
                 {
-                  "notes": "Other races can ignore the warning on this line.",
                   "action": {
-                    "condition": {
-                      "or": {
-                        "vals": [
-                          {
-                            "auraIsActive": {
-                              "auraId": {
-                                "spellId": 12328
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpEq",
-                              "lhs": {
-                                "spellUsesRemaining": {
-                                  "spellId": {
-                                    "spellId": 12328
-                                  },
-                                  "minTimeLeft": {
-                                    "const": {
-                                      "val": "30s"
-                                    }
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGt",
-                              "lhs": {
-                                "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "spellId": 20572
-                                  },
-                                  "delay": {
-                                    "max": {
-                                      "vals": [
-                                        {
-                                          "spellTimeToReady": {
-                                            "spellId": {
-                                              "spellId": 12328
-                                            }
-                                          }
-                                        },
-                                        {
-                                          "math": {
-                                            "op": "OpSub",
-                                            "lhs": {
-                                              "remainingTime": {}
-                                            },
-                                            "rhs": {
-                                              "const": {
-                                                "val": "33s"
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "minTimeLeft": {
-                                    "const": {
-                                      "val": "15s"
-                                    }
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0"
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
                     "castSpell": {
                       "spellId": {
                         "spellId": 20572
                       }
-                    }
-                  }
-                },
-                {
-                  "notes": "Other races can ignore the warning on this line.",
-                  "action": {
+                    },
                     "condition": {
                       "or": {
                         "vals": [
@@ -452,19 +363,19 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpEq",
                               "lhs": {
                                 "spellUsesRemaining": {
-                                  "spellId": {
-                                    "spellId": 12328
-                                  },
                                   "minTimeLeft": {
                                     "const": {
                                       "val": "30s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "spellId": 12328
                                   }
                                 }
                               },
+                              "op": "OpEq",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -474,13 +385,8 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "spellId": 26297,
-                                    "tag": 2
-                                  },
                                   "delay": {
                                     "max": {
                                       "vals": [
@@ -493,10 +399,10 @@
                                         },
                                         {
                                           "math": {
-                                            "op": "OpSub",
                                             "lhs": {
                                               "remainingTime": {}
                                             },
+                                            "op": "OpSub",
                                             "rhs": {
                                               "const": {
                                                 "val": "33s"
@@ -511,9 +417,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "spellId": 20572
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -523,36 +433,131 @@
                           }
                         ]
                       }
-                    },
+                    }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
+                },
+                {
+                  "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 26297,
                         "tag": 2
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "auraIsActive": {
+                              "auraId": {
+                                "spellId": 12328
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesRemaining": {
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "30s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 12328
+                                  }
+                                }
+                              },
+                              "op": "OpEq",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "max": {
+                                      "vals": [
+                                        {
+                                          "spellTimeToReady": {
+                                            "spellId": {
+                                              "spellId": 12328
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "math": {
+                                            "lhs": {
+                                              "remainingTime": {}
+                                            },
+                                            "op": "OpSub",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "33s"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 26297,
+                                    "tag": 2
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
-                  }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Elune's Light on cooldown. Other races can ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 1259799
                       }
                     }
-                  }
+                  },
+                  "notes": "Elune's Light on cooldown. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "otherId": "OtherActionPotion"
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLe",
                               "rhs": {
                                 "const": {
                                   "val": "20s"
@@ -562,18 +567,14 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "otherId": "OtherActionPotion"
-                                  },
                                   "delay": {
                                     "math": {
-                                      "op": "OpSub",
                                       "lhs": {
                                         "remainingTime": {}
                                       },
+                                      "op": "OpSub",
                                       "rhs": {
                                         "const": {
                                           "val": "20s"
@@ -585,9 +586,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "otherId": "OtherActionPotion"
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -596,11 +601,6 @@
                             }
                           }
                         ]
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "otherId": "OtherActionPotion"
                       }
                     }
                   }
@@ -611,40 +611,99 @@
                       "spellId": {
                         "itemId": 13965
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "30s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "math": {
+                                      "lhs": {
+                                        "remainingTime": {}
+                                      },
+                                      "op": "OpSub",
+                                      "rhs": {
+                                        "const": {
+                                          "val": "30s"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "itemId": 13965
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
-                  },
-                  "notes": "Blackhand's Breadth on cooldown: its mark beats holding it for the last 30 s."
+                  }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2687
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLt",
                         "lhs": {
                           "currentRage": {}
                         },
+                        "op": "OpLt",
                         "rhs": {
                           "const": {
                             "val": "20"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 2687
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Sapper and trinkets.",
                   "action": {
                     "autocastOtherCooldowns": {}
-                  }
+                  },
+                  "notes": "Sapper and trinkets."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 5,
+                        "spellId": 20662
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -655,17 +714,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20662,
-                        "rank": 5
-                      }
                     }
                   }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 4,
+                        "spellId": 23894
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -676,26 +735,25 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 23894,
-                        "rank": 4
-                      }
                     }
                   }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1680
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "25"
@@ -710,17 +768,16 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1680
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1329555
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -731,41 +788,42 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1329555
-                      }
                     }
-                  }
+                  },
+                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 8,
+                        "spellId": 11567,
+                        "tag": 1
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpGe",
                         "lhs": {
                           "currentRage": {}
                         },
+                        "op": "OpGe",
                         "rhs": {
                           "const": {
                             "val": "70"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11567,
-                        "tag": 1,
-                        "rank": 8
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "For the procs.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 3,
+                        "spellId": 7373
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -774,10 +832,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentRage": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "10"
@@ -804,17 +862,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 7373,
-                        "rank": 3
-                      }
                     }
-                  }
+                  },
+                  "notes": "For the procs."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2458
+                      }
+                    },
                     "condition": {
                       "not": {
                         "val": {
@@ -824,11 +882,6 @@
                             }
                           }
                         }
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 2458
                       }
                     }
                   }
