@@ -2,7 +2,7 @@
  "spec": "enh",
  "list": "level60_phase1",
  "made": "2026-12-30",
- "sim": "056bf2c8a09b",
+ "sim": "dee4a4b83944+",
  "client": "1.60.1.71619",
  "dps": 1195,
  "inputs": {
@@ -16,7 +16,7 @@
   "sim/shaman": "f6c0dce2ceb6",
   "tools/dps_report/req/shaman__enhancement-level60.json": "37761c2794ac",
   "sim/*.go": "faa546bc2dd3",
-  "tools/rotopt/usables*.go": "341f0f524b91",
+  "tools/rotopt/usables*.go": "438d7b7504a9",
   "the spec (tools/rotopt/phase0_specs.json)": "a85a2f918a25",
   "the BiS list's picks": "74792db73ce5",
   "the items it covers": "65521a44bdbe",

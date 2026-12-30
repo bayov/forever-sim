@@ -16,6 +16,27 @@ import (
 // over the same set without its effects, against usablesItem.score. On one exact length the error also
 // holds what that length adds, like a last cast that just fits. -usables-check-spread leaves that out.
 
+// atPull is how many seconds into the fight a use still counts as one at the pull, where the first
+// use's own damage holds (BayovCore's Usables.lua has the same number).
+const atPull = 5
+
+// score is the DPS the item adds on a fight of T seconds against n enemies, with its use ready r
+// seconds after the pull. It lives here, out of the files the usables are stale by, since nothing
+// measures with it.
+func (it *usablesItem) score(T float64, n int, r float64) float64 {
+	total := it.Passive * T
+	if u := it.Use; u != nil {
+		for i := range useCount(T, r, u.CD) {
+			damage := u.Damage
+			if i == 0 && r <= atPull && u.First != nil {
+				damage = *u.First
+			}
+			total += useClip(T, r, u.CD, u.Secs, i)*damage*u.enemies(n) - u.Cost
+		}
+	}
+	return total / T
+}
+
 type usablesCase struct {
 	ID      int32   `json:"id"`
 	Name    string  `json:"name"`

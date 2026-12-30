@@ -26,11 +26,12 @@ dps   = total / T
 ```
 
 The number of uses is whole (user ruling, 2026-12-30: "I want discrete values"). A 5 min use goes off
-once in 300 seconds and twice in 301, and a 7 min boss gets two uses of a 5 min item and three of a
-3 min one. The first use takes `first` for its `damage` when the item has one. The cost counts once a
-use, however many enemies it hits.
+once in 300 seconds and twice in 301, and a 7 min boss gets two uses of a 5 min item and three of a 3
+min one. The first use takes `first` for its `damage` when the item has one and it's pressed at the pull
+(within 5 seconds). One that comes later, off a cooldown or behind another trinket, takes `damage`. The
+cost counts once a use, however many enemies it hits.
 
-`usablesItem.score` in `tools/rotopt/usables_file.go` is the formula in Go, and
+`usablesItem.score` in `tools/rotopt/usables_check.go` is the formula in Go, and
 `tools/rotopt/usables_test.go` its cases. Change it there and in BayovCore together.
 
 ## The file
@@ -128,11 +129,30 @@ It sims every item on fights of 45, 110, 240 and 420 seconds against 1, 2 and 4 
 worst error. `-usables-check-spread 10` takes fights up to 10 seconds longer or shorter than those.
 
 On 2026-12-30 the mean error was 0.57 DPS over 39 of the 45 items (468 fights), where the sims' own noise
-was 0.26, and the worst 5.7. At one enemy the mean was 0.40, at four 0.78. The explosives with a cast
-time are within 3 DPS. The formula stays off for these:
+was 0.26, and the worst 5.7. At one enemy the mean was 0.40, at four 0.78.
 
-- **Mana uses** (see What it leaves out), up to 25 DPS low on a long fight against 4 enemies. The
-  Golden Banana, which gives some Intellect and Spirit too, is 3.6 low on 7 minutes of 4.
+A second check that day used the fights we have, with the list's own rotation: the latest Barrow Deeps
+and Hyjal kills (79 to 232 seconds), Onyxia at 438 to 857, two longer ones, and pulls of 4 enemies at
+24 to 33 seconds. All 20 trinkets were ready at the pull, and BayovCore's own code gave the scores.
+
+- The best trinket was the sim's in 27 of 28 fights, and a tie in the other.
+- The best pair was the sim's, or within its noise, in 27 of 28. On Ancient of Decay it was 3.0 DPS
+  behind when the sim pressed Chained Essence of Eranikus first, and tied when it pressed Blackhand's
+  Breadth first, as the formula counts it.
+- The mean error of a raid pair was 0.5 DPS. On the short pulls it was 3.7, and up to 33 of 277 too high
+  for two uses that share a cooldown. The rotation holds Rage of the Farseer for Eranikus, so a trinket
+  pressed ahead of it delays Rage too. The order of the pairs held.
+
+The formula stays off for these:
+
+- **Mana uses** (see What it leaves out). Burst of Knowledge and Second Wind are up to 5 DPS low on a
+  4 minute boss with 2 enemies. The Golden Banana, which gives some Intellect and Spirit too, is 3.6 low
+  on 7 minutes of 4.
+- **Explosives with a cast, on one exact length.** Whether a last cast still fits moves the sim by up to
+  20 DPS from one length to the next on a pull of 4. Over 21 lengths from 20 to 60 seconds the land mine
+  was 1.4 DPS high.
+- **Procs on short pulls of 4.** Heart of Wyrmthalak, Hand of Justice, Maelstrom and Inverted Stopwatch
+  gain 3 to 7 DPS more there than the file says, where the best trinkets are worth 100 and up.
 - **Buffs against several enemies.** A few gain some from more enemies, too little to count as hitting
   them all: Major Spellblasting Potion is 5.6 DPS low on a 45 second pull of 4, and Manual Crowd
   Pummeler 5.7 of 69 low on 7 minutes of 4.

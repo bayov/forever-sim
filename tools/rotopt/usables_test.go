@@ -53,6 +53,8 @@ func TestUsablesScore(t *testing.T) {
 		{"two sappers in 7 min", sapper, 420, 1, 0, 1428},
 		{"four enemies", sapper, 300, 4, 0, 714 * 4},
 		{"the cap", sapper, 300, 14, 0, 7140},
+		{"the first use at the pull", buff, 300, 1, 5, 1500 + 2*1000},
+		{"a first use that comes later is like the others", buff, 300, 1, 60, 2 * 1000},
 		{"cost counts once a use", mine, 60, 4, 0, 505*4 - 95},
 		{"cost of each use", mine, 61, 1, 0, 2 * (505 - 95)},
 		{"a cost can outweigh the use", usablesItem{Use: &usablesUse{CD: 60, Damage: 50, Cost: 95}}, 60, 1, 0, -45},
@@ -61,7 +63,7 @@ func TestUsablesScore(t *testing.T) {
 		{"the second use cut to 5 of 20 sec", buff, 125, 1, 0, 1500 + 250},
 		{"the first use cut to half", buff, 10, 1, 0, 750},
 		{"ready too late", buff, 30, 1, 30, 0},
-		{"ready 30 sec in", buff, 130, 1, 30, 1500},
+		{"ready 30 sec in", buff, 130, 1, 30, 1000},
 		{"passive only", proc, 170, 4, 0, 13 * 170},
 		{"passive and uses", both, 200, 1, 0, 1000 + 1800},
 	} {
