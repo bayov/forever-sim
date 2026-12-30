@@ -1395,15 +1395,15 @@ func TestMageFlamestrikeHitIsBinary(t *testing.T) {
 	}
 }
 
-// Under Forever cast speed shortens Blizzard's waves, rounded to the ms, and Blizzard keeps its 8 s,
-// gaining the waves that fit, as Hurricane does (user ruling 2026-12-22; our logs with Warchief's
-// Blessing: about every 0.86 s, 9 waves). 15%: 1 s / 1.15 = 870 ms, 8 s / 870 ms = 9 waves.
+// Cast speed doesn't shorten Blizzard's waves under Forever: 8 waves 1 s apart at 15% too (user
+// ruling 2026-12-30; Dec 19 and 24 Warcraft Logs, 13 channels by 2 mages with hasted casts all
+// wave about 0.98 s apart). From 2026-12-22 to 30 they were hasted: 870 ms, 9 waves at 15%.
 func TestMageBlizzardCastSpeed(t *testing.T) {
 	for _, c := range []struct {
 		castSpeed  float64
 		wantPeriod time.Duration
 		wantTicks  int32
-	}{{1, time.Second, 8}, {1.15, 870 * time.Millisecond, 9}} {
+	}{{1, time.Second, 8}, {1.15, time.Second, 8}} {
 		sim, mage := newMageSim(t, "")
 		target := mage.CurrentTarget
 		mage.MultiplyCastSpeed(c.castSpeed)

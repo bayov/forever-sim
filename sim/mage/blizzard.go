@@ -95,11 +95,13 @@ func (mage *Mage) newBlizzardSpellConfig(rank int) core.SpellConfig {
 			},
 			NumberOfTicks: numTicks,
 			TickLength:    tickLength,
-			// Under Forever cast speed shortens the waves and Blizzard keeps its 8 s, gaining the waves
-			// that fit, as Hurricane does (user ruling 2026-12-22; our logs with Warchief's Blessing's
-			// 15% cast speed: 60 of 78 channels wave about every 0.86 s, 9 waves and 10 in a few, against
-			// 7 of 628 without it). wowsims/forever leaves it at 1 s. Before that it was unhasted.
-			AffectedByCastSpeed: mage.Env.IsForever(),
+			// Cast speed doesn't shorten the waves, as wowsims/forever has it (user ruling 2026-12-30). In
+			// Forever's Warcraft Logs of Dec 19 and 24, 13 channels by 2 mages whose casts were hasted
+			// (Scorch 1.30 s, Warchief's Blessing) waved about 0.98 s apart. Our logs up to Dec 10 had
+			// all 49 such channels wave about every 0.852 s, so the Dec 17 hotfix that stopped Rain of
+			// Fire's channel benefiting from haste likely did this too (it doesn't name Blizzard). From
+			// 2026-12-22 to 30 ours hasted the waves under Forever, Blizzard keeping its 8 s.
+			AffectedByCastSpeed: false,
 			BonusCoefficient:    spellCoeff,
 			OnSnapshot: func(sim *core.Simulation, target *core.Unit, dot *core.Dot, isRollover bool) {
 				dot.Snapshot(target, baseDamage, isRollover)

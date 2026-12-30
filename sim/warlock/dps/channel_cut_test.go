@@ -10,12 +10,11 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
-// TestWarlockChannelCutHasNoDelay: a channel that runs to its end is followed by the channel clip
-// delay (115 ms here, as on the report), but one the rotation cuts to cast something else is
-// followed by that cast at once (user ruling 2026-12-28: a logged cut is the next cast's start).
-// Drain Life is channelled back to back and cut when Corruption drops, to put Corruption up again
+// TestWarlockChannelCutHasDelay: a channel that runs to its end and one the rotation cuts to cast
+// something else are both followed by the channel clip delay (115 ms here, as on the report; user
+// ruling 2026-12-30, reversing 2026-12-28's no delay after a cut). Drain Life is channelled back to back and cut when Corruption drops, to put Corruption up again
 // (rank 1 of each, so the mana lasts).
-func TestWarlockChannelCutHasNoDelay(t *testing.T) {
+func TestWarlockChannelCutHasDelay(t *testing.T) {
 	player := &proto.Player{
 		Race:               proto.Race_RaceOrc,
 		Class:              proto.Class_ClassWarlock,
@@ -67,16 +66,15 @@ func TestWarlockChannelCutHasNoDelay(t *testing.T) {
 		}
 		// The log rounds its times to 10 ms. A cut comes at a tick, a second or more before the end.
 		gap := now - channelEnd
+		kind := "full"
 		if channelEnd < channelUntil-0.5 {
 			cuts++
-			if gap > 0.0001 {
-				t.Errorf("a cast %.3f sec after the Drain Life cut at %.3f, want none", gap, channelEnd)
-			}
+			kind = "cut"
 		} else {
 			full++
-			if gap < 0.1 || gap > 0.13 {
-				t.Errorf("a cast %.3f sec after the full Drain Life ended at %.3f, want 0.115", gap, channelEnd)
-			}
+		}
+		if gap < 0.1 || gap > 0.13 {
+			t.Errorf("a cast %.3f sec after the %s Drain Life ended at %.3f, want 0.115", gap, kind, channelEnd)
 		}
 		channelEnd = 0
 	}
