@@ -131,11 +131,6 @@ On 2026-12-30 the mean error was 0.57 DPS over 39 of the 45 items (468 fights), 
 was 0.26, and the worst 5.7. At one enemy the mean was 0.40, at four 0.78. The explosives with a cast
 time are within 3 DPS. The formula stays off for these:
 
-- **Oil of Immolation.** The sim uses it once a fight, at the pull, because its later uses wait for a
-  moment that never comes under Forever (a main-hand swing's own, but swings land 10 ms later). So the
-  file has the pull use's damage, no cost, and the time from one use to the next worked out from the
-  swing timer. With that fixed in a copy of the sim, a use was worth 299 with a cost of 65, so the file
-  has the oil 4 to 8 DPS too high against one enemy and 6 to 12 against 4.
 - **Mana uses** (see What it leaves out), up to 25 DPS low on a long fight against 4 enemies. The
   Golden Banana, which gives some Intellect and Spirit too, is 3.6 low on 7 minutes of 4.
 - **Buffs against several enemies.** A few gain some from more enemies, too little to count as hitting
