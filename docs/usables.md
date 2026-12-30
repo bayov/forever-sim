@@ -18,7 +18,7 @@ For a fight of `T` seconds against `N` enemies, with the use ready `r` seconds a
 it's ready at the pull, about 30 for an item we just equipped):
 
 ```
-uses  = 0 when r >= T, else ceil((T - r) / cd)
+uses  = 0 when r >= T - delay, else ceil((T - delay - r) / cd)
 clip  = min(1, (T - r - i * cd) / secs) for use i from 0, and 1 when secs is 0
 hit   = min(N, cap) when hits is "all", else 1
 total = passive * T + sum over the uses of (clip * damage * hit) - cost * uses
@@ -47,6 +47,8 @@ build of the client's facts), `dps` (the set's DPS at 170s) and `inputs` (see Ke
   - `cd`, and `group` with `groupCd` for the cooldown it shares: `burst` (offensive on-use trinkets),
     `explosive`, `potion`, `attack speed`, `defensive`.
   - `secs`: how long it works. A use cut off by the end of the fight counts for the part that fit.
+  - `delay`: how long after the press an instant use's damage comes, all at once: the Goblin Land Mine's
+    13.4 second fuse. A use with less than that left does nothing, so it isn't counted.
   - `damage`: what one use adds on each enemy it hits. For a buff it's the damage we deal more.
   - `first`: the first use's, when it differs beyond noise. The pull has the most cooldowns to buff. On
     a use with a cast time it's lower: at the pull the cast pushes back everything we open with.
@@ -89,7 +91,7 @@ it shares its cooldown with.
   against 1 and 4 enemies. The two enemy counts tell its damage from its cost, and the two lengths
   tell the first use from the later ones. A least squares fit of the formula gives the numbers.
 - Each run's fights differ in length by up to 2 minutes, all with the same number of uses.
-  On one exact length the last cast of a fight either still fits or doesn't. The Goblin Land Mine's 1
+  On one exact length the last cast of a fight either still fits or doesn't. Dynamite's 1
   second cast at the pull pushes everything after it 1 second later, so at 60 seconds it cost a shock
   now and then and looked 3 times as dear as at 50 seconds.
 - A use that's only damage takes the damage from its own spells, which the sim counts hit by hit.

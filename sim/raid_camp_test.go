@@ -123,7 +123,7 @@ func TestRaidForeverSunderRamp(t *testing.T) {
 		rsr.Raid.Debuffs.SunderArmor = full
 		rsr.Raid.Debuffs.SunderRamp = ramp
 		rsr.Encounter.DurationVariation = 0
-		rsr.SimOptions = &proto.SimOptions{Iterations: 300, RandomSeed: 3}
+		rsr.SimOptions = &proto.SimOptions{Iterations: 3000, RandomSeed: 3}
 		res := runRaid(t, rsr)
 		uptime := 0.0
 		for _, a := range res.EncounterMetrics.Targets[0].Auras {

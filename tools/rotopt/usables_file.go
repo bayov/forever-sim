@@ -42,7 +42,10 @@ type usablesUse struct {
 	Group   string  `json:"group,omitempty"`
 	GroupCD float64 `json:"groupCd,omitempty"`
 	Secs    float64 `json:"secs"`
-	Damage  float64 `json:"damage"`
+	// Delay is how long after the press the damage comes, all at once (the land mine's fuse). A use
+	// too late for it does nothing, so it isn't pressed.
+	Delay  float64 `json:"delay,omitempty"`
+	Damage float64 `json:"damage"`
 	// First is the first use's damage, when it differs from the later ones' beyond noise.
 	First  *float64 `json:"first,omitempty"`
 	Hits   usesHits `json:"hits"`
@@ -193,7 +196,7 @@ func (it *usablesItem) keepOld(old *usablesItem) {
 			}
 			return or
 		}
-		same := u.CD == o.CD && u.Secs == o.Secs && u.Hits == o.Hits && u.Cap == o.Cap && u.Stat == o.Stat && u.Amount == o.Amount
+		same := u.CD == o.CD && u.Secs == o.Secs && u.Delay == o.Delay && u.Hits == o.Hits && u.Cap == o.Cap && u.Stat == o.Stat && u.Amount == o.Amount
 		if same && near(u.Damage, o.Damage, it.SE.Damage, old.SE.Damage) && near(u.Cost, o.Cost, it.SE.Cost, old.SE.Cost) &&
 			near(value(u.First, u.Damage), value(o.First, o.Damage), max(it.SE.First, it.SE.Damage), max(old.SE.First, old.SE.Damage)) {
 			u.Damage, u.First, u.Cost = o.Damage, o.First, o.Cost

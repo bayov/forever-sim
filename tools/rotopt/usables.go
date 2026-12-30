@@ -207,7 +207,7 @@ func (u *usablesRunner) pair(on, off *usableRun, se, maxSecs float64) (gain, std
 // useWindows are the fights of a use: a short one it's used once in, and longer ones it's used
 // several times in. A use with a cast time costs something else on each length, so it gets a window for every number of uses.
 func useWindows(f useFacts) []window {
-	cd, secs := f.cd, f.secs
+	cd, secs := f.cd, f.secs+f.delay
 	var short window
 	short.lo = max(33, secs+5)
 	short.hi = short.lo + usablesShort
@@ -259,7 +259,7 @@ type useFit struct {
 func useWeights(f useFacts, w window, enemies float64) [3]float64 {
 	uses := func(T float64, from, to int) float64 {
 		sum := 0.0
-		for i := from; i < min(to, useCount(T, 0, f.cd)); i++ {
+		for i := from; i < min(to, f.uses(T)); i++ {
 			sum += useClip(T, 0, f.cd, f.secs, i)
 		}
 		return sum
@@ -267,7 +267,7 @@ func useWeights(f useFacts, w window, enemies float64) [3]float64 {
 	return [3]float64{
 		w.mean(func(T float64) float64 { return enemies * uses(T, 0, 1) / T }),
 		w.mean(func(T float64) float64 { return enemies * uses(T, 1, math.MaxInt) / T }),
-		w.mean(func(T float64) float64 { return -float64(useCount(T, 0, f.cd)) / T }),
+		w.mean(func(T float64) float64 { return -float64(f.uses(T)) / T }),
 	}
 }
 
@@ -340,7 +340,7 @@ func fitUse(f useFacts, samples []useSample, hits usesHits, cost *float64) useFi
 		}
 		return 1
 	}
-	splitFirst := f.everyUseAt == 0 && slices.ContainsFunc(samples, func(s useSample) bool { return useCount(s.w.mid(), 0, f.cd) > 1 })
+	splitFirst := f.everyUseAt == 0 && slices.ContainsFunc(samples, func(s useSample) bool { return f.uses(s.w.mid()) > 1 })
 	fitCost := bool(hits) && cost == nil
 	if cost != nil {
 		fit.cost = *cost
@@ -446,7 +446,7 @@ func directDamage(f useFacts, samples []useSample, enemies func(int) float64, sp
 		sum := func(from, to int) float64 {
 			return w.mean(func(T float64) float64 {
 				t := 0.0
-				for i := from; i < min(to, useCount(T, 0, f.cd)); i++ {
+				for i := from; i < min(to, f.uses(T)); i++ {
 					t += useClip(T, 0, f.cd, f.secs, i)
 				}
 				return t
@@ -542,7 +542,7 @@ func (u *usablesRunner) measure(src usableSource) (*usablesItem, []string) {
 		}
 		fit = u.fit(src, facts, enc, nil, nil)
 		facts.cd = math.Round(facts.cd)
-		use := &usablesUse{CD: facts.cd, Group: facts.group, GroupCD: facts.groupCD, Secs: facts.secs, Hits: fit.hits, Stat: facts.stat, Amount: facts.amount}
+		use := &usablesUse{CD: facts.cd, Group: facts.group, GroupCD: facts.groupCD, Secs: facts.secs, Delay: facts.delay, Hits: fit.hits, Stat: facts.stat, Amount: facts.amount}
 		if src.consume != nil {
 			use.Note = src.consume.note
 		}

@@ -1446,9 +1446,17 @@ func registerExplosivesCD(agent Agent, consumes *proto.Consumes) {
 // How close to the target the explosives that aren't thrown must be used. Goblin Sapper Charge
 // (13241) hits every enemy within 10 yd of the user (effect 0, radius 10 around the caster). The
 // Goblin Land Mine (4100) puts the mine down at the user's feet, and its Detonation (4043) hits
-// every enemy within 10 yd of the mine. What sets the mine off is the server's, so the sim takes
-// the blast's reach. Thrown explosives reach any target in range.
+// every enemy within 10 yd of the mine. The mine goes off once its fuse has run and an enemy is near
+// (goblinLandMineFuse), so the sim takes the blast's reach. Thrown explosives reach any target in range.
 const explosiveBlastRadius = 10
+
+// How long after we lay it a Goblin Land Mine goes off. Laying it is instant and off the GCD
+// (4100, cast time index 1), and it summons the mine (creature 7527) for 60 sec. No client row has
+// the fuse. On Forever's Warcraft Logs (2026-12-30) the same mine, laid by Weegli in Zul'Farrak
+// (21688), went off 13.40 sec after the summon (median of 25; 17 between 13.17 and 13.43), never
+// before 12.55, and later when no enemy was near. Mobs hitting it earlier didn't set it off. We found
+// no player's mine in those logs, so its fuse and its crits are still to check in game (notes.md).
+const goblinLandMineFuse = 13400 * time.Millisecond
 
 // The explosives whose client row states the stun mechanic (Mechanic 12 in client 70425): Thorium
 // Grenade 19769, EZ-Thro Thorium Grenade 1269330 and EZ-Thro Dark Bomb 1269334. Under Forever a
@@ -1463,7 +1471,6 @@ var stunExplosives = map[int32]bool{
 }
 
 // Creates a spell object for the common explosive case.
-// TODO: create 10s delay on Goblin Landmine cast to damage
 //
 // Under Forever throwing one leaves the melee swing timer running (SpellFlagKeepsSwingTimer), though
 // no row states Do Not Reset Combat Timers: the next swing lands on its old schedule and a swing due
@@ -1559,7 +1566,16 @@ func (character *Character) newThoriumGrenadeSpell(sharedTimer *Timer) *Spell {
 	return character.GetOrRegisterSpell(character.newBasicExplosiveSpellConfig(sharedTimer, ThoriumGrenadeActionID, SpellSchoolFire, 300, 500, Cooldown{}, 0, 0))
 }
 func (character *Character) newGoblinLandMineSpell(sharedTimer *Timer) *Spell {
-	return character.GetOrRegisterSpell(character.newBasicExplosiveSpellConfig(sharedTimer, GoblinLandMineActionID, SpellSchoolFire, 394, 506, Cooldown{}, 0, 0))
+	config := character.newBasicExplosiveSpellConfig(sharedTimer, GoblinLandMineActionID, SpellSchoolFire, 394, 506, Cooldown{}, 0, 0)
+	config.Cast.DefaultCast.CastTime = 0
+	detonate := config.ApplyEffects
+	config.ApplyEffects = func(sim *Simulation, target *Unit, spell *Spell) {
+		StartDelayedAction(sim, DelayedActionOptions{
+			DoAt:     sim.CurrentTime + goblinLandMineFuse,
+			OnAction: func(sim *Simulation) { detonate(sim, target, spell) },
+		})
+	}
+	return character.GetOrRegisterSpell(config)
 }
 
 ///////////////////////////////////////////////////////////////////////////

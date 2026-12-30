@@ -40,6 +40,7 @@ func TestUsablesScore(t *testing.T) {
 	sapper := usablesItem{Use: &usablesUse{CD: 300, Damage: 714, Hits: hitsAll, Cap: 10}}
 	mine := usablesItem{Use: &usablesUse{CD: 60, Damage: 505, Cost: 95, Hits: hitsAll}}
 	buff := usablesItem{Use: &usablesUse{CD: 120, Secs: 20, Damage: 1000, First: &first}}
+	fuse := usablesItem{Use: &usablesUse{CD: 60, Delay: 13.4, Damage: 505, Hits: hitsAll}}
 	proc := usablesItem{Passive: 13}
 	both := usablesItem{Passive: 5, Use: &usablesUse{CD: 180, Damage: 900}}
 	for _, c := range []struct {
@@ -64,6 +65,10 @@ func TestUsablesScore(t *testing.T) {
 		{"the first use cut to half", buff, 10, 1, 0, 750},
 		{"ready too late", buff, 30, 1, 30, 0},
 		{"ready 30 sec in", buff, 130, 1, 30, 1000},
+		{"a fuse that ends in time", fuse, 30, 4, 0, 505 * 4},
+		{"a fuse longer than the fight", fuse, 13, 4, 0, 0},
+		{"a second use too late to go off", fuse, 73, 4, 0, 505 * 4},
+		{"a second use that goes off", fuse, 74, 4, 0, 2 * 505 * 4},
 		{"passive only", proc, 170, 4, 0, 13 * 170},
 		{"passive and uses", both, 200, 1, 0, 1000 + 1800},
 	} {
@@ -124,14 +129,14 @@ func TestFitUseWithACast(t *testing.T) {
 }
 
 func TestUseWindows(t *testing.T) {
-	for _, f := range []useFacts{{cd: 60, secs: 1, cast: 1}, {cd: 90, secs: 10}, {cd: 120, secs: 20}, {cd: 180, secs: 30}, {cd: 300}, {cd: 360, secs: 20}, {cd: 600, secs: 18}} {
+	for _, f := range []useFacts{{cd: 60, secs: 1, cast: 1}, {cd: 60, delay: 13.4}, {cd: 90, secs: 10}, {cd: 120, secs: 20}, {cd: 180, secs: 30}, {cd: 300}, {cd: 360, secs: 20}, {cd: 600, secs: 18}} {
 		windows := useWindows(f)
 		if len(windows) < 2 {
 			t.Errorf("cd %g: %d windows, want a short and a long one", f.cd, len(windows))
 		}
 		for i, w := range windows {
 			// The same whole uses in every fight of a window.
-			if lo, hi := useCount(w.lo, 0, f.cd), useCount(w.hi, 0, f.cd); lo != hi || w.hi <= w.lo || (i == 0) != (lo == 1) {
+			if lo, hi := f.uses(w.lo), f.uses(w.hi); lo != hi || w.hi <= w.lo || (i == 0) != (lo == 1) {
 				t.Errorf("cd %g: window %v has %d to %d uses", f.cd, w, lo, hi)
 			}
 			if clip := useClip(w.lo, 0, f.cd, f.secs, useCount(w.lo, 0, f.cd)-1); clip < 1 {

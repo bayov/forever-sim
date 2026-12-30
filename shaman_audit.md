@@ -1765,7 +1765,7 @@ GetManaRegen on the level 30 Orc shaman, while not casting, in mana a second (th
   - Land Mine 4100: an instant summon (cast time index 1, 0 ms) of a mine for 60 sec. Its Detonation 4043 deals 450 with 0.2489 variance, so 394 to 506. Engineering 195.
   - Solid Dynamite 12419: 250 with 0.296 variance, cast time index 4 (1000 ms). The dynamites and the grenade share category 24.
   - A level 30 engineer can reach 225 skill, so both explosives are usable.
-- The one mismatch: placing the Land Mine is instant in the client, and the sim gives it the dynamites' 1 sec cast. The real cost may be the wait until the mine goes off (an old TODO asks for a 10 sec delay), and no source gives that timing.
+- The one mismatch: placing the Land Mine is instant in the client, and the sim gives it the dynamites' 1 sec cast. The real cost may be the wait until the mine goes off (an old TODO asks for a 10 sec delay), and no source gives that timing. Changed 2026-12-30: the sim lays it instantly, and it goes off 13.4 sec later, as Forever's Warcraft Logs show for the same mine laid by an NPC (notes.md).
 - No sim change. Making the mine instant is a core change for every class, and the warrior, rogue and paladin rotations time it around swings, so it waits for the beta.
 - notes.md Need to Verify (Beta): is placing the mine instant, does an explosive with a cast time reset or hold our swing timer and does an instant one touch it, and how soon does the mine go off.
 - No new test. The values match the client and the suite stays small.

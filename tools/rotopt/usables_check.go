@@ -26,7 +26,7 @@ const atPull = 5
 func (it *usablesItem) score(T float64, n int, r float64) float64 {
 	total := it.Passive * T
 	if u := it.Use; u != nil {
-		for i := range useCount(T, r, u.CD) {
+		for i := range useCount(T-u.Delay, r, u.CD) {
 			damage := u.Damage
 			if i == 0 && r <= atPull && u.First != nil {
 				damage = *u.First

@@ -27,6 +27,7 @@ type useFacts struct {
 	groupCD    float64
 	cast       float64
 	secs       float64
+	delay      float64 // from the press to its only damage, for an instant use that hits later
 	stat       string
 	amount     float64
 	pure       bool            // it's only its spells' damage: no aura on us or the enemy
@@ -34,6 +35,9 @@ type useFacts struct {
 	auras      map[string]bool
 	everyUseAt float64 // the mean time from one use to the next, for a consumable pressed again as it ends, 0 when it isn't
 }
+
+// uses is how many uses do something in a fight of T seconds.
+func (f *useFacts) uses(T float64) int { return useCount(T-f.delay, 0, f.cd) }
 
 // The client's facts (tools/sources/use_items.py).
 type clientUse struct {
@@ -179,6 +183,8 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 	use := f.action.String()
 	var total, gaps float64
 	uses := 0
+	var hitsAt []float64 // when the use's damage came, of the fights where it all came at once
+	atOnce := f.cast == 0
 	f.pure = true
 	whole := true // the buff always ran its full length
 	stat := map[string]float64{}
@@ -196,7 +202,7 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 		for _, m := range logUntil.FindAllStringSubmatch(offLog, -1) {
 			passive[m[1]] = true
 		}
-		start, last, end := math.NaN(), math.NaN(), 0.0
+		start, last, end, hit := math.NaN(), math.NaN(), 0.0, math.NaN()
 		ends := map[string]float64{} // by unit and aura
 		for _, line := range strings.Split(log, "\n") {
 			m := logTime.FindStringSubmatch(line)
@@ -237,12 +243,18 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 				whole = whole && !f.damages(line)
 				if f.damages(line) {
 					end = max(end, at)
+					atOnce = atOnce && (math.IsNaN(hit) || hit == at)
+					hit = at
 				}
 			}
 			// A summon works until it's gone. The log says so for every pet at the pull too.
 			if strings.Contains(line, "Pet dismissed") && at > start {
 				end = max(end, at)
+				atOnce = false
 			}
+		}
+		if !math.IsNaN(hit) { // it can miss
+			hitsAt = append(hitsAt, hit-start)
 		}
 		if math.IsNaN(start) {
 			return fmt.Errorf("%s was never used in a %gs fight", use, factSecs)
@@ -254,6 +266,13 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 		f.pure = f.pure && len(ends) == 0
 	}
 	f.secs = math.Round(total/factSeeds*10) / 10
+	if atOnce && f.pure && len(hitsAt) > 0 {
+		sum := 0.0
+		for _, at := range hitsAt {
+			sum += at
+		}
+		f.secs, f.delay = 0, math.Round(sum/float64(len(hitsAt))*10)/10
+	}
 	if again {
 		if uses == 0 {
 			return fmt.Errorf("%s was never pressed again in %g seconds", f.action, factSecs)

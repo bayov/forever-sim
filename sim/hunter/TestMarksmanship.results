@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestMarksmanship-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.87738
+  weights: 0.87737
   weights: 0
   weights: 0
   weights: 0
@@ -68,8 +68,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.00357
-  weights: 8.39644
-  weights: 11.47122
+  weights: 8.48787
+  weights: 11.47401
   weights: 0
   weights: 0
   weights: 0
@@ -99,264 +99,264 @@ stat_weights_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BeastmasterArmor"
  value: {
-  dps: 1140.79467
-  tps: 1014.83655
+  dps: 1143.62233
+  tps: 1017.64004
   dtps: 1.572
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BeastmasterArmor-1669"
  value: {
-  dps: 1137.33683
-  tps: 1011.3939
+  dps: 1140.13683
+  tps: 1014.18826
   dtps: 1.5815
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1234.77333
-  tps: 1092.29439
+  dps: 1236.724
+  tps: 1094.24778
   dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1236.28583
-  tps: 1093.80267
+  dps: 1237.73233
+  tps: 1095.26479
   dtps: 1.498
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Champion'sPursuance"
  value: {
-  dps: 1195.522
-  tps: 1056.83649
+  dps: 1195.86467
+  tps: 1057.17519
   dtps: 1.48217
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Champion'sPursuit"
  value: {
-  dps: 1117.94967
-  tps: 989.90156
+  dps: 1118.46267
+  tps: 990.41973
   dtps: 1.191
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-CryptstalkerArmor"
  value: {
-  dps: 1341.622
-  tps: 1199.29708
+  dps: 1345.8425
+  tps: 1203.54836
   dtps: 1.75767
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1264.1715
-  tps: 1117.89019
+  dps: 1265.67283
+  tps: 1119.39315
   dtps: 1.66167
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1255.8605
-  tps: 1109.32594
+  dps: 1257.36133
+  tps: 1110.8289
   dtps: 1.66167
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-DragonstalkerArmor"
  value: {
-  dps: 1251.69967
-  tps: 1113.89551
+  dps: 1255.09133
+  tps: 1117.22462
   dtps: 1.45983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-FieldMarshal'sPursuit"
  value: {
-  dps: 1157.8165
-  tps: 1028.08665
+  dps: 1159.39517
+  tps: 1029.67218
   dtps: 1.46217
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-General'sChainGloves-16571"
  value: {
-  dps: 1253.20483
-  tps: 1109.13224
+  dps: 1254.48867
+  tps: 1110.44601
   dtps: 1.59017
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-GiantstalkerArmor"
  value: {
-  dps: 1194.64417
-  tps: 1058.9408
+  dps: 1196.372
+  tps: 1060.68312
   dtps: 1.3735
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1257.9865
-  tps: 1112.25929
+  dps: 1259.35383
+  tps: 1113.6465
   dtps: 1.6515
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1233.795
-  tps: 1091.20613
+  dps: 1234.73567
+  tps: 1092.15381
   dtps: 1.44883
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1234.77333
-  tps: 1092.29439
+  dps: 1236.724
+  tps: 1094.24778
   dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1236.28583
-  tps: 1093.80267
+  dps: 1237.73233
+  tps: 1095.26479
   dtps: 1.498
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-LieutenantCommander'sPursuance"
  value: {
-  dps: 1195.522
-  tps: 1056.83649
+  dps: 1195.86467
+  tps: 1057.17519
   dtps: 1.48217
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-LieutenantCommander'sPursuit"
  value: {
-  dps: 1117.94967
-  tps: 989.90156
+  dps: 1118.46267
+  tps: 990.41973
   dtps: 1.191
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Marshal'sChainGrips-16463"
  value: {
-  dps: 1253.20483
-  tps: 1109.13224
+  dps: 1254.48867
+  tps: 1110.44601
   dtps: 1.59017
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1207.8615
-  tps: 1072.07508
+  dps: 1210.17433
+  tps: 1074.39516
   dtps: 1.53983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-PremierChainGauntlets-272495"
  value: {
-  dps: 1233.458
-  tps: 1091.43884
+  dps: 1234.74917
+  tps: 1092.76047
   dtps: 1.55983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-PremierChainmailGauntlets-272715"
  value: {
-  dps: 1233.458
-  tps: 1091.43884
+  dps: 1234.74917
+  tps: 1092.76047
   dtps: 1.55983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-PremierChampion'sChainGloves-272536"
  value: {
-  dps: 1243.0785
-  tps: 1100.56314
+  dps: 1244.702
+  tps: 1102.23427
   dtps: 1.5335
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-PremierLieutenantCommander'sChainmailGrips-272772"
  value: {
-  dps: 1243.0785
-  tps: 1100.56314
+  dps: 1244.702
+  tps: 1102.23427
   dtps: 1.5335
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 1245.00533
-  tps: 1098.03295
+  dps: 1246.27517
+  tps: 1099.32375
   dtps: 1.57617
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Striker'sGarb"
  value: {
-  dps: 1273.21167
-  tps: 1130.14618
+  dps: 1276.12517
+  tps: 1133.02929
   dtps: 1.748
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1271.474
-  tps: 1125.35662
+  dps: 1272.9765
+  tps: 1126.85958
   dtps: 1.66167
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Warlord'sPursuit"
  value: {
-  dps: 1157.8165
-  tps: 1028.08665
+  dps: 1159.39517
+  tps: 1029.67218
   dtps: 1.46217
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1255.9145
-  tps: 1113.34745
+  dps: 1259.45283
+  tps: 1116.86869
   dtps: 1.69983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Average-Default"
  value: {
-  dps: 1267.37152
-  tps: 1121.61006
+  dps: 1268.40374
+  tps: 1122.64172
   dtps: 1.58394
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1292.11317
-  tps: 1153.14425
+  dps: 1306.6045
+  tps: 1167.57857
   dtps: 1.7905
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1264.45483
-  tps: 1125.24112
+  dps: 1265.95767
+  tps: 1126.75243
   dtps: 1.61083
  }
 }
@@ -395,16 +395,16 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1293.61967
-  tps: 1148.67647
+  dps: 1307.972
+  tps: 1162.97444
   dtps: 1.79433
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1267.44333
-  tps: 1122.01777
+  dps: 1268.94767
+  tps: 1123.52004
   dtps: 1.641
  }
 }
@@ -443,8 +443,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1270.20067
-  tps: 1123.77874
+  dps: 1271.68217
+  tps: 1125.2817
   dtps: 1.66167
  }
 }

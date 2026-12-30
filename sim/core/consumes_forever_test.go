@@ -495,6 +495,39 @@ func TestForeverExplosiveReach(t *testing.T) {
 	}
 }
 
+// Laying the Goblin Land Mine (4100) is instant and off the GCD, and the mine goes off 13.4 sec
+// later on every enemy near it, never in a fight that ends first. Dynamite keeps its 1 sec cast.
+func TestGoblinLandMineFuse(t *testing.T) {
+	for _, c := range []struct {
+		secs float64
+		hits int32
+	}{{180, 1}, {14, 1}, {13, 0}} {
+		mine := &proto.Consumes{FillerExplosive: proto.Explosive_ExplosiveGoblinLandMine}
+		sim, character := newForeverConsumeSim(t, mine, &proto.Encounter{Duration: c.secs}, 2, proto.Profession_Engineering)
+		character.AddStatsDynamic(sim, stats.Stats{stats.SpellHit: 100 * SpellHitRatingPerHitChance})
+		spell := character.GetMajorCooldown(GoblinLandMineActionID).Spell
+		spell.Flags |= SpellFlagIgnoreResists
+		if spell.DefaultCast.CastTime != 0 || spell.DefaultCast.GCD != 0 || spell.SharedCD.Duration != time.Minute {
+			t.Errorf("cast %v, GCD %v, shared cooldown %v; want instant off the GCD, 1m", spell.DefaultCast.CastTime, spell.DefaultCast.GCD, spell.SharedCD.Duration)
+		}
+		if !spell.Cast(sim, sim.GetTargetUnit(0)) {
+			t.Fatal("the mine can't be laid")
+		}
+		laid := sim.CurrentTime
+		landed := func(i int) int32 { m := spell.SpellMetrics()[i]; return m.Hits + m.Crits }
+		for sim.CurrentTime < laid+20*time.Second && !sim.Step() {
+			if at := sim.CurrentTime - laid; at < goblinLandMineFuse && landed(0) != 0 {
+				t.Fatalf("it went off %v after it was laid, want %v", at, goblinLandMineFuse)
+			}
+		}
+		for i := range 2 {
+			if got := landed(i); got != c.hits {
+				t.Errorf("a %gs fight: enemy %d was hit %d times, want %d", c.secs, i, got, c.hits)
+			}
+		}
+	}
+}
+
 // Oil of Immolation (8956) is used off the GCD on its own 3 sec cooldown. Its Fire Shield hits every
 // enemy within 5 yd for 50 Fire every 3 sec, 5 times in its 15 sec, and is used again only once it
 // ends. The hits roll our spell hit.
