@@ -30,8 +30,6 @@ type useFacts struct {
 	stat       string
 	amount     float64
 	pure       bool            // it's only its spells' damage: no aura on us or the enemy
-	swing      float64         // the mean time between main-hand swings
-	once       bool            // again, but the sim presses it only once a fight, at the pull
 	spells     map[string]bool // the action IDs of the spells only the item has
 	auras      map[string]bool
 	everyUseAt float64 // the mean time from one use to the next, for a consumable pressed again as it ends, 0 when it isn't
@@ -180,7 +178,7 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 	}
 	use := f.action.String()
 	var total, gaps float64
-	uses, swings := 0, 0
+	uses := 0
 	f.pure = true
 	whole := true // the buff always ran its full length
 	stat := map[string]float64{}
@@ -206,9 +204,6 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 				continue
 			}
 			at, _ := strconv.ParseFloat(m[1], 64)
-			if strings.Contains(line, "] Casting {OtherID: 7, Tag: 1} ") {
-				swings++
-			}
 			if strings.Contains(line, "] Casting "+use+" ") {
 				if !math.IsNaN(last) {
 					gaps, uses = gaps+at-last, uses+1
@@ -259,13 +254,11 @@ func (f *useFacts) readLogs(with, off *proto.RaidSimRequest, again bool) error {
 		f.pure = f.pure && len(ends) == 0
 	}
 	f.secs = math.Round(total/factSeeds*10) / 10
-	f.swing = factSeeds * factSecs / float64(max(swings, 1))
-	if again && uses > 0 {
+	if again {
+		if uses == 0 {
+			return fmt.Errorf("%s was never pressed again in %g seconds", f.action, factSecs)
+		}
 		f.everyUseAt = gaps / float64(uses)
-	} else if again {
-		// The Oil of Immolation (2026-12-30): the sim uses it again only at a main-hand swing's own
-		// moment, and Forever's swings land 10 ms after it, so it never does.
-		f.once, f.cd = true, 3600
 	}
 	if whole {
 		f.stat, f.amount = plainStat(stat)
@@ -307,13 +300,9 @@ const noItem = 1
 // there, so then the rotation casts everything as it's ready, the uses too
 // (autocastOtherCooldowns), which is what the formula counts.
 //
-// With the lines in, a use measured what the hold does and not what the use does (2026-12-30):
-//
-//   - A use that is switched off (Player.item_uses_off) never goes on cooldown, so the rotation
-//     waited for it the whole fight. Rage of the Farseer went off at 155 of 170 seconds and not at
-//     the pull, and Eranikus looked 18 DPS worse than an empty slot.
-//   - Held for the Cannonball Runner's second use, Rage of the Farseer lost 1,800 damage in a 5 min
-//     fight, more than the cannon does.
+// With the lines in, a use measured what the hold does and not what the use does (2026-12-30): held
+// for the Cannonball Runner's second use, Rage of the Farseer lost 1,800 damage in a 5 min fight,
+// more than the cannon does.
 func trinketRotation(rot *proto.APLRotation) *proto.APLRotation {
 	rot = goproto.Clone(rot).(*proto.APLRotation)
 	actionIDs(rot.ProtoReflect(), func(id *proto.ActionID) {
