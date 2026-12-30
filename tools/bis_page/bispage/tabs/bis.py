@@ -1,6 +1,7 @@
 """The BiS tab: BayovCore's BiS window (Modules/UpgradesBiSUI.lua). A paper doll of the BiS set with its
-character sheet, and per slot the list ranked by the sim, with BayovCore's stat weight score and its two hit
-views (under and over the hit cap), the slot's enchants, Situational BiS items and the near BiS sets.
+character sheet, and per slot the list ranked by the sim, with BayovCore's stat weight score and its two cap
+views (under and over the hit cap, and the expertise cap when the weights have one), the slot's enchants,
+Situational BiS items and the near BiS sets.
 
 Like BayovCore, it also compares each row with the user's own gear (mygear.py): Worn, Bags and Bank badges,
 a "Wearing:" line per worn item, the gain over what is worn, notes under each paper doll slot and the
@@ -61,9 +62,9 @@ class Tab:
         s_main = sc[view] if sc else None
         tail = f' · {s_main:.1f}' if s_main is not None else ''
         rows = [f'<tr><td class="q">{esc(R.rank_label)}</td><th class="{"gold" if is_pick else ""}">{esc(main)}{tail}</th></tr>']
-        if other in vw and sc and (sc['hit'] or (ro != r and not is_pick)):
+        if other in vw and sc and (sc['hit'] or sc['exp'] or (ro != r and not is_pick)):
             bits = ([f'#{ro}'] if ro != r and not is_pick else []) + [f'{sc[other]:.1f}']
-            rows.append(f'<tr><td class="dim indent">{esc(self.SC.label(other))}</td><th class="dim">{" · ".join(bits)}</th></tr>')
+            rows.append(f'<tr><td class="dim indent">{esc(self.SC.side_label(other, sc))}</td><th class="dim">{" · ".join(bits)}</th></tr>')
         fx = sc and sc['fx']
         cd = x.get('cooldown')
         if cd or (fx and 'cooldown' in fx):
@@ -150,7 +151,16 @@ class Tab:
     def segs(self):
         SC, R = self.SC, self.R
         out = ''
-        if SC.hit_views:
+        if SC.hit_views and len(SC.caps) > 1:
+            # Hit and expertise share one toggle, so each slot keeps two rankings and the bar stays short.
+            # The tooltip names both caps.
+            for v in score.VIEWS:
+                self.R.tips[f'b:cap:{v}'] = self.cap_tip(v)
+            on = ' class="on"'
+            out += ('<div class="seg vseg" role="group" aria-label="Ranking for caps" data-ctl="hit">'
+                    + ''.join(f'<button type="button"{on if v == "under" else ""} data-v="{v}" data-tip="b:cap:{v}">'
+                              f'{esc(SC.label(v))}</button>' for v in score.VIEWS) + '</div>')
+        elif SC.hit_views:
             worth = lambda h: h * SC.per / R.dps * 100
             out += (f'<div class="seg vseg" role="group" aria-label="Ranking for hit" data-ctl="hit">'
                     f'<button type="button" class="on" data-v="under" title="Ranked for {SC.label("under")}. 1% hit is worth {worth(SC.below):.1f}% {R.unit} here.">{esc(SC.label("under"))}</button>'
@@ -159,6 +169,17 @@ class Tab:
                 '<button type="button" class="on" data-v="sim" title="Sorted by the sim, best in the full BiS set.">Sim</button>'
                 '<button type="button" data-v="score" title="Sorted by stat weights. Misses set bonuses and weapon speed.">Score</button></div>')
         return out
+
+    def cap_tip(self, view):
+        """The cap toggle's tooltip: both stats' side of the caps, what 1% of each is worth there, and the
+        expertise note."""
+        SC, R = self.SC, self.R
+        pct = [c['above' if view == 'over' else 'below'] * SC.per / R.dps * 100 for c in SC.caps.values()]
+        names = [score.CAP_STATS[s][1] for s in SC.caps]
+        worth = f'1% {names[0].lower()} is worth {pct[0]:.1f}% {R.unit}, ' + ', '.join(
+            f'1% {n} {p:.1f}%' for n, p in zip(names[1:], pct[1:])) + '.'
+        return (f'<b>{esc(SC.both_label(view))}</b><br>{esc(worth)}'
+                f'<br><span class="dim">{esc(score.EXP_NOTE)}</span>')
 
     def wearing_lines(self, slot, lst):
         """BayovCore's wearingLines: "Wearing: <item> · #17 · 2.0% behind" for each worn item of the slot,
@@ -327,7 +348,7 @@ class Tab:
         race = self.lst.get('race') or (ctx.spec.get('race') or '').replace('Race', '')
         bits = [f'{n}/{n} slots', f'{R.dps:.1f} {R.unit}', race, ' + '.join(ctx.spec.get('professions') or [])]
         if self.SC.hit_views:
-            bits.insert(0, f'{self.set_hit:.1f}% hit')
+            bits.insert(0, self.caps_now(self.set_hit, self.SC.E))
         if ctx.sets:
             bits.append(f'{len(ctx.sets["sets"])} BiS sets within {ctx.sets.get("threshold_pct", 0.5):g}%')
         out = ' · '.join(b for b in bits if b)
@@ -366,11 +387,14 @@ class Tab:
         def gains(v):
             return ' · '.join(b for b in [f'<span class="good">{mygear.percent_text(tot[v])} to gain</span>' if tot[v] > 0 else '',
                                           f'{equip[v]} to equip' if equip[v] else ''] if b)
-        bits = [f'{G.H:.1f}% hit' if self.SC.hit_views else '', f'{done}/{total} slots',
+        bits = [self.caps_now(G.H, G.E) if self.SC.hit_views else '', f'{done}/{total} slots',
                 per_view(self.views, gains, same=True) if any(gains(v) for v in self.views) else '',
                 f'gear {gear_day(G.date)}' if G.date else '']
         u, d = self.R.unit, self.ctx
-        if self.SC.hit_views:
+        if self.SC.hit_views and G.E is not None:
+            how = (f'All hit and Exp count on the side of the caps the toggle shows. Sim swaps the item into your gear '
+                   f'at your {G.H:.1f}% hit and {G.E:.1f}% Exp ({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).')
+        elif self.SC.hit_views:
             how = (f'All hit counts on the side of the cap the Hit toggle shows. Sim swaps the item into your gear '
                    f'at your {G.H:.1f}% hit ({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).')
         else:
@@ -383,6 +407,10 @@ class Tab:
         self.R.tips['b:gear'] = tip
         return ' · '.join(b for b in bits if b)
 
+    def caps_now(self, hit, exp):
+        """"7.8% hit", and "· 4.1% Exp" when expertise has a cap."""
+        return f'{hit:.1f}% hit' + (f' · {exp:.1f}% Exp' if 'Expertise' in self.SC.caps else '')
+
     def foot(self):
         ctx, cfg = self.ctx, self.cfg
         t = (f"Click a slot for its ranked list. {self.R.unit} is behind the BiS pick, on the list's score "
@@ -391,7 +419,7 @@ class Tab:
         if self.G:
             t += ("<br>My gear shows each row's gain over what you wear, as BayovCore does. "
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
-                  "and the items you have. Score is the stat weight gain. Both follow the Hit toggle.")
+                  f"and the items you have. Score is the stat weight gain. Both follow the {'Caps' if len(self.SC.caps) > 1 else 'Hit'} toggle.")
         if ctx.sets:
             t += (f"<br>BiS marks every item of a set within {ctx.sets.get('threshold_pct', 0.5):g}% of the top set. "
                   "Click the tag for the best set with that item.")
