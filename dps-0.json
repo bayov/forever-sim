@@ -1,6 +1,6 @@
 {
  "mode": "dps",
- "commit": "83822ddfc2deadc1d900aed72e0c2542eb0549c0",
+ "commit": "7805e0ada9327eaf22c3ec52b2fdaeba6025606b",
  "splits": 4,
  "ids": [
   "warrior__arms",
@@ -20,13 +20,13 @@
   0,
   5
  ],
- "seconds": 606,
+ "seconds": 1168,
  "stamp": {
-  "inputHash": "eb8e981aa4be3bb320633a7c3382c43f61c91c93714bb525cb0cd61334bd71da",
+  "inputHash": "c6ba9055e4b4c17c81639ce1d0df0faca60fd9b228ee4c82fbe5bbed23a76391",
   "go": "go version go1.27.5 linux/amd64",
   "binaries": {
-   "dashstats": "8c63743636707b498b40fe572f2a5695870891b1dc3911bc9c870efc41335a67",
-   "wowsimcli": "979c00d78ac4e4ebd4963ec9bf353e79247dc44f74f1592e5d8903a6eea4c973"
+   "dashstats": "e56d359ca4352031aa22e09004518ffa2fdb0ee5b0b83ab5ff86725b891fb980",
+   "wowsimcli": "c968b40d8d90838935eac25bbb3127afedf1bdd9a6d6ea648cce529169af9216"
   }
  }
 }
