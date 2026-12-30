@@ -64,10 +64,16 @@ export function startReport(dash, events) {
   // pet variants (the base preset with another pet, for what that pet gives the raid) are listed the same way
   const isPet = (b) => !!(b && b.pet && b.pet !== 'null');
   const isDuty = (b) => !!(b && b.duty && b.duty !== 'null') || isPet(b);
-  const visB = () => { const r = rowsOf('builds'); return r && r.filter((b) => !isDuty(b) && (st.enc || !isEnc(b))).map(adjB); };
-  const rankB = () => { const r = rowsOf('builds'); return r && r.filter((b) => (st.showDuty || !isDuty(b)) && (st.enc || !isEnc(b))).map(adjB); };
-  const genB = () => { const r = rowsOf('builds'); return r && r.filter((b) => !isEnc(b) && !isDuty(b)); };
-  const dutyBase = (id) => { const b = (rowsOf('builds') || []).find((x) => x.id === id); return isDuty(b) ? b.baseBuild : id; };
+  // long-cooldown variants (the base preset with a cooldown of 30 min or more, like Recklessness, that a raider gets on
+  // one boss a night, so the main presets go without it) are listed the same way, in the Ranking only, while "Long
+  // cooldowns" is on. Its base can be an encounter preset (Arms · vs Dragonkin), and then it's listed only while
+  // "Advantaged" is on too.
+  const isLong = (b) => !!(b && b.longCd && b.longCd !== 'null');
+  const isVar = (b) => isDuty(b) || isLong(b);
+  const visB = () => { const r = rowsOf('builds'); return r && r.filter((b) => !isVar(b) && (st.enc || !isEnc(b))).map(adjB); };
+  const rankB = () => { const r = rowsOf('builds'); return r && r.filter((b) => (st.showDuty || !isDuty(b)) && (st.showLong || !isLong(b)) && (st.enc || !isEnc(b))).map(adjB); };
+  const genB = () => { const r = rowsOf('builds'); return r && r.filter((b) => !isEnc(b) && !isVar(b)); };
+  const dutyBase = (id) => { const b = (rowsOf('builds') || []).find((x) => x.id === id); return isVar(b) ? b.baseBuild : id; };
   const rankOf = (b, list) => 1 + list.filter((x) => +x.dps > +b.dps).length;
   // ---------- luck: when a gap between two figures is only the sim's luck ----------
   // Every tie on the page, and the Changes tab's noise, comes from these, so the rule lives in one place. For now the
@@ -138,7 +144,7 @@ export function startReport(dash, events) {
     inputs: ['builds'], title: 'Headline figures',
     description: 'Top, median and lowest preset DPS, how many presets and classes, and the top-to-bottom gap in percent.',
     fn: (builds) => {
-      const s = builds.filter((b) => !(b.encounter && b.encounter !== 'null') && !(b.duty && b.duty !== 'null') && !(b.pet && b.pet !== 'null')).sort((a, b) => b.dps - a.dps);
+      const s = builds.filter((b) => !(b.encounter && b.encounter !== 'null') && !(b.duty && b.duty !== 'null') && !(b.pet && b.pet !== 'null') && !(b.longCd && b.longCd !== 'null')).sort((a, b) => b.dps - a.dps);
       const n = (v) => +v;
       const top = s[0], bot = s[s.length - 1];
       return [{
@@ -183,7 +189,7 @@ export function startReport(dash, events) {
   const store = (() => { try { return window.localStorage; } catch { return null; } })();
   const saved = (() => { try { return JSON.parse(store?.getItem('fv-state') || '{}'); } catch { return {}; } })();
   // "Duty" is off by default; it's showDuty rather than the old duty, which every earlier visit saved as on
-  const st = Object.assign({ mode: 'dps', mt: {}, tab: 'ranking', cls: 'All', role: 'All', fac: 'All', topN: 'all', defaults: false, best: false, sort: 'dps', len: '', build: null, sample: 0, A: null, B: null, Ar: null, Av: null, Br: null, Bv: null, alwaysOn: true, hlLen: null, hlMana: null, distMode: 'bins', abilMetric: 'share', spreadSort: 'spread', auraOwner: 'All', rotRace: 'All', rsOpt: {}, rsFac: 'All', srFac: 'All', slFac: 'All', rrFac: 'All', rsRole: 'All', rsCls: 'All', rsSpec: 'All', setupHide: false, enc: false, showDuty: false, asm: {}, asmOpen: [], chUp: null, chCls: 'All', chVar: false, chSim: false }, saved);
+  const st = Object.assign({ mode: 'dps', mt: {}, tab: 'ranking', cls: 'All', role: 'All', fac: 'All', topN: 'all', defaults: false, best: false, sort: 'dps', len: '', build: null, sample: 0, A: null, B: null, Ar: null, Av: null, Br: null, Bv: null, alwaysOn: true, hlLen: null, hlMana: null, distMode: 'bins', abilMetric: 'share', spreadSort: 'spread', auraOwner: 'All', rotRace: 'All', rsOpt: {}, rsFac: 'All', srFac: 'All', slFac: 'All', rrFac: 'All', rsRole: 'All', rsCls: 'All', rsSpec: 'All', setupHide: false, enc: false, showDuty: false, showLong: false, asm: {}, asmOpen: [], chUp: null, chCls: 'All', chVar: false, chSim: false }, saved);
   st.len = ''; // a picked fight length is never restored: the page always opens on the main numbers (drawRanking sets it)
   st.chUp = null; // nor an older update: the Changes tab opens on the newest unless a link names one
   st.mode = 'dps'; // nor another mode: an address without one is DPS's, as it always was
@@ -298,7 +304,11 @@ export function startReport(dash, events) {
   // The abilities and talents it names (advantageRefs) get their icon in front of their name in the line, and
   // their own game tooltip under it.
   const advTip = (b) => {
-    const base = (rowsOf('builds') || []).find((x) => x.id === b.baseBuild);
+    const all = rowsOf('builds') || [];
+    // a long-cooldown variant of an encounter preset (Arms · vs Dragonkin · with Recklessness) goes against the generic
+    // boss's preset with the same cooldowns, or else the encounter preset's own base
+    const encOf = isLong(b) ? all.find((x) => x.id === b.baseBuild) || {} : b;
+    const base = (isLong(b) && all.find((x) => isLong(x) && x.longCd === b.longCd && x.baseBuild === encOf.baseBuild)) || all.find((x) => x.id === encOf.baseBuild);
     const ab = base ? adjB(base) : null;
     const specs = arr(b.advantageRefs).map((v) => { try { return specFor(v, b.id); } catch { return null; } }).filter(Boolean);
     return el('div', { class: 'fv-tip fv-advtip' }, tipTitle(`Advantaged vs ${b.encounter}`),
@@ -340,8 +350,38 @@ export function startReport(dash, events) {
       b.dutyDefensive === true ? tipText("It's defensive, so the raid gains no DPS from it.") : null,
       tipText(b.summary));
   };
+  // A long-cooldown variant's badge names its cooldowns, and its tooltip what they add on the boss they're used on.
+  const LONG_SHORT = { Recklessness: 'Reck', Inferno: 'Infernal' };
+  const longBase = (b, list) => list.find((x) => x.id === b.baseBuild) || adjB((rowsOf('builds') || []).find((x) => x.id === b.baseBuild) || {});
+  const longGainEl = (b, list) => {
+    const base = longBase(b, list);
+    if (!+base.dps) return b.longCd;
+    return dutyTied(b, base) ? el('span', {}, `${b.longCd} · about the same `, el('span', { class: 'fv-tip-m', text: `(${sgn(b.dps - base.dps)} DPS, ±${f1(luckOf(b.se, base.se))})` }))
+      : el('span', {}, `${b.longCd} · ${dutyCostText(b, base)} DPS `, tipDelta(100 * (b.dps / base.dps - 1)));
+  };
+  const longTip = (b, list) => {
+    const base = longBase(b, list);
+    return el('div', { class: 'fv-tip fv-advtip' }, tipTitle(`With ${b.longCd}`),
+      !+base.dps ? null : dutyTied(b, base) ? tipKey('About the same', null, `as ${base.build}: ${dutyLuck(b, base)}`)
+        : tipKey(dutyCostText(b, base), 'DPS', el('span', { class: 'fv-tip-m' }, tipDelta(100 * (b.dps / base.dps - 1)), ` vs ${base.build}, on the one boss it's used on`)),
+      tipText(b.summary));
+  };
+  const longBadge = (b, list) => {
+    const badge = el('span', { class: 'fv-duty fv-long', text: '+ ' + String(b.longCd).split(' and ').map((c) => LONG_SHORT[c] || c).join(' + ') });
+    tippy(badge, { content: longTip(b, list), duration: 0, onShow: (t) => t.setContent(longTip(b, list)) });
+    badge.addEventListener('click', (e) => { e.stopPropagation(); hideTip(); setTimeout(() => badge._tippy?.show()); });
+    return badge;
+  };
   // The badge's short name for each duty; its tooltip gives the full name, and says when the duty is defensive.
   const DUTY_SHORT = { 'Battle Shout': 'Shout', 'Curse of the Elements': 'Curse', 'Faerie Fire': 'FF', "Hunter's Mark": 'Mark', 'Judgement of the Crusader': 'Crusader', 'Scorpid Sting': 'Scorpid', 'Judgement of Wisdom': 'Wisdom', 'Sunder Armor': 'Sunder', 'Curse of Recklessness': 'Recklessness' };
+  // A ranking row's name: a variant's is its base preset's, and its badges say what it changes.
+  const rowName = (b) => {
+    let n = String(b.build);
+    if (isLong(b)) n = n.replace(/ · with [^·]*$/, '');
+    if (isEnc(b)) return n.replace(/ · vs .*$/, '');
+    if (isDuty(b)) return n.replace(isPet(b) ? / · [^·]*$/ : / · [^·]* duty$/, '');
+    return n;
+  };
   const dutyBadge = (b, list) => {
     const badge = el('span', { class: 'fv-duty' + (b.dutyDefensive === true ? ' def' : ''), text: isPet(b) ? b.pet : `${DUTY_SHORT[b.duty] || b.duty} duty` });
     tippy(badge, { content: dutyTip(b, list), duration: 0, onShow: (t) => t.setContent(dutyTip(b, list)) });
@@ -987,7 +1027,7 @@ export function startReport(dash, events) {
   // a duty preset plays its base preset's role
   const roleOf = () => {
     const m = new Map((rowsOf('roles') || []).map((r) => [r.build, r.role]));
-    for (const b of rowsOf('builds') || []) if (isDuty(b) && !m.has(b.id)) m.set(b.id, m.get(b.baseBuild));
+    for (const b of rowsOf('builds') || []) if (isVar(b) && !m.has(b.id)) m.set(b.id, m.get(b.baseBuild));
     return m;
   };
   // Each part of a ranking bar names itself in a small tooltip while the mouse is on it: the mean bar, the box
@@ -1044,6 +1084,7 @@ export function startReport(dash, events) {
     $('#rank-best').setAttribute('aria-pressed', String(best));
     $('#rank-enc').setAttribute('aria-pressed', String(!!st.enc));
     $('#rank-duty').setAttribute('aria-pressed', String(!!st.showDuty));
+    $('#rank-long').setAttribute('aria-pressed', String(!!st.showLong));
     const filtered = st.cls !== 'All' || (role !== 'All' && !(clsRoles?.size === 1)) || st.fac !== 'All' || best;
     $('#rank-reset').hidden = !filtered;
     if (!waitOr(host, ['builds', 'lengths'])) return;
@@ -1089,10 +1130,10 @@ export function startReport(dash, events) {
         el('span', { class: 'fv-row-pos' }, String(i + 1), tie ? tieMark(tie) : null),
         specIco(b) || el('span', { class: 'fv-dot', style: `background:${ccol(b.class)}` }),
         el('span', { class: 'fv-row-main' },
-          el('span', { class: 'fv-row-name' }, el('b', { text: isEnc(b) ? String(b.build).replace(/ · vs .*$/, '') : isDuty(b) ? String(b.build).replace(isPet(b) ? / · [^·]*$/ : / · [^·]* duty$/, '') : b.build }), el('span', { text: '· ' + b.class })),
+          el('span', { class: 'fv-row-name' }, el('b', { text: rowName(b) }), el('span', { text: '· ' + b.class })),
           el('span', { class: 'fv-row-sub' }, tt(raceIco(b.raceIcon), `r:${b.race}:${b.class}`, false, b.id), el('em', { text: b.race }),
             iconMap() ? iconImg(b.faction === 'Horde' ? 'ui_hordeicon' : 'ui_allianceicon', 'fv-ico') : null,
-            isEnc(b) ? encBadge(b) : null, isDuty(b) ? dutyBadge(b, builds) : null)),
+            isEnc(b) ? encBadge(b) : null, isDuty(b) ? dutyBadge(b, builds) : null, isLong(b) ? longBadge(b, builds) : null)),
         el('span', { class: 'fv-row-end' }, valEl, el('span', { class: 'fv-row-gap', text: extra })),
         track);
       row.addEventListener('click', (e) => {
@@ -1104,7 +1145,7 @@ export function startReport(dash, events) {
         const se = lenMap.get(b.id)?.se;
         const lines = L === main
           ? [tipKey(f1(b.dps), 'DPS', `± ${f2(b.se)}`), tipGrid([['Rank', el('span', {}, `${rankOf(b, builds)} of ${builds.length} · `, behind)], ['10th–90th', `${f1(b.p10)}–${f1(b.p90)}`],
-            ['Middle half', `${f1(b.p25)}–${f1(b.p75)}`], ['Spread', `${f2(b.cv)}%`], ['Race', race], isEnc(b) ? ['Boss', `${b.encounter} · advantaged`] : null, isDuty(b) ? [isPet(b) ? 'Pet' : 'Duty', dutyCostEl(b, builds)] : null])]
+            ['Middle half', `${f1(b.p25)}–${f1(b.p75)}`], ['Spread', `${f2(b.cv)}%`], ['Race', race], isEnc(b) ? ['Boss', `${b.encounter} · advantaged`] : null, isDuty(b) ? [isPet(b) ? 'Pet' : 'Duty', dutyCostEl(b, builds)] : null, isLong(b) ? ['Long cooldown', longGainEl(b, builds)] : null])]
           : [tipKey(f1(v), 'DPS', se != null ? `± ${f2(se)} at ${L}s` : `at ${L}s`), tipGrid([[`vs ${main}s`, el('span', {}, `${f1(b.dps)} · `, tipDelta(100 * (v / b.dps - 1)))], ['vs the top', behind], ['Race', race]])];
         if (tie) lines.push(tipNote('≈ ', tie));
         if (b.asmEst) lines.push(tipNote(ASM_EST));
@@ -1115,6 +1156,7 @@ export function startReport(dash, events) {
   };
   $('#rank-best').addEventListener('click', (e) => { e.stopPropagation(); st.best = !st.best; persist(); render(); });
   $('#rank-duty').addEventListener('click', (e) => { e.stopPropagation(); st.showDuty = !st.showDuty; persist(); hideTip(); render(); });
+  $('#rank-long').addEventListener('click', (e) => { e.stopPropagation(); st.showLong = !st.showLong; persist(); hideTip(); render(); });
   $('#rank-enc').addEventListener('click', (e) => { e.stopPropagation(); st.enc = !st.enc; if (!st.enc && st.build && isEnc((rowsOf('builds') || []).find((b) => b.id === st.build))) st.build = (rowsOf('builds') || []).find((b) => b.id === st.build).baseBuild; persist(); hideTip(); render(); });
   $('#rank-reset').addEventListener('click', (e) => { e.stopPropagation(); Object.assign(st, { cls: 'All', role: 'All', fac: 'All', best: false }); persist(); render(); });
 
@@ -3161,7 +3203,7 @@ export function startReport(dash, events) {
     const host = $('#asm-list'), custom = asmSel().length > 0;
     $('#asm-badge').hidden = !custom; $('#asm-reset').hidden = !custom;
     // Picks that were never simmed together on a preset are multiplied from the single settings: an estimate.
-    const est = asmOn ? (rowsOf('builds') || []).filter((b) => !isDuty(b) && (st.enc || !isEnc(b)) && asmEst(b.id)) : [];
+    const est = asmOn ? (rowsOf('builds') || []).filter((b) => !isVar(b) && (st.enc || !isEnc(b)) && asmEst(b.id)) : [];
     $('#asm-est').hidden = !est.length;
     $('#asm-est').replaceChildren(...(est.length ? [el('span', { class: 'fv-asm-badge est', text: 'Estimate' }),
       ` On ${est.length} preset${est.length === 1 ? '' : 's'}, your settings weren't simmed together, so their numbers are estimated from the single settings; not simmed.`] : []));

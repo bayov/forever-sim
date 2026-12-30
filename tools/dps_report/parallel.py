@@ -158,18 +158,25 @@ def dps_meta(bid):
 
 
 def dps_cost(bid):
-    return DPS_W.get(bid.split('__')[0], 4) * (0.35 if any(dps_meta(bid).get(k) for k in ('duty', 'pet')) else 1)
+    return DPS_W.get(bid.split('__')[0], 4) * (0.35 if any(dps_meta(bid).get(k) for k in ('duty', 'pet', 'longCd')) else 1)
 
 
 def dps_shards(ids, n):
     """The ids (with their variants) in n shards: each family (a build and its variants) to the shard that is least
     loaded, longest family first. Each shard's ids most expensive first, as pipeline.sh runs them."""
     every = req_ids()
-    ids = list(dict.fromkeys(list(ids) + [b for b in every if dps_meta(b).get('baseBuild') in ids]))
+    ids = list(dict.fromkeys(ids))
+    while True:  # a variant can have variants of its own (Arms · vs Dragonkin · with Recklessness)
+        more = [b for b in every if b not in ids and dps_meta(b).get('baseBuild') in ids]
+        if not more:
+            break
+        ids = list(dict.fromkeys(ids + more))
     fam = {}
     for b in ids:
-        base = dps_meta(b).get('baseBuild')
-        fam.setdefault(base if base in ids else b, []).append(b)
+        root = b  # the family is the topmost base build among the ids
+        while dps_meta(root).get('baseBuild') in ids:
+            root = dps_meta(root)['baseBuild']
+        fam.setdefault(root, []).append(b)
     fcost = {k: sum(dps_cost(b) for b in v) for k, v in fam.items()}
     load, out = [0.0] * n, [[] for _ in range(n)]
     for k in sorted(fam, key=lambda k: (-fcost[k], k)):

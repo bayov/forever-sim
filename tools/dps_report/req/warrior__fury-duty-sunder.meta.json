@@ -42,8 +42,8 @@
   "rotation": [
     "Start with 0 Rage. Before the pull, Battle Stance, Charge (15 Rage) and back to Berserker Stance. Battle Shout comes from the raid",
     "Sunder Armor on duty for the raid: 5 stacks from the pull (7.5s of GCDs), before anything but the opening cooldowns, then refreshed in its last 3s, unless it lasts the fight. The raid's Sunder Armor is off",
-    "Save Death Wish for the last 33s when that doesn't lose a use. Recklessness goes with the last Death Wish, and the trinket 1 GCD later. In fights with 2 Death Wishes, the first goes at the pull without Recklessness",
-    "Blood Fury and Berserking with Death Wish. Elune's Light on cooldown, but never during Recklessness or the 15s before it. Trinket on cooldown, with its last use saved for the last 30s. Mighty Rage Potion in the last 20s, and at the pull too when a second one fits",
+    "Save Death Wish for the last 33s when that doesn't lose a use. No Recklessness: its 30 min cooldown gives it to one boss a raid night",
+    "Blood Fury and Berserking with Death Wish. Elune's Light on cooldown. Trinket on cooldown, with its last use saved for the last 30s. Mighty Rage Potion in the last 20s, and at the pull too when a second one fits",
     "Bloodrage under 20 Rage",
     "Bloodthirst, then Whirlwind at 25+ Rage",
     "During execute, Execute comes first, before Bloodthirst and Whirlwind. That adds 4.1 DPS at 180s on the Phase 0 gear (it lost 4.7 on the synthetic gear's 12% hit)",
@@ -75,9 +75,10 @@
     "Battlegear of Glory 4-piece isn't counted. It would add 10.8 DPS vs Humanoids.",
     "Saving Death Wish for the last 33s adds 13.3 DPS at 180s and 26.2 at 120s. Saving the trinket for the last 30s adds 2.2 at 180s.",
     "Saving the second Mighty Rage Potion for the last 20s adds 10.4 DPS at 180s and 0.0 at 120s.",
-    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate."
+    "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
+    "No Recklessness, since its 30 min cooldown gives it to one boss a raid night."
   ],
-  "notes": "Request from mksettings with the same arguments as warrior__fury except -apl level60_fury_sunder, then the raid's sunderArmor removed (the duty warrior's Sunder is the only one, as for a raid with no warrior tank). Made as a hand edit of the base request, which is the same. A raid sim variant (docs/raid_sim.md, M1b), in the DPS report since 2026-10-30.8 / +2.8 / +1.8 at 120 / 180 / 300 s. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1063.1 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 942.9 to 964.27 at 180s.",
+  "notes": "Request from mksettings with the same arguments as warrior__fury except -apl level60_fury_sunder, then the raid's sunderArmor removed (the duty warrior's Sunder is the only one, as for a raid with no warrior tank). Made as a hand edit of the base request, which is the same. A raid sim variant (docs/raid_sim.md, M1b), in the DPS report since 2026-10-30.8 / +2.8 / +1.8 at 120 / 180 / 300 s. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_fury_dw, Phase 0 step 4), was the synthetic level60_phase1_synthetic_fury_hit+2 (1063.1 at 180s). Main hand Thrash Blade (17705) and off hand Ironwood Blade, both swords, take a Dense Sharpening Stone; trinkets Darkmoon Card: Maelstrom (19289) and Blackhand's Breadth (13965), ranged Bloodseeker (19107) (prices round 2, 2026-11-26). Execute first in the execute phase since 2026-11-24 (tools/rotopt/warrior_presets.sh). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_fury_dw): equipment rewritten from mksettings with the same arguments, nothing else changed, 942.9 to 964.27 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it.",
   "duty": "Sunder Armor",
   "baseBuild": "warrior__fury"
 }
