@@ -321,6 +321,18 @@ A gap on one of these is a regression.
   (Auto Shot and the shots take mask 262156). Ours since 01cf2cc92 and fd709dfe1 (2026-12-01); before,
   for ours Lone Wolf 35.5 and 18.8, Marksmanship 29.9 and 17.0, Beast Mastery 23.1 and 13.2. Gear spell
   haste counts once too (179fa0c93, no report build wears any).
+- Aimed Shot and Multi-Shot add 9 to their base damage, inside the multipliers: theirs `normalizedShotBonus`
+  (`sim/hunter/hunter.go:19`, their EV-0068), ours `foreverShotBonus` (`sim/hunter/aimed_shot.go`) since 2026-12-30
+  (user ruling, Forever's Warcraft Logs: Multi-Shot +8.0 [3.2, 12.8] over the same player's Auto Shots, 32
+  players; Aimed and Multi-Shot paired +8.8 [4.7, 13.3]). Before, ours had none: Marksmanship 1.5, Beast
+  Mastery 1.6, Lone Wolf 2.0 for theirs. Open in both: Aimed Shot alone reads +18 [15, 22].
+- Summon Hawk's dive takes Ferocity as 2 damage a rank on its base and no crit (client 19598, aura 107 op 3 on
+  effect 1; theirs `talents_beast_mastery.go:72` with op 3 as SpellMod_BaseDamage_Flat). Ours since 2026-12-30
+  (user ruling, Forever's Warcraft Logs: at Ferocity 5 the dive crits as the hunter's shots, +1.1 [-1.8, +4.0],
+  11 players, 1,357 dives); before, ours gave the dive 2% crit a rank (Beast Mastery about 0.8 for ours).
+- Forever's Multi-Shot PvP gloves (272495, 272536, 272715, 272772) give Multi-Shot 4% more damage (spell 28539;
+  theirs `sim/hunter/item_armor.go`, ours `sim/hunter/items.go` since 2026-12-30, user ruling: two wearers read
+  +26, the 9 plus 4%). Before, ours gave them nothing (their hunter-mm report's bug 8).
 - Summon Hawk crits as the tamed pet (the owner's crit plus Ferocity), and takes the owner's hit and expertise
   as the tamed pet does: hit takes off only misses, expertise only dodges (their EV-0074 recount of the
   2026-12-08 to 24 reports). Ours since 2026-12-27 (user ruling, our logs: hawk miss 0.22%, dodge 4.80% of
