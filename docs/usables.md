@@ -152,7 +152,7 @@ The formula stays off for these:
   on 7 minutes of 4.
 - **Explosives with a cast, on one exact length.** Whether a last cast still fits moves the sim by up to
   20 DPS from one length to the next on a pull of 4. Over 21 lengths from 20 to 60 seconds the land mine
-  was 1.4 DPS high.
+  was 1.4 DPS high, with the cast it had until 2026-12-30.
 - **Procs on short pulls of 4.** Heart of Wyrmthalak, Hand of Justice, Maelstrom and Inverted Stopwatch
   gain 3 to 7 DPS more there than the file says, where the best trinkets are worth 100 and up.
 - **Buffs against several enemies.** A few gain some from more enemies, too little to count as hitting
