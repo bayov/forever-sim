@@ -1,6 +1,6 @@
 {
- "run": "20261230-7805e0a",
- "commit": "7805e0ada9327eaf22c3ec52b2fdaeba6025606b",
+ "run": "20261230-0873f12",
+ "commit": "0873f127268eb2a83e249806c9a44bdb82e410c0",
  "modes": [
   "dps",
   "tank",
@@ -18,19 +18,22 @@
    "ids": [
     "warrior__arms",
     "warrior__arms_dragonkin",
-    "rogue__combat-daggers",
-    "rogue__subtlety",
-    "warlock__demonology",
-    "shaman__elemental-level60",
-    "shaman__enhancement-mana-tide",
-    "mage__frostfire",
+    "rogue__mutilate",
+    "warlock__destruction_fire",
+    "shaman__enhancement-level60",
+    "mage__frost",
+    "druid__balance-wrath",
+    "warrior__arms-cd-recklessness",
     "warrior__arms-duty-battle-shout",
     "warrior__arms-duty-sunder",
-    "warlock__demonology-duty-curse",
-    "warlock__demonology-duty-recklessness"
+    "warrior__arms_dragonkin-cd-recklessness",
+    "warlock__destruction_fire-cd-inferno",
+    "warlock__destruction_fire-duty-curse",
+    "warlock__destruction_fire-duty-recklessness",
+    "druid__balance-wrath-duty-ff"
    ],
-   "estimate": 959,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a dps-0 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --shard 0/5"
+   "estimate": 939,
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 dps-0 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --shard 0/5"
   },
   {
    "session": "dps-1",
@@ -42,19 +45,20 @@
    "ids": [
     "hunter__beast-mastery",
     "hunter__lone-wolf",
-    "rogue__seal-fate-daggers",
-    "shaman__enhancement-level60",
-    "mage__frost",
-    "druid__feral-cat",
+    "rogue__seal-fate-swords",
+    "warlock__affliction_shadow_bolt",
+    "shaman__elemental-level60",
+    "shaman__enhancement-mana-tide",
+    "mage__frostfire",
     "hunter__beast-mastery-tallstrider",
     "hunter__beast-mastery-wolf",
     "paladin__level_60_shock_ret",
-    "druid__feral-cat-duty-ff",
+    "warlock__affliction_shadow_bolt-cd-inferno",
     "paladin__level_60_shock_ret-duty-crusader",
     "paladin__level_60_shock_ret-duty-wisdom"
    ],
-   "estimate": 948,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a dps-1 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --shard 1/5"
+   "estimate": 972,
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 dps-1 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --shard 1/5"
   },
   {
    "session": "dps-2",
@@ -65,23 +69,25 @@
    ],
    "ids": [
     "hunter__marksmanship",
-    "rogue__seal-fate-swords",
-    "warlock__affliction_shadow_bolt",
-    "warlock__destruction_fire",
-    "shaman__enhancement-water-shield",
+    "rogue__combat-swords",
+    "warlock__destruction",
+    "shaman__elemental-level60-mana-tide",
+    "mage__arcane",
+    "druid__balance",
     "hunter__marksmanship-tallstrider",
     "hunter__marksmanship-wolf",
     "paladin__level_60_sub_holy",
     "paladin__level_60_sub_holy_undead",
-    "priest__shadow",
     "priest__shadow-holy",
-    "warlock__destruction_fire-duty-curse",
-    "warlock__destruction_fire-duty-recklessness",
+    "warlock__destruction-cd-inferno",
+    "warlock__destruction-duty-curse",
+    "warlock__destruction-duty-recklessness",
+    "druid__balance-duty-ff",
     "paladin__level_60_sub_holy-duty-crusader",
     "paladin__level_60_sub_holy-duty-wisdom"
    ],
-   "estimate": 971,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a dps-2 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --shard 2/5"
+   "estimate": 965,
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 dps-2 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --shard 2/5"
   },
   {
    "session": "dps-3",
@@ -92,23 +98,24 @@
    ],
    "ids": [
     "hunter__survival",
-    "rogue__combat-swords",
+    "rogue__combat-daggers",
+    "rogue__subtlety",
     "warlock__affliction",
-    "warlock__destruction",
-    "shaman__elemental-level60-mana-tide",
-    "mage__arcane",
-    "druid__balance",
+    "warlock__demonology",
+    "shaman__enhancement-imp-gw",
+    "mage__fire",
     "hunter__survival-tallstrider",
     "hunter__survival-wolf",
     "priest__smite",
+    "warlock__affliction-cd-inferno",
     "warlock__affliction-duty-curse",
     "warlock__affliction-duty-recklessness",
-    "warlock__destruction-duty-curse",
-    "warlock__destruction-duty-recklessness",
-    "druid__balance-duty-ff"
+    "warlock__demonology-cd-inferno",
+    "warlock__demonology-duty-curse",
+    "warlock__demonology-duty-recklessness"
    ],
-   "estimate": 973,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a dps-3 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --shard 3/5"
+   "estimate": 971,
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 dps-3 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --shard 3/5"
   },
   {
    "session": "dps-4",
@@ -120,21 +127,23 @@
    "ids": [
     "warrior__fury",
     "warrior__fury_2h",
-    "rogue__mutilate",
-    "shaman__enhancement-imp-gw",
-    "mage__fire",
-    "druid__balance-wrath",
+    "rogue__seal-fate-daggers",
+    "shaman__enhancement-water-shield",
+    "druid__feral-cat",
     "paladin__level_60",
+    "warrior__fury-cd-recklessness",
     "warrior__fury-duty-battle-shout",
     "warrior__fury-duty-sunder",
+    "warrior__fury_2h-cd-recklessness",
     "warrior__fury_2h-duty-battle-shout",
     "warrior__fury_2h-duty-sunder",
-    "druid__balance-wrath-duty-ff",
+    "priest__shadow",
+    "druid__feral-cat-duty-ff",
     "paladin__level_60-duty-crusader",
     "paladin__level_60-duty-wisdom"
    ],
-   "estimate": 948,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a dps-4 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --shard 4/5"
+   "estimate": 952,
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 dps-4 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --shard 4/5"
   },
   {
    "session": "tank",
@@ -155,7 +164,7 @@
    ],
    "main": true,
    "estimate": 940,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a tank --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 tank --commit 0873f127268eb2a83e249806c9a44bdb82e410c0"
   },
   {
    "session": "heal-0",
@@ -169,7 +178,7 @@
     "priest_holy_raid": 1522
    },
    "estimate": 1144,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-0 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --main --presets priest_holy_raid"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-0 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --main --presets priest_holy_raid"
   },
   {
    "session": "heal-1",
@@ -183,7 +192,7 @@
     "druid_restoration_raid": 1203
    },
    "estimate": 953,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-1 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets druid_restoration_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-1 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets druid_restoration_raid --carries-from heal-0"
   },
   {
    "session": "heal-2",
@@ -197,7 +206,7 @@
     "shaman_restoration_raid": 842
    },
    "estimate": 736,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-2 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets shaman_restoration_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-2 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets shaman_restoration_raid --carries-from heal-0"
   },
   {
    "session": "heal-3",
@@ -211,7 +220,7 @@
     "priest_discipline": 810
    },
    "estimate": 717,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-3 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets priest_discipline --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-3 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets priest_discipline --carries-from heal-0"
   },
   {
    "session": "heal-4",
@@ -225,7 +234,7 @@
     "priest_holy": 712
    },
    "estimate": 658,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-4 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets priest_holy --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-4 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets priest_holy --carries-from heal-0"
   },
   {
    "session": "heal-5",
@@ -239,7 +248,7 @@
     "paladin_holy_raid": 547
    },
    "estimate": 559,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-5 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets paladin_holy_raid --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-5 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets paladin_holy_raid --carries-from heal-0"
   },
   {
    "session": "heal-6",
@@ -257,7 +266,7 @@
     "shaman_restoration": 293
    },
    "estimate": 796,
-   "command": "python3 tools/dps_report/parallel.py worker 20261230-7805e0a heal-6 --commit 7805e0ada9327eaf22c3ec52b2fdaeba6025606b --presets druid_restoration,paladin_holy,shaman_restoration --carries-from heal-0"
+   "command": "python3 tools/dps_report/parallel.py worker 20261230-0873f12 heal-6 --commit 0873f127268eb2a83e249806c9a44bdb82e410c0 --presets druid_restoration,paladin_holy,shaman_restoration --carries-from heal-0"
   }
  ]
 }
