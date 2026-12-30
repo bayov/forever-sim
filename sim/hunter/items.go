@@ -17,6 +17,12 @@ const (
 	DevilsaurTooth                  = 19992
 	KnightLieutenantsChainVices     = 23279
 	BloodGuardsChainVices           = 22862
+
+	// Forever's PvP gloves (wowhead/forever, items 272495, 272536, 272715 and 272772).
+	PremierChainGauntlets                     = 272495
+	PremierChampionsChainGloves               = 272536
+	PremierChainmailGauntlets                 = 272715
+	PremierLieutenantCommandersChainmailGrips = 272772
 )
 
 func init() {
@@ -85,6 +91,25 @@ func init() {
 			},
 		}))
 	})
+	// Equip: Increases the damage done by your Multi-Shot by 4% (Forever's PvP gloves; user ruling
+	// 2026-12-30). Their equip spell is Classic's 28539 (A_ADD_PCT_MODIFIER 4, damage, Multi-Shot's class
+	// mask 0x1000), as wowsims/forever's item_armor.go has it. Two wearers in Forever's Warcraft Logs
+	// read Multi-Shot +26 over their Auto Shots, which fits the 9 every hunter's Multi-Shot adds
+	// (aimed_shot.go) plus 4%. Before, ours gave these gloves no effect.
+	for _, itemID := range []int32{PremierChainGauntlets, PremierChampionsChainGloves, PremierChainmailGauntlets, PremierLieutenantCommandersChainmailGrips} {
+		core.NewItemEffect(itemID, func(agent core.Agent) {
+			hunter := agent.(HunterAgent).GetHunter()
+			core.MakePermanent(hunter.RegisterAura(core.Aura{
+				Label: "Multi-Shot Damage Increase",
+				OnInit: func(aura *core.Aura, sim *core.Simulation) {
+					if hunter.MultiShot != nil {
+						hunter.MultiShot.BaseDamageMultiplierAdditive += 0.04
+					}
+				},
+			}))
+		})
+	}
+
 	// Use: Instantly clears the cooldowns of Aimed Shot, Multishot, Volley, and Arcane Shot. (cooldown 3 min)
 	core.NewItemEffect(RenatakisCharmofBeasts, func(agent core.Agent) {
 		hunter := agent.(HunterAgent).GetHunter()

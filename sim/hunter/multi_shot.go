@@ -7,7 +7,8 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
-// Forever's Multi-Shot (beta client, build 1.60.1.70338) has one rank, no flat bonus, 13.9% of base
+// Forever's Multi-Shot (beta client, build 1.60.1.70338) has one rank, no flat bonus in the client
+// (the server adds 9, aimed_shot.go's foreverShotBonus), 13.9% of base
 // mana and a 6 sec cooldown shared with Aimed Shot (Classic 10 sec alone, up to +150 at rank 5).
 // Client 1.60.1.70425 made it instant (SpellMisc casting time index 3, 500 ms, became 1, none; not in
 // the patch notes), but the report assumes the 0.5 sec cast wowsims/forever gives it ("in game
@@ -21,6 +22,7 @@ func (hunter *Hunter) registerMultiShotSpell(timer *core.Timer) {
 	}
 
 	numHits := min(3, hunter.Env.GetNumTargets())
+	shotBonus := hunter.shotBonus() // +9 under Forever (aimed_shot.go)
 	results := make([]*core.SpellResult, numHits)
 
 	hunter.MultiShot = hunter.RegisterSpell(core.SpellConfig{
@@ -74,7 +76,7 @@ func (hunter *Hunter) registerMultiShotSpell(timer *core.Timer) {
 			hits := sim.Encounter.AoETargetCount(numHits)
 			for hitIndex := int32(0); hitIndex < hits; hitIndex++ {
 				baseDamage := hunter.AutoAttacks.Ranged().CalculateNormalizedWeaponDamage(sim, spell.RangedAttackPower(curTarget, false)) +
-					hunter.NormalizedAmmoDamageBonus
+					hunter.NormalizedAmmoDamageBonus + shotBonus
 
 				results[hitIndex] = spell.CalcDamage(sim, curTarget, baseDamage, spell.OutcomeRangedHitAndCrit)
 

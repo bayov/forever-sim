@@ -19,7 +19,12 @@ import (
 // target for 18 sec (1293248), at most 2 at once (the spell's third effect), so a third replaces the
 // one with the least time left. The dive bomb carries the client's always-hit attribute. Unleashed
 // Fury and Ferocity name Summon Hawk in their class masks, so the dive bomb deals 3% more a rank of
-// the first and crits 2% more a rank of the second.
+// the first and 2 more a rank of the second: Ferocity's dive effect (client 19598) is aura 107 op 3,
+// a flat 2/4/6/8/10 on effect 1, the dive's damage (mask2 0x2000), not crit (user ruling 2026-12-30,
+// Forever's Warcraft Logs: at Ferocity 5 the dive crits as often as the hunter's shots, +1.1 points
+// [-1.8, +4.0] over 11 players and 1,357 dives, and the gap between the hawk's swing crit and the dive's
+// grows 7 points from Ferocity 0 to 5, as the swing's own Ferocity crit makes it; wowsims/forever's
+// SpellMod_BaseDamage_Flat). Before, the dive took 2% crit a rank.
 var SummonHawkBaseDamage = [5]float64{0, 24, 35, 64, 81}
 
 const summonHawkRAPCoefficient = 0.04
@@ -210,7 +215,7 @@ func (hunter *Hunter) registerSummonHawkSpell(timer *core.Timer) {
 
 	rank := summonHawkRank(hunter.Level)
 	spellID := [5]int32{0, 1293241, 1293525, 1293526, 1293527}[rank]
-	baseDamage := SummonHawkBaseDamage[rank]
+	baseDamage := SummonHawkBaseDamage[rank] + 2*float64(hunter.Talents.Ferocity) // Ferocity (above)
 	unleashedFury := 1 + 0.03*float64(hunter.Talents.UnleashedFury)
 
 	// Each hawk's time out is a dot on the hunter, which the rotations read (Summon Hawk while
@@ -267,7 +272,6 @@ func (hunter *Hunter) registerSummonHawkSpell(timer *core.Timer) {
 			},
 		},
 
-		BonusCritRating:  2 * float64(hunter.Talents.Ferocity) * core.CritRatingPerCritChance,
 		DamageMultiplier: unleashedFury,
 		ThreatMultiplier: 1,
 

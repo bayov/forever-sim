@@ -265,6 +265,38 @@ dps_results: {
  }
 }
 dps_results: {
+ key: "TestSurvival-Phase1-AllItems-PremierChainGauntlets-272495"
+ value: {
+  dps: 965.6425
+  tps: 800.87659
+  dtps: 1.63
+ }
+}
+dps_results: {
+ key: "TestSurvival-Phase1-AllItems-PremierChainmailGauntlets-272715"
+ value: {
+  dps: 965.6425
+  tps: 800.87659
+  dtps: 1.63
+ }
+}
+dps_results: {
+ key: "TestSurvival-Phase1-AllItems-PremierChampion'sChainGloves-272536"
+ value: {
+  dps: 973.46367
+  tps: 807.85545
+  dtps: 1.63
+ }
+}
+dps_results: {
+ key: "TestSurvival-Phase1-AllItems-PremierLieutenantCommander'sChainmailGrips-272772"
+ value: {
+  dps: 973.46367
+  tps: 807.85545
+  dtps: 1.63
+ }
+}
+dps_results: {
  key: "TestSurvival-Phase1-AllItems-RangedHunterSyntheticOn-UseTrinket(Phase1)-993016"
  value: {
   dps: 972.68433
