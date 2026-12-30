@@ -414,7 +414,8 @@ func fitUse(f useFacts, samples []useSample, hits usesHits, cost *float64) useFi
 		freeFirst = f.cast > 0 && bool(hits) && splitFirst
 		solve()
 	}
-	if fitCost && math.Abs(fit.cost) < 2*fit.seCost {
+	// Within 3 standard errors it's no cost, like the first use below. At 2, about one free use in 20 gets one.
+	if fitCost && math.Abs(fit.cost) < 3*fit.seCost {
 		fitCost, fit.cost = false, 0
 		noise := fit.seCost
 		solve()
