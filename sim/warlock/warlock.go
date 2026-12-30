@@ -209,6 +209,7 @@ func NewWarlock(character *core.Character, options *proto.Player, warlockOptions
 
 	warlock.registerPets()
 	warlock.setDefaultActivePet()
+	warlock.registerInfernal()
 
 	guardians.ConstructGuardians(&warlock.Character)
 
