@@ -323,7 +323,13 @@ func TestHealthFight(t *testing.T) {
 		t.Fatal(err)
 	}
 	sc := res.Scenarios[0]
-	if kill := 400000 / sc.Comps[0].Dps; math.Abs(kill-sc.FightSeconds) > 1.5 {
+	// The winner is the top DPS, as runHealth reads it: the comp shown first may be a simpler one tied
+	// with it (showSimplest), up to 2 standard errors below at these 40 iterations.
+	dps := 0.0
+	for _, c := range sc.Comps {
+		dps = math.Max(dps, c.Dps)
+	}
+	if kill := 400000 / dps; math.Abs(kill-sc.FightSeconds) > 1.5 {
 		t.Errorf("the fight is %.1f s, but the winner kills the boss in %.1f s", sc.FightSeconds, kill)
 	}
 }
