@@ -30,8 +30,9 @@ import (
 // swing comes 1.5 sec after the summon, then every 2.0 sec (the same ruling; median cast to first
 // swing 1.35 sec [1.0, 1.6] over 14 owners, by distance about 0 under 10 yd, 1.0 at 10 to 20 yd, 2.0
 // at 20 to 25 and 2.6 at 25 to 30). Before, it swung at once; wowsims/forever walks it from the
-// caster at 7 yd/s to 4 yd (item_guardians.go). The target's armor debuffs do reach it: its hits kept 0.892 of
-// their damage at 976 armor, so Sunder Armor and Faerie Fire move the Arcane preset (compsearch's drops.json).
+// caster at 7 yd/s to 4 yd (item_guardians.go). The target's armor debuffs do reach it: its hits kept 0.854
+// of their damage on a level 63 boss, as the armor formula gives (0.849), so Sunder Armor and Faerie Fire
+// move the Arcane preset (compsearch's drops.json).
 var (
 	AncientCornerstoneGrimoire = int32(17067)
 	BookOfTheDead              = int32(13353)
