@@ -50,8 +50,8 @@ character_stats_results: {
 stat_weights_results: {
  key: "TestP1DPSWarrior-Phase1-StatWeights-Default"
  value: {
-  weights: 0.6954
-  weights: 0.58435
+  weights: 0.70111
+  weights: 0.91938
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31609
-  weights: 3.13269
-  weights: 10.60826
+  weights: 0.31869
+  weights: 6.21978
+  weights: 12.31835
   weights: 0
   weights: 0
   weights: 0
@@ -99,141 +99,141 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofGlory"
  value: {
-  dps: 983.4595
-  tps: 858.03255
+  dps: 987.19583
+  tps: 861.62498
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism"
  value: {
-  dps: 849.17983
-  tps: 740.65233
+  dps: 846.85533
+  tps: 738.41628
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofHeroism-1778"
  value: {
-  dps: 859.253
-  tps: 752.59357
+  dps: 863.51817
+  tps: 756.20554
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofMight"
  value: {
-  dps: 770.61883
-  tps: 672.65093
+  dps: 768.34733
+  tps: 670.58126
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattlegearofWrath"
  value: {
-  dps: 768.62017
-  tps: 673.30774
+  dps: 780.21083
+  tps: 682.96019
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-BattleplateofGlory"
  value: {
-  dps: 885.66567
-  tps: 772.09828
+  dps: 893.155
+  tps: 778.84643
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlearmor"
  value: {
-  dps: 879.21617
-  tps: 765.36346
+  dps: 882.46217
+  tps: 767.91934
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Champion'sBattlegear"
  value: {
-  dps: 836.87967
-  tps: 729.99867
+  dps: 840.05083
+  tps: 731.82441
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Conqueror'sBattlegear"
  value: {
-  dps: 934.8215
-  tps: 812.94912
+  dps: 934.6045
+  tps: 812.05033
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Dreadnaught'sBattlegear"
  value: {
-  dps: 783.17917
-  tps: 685.01162
+  dps: 779.25017
+  tps: 681.47393
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-FieldMarshal'sBattlegear"
  value: {
-  dps: 876.91083
-  tps: 763.41625
+  dps: 872.77017
+  tps: 760.0766
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlearmor"
  value: {
-  dps: 879.21617
-  tps: 765.36346
+  dps: 882.46217
+  tps: 767.91934
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-LieutenantCommander'sBattlegear"
  value: {
-  dps: 836.87967
-  tps: 729.99867
+  dps: 840.05083
+  tps: 731.82441
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionSyntheticBulwarkTrinket(Phase1)-990617"
  value: {
-  dps: 912.88033
-  tps: 794.34364
+  dps: 921.55583
+  tps: 803.08934
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionWarriorSynthetic(Phase1)"
  value: {
-  dps: 880.52833
-  tps: 768.0259
+  dps: 887.05333
+  tps: 774.23171
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Vindicator'sBattlegear"
  value: {
-  dps: 878.0595
-  tps: 767.76223
+  dps: 885.0795
+  tps: 773.50294
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Warlord'sBattlegear"
  value: {
-  dps: 876.91083
-  tps: 763.41625
+  dps: 872.77017
+  tps: 760.0766
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSynthetic(Phase1)"
  value: {
-  dps: 921.9405
-  tps: 804.27426
+  dps: 937.562
+  tps: 817.17099
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSyntheticBattleTrinket(Phase1)-991018"
  value: {
-  dps: 933.83883
-  tps: 811.36063
+  dps: 943.1525
+  tps: 820.62751
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Average-Default"
  value: {
-  dps: 928.45699
-  tps: 808.31471
+  dps: 936.21789
+  tps: 815.04436
  }
 }
 dps_results: {
@@ -1079,7 +1079,7 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 719.11383
-  tps: 626.38195
+  dps: 724.83033
+  tps: 631.34422
  }
 }

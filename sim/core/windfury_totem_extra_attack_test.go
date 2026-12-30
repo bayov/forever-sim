@@ -273,3 +273,49 @@ func TestWindfuryTotemAttackPowerOwnHitOnly(t *testing.T) {
 		})
 	}
 }
+
+// Under Forever Windfury Totem's extra attack is its own strike (10610 in the logs), so it never
+// takes a queued Heroic Strike, Cleave or Raptor Strike: the main hand's swing replacement isn't
+// asked for it (user ruling 2026-12-30, Forever's Warcraft Logs: 64 of 9,712 warrior specials
+// followed by a lone Heroic Strike or Cleave, chance level). Other extra attacks, like Hand of
+// Justice's, still are.
+func TestWindfuryTotemAttackSkipsQueuedSwing(t *testing.T) {
+	sim, fw := setupWindfurySim(t)
+	aa := &fw.AutoAttacks
+	var asked []ActionID // the extra attack's source each time the replacement was asked during one
+	aa.SetReplaceMHSwing(func(sim *Simulation, mhSwingSpell *Spell) *Spell {
+		if aa.mh.extraAttacks > 0 {
+			asked = append(asked, extraSourceAt(aa.mh.extraSources, 0))
+		}
+		return mhSwingSpell
+	})
+	heroicStrike := &Spell{ActionID: ActionID{SpellID: 11567}, ProcMask: ProcMaskMeleeMHSpecial, Unit: &fw.Unit}
+	totem := ActionID{SpellID: WindfuryBuffSpellId[3]}
+	for proc := 0; proc < 5; proc++ {
+		if !rollWindfury(t, sim, fw, heroicStrike, ActionID{}) {
+			t.Fatalf("no Windfury Totem proc in 200 landed hits")
+		}
+		fw.hits = fw.hits[:0]
+		stepSwingSim(t, sim, sim.CurrentTime+50*time.Millisecond)
+		landed := false
+		for _, h := range fw.hits {
+			landed = landed || h.source == totem
+		}
+		if !landed {
+			t.Fatalf("the Windfury Totem swing from proc %d never landed", proc)
+		}
+	}
+	for _, source := range asked {
+		if source == totem {
+			t.Errorf("a Windfury Totem extra attack asked for the queued swing replacement")
+		}
+	}
+
+	asked = nil
+	handOfJustice := ActionID{SpellID: 15601}
+	aa.ExtraMHAttackProc(sim, 1, handOfJustice, aa.MHAuto())
+	stepSwingSim(t, sim, sim.CurrentTime+50*time.Millisecond)
+	if len(asked) != 1 || asked[0] != handOfJustice {
+		t.Errorf("Hand of Justice's extra attack asked for the swing replacement with sources %v, want [%v]", asked, handOfJustice)
+	}
+}
