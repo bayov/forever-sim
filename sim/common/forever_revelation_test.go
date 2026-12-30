@@ -51,16 +51,16 @@ func alwaysCrit(_ *core.Simulation, result *core.SpellResult, _ *core.AttackTabl
 	result.Outcome = core.OutcomeCrit
 }
 
-// TestForeverRevelationChance pins Revelation's chance by class from EV-0149's counts, and that a
-// warrior or rogue has none.
+// TestForeverRevelationChance pins Revelation's chance at the enchant's 8% for every class that
+// gains it (user ruling 2026-12-30), and that a warrior or rogue has none.
 func TestForeverRevelationChance(t *testing.T) {
 	for class, want := range map[proto.Class]float64{
-		proto.Class_ClassMage:    0.0894,
-		proto.Class_ClassWarlock: 0.0884,
-		proto.Class_ClassPriest:  0.0865,
-		proto.Class_ClassDruid:   0.0790,
-		proto.Class_ClassShaman:  0.0730,
-		proto.Class_ClassPaladin: 0.0702,
+		proto.Class_ClassMage:    0.08,
+		proto.Class_ClassWarlock: 0.08,
+		proto.Class_ClassPriest:  0.08,
+		proto.Class_ClassDruid:   0.08,
+		proto.Class_ClassShaman:  0.08,
+		proto.Class_ClassPaladin: 0.08,
 		proto.Class_ClassHunter:  0.08,
 		proto.Class_ClassWarrior: 0,
 		proto.Class_ClassRogue:   0,

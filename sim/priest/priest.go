@@ -1,6 +1,7 @@
 package priest
 
 import (
+	"github.com/wowsims/classic/sim/common/guardians"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
@@ -169,6 +170,9 @@ func New(character *core.Character, talents string) *Priest {
 	priest.SpiritManaRegenPerSecond = func() float64 {
 		return 6.25 + priest.GetStat(stats.Spirit)/8
 	}
+
+	// The item guardians, like the other classes (a priest can hold Book of the Dead's skeleton).
+	guardians.ConstructGuardians(&priest.Character)
 
 	return priest
 }

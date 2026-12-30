@@ -1173,6 +1173,45 @@ func init() {
 	core.NewItemEffect(guardians.BarovPeasantCallerHorde, barovPeasantCaller)
 	core.NewItemEffect(guardians.BarovPeasantCallerAlliance, barovPeasantCaller)
 
+	// https://www.wowhead.com/forever/item=17067/ancient-cornerstone-grimoire
+	// Use: Summons a Skeleton that will protect you for 1 min. (15 Min Cooldown)
+	// Book of the Dead casts the same summon (17490). Under Forever only (user ruling 2026-12-30);
+	// the skeleton and the log numbers behind it are in guardians/summoned_skeleton.go. The use is
+	// instant and off the GCD. Its 60 sec cooldown on category 94 is shared only with uses we don't
+	// model (Arcanite Dragonling), so it has none here.
+	skeletonSummoner := func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() || !guardians.HoldsSkeletonSummoner(character) {
+			return
+		}
+
+		spell := character.RegisterSpell(core.SpellConfig{
+			ActionID: core.ActionID{ItemID: character.OffHand().ID},
+			ProcMask: core.ProcMaskEmpty,
+			Flags:    core.SpellFlagNoOnCastComplete | core.SpellFlagOffensiveEquipment,
+			Cast: core.CastConfig{
+				CD: core.Cooldown{
+					Timer:    character.NewTimer(),
+					Duration: time.Minute * 15,
+				},
+			},
+			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
+				for _, petAgent := range character.PetAgents {
+					if skeleton, ok := petAgent.(*guardians.SummonedSkeleton); ok {
+						skeleton.EnableWithTimeout(sim, skeleton, time.Minute)
+					}
+				}
+			},
+		})
+
+		character.AddMajorCooldown(core.MajorCooldown{
+			Type:  core.CooldownTypeDPS,
+			Spell: spell,
+		})
+	}
+	core.NewItemEffect(guardians.AncientCornerstoneGrimoire, skeletonSummoner)
+	core.NewItemEffect(guardians.BookOfTheDead, skeletonSummoner)
+
 	// https://foreverchanges.pro/item/285292
 	// Equip: +9 Attack Power Vs Humanoids. Forever build 70009 gave the Deadmines thrown
 	// weapon this in place of a point of Agility.
@@ -4181,9 +4220,8 @@ func init() {
 	})
 
 	// Weapon effects we leave unmodelled (Phase 0 check, client 1.60.1.71037):
-	//   - Book of the Dead (13353) summons a Skeleton (17490, creature 11200) for 60s. The client
-	//     has no stats or attacks for it, and the Forever equip aura (1298517) is a dummy whose
-	//     effect the client doesn't say.
+	//   - Book of the Dead's (13353) Forever equip aura (1298517) is a dummy whose effect the client
+	//     doesn't say. Its skeleton is modelled since 2026-12-30, below Barov Peasant Caller.
 	//   - Demonfork (12621) drains 10 health a second for 5s (16603): 50 damage a proc at an
 	//     unknown rate.
 	//   - Julie's Dagger (6660) heals, and Hammer of the Titans (12796) and The Unstoppable Force

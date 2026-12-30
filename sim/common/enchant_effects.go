@@ -31,20 +31,23 @@ var InsightProcChance = 0.35
 var RevelationProcChance = -1.0
 
 // RevelationClassChance is the chance of a landed direct spell hit that does not crit to give
-// Revelation, by class, for a level 60 wearer on spells at most 12 levels under them: the rates
-// wowsims/forever's EV-0149 counts on 1,356 Warcraft Logs reports (mage 27,896 procs of 312,128
-// rolls, warlock 3,385 of 38,274, priest 441 of 5,101, druid 3,328 of 42,144, shaman 2,972 of
-// 40,695, paladin 426 of 6,066). The hunter's rate is not counted and takes the enchant's 8%. No
-// warrior or rogue gains Revelation in those logs, so they have none. The tooltip's fall with the
-// wearer's crit (about 0.27 points a crit percent in the same logs) has no formula yet and is left
-// out. Until 2026-11-25 the sim gave every class 7.2%, a guess.
+// Revelation, by class, for a level 60 wearer on spells at most 12 levels under them: the enchant's
+// 8% for every class that gains it (user ruling 2026-12-30, Forever's Warcraft Logs after the Dec 22
+// reset: mage 7.49% [6.66, 8.39] of 10,888 rolls, warlock 8.49%, priest 8.99%, all classes 7.63%
+// [6.97, 8.31]; crits don't roll, and each Arcane Missiles missile and Hellfire tick does). It is
+// wowsims/forever's 0.08 from the enchant's effect (sim/common/forever/enchants.go:428). Before, the
+// sim took the class rates of their EV-0149 counts on 1,356 reports (mage 8.94% of 312,128 rolls,
+// warlock 8.84%, priest 8.65%, druid 7.90%, shaman 7.30%, paladin 7.02%), which the new count
+// doesn't bear out for the mage; until 2026-11-25 it gave every class 7.2%, a guess. No warrior or
+// rogue gains Revelation in the logs, so they have none. The tooltip's fall with the wearer's crit
+// (about 0.27 points a crit percent in EV-0149's logs) has no formula yet and is left out.
 var RevelationClassChance = map[proto.Class]float64{
-	proto.Class_ClassMage:    0.0894,
-	proto.Class_ClassWarlock: 0.0884,
-	proto.Class_ClassPriest:  0.0865,
-	proto.Class_ClassDruid:   0.0790,
-	proto.Class_ClassShaman:  0.0730,
-	proto.Class_ClassPaladin: 0.0702,
+	proto.Class_ClassMage:    0.08,
+	proto.Class_ClassWarlock: 0.08,
+	proto.Class_ClassPriest:  0.08,
+	proto.Class_ClassDruid:   0.08,
+	proto.Class_ClassShaman:  0.08,
+	proto.Class_ClassPaladin: 0.08,
 	proto.Class_ClassHunter:  0.08,
 }
 
