@@ -19,11 +19,11 @@
     "source": "the DPS Report's published number for this request (pipeline.sh), 20,000+ iterations, 180 ± 20 s, as of the December 4 and 7 class tuning"
   },
   "verify": {
-    "dps": 1176.28,
-    "stderr": 0.51,
+    "dps": 1196.3,
+    "stderr": 0.53,
     "iters": 20000,
     "ok": true,
-    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off"
+    "note": "verify.py on this request, 170 ± 20 s, 20,000 iterations, seed 1, 2026-12-30, Recklessness off, rotation and talents from tools/rotopt/warrior_presets.sh"
   },
   "summary": "Arms with Spearing Strike and Improved Bloodrage, for a Giant or Dragonkin boss like Onyxia.",
   "advantage": "Spearing Strike does 80% more damage to Giants and Dragonkin, so it's worth casting.",
@@ -46,12 +46,14 @@
     "Sunder Armor as the first GCD. Every warrior does this, and the tanks keep it up after",
     "No Recklessness: its 30 min cooldown gives it to one boss a raid night. Racials and Elune's Light on cooldown",
     "Mighty Rage Potion at the pull, the second in the last 15s. Bloodrage under 20 Rage",
+    "Goblin Sapper Charge on cooldown, and Goblin Land Mine right after a main hand swing, so its 1s cast costs no swing time",
     "Slam at 20+ Rage outside execute, ahead of Mortal Strike (10s cooldown with Improved Slam)",
     "Mortal Strike on cooldown",
+    "Spearing Strike on cooldown after Slam and Mortal Strike, ahead of Overpower. Since the December 15 tuning it gives 15 Rage instead of costing it",
     "Overpower at 5+ Rage after a dodge or Bloodthrill",
     "Keep Rend up outside execute. Then Execute",
-    "Reckless Swings on cooldown, but only when no strike is ready, since it takes a 1s GCD. The next 4 swings give 5 more Rage each",
-    "Heroic Strike at 90+ Rage and Hamstring filler at 10+, both outside execute"
+    "Reckless Swings under 30 Rage, only when no strike is ready, since it takes a 1s GCD. The next 4 swings give 5 more Rage each",
+    "Heroic Strike at 70+ Rage and Hamstring filler at 10+, both outside execute"
   ],
   "consumes": [
     "Flask of Natural Aggression",
@@ -77,9 +79,9 @@
     "Battlegear of Glory 4-piece isn't counted. It would add 8.4 DPS vs Humanoids.",
     "Booming Voice (5/5) does nothing, because the raid already has Battle Shout",
     "Rage from taking raid damage (2 hits a minute, about 9 Rage each) is an estimate.",
-    "No Recklessness, since its 30 min cooldown gives it to one boss a raid night. On that boss it adds 61.3 DPS at 170s: see Arms (vs Dragonkin) with Recklessness."
+    "No Recklessness, since its 30 min cooldown gives it to one boss a raid night. On that boss it adds 61.8 DPS at 170s: see Arms (vs Dragonkin) with Recklessness."
   ],
-  "notes": "Request from mksettings with the same arguments as warrior__arms except talents and APL, then the target's mobType set to MobTypeDragonkin, as the class preset's encounter does. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1135.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 965.4 to 1028.83 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it.",
+  "notes": "Request from mksettings with the same arguments as warrior__arms except talents and APL, then the target's mobType set to MobTypeDragonkin, as the class preset's encounter does. Orc since the 2026-11-03 race re-pick (the November 2 notes; Undead from 2026-10-27) (follows its base build, warrior__arms). The raid's Sunder Armor ramps since 2026-10-31 (standard 32, mksettings -sunder ramp): a warrior tank stacks it from the pull, and the preset's own pull Sunder is the raid's other one. Phase 0 gear since 2026-11-24 (the step 3 list, level60_phase0_arms, Phase 0 step 4), was the synthetic level60_phase1_synthetic_arms (1135.7 at 180s). 2026-12-06 (gear re-rank on the scored shortlist, level60_phase0_arms): equipment rewritten from mksettings with the same arguments, nothing else changed, 965.4 to 1028.83 at 180s. 2026-12-30: Recklessness off (recklessness=4 in tools/rotopt/warrior_presets.sh: a line that never casts it, so the other cooldowns line doesn't either; Elune's Light on cooldown; Arms' Berserker Stance swap for it gone), the rest of the rotation kept; the request's rotation edited the same way by hand. The report's main presets take no cooldown of 30 min or more; the base presets' long-cooldown variants (<id>-cd-recklessness) keep it. 2026-12-30: the rotation is ui/warrior/apls/level60_arms_dragonkin.apl.json and the talents its own, both written by tools/rotopt/warrior_presets.sh (tools/dps_report/req_apl.py sync), so the request has the 2026-12-16 re-tune it had missed: Spearing Strike after Slam and Mortal Strike, Reckless Swings under 30 Rage, Heroic Strike from 70 Rage and the Sapper on cooldown.",
   "encounter": "Dragonkin",
   "baseBuild": "warrior__arms"
 }

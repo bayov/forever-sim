@@ -7,17 +7,19 @@
 # 20, holds Death Wish for the last 33 sec and the trinket's last use for the last 30; two-hand Fury
 # takes Berserker Rage under 30 for its Rage (Improved Berserker Rage 2) and Slams from 45; Arms
 # Bloodrages under 20 and Hamstrings from 30 (10 since 2026-10-30, below);
-# the synthetic Phase 1 sets and the Level 60 talents, see ui/warrior/presets.ts). The settings
-# come from tools/rotopt/mksettings (spec fury or arms). The rotation itself does not depend on
-# them, only the one sanity sim does.
+# the synthetic Phase 1 sets and the Level 60 talents, see ui/warrior/presets.ts).
 #
-#   go run --tags=with_db ./tools/rotopt/mksettings -spec fury -gear level60_phase1_synthetic_fury \
-#       -apl level60_fury -talents 30313113002-050530055120100231-1 -race Human -duration 180 -out fury.json
-#   tools/rotopt/warrior_presets.sh fury.json
+#   tools/rotopt/warrior_presets.sh
+#
+# Since 2026-12-30 each rotation is written against the DPS Report request that plays it (the ids after its
+# knobs, tools/dps_report/req/<id>.json, the first as the settings), so the template casts that build's own
+# on-use trinkets, and is then copied into those requests with its talents (tools/dps_report/req_apl.py sync).
+# The report's warrior rotations are these files, and tools/dps_report/tests/test_req_apl.py checks it. Before,
+# one settings file served every rotation: Fury DW's showed a Blackhand's Breadth line with Fury 2H's none, and
+# the requests were left on the rotations before the 2026-12-16 re-tune below.
 #
 # Round 70753 phase 5 (2026-11-04, hit trade, orchestration/round_70753/hit_trade/warrior.md): dual wield Fury and its
-# duties moved to level60_phase1_synthetic_fury_hit+2 (12% gear hit, was 10%; talents and knobs unchanged); use
-# -gear level60_phase1_synthetic_fury_hit+2 in the mksettings line above for them. Arms, Fury 2H and Dragonkin stay on +0.
+# duties moved to level60_phase1_synthetic_fury_hit+2 (12% gear hit, was 10%; talents and knobs unchanged). Arms, Fury 2H and Dragonkin stay on +0.
 #
 # mineSync=0 since 2026-10-24: the presets take no Goblin Land Mine (standards 11, explosives only
 # when they gain), so the Sapper goes with the other cooldowns (within 0.6 of mineSync=1 without the
@@ -136,66 +138,78 @@
 # "with Recklessness" rows, req/<id>-cd-recklessness) keep the rotation as it was, as level60_<name>_reck.
 # A knob search on these presets must hold recklessness=4.
 #
+# 2026-12-30 (the report's requests on these rotations, each written against its own request): the requests had kept
+# the rotations from before the 2026-12-16 re-tune. On them (Phase 1 sets, 170 +- 20 sec, Recklessness off, 20,000
+# iterations, seeds 1 / 1000003) the re-tune gains Arms +50.0 / +49.6 (Spearing Strike +49, the Sapper on cooldown
+# +2.1, Heroic Strike from 80 +2.0), Dragonkin +20.0 / +20.4 and the Sapper on cooldown Fury +1.5 / +1.7 and two-hand
+# Fury +1.9 / +1.7. The trinket hold now writes Blackhand's Breadth held for the last 30 sec (34 on two-hand Fury) for
+# both Fury builds, which beats it on cooldown by +2.3 / +2.3 on Fury and +3.9 / +3.8 on two-hand Fury at 170 sec
+# (at 120 sec +3.5 / +3.3 and +3.8 / +3.8, at 300 +0.2 / +0.1 and +0.9 / +0.8). Fury DW's line had been edited to on cooldown on 2026-11-25, when
+# that won 3.4 on the Phase 0 set at 180 sec; two-hand Fury had no line, since its file was written with settings
+# whose trinkets have no use.
+#
 # The searches: tools/rotopt -talent-search and the knob search, one after the other until
 # neither moved, from these talents and knobs.
 set -e
-settings=$1
+req=tools/dps_report/req
 gen() {
 	template=$1
 	name=$2
 	talents=$3
 	knobs=$4
-	go run --tags=with_db ./tools/rotopt -template "$template" -settings "$settings" -durs 180 -combined \
+	shift 4
+	go run --tags=with_db ./tools/rotopt -template "$template" -settings "$req/$1.json" -durs 180 -combined \
 		-eval -confirm-iters 100 -out ui/warrior/apls -name "$name" -talents "$talents" -knobs "$knobs" >/dev/null
 	echo "wrote ui/warrior/apls/$name.apl.json ($knobs)"
+	python3 tools/dps_report/req_apl.py sync --talents "$talents" "$@"
 }
 gen warrior_fury level60_fury 30313113002-050530055120100231-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury
 # level60_fury on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 gen warrior_fury level60_fury_sunder 30313113002-050530055120100231-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=0,hamstringRage=10,hsExecute=1,hsRage=70,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,sunderDuty=1,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=0,hamstringRage=10,hsExecute=1,hsRage=70,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,sunderDuty=1,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury-duty-sunder
 # level60_fury on Battle Shout duty (standards 23): shouts before the pull and refreshes it.
 # Since Windfury Totem rolls on Heroic Strike (standards 17, 2026-11-11) its duty search (2026-11-12, the
 # Rage knobs, the rest held) keeps a global cooldown free for Bloodthirst and Whirlwind (fillerGap=1) and
 # queues Heroic Strike from 60 Rage in Reckless Swings (rsHsRage=60): +5.4 / +5.3 at 180 sec, +4.7 / +5.2
 # at 120 and +6.5 / +7.1 at 300 on seeds 1 and 1000003 (20000 iterations).
 gen warrior_fury level60_fury_battle_shout 30313113002-050530055120100231-1 \
-	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=10,hsExecute=1,hsRage=80,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsHsRage=60,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=1,wwRage=25
+	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=10,hsExecute=1,hsRage=80,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=4,rsHsRage=60,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=1,wwRage=25 warrior__fury-duty-battle-shout
 gen warrior_fury level60_fury_2h 30313113032-350500150122100231 \
-	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury_2h
 # level60_fury_2h on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 gen warrior_fury level60_fury_2h_sunder 30313113032-350500150122100231 \
-	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=1,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,sunderDuty=1,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=1,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=0,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,sunderDuty=1,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury_2h-duty-sunder
 # level60_fury_2h on Battle Shout duty (standards 23): shouts before the pull and refreshes it. The duty
 # search takes Bloodrage below 20 Rage (+1.6 at 180 sec), since the pull's Bloodrage goes before the shout.
 gen warrior_fury level60_fury_2h_battle_shout 30313113032-350500150122100231 \
-	battleShout=1,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=1,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=4,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury_2h-duty-battle-shout
 gen warrior_arms level60_arms 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25 warrior__arms
 # level60_arms on Sunder Armor duty (docs/raid_sim.md, Sunder upkeep): 5 stacks from the pull,
 # refreshed in their last 3 sec, for a raid with no warrior tank (its request has no raid Sunder Armor).
 # Its own search (2026-11-02) puts Slam ahead of Mortal Strike (msFirst=0): with the duty's Sunders
 # taking GCDs, Slam's 15 sec cooldown loses more to a wait than Mortal Strike's 6 sec. +2.1 / +2.3 / +1.6
 # at 120 / 180 / 300 sec (seed 1000003 +3.0 / +2.7 / +1.5); on the base build it is not 2 standard errors.
 gen warrior_arms level60_arms_sunder 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=100,recklessness=4,rend=1,rsLate=1,slamAfterSwing=1,slamRage=20,spearPrio=2,spearingRage=0,stance=1,sunderDuty=1,trinketAt=0,wfGate=1,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=100,recklessness=4,rend=1,rsLate=1,slamAfterSwing=1,slamRage=20,spearPrio=2,spearingRage=0,stance=1,sunderDuty=1,trinketAt=0,wfGate=1,wwRage=25 warrior__arms-duty-sunder
 # level60_arms on Battle Shout duty (standards 23): shouts before the pull and refreshes it.
 gen warrior_arms level60_arms_battle_shout 30303213132215201-05050005012-1 \
-	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
+	battleShout=1,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25 warrior__arms-duty-battle-shout
 # Arms against a Giant or Dragonkin boss (Onyxia), where Spearing Strike does 75% more weapon damage:
 # the talent and knob searches on a Dragonkin boss take Spearing Strike and Improved Bloodrage for two
 # points of Booming Voice and one of Improved Execute. Since the December 15 tuning Arms takes the same
 # talents; this preset's knobs differ (Reckless Swings below 30 Rage, Heroic Strike from 70).
 gen warrior_arms level60_arms_dragonkin 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=70,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=30,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=70,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=30,recklessness=4,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wwRage=25 warrior__arms_dragonkin
 # The long-cooldown variants: each base preset as it was, Recklessness included.
 gen warrior_fury level60_fury_reck 30313113002-050530055120100231-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=50,deathWish=2,dwEnd=33,executeFirst=1,fillerGap=1,hamstringRage=20,hsExecute=1,hsRage=60,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=1,recklessAt=25,recklessSwingsRage=100,recklessness=3,rsLate=1,slamAfterSwing=0,slamRage=0,spearDance=0,trinketAt=30,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury-cd-recklessness
 gen warrior_fury level60_fury_2h_reck 30313113032-350500150122100231 \
-	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25
+	battleShout=0,berserkerRageRage=10,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,fillerGap=0,hamstringRage=10,hsExecute=0,hsRage=90,mineSync=1,potionAt=20,potionHoldForDw=2,potionPull=0,racialAt=30,racialHoldForDw=2,recklessAt=30,recklessSwingsRage=20,recklessness=2,rsLate=1,slamAfterSwing=1,slamRage=60,spearDance=0,trinketAt=34,wwBtGap=0,wwFirst=0,wwRage=25 warrior__fury_2h-cd-recklessness
 gen warrior_arms level60_arms_reck 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=80,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=20,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wfGate=1,wwRage=25 warrior__arms-cd-recklessness
 gen warrior_arms level60_arms_dragonkin_reck 30303213132215201-05050005012-1 \
-	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=70,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=30,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wwRage=25
+	battleShout=0,berserkerRageRage=0,bloodrageRage=20,deathWish=2,dwEnd=36,executeFirst=0,hamstringRage=10,hsExecute=0,hsRage=70,mineSync=1,msFirst=0,overpowerRage=5,potionAt=15,potionHoldForDw=2,potionPull=0,racialAt=25,racialHoldForDw=0,reckSwap=2,recklessAt=25,recklessSwingsRage=30,recklessness=2,rend=1,rsLate=1,slamAfterSwing=0,slamRage=20,spearPrio=2,spearingRage=0,stance=1,trinketAt=0,wwRage=25 warrior__arms_dragonkin-cd-recklessness

@@ -33,7 +33,7 @@ only the builds that changed and still rebuilds every dataset, the cross-build o
 | `forever_tt_cache/` | Wowhead tooltip JSON cache, `forever/` and `classic/`, `item/` and `spell/` (2,126 files, 8.4 MB) | yes |
 | `fortt_ids.json` | Every spell and item id the dashboard shows a tooltip for. Written by `whids.py`, read by `whcache.py`. | yes |
 | `talent_ids.json` | Every spell a talent rank may link to (the Forever client's rank 1 spells and the trees' per rank spells). Written by `talent_links.py ids`, read by `whcache.py`. | yes |
-| `tests/` | Unit tests for the timing shim, the probe key and skip, tankheal's resume decision, and the parallel parts, merge, planner and transport (no sims): `python3 -m unittest discover -s tools/dps_report/tests` | yes |
+| `tests/` | Unit tests for the timing shim, the probe key and skip, tankheal's resume decision, the parallel parts, merge, planner and transport, and that each request plays its APL file (no sims): `python3 -m unittest discover -s tools/dps_report/tests` | yes |
 | `parallel.py` | A full regeneration over several cloud sessions at once: the plan, each worker's job, the transport and the merge (see "Parallel runs") | yes |
 | `parallel/<run>/` | A parallel run's plan and the parts the merge fetched | no |
 | `build_bins.py`, `test_build_bins.py` | Builds and stamps every binary, and the guard that refuses sims on binaries that don't match the code (see "Building the binaries"), with its tests | yes |
@@ -154,6 +154,11 @@ Each `req/<id>.meta.json` `notes` field records how its request was made. The us
 duration set to the main fight length (`-duration 170`, see below) and the preset's encounter variation. A few builds then get small JSON edits, such as a variant's own
 consumes or the pet. The `-h` flag lists the specs. Rules: use the preset race and the build's own consumes, buffs, pet and imbues. Any
 `simOptions` will do, because the scripts override them.
+
+A request's rotation is the APL file its meta `apl` names (`ui/<spec>/apls/<apl>.apl.json`), and its talents are the meta's.
+After a class's presets script rewrites its APLs, `python3 tools/dps_report/req_apl.py sync [--talents <talents>] <id>...` copies
+them in (`tools/rotopt/warrior_presets.sh` does it itself), and `tests/test_req_apl.py` fails on a request that drifted
+(`req_apl.py check`; `KNOWN_DRIFT` lists the ones left from before the check).
 
 To refresh a request after a class change, rerun mksettings with the same arguments, reapply the edits listed in its notes, and
 check it:

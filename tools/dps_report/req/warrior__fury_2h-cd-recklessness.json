@@ -110,8 +110,8 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 11578,
-                        "rank": 3
+                        "rank": 3,
+                        "spellId": 11578
                       }
                     }
                   },
@@ -138,10 +138,8 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Sunder Armor once at the pull. The tanks keep it up after.",
                   "action": {
                     "sequence": {
-                      "name": "sunder",
                       "actions": [
                         {
                           "castSpell": {
@@ -150,13 +148,19 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "name": "sunder"
                     }
-                  }
+                  },
+                  "notes": "Sunder Armor once at the pull. The tanks keep it up after."
                 },
                 {
-                  "notes": "Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 12328
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -165,10 +169,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "const": {
                                         "val": "36s"
@@ -178,18 +182,14 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "spellUsesLostByDelay": {
-                                        "spellId": {
-                                          "spellId": 12328
-                                        },
                                         "delay": {
                                           "math": {
-                                            "op": "OpSub",
                                             "lhs": {
                                               "remainingTime": {}
                                             },
+                                            "op": "OpSub",
                                             "rhs": {
                                               "const": {
                                                 "val": "36s"
@@ -201,9 +201,13 @@
                                           "const": {
                                             "val": "30s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 12328
                                         }
                                       }
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -221,25 +225,26 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 12328
-                      }
                     }
-                  }
+                  },
+                  "notes": "Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1719
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLe",
                               "rhs": {
                                 "const": {
                                   "val": "30s"
@@ -254,90 +259,25 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1719
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Other races can ignore the warning on this line.",
                   "action": {
-                    "condition": {
-                      "or": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "op": "OpLe",
-                              "lhs": {
-                                "remainingTime": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "30s"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGt",
-                              "lhs": {
-                                "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "spellId": 20572
-                                  },
-                                  "delay": {
-                                    "math": {
-                                      "op": "OpSub",
-                                      "lhs": {
-                                        "remainingTime": {}
-                                      },
-                                      "rhs": {
-                                        "const": {
-                                          "val": "30s"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "minTimeLeft": {
-                                    "const": {
-                                      "val": "15s"
-                                    }
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0"
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
                     "castSpell": {
                       "spellId": {
                         "spellId": 20572
                       }
-                    }
-                  }
-                },
-                {
-                  "notes": "Other races can ignore the warning on this line.",
-                  "action": {
+                    },
                     "condition": {
                       "or": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLe",
                               "rhs": {
                                 "const": {
                                   "val": "30s"
@@ -347,19 +287,14 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "spellId": 26297,
-                                    "tag": 2
-                                  },
                                   "delay": {
                                     "math": {
-                                      "op": "OpSub",
                                       "lhs": {
                                         "remainingTime": {}
                                       },
+                                      "op": "OpSub",
                                       "rhs": {
                                         "const": {
                                           "val": "30s"
@@ -371,9 +306,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "spellId": 20572
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -383,18 +322,83 @@
                           }
                         ]
                       }
-                    },
+                    }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
+                },
+                {
+                  "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 26297,
                         "tag": 2
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "30s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "math": {
+                                      "lhs": {
+                                        "remainingTime": {}
+                                      },
+                                      "op": "OpSub",
+                                      "rhs": {
+                                        "const": {
+                                          "val": "30s"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 26297,
+                                    "tag": 2
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
-                  }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1259799
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -414,19 +418,19 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpEq",
                                     "lhs": {
                                       "spellUsesRemaining": {
-                                        "spellId": {
-                                          "spellId": 1719
-                                        },
                                         "minTimeLeft": {
                                           "const": {
                                             "val": "0s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 1719
                                         }
                                       }
                                     },
+                                    "op": "OpEq",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -438,10 +442,10 @@
                                   "not": {
                                     "val": {
                                       "cmp": {
-                                        "op": "OpLe",
                                         "lhs": {
                                           "remainingTime": {}
                                         },
+                                        "op": "OpLe",
                                         "rhs": {
                                           "const": {
                                             "val": "45s"
@@ -456,25 +460,26 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1259799
-                      }
                     }
-                  }
+                  },
+                  "notes": "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "otherId": "OtherActionPotion"
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLe",
                               "rhs": {
                                 "const": {
                                   "val": "20s"
@@ -484,18 +489,14 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "otherId": "OtherActionPotion"
-                                  },
                                   "delay": {
                                     "math": {
-                                      "op": "OpSub",
                                       "lhs": {
                                         "remainingTime": {}
                                       },
+                                      "op": "OpSub",
                                       "rhs": {
                                         "const": {
                                           "val": "20s"
@@ -507,9 +508,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "otherId": "OtherActionPotion"
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -519,48 +524,110 @@
                           }
                         ]
                       }
-                    },
+                    }
+                  }
+                },
+                {
+                  "action": {
                     "castSpell": {
                       "spellId": {
-                        "otherId": "OtherActionPotion"
+                        "itemId": 13965
+                      }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "remainingTime": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "34s"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "math": {
+                                      "lhs": {
+                                        "remainingTime": {}
+                                      },
+                                      "op": "OpSub",
+                                      "rhs": {
+                                        "const": {
+                                          "val": "34s"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "15s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "itemId": 13965
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
                       }
                     }
                   }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2687
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLt",
                         "lhs": {
                           "currentRage": {}
                         },
+                        "op": "OpLt",
                         "rhs": {
                           "const": {
                             "val": "20"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 2687
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Berserker Rage for its Rage (Improved Berserker Rage). It needs Berserker Stance.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 18499
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "const": {
                                   "val": "10"
@@ -575,22 +642,79 @@
                           }
                         ]
                       }
-                    },
+                    }
+                  },
+                  "notes": "Berserker Rage for its Rage (Improved Berserker Rage). It needs Berserker Stance."
+                },
+                {
+                  "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 18499
+                        "itemId": 10646
                       }
                     }
                   }
                 },
                 {
-                  "notes": "Sapper and trinkets.",
                   "action": {
-                    "autocastOtherCooldowns": {}
-                  }
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 4395
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
+                                }
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "math": {
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
+                                    }
+                                  },
+                                  "op": "OpSub",
+                                  "rhs": {
+                                    "const": {
+                                      "val": "0.4s"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Its 1s cast then loses no swing time."
                 },
                 {
                   "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Sapper and trinkets."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 4,
+                        "spellId": 23894
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -601,18 +725,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 23894,
-                        "rank": 4
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Its cast then costs little swing time.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 5,
+                        "spellId": 11605
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -621,10 +744,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentRage": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "60"
@@ -643,20 +766,20 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.5s"
@@ -676,26 +799,26 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11605,
-                        "rank": 5
-                      }
                     }
-                  }
+                  },
+                  "notes": "Its cast then costs little swing time."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1680
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "25"
@@ -710,16 +833,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1680
-                      }
                     }
                   }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 5,
+                        "spellId": 20662
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -730,27 +854,25 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20662,
-                        "rank": 5
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1329555
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "const": {
                                   "val": "20"
@@ -765,25 +887,28 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1329555
-                      }
                     }
-                  }
+                  },
+                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 8,
+                        "spellId": 11567,
+                        "tag": 1
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "90"
@@ -802,19 +927,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11567,
-                        "tag": 1,
-                        "rank": 8
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "For the procs.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 3,
+                        "spellId": 7373
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -823,10 +946,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentRage": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "10"
@@ -853,17 +976,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 7373,
-                        "rank": 3
-                      }
                     }
-                  }
+                  },
+                  "notes": "For the procs."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2458
+                      }
+                    },
                     "condition": {
                       "not": {
                         "val": {
@@ -873,11 +996,6 @@
                             }
                           }
                         }
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 2458
                       }
                     }
                   }

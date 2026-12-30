@@ -85,7 +85,7 @@
               "blessingOfKings": true,
               "blessingOfMight": "TristateEffectImproved"
             },
-            "talentsString": "30303213032215201-05050005012-2",
+            "talentsString": "30303213132215201-05050005012-1",
             "level": 60,
             "profession1": "Engineering",
             "profession2": "Alchemy",
@@ -110,8 +110,8 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 11578,
-                        "rank": 3
+                        "rank": 3,
+                        "spellId": 11578
                       }
                     }
                   },
@@ -124,10 +124,8 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Sunder Armor once at the pull. The tanks keep it up after.",
                   "action": {
                     "sequence": {
-                      "name": "sunder",
                       "actions": [
                         {
                           "castSpell": {
@@ -136,13 +134,19 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "name": "sunder"
                     }
-                  }
+                  },
+                  "notes": "Sunder Armor once at the pull. The tanks keep it up after."
                 },
                 {
-                  "notes": "Sunder Armor on duty for the raid: 5 stacks from the pull, then refreshed in its last 3 sec, unless it lasts the fight.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11597
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -156,17 +160,17 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "auraNumStacks": {
-                                        "sourceUnit": {
-                                          "type": "CurrentTarget"
-                                        },
                                         "auraId": {
                                           "spellId": 11597
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -176,17 +180,17 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "auraRemainingTime": {
-                                        "sourceUnit": {
-                                          "type": "CurrentTarget"
-                                        },
                                         "auraId": {
                                           "spellId": 11597
+                                        },
+                                        "sourceUnit": {
+                                          "type": "CurrentTarget"
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "3s"
@@ -199,17 +203,17 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "auraRemainingTime": {
-                                  "sourceUnit": {
-                                    "type": "CurrentTarget"
-                                  },
                                   "auraId": {
                                     "spellId": 11597
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
                                   }
                                 }
                               }
@@ -217,17 +221,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11597
-                      }
                     }
-                  }
+                  },
+                  "notes": "Sunder Armor on duty for the raid: 5 stacks from the pull, then refreshed in its last 3 sec, unless it lasts the fight."
                 },
                 {
-                  "notes": "Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 12328
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -236,10 +240,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "const": {
                                         "val": "36s"
@@ -249,18 +253,14 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "spellUsesLostByDelay": {
-                                        "spellId": {
-                                          "spellId": 12328
-                                        },
                                         "delay": {
                                           "math": {
-                                            "op": "OpSub",
                                             "lhs": {
                                               "remainingTime": {}
                                             },
+                                            "op": "OpSub",
                                             "rhs": {
                                               "const": {
                                                 "val": "36s"
@@ -272,9 +272,13 @@
                                           "const": {
                                             "val": "30s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 12328
                                         }
                                       }
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -292,13 +296,9 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 12328
-                      }
                     }
-                  }
+                  },
+                  "notes": "Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -327,17 +327,16 @@
                   "notes": "Recklessness is off: its 30 min cooldown gives it to one boss a raid night."
                 },
                 {
-                  "notes": "Other races can ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 20572
                       }
                     }
-                  }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Other races can ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
@@ -345,29 +344,35 @@
                         "tag": 2
                       }
                     }
-                  }
+                  },
+                  "notes": "Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Elune's Light on cooldown. Other races can ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 1259799
                       }
                     }
-                  }
+                  },
+                  "notes": "Elune's Light on cooldown. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "otherId": "OtherActionPotion"
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLe",
                               "rhs": {
                                 "const": {
                                   "val": "15s"
@@ -377,18 +382,14 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "otherId": "OtherActionPotion"
-                                  },
                                   "delay": {
                                     "math": {
-                                      "op": "OpSub",
                                       "lhs": {
                                         "remainingTime": {}
                                       },
+                                      "op": "OpSub",
                                       "rhs": {
                                         "const": {
                                           "val": "15s"
@@ -400,9 +401,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "otherId": "OtherActionPotion"
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -412,44 +417,100 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "otherId": "OtherActionPotion"
-                      }
                     }
                   }
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2687
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLt",
                         "lhs": {
                           "currentRage": {}
                         },
+                        "op": "OpLt",
                         "rhs": {
                           "const": {
                             "val": "20"
                           }
                         }
                       }
-                    },
+                    }
+                  }
+                },
+                {
+                  "action": {
                     "castSpell": {
                       "spellId": {
-                        "spellId": 2687
+                        "itemId": 10646
                       }
                     }
                   }
                 },
                 {
-                  "notes": "Sapper and trinkets.",
                   "action": {
-                    "autocastOtherCooldowns": {}
-                  }
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 4395
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "autoTimeToNext": {
+                                  "autoType": "MainHand"
+                                }
+                              },
+                              "op": "OpGe",
+                              "rhs": {
+                                "math": {
+                                  "lhs": {
+                                    "autoSwingTime": {
+                                      "autoType": "MainHand"
+                                    }
+                                  },
+                                  "op": "OpSub",
+                                  "rhs": {
+                                    "const": {
+                                      "val": "0.4s"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Its 1s cast then loses no swing time."
                 },
                 {
                   "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Sapper and trinkets."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 5,
+                        "spellId": 11605
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -461,10 +522,10 @@
                                     "vals": [
                                       {
                                         "cmp": {
-                                          "op": "OpGe",
                                           "lhs": {
                                             "currentRage": {}
                                           },
+                                          "op": "OpGe",
                                           "rhs": {
                                             "const": {
                                               "val": "20"
@@ -486,12 +547,12 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "1.5s"
@@ -509,18 +570,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11605,
-                        "rank": 5
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown).",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 4,
+                        "spellId": 21553
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -529,20 +589,20 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.1s"
@@ -562,18 +622,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 21553,
-                        "rank": 4
-                      }
                     }
-                  }
+                  },
+                  "notes": "Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
                 },
                 {
-                  "notes": "After a dodge or a Bloodthrill proc. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown).",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1310222
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -582,10 +641,63 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
+                                    "lhs": {
+                                      "autoTimeToNext": {
+                                        "autoType": "MainHand"
+                                      }
+                                    },
+                                    "op": "OpLe",
+                                    "rhs": {
+                                      "math": {
+                                        "lhs": {
+                                          "autoSwingTime": {
+                                            "autoType": "MainHand"
+                                          }
+                                        },
+                                        "op": "OpSub",
+                                        "rhs": {
+                                          "const": {
+                                            "val": "0.1s"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "sequenceIsComplete": {
+                              "sequenceName": "sunder"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "On cooldown: it gives 15 Rage. Without the talent ignore the warning on this line. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 4,
+                        "spellId": 11585
+                      }
+                    },
+                    "condition": {
+                      "and": {
+                        "vals": [
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "cmp": {
                                     "lhs": {
                                       "currentRage": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -595,20 +707,20 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.1s"
@@ -628,18 +740,18 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11585,
-                        "rank": 4
-                      }
                     }
-                  }
+                  },
+                  "notes": "After a dodge or a Bloodthrill proc. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
                 },
                 {
-                  "notes": "Kept up for Bloodthrill. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown).",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 7,
+                        "spellId": 11574
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -651,8 +763,8 @@
                                     "val": {
                                       "dotIsActive": {
                                         "spellId": {
-                                          "spellId": 11574,
-                                          "rank": 7
+                                          "rank": 7,
+                                          "spellId": 11574
                                         }
                                       }
                                     }
@@ -669,20 +781,20 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.1s"
@@ -702,18 +814,18 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11574,
-                        "rank": 7
-                      }
                     }
-                  }
+                  },
+                  "notes": "Kept up for Bloodthrill. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
                 },
                 {
-                  "notes": "Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown).",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 5,
+                        "spellId": 20662
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -722,20 +834,20 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.1s"
@@ -755,18 +867,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20662,
-                        "rank": 5
-                      }
                     }
-                  }
+                  },
+                  "notes": "Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
                 },
                 {
-                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1329555
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -777,25 +888,28 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1329555
-                      }
                     }
-                  }
+                  },
+                  "notes": "Reckless Swings for the Rage of the next 4 swings. Without the talent ignore the warning on this line."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 8,
+                        "spellId": 11567,
+                        "tag": 1
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "currentRage": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "90"
@@ -814,19 +928,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11567,
-                        "tag": 1,
-                        "rank": 8
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "For the procs. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown).",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 3,
+                        "spellId": 7373
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -835,10 +947,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentRage": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "10"
@@ -857,20 +969,20 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "autoTimeToNext": {
                                         "autoType": "MainHand"
                                       }
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "math": {
-                                        "op": "OpSub",
                                         "lhs": {
                                           "autoSwingTime": {
                                             "autoType": "MainHand"
                                           }
                                         },
+                                        "op": "OpSub",
                                         "rhs": {
                                           "const": {
                                             "val": "0.1s"
@@ -890,17 +1002,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 7373,
-                        "rank": 3
-                      }
                     }
-                  }
+                  },
+                  "notes": "For the procs. Not in the 0.1 sec after a main hand swing (Windfury Totem's 100 ms cooldown)."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 2457
+                      }
+                    },
                     "condition": {
                       "not": {
                         "val": {
@@ -910,11 +1022,6 @@
                             }
                           }
                         }
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 2457
                       }
                     }
                   }
