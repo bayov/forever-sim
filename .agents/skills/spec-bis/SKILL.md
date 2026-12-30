@@ -47,18 +47,19 @@ Add a row when a new spec session starts.
 4. **Near sets.** Score the sets already in `<list>.sets.json` again on the new sim (the way
    `tools/rotopt/bis_sets.py` confirms them) and keep those still within 0.5%. No new search.
 5. **Stat weights.** The BiS run and the own-gear run, with the wow repo's `/update-stat-weights`
-   (`statweights.py --bis level60_phase1`, then the plain run).
+   (`statweights.py --bis level60_phase1`, then the plain run). The own-gear run reads the game history, so a cloud session asks `local-sim` for it.
 6. **Consumables.** Update `tools/bis_page/data/<spec>/consumables/` for any consumable the change
    touched (its prices are by hand). The page's sims and BayovCore's seeds follow in steps 8 and 9.
 7. **Ship the sim side.** Commit by topic with the session's `Claude-Session:` line, rebase on
    `master@origin`, move `master`, push.
 8. **BayovCore.** In a wow clone (`uv run bayovui/build/clone.py <name>`, its `CLAUDE.md`): `bis.py`,
    `weights.py`, `rotation.py` (Enhancement) and `consumes.py` on our master checkout, the builders'
-   tests, commit, rebase, push `main`, then `uv run bayovui/build/deploy.py forever`. Wow commits get
-   no `Claude-Session:` line.
+   tests, commit, rebase, push `main`, then `uv run bayovui/build/deploy.py forever` on the user's PC (a cloud session sends
+   `local-sim` the wow commit and asks it to deploy). Wow commits get no `Claude-Session:` line.
 9. **Page.** `python3 tools/bis_page/build.py --spec <spec> --gear-from-game --out
-   tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh`,
-   then republish the "Phase 1 BiS" artifact (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12) yourself:
+   tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh` (`--gear-from-game` only works on `local-sim`, a cloud
+   session builds from the committed gear in `tools/bis_page/data/<spec>/` until game data reaches the cloud),
+   then republish the "Phase 1 BiS" artifact (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12, link claude.ai/artifact/YKQAefvoBM7S798ots39MT) yourself:
    `list_files` first, the manifest's files, and the listed files removed in the same publish.
 
 ## Full (about 3 hours)
