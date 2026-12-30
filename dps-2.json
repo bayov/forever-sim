@@ -1,21 +1,23 @@
 {
  "mode": "dps",
- "commit": "7805e0ada9327eaf22c3ec52b2fdaeba6025606b",
+ "commit": "0873f127268eb2a83e249806c9a44bdb82e410c0",
  "splits": 4,
  "ids": [
   "hunter__marksmanship",
-  "rogue__seal-fate-swords",
-  "warlock__affliction_shadow_bolt",
-  "warlock__destruction_fire",
-  "shaman__enhancement-water-shield",
+  "rogue__combat-swords",
+  "warlock__destruction",
+  "shaman__elemental-level60-mana-tide",
+  "mage__arcane",
+  "druid__balance",
   "hunter__marksmanship-tallstrider",
   "hunter__marksmanship-wolf",
   "paladin__level_60_sub_holy",
   "paladin__level_60_sub_holy_undead",
-  "priest__shadow",
   "priest__shadow-holy",
-  "warlock__destruction_fire-duty-curse",
-  "warlock__destruction_fire-duty-recklessness",
+  "warlock__destruction-cd-inferno",
+  "warlock__destruction-duty-curse",
+  "warlock__destruction-duty-recklessness",
+  "druid__balance-duty-ff",
   "paladin__level_60_sub_holy-duty-crusader",
   "paladin__level_60_sub_holy-duty-wisdom"
  ],
@@ -23,13 +25,13 @@
   2,
   5
  ],
- "seconds": 590,
+ "seconds": 1526,
  "stamp": {
-  "inputHash": "c6ba9055e4b4c17c81639ce1d0df0faca60fd9b228ee4c82fbe5bbed23a76391",
+  "inputHash": "558d0942c285648ff9ac520eae1b2a535b98d68682aa05009a88b6d97d5463c6",
   "go": "go version go1.27.5 linux/amd64",
   "binaries": {
-   "dashstats": "e56d359ca4352031aa22e09004518ffa2fdb0ee5b0b83ab5ff86725b891fb980",
-   "wowsimcli": "c968b40d8d90838935eac25bbb3127afedf1bdd9a6d6ea648cce529169af9216"
+   "dashstats": "8622925911f05aff0ef593b5ea7b8ea50d1447512ed9201b26aa03b8684972e7",
+   "wowsimcli": "6c7fe9cae3070a58c4065d3f6104da0452497c402128defedf16cf2d4be71228"
   }
  }
 }
