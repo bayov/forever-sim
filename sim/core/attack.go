@@ -408,7 +408,18 @@ func (wa *WeaponAttack) swing(sim *Simulation) time.Duration {
 	// or Raptor Strike (wowsims/forever 4fb2849945).
 	throughCast := sim.IsForever() && wa != &wa.unit.AutoAttacks.ranged
 
-	if wa.replaceSwing != nil {
+	// Under Forever Windfury Totem's extra attack is its own strike (10610 "Windfury Totem" in the
+	// logs since the Nov 13-14 hotfixes), not a main hand swing, so it never takes a queued Heroic
+	// Strike, Cleave or Raptor Strike (nor Maul, unchecked), which waits for the next real swing
+	// (user ruling 2026-12-30, our raw Forever logs: within 100 ms of 9,712 warrior specials 10610
+	// follows about 1,690 times, while a Heroic Strike or Cleave with no 10610 follows 64 times,
+	// 0.7%, chance level; hunters 4 Raptor Strikes in 315). It still gives rage as a white hit
+	// (+10 to 13 across a lone 10610) and keeps its own attack power, as wowsims/forever's
+	// buffs/drivers.go strike, which counts as a swing for rage. Other extra attacks still take
+	// the queue, as wowsims/forever's extra_attack.go.
+	takesQueue := !(sim.IsForever() && isExtraAttack && isWindfuryTotemSource(extraSourceAt(wa.extraSources, 0)))
+
+	if wa.replaceSwing != nil && takesQueue {
 		// Need to check APL here to allow last-moment HS queue casts.
 		wa.unit.Rotation.DoNextAction(sim)
 

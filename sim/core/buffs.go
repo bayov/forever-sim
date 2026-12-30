@@ -2257,7 +2257,11 @@ var (
 
 // IsWindfuryTotemAttack says whether the extra attack being cast now came from Windfury Totem.
 func (aa *AutoAttacks) IsWindfuryTotemAttack() bool {
-	source := aa.ExtraAttackSource()
+	return isWindfuryTotemSource(aa.ExtraAttackSource())
+}
+
+// isWindfuryTotemSource says whether an extra attack's source is Windfury Totem's proc.
+func isWindfuryTotemSource(source ActionID) bool {
 	if source.SpellID == 0 {
 		return false
 	}
