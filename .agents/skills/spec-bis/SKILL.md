@@ -1,0 +1,80 @@
+---
+name: spec-bis
+description: Refresh the BiS list, near sets, stat weights, consumables, BayovCore data and BiS page of one of the specs the user plays, in that spec's own session (docs/spec_sessions.md). Use on /spec-bis, when the DPS Report session or the user asks this session to update its spec after a patch, hotfix or sim change, or asks for its BiS, weights or consumables.
+---
+
+# Spec BiS refresh
+
+```
+/spec-bis <spec>[,<spec>...] [quick|full]
+```
+
+`<spec>` is `enh` today (`priest` and `warrior` once their sessions exist). Several specs run in the
+order given. `quick` is the default.
+
+This session holds its spec's BiS work, and the DPS Report session (`forever-sim`) routes it here
+(`docs/spec_sessions.md`). How a list is made and its knobs are in `docs/bis_lists.md`. The page
+build is in `tools/bis_page/README.md`.
+
+## Rules
+
+- Work in your own jj workspace from `master@origin`, never in `~/projects/forever-sim`. Use the
+  commit the request names when it names one.
+- Never touch the DPS Report's files (`ui/dps_report/`, `ui/scss/dps_report/`, `tools/dps_report/`,
+  the report's `*_report.*` lists) and never run `make dps-report-deploy`. When our change makes report builds
+  stale, say so once in the status.
+- Horde only. The user's rulings in `docs/bis_lists.md` and the memory notes hold (Phase 1 BiS,
+  near sets, conditional ranks, raid vs dungeon uses, owned items feasible, situational BiS).
+- Sims run in the background with their output in a file. Read only the summary lines.
+
+## Spec settings
+
+| Spec | List | Settings |
+|---|---|---|
+| `enh` | `ui/enhancement_shaman/bis/level60_phase1.bis.json` | `PHASE=1 DUR=170 USE_DUR=170 USE_BOSS_DUR=0`, page `--spec enhancement_shaman` |
+
+Add a row when a new spec session starts.
+
+## Quick (about 1 hour)
+
+1. **Re-rank.** `RANK_ONLY=1 <settings> tools/rotopt/bis_phase0.sh` ranks the picks again on the new
+   sim, picks pinned. It also writes the effects, the gear set and the usables file.
+2. **Challengers.** Any item that beats its pick by more than 1 DPS is confirmed with
+   `rotopt -gear-eval-sets` on seeds 1, 1000001 and 2000001 at 50k iterations each. It becomes the
+   pick only when it still wins there.
+3. **Dungeon list.** The same re-rank with `USE_DUR=90` and
+   `OUT=<list minus .bis.json>.dungeon.bis.json`.
+4. **Near sets.** Score the sets already in `<list>.sets.json` again on the new sim (the way
+   `tools/rotopt/bis_sets.py` confirms them) and keep those still within 0.5%. No new search.
+5. **Stat weights.** The BiS run and the own-gear run, with the wow repo's `/update-stat-weights`
+   (`statweights.py --bis level60_phase1`, then the plain run).
+6. **Consumables.** Update `tools/bis_page/data/<spec>/consumables/` for any consumable the change
+   touched (its prices are by hand). The page's sims and BayovCore's seeds follow in steps 8 and 9.
+7. **Ship the sim side.** Commit by topic with the session's `Claude-Session:` line, rebase on
+   `master@origin`, move `master`, push.
+8. **BayovCore.** In a wow clone (`uv run bayovui/build/clone.py <name>`, its `CLAUDE.md`): `bis.py`,
+   `weights.py`, `rotation.py` (Enhancement) and `consumes.py` on our master checkout, the builders'
+   tests, commit, rebase, push `main`, then `uv run bayovui/build/deploy.py forever`. Wow commits get
+   no `Claude-Session:` line.
+9. **Page.** `python3 tools/bis_page/build.py --spec <spec> --gear-from-game --out
+   tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh`,
+   then republish the "Phase 1 BiS" artifact (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12) yourself:
+   `list_files` first, the manifest's files, and the listed files removed in the same publish.
+
+## Full (about 3 hours)
+
+Step 1 is a real gear search (`<settings> tools/rotopt/bis_phase0.sh`, no `RANK_ONLY`). Step 4 is a
+new near-set search in two passes:
+
+```
+tools/rotopt/bis_sets.py <list> --keep 6 --beam 30 --depth-budget 3000 --confirm-within 1.5 --work <w1>
+tools/rotopt/bis_sets.py <list> --keep 10 --beam 100 --margin 4 --wide 25 --max-swaps 5 --confirm-within 3 --cache <w1>
+```
+
+The other steps are the same as Quick.
+
+## Report back
+
+When the request came from another session, answer it with `SendMessage` to the message's `from`, in one
+line: the spec, quick or full, the list's DPS before and after, and the sim and wow commits. Add a second
+line only for a failure or a call the user must make. When the user asked here, tell them the same.

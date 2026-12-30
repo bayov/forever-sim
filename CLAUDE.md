@@ -4,6 +4,7 @@
   develop on another branch still pushes there too, then fast-forwards or merges `master` to it.
 - When a change touches the DPS Report (`ui/dps_report/`, `ui/scss/dps_report/`, or the sim UI code it uses, such as the
   events view and the replay), deploy it after the merge: `make dps-report-deploy`.
+- The BiS work of the user's own specs goes to the sessions in `docs/spec_sessions.md` (skill `spec-bis`).
 
 ## Keep the context small
 

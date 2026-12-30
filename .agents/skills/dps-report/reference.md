@@ -91,7 +91,8 @@ Then the bench tests; the bench scores move at B7.
 
 Every DPS, tank and healer preset wears a real list made by `tools/rotopt/bis_phase0.sh`.
 There is no acquisition budget: any item obtainable in the phase is fair, Exalted and long
-grinds included.
+grinds included. The lists of our specs' sessions (`docs/spec_sessions.md`) are theirs: we
+send them the round's commit and re-sim our builds on what they push.
 1. **Pool.** `tools/rotopt/item_pool.json` holds every candidate with its sources and
    earliest phase; each run writes it again from db.json and the hand check
    `tools/rotopt/phase0_content.json`. Fix tagging there (a note, `doubtful`, a hand
@@ -204,47 +205,34 @@ One branch at a time, merged locally and pushed to master. No PRs.
 
 ## B14: BayovCore for our specs
 
-First, in this repo: `node tools/dps_report/stale.mjs --usables` lists the usables files (what
-each trinket and consumable is worth on any fight, `docs/usables.md`). Measure each stale one
-again with the command `tools/sources/stale.py` names (about 5 min a spec) and commit it, so
-the builders below take fresh numbers. B6's list runs already do it for a spec that has one.
+Every spec in "Our specs" has a session of its own (`docs/spec_sessions.md`). Its usables file,
+lists, stat weights, consumables, BayovCore data (`bis.py`, `weights.py`, `rotation.py`,
+`consumes.py`) and BiS page are that session's work, through its `spec-bis` skill. We don't
+spawn subagents for them.
 
-**Cloud part**, one Sonnet subagent (≤20 lines: commits, what each builder changed, any
-builder that stopped):
+**Route.** Push first. Then `ListAgents`, and for each spec, in the user's order when they gave
+one, `SendMessage` its session in three lines: the master commit to use, what changed for the
+spec, and `urgent` or `when free`. Move on without waiting, and don't poll. A session that isn't
+listed: tell the user once, and leave that spec's work undone unless they say otherwise. When a
+session's one-line status arrives, record its commits in state.json `bayovCore`.
+
+**Shared builders**, one Sonnet subagent (≤10 lines: commits, what changed, any builder that
+stopped):
 1. A fresh clone of bayov/wow `main` (add the repo to the session if it lacks it); read its
    `CLAUDE.md`. A clone has no game client (`.build.info`): the builders then take the
    client version from `WOW_VERSION` (set it to the build being taken in, like
    `WOW_VERSION=1.60.1.71619`), else from the newest version in our generated headers; set
    `FOREVER_SIM=<sim>` too. `jj` isn't installed in the cloud: commit with git.
 2. With this repo's master checkout as the forever-sim path, from the wow clone's root:
-   `uv run bayovui/build/bis.py <sim>` (BiS lists, and the dungeon ranks Auto Swap reads),
-   `uv run bayovui/build/weights.py <sim>` (level 60 weights; never the leveling ones),
-   `uv run bayovui/build/rotation.py <sim>` (Enhancement, the Rotation HUD),
-   `uv run bayovui/build/reveals.py <sim>`, `uv run bayovui/build/hudspells.py`, and
-   `uv run bayovui/build/consumes.py <sim>` (the Raid consumes seeds for each spec). A
-   builder that stops is reported, not patched around.
+   `uv run bayovui/build/reveals.py <sim>` and `uv run bayovui/build/hudspells.py`. A builder
+   that stops is reported, not patched around.
 3. Test what changed (`--changed` needs jj, so name the test files of the changed modules:
    `uv run bayovui/test/run_addon.py --quiet core <files>`, plus `bayovui/test/build/test_*.py`
-   for the builders that ran), commit only
-   the files the builders wrote and push `main`, as the wow repo's `CLAUDE.md` and its `cm`
-   skill say.
-
-**BiS page**: one artifact for every spec in "Our specs", with a spec selector ("Phase 1
-BiS", slug fd9cf68d-e946-4233-b14e-d5428c5ebf12; Enhancement only until the Warrior and
-Priest tabs land). After B6's re-rank is merged, one Sonnet subagent builds it with the wow
-clone from step 1: `python3 tools/bis_page/build.py --spec <spec> --out tmp/bis_page/out/<spec>
---wow <wow clone> --live-files <the live artifact's file list>` per spec (`tools/bis_page/README.md`:
-`make sim/core/proto/api.pb.go` first in a fresh checkout; first run needs Wowhead and
-wago.tools, then about 8 s cached, 15–30 min when its sims rerun). It checks the build
-against the live page with `compare.py` and `screenshot.sh`, and hands back the out folder
-and the differences. The main session republishes the same artifact with the manifest's files,
-removing the listed ones in the same publish.
-
-Then set state.json `bayovCore` (`simCommit`, `wowCommit`, `date`).
+   for the builders that ran), commit only the files the builders wrote and push `main`, as the
+   wow repo's `CLAUDE.md` and its `cm` skill say.
 
 **PC hand-off**, given to the user as one list at the end of the pass:
 1. `uv run bayovui/build/deploy.py forever`
 2. `/reload` in game
 3. `/update-data` for the client-fed data (classspells, healranks, hudspells, buffranks,
    enchants, consumables, usebuffs, raidloot)
-4. `/update-stat-weights` for the Enhancement character
