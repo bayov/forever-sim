@@ -147,7 +147,11 @@ func (spell *Spell) resetsSwingOnCast(sim *Simulation) bool {
 // (user ruling 2026-12-31, our raw logs, 73 players: of 310 channels one hit cut short, 71.6%
 // [64, 80] lost the quarter against 1.3% the old 1.0 sec, Mind Flay 0.75 sec, Blizzard 2.0,
 // Drain Life 1.25; two hits took half the duration in 65.9% [51, 81] of 82; wowsims/forever's
-// Dot.pushBackChannel, EV-0240). Volley's 1.8 sec after one hit fits neither rule and is open.
+// Dot.pushBackChannel, EV-0240). Volley follows it too, measured from the cast: its channel aura is
+// logged 0.1 to 0.7 sec after the cast (median 0.31 before Dec 17, 0.42 after), which read as 1.8
+// sec in batch 17. Our raw logs: 87.5% [82, 93] of one-hit Volleys within 0.1 sec of the quarter
+// (120, 23 players), two hits 93% [87, 98] (61, 18 players); Forever's Warcraft Logs after Dec 17
+// 79% [67, 92] (86, 20 players) and 80% [65, 92] (39, 15 players), checked 2026-12-31.
 // Hardcasts keep the 1.0, 0.8, ... steps under Forever too (EV-0240).
 func (unit *Unit) applySpellPushback() {
 	// The channel we've pushed back, by its dot and start, how much its next pushback takes,

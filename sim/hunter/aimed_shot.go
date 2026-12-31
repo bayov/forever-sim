@@ -23,8 +23,11 @@ var classicAimedShotBonus = [7]float64{0, 70, 125, 200, 330, 460, 600}
 // Under Forever, Aimed Shot and Multi-Shot add 9 to their base damage, inside every multiplier
 // (user ruling 2026-12-30, Forever's Warcraft Logs; wowsims/forever's normalizedShotBonus, their
 // EV-0068): against the same player's Auto Shots, Multi-Shot reads +8.0 [3.2, 12.8] (32 players,
-// 366 hits) and a paired fit of Aimed Shot and Multi-Shot +8.8 [4.7, 13.3]. Aimed Shot alone reads
-// +18 [15, 22], likely a multiplier not modelled. The client states no such term.
+// 366 hits) and a paired fit of Aimed Shot and Multi-Shot +8.8 [4.7, 13.3]. Rechecked 2026-12-31 with
+// every multiplier, Improved Tracking (+1% a rank) and Focused Fire included: Aimed Shot +5.3 [1.6,
+// 8.9] (92 players, 1,069 hits), Multi-Shot +10.9 [6.1, 15.6] (33 players), pooled +6.7 [3.4, 10.0]
+// (101 players), Aimed less Multi within a player -3.1 [-7.6, 1.8] (30 players), flat with attack
+// power; the earlier Aimed-alone +18 left those two out. The client states no such term.
 const foreverShotBonus = 9.0
 
 func (hunter *Hunter) shotBonus() float64 {

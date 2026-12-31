@@ -525,7 +525,9 @@ A gap on one of these is a regression.
 - castSpell Shoot (wand) fires the same in both (2026-12-01: Fire 12.4 and 12.7, Shadow 24.1 and 24.0, Smite
   7.5 and 7.4); the 2026-11-22 row is gone.
 - Hardcast pushback steps 1.0, 0.8, 0.6, 0.4, 0.2 s, capped at the cast done (EV-0240), and a channel loses
-  a quarter of its full duration a hit (ours since 2026-12-31; Priest table).
+  a quarter of its full duration a hit (ours since 2026-12-31; Priest table). Volley too, measured from
+  the cast (settled 2026-12-31: its channel aura is logged 0.1 to 0.7 s after the cast, which read as
+  1.8 s in batch 17; our raw logs 87.5% [82, 93] of 120 one-hit Volleys within 0.1 s of the quarter).
 - Lightning Overload's copies proc, but Judgement of Wisdom, Elemental Devastation and Water
   Shield don't hear them.
 - Magma Totem: 20 pulses per 40 s totem, theirs since b33fdebc26; before, about 19 (Enhancement 2.7 to 5.8).
@@ -620,6 +622,10 @@ A gap on one of these is a regression.
   2026-11-17 (their 7e0e0c2e46, EV-0134).
 - Predator's Edge counts twice, compounded, on Raptor Strike (x2.69 at 5/5), once on Mongoose Bite
   and Strider Kick (x2.30). Ours since 2026-11-17 (their 258ef0d164, EV-0134: 2.690 over 497 crits).
+- A dodge never shortens an open Expose Prey window, and a bite closes both windows (theirs: two auras,
+  EV-0206). Ours since 2026-12-31 (user ruling, Forever's Warcraft Logs, 17 hunters: 5 of 6 windows
+  with a later dodge and no bite ran the full 10.0 s; one aura, a dodge skips it with 5 s or more left).
+  Before, ours reset the window to 5 s on a dodge: 0 DPS on the presets.
 - A queued Raptor Strike keeps the dual-wield off-hand miss penalty. Ours since 2026-11-17 (their
   engine has no queued-swing exception for it; EV-0134's off-hand misses).
 - Immolation and Explosive Trap roll with the hunter's spell hit, Survival Tactics on top. Ours since
