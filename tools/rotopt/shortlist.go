@@ -33,7 +33,7 @@ import (
 // An option's score is the sum of
 //   - stats: its stats times the spec's stat weights (epWeights' runs, on the current set),
 //     one weight vector per regime: the set as it is, and below and above each stat cap the
-//     spec can sit at (hit 8% or 16%, the tanks' 440 Defense), so an item near a cap is
+//     spec can sit at (hit 8% or 17%, the tanks' 440 Defense), so an item near a cap is
 //     judged on each side of it (statCap);
 //   - effects: what its modelled effects (procs, uses, equip effects) add, the item on the
 //     current set with its effects on less off (Player.item_effects_off), one paired run each;
@@ -68,7 +68,7 @@ var (
 	gearShortlistN        = flag.Int("gear-shortlist-n", 20, "with -gear-shortlist: how many items each slot keeps by score under each regime")
 	gearShortlistSettings = flag.String("gear-shortlist-settings", "", "with -gear-shortlist: a settings or request file whose first player's gear is the current set the values are measured on (the -settings start set by default)")
 	gearShortlistIters    = flag.Int("gear-shortlist-iters", 1000, "with -gear-shortlist: the iterations of each measuring run (paired seeds)")
-	gearShortlistCaps     = flag.String("gear-shortlist-caps", "", "with -gear-shortlist: the stat caps whose sides get their own weights, comma separated: melee:8, ranged:8, spell:16, defense:440, uncrushable:102.4 (a shield tank's miss + dodge + parry + block on the character sheet)")
+	gearShortlistCaps     = flag.String("gear-shortlist-caps", "", "with -gear-shortlist: the stat caps whose sides get their own weights, comma separated: melee:8, ranged:8, spell:17, defense:440, uncrushable:102.4 (a shield tank's miss + dodge + parry + block on the character sheet)")
 	gearShortlistWeapons  = flag.String("gear-shortlist-weapon-slots", "mainhand,offhand", "with -gear-shortlist: the slots whose weapons get a measured weapon value (damage, speed, skill); empty for a spec whose weapon damage does nothing")
 	gearShortlistGuides   = flag.String("gear-shortlist-guides", "", "with -gear-shortlist: a JSON file {\"<spec>\": [item ids]} of the BiS guides' items, all of which join the shortlist")
 	gearShortlistSpec     = flag.String("gear-shortlist-spec", "", "with -gear-shortlist: the spec's key in the guides file and cache")
@@ -81,7 +81,7 @@ var (
 	gearShortlistNoise    = flag.Float64("gear-shortlist-noise", 0, "with -gear-shortlist-check: an entry counts as above a pick only if it beats the pick by more than this (the gear auditor's noise threshold, in the search's unit)")
 )
 
-// statCap is a threshold that changes a stat's worth: hit's 8% (melee and ranged) or 16%
+// statCap is a threshold that changes a stat's worth: hit's 8% (melee and ranged) or 17%
 // (spells) against a level 63 boss, 440 Defense for crit immunity against one, or a shield
 // tank's uncrushable total.
 type statCap struct {
@@ -108,7 +108,7 @@ func parseCaps(list string, level int32) ([]statCap, error) {
 		kind, val, ok := strings.Cut(part, ":")
 		v, err := strconv.ParseFloat(val, 64)
 		if !ok || err != nil {
-			return nil, fmt.Errorf("cap %q: want melee:8, ranged:8, spell:16, defense:440 or uncrushable:102.4", part)
+			return nil, fmt.Errorf("cap %q: want melee:8, ranged:8, spell:17, defense:440 or uncrushable:102.4", part)
 		}
 		switch kind {
 		case "melee", "ranged":

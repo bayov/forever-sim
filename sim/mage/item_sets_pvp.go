@@ -87,8 +87,8 @@ var ItemSetWarlordsRegalia = core.NewItemSet(core.ItemSet{
 			c := agent.GetCharacter()
 			c.AddStat(stats.Stamina, 20)
 		},
-		// Reduces the cooldown of your Blink spell by 1.5 sec.
-		4: func(agent core.Agent) {
+		// Reduces the cooldown of your Blink spell by 1.5 sec, at 3 pieces (ItemSetSpell, client 1.60.1.71619).
+		3: func(agent core.Agent) {
 			// Nothing to do
 		},
 		// Increases damage and healing done by magical spells and effects by up to 23.
@@ -108,8 +108,8 @@ var ItemSetFieldMarshalsRegalia = core.NewItemSet(core.ItemSet{
 			c := agent.GetCharacter()
 			c.AddStat(stats.Stamina, 20)
 		},
-		// Reduces the cooldown of your Blink spell by 1.5 sec.
-		4: func(agent core.Agent) {
+		// Reduces the cooldown of your Blink spell by 1.5 sec, at 3 pieces (ItemSetSpell, client 1.60.1.71619).
+		3: func(agent core.Agent) {
 			// Nothing to do
 		},
 		// Increases damage and healing done by magical spells and effects by up to 23.

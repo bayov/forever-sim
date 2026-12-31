@@ -8,7 +8,7 @@
 # sanity sim does.
 #
 #   go run --tags=with_db ./tools/rotopt/mksettings -spec hunter_bm -gear level60_phase1_synthetic_ranged \
-#       -apl bm -talents 5021201505021241-00510504005 -race Orc -duration 180 -out bm.json
+#       -apl bm -talents 5021201505101251-00520503005 -race Orc -duration 180 -out bm.json
 #   tools/rotopt/hunter_presets.sh bm.json
 set -e
 settings=$1

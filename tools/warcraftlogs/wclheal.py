@@ -30,10 +30,12 @@ both, and the spell mix side by side.
 `summary` prints per spec (and per role when the healer's healing went mostly on the tanks or on the raid) the
 median and quartiles of each number, the spell mix and the ranks.
 """
-import argparse, collections, json, os, re, statistics, sys
+import argparse, collections, csv, json, os, re, statistics, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import wcl, wclraid
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'sources'))
+import wago
 
 RAID = 'tools/encounters/logs/forever_hyjal_raid.json'
 MANA = 0
@@ -376,17 +378,13 @@ ITEMS = {13444: 'Major Mana Potion', 12662: 'Demonic Rune', 20520: 'Dark Rune', 
 
 
 def spell_names():
-    """Spell names from the client tables tools/sources/wago.py caches (the newest build there)."""
-    root = os.path.expanduser('~/.cache/wow-data/wago')
+    """Spell names from the client tables tools/sources/wago.py caches (its forever_builds rule)."""
     names = {}
-    try:
-        build = sorted(os.listdir(root))[-1]
-        import csv
-        with open(os.path.join(root, build, 'SpellName.csv'), newline='') as f:
+    path = wago.table_path('SpellName')
+    if path:
+        with open(path, newline='', encoding='utf-8') as f:
             for r in csv.DictReader(f):
                 names[int(r['ID'])] = r['Name_lang']
-    except (OSError, IndexError):
-        pass
     return names
 
 

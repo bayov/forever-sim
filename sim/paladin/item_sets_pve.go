@@ -23,9 +23,9 @@ var ItemSetLawbringerArmor = core.NewItemSet(core.ItemSet{
 		// Improves your chance to get a critical strike with spells by 1%.
 		// Improves your chance to get a critical strike by 1%.
 		5: func(agent core.Agent) {
-			paladin := agent.(PaladinAgent).GetPaladin()
-			paladin.AddStat(stats.MeleeCrit, 1)
-			paladin.AddStat(stats.SpellCrit, 1)
+			c := agent.GetCharacter()
+			c.AddStat(stats.MeleeCrit, 1)
+			c.AddStat(stats.SpellCrit, 1)
 		},
 		// Gives the Paladin a chance on every melee hit to heal your party for 189 to 211.
 		8: func(agent core.Agent) {

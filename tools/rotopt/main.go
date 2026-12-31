@@ -51,7 +51,7 @@ func main() {
 	talentSearch := flag.Bool("talent-search", false, "search the talent tree with the starting knobs instead of the knobs (prints the best talent string)")
 	talentsFile := flag.String("talents-file", "", "score every talent string in this file (one per line) with the starting knobs, best first")
 	hitStepsBase := flag.String("hit-steps", "", "hit-trade gear steps (hitsteps.go): the gear set path without .gear.json, e.g. ui/enhancement_shaman/gear_sets/level60_phase1_synthetic; every run wears the step <set>_hit±N its talents and race call for")
-	hitCap := flag.String("hit-cap", "", "with -hit-steps, the hit cap the steps aim at: melee:8, ranged:8 or spell:16")
+	hitCap := flag.String("hit-cap", "", "with -hit-steps, the hit cap the steps aim at: melee:8, ranged:8 or spell:17")
 	hitSchool := flag.String("hit-school", "", "with -hit-steps, school-only hit talents the stat sheet misses, fieldName:percent per rank, e.g. shadowFocus:1")
 	hitSpan := flag.Int("hit-span", 0, "with -hit-steps, the talent search also tries this many steps either side of the cap step and keeps the best (hit past the cap that still pays)")
 	hitStepFlag := flag.String("hit-step", "", "with -hit-steps, wear this step (e.g. -2 or +1) whatever the talents call for, for the final numbers of a step a span search picked")

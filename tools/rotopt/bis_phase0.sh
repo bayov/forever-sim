@@ -672,7 +672,7 @@ fi
 #   SHORTLIST_CHECK=1 SPEC=fury_dw tools/rotopt/bis_phase0.sh
 #
 # The caps whose sides get their own stat weights (the table's caps, or by role): 8% hit for
-# melee, hunters and tanks, 16% spell hit for casters, 440 Defense for tanks and uncrushable for shield tanks, none for healers.
+# melee, hunters and tanks, 17% spell hit for casters, 440 Defense for tanks and uncrushable for shield tanks, none for healers.
 spec_caps() {
 	c="$(field "$1" caps)"
 	if [ -n "$c" ]; then
@@ -691,7 +691,7 @@ spec_caps() {
 	heal) ;;
 	*)
 		case "$1" in
-		ele | balance | mage_* | shadow | smite | affliction | affliction_* | demonology | destruction | destruction_*) echo spell:16 ;;
+		ele | balance | mage_* | shadow | smite | affliction | affliction_* | demonology | destruction | destruction_*) echo spell:17 ;;
 		*) echo melee:8 ;;
 		esac
 		;;
@@ -704,7 +704,7 @@ spec_weapon_slots() {
 	hunter) echo mainhand,offhand,ranged ;;
 	druid) ;;
 	*)
-		if [ "$(field "$1" bench)" = heal ] || [ "$(spec_caps "$1")" = spell:16 ]; then
+		if [ "$(field "$1" bench)" = heal ] || [ "$(spec_caps "$1")" = spell:17 ]; then
 			echo ""
 		else
 			echo mainhand,offhand

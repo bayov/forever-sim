@@ -46,8 +46,8 @@ import (
 //	  target       Sta 19.7  Str 26.9  Agi 28.5  Int 6.7  AP 2.4  Hit  5.5  Crit 10.4
 //
 // Balance (leather, ids 998001 to 998013) totals 375 spell power, 147 Intellect, 136 Stamina, 110 hit
-// rating, 98 crit rating (7.0%) and 89 Spirit. The hit takes the moonkin to the spell hit cap against
-// a level 63 boss and no further: 16% with Nature's Reach (4%) and the Grovekeeper 2 piece (1%). Against
+// rating, 98 crit rating (7.0%) and 89 Spirit. The hit took the moonkin to the spell hit cap of the
+// time against a level 63 boss (17% since 2026-12-07) and no further: 16% with Nature's Reach (4%) and the Grovekeeper 2 piece (1%). Against
 // the hit-adjusted target (the table's other shares re-scaled into the room the capped hit leaves:
 // spell power 39.3 * 62.8 / 69.1 = 35.7, Intellect 16.3, crit 10.8) the set is on target. Moving hit into
 // spell power alone would be 1.5 to 1.9 ahead, but a set with 50 less hit and the rest in the table's

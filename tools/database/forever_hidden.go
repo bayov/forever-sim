@@ -6,6 +6,7 @@ import (
 	"os"
 	"strconv"
 
+	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
@@ -68,7 +69,7 @@ func MarkHiddenStats(db *WowDatabase, path string, seenInGame []*proto.UIItem) {
 		kind, ok := kinds[e.SimStats]
 		if !ok {
 			kind = proto.UIItem_HIDDEN_STATS_PARTIAL
-			if id < foreverFirstID {
+			if id < core.ForeverFirstItemID {
 				kind = proto.UIItem_HIDDEN_STATS_CLASSIC
 			}
 		}
@@ -77,6 +78,3 @@ func MarkHiddenStats(db *WowDatabase, path string, seenInGame []*proto.UIItem) {
 	}
 	log.Printf("Marked %d items whose stats Forever still hides (%s)", marked, path)
 }
-
-// Forever's own items have IDs from here up, as in tools/sources/hidden.py.
-const foreverFirstID = 250000

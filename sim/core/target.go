@@ -394,6 +394,11 @@ func spellMissChance(levelDiff int32) float64 {
 	return min(0.17+0.11*float64(levelDiff-3), 0.99)
 }
 
+// ForeverBossDodgeReduction is what a level 63 boss's dodge loses under Forever (6.5% to 4.6% at
+// full skill). The UI's crit cap has the same number (FOREVER_BOSS_DODGE_REDUCTION in
+// ui/core/constants/mechanics.ts).
+const ForeverBossDodgeReduction = 0.019
+
 func NewAttackTable(attacker *Unit, defender *Unit, weapon *Item) *AttackTable {
 	return newWeaponAttackTable(attacker, defender, weapon, 0)
 }
@@ -464,7 +469,7 @@ func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap
 		// (our own and Warcraft Logs pooled, 232 players, 95% 0.65 to 0.97), close enough
 		// that 1 a point is kept (user ruling 2026-12-22).
 		if attacker.Env != nil && attacker.Env.IsForever() && defender.Level == 63 {
-			table.BaseDodgeChance -= 0.019
+			table.BaseDodgeChance -= ForeverBossDodgeReduction
 		}
 		// Glancing blows are capped at 40%, which a level 60 reaches against a level 63 boss.
 		// Without the cap a level 20 against a level 30 enemy would glance 110% of the time.

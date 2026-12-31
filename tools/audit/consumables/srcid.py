@@ -1,12 +1,15 @@
-# usage: AUDIT_WORK=<scratch> python3 -I srcid.py <item id>...   Same as src.py, by item ID. A nonexistent Forever item returns the 'Forever Items' listing page (shows NO SOURCE).
-import sys,os,re,json,subprocess,time
-W=os.path.join(os.environ["AUDIT_WORK"],"wh"); os.makedirs(W,exist_ok=True)
+#!/usr/bin/env python3
+# /// script
+# dependencies = ["curl_cffi", "websocket-client"]
+# ///
+# usage: uv run srcid.py <item id>...   Same as src.py, by item ID. A nonexistent Forever item returns the 'Forever Items' listing page (shows NO SOURCE).
+import sys,os,re,json
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','database','forever_wowhead'))
+from wowhead import Wowhead   # passes Wowhead's bot check and keeps its own page cache
+WH=Wowhead()
 RAID={2717:'MC',1977:'ZG',2677:'BWL',3428:'AQ40',3429:'AQ20',3456:'Naxx',2159:'Ony'}
 for i in sys.argv[1:]:
-    f=os.path.join(W,f'{i}.html')
-    if not os.path.exists(f) or os.path.getsize(f)<1000:
-        subprocess.run(['curl','-sSL','-A','Mozilla/5.0','-o',f,f'https://www.wowhead.com/forever/item={i}']); time.sleep(0.4)
-    s=open(f,encoding='utf-8',errors='ignore').read()
+    s=WH.page(f'forever/item={i}') or ''
     t=re.search(r'<title>(.*?)</title>',s); name=t.group(1).split(' - ')[0] if t else '?'
     out=[]
     for m in re.finditer(r"id: '([a-z-]+)',(.*?)data: (\[.*?\])\s*,?\s*\}\);",s,re.S):

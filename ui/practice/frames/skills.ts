@@ -56,7 +56,7 @@ const classSkills: Record<string, ClassSkills> = {
 		armor: ['Cloth', 'Leather'],
 	},
 	ClassDruid: {
-		weapons: ['Daggers', 'Fist Weapons', 'Maces', 'Staves', 'Two-Handed Maces', 'Unarmed'],
+		weapons: ['Daggers', 'Fist Weapons', 'Maces', 'Polearms', 'Staves', 'Two-Handed Maces', 'Unarmed'],
 		armor: ['Cloth', 'Leather'],
 	},
 	ClassMage: { weapons: ['Daggers', 'Staves', 'Swords', 'Unarmed', 'Wands'], armor: ['Cloth'] },
