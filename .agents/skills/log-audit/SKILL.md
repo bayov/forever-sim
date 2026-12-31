@@ -1,6 +1,6 @@
 ---
 name: log-audit
-description: Audit the sim against the user's WoW Forever combat logs and BayovCore history, with agents searching the logs for gaps logcheck misses (skip with "/log-audit quick"), and hourly or daily only when asked. Use on /log-audit (or "/log-audit hourly", "/log-audit daily", "/log-audit stop"), "audit the logs", "check my new logs", after a play session, or when asked whether the sim still matches the game.
+description: Audit the sim against the user's WoW Forever combat logs and BayovCore history, with agents searching the logs for gaps logcheck misses (skip with "/log-audit quick"). local-sim only (reads the game folder and logs). Use on /log-audit (or "/log-audit quick"), "audit the logs", "check my new logs", after a play session, or when asked whether the sim still matches the game.
 ---
 
 # Audit the sim against our combat logs
@@ -9,19 +9,18 @@ The audit checks each new stretch of the user's Forever play (combat logs plus B
 character history) against the sim. We triage each flag and record the answer so the next
 run doesn't ask again.
 
-Run everything from `/home/bayov/projects/forever-sim`.
+It reads the game folder and `~/forever-logs`, so it runs only on `local-sim`, the session on the
+user's PC (`docs/spec_sessions.md`). Run everything from the root of your own forever-sim jj
+workspace or clone, made from `master@origin`.
 
 ## Modes
 
 - **`/log-audit`**: run the audit, search the new logs with agents and go through the findings
   with the user (sections 1 to 4). Don't schedule anything.
 - **`/log-audit quick`**: the same without the agent search (section 2b).
-- **`/log-audit hourly`**: like `/log-audit`, then schedule unattended runs every hour
-  (section 5). Only when the user asks for hourly runs.
-- **`/log-audit daily`**: the same, but daily (cron like `13 9 * * *`), replacing any hourly job.
-- **`/log-audit unattended`** (the scheduled prompt): section 6. Changes only
-  `tools/logcheck/findings.md`.
-- **`/log-audit stop`**: delete the job (CronList, then CronDelete) and say so.
+- **Unattended**: the wow repo's `play` skill starts a `log-audit` agent daily while the user
+  plays. It follows section 5 and changes only `tools/logcheck/findings.md`. Don't schedule runs
+  from here.
 
 ## 1. Run the audit
 
@@ -185,23 +184,17 @@ Remind the user to run `/log-audit` at least once a week: BayovCore keeps only 7
 history in game and the archive (`history.py`, run by the audit) is the only full copy, so
 older records are lost without a run.
 
-## 5. Schedule unattended runs (only when asked)
+## 5. An unattended run
 
-Only for `/log-audit hourly` or `/log-audit daily`, or when the user asks for scheduled runs.
-Call CronList. When no job has the prompt `/log-audit unattended`, create one with CronCreate:
-recurring, prompt `/log-audit unattended`, at a minute other than 0 or 30 (like `17 * * * *`
-hourly, `13 9 * * *` daily). Tell the user the next run time (from CronCreate), that the runs
-stop when this session closes, and that a recurring job expires after 7 days.
-
-## 6. An unattended run
-
-The user may be away and other sessions share the working copy. So an unattended run:
+The wow `play` skill's `log-audit` agent runs this while the user plays. The user isn't
+watching, so an unattended run:
 
 - doesn't change the sim, logcheck, `known.json`, `notes.md` or `beta_handoff.md`
 - writes and commits only `tools/logcheck/findings.md`:
-  `jj commit -m "Log audit findings" tools/logcheck/findings.md`, then
-  `jj bookmark set master -r @-` and `jj git push --remote origin --bookmark master`, with the
-  session's attribution trailer in the message
+  `jj commit -m "Log audit findings" tools/logcheck/findings.md`, then `jj git fetch`,
+  `jj rebase -b @- -d master@origin`, `jj bookmark set master -r @-` and
+  `jj git push --remote origin --bookmark master`, with the session's attribution trailer in
+  the message
 - stays cheap: dig (logcheck on one window, the `tools/combat_log/` scripts) only when a flag
   looks like a real sim error. A compressed log
   (`.txt.gz`) needs `zcat` into a scratch file before a Python script reads it.
@@ -239,5 +232,5 @@ Each finding is a `###` heading with a short name, then:
   how many swings or casts, against what), or the logcheck fix.
 - **Status**: `open`, the date first seen and the date of the last update.
 
-Never remove a finding in an unattended run; only `/log-audit` with the user moves one to "Done".
+Never remove a finding in an unattended run. Only `/log-audit` with the user moves one to "Done".
 End with a few lines: the windows run, and each finding added or updated.

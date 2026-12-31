@@ -56,7 +56,7 @@ check, and plain urllib works for it. `scrape.py` uses it for binding.
 
 ## Steps
 
-Run everything from `/home/bayov/projects/forever-sim`. The scripts declare their own
+Run everything from the root of your own forever-sim jj workspace or clone, made from `master@origin`. The scripts declare their own
 dependencies, so `uv run` them.
 
 1. **Scrape.** They are long, so run them in the background, one after the other, in
