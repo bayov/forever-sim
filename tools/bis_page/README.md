@@ -55,7 +55,7 @@ has no random suffix rolls, so their prices stay too. The build log lists each p
 ## Inputs, by kind
 
 The spec's config is `specs/<spec>.json` (on top of `specs/_defaults.json`): title, status line, race and
-professions, the loss unit and label, the hit cap toggle, the stat weights run, the tabs and one object per
+professions, the loss unit and label, the cap toggles (`hit_toggle`), the stat weights run, the tabs and one object per
 tab.
 
 From the repo, read on every build:
@@ -126,5 +126,6 @@ Add `specs/<spec>.json` with its list, request, player export and tab objects, a
   healer needs a scoring mode for the swap sims (tank or healing flags and their score line), weights that
   count Stamina, Armor, avoidance or healing, and a matching `loss` unit and `min_gain`.
 - The Trinkets tab's Auto Swap order assumes damage trinkets with uses and condition ranks.
-- The hit view toggle only makes sense for melee hit (`hit_toggle: false` turns it off).
+- The cap toggles (Hit, and Exp when the stat weights run has an expertise cap) only make sense for melee
+  hit and expertise. `hit_toggle: false` turns both off.
 - The page holds one spec. A spec selector over several specs in one artifact is the next step.
