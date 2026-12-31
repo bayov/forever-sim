@@ -54,16 +54,16 @@ class Tab:
         own capped stats, or one where its rank moves), on cooldown and each condition, each with its
         score. The ranks are the row's place in the sort the page shows (pl: self.places of the slot)."""
         R = self.R
-        behind = R.pct(vw[view]['loss'][i] - vw[view]['ref'])
+        behind = vw[view]['loss'][i] - vw[view]['ref']
 
         def main(kind):
             r = pl[view][kind][i]
             if is_pick:
                 return 'BiS'
             if behind >= 0.05:
-                return f'#{r} · {behind:.1f}% behind'
+                return f'#{r} · {behind:.1f} {R.unit} behind'
             if behind <= -0.05:
-                return f'#{r} · {-behind:.1f}% over BiS'
+                return f'#{r} · {-behind:.1f} {R.unit} over BiS'
             return f'#{r}'
         s_main = sc[view] if sc else None
         tail = f' · {s_main:.1f}' if s_main is not None else ''
@@ -85,7 +85,7 @@ class Tab:
             if cd and cd.get('rank'):
                 bits.append(f'#{cd["rank"]}')
             if cd:
-                bits.append(f'{R.pct(cd["loss"]):.1f}% behind')
+                bits.append(f'{cd["loss"]:.1f} {R.unit} behind')
             if fx and 'cooldown' in fx:
                 bits.append(f'{s_main - fx["points"] + fx["cooldown"]:.1f}')
             rows.append(f'<tr><td class="dim indent">on cooldown</td><th class="dim">{" · ".join(bits)}</th></tr>')
@@ -108,7 +108,7 @@ class Tab:
         if g['have']:
             out += f'<div class="tt-have {"good" if g["have"] == "worn" else "hv"}">{mygear.HAVE_WORDS[g["have"]]}</div>'
         if g['have'] != 'worn' and (g['gain'] is not None or g['sim'] is not None):
-            bits = ([f'Score {mygear.delta_text(g["gain"][view])}'] if g['gain'] is not None else []) + (
+            bits = ([f'Score {mygear.delta_text(g["gain"][view], self.R.unit)}'] if g['gain'] is not None else []) + (
                 [f'Sim {bislist.dps_text(-g["sim"][view], self.R.unit)}'] if g['sim'] is not None else ['not simmed'])
             out += (f'<div class="tt-rk"><table><tr><td class="q">Over {esc(self.G.worn_name(g["vs"]))}</td>'
                     f'<th>{" · ".join(bits)}</th></tr></table></div>')
@@ -216,7 +216,7 @@ class Tab:
         if side == 'over' and w < 0.05:
             why = f'{name} past the cap adds no {R.unit}.'
         else:
-            why = f'1% {word} is worth {w:.1f}% {R.unit} here.'
+            why = f'1% {word} is worth {w:.1f} {R.unit} here.'
         tip = f'<b>{esc(SC.label(stat, side))}</b><br>{esc(what)}<br>{esc(why)}'
         if stat == 'Expertise':
             tip += f'<br><span class="dim">{esc(score.EXP_NOTE)}</span>'
@@ -235,7 +235,7 @@ class Tab:
                 where = 'not listed'
             else:
                 where = per_view(self.views, lambda v: self.by_sort(lambda kind: esc(bislist.rank_text(
-                    pl[v][kind][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.dps))), same=True)
+                    pl[v][kind][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.unit))), same=True)
                 if lst[i] in pk:
                     where = f'<span class="gold">{where}</span>'
             out.append(f'<div class="pn">Wearing: <span class="q{self.R.q(iid)}">{esc(self.G.worn_name(iid))}</span> · {where}</div>')
@@ -333,7 +333,7 @@ class Tab:
                          else rank_at(i))
                 g = best[oi] if oi < len(best) else None
                 oi += 1
-                notes.append(('', where + (f' · <span class="good">{mygear.percent_text(g)}</span>' if g else '')))
+                notes.append(('', where + (f' · <span class="good">{mygear.delta_text(g, self.R.unit)}</span>' if g else '')))
         return notes
 
     def cell(self, name):
@@ -381,12 +381,15 @@ class Tab:
                     it = self.ctx.item(iid)
                     R.item_tip(iid)
                     its[iid] = [names.get(iid) or it['name'] or str(iid), it['q'], R.ico(it['icon'])]
-            lp = s.get('loss_pct', s['loss'] / S['top_dps'] * 100)
-            sets[i] = {'dps': round(s['dps'], 1), 'loss': round(s['loss'], 2), 'pct': round(lp, 3), 'hit': s.get('hit'), 'items': s['items']}
+            sets[i] = {'dps': round(s['dps'], 1), 'loss': round(s['loss'], 2), 'hit': s.get('hit'), 'items': s['items']}
         d = {'n': len(S['sets']), 'top': S['sets'][0]['items'], 'slots': self.cfg['set_slots'], 'items': its, 'sets': sets}
         return json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 
     # ------------------------------------------------------------ the section
+    def sets_within(self):
+        """How far a near set may be behind the top one, in DPS: the file's threshold is a percent of the top set."""
+        return f'{self.R.dps * self.ctx.sets.get("threshold_pct", 0.5) / 100:.1f} {self.R.unit}'
+
     def status(self):
         ctx, R = self.ctx, self.R
         n = sum(1 for c in self.cells.values() if c.get('id'))
@@ -395,14 +398,14 @@ class Tab:
         if self.SC.hit_views:
             bits.insert(0, self.caps_now(self.set_hit, self.SC.E))
         if ctx.sets:
-            bits.append(f'{len(ctx.sets["sets"])} BiS sets within {ctx.sets.get("threshold_pct", 0.5):g}%')
+            bits.append(f'{len(ctx.sets["sets"])} BiS sets within {self.sets_within()}')
         out = ' · '.join(b for b in bits if b)
         if not self.G:
             return out
         return f'<span class="bb">{out}</span><span class="bm" data-tip="b:gear" tabindex="0">{self.mine_status()}</span>'
 
     def mine_status(self):
-        """BayovCore's status line for our gear: "8.0% hit · 9/14 slots · +18.4% to gain · 2 to equip",
+        """BayovCore's status line for our gear: "8.0% hit · 9/14 slots · +38.4 DPS to gain · 2 to equip",
         and the date of the gear export. What there is to gain and to equip follows the hit toggle. The hit
         is our hit now, which the sim gains start from."""
         G, lst = self.G, self.lst['slots']
@@ -430,7 +433,7 @@ class Tab:
                 equip[view] += min(n_own, bislist.slot_count(slot))
         tot = {v: mygear.total_gain(pieces[v], worn_sc[v], G.per) for v in self.views}
         def gains(v):
-            return ' · '.join(b for b in [f'<span class="good">{mygear.percent_text(tot[v])} to gain</span>' if tot[v] > 0 else '',
+            return ' · '.join(b for b in [f'<span class="good">{mygear.delta_text(tot[v], self.R.unit)} to gain</span>' if tot[v] > 0 else '',
                                           f'{equip[v]} to equip' if equip[v] else ''] if b)
         bits = [self.caps_now(G.H, G.E) if self.SC.hit_views else '', f'{done}/{total} slots',
                 per_view(self.views, gains, same=True) if any(gains(v) for v in self.views) else '',
@@ -466,7 +469,7 @@ class Tab:
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
                   f"and the items you have. Score is the stat weight gain. Both follow the {'Hit and Exp toggles' if len(self.SC.caps) > 1 else 'Hit toggle'}.")
         if ctx.sets:
-            t += (f"<br>BiS marks every item of a set within {ctx.sets.get('threshold_pct', 0.5):g}% of the top set. "
+            t += (f"<br>BiS marks every item of a set within {self.sets_within()} of the top set. "
                   "Click the tag for the best set with that item.")
         return t
 
@@ -522,7 +525,7 @@ def have_chip(g):
 def mine_right(g, sc, views, unit):
     """A row's right column over our gear, once for each sort and in each hit view. Sim: the swap sim's
     DPS gain in our gear big ("Not simmed" past the bulk step's ranks), the Score under it. Score:
-    BayovCore's gain by the stat weights big ("+0.8%"), the Score under it. A worn item has no gain, as in
+    BayovCore's gain by the stat weights big ("+6.8 DPS"), the Score under it. A worn item has no gain, as in
     game."""
     sc_txt = f'Score {per_view(views, lambda v: f"{sc[v]:.1f}", same=True)}' if sc else 'no score'
     small = f'<span class="sub2 sc">{sc_txt}</span>'
@@ -535,8 +538,8 @@ def mine_right(g, sc, views, unit):
 
     def score(v):
         p = g['gain'][v] if g['gain'] is not None else None
-        cls = '' if p is None else ' good' if p >= mygear.MIN_GAIN else ' bad' if p <= -0.05 else ''
-        return f'<b class="gain{cls}">{mygear.delta_text(p) if p is not None else "No score"}</b>'
+        cls = '' if p is None else ' good' if p >= mygear.MIN_GAIN else ' bad' if p <= -mygear.MIN_GAIN else ''
+        return f'<b class="gain{cls}">{mygear.delta_text(p, unit) if p is not None else "No score"}</b>'
     return f'<span class="bys">{sim}{small}</span><span class="byc">{per_view(views, score, same=True)}{small}</span>'
 
 

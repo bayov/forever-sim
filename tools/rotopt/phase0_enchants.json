@@ -112,6 +112,7 @@
   "1248665": {"name": "Enchant Bracer - Superior Deflection", "note": "Merchant's Favor Honored", "source": "Vendor: Beneris, Barrens (240 Merchant's Favor, Honored), Formula 249539, skill 300"},
   "1248668": {"name": "Enchant 2H Weapon - Strength", "avail": "doubtful", "note": "No known source", "source": "Formula 249523 has no source in data"},
   "1248805": {"name": "Enchant Weapon - Revelation", "note": "45 Merchant's Favor", "source": "Vendor: Beneris, Barrens (45 Merchant's Favor)"},
+  "1248757": {"name": "Enchant Weapon - Insight", "note": "45 Merchant's Favor", "source": "Vendor: Beneris, Barrens (45 Merchant's Favor, formula 249479 sold beside Revelation's)"},
   "1248760": {"name": "Enchant Weapon - Recovery", "note": "45 Merchant's Favor", "source": "Vendor: Beneris, Barrens (45 Merchant's Favor, formula 249480 sold beside Revelation's)"},
   "1249019": {"name": "Enchant Necklace - Strength", "note": "120 Merchant's Favor", "source": "Vendor: Beneris, Barrens (120 Merchant's Favor, Friendly)"},
   "1249057": {"name": "Enchant Necklace - Spell Power", "note": "120 Merchant's Favor", "source": "Vendor: Beneris, Barrens (120 Merchant's Favor, Friendly)"},
@@ -146,10 +147,10 @@
   "1213626": {"name": "Enchant Gloves - Arcane Power", "note": "Merchant's Favor Honored", "source": "Vendor: Beneris, Barrens (240 Merchant's Favor, Honored), skill 300"},
   "7861": {"name": "Enchant Cloak - Lesser Fire Resistance", "source": "Trainer: Lucan Cordell (Stormwind) and others, skill 125, 12s50c"},
   "2831": {"name": "Light Armor Kit", "source": "Leatherworking craft, 1 Light Leather · or 28% drop from Olaf (Uldaman)", "note": "Leatherworking craft"},
-  "7776": {"name": "Enchant Chest - Lesser Mana", "note": "Forever renames it Lesser Intellect, +3 Intellect, the sim still gives the Classic 20 mana (2026-12-31)", "source": "Formula 6346, 1% from NPC 3715, skill 80"},
-  "13607": {"name": "Enchant Chest - Mana", "note": "Forever gives +4 Intellect (client enchant 843), the sim still gives the Classic 30 mana (2026-12-31)", "source": "Trainer, skill 145"},
+  "7776": {"name": "Enchant Chest - Lesser Mana", "note": "Forever: +3 Intellect", "source": "Formula 6346, 1% from NPC 3715, skill 80"},
+  "7766": {"name": "Enchant Bracer - Minor Spirit", "source": "Formula 6344, world drop, chests and pickpocketing at about 0.5%, skill 60"},
+  "13607": {"name": "Enchant Chest - Mana", "note": "Forever: +4 Intellect", "source": "Trainer, skill 145"},
   "20016": {"name": "Enchant Shield - Superior Spirit", "source": "Formula 16222: 1.5% from Scarlet Warder (Eastern Plaguelands), rare in lockboxes · 2 Greater Eternal Essence, 4 Illusion Dust", "note": "Formula on the AH, price not checked"},
-  "1248757": {"name": "Enchant Weapon - Insight", "note": "45 Merchant's Favor", "source": "Vendor formula 249479, 45 of currency 3402, skill 140 (forever_wowhead_recipes.json)"},
   "1306532": {"name": "Wild Leather Armor Kit", "source": "Pattern: Wild Leather Armor Kit (279307), Epic BoP, Leatherworking 300, no drop source in our data yet (likely Hyjal Summit or Barrow Deeps)", "note": "Phase 1 (raids of 2026-12-09), Defense +4 Stamina +10 on items of level 45+", "avail": "doubtful", "phase": 1},
   "1307050": {"name": "SAF-T Ultra Precision Scope", "source": "Engineering craft, Schematic: SAF-T Ultra Precision Scope (279321), Barrow Deeps trash (foreverchanges.pro) · the scope isn't bound", "note": "Phase 1 (raids of 2026-12-09), +2% crit with ranged attacks", "phase": 1}
 }

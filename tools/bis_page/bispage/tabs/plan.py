@@ -102,13 +102,12 @@ def add_situational(pieces, rows, base, sit, entry):
     return pieces
 
 
-def rank_text(p, list_dps):
-    """"#3 · 0.4% behind", "#2" (level with BiS), or None for a pick (its BiS badge says it)."""
+def rank_text(p, unit='DPS'):
+    """"#3 · 4.4 DPS behind", "#2" (level with BiS), or None for a pick (its BiS badge says it)."""
     e = p['e']
     if e.get('bis'):
         return None
-    pct = e['loss'] / list_dps * 100
-    return f'#{p["rank"]} · {pct:.1f}% behind' if pct >= 0.05 else f'#{p["rank"]}'
+    return f'#{p["rank"]} · {e["loss"]:.1f} {unit} behind' if e['loss'] >= 0.05 else f'#{p["rank"]}'
 
 
 def chance_text(w):
@@ -298,7 +297,6 @@ class Plan:
         self.worn = self.player['player']['equipment']['items']
         self.cur, self.cur_se = bulk['current']
         self.bis = bulk['bis'][0]
-        self.list_dps = ctx.list['dps']
         self.entry = {e['id']: (slot, n, e) for slot, v in ctx.list['slots'].items() for n, e in enumerate(v, 1)}
         # BiS is a pick or any item of a near BiS set (user, 2026-12-18). Situational BiS (user, 2026-12-21)
         # is an item that isn't BiS but beats the picks with a condition met (sitbis.py).
@@ -349,7 +347,7 @@ class Plan:
         if via:
             bits.append(f'For {esc(p["name"])}')
         bits.append(self.slot_names[p['slot']])
-        rt = rank_text(p, self.list_dps)
+        rt = rank_text(p, self.unit)
         if rt:
             bits.append(rt)
         # The conditions a Situational BiS item wins, and those of an item from a near BiS set (it keeps its BiS tag).
@@ -367,7 +365,7 @@ class Plan:
             # No general gain over our gear: the best condition's gain over BiS instead, in the tag's color.
             right = f'<b class="gain sitc">+{sit[0][1]:.1f}</b><span class="sub2">{esc(sit[0][0])}</span>'
         else:
-            right = f'<b class="gain good">+{p["gain"]:.1f}</b><span class="sub2">+{p["gain"] / self.cur * 100:.1f}%</span>'
+            right = f'<b class="gain good">+{p["gain"]:.1f} {self.unit}</b>'
         if price:
             right += f'<span class="sub2">{esc(price)}</span>'
         if key not in self.tips:

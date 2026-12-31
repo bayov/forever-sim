@@ -63,7 +63,12 @@ func (hunter *Hunter) getMongooseBiteConfig(rank int) core.SpellConfig {
 }
 
 func (hunter *Hunter) registerMongooseBiteSpell() {
-	// Only a pre-requisite for Mongoose Bite: a dodge opens it, and so does Expose Prey.
+	// Only a pre-requisite for Mongoose Bite: a dodge opens it for 5 sec, and so does Expose Prey for
+	// 10 sec. One aura holds both windows, the longer one counting, so a dodge never shortens an
+	// open Expose Prey window (user ruling 2026-12-31, Forever's Warcraft Logs, 17 hunters: of 6
+	// Expose Prey windows with a later dodge and no bite, 5 ran the full 10.0 sec; before, a dodge
+	// reset the aura to 5 sec). That is wowsims/forever's two windows, which a bite clears together
+	// (EV-0206); the logs show Expose Prey (1310726) alone, and a bite removed it 1,974 of 1,974 times.
 	hunter.DefensiveState = hunter.RegisterAura(core.Aura{
 		Label:    "Defensive State",
 		ActionID: core.ActionID{SpellID: 1310726},
@@ -72,10 +77,14 @@ func (hunter *Hunter) registerMongooseBiteSpell() {
 	core.MakePermanent(hunter.RegisterAura(core.Aura{
 		Label: "Defensive State Trigger",
 		OnSpellHitTaken: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			if result.DidDodge() {
-				hunter.DefensiveState.Duration = time.Second * 5
-				hunter.DefensiveState.Activate(sim)
+			if !result.DidDodge() {
+				return
 			}
+			if hunter.DefensiveState.IsActive() && hunter.DefensiveState.RemainingDuration(sim) >= time.Second*5 {
+				return
+			}
+			hunter.DefensiveState.Duration = time.Second * 5
+			hunter.DefensiveState.Activate(sim)
 		},
 	}))
 
