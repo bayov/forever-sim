@@ -593,7 +593,8 @@ warrior's table and the paladin's Holy Shield is down most of the fight.
 From a metrics review (2026-11-02, a subagent that read the bench and measured its noise), adopted by the
 user as proposed the same day, and built.
 
-**Score, in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS**, with
+**Score = 0.5 × (threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS)**. The bracket is
+raid DPS, and the 0.5 (`tankscore.ScoreScale`, [The scale](#the-scale)) turns it into score points, with
 f(x) = E[min(x, D)], D the threat the hungriest DPS members need ([The threat curve](#the-threat-curve)), 2 threat
 members (`tankscore.ThreatMembers`), a 1,030 DPS slot (`tankscore.DpsSlot`: the DPS Report's median DPS over its 37
 presets, 1,026 in run 20261213-27010c8, since 2026-12-14; a guessed 900 before), HealerHPS 600, and SafeDPS its 5th percentile over the fights (f since 2026-12-14, before it
@@ -1101,6 +1102,15 @@ The four-boss errors now match the spread across seeds as they are. Between pres
 hardly helps (the Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their
 fights part at the first roll that differs. It helps where builds stay alike, a preset's races and racials and a
 search's candidates, and the paired error is still the right one for a gap.
+
+### The scale
+
+The user wants tank scores near the DPS numbers they know, just above 1,000 for a good set (user,
+2026-12-31). So the score is multiplied by one constant, 0.5, picked once on the Phase 1 Balanced Protection
+Warrior set of 2026-12-31 (2,306 raid DPS, 1,153 points). It is frozen: it isn't fitted again to a new set, so a
+score grows with gear like DPS does. All three weights and every class share it, because the report scores each
+build at all three weights and compares classes. Rejected (-1e6) isn't scaled. Scores written before
+2026-12-31, here and in the notes, are the old raid DPS: halve them to compare.
 
 ## Against the logs on the re-tuned presets (2026-12-22)
 

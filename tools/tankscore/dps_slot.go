@@ -12,3 +12,10 @@ const DpsSlot float64 = 1030
 // ThreatMembers is how many raid members are close to the tank's threat, whose DPS a point of
 // SafeDPS frees (Objective.ThreatMembers; the user's ruling, 2026-11-02).
 const ThreatMembers float64 = 2
+
+// ScoreScale turns the score's raid DPS into score points, so a good tank set reads near the DPS numbers of
+// a DPS spec (the user's ruling, 2026-12-31). It is one constant for every weight, class and boss, so scores stay
+// comparable across them. Picked once, on the Phase 1 Balanced Protection Warrior set of 2026-12-31 (2,306 raid
+// DPS, 1,153 points), and frozen: never fit it again to a new set, or a score would stop growing with gear.
+// Rejected isn't scaled.
+const ScoreScale float64 = 0.5

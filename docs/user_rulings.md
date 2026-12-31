@@ -84,6 +84,10 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   boss a night (Recklessness 30 min, Inferno 1 hour). A build with one gets a separate variant that
   uses it, shown under the Ranking's "Long cooldowns" filter, off by default (user, 2026-12-30).
 
+- Tank scores are scaled by one fixed constant, 0.5 (`tankscore.ScoreScale`), so a good set reads near a DPS
+  spec's numbers, just above 1000. It is frozen and never fitted again, so the score grows with gear (user, 2026-12-31).
+  See [tank_sim.md](tank_sim.md#the-scale).
+
 ## Enchants and consumables
 
 - The enchant slot holds one thing. Iron Counterweight and Crusader never stack, so Blacksmithing is

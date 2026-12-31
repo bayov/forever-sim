@@ -293,15 +293,15 @@ func TestScore(t *testing.T) {
 	}
 	m := &proto.UnitMetrics{TankScore: &proto.TankScore{SurviveHps: hps, SafeDps: &proto.DistributionMetrics{Avg: 800, Stdev: 50}}}
 	s := o.Score(m, 100)
-	if want := 10*800 - 1000.0/500*300; math.Abs(s.Value-want) > 1e-9 {
+	if want := ScoreScale * (10*800 - 1000.0/500*300); math.Abs(s.Value-want) > 1e-9 {
 		t.Errorf("score %.3f, want %.3f", s.Value, want)
 	}
-	if math.Abs(s.SafeDpsErr-5) > 1e-9 || math.Abs(s.StdErr-50) > 1e-9 {
+	if math.Abs(s.SafeDpsErr-5) > 1e-9 || math.Abs(s.StdErr-ScoreScale*50) > 1e-9 {
 		t.Errorf("SafeDPS error %.3f and score error %.3f, want 5 and 50 (no spread in healing needed)", s.SafeDpsErr, s.StdErr)
 	}
 	o.Weight = 3
-	if got := o.Score(m, 100).Value; math.Abs(got-(8000-3*600)) > 1e-9 {
-		t.Errorf("at w = 3 the score is %.3f, want %.3f", got, 8000.0-3*600)
+	if got := o.Score(m, 100).Value; math.Abs(got-ScoreScale*(8000-3*600)) > 1e-9 {
+		t.Errorf("at w = 3 the score is %.3f, want %.3f", got, ScoreScale*(8000.0-3*600))
 	}
 
 	// 10% of the iterations die whatever the healing: rejected, and lower at 20%.
@@ -336,8 +336,8 @@ func TestPairedDiff(t *testing.T) {
 		b.SurviveHps[i] = 300
 	}
 	diff, stdErr, ok := o.PairedDiff(a, b)
-	if !ok || math.Abs(diff-300) > 1e-9 || stdErr > 1e-9 {
-		t.Errorf("a 30 SafeDPS shift: diff %.3f ± %.3f (ok %v), want 300 ± 0", diff, stdErr, ok)
+	if !ok || math.Abs(diff-ScoreScale*300) > 1e-9 || stdErr > 1e-9 {
+		t.Errorf("a 30 SafeDPS shift: diff %.3f ± %.3f (ok %v), want %.0f ± 0", diff, stdErr, ok, ScoreScale*300)
 	}
 	// Against the unpaired errors, which see the iterations' spread.
 	sa := Objective.Score(o, &proto.UnitMetrics{TankScore: &proto.TankScore{SurviveHps: a.SurviveHps, SafeDps: &proto.DistributionMetrics{Stdev: 100}}}, int32(n))
@@ -390,17 +390,17 @@ func TestScoreThreatCurve(t *testing.T) {
 	if low.SafeDps != 549 || low.SafeDpsMean != 1000 {
 		t.Errorf("SafeDPS %.0f (mean %.0f), want the 5th percentile 549 (mean 1000)", low.SafeDps, low.SafeDpsMean)
 	}
-	if want := 2*549 - o.DpsSlot/HealerHPS*600; math.Abs(low.Value-want) > 1e-9 {
+	if want := ScoreScale * (2*549 - o.DpsSlot/HealerHPS*600); math.Abs(low.Value-want) > 1e-9 {
 		t.Errorf("under every need: score %.1f, want %.1f", low.Value, want)
 	}
 	c := ThreatNeeds
 	q := c.Table.Quantiles
 	top := q[len(q)-1]
 	high, higher := score(top), score(2*top)
-	if want := 2*c.Mean() - o.DpsSlot; math.Abs(high.Value-want) > 1e-9 || math.Abs(higher.Value-high.Value) > 1e-9 {
+	if want := ScoreScale * (2*c.Mean() - o.DpsSlot); math.Abs(high.Value-want) > 1e-9 || math.Abs(higher.Value-high.Value) > 1e-9 {
 		t.Errorf("past every need: %.1f and %.1f, want E[D] twice less the healing, %.1f", high.Value, higher.Value, want)
 	}
-	if high.StdErr != o.DpsSlot/HealerHPS*high.NeededErr {
+	if math.Abs(high.StdErr-ScoreScale*o.DpsSlot/HealerHPS*high.NeededErr) > 1e-9 {
 		t.Errorf("past every need threat has no error left: %.3f", high.StdErr)
 	}
 	// E[D] is the mean of the percentiles' steps' midpoints.
@@ -429,7 +429,7 @@ func TestScoreThreatCurve(t *testing.T) {
 		t.Error("under every need the threat counts in full")
 	}
 	mid := score(med - 49)
-	if r := mid.StdErr / math.Hypot(2*mid.SafeDpsErr*0.5, o.DpsSlot/HealerHPS*mid.NeededErr); math.Abs(r-1) > 1e-9 {
+	if r := mid.StdErr / ScoreScale / math.Hypot(2*mid.SafeDpsErr*0.5, o.DpsSlot/HealerHPS*mid.NeededErr); math.Abs(r-1) > 1e-9 {
 		t.Errorf("at the median the threat error should halve: ratio %.4f", r)
 	}
 }
