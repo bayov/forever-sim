@@ -33,7 +33,7 @@ class Tab:
         self.lst = ctx.list
         self.stats = ctx.step('struct')['stats']
         self.set_hit = self.stats.get(self.cfg.get('hit_stat', 'MeleeHit'), 0)
-        self.SC = score.Scorer(ctx, self.set_hit)
+        self.SC = score.scorer(ctx, self.set_hit)
         self.views = self.SC.views_list
         self.ranks = {}
         self.cells = {c['cell']: c for c in bislist.doll_cells(self.lst)}
@@ -459,7 +459,7 @@ class Tab:
     def foot(self):
         ctx, cfg = self.ctx, self.cfg
         t = (f"Click a slot for its ranked list. {self.R.unit} is behind the BiS pick, on the list's score "
-             f"({bislist.secs(ctx.dur)}, uses valued on a {bislist.secs(ctx.use_dur)} fight). Hover a row for its tooltip and condition ranks."
+             f"({bislist.fight_text(ctx)}). Hover a row for its tooltip and condition ranks."
              f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, with its procs and use.")
         if self.G:
             t += ("<br>My gear shows each row's gain over what you wear, as BayovCore does. "

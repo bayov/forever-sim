@@ -20,8 +20,8 @@ Other tools here:
   embedded.
 - `screenshot.sh OUT_DIR SHOTS_DIR [tab ...]` takes one headless Chrome screenshot of each tab. `WIDTH=360`,
   `NAME=neck_bis` and `SHOT_JS="..."` (clicks after the tab opens) take one view of one tab.
-- Tests: `python3 tools/bis_page/tests/test_framework.py`, `test_tabs.py`, `test_planraids.py` and
-  `test_mygear.py`.
+- Tests: `python3 tools/bis_page/tests/test_framework.py`, `test_tabs.py`, `test_planraids.py`,
+  `test_mygear.py`, `test_itemtips.py` and `test_presets.py`.
 
 ## What it needs
 
@@ -122,10 +122,23 @@ reruns the sim steps by itself, because the binary is part of their inputs.
 Add `specs/<spec>.json` with its list, request, player export and tab objects, and data under
 `data/<spec>/`. The tab code reads everything spec specific from the config. Limits today:
 
-- BiS scores, Plan, Raids and Consumables measure DPS (`rotopt -eval`) and damage stat weights. A tank or
-  healer needs a scoring mode for the swap sims (tank or healing flags and their score line), weights that
-  count Stamina, Armor, avoidance or healing, and a matching `loss` unit and `min_gain`.
+- Plan, Raids and Consumables measure DPS (`rotopt -eval`). A tank or healer needs a scoring mode for those swap
+  sims (tank or healing flags and their score line) and a matching `min_gain`. The other tabs work for any score.
 - The Trinkets tab's Auto Swap order assumes damage trinkets with uses and condition ranks.
 - The cap toggles (Hit, and Exp when the stat weights run has an expertise cap) only make sense for melee
   hit and expertise. `hit_toggle: false` turns both off.
-- The page holds one spec. A spec selector over several specs in one artifact is the next step.
+- The page holds one spec, or one spec's presets (below).
+
+### Presets
+
+A spec with several lists (Protection Warrior's Balanced, Max threat and Max survival) has `presets`: a list of
+`{key, label, list, request, ...}`. Each one's fields go on top of the spec's, and its objects (`talents`, `bis`)
+add to the spec's own. Every tab is built once per preset, and a selector shows one at a time
+(`bispage/presets.py`). `status` gets `{presets}`, each preset's label and score.
+
+### A list that isn't scored in DPS
+
+- `weights_run: "shortlist"` takes the Score sort from the list's own `.shortlist.json`, which `bis_phase0.sh`
+  writes with the list: each item's measured points under and over 8% hit, in the list's unit.
+- `loss.unit` is the word after a number ("pts"), and `fight` says what the score is measured on.
+- Without `player` and `plan` the page has no My gear.

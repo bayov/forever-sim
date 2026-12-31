@@ -36,6 +36,18 @@ def load_spec(name):
     s = json.load(open(os.path.join(TOOL, 'specs', name + '.json')))
     out = {**d, **s}
     out['name'] = name
+    if out.get('presets'):
+        out = {**preset_spec(out, out['presets'][0]), 'name': name}
+    return out
+
+
+def preset_spec(spec, p):
+    """The spec's config with one of its presets on top (README.md, Presets). An object of
+    the preset ("loss", "talents", "bis") adds to the spec's own instead of replacing it."""
+    out = dict(spec)
+    for k, v in p.items():
+        out[k] = {**spec[k], **v} if isinstance(v, dict) and isinstance(spec.get(k), dict) else v
+    out['name'] = f'{spec["name"].split("/")[0]}/{p["key"]}'
     return out
 
 
@@ -66,6 +78,21 @@ class Ctx:
         self._db = None
         self._bins = {}
         self._steps = {}
+        self._presets = None
+
+    def presets(self):
+        """[(preset, its build context)] of a spec with presets, else []. Each has its own list and steps, and
+        shares the binaries, the item db and the auction prices."""
+        if self._presets is None:
+            self._presets = []
+            for p in self.spec.get('presets') or []:
+                c = Ctx(preset_spec(self.spec, p), self.cache_root, wow=self.wow, offline=self.offline,
+                        refresh=self.refresh, reuse=self.reuse, jobs=self.jobs, log=self.log)
+                c._db, c._bins, c.prices = self.db, self._bins, self.prices
+                if self.prices is not None:
+                    self.prices.fix_list(c.list)
+                self._presets.append((p, c))
+        return self._presets
 
     # ---------------------------------------------------------------- paths
     def path(self, rel):
@@ -75,7 +102,7 @@ class Ctx:
 
     def data(self, *parts):
         """A committed data file of this spec: tools/bis_page/data/<spec>/..."""
-        return os.path.join(TOOL, 'data', self.name, *parts)
+        return os.path.join(TOOL, 'data', self.name.split('/')[0], *parts)
 
     def wow_path(self, rel):
         """A file of the wow repo (BayovCore and its data), for the tabs that read the addon's data."""

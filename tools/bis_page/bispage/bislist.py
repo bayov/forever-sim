@@ -235,6 +235,11 @@ def fmt_hit(h):
     return ('%.1f' % h).rstrip('0').rstrip('.') + '% hit'
 
 
+def fight_text(ctx):
+    """What a list's score is measured on: its fight lengths, or the spec's "fight" words (a tank's bosses)."""
+    return ctx.spec.get('fight') or f'{secs(ctx.dur)}, uses valued on a {secs(ctx.use_dur)} fight'
+
+
 def secs(s):
     """A duration for page text: 170s."""
     return f'{s:g}s'
