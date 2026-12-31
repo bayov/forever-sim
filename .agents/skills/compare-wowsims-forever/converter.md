@@ -120,7 +120,9 @@ gives a wrong result. A new class or rotation may need more of the same kind.
   `includeReactionTime`. The converter sets it on every aura the rotation never casts (since
   2026-12-07; Enhancement 0.7 DPS, the fifth Maelstrom Weapon stack). An aura the rotation puts up
   itself (a stance, Slice and Dice) shows at once in ours, so it gets no flag (since 2026-12-27;
-  flagging those cost theirs up to 11 DPS on Subtlety). Theirs' random reaction and clip delays draw only with
+  flagging those cost theirs up to 11 DPS on Subtlety). Stealth (1787) counts as cast when the rotation
+  casts Vanish, which puts it up (since 2026-12-31; flagged, theirs lost the Stealth after Vanish, Subtlety's
+  Ambush 1.00 casts to 0.61, 10.2 DPS). Theirs' random reaction and clip delays draw only with
   `reactionTimeMaxMs` and `channelClipDelayMaxMs`, which the converter leaves unset.
 - **A channel and the wand:** their pass continues after a channel starts, so a wand line below it
   (Shoot has no GCD) fires and cancels the channel (Arcane 300, Shadow 330 DPS). Their wand line

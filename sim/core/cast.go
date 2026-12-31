@@ -142,6 +142,17 @@ func (spell *Spell) resetsSwingOnCast(sim *Simulation) bool {
 // goes back, so it lands later (Spell::Delayed). A channel ends sooner, and its ticks past the
 // new end are lost (Spell::DelayedChannel). Talents like Eye of the Storm, Healing Focus and Fel
 // Concentration give the spell we're casting a chance to ignore each hit.
+//
+// Under Forever each hit cuts a channel by a quarter of its full duration, every hit the same
+// (user ruling 2026-12-31, our raw logs, 73 players: of 310 channels one hit cut short, 71.6%
+// [64, 80] lost the quarter against 1.3% the old 1.0 sec, Mind Flay 0.75 sec, Blizzard 2.0,
+// Drain Life 1.25; two hits took half the duration in 65.9% [51, 81] of 82; wowsims/forever's
+// Dot.pushBackChannel, EV-0240). Volley follows it too, measured from the cast: its channel aura is
+// logged 0.1 to 0.7 sec after the cast (median 0.31 before Dec 17, 0.42 after), which read as 1.8
+// sec in batch 17. Our raw logs: 87.5% [82, 93] of one-hit Volleys within 0.1 sec of the quarter
+// (120, 23 players), two hits 93% [87, 98] (61, 18 players); Forever's Warcraft Logs after Dec 17
+// 79% [67, 92] (86, 20 players) and 80% [65, 92] (39, 15 players), checked 2026-12-31.
+// Hardcasts keep the 1.0, 0.8, ... steps under Forever too (EV-0240).
 func (unit *Unit) applySpellPushback() {
 	// The channel we've pushed back, by its dot and start, how much its next pushback takes,
 	// and the action that ends it early.
@@ -230,6 +241,9 @@ func (unit *Unit) applySpellPushback() {
 			}
 			pushback := DurationFromSeconds(max(0.2, channelPushback))
 			channelPushback -= 0.2
+			if sim.IsForever() {
+				pushback = dot.Duration / 4
+			}
 
 			newExpires := max(sim.CurrentTime, dot.ExpiresAt()-pushback)
 			if sim.Log != nil {

@@ -5,9 +5,10 @@ package main
 //	go run --tags=with_db ./tools/logcheck -audit
 //
 // It splits each log into windows where the sim's character holds still: one of our
-// characters, with the same gear, talents and level all through. It cuts at each change that
-// BayovCore's history records, at each change of our logged item level (a gear swap that has no
-// history), at each logout or /reload, and at breaks of more than 30 minutes. Then it runs
+// characters, with the same talents and level all through. It cuts at each level up or talent
+// change that BayovCore's history records, at each change of our logged item level (a gear swap
+// that has no history), at each logout or /reload, and at breaks of more than 30 minutes. A gear
+// swap the history has doesn't cut, because the report follows it (gearSets). Then it runs
 // logcheck on each window it hasn't run before, and saves the whole report in
 // ~/forever-logs/audit/reports/. Each window goes in ~/forever-logs/audit/ledger.jsonl with what
 // it flagged, so the next audit skips it and can tell which flags are new.
@@ -70,6 +71,12 @@ type auditWindow struct {
 	// Ends says why the window ends: what changed, a break, a logout, or the end of the log.
 	Ends    string `json:"ends"`
 	Attacks int    `json:"attacks"`
+
+	// skip says why the audit won't run logcheck on the window at all, like a class it
+	// doesn't sim. It isn't saved: the ledger entry's Skipped has it.
+	skip string
+	// wait says why a window isn't ready yet, for the digest.
+	wait string
 }
 
 func (w auditWindow) key() string { return w.Log + " " + w.Char + " " + w.From }
@@ -92,6 +99,9 @@ type ledgerEntry struct {
 	Skipped  string    `json:"skipped,omitempty"`
 	Error    string    `json:"error,omitempty"`
 	Findings []finding `json:"findings,omitempty"`
+	// Superseded says the window is gone from its log's plan, because the audit now cuts the
+	// log another way (since 2026-12-31 gear swaps don't cut). The digest leaves it out.
+	Superseded string `json:"superseded,omitempty"`
 }
 
 // cut is a stretch between two windows: what happened in it belongs to neither.
@@ -126,10 +136,15 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 		return err
 	}
 	// A window whose last run failed (a table that didn't download, a crash) runs again, so a
-	// passing error doesn't leave it out of the ledger for good. The newest entry for a window wins.
-	done := map[string]bool{}
+	// passing error doesn't leave it out of the ledger for good. The newest entry for a window
+	// wins. A window that now ends somewhere else (a gear swap used to end it) runs again too.
+	latest := map[string]ledgerEntry{}
 	for _, entry := range ledger {
-		done[entry.key()] = entry.Error == ""
+		latest[entry.key()] = entry
+	}
+	done := func(w auditWindow) bool {
+		entry, ok := latest[w.key()]
+		return ok && entry.Error == "" && entry.Superseded == "" && entry.To == w.To
 	}
 
 	exports, err := loadExports(archive)
@@ -147,6 +162,7 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 	}
 
 	var todo []auditWindow
+	var superseded []ledgerEntry
 	var waiting []string
 	var settled []string // the archived logs this audit finished, for settled.json
 	paths := map[string]string{}
@@ -163,14 +179,30 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 		if err != nil {
 			return err
 		}
-		waiting = append(waiting, wait...)
+		for _, w := range wait {
+			waiting = append(waiting, w.wait)
+		}
 		if len(wait) == 0 && isArchived(path) {
 			settledLogs[logName(path)] = size
 			settled = append(settled, logName(path))
 		}
+		planned := map[string]bool{}
 		for _, w := range windows {
-			if redo || !done[w.key()] {
+			planned[w.key()] = true
+			if redo || !done(w) {
 				todo = append(todo, w)
+			}
+		}
+		// A window that waits for history may have run before with another end. It stays as it
+		// was until it's ready.
+		for _, w := range wait {
+			planned[w.key()] = true
+		}
+		for _, key := range slices.Sorted(maps.Keys(latest)) {
+			entry := latest[key]
+			if entry.Log == logName(path) && !planned[key] && entry.Superseded == "" {
+				superseded = append(superseded, ledgerEntry{auditWindow: entry.auditWindow, Ran: time.Now().Format(stampFormat),
+					Superseded: "no longer a window of its log"})
 			}
 		}
 	}
@@ -201,7 +233,7 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 	if err != nil {
 		return err
 	}
-	for _, entry := range results {
+	for _, entry := range append(superseded, results...) {
 		data, _ := json.Marshal(entry)
 		if _, err := f.Write(append(data, '\n')); err != nil {
 			f.Close()
@@ -212,7 +244,7 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 		return err
 	}
 	var digest strings.Builder
-	if err := printDigest(&digest, ledger, results, waiting); err != nil {
+	if err := printDigest(&digest, append(ledger, superseded...), results, waiting); err != nil {
 		return err
 	}
 	fmt.Print(digest.String())
@@ -322,8 +354,8 @@ func readLedger(path string) ([]ledgerEntry, error) {
 }
 
 // planLog splits one log into windows, for each of our characters that played in it. It
-// returns the windows that are ready, and a line for each one that waits for history.
-func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
+// returns the windows that are ready, and the ones that wait for history.
+func planLog(path string, exports []*export) ([]auditWindow, []auditWindow, error) {
 	all, err := loadLog(path)
 	if err != nil || len(all) == 0 {
 		return nil, nil, err
@@ -331,8 +363,7 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 	idle := time.Since(logModTime(path)) > auditIdle
 	logStart, logEnd := all[0].t, all[len(all)-1].t
 
-	var windows []auditWindow
-	var waiting []string
+	var windows, waiting []auditWindow
 	chars := ourChars(all, exports, logStart, logEnd)
 	for _, char := range slices.Sorted(maps.Keys(chars)) {
 		cl, err := newCombatLog(all, char, logStart, logEnd)
@@ -340,7 +371,7 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 			return nil, nil, err
 		}
 		var history []*export
-		name := ""
+		name, class := "", ""
 		for _, ex := range exports {
 			if ex.guid != char {
 				continue
@@ -348,7 +379,13 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 			if ex.history {
 				history = append(history, ex)
 			}
-			name = ex.Who.Name + "-" + ex.Who.Realm
+			name, class = ex.Who.Name+"-"+ex.Who.Realm, ex.Who.ClassFile
+		}
+		// logcheck would fail on every window of a class it doesn't sim, and the failed windows
+		// would keep the log from settling. So those count as skipped.
+		skip := ""
+		if !simsClass(class) {
+			skip = fmt.Sprintf("logcheck doesn't sim a %s yet", class)
 		}
 		slices.SortStableFunc(history, func(a, b *export) int { return a.time.Compare(b.time) })
 		cuts := append(historyCuts(history), itemLevelCuts(cl, history)...)
@@ -376,14 +413,16 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 				continue
 			}
 			// The window's times are whole seconds, so the end goes up to the next one.
-			w := auditWindow{Log: logName(path), Char: char, Name: name, From: from.Format(stampFormat), To: to.Add(time.Second - 1).Format(stampFormat), Ends: ends, Attacks: attacks}
+			w := auditWindow{Log: logName(path), Char: char, Name: name, From: from.Format(stampFormat), To: to.Add(time.Second - 1).Format(stampFormat), Ends: ends, Attacks: attacks, skip: skip}
 			switch {
 			case len(history) > 0 && history[len(history)-1].time.Before(to):
-				waiting = append(waiting, fmt.Sprintf("%s %s %s to %s: its history ends at %s, /reload in game to save it",
-					w.Log, w.who(), w.From, w.To, history[len(history)-1].time.Format(stampFormat)))
+				w.wait = fmt.Sprintf("%s %s %s to %s: its history ends at %s, /reload in game to save it",
+					w.Log, w.who(), w.From, w.To, history[len(history)-1].time.Format(stampFormat))
+				waiting = append(waiting, w)
 				continue
 			case len(history) == 0 && !idle:
-				waiting = append(waiting, fmt.Sprintf("%s %s %s to %s: the log is still growing", w.Log, w.who(), w.From, w.To))
+				w.wait = fmt.Sprintf("%s %s %s to %s: the log is still growing", w.Log, w.who(), w.From, w.To)
+				waiting = append(waiting, w)
 				continue
 			}
 			windows = append(windows, w)
@@ -392,9 +431,14 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 	return windows, waiting, nil
 }
 
-// historyCuts are the changes the character's history recorded that move the sim: gear,
-// talents and level (skill ups get a warning in the report instead, because low skill goes up
-// every few swings). And each logout, because the next login is a new session.
+// historyCuts are the changes the character's history recorded that the sim can't follow
+// inside a window: talents and level. And each logout, because the next login is a new session.
+//
+// Gear swaps don't cut, because the report sims each stretch of the window in the gear the
+// history had then (gearSets). The user's addon swaps trinkets all the time: in the Dec 2 to 8
+// audit most of the 490 windows under 60 attacks ended at a trinket swap (Heart of Wyrmthalak 99
+// times, Adaptive Combat Assistant 85). Skill ups get a warning in the report instead, because
+// low skill goes up every few swings.
 func historyCuts(history []*export) []cut {
 	var cuts []cut
 	for i, ex := range history {
@@ -405,8 +449,7 @@ func historyCuts(history []*export) []cut {
 		if i == 0 {
 			continue
 		}
-		changes, _ := exportChanges(history[i-1], ex)
-		if len(changes) > 0 {
+		if changes := otherChanges(history[i-1], ex); len(changes) > 0 {
 			// The addon records a change about 2 sec after it, so we leave out the few
 			// seconds before the record.
 			cuts = append(cuts, cut{ex.time.Add(-historySettle), ex.time, strings.Join(changes, ", ")})
@@ -417,7 +460,7 @@ func historyCuts(history []*export) []cut {
 
 // itemLevelCuts are the gear swaps the history doesn't have. Each of our casts carries our
 // item level, so a swap happened between the last cast with the old one and the first with the
-// new one. A swap the history recorded in that stretch is already a cut.
+// new one. The report follows a swap the history recorded in that stretch.
 func itemLevelCuts(cl *combatLog, history []*export) []cut {
 	var cuts []cut
 	var lastTime time.Time
@@ -428,9 +471,12 @@ func itemLevelCuts(cl *combatLog, history []*export) []cut {
 		}
 		level := e.f[spellInfo+infoLevel]
 		if lastLevel != "" && level != lastLevel {
-			recorded := slices.ContainsFunc(history, func(ex *export) bool {
-				return ex.kind == "change" && !ex.time.Before(lastTime) && !ex.time.After(e.t.Add(historySettle))
-			})
+			recorded := false
+			for j := 1; j < len(history) && !recorded; j++ {
+				ex := history[j]
+				recorded = ex.kind == "change" && !ex.time.Before(lastTime) && !ex.time.After(e.t.Add(historySettle)) &&
+					len(gearChanges(history[j-1], ex)) > 0
+			}
 			if !recorded {
 				cuts = append(cuts, cut{lastTime, e.t, fmt.Sprintf("item level %s to %s", lastLevel, level)})
 			}
@@ -519,6 +565,10 @@ func fightSpan(cl *combatLog, fights []*fight, start, end time.Time) (from, to t
 // runWindow runs logcheck on one window, as its own process, and saves its report.
 func runWindow(self, archive, logPath string, w auditWindow, iterations int) ledgerEntry {
 	entry := ledgerEntry{auditWindow: w, Ran: time.Now().Format(stampFormat)}
+	if w.skip != "" {
+		entry.Skipped = w.skip
+		return entry
+	}
 	if w.Attacks < auditMinAttacks {
 		entry.Skipped = fmt.Sprintf("only %d attacks", w.Attacks)
 		return entry

@@ -47,6 +47,11 @@ type report struct {
 	rounding string
 	// behind is -behind: every run stands behind the mob, whatever the log says.
 	behind bool
+	// sheetChecked says we printed a sheet check already, for an earlier set of gear.
+	sheetChecked bool
+	// buffsLine is the last line of buffs from others we printed, so a set of gear with the
+	// same buffs doesn't print it again.
+	buffsLine string
 }
 
 // toWhole turns a sim hit into the whole points the log's raw field would show.
@@ -66,6 +71,34 @@ func (r *report) toWhole(v float64) float64 {
 	}
 	// A hair over, so 8.9999999 from float sums still counts as 9.
 	return math.Floor(v + 1e-6)
+}
+
+// gearSets lists the sets of gear the sim follows in the window, when there's more than one.
+func (r *report) gearSets(sets []*gearSet) {
+	if len(sets) < 2 {
+		return
+	}
+	window := r.cl.to.Sub(r.cl.from)
+	swaps := 0
+	for _, set := range sets {
+		for _, s := range set.spans {
+			if s[0] > 0 && s[0] < window {
+				swaps++
+			}
+		}
+	}
+	fmt.Printf("Gear    the sim follows %d gear swaps in the window, in %d sets, each simmed for the whole window and counted while we wore it:\n", swaps, len(sets))
+	for _, line := range setLines(sets, window) {
+		fmt.Printf("  %s\n", line)
+	}
+	for _, set := range sets[1:] {
+		for _, note := range set.char.notes {
+			if !slices.Contains(sets[0].char.notes, note) {
+				fmt.Printf("  note (%s): %s\n", filepath.Base(set.ex.path), note)
+			}
+		}
+	}
+	fmt.Println()
 }
 
 func (r *report) header() {
@@ -238,9 +271,11 @@ func (r *report) sheet() {
 		}
 	}
 
-	fmt.Println("Sheet check (the export's sheet against the sim with the buffs up at export time)")
-	fmt.Printf("  %-14s %8s %8s %8s\n", "", "sheet", "sim", "diff")
+	var out strings.Builder
+	fmt.Fprintln(&out, "Sheet check (the export's sheet against the sim with the buffs up at export time)")
+	fmt.Fprintf(&out, "  %-14s %8s %8s %8s\n", "", "sheet", "sim", "diff")
 	var off []string
+	gaps := ""
 	rows := []struct {
 		name  string
 		sim   float64
@@ -268,7 +303,7 @@ func (r *report) sheet() {
 		if row.name == "Melee crit %" && r.sheetWeapon != "" {
 			// On Nov 25 the sheet read with a fishing pole had 5.3 to 5.7% less melee crit than
 			// the sim's empty main hand, and nothing else off.
-			fmt.Printf("  %-14s %8.2f  not checked, read with %s in the main hand\n", row.name, want, r.sheetWeapon)
+			fmt.Fprintf(&out, "  %-14s %8.2f  not checked, read with %s in the main hand\n", row.name, want, r.sheetWeapon)
 			continue
 		}
 		diff := row.sim - want
@@ -277,18 +312,18 @@ func (r *report) sheet() {
 			mark = "  <-"
 			off = append(off, fmt.Sprintf("%s %+.2f", row.name, diff))
 		}
-		fmt.Printf("  %-14s %8.2f %8.2f %+8.2f%s\n", row.name, want, row.sim, diff, mark)
+		fmt.Fprintf(&out, "  %-14s %8.2f %8.2f %+8.2f%s\n", row.name, want, row.sim, diff, mark)
 	}
 	added, left := r.exportBuffs(ids)
 	if len(added) > 0 {
-		fmt.Printf("  Buffs up with the sheet, in the sim: %s\n", strings.Join(added, ", "))
+		fmt.Fprintf(&out, "  Buffs up with the sheet, in the sim: %s\n", strings.Join(added, ", "))
 	}
 	if len(left) > 0 {
-		fmt.Printf("  Buffs up with the sheet, no stats in the sim: %s\n", strings.Join(left, ", "))
+		fmt.Fprintf(&out, "  Buffs up with the sheet, no stats in the sim: %s\n", strings.Join(left, ", "))
 	}
 	if form != "" {
 		// A form changes the sheet in ways the sim doesn't follow, so a gap says nothing.
-		fmt.Printf("  The sheet was read in %s, so we don't check it.\n", form)
+		fmt.Fprintf(&out, "  The sheet was read in %s, so we don't check it.\n", form)
 	} else if len(off) > 0 {
 		// Every damage row depends on these stats, so a gap here explains damage flags
 		// below before any sim formula does.
@@ -296,10 +331,28 @@ func (r *report) sheet() {
 		if len(left) > 0 {
 			what += fmt.Sprintf(". Buffs with no stats in the sim: %s", strings.Join(left, ", "))
 		}
-		fmt.Printf("  WARNING: %s.\n", what)
-		r.flagged = append(r.flagged, finding{Kind: "sheet", What: what})
+		fmt.Fprintf(&out, "  WARNING: %s.\n", what)
+		gaps = what
 	}
-	fmt.Println()
+	fmt.Fprintln(&out)
+	// A window with gear swaps checks the sheet of each set. The first one prints the whole
+	// table, and the others only their gaps in a line.
+	if r.sheetChecked {
+		switch {
+		case form != "":
+			fmt.Printf("Sheet check: not checked, read in %s\n\n", form)
+		case len(off) == 0:
+			fmt.Print("Sheet check: no gaps\n\n")
+		default:
+			fmt.Printf("Sheet check: %s\n\n", strings.Join(off, ", "))
+		}
+	} else {
+		fmt.Print(out.String())
+	}
+	r.sheetChecked = true
+	if gaps != "" {
+		r.flagged = append(r.flagged, finding{Kind: "sheet", What: gaps})
+	}
 }
 
 // exportBuffs names the buffs the history record says were up with the sheet: the ones whose
@@ -354,7 +407,11 @@ func (r *report) windowBuffs(steps []buffStep) {
 	for _, id := range slices.Sorted(maps.Keys(up)) {
 		names = append(names, fmt.Sprintf("%s (%d) %.0f%%", r.tables.spellNames[id], id, 100*up[id].Seconds()/window.Seconds()))
 	}
-	fmt.Printf("Buffs from others the sim gives us in the window, with the share of it they were up: %s\n\n", strings.Join(names, ", "))
+	line := fmt.Sprintf("Buffs from others the sim gives us in the window, with the share of it they were up: %s\n\n", strings.Join(names, ", "))
+	if line != r.buffsLine {
+		fmt.Print(line)
+		r.buffsLine = line
+	}
 }
 
 // exportChanges warns when the character changed during the window in a way the sim can't
@@ -370,7 +427,10 @@ func (r *report) windowBuffs(steps []buffStep) {
 // two history records we can say when, and a change recorded after the window ends didn't
 // happen in it. A weapon skill has a record for each point, so we sum those into one line per
 // skill.
-func (r *report) exportChanges(exports []*export) {
+//
+// With followGear, the sim follows the gear swaps between two history records (gearSets), so
+// those are no warning.
+func (r *report) exportChanges(exports []*export, followGear bool) {
 	from, to := r.cl.from, r.cl.to
 	if len(exports) == 0 || exports[0].time.After(from) {
 		fmt.Println("note: no export from before the window starts, so a change early in the window doesn't show")
@@ -383,10 +443,15 @@ func (r *report) exportChanges(exports []*export) {
 	for i := 1; i < len(exports); i++ {
 		a, b := exports[i-1], exports[i]
 		exact := a.history && b.history
-		if exact && b.time.After(to.Add(historySettle)) {
+		// The change happened at most historySettle before its record. The audit ends a window
+		// that long before the record, so that change isn't in the window.
+		if exact && !b.time.Add(-historySettle).Before(to) {
 			continue
 		}
 		changes, skillUps := exportChanges(a, b)
+		if exact && followGear {
+			changes = otherChanges(a, b)
+		}
 		for name, up := range skillUps {
 			if seen, ok := skills[name]; ok {
 				up.from = seen.from
@@ -903,6 +968,14 @@ func (r *report) flag(level int, name, kind, what string) {
 }
 
 func (r *report) flags() {
+	// Each set of gear checks its weapon skills again, so the same warning can come twice.
+	seen := map[string]bool{}
+	r.flagged = slices.DeleteFunc(r.flagged, func(f finding) bool {
+		key := f.Kind + "\x00" + f.String()
+		dup := seen[key]
+		seen[key] = true
+		return dup
+	})
 	if len(r.flagged) == 0 {
 		fmt.Println("Nothing flagged: every row has at least a 1 in 1000 chance under the sim.")
 		return

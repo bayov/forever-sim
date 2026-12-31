@@ -9,6 +9,13 @@ import (
 
 const SearingTotemRanks = 6
 
+// Under Forever, when Searing Totem's first bolt goes off after the drop and how often the rest do
+// (newSearingTotemSpellConfig).
+const (
+	searingTotemForeverFirstAttack = 2200 * time.Millisecond
+	searingTotemForeverInterval    = 2425 * time.Millisecond
+)
+
 var SearingTotemSpellId = [SearingTotemRanks + 1]int32{0, 3599, 6363, 6364, 6365, 10437, 10438}
 var SearingTotemAttackSpellId = [SearingTotemRanks + 1]int32{0, 3606, 6350, 6351, 6352, 10435, 10436}
 var SearingTotemBaseDamage = [SearingTotemRanks + 1][]float64{{0}, {9, 11}, {13, 17}, {19, 25}, {26, 34}, {33, 45}, {40, 54}}
@@ -47,7 +54,20 @@ func (shaman *Shaman) newSearingTotemSpellConfig(rank int) core.SpellConfig {
 	duration := time.Second * time.Duration(SearingTotemDuration[rank])
 	level := SearingTotemLevel[rank]
 
+	// Under Forever the totem's first bolt goes off as its first 2.2 sec cast ends, and the next
+	// ones every 2.425 sec, the cast and a 0.225 sec wait (user ruling 2026-12-31, our raw logs:
+	// ~330 shamans' bolts cast 2.204 sec and waited a median 0.222 sec for the next;
+	// same-target hits a median 2.429 sec [2.428, 2.432] apart over 23,996 gaps of 287 shamans; the
+	// first about 2.2 sec after the drop, mostly 2.1 to 2.3, of 5,086; wowsims/forever's
+	// searingTotemPeriod, EV-0011). Before, and still in Classic, every 2.5 sec from the drop.
 	attackInterval := time.Millisecond * 2500
+	numberOfTicks := int32(duration / attackInterval)
+	firstAttack := attackInterval
+	if shaman.Env.IsForever() {
+		attackInterval = searingTotemForeverInterval
+		firstAttack = searingTotemForeverFirstAttack
+		numberOfTicks = int32((duration-firstAttack)/attackInterval) + 1
+	}
 
 	attackSpell := shaman.RegisterSpell(core.SpellConfig{
 		SpellCode:   SpellCode_ShamanSearingTotem,
@@ -106,8 +126,9 @@ func (shaman *Shaman) newSearingTotemSpellConfig(rank int) core.SpellConfig {
 			// cast started about 0.2 sec after the last one finished, or about 0.6 sec in a quarter of
 			// the gaps. It didn't wait for the bolt to land, because the gaps were the same with the
 			// totem 2 or 19 yards from the mob. The gap averaged 2.53 sec over 72 gaps, and a 40 sec
-			// totem fired 16 bolts, which 2.5 sec ticks give too.
-			NumberOfTicks: int32(duration / attackInterval),
+			// totem fired 16 bolts, which 2.5 sec ticks give too. The live logs settle 2.425 sec
+			// (attackInterval above).
+			NumberOfTicks: numberOfTicks,
 			TickLength:    attackInterval,
 			OnTick: func(sim *core.Simulation, _ *core.Unit, dot *core.Dot) {
 				if target := shaman.searingTotemTarget(sim); target != nil {
@@ -119,7 +140,13 @@ func (shaman *Shaman) newSearingTotemSpellConfig(rank int) core.SpellConfig {
 		ApplyEffects: func(sim *core.Simulation, _ *core.Unit, spell *core.Spell) {
 			// +1 needed because of rounding issues with totem tick time.
 			shaman.placeTotem(sim, FireTotem, spell, duration+1, shaman.endFireTotem(spell))
-			spell.AOEDot().Apply(sim)
+			dot := spell.AOEDot()
+			dot.Apply(sim)
+			if firstAttack != attackInterval {
+				// It shoots while the totem lasts, numberOfTicks times.
+				dot.StartTicksAt(sim, sim.CurrentTime+firstAttack)
+				dot.UpdateExpires(sim, sim.CurrentTime+duration)
+			}
 		},
 	}
 

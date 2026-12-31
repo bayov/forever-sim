@@ -23,6 +23,23 @@ so look at those before you force it. A cloud session's clone is its own already
 Folders in `~/workspaces` with a `.jj` and no `.git` are jj workspaces from before 2026-12-31, when we moved
 back to git. Make a new worktree rather than work in one.
 
+## One place for each fact
+
+A fact or a rule lives in one place: a number from the game, a formula, a talent build, a
+boss, a ruling. This repo and the user's addon repo (`bayovui`, in the World of Warcraft
+folder) count as one system for this. A second copy works on the day it's written, then one
+of the two changes and nothing fails.
+
+- Before you type a game fact or write a helper, search both repos for it and use the one we
+  have. When it nearly fits, make it shared rather than copy it.
+- Read it, don't retype it: the client's tables, `presets.ts`, the DPS Report's requests, the
+  sim's own functions. Text in a report or a doc that repeats a number goes stale the same
+  way, so generate it or link to where it is.
+- When a copy can't be avoided, name its source on the line above, and add a check that
+  fails when the two differ.
+- When a ruling in `docs/user_rulings.md` changes how something works, find every page, tool
+  and data file that follows the old one in the same change.
+
 ## Keep the context small
 
 Every call reads the whole conversation again, and those reads were most of our spend in

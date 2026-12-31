@@ -19,7 +19,7 @@ def build(ctx, tab_cfg):
         pk = bislist.ench_picks(lst)
         pkn = pk[0]['name'] if pk else ''
         best = min((x['loss'] for x in lst), default=0)
-        right = f'<b class="gain good">+{R.pct(-best):.1f}%</b>' if best < -bislist.SAME else '<span class="tick" title="Best already">✓</span>'
+        right = f'<b class="gain good">+{-best:.1f} {R.unit}</b>' if best < -bislist.SAME else '<span class="tick" title="Best already">✓</span>'
         secs.append(f'''<div class="es">
   <button type="button" class="esh" aria-expanded="true"><span class="arw"></span>{R.item_icon(c["id"], 18, tip=False)}<span class="est">{names.get(slot, slot)}</span><span class="esn"><span class="q{R.q(c["id"])}">{esc(c["name"])}</span> · BiS {esc(pkn.replace("Enchant ", ""))}</span><span class="esr">{right}</span></button>
   <div class="esb">{R.ench_rows(slot, lst, limit=SHOWN)}</div>

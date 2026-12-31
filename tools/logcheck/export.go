@@ -232,12 +232,13 @@ type skillChange struct {
 // character's level, the gear and the talents. The skill ups of a weapon either one holds come
 // apart, by skill name, because history has a record for each point.
 func exportChanges(a, b *export) ([]string, map[string]skillChange) {
-	var changes []string
-	skillUps := map[string]skillChange{}
-	if a.Who.Level != b.Who.Level {
-		changes = append(changes, fmt.Sprintf("level %d to %d", a.Who.Level, b.Who.Level))
-	}
+	return append(gearChanges(a, b), otherChanges(a, b)...), skillUps(a, b)
+}
 
+// skillUps are the weapon skills that went up from one export to the next, for the weapons
+// either one holds.
+func skillUps(a, b *export) map[string]skillChange {
+	skillUps := map[string]skillChange{}
 	weaponSkills := map[string]bool{}
 	for _, ex := range []*export{a, b} {
 		for _, item := range ex.Gear {
@@ -255,7 +256,13 @@ func exportChanges(a, b *export) ([]string, map[string]skillChange) {
 			skillUps[skill.Name] = skillChange{ranks[skill.Name], skill.Rank, skill.Max}
 		}
 	}
+	return skillUps
+}
 
+// gearChanges are the gear swaps and enchant changes from one export to the next. Between two
+// history records the sim follows them (gearSets), so the audit doesn't cut its windows there.
+func gearChanges(a, b *export) []string {
+	var changes []string
 	itemName := func(item exportItem) string {
 		switch {
 		case item.ID == 0:
@@ -280,7 +287,16 @@ func exportChanges(a, b *export) ([]string, map[string]skillChange) {
 			changes = append(changes, fmt.Sprintf("enchant on %s %d to %d", itemName(after), before.Enchant, after.Enchant))
 		}
 	}
+	return changes
+}
 
+// otherChanges are the changes from one export to the next that the sim can't follow inside a
+// window: the level and the talents.
+func otherChanges(a, b *export) []string {
+	var changes []string
+	if a.Who.Level != b.Who.Level {
+		changes = append(changes, fmt.Sprintf("level %d to %d", a.Who.Level, b.Who.Level))
+	}
 	talents := func(ex *export) map[string]int {
 		ranks := map[string]int{}
 		for _, talent := range ex.Talents.Talents {
@@ -304,7 +320,7 @@ func exportChanges(a, b *export) ([]string, map[string]skillChange) {
 	if len(talentChanges) > 0 {
 		changes = append(changes, "talents: "+strings.Join(talentChanges, ", "))
 	}
-	return changes, skillUps
+	return changes
 }
 
 // character is what we build from an export, with notes on anything we had to leave out.
@@ -351,6 +367,16 @@ func buildPlayer(ex *export, tables *clientTables) (*character, error) {
 	}
 	c.setProfessions(ex)
 	return c, nil
+}
+
+// simsClass says whether the log checks sim this class (setSpec). The audit skips the windows of
+// the other classes, so their logs still settle.
+func simsClass(classFile string) bool {
+	switch classFile {
+	case "SHAMAN", "ROGUE", "PALADIN":
+		return true
+	}
+	return false
 }
 
 // setSpec picks the sim spec for the class. We only know the class from the export, so each

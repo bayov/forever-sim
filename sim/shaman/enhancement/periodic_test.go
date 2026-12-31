@@ -250,9 +250,11 @@ func TestOrcShamanHealingStreamHeals(t *testing.T) {
 // TestOrcShamanSearingTotemBolts checks how many bolts a Searing Totem fires and when
 // (shaman_audit.md 7.22).
 //
-// Rank 3 lasts 40 sec and shoots every 2.5 sec from 2.5 sec after the drop, so it fires 16
-// bolts and the last one as it runs out. On the beta 72 gaps averaged 2.53 sec, and the
-// longest run of a rank 3 totem was 16 bolts.
+// Rank 3 lasts 40 sec. Under Forever it shoots as its first 2.2 sec cast ends and every 2.425
+// sec after that, the cast and a 0.225 sec wait, so it fires 16 bolts, the last 38.575 sec
+// after the drop (user ruling 2026-12-31, our raw logs: same-target hits a median
+// 2.429 sec apart over 23,996 gaps, the first about 2.2 sec after the drop; every 2.5 sec from
+// the drop before). On the beta the longest run of a rank 3 totem was 16 bolts.
 func TestOrcShamanSearingTotemBolts(t *testing.T) {
 	sim, enh := newShamanSim(newOrcShaman(30, "", &proto.EnhancementShaman_Options{}), &proto.Debuffs{}, 50)
 	searing := topRank(t, "Searing Totem", enh.SearingTotem)
@@ -278,7 +280,7 @@ func TestOrcShamanSearingTotemBolts(t *testing.T) {
 		t.Fatalf("Searing Totem fired %d bolts at %v, want 16", len(bolts), bolts)
 	}
 	for i, at := range bolts {
-		if want := time.Second + time.Duration(i+1)*2500*time.Millisecond; at != want {
+		if want := time.Second + 2200*time.Millisecond + time.Duration(i)*2425*time.Millisecond; at != want {
 			t.Errorf("bolt %d at %s, want %s", i+1, at, want)
 		}
 	}
