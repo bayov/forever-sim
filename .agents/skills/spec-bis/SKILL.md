@@ -1,6 +1,6 @@
 ---
 name: spec-bis
-description: Refresh the BiS list, near sets, stat weights, consumables, BayovCore data and BiS page of one of the specs the user plays, in that spec's own session (docs/spec_sessions.md). Use on /spec-bis, when the DPS Report session or the user asks this session to update its spec after a patch, hotfix or sim change, or asks for its BiS, weights or consumables.
+description: Refresh the BiS list, near sets, stat weights, consumables, BayovCore data and BiS page of one of the specs the user plays, in that spec's own session (docs/spec_sessions.md). Spec sessions only, never the forever-sim session. Use on /spec-bis, when the DPS Report session or the user asks this session to update its spec after a patch, hotfix or sim change, or asks for its BiS, weights or consumables.
 ---
 
 # Spec BiS refresh
@@ -9,11 +9,10 @@ description: Refresh the BiS list, near sets, stat weights, consumables, BayovCo
 /spec-bis <spec>[,<spec>...] [quick|full]
 ```
 
-`<spec>` is `enh` today (`priest` and `warrior` once their sessions exist). Several specs run in the
-order given. `quick` is the default.
+`<spec>` is `enh`, `priest` or `warrior`. Several specs run in the order given. `quick` is the default.
 
-This session holds its spec's BiS work, and the DPS Report session (`forever-sim`) routes it here
-(`docs/spec_sessions.md`). How a list is made and its knobs are in `docs/bis_lists.md`. The page
+Run it only in a spec session (`enha-sim`, `priest-heal-sim`, `warr-tank-sim`). The DPS Report session
+(`forever-sim`) never runs it: it routes the work here (`docs/spec_sessions.md`). How a list is made and its knobs are in `docs/bis_lists.md`. The page
 build is in `tools/bis_page/README.md`.
 
 ## Rules
@@ -32,6 +31,8 @@ build is in `tools/bis_page/README.md`.
 | Spec | List | Settings |
 |---|---|---|
 | `enh` | `ui/enhancement_shaman/bis/level60_phase1.bis.json` | `PHASE=1 DUR=170 USE_DUR=170 USE_BOSS_DUR=0`, page `--spec enhancement_shaman` |
+| `priest` | `ui/healing_priest/bis/level60_phase1_priest_holy.bis.json` and `level60_phase1_priest_discipline.bis.json` | `PHASE=1 SPEC=priest_holy`, then `SPEC=priest_discipline`. Both are heal bench specs (`tools/rotopt/phase0_specs.json`): scored by damage carried on the report's bosses, Holy in the tank and raid roles, Discipline in the tank role. The bench sets `DUR=0 USE_DUR=0`. No dungeon list and no near sets yet. Stat weights and page: ask the user |
+| `warrior` | `ui/tank_warrior/bis/level60_phase1_warrior_protection_balanced.bis.json`, `_max_threat` and `_max_survival` | `PHASE=1 SPEC=warrior_protection_<preset>` for each of the three. Tank bench specs: scored by the preset's tank score on the report's bosses. The bench sets `DUR=0 USE_DUR=0`. No dungeon list and no near sets yet. Stat weights and page: ask the user |
 
 Add a row when a new spec session starts.
 
