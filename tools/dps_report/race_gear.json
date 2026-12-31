@@ -1775,22 +1775,22 @@
   "excess": 0.7,
   "bonusStats": {
    "SpellHit": -0.7,
-   "Intellect": 1.448,
-   "SpellPower": 5.591,
-   "SpellCrit": 0.053
+   "Intellect": 1.612,
+   "SpellPower": 5.412,
+   "SpellCrit": 0.052
   },
   "shares": {
-   "SpellPower": 68.7,
-   "Intellect": 20.7,
-   "CritRating": 10.6
+   "SpellPower": 66.5,
+   "Intellect": 23.0,
+   "CritRating": 10.5
   },
-  "dpsPreset": 999.39,
-  "dpsSwap": 1003.98,
-  "gain": 4.6,
+  "dpsPreset": 1021.18,
+  "dpsSwap": 1025.76,
+  "gain": 4.59,
   "se": 0.02,
   "seUnpaired": 0.35,
   "keep": true,
-  "note": "0.7% hit over the cap re-spent as 5.6 spell power, 1.4 Intellect and 0.05% crit"
+  "note": "0.7% hit over the cap re-spent as 5.4 spell power, 1.6 Intellect and 0.05% crit"
  },
  "shaman__elemental-level60.Orc": {
   "build": "shaman__elemental-level60",
@@ -1852,22 +1852,22 @@
   "excess": 0.7,
   "bonusStats": {
    "SpellHit": -0.7,
-   "Intellect": 1.448,
-   "SpellPower": 5.591,
-   "SpellCrit": 0.053
+   "Intellect": 1.612,
+   "SpellPower": 5.412,
+   "SpellCrit": 0.052
   },
   "shares": {
-   "SpellPower": 68.7,
-   "Intellect": 20.7,
-   "CritRating": 10.6
+   "SpellPower": 66.5,
+   "Intellect": 23.0,
+   "CritRating": 10.5
   },
-  "dpsPreset": 982.54,
-  "dpsSwap": 987.0,
-  "gain": 4.47,
+  "dpsPreset": 1004.08,
+  "dpsSwap": 1008.61,
+  "gain": 4.53,
   "se": 0.02,
   "seUnpaired": 0.35,
   "keep": true,
-  "note": "0.7% hit over the cap re-spent as 5.6 spell power, 1.4 Intellect and 0.05% crit"
+  "note": "0.7% hit over the cap re-spent as 5.4 spell power, 1.6 Intellect and 0.05% crit"
  },
  "shaman__elemental-level60-mana-tide.Orc": {
   "build": "shaman__elemental-level60-mana-tide",
