@@ -10,8 +10,8 @@
 //
 //	go run --tags=with_db ./tools/logcheck -from 20:25:00 -to 21:10:00
 //
-// With no -log it archives the game's logs first (tools/combat_log/archive.sh) and reads the
-// newest one in ~/forever-logs. With no -export it takes the newest export taken before the
+// With no -log it stages the game's new logs first (tools/combat_log/archive.sh) and reads the
+// newest one of the archive in ~/wow-combat-logs and the staged ones (logs.go). With no -export it takes the newest export taken before the
 // window ends, from ~/forever-logs/exports and from BayovCore's history in
 // ~/forever-logs/history (one export for each record). Save each pasted /bayov export in
 // exports/ as export-<date>_<time>.json, with the date and time from its when.date.
@@ -27,7 +27,6 @@ import (
 	"log"
 	"maps"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -41,9 +40,11 @@ var repoRoot = "."
 
 func main() {
 	home, _ := os.UserHomeDir()
-	archive := flag.String("archive", filepath.Join(home, "forever-logs"), "the log archive: logs under <flavor>/, exports under exports/")
-	flavor := flag.String("flavor", "", "the game folder in the archive to read, like _classic_beta_ (default: every one)")
-	logPath := flag.String("log", "", "the combat log to read (default: the newest one in the archive)")
+	archive := flag.String("archive", filepath.Join(home, "forever-logs"), "our own archive: exports under exports/, BayovCore's history under history/, the audit's state under audit/")
+	flag.StringVar(&logsDir, "logs", filepath.Join(home, "wow-combat-logs"), "the combat log archive, with <client>/WoWCombatLog-*.txt.xz (empty: read no logs)")
+	flag.StringVar(&stagedDir, "staged", filepath.Join(home, ".cache", "forever-sim", "live-logs"), "the game's logs the archive doesn't hold in full yet, copied by tools/combat_log/archive.sh into <client>/")
+	flavor := flag.String("flavor", "", "the client to read, forever or classic_beta (default: both)")
+	logPath := flag.String("log", "", "the combat log to read, plain or .xz (default: the newest one)")
 	exportPath := flag.String("export", "", "the /bayov export JSON of the character (default: the newest one before the window ends)")
 	fromFlag := flag.String("from", "", "start of the window, HH:MM:SS on the log's first day (a time before the log starts is taken as the next day), or YYYY-MM-DD HH:MM:SS")
 	toFlag := flag.String("to", "", "end of the window, like -from")
@@ -101,12 +102,10 @@ func main() {
 	}
 
 	if *logPath == "" {
-		if err := exec.Command(filepath.Join(repoRoot, "tools/combat_log/archive.sh")).Run(); err != nil {
-			fmt.Fprintln(os.Stderr, "archive.sh:", err)
-		}
-		*logPath = newestLog(flavorLogs(*archive, *flavor))
+		runArchive()
+		*logPath = newestLog(flavorLogs(*flavor))
 		if *logPath == "" {
-			log.Fatalf("no combat logs in %s", *archive)
+			log.Fatalf("no combat logs in %s or %s", logsDir, stagedDir)
 		}
 	}
 	all, err := loadLog(*logPath)
@@ -223,8 +222,8 @@ func newestLog(paths []string) string {
 	newest := ""
 	var newestTime time.Time
 	for _, path := range paths {
-		if info, err := os.Stat(path); err == nil && info.ModTime().After(newestTime) {
-			newest, newestTime = path, info.ModTime()
+		if t := logStarted(path); !t.IsZero() && t.After(newestTime) {
+			newest, newestTime = path, t
 		}
 	}
 	return newest

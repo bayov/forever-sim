@@ -64,7 +64,7 @@ CACHE = os.path.join(wago.ROOT, 'foreverchanges', 'item')
 BY = 'foreverchanges.pro'
 DELAY = 2
 
-SOD_FIRST_ID, FOREVER_FIRST_ID = 200000, 250000
+SOD_FIRST_ID, FOREVER_FIRST_ID = wago.SOD_FIRST_ID, wago.FOREVER_FIRST_ID
 WEAPON, ARMOR = '2', '4'
 # Shirts, bags, tabards and ammo, as hidden.py's reveals leave out.
 NOT_GEAR = (0, 4, 18, 19, 24)

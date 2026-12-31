@@ -13,7 +13,7 @@ Tables fetched (wago.py's `consumables` set): Item, ItemSparse, ItemEffect, Item
 SpellItemEnchantment, SpellCategories, SpellCategory, SpellDuration, SpellAuraOptions.
 Item.csv is only needed for ClassID (consumable = 0).
 
-Wowhead Forever pages (item sources) are cached by src.py / srcid.py in `$AUDIT_WORK/wh/<item id>.html`. They're
+Wowhead Forever pages (item sources) are cached by src.py / srcid.py (run with `uv run`) in wowhead.py's cache, `~/.cache/wow-data/wowhead/pages`. They're
 fetched on demand. Wowhead has returned 403 to the container at times; then say the source couldn't be checked.
 
 Files in this directory (small, committed):

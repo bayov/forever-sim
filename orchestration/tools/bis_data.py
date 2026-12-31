@@ -26,7 +26,7 @@ effect None (unknown) and the fits leave them out.
 import collections, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from b30_data import normalize as _b30_normalize, forever as _b30_forever, INPUTS, SLOT, PRIM
+from b30_data import normalize as _b30_normalize, forever as _b30_forever, INPUTS, SLOT, PRIM, SOD_FIRST_ID, FOREVER_FIRST_ID
 
 SOD_DB = os.environ.get('SOD_DB', '/home/user/wowsims/sod/assets/database/db.json')
 
@@ -297,13 +297,13 @@ def forever30(min_ilvl=5, max_ilvl=30):
     d = json.load(open(os.path.join(INPUTS, 'forever_wowhead_items.json')))['items']
     rows = []
     for it in d:
-        if not min_ilvl <= it.get('level', 0) <= max_ilvl or 200000 <= it['id'] < 250000:
+        if not min_ilvl <= it.get('level', 0) <= max_ilvl or SOD_FIRST_ID <= it['id'] < FOREVER_FIRST_ID:
             continue
         slot = SLOT.get(it.get('slot'))
         if slot is None or it.get('quality') not in (2, 3, 4):
             continue
         v, other = _norm_era(it.get('eq', {}))
-        r = _row('forever-new' if it['id'] >= 250000 else 'classic-id', it['id'], it['name'], it['level'],
+        r = _row('forever-new' if it['id'] >= FOREVER_FIRST_ID else 'classic-id', it['id'], it['name'], it['level'],
                  it.get('quality'), slot, v, other)
         r['effect'] = bool(r['fx'])  # Forever-new ids have no Classic tooltip: no known effect (as in b30_data)
         rows.append(r)

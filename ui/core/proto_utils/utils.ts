@@ -1369,6 +1369,7 @@ export const classToEligibleWeaponTypes: Record<Class, Array<EligibleWeaponType>
 		{ weaponType: WeaponType.WeaponTypeFist },
 		{ weaponType: WeaponType.WeaponTypeMace, canUseTwoHand: true },
 		{ weaponType: WeaponType.WeaponTypeOffHand },
+		{ weaponType: WeaponType.WeaponTypePolearm, canUseTwoHand: true },
 		{ weaponType: WeaponType.WeaponTypeStaff, canUseTwoHand: true },
 	],
 	[Class.ClassHunter]: [
