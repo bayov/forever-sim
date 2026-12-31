@@ -55,11 +55,6 @@ def order(c, min_gain):
     return (0 if c['gain'] >= min_gain else 2, -c['gain'], c['name'])
 
 
-def pct_text(g, base, sign):
-    """A gain as a percent, with no sign when it rounds to 0.0%."""
-    return f'{sign if round(g / base * 100, 1) else ""}{g / base * 100:.1f}%'
-
-
 # ---------------------------------------------------------------- the tab
 class Raids:
     def __init__(self, ctx, tab_cfg):
@@ -128,8 +123,7 @@ class Raids:
         if c['state'] == 'sim':
             sign = '+' if c['gain'] >= 0 else '−'
             g = abs(c['gain'])
-            right = (f'<b class="gain {"bad" if low else "good"}">{sign}{g:.1f}</b>'
-                     f'<span class="sub2">{pct_text(g, self.cur, sign)}</span>')
+            right = f'<b class="gain {"bad" if low else "good"}">{sign}{g:.1f} {self.unit}</b>'
         elif c['state'] == 'worn':
             right = '<span class="sub2">Worn</span>'
         else:

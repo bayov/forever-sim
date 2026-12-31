@@ -50,7 +50,8 @@ Add a row when a new spec session starts.
 3. **Dungeon list.** The same re-rank with `USE_DUR=90` and
    `OUT=<list minus .bis.json>.dungeon.bis.json`.
 4. **Near sets.** Score the sets already in `<list>.sets.json` again on the new sim (the way
-   `tools/rotopt/bis_sets.py` confirms them) and keep those still within 0.5%. No new search.
+   `tools/rotopt/bis_sets.py` confirms them) and keep those still within 0.5%. Drop any that wears other
+   trinkets than the picks (`docs/user_rulings.md`). No new search.
 5. **Stat weights.** The BiS run and the own-gear run, with the wow repo's `/update-stat-weights`
    (`statweights.py --bis level60_phase1`, then the plain run). A cloud session passes
    `--snapshot "<character>"` to both, so they read the character from the game snapshot.

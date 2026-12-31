@@ -31,21 +31,19 @@ class HitFixTest(unittest.TestCase):
 
 
 class GainTest(unittest.TestCase):
-    def test_gain_is_points_over_points_per_percent(self):
+    def test_gain_is_points_over_points_per_dps(self):
         # 52.7 points is 1% of our DPS: 26.35 points more reads +0.5%.
-        self.assertAlmostEqual(mygear.gain_pct(126.35, 100, 0, 8.0, RUN, 52.7), 0.5)
+        self.assertAlmostEqual(mygear.gain_dps(126.35, 100, 0, 8.0, RUN, 52.7), 0.5)
 
     def test_gain_counts_hit_at_our_hit(self):
         # The new item's 1% hit is in its flat score at 75, but at the cap it is worth 15.
-        self.assertAlmostEqual(mygear.gain_pct(175, 100, 1, 8.0, RUN, 50), (175 - 60 - 100) / 50)
+        self.assertAlmostEqual(mygear.gain_dps(175, 100, 1, 8.0, RUN, 50), (175 - 60 - 100) / 50)
 
     def test_texts_match_bayovcore(self):
-        self.assertEqual(mygear.percent_text(0.84), '+0.8%')
-        self.assertEqual(mygear.percent_text(0.03), '<0.1%')
-        self.assertEqual(mygear.delta_text(0.84), '+0.8%')
+        self.assertEqual(mygear.delta_text(6.84), '+6.8 DPS')
         self.assertEqual(mygear.delta_text(0.0), 'Same')
         self.assertEqual(mygear.delta_text(-0.04), 'Same')
-        self.assertEqual(mygear.delta_text(-0.42), '−0.4%')
+        self.assertEqual(mygear.delta_text(-4.42), '−4.4 DPS')
         self.assertEqual(mygear.delta_text(None), '')
 
     def test_total_takes_the_best_of_each_slot(self):
@@ -119,18 +117,18 @@ class RowTest(unittest.TestCase):
         html = bis.mine_right({'have': None, 'gain': {'under': 0.84}, 'sim': {'under': 6.3}}, self.SC, ('under',), 'DPS')
         sim, score = html.split('<span class="byc">')
         self.assertIn('+6.3 DPS', sim)
-        self.assertIn('<b class="gain good">+0.8%</b>', score)
+        self.assertIn('<b class="gain good">+0.8 DPS</b>', score)
 
     def test_rows_past_the_bulk_ranks_are_not_simmed(self):
         html = bis.mine_right({'have': None, 'gain': {'under': -0.4}, 'sim': None}, self.SC, ('under',), 'DPS')
         self.assertIn('Not simmed', html)
-        self.assertIn('<b class="gain bad">−0.4%</b>', html)
+        self.assertIn('<b class="gain bad">−0.4 DPS</b>', html)
 
     def test_gains_in_both_hit_views(self):
         g = {'have': None, 'gain': {'under': 0.66, 'over': 0.54}, 'sim': {'under': 7.7, 'over': 6.3}}
         sim, sc = bis.mine_right(g, self.SC, ('under', 'over'), 'DPS').split('<span class="byc">')
         self.assertIn('<span class="vu"><b class="gain good">+7.7 DPS</b></span><span class="vo"><b class="gain good">+6.3 DPS</b></span>', sim)
-        self.assertIn('<span class="vu"><b class="gain good">+0.7%</b></span><span class="vo"><b class="gain good">+0.5%</b></span>', sc)
+        self.assertIn('<span class="vu"><b class="gain good">+0.7 DPS</b></span><span class="vo"><b class="gain good">+0.5 DPS</b></span>', sc)
 
     def test_one_gain_when_both_views_agree(self):
         g = {'have': None, 'gain': {'under': 0.37, 'over': 0.37}, 'sim': {'under': 3.2, 'over': 3.2}}

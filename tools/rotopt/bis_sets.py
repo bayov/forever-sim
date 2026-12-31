@@ -9,9 +9,10 @@ whichever comes first (user, 2026-12-18). This writes those sets next to the lis
   tools/rotopt/bis_sets.py ui/enhancement_shaman/bis/level60_phase1.bis.json
 
 Every set is a full set: each slot holds the pick or an item of the slot's list (the rings and
-the trinkets as unordered pairs), with the list's enchant on the slot. We leave out what the
-list ranks only for a condition (the "zero" trinkets), and keep the doubtful items, since the
-list may pick one. The sets keep the unique-equip limits the search keeps (no item twice in
+the trinkets as unordered pairs), with the list's enchant on the slot. The trinkets always stay
+the list's picks: they are swapped all the time, so they aren't part of a set (user,
+2026-12-31, docs/user_rulings.md). We leave out what the list ranks only for a condition, and
+keep the doubtful items, since the list may pick one. The sets keep the unique-equip limits the search keeps (no item twice in
 the paired slots, one item of a unique-equip category, two Artisan's Tier pieces).
 
 The sets are scored the way the list scores its picks: its fight (durations, use_dur, talents,
@@ -103,6 +104,8 @@ def load(args):
         ids = []
         for e in entries:
             c.entry[e["id"]] = e
+            if name == "trinket":  # fixed at the picks, see the top of the file
+                continue
             if e.get("zero") or e.get("avail") in ("out", "infeasible", "skipped"):
                 continue
             if name == "mainhand" and c.items[e["id"]].get("handType") != TWO_HAND:
@@ -208,6 +211,11 @@ def changed(c, gear):
         elif gear[g] != c.picks[g]:
             out.append((GEAR_SLOTS[g], gear[g]))
     return out
+
+
+def keeps_trinkets(c, gear):
+    """Whether gear wears the picks' trinkets (in either order)."""
+    return {gear[12], gear[13]} == {c.picks[12], c.picks[13]}
 
 
 def set_counts(c, gear):
@@ -551,6 +559,8 @@ def sim_commit():
 
 def select_and_write(c, args, conf, out_path):
     picks = tuple(c.picks)
+    # A --reuse or --cache folder of an earlier run can hold sets with other trinkets.
+    conf = {s: v for s, v in conf.items() if keeps_trinkets(c, s)}
     top = conf[picks]["dps"]
     T = args.threshold_pct / 100 * top
     noise = max([v["loss_se"] for v in conf.values()] + [0.05])

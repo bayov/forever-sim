@@ -10,7 +10,6 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ids(items, slot) { var v = items[slot]; return v == null ? [] : Array.isArray(v) ? v : [v]; }
-  function pct(p) { return (p >= 0.1 ? p.toFixed(1) : p.toFixed(2)) + '%'; }
   function body(n, me) {
     var d = data(), s = d.sets[n], lines = [], nsw = 0;
     var twoHand = !ids(s.items, 'offhand').length;
@@ -25,8 +24,8 @@
       });
     });
     var vs = n === '0' ? '<span class="gold">Top set</span>'
-      : s.loss < -0.005 ? '<span class="good">+' + (-s.loss).toFixed(1) + ' DPS · ' + pct(-s.pct) + '</span>'
-      : '−' + s.loss.toFixed(1) + ' DPS · ' + pct(s.pct);
+      : s.loss < -0.005 ? '<span class="good">+' + (-s.loss).toFixed(1) + ' DPS</span>'
+      : '−' + s.loss.toFixed(1) + ' DPS';
     var swaps = nsw ? ' · <span class="bsp-swn">' + nsw + (nsw === 1 ? ' swap' : ' swaps') + '</span>' : '';
     return '<div class="bsp-h"><span class="bsp-t">BiS set ' + (+n + 1) + '/' + d.n + '</span>' +
       '<span class="bsp-hit">' + (s.hit != null ? s.hit.toFixed(1) + '% hit' : '') + '</span>' +

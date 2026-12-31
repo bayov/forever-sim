@@ -38,9 +38,9 @@ class BisListTest(unittest.TestCase):
                          '<span class="bb">#5</span><span class="bm">#4</span></span>')
 
     def test_rank_text(self):
-        self.assertEqual(bislist.rank_text(3, 0, True, 1000), 'BiS')
-        self.assertEqual(bislist.rank_text(3, 10, False, 1000), '#3 · 1.0% behind')
-        self.assertEqual(bislist.rank_text(3, -5, False, 1000), '#3 · 0.5% over BiS')
+        self.assertEqual(bislist.rank_text(3, 0, True), 'BiS')
+        self.assertEqual(bislist.rank_text(3, 10, False), '#3 · 10.0 DPS behind')
+        self.assertEqual(bislist.rank_text(3, -5, False), '#3 · 5.0 DPS over BiS')
 
 
 class AhPriceTest(unittest.TestCase):
