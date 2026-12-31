@@ -2,43 +2,36 @@
   "name": "Phase 0",
   "spec": "feral",
   "class": "DRUID",
-  "race": "NightElf",
-  "faction": "Alliance",
+  "race": "SkyborneWindshaper",
+  "faction": "Horde",
   "level": 60,
   "talents": "050022-53200032023012125001-055",
   "durations": [
     180
   ],
   "use_dur": 90,
-  "dps": 1064.6,
-  "made": "2026-12-06",
-  "sim": "0fa2e129146d",
+  "dps": 988.92,
+  "made": "2026-12-31",
+  "sim": "7181637b9e4e",
   "slots": {
     "head": [
       {
         "id": 226792,
         "name": "Feralheart Cap",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1508,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
-      },
-      {
-        "id": 279253,
-        "name": "Outlaw's Collar",
-        "dps": 1060.67,
-        "loss": 3.93,
-        "source": "Leatherworking"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       },
       {
         "id": 15439,
         "suffix": 723,
         "name": "Supreme Crown of the Tiger",
-        "dps": 1058.41,
+        "dps": 982.73,
         "loss": 6.19,
         "source": "No known source"
       },
@@ -46,17 +39,17 @@
         "id": 10261,
         "suffix": 720,
         "name": "Adventurer's Bandana of the Tiger",
-        "dps": 1057.26,
+        "dps": 981.58,
         "loss": 7.34,
-        "note": "Random world drop · other suffixes on AH ~9.9g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~9.9g"
+        "detail": "other suffixes on AH ~9.9g",
+        "note": "Random world drop · other suffixes on AH ~9.9g"
       },
       {
         "id": 15193,
         "suffix": 720,
         "name": "Grand Crown of the Tiger",
-        "dps": 1057.26,
+        "dps": 981.58,
         "loss": 7.34,
         "source": "No known source"
       },
@@ -64,33 +57,33 @@
         "id": 10150,
         "suffix": 720,
         "name": "Mighty Helmet of the Tiger",
-        "dps": 1057.26,
+        "dps": 981.58,
         "loss": 7.34,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10226,
         "suffix": 720,
         "name": "Nightshade Helmet of the Tiger",
-        "dps": 1057.26,
+        "dps": 981.58,
         "loss": 7.34,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 284086,
         "name": "Scarlet Executioner's Guise",
-        "dps": 1056.88,
+        "dps": 981.2,
         "loss": 7.72,
         "source": "World drop"
       },
       {
         "id": 12587,
         "name": "Eye of Rend",
-        "dps": 1056.85,
+        "dps": 981.17,
         "loss": 7.75,
         "source": "Blackrock Spire - Warchief Rend Blackhand"
       },
@@ -98,35 +91,35 @@
         "id": 15430,
         "suffix": 717,
         "name": "Peerless Headband of the Tiger",
-        "dps": 1056.26,
+        "dps": 980.58,
         "loss": 8.34,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 252482,
         "name": "Blue Suede Hat",
-        "dps": 1055.68,
+        "dps": 980,
         "loss": 8.92,
-        "note": "Leatherworking 280 · pattern from Winterfall Den Watcher (Winterspring) 1.6%",
         "source": "Leatherworking 280",
-        "detail": "pattern from Winterfall Den Watcher (Winterspring) 1.6%"
+        "detail": "pattern from Winterfall Den Watcher (Winterspring) 1.6%",
+        "note": "Leatherworking 280 · pattern from Winterfall Den Watcher (Winterspring) 1.6%"
       },
       {
         "id": 252485,
         "name": "Warbear Helm",
-        "dps": 1054.82,
+        "dps": 979.14,
         "loss": 9.78,
-        "note": "Leatherworking 300 · pattern 9.4% Eldreth Seether (Dire Maul) · 20 Warbear Leather, 20 Fel Leather, 10 Pristine Scale (cost unchecked)",
         "source": "Leatherworking 300",
-        "detail": "pattern 9.4% Eldreth Seether (Dire Maul) · 20 Warbear Leather, 20 Fel Leather, 10 Pristine Scale (cost unchecked)"
+        "detail": "pattern 9.4% Eldreth Seether (Dire Maul) · 20 Warbear Leather, 20 Fel Leather, 10 Pristine Scale (cost unchecked)",
+        "note": "Leatherworking 300 · pattern 9.4% Eldreth Seether (Dire Maul) · 20 Warbear Leather, 20 Fel Leather, 10 Pristine Scale (cost unchecked)"
       },
       {
         "id": 15391,
         "suffix": 714,
         "name": "Jadefire Cap of the Tiger",
-        "dps": 1054.71,
+        "dps": 979.03,
         "loss": 9.89,
         "source": "No known source"
       },
@@ -134,17 +127,17 @@
         "id": 15185,
         "suffix": 714,
         "name": "Praetorian Coif of the Tiger",
-        "dps": 1054.71,
+        "dps": 979.03,
         "loss": 9.89,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10187,
         "suffix": 714,
         "name": "Swashbuckler's Eyepatch of the Tiger",
-        "dps": 1054.71,
+        "dps": 979.03,
         "loss": 9.89,
         "source": "No known source"
       },
@@ -152,250 +145,250 @@
         "id": 10111,
         "suffix": 714,
         "name": "Wanderer's Hat of the Tiger",
-        "dps": 1054.71,
+        "dps": 979.03,
         "loss": 9.89,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10073,
         "suffix": 711,
         "name": "Righteous Helmet of the Tiger",
-        "dps": 1053.44,
+        "dps": 977.76,
         "loss": 11.16,
         "source": "No known source"
       },
       {
         "id": 226801,
         "name": "Feralheart Faceguard",
-        "dps": 1052.78,
+        "dps": 977.1,
         "loss": 11.82,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       },
       {
         "id": 11925,
         "name": "Ghostshroud",
-        "dps": 1052.39,
+        "dps": 976.71,
         "loss": 12.21,
         "source": "Blackrock Depths - Chest of The Seven"
       },
       {
         "id": 11735,
         "name": "Ragefury Eyepatch",
-        "dps": 1051.82,
+        "dps": 976.14,
         "loss": 12.78,
         "source": "Blackrock Depths - Guzzler"
       },
       {
         "id": 13404,
         "name": "Mask of the Unforgiven",
-        "dps": 1051.72,
+        "dps": 976.04,
         "loss": 12.88,
         "source": "Stratholme - The Unforgiven"
       },
       {
         "id": 16707,
         "name": "Shadowcraft Cap",
-        "dps": 1050.64,
+        "dps": 974.96,
         "loss": 13.96,
-        "note": "Drop: Darkmaster Gandling, Scholomance · Shadowcraft set",
         "source": "Scholomance - Darkmaster Gandling",
-        "detail": "Shadowcraft set"
+        "detail": "Shadowcraft set",
+        "note": "Drop: Darkmaster Gandling, Scholomance · Shadowcraft set"
       },
       {
         "id": 287019,
         "name": "Defias Enforcer's Mask",
-        "dps": 1045.16,
+        "dps": 969.48,
         "loss": 19.44,
-        "note": "Trash, likely Alcaz Prison like its set (zone 16620, no NPC known)",
-        "source": "Trash, likely Alcaz Prison like its set"
+        "source": "Trash, likely Alcaz Prison like its set",
+        "note": "Trash, likely Alcaz Prison like its set (zone 16620, no NPC known)"
       },
       {
         "id": 18698,
         "name": "Tattered Leather Hood",
-        "dps": 1044.86,
+        "dps": 969.18,
         "loss": 19.74,
         "source": "Scholomance - Trash"
       },
       {
         "id": 226773,
         "name": "Feralheart Cowl",
-        "dps": 1042.61,
+        "dps": 966.93,
         "loss": 21.99,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       }
     ],
     "neck": [
       {
         "id": 19491,
         "name": "Amulet of the Darkmoon",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1249059,
-        "note": "Quest: 1200 Tickets - Amulet of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11",
         "source": "Quest: 1200 Tickets - Amulet of the Darkmoon",
-        "detail": "Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
+        "detail": "Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11",
+        "note": "Quest: 1200 Tickets - Amulet of the Darkmoon · Faire weeks Nov 9-16, Dec 7-14 (Mulgore), Jan 4-11"
       },
       {
         "id": 15411,
         "name": "Mark of Fordring",
-        "dps": 1058.74,
+        "dps": 983.06,
         "loss": 5.86,
-        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands",
         "source": "Quest: In Dreams, Plaguelands",
-        "detail": "Tirion Fordring chain"
+        "detail": "Tirion Fordring chain",
+        "note": "Quest: In Dreams (Tirion Fordring chain), Plaguelands"
       },
       {
         "id": 12048,
         "suffix": 697,
         "name": "Prismatic Pendant of the Tiger",
-        "dps": 1058.32,
+        "dps": 982.64,
         "loss": 6.28,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12036,
         "suffix": 696,
         "name": "Granite Necklace of the Tiger",
-        "dps": 1057.75,
+        "dps": 982.07,
         "loss": 6.85,
-        "note": "Random world drop · other suffixes on AH ~5.8g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~5.8g"
+        "detail": "other suffixes on AH ~5.8g",
+        "note": "Random world drop · other suffixes on AH ~5.8g"
       },
       {
         "id": 12027,
         "suffix": 696,
         "name": "Vermilion Necklace of the Tiger",
-        "dps": 1057.75,
+        "dps": 982.07,
         "loss": 6.85,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12046,
         "suffix": 694,
         "name": "Jungle Necklace of the Tiger",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 22340,
         "name": "Pendant of Celerity",
-        "dps": 1056.01,
+        "dps": 980.33,
         "loss": 8.59,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Lord Valthalak",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 12034,
         "suffix": 693,
         "name": "Marble Necklace of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12035,
         "suffix": 693,
         "name": "Obsidian Pendant of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "On AH ~3.5g",
         "source": "Auction House",
-        "caveat": "~3.5g"
+        "caveat": "~3.5g",
+        "note": "On AH ~3.5g"
       },
       {
         "id": 12026,
         "suffix": 693,
         "name": "Quicksilver Pendant of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12025,
         "suffix": 693,
         "name": "Selenium Chain of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12045,
         "suffix": 693,
         "name": "Swamp Pendant of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 22150,
         "name": "Beads of Ogre Might",
-        "dps": 1055.43,
+        "dps": 979.75,
         "loss": 9.17,
-        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain",
         "source": "Quest: Falrin's Vendetta",
-        "detail": "Dire Maul · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
+        "detail": "Dire Maul · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain",
+        "note": "Quest: Falrin's Vendetta (Dire Maul) · 25 Ogre Warbeads from Dire Maul or Blackrock Spire ogres · step of Mokvar's Five Thunders chain"
       },
       {
         "id": 11946,
         "suffix": 691,
         "name": "Fire Opal Necklace of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
-        "note": "Drop: Relic Coffer, Blackrock Depths",
-        "source": "Blackrock Depths - Relic Coffer"
+        "source": "Blackrock Depths - Relic Coffer",
+        "note": "Drop: Relic Coffer, Blackrock Depths"
       },
       {
         "id": 277202,
         "name": "Artifact Seeker's Pendant",
-        "dps": 1055.32,
+        "dps": 979.64,
         "loss": 9.28,
-        "avail": "doubtful",
-        "note": "Quest: Greater Friend of the Library · giver and place unknown",
         "source": "Quest: Greater Friend of the Library",
-        "detail": "giver and place unknown"
+        "detail": "giver and place unknown",
+        "avail": "doubtful",
+        "note": "Quest: Greater Friend of the Library · giver and place unknown"
       },
       {
         "id": 18381,
         "name": "Evil Eye Pendant",
-        "dps": 1054.81,
+        "dps": 979.13,
         "loss": 9.79,
-        "note": "Drop: Immol'thar, Dire Maul",
-        "source": "Dire Maul - Immol'thar"
+        "source": "Dire Maul - Immol'thar",
+        "note": "Drop: Immol'thar, Dire Maul"
       },
       {
         "id": 19538,
         "name": "Sentinel's Medallion",
-        "dps": 1054.81,
+        "dps": 979.13,
         "loss": 9.79,
-        "note": "Silverwing Sentinels Honored, Alliance only",
         "source": "Vendor: Illiyana Moonblaze",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Silverwing Sentinels Honored, Alliance only"
       },
       {
         "id": 12044,
         "suffix": 690,
         "name": "Arctic Pendant of the Tiger",
-        "dps": 1054.78,
+        "dps": 979.1,
         "loss": 9.82,
         "source": "No known source"
       },
@@ -403,194 +396,194 @@
         "id": 12024,
         "suffix": 690,
         "name": "Vanadium Talisman of the Tiger",
-        "dps": 1054.78,
+        "dps": 979.1,
         "loss": 9.82,
         "source": "No known source"
       },
       {
         "id": 276740,
         "name": "Sentimental Locket",
-        "dps": 1053.78,
+        "dps": 978.1,
         "loss": 10.82,
         "source": "Alcaz Prison - Katerina the Cleaner"
       },
       {
         "id": 11933,
         "name": "Imperial Jewel",
-        "dps": 1052.14,
+        "dps": 976.46,
         "loss": 12.46,
-        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan",
+        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths"
       },
       {
         "id": 19539,
         "name": "Sentinel's Medallion",
-        "dps": 1051.97,
+        "dps": 976.29,
         "loss": 12.63,
         "source": "Vendor: Illiyana Moonblaze"
       },
       {
         "id": 20649,
         "name": "Sunprism Pendant",
-        "dps": 1051.97,
+        "dps": 976.29,
         "loss": 12.63,
         "source": "Quest: Vyral the Vile"
       },
       {
         "id": 13002,
         "name": "Lady Alizabeth's Pendant",
-        "dps": 1043.62,
+        "dps": 967.94,
         "loss": 20.98,
         "source": "No known source"
       },
       {
         "id": 1315,
         "name": "Lei of Lilies",
-        "dps": 1043.62,
+        "dps": 967.94,
         "loss": 20.98,
+        "source": "No known source",
         "avail": "doubtful",
-        "note": "No known source",
-        "source": "No known source"
+        "note": "No known source"
       }
     ],
     "shoulder": [
       {
         "id": 271955,
         "name": "Theramore Pauldrons",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "note": "Alliance only (Theramore rep, like the other Theramore shoulders)",
         "source": "The Barrens",
         "caveat": "Alliance only",
-        "detail": "Alliance only (Theramore rep, like the other Theramore shoulders)"
+        "detail": "Alliance only (Theramore rep, like the other Theramore shoulders)",
+        "note": "Alliance only (Theramore rep, like the other Theramore shoulders)"
       },
       {
         "id": 20059,
         "name": "Highlander's Leather Shoulders",
-        "dps": 1057.82,
+        "dps": 982.14,
         "loss": 6.78,
+        "source": "The League of Arathor, Exalted",
+        "caveat": "Alliance only · AB unconfirmed",
         "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
-        "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "note": "The League of Arathor, Exalted · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 22241,
         "name": "Dark Warder's Pauldrons",
-        "dps": 1055.9,
+        "dps": 980.22,
         "loss": 8.7,
-        "note": "Warder Stilgiss (Blackrock Depths)",
-        "source": "Blackrock Depths - Warder Stilgiss"
+        "source": "Blackrock Depths - Warder Stilgiss",
+        "note": "Warder Stilgiss (Blackrock Depths)"
       },
       {
         "id": 10263,
         "suffix": 708,
         "name": "Adventurer's Shoulders of the Tiger",
-        "dps": 1055.6,
+        "dps": 979.92,
         "loss": 9,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15441,
         "suffix": 708,
         "name": "Supreme Shoulders of the Tiger",
-        "dps": 1055.6,
+        "dps": 979.92,
         "loss": 9,
         "unsourced": true,
-        "note": "Random world drop · BoE · Forever item with no source on wowhead yet",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 226790,
         "name": "Feralheart Epaulets",
-        "dps": 1054.58,
+        "dps": 978.9,
         "loss": 10.02,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 15693,
         "suffix": 705,
         "name": "Grand Shoulders of the Tiger",
-        "dps": 1054.44,
+        "dps": 978.76,
         "loss": 10.16,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10153,
         "suffix": 705,
         "name": "Mighty Spaulders of the Tiger",
-        "dps": 1054.44,
+        "dps": 978.76,
         "loss": 10.16,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10228,
         "suffix": 705,
         "name": "Nightshade Spaulders of the Tiger",
-        "dps": 1054.44,
+        "dps": 978.76,
         "loss": 10.16,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15432,
         "suffix": 705,
         "name": "Peerless Shoulders of the Tiger",
-        "dps": 1054.44,
+        "dps": 978.76,
         "loss": 10.16,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 16708,
         "name": "Shadowcraft Spaulders",
-        "dps": 1054.37,
+        "dps": 978.69,
         "loss": 10.23,
-        "note": "Cannon Master Willey (Stratholme) · Shadowcraft set",
         "source": "Stratholme - Cannon Master Willey",
-        "detail": "Shadowcraft set"
+        "detail": "Shadowcraft set",
+        "note": "Cannon Master Willey (Stratholme) · Shadowcraft set"
       },
       {
         "id": 20060,
         "name": "Highlander's Lizardhide Shoulders",
-        "dps": 1054.2,
+        "dps": 978.52,
         "loss": 10.4,
+        "source": "The League of Arathor, Exalted",
+        "caveat": "Alliance only · AB unconfirmed",
         "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
-        "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "note": "The League of Arathor, Exalted · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 14503,
         "name": "Death's Clutch",
-        "dps": 1053.76,
+        "dps": 978.08,
         "loss": 10.84,
         "source": "Scholomance - Ras Frostwhisper"
       },
       {
         "id": 13358,
         "name": "Wyrmtongue Shoulders",
-        "dps": 1053.64,
+        "dps": 977.96,
         "loss": 10.96,
-        "note": "Balnazzar (Stratholme)",
-        "source": "Stratholme - Balnazzar"
+        "source": "Stratholme - Balnazzar",
+        "note": "Balnazzar (Stratholme)"
       },
       {
         "id": 11874,
         "name": "Clouddrift Mantle",
-        "dps": 1053.28,
+        "dps": 977.6,
         "loss": 11.32,
         "source": "Quest: Ancient Spirit"
       },
@@ -598,245 +591,245 @@
         "id": 10189,
         "suffix": 702,
         "name": "Swashbuckler's Shoulderpads of the Tiger",
-        "dps": 1053.28,
+        "dps": 977.6,
         "loss": 11.32,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10113,
         "suffix": 702,
         "name": "Wanderer's Shoulders of the Tiger",
-        "dps": 1053.28,
+        "dps": 977.6,
         "loss": 11.32,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 13116,
         "name": "Spaulders of the Unseen",
-        "dps": 1053.21,
+        "dps": 977.53,
         "loss": 11.39,
-        "note": "Rare world drop · Ranger (Eastern Plaguelands) · Sack of Spoils",
         "source": "Rare world drop",
-        "detail": "Ranger (Eastern Plaguelands) · Sack of Spoils"
+        "detail": "Ranger (Eastern Plaguelands) · Sack of Spoils",
+        "note": "Rare world drop · Ranger (Eastern Plaguelands) · Sack of Spoils"
       },
       {
         "id": 19058,
         "name": "Golden Mantle of the Dawn",
-        "dps": 1052.6,
+        "dps": 976.92,
         "loss": 12,
-        "note": "Leatherworking 295 · pattern ~44g from Argent Dawn quartermasters, Revered",
         "source": "Leatherworking 295",
-        "detail": "pattern ~44g from Argent Dawn quartermasters, Revered"
+        "detail": "pattern ~44g from Argent Dawn quartermasters, Revered",
+        "note": "Leatherworking 295 · pattern ~44g from Argent Dawn quartermasters, Revered"
       },
       {
         "id": 284105,
         "name": "Wildhammer Soldier's Spaulders",
-        "dps": 1052.6,
+        "dps": 976.92,
         "loss": 12,
         "source": "World drop"
       },
       {
         "id": 12927,
         "name": "Truestrike Shoulders",
-        "dps": 1051.17,
+        "dps": 975.49,
         "loss": 13.43,
-        "note": "Pyroguard Emberseer · Blackrock Spire",
-        "source": "Blackrock Spire - Pyroguard Emberseer"
+        "source": "Blackrock Spire - Pyroguard Emberseer",
+        "note": "Pyroguard Emberseer · Blackrock Spire"
       },
       {
         "id": 226798,
         "name": "Feralheart Pauldrons",
-        "dps": 1050.13,
+        "dps": 974.45,
         "loss": 14.47,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 276741,
         "name": "Defias Enforcer's Shoulderpads",
-        "dps": 1047.9,
+        "dps": 972.22,
         "loss": 16.7,
-        "note": "The Questioner (Alcaz Prison)",
         "source": "The Questioner",
-        "detail": "Alcaz Prison"
+        "detail": "Alcaz Prison",
+        "note": "The Questioner (Alcaz Prison)"
       },
       {
         "id": 15058,
         "name": "Stormshroud Shoulders",
-        "dps": 1044.33,
+        "dps": 968.65,
         "loss": 20.27,
-        "note": "Leatherworking · pattern source not in data · Stormshroud set, no raid materials",
         "source": "Leatherworking",
         "caveat": "recipe source unknown",
-        "detail": "Stormshroud set, no raid materials"
+        "detail": "Stormshroud set, no raid materials",
+        "note": "Leatherworking · pattern source not in data · Stormshroud set, no raid materials"
       },
       {
         "id": 226778,
         "name": "Feralheart Spaulders",
-        "dps": 1043,
+        "dps": 967.32,
         "loss": 21.6,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       }
     ],
     "back": [
       {
         "id": 13340,
         "name": "Cape of the Black Baron",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1219587,
-        "note": "Drop: Baron Rivendare, Stratholme",
-        "source": "Stratholme - Baron Rivendare"
+        "source": "Stratholme - Baron Rivendare",
+        "note": "Drop: Baron Rivendare, Stratholme"
       },
       {
         "id": 11626,
         "name": "Blackveil Cape",
-        "dps": 1062.54,
+        "dps": 986.86,
         "loss": 2.06,
-        "note": "Drop: High Interrogator Gerstahn, Blackrock Depths",
-        "source": "Blackrock Depths - High Interrogator Gerstahn"
+        "source": "Blackrock Depths - High Interrogator Gerstahn",
+        "note": "Drop: High Interrogator Gerstahn, Blackrock Depths"
       },
       {
         "id": 10258,
         "suffix": 696,
         "name": "Adventurer's Cape of the Tiger",
-        "dps": 1062.35,
+        "dps": 986.67,
         "loss": 2.25,
-        "note": "Random world drop · other suffixes on AH ~2.6g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~2.6g"
+        "detail": "other suffixes on AH ~2.6g",
+        "note": "Random world drop · other suffixes on AH ~2.6g"
       },
       {
         "id": 10249,
         "suffix": 696,
         "name": "Master's Cloak of the Tiger",
-        "dps": 1062.35,
+        "dps": 986.67,
         "loss": 2.25,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10267,
         "suffix": 696,
         "name": "Masterwork Cape of the Tiger",
-        "dps": 1062.35,
+        "dps": 986.67,
         "loss": 2.25,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15437,
         "suffix": 696,
         "name": "Supreme Cape of the Tiger",
-        "dps": 1062.35,
+        "dps": 986.67,
         "loss": 2.25,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 272414,
         "name": "Howler's Furs",
-        "dps": 1061.34,
+        "dps": 985.66,
         "loss": 3.26,
-        "note": "Pix Xizzix · 75 Reals",
         "source": "Pix Xizzix",
-        "caveat": "75 Reals"
+        "caveat": "75 Reals",
+        "note": "Pix Xizzix · 75 Reals"
       },
       {
         "id": 20073,
         "name": "Cloak of the Honor Guard",
-        "dps": 1060.76,
+        "dps": 985.08,
         "loss": 3.84,
+        "source": "The League of Arathor, Exalted",
+        "caveat": "Alliance only · AB unconfirmed",
         "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
-        "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "note": "The League of Arathor, Exalted · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 18511,
         "name": "Shifting Cloak",
-        "dps": 1060.39,
+        "dps": 984.71,
         "loss": 4.21,
-        "note": "Leatherworking 300, pattern from Knot Thimblejack's Cache, Dire Maul",
         "source": "Leatherworking 300",
-        "detail": "pattern from Knot Thimblejack's Cache, Dire Maul"
+        "detail": "pattern from Knot Thimblejack's Cache, Dire Maul",
+        "note": "Leatherworking 300, pattern from Knot Thimblejack's Cache, Dire Maul"
       },
       {
         "id": 14313,
         "suffix": 693,
         "name": "Celestial Cape of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10098,
         "suffix": 693,
         "name": "Councillor's Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10212,
         "suffix": 693,
         "name": "Elegant Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10231,
         "suffix": 693,
         "name": "Engraved Cape of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 14331,
         "suffix": 693,
         "name": "Eternal Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15190,
         "suffix": 693,
         "name": "Grand Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10138,
         "suffix": 693,
         "name": "High Councillor's Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15661,
         "suffix": 693,
         "name": "Impenetrable Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
         "source": "No known source"
       },
@@ -844,122 +837,121 @@
         "id": 15671,
         "suffix": 693,
         "name": "Magnificent Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10159,
         "suffix": 693,
         "name": "Mercurial Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10148,
         "suffix": 693,
         "name": "Mighty Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10224,
         "suffix": 693,
         "name": "Nightshade Cloak of the Tiger",
-        "dps": 1059.71,
+        "dps": 984.03,
         "loss": 4.89,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 22269,
         "name": "Shadow Prowler's Cloak",
-        "dps": 1059.7,
+        "dps": 984.02,
         "loss": 4.9,
-        "note": "Drop: General Drakkisath, Upper Blackrock Spire",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
       },
       {
         "id": 13122,
         "name": "Dark Phantom Cape",
-        "dps": 1059.21,
+        "dps": 983.53,
         "loss": 5.39,
-        "note": "Random world drop (BoE)",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop (BoE)"
       },
       {
         "id": 22337,
         "name": "Shroud of Domination",
-        "dps": 1059.08,
+        "dps": 983.4,
         "loss": 5.52,
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Lord Valthalak",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 284100,
         "name": "Horseman's Unyielding Shroud",
-        "dps": 1055.4,
+        "dps": 979.72,
         "loss": 9.2,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet",
-        "source": "No known source"
+        "source": "World drop"
       }
     ],
     "chest": [
       {
         "id": 252484,
         "name": "Timbermaw Tunic",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1891,
-        "note": "On AH ~251g · or Leatherworking 300 · pattern on AH ~256g",
         "source": "Auction House",
         "caveat": "~251g · pattern ~256g",
-        "detail": "or Leatherworking 300"
+        "detail": "or Leatherworking 300",
+        "note": "On AH ~251g · or Leatherworking 300 · pattern on AH ~256g"
       },
       {
         "id": 252483,
         "name": "Dawn Armor",
-        "dps": 1061.86,
+        "dps": 986.18,
         "loss": 2.74,
-        "note": "On AH ~350g · or Leatherworking craft",
         "source": "Auction House",
         "caveat": "~350g",
-        "detail": "or Leatherworking craft"
+        "detail": "or Leatherworking craft",
+        "note": "On AH ~350g · or Leatherworking craft"
       },
       {
         "id": 226795,
         "name": "Feralheart Tunic",
-        "dps": 1051.77,
+        "dps": 976.09,
         "loss": 12.83,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       },
       {
         "id": 10264,
         "suffix": 723,
         "name": "Adventurer's Tunic of the Tiger",
-        "dps": 1047.7,
+        "dps": 972.02,
         "loss": 16.9,
-        "note": "Random world drop · other suffixes on AH ~10g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~10g"
+        "detail": "other suffixes on AH ~10g",
+        "note": "Random world drop · other suffixes on AH ~10g"
       },
       {
         "id": 10151,
         "suffix": 723,
         "name": "Mighty Tunic of the Tiger",
-        "dps": 1047.7,
+        "dps": 972.02,
         "loss": 16.9,
         "source": "No known source"
       },
@@ -967,7 +959,7 @@
         "id": 10220,
         "suffix": 723,
         "name": "Nightshade Tunic of the Tiger",
-        "dps": 1047.7,
+        "dps": 972.02,
         "loss": 16.9,
         "source": "No known source"
       },
@@ -975,63 +967,62 @@
         "id": 15442,
         "suffix": 723,
         "name": "Supreme Breastplate of the Tiger",
-        "dps": 1047.7,
+        "dps": 972.02,
         "loss": 16.9,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet",
         "source": "No known source"
       },
       {
         "id": 287020,
         "name": "Defias Enforcer's Chest",
-        "dps": 1046.21,
+        "dps": 970.53,
         "loss": 18.39,
-        "note": "On AH ~43g",
         "source": "Auction House",
-        "caveat": "~43g"
+        "caveat": "~43g",
+        "note": "On AH ~43g"
       },
       {
         "id": 15195,
         "suffix": 720,
         "name": "Grand Breastplate of the Tiger",
-        "dps": 1046.14,
+        "dps": 970.46,
         "loss": 18.46,
-        "note": "Random world drop · BoE · also Dire Maul",
         "source": "World drop",
-        "detail": "BoE · also Dire Maul"
+        "detail": "BoE · also Dire Maul",
+        "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 15433,
         "suffix": 720,
         "name": "Peerless Armor of the Tiger",
-        "dps": 1046.14,
+        "dps": 970.46,
         "loss": 18.46,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 12757,
         "name": "Breastplate of Bloodthirst",
-        "dps": 1045.57,
+        "dps": 969.89,
         "loss": 19.03,
+        "source": "Quest: Breastplate of Bloodthirst",
         "avail": "doubtful",
-        "note": "Quest: Breastplate of Bloodthirst",
-        "source": "Quest: Breastplate of Bloodthirst"
+        "note": "Quest: Breastplate of Bloodthirst"
       },
       {
         "id": 16721,
         "name": "Shadowcraft Tunic",
-        "dps": 1045.25,
+        "dps": 969.57,
         "loss": 19.35,
-        "note": "General Drakkisath (Blackrock Spire) · Shadowcraft set",
         "source": "Blackrock Spire - General Drakkisath",
-        "detail": "Shadowcraft set"
+        "detail": "Shadowcraft set",
+        "note": "General Drakkisath (Blackrock Spire) · Shadowcraft set"
       },
       {
         "id": 13944,
         "name": "Tombstone Breastplate",
-        "dps": 1045.02,
+        "dps": 969.34,
         "loss": 19.58,
         "source": "Scholomance - Darkmaster Gandling"
       },
@@ -1039,37 +1030,37 @@
         "id": 15179,
         "suffix": 717,
         "name": "Praetorian Padded Armor of the Tiger",
-        "dps": 1044.88,
+        "dps": 969.2,
         "loss": 19.72,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10182,
         "suffix": 717,
         "name": "Swashbuckler's Breastplate of the Tiger",
-        "dps": 1044.88,
+        "dps": 969.2,
         "loss": 19.72,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10105,
         "suffix": 717,
         "name": "Wanderer's Armor of the Tiger",
-        "dps": 1044.88,
+        "dps": 969.2,
         "loss": 19.72,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15390,
         "suffix": 714,
         "name": "Jadefire Chestguard of the Tiger",
-        "dps": 1043.63,
+        "dps": 967.95,
         "loss": 20.97,
         "source": "No known source"
       },
@@ -1077,122 +1068,122 @@
         "id": 10070,
         "suffix": 714,
         "name": "Righteous Armor of the Tiger",
-        "dps": 1043.63,
+        "dps": 967.95,
         "loss": 20.97,
         "source": "No known source"
       },
       {
         "id": 226804,
         "name": "Feralheart Armor",
-        "dps": 1041.47,
+        "dps": 965.79,
         "loss": 23.13,
-        "note": "Forever's Dungeon Set 2 copy (set 1667), the bear chest the hand check missed; revealed in game · end of the Valthalak chain · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "end of the Valthalak chain · or the vendor after"
+        "detail": "end of the Valthalak chain · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667), the bear chest the hand check missed; revealed in game · end of the Valthalak chain · or the vendor after"
       },
       {
         "id": 275708,
         "name": "Ghansurok Hide Tunic",
-        "dps": 1040.3,
+        "dps": 964.62,
         "loss": 24.3,
+        "source": "Quest: Bait the Beast",
         "avail": "doubtful",
-        "note": "Quest: Bait the Beast",
-        "source": "Quest: Bait the Beast"
+        "note": "Quest: Bait the Beast"
       },
       {
         "id": 12793,
         "name": "Mixologist's Tunic",
-        "dps": 1040.1,
+        "dps": 964.42,
         "loss": 24.5,
         "source": "Blackrock Depths - Guzzler"
       },
       {
         "id": 15056,
         "name": "Stormshroud Armor",
-        "dps": 1037.17,
+        "dps": 961.49,
         "loss": 27.43,
-        "note": "Leatherworking 260, Elemental · pattern from Arkkoran Oracle (Azshara, 10%) or AH · Stormshroud set",
         "source": "Leatherworking 260",
-        "detail": "Elemental · pattern from Arkkoran Oracle (Azshara, 10%) or AH · Stormshroud set"
+        "detail": "Elemental · pattern from Arkkoran Oracle (Azshara, 10%) or AH · Stormshroud set",
+        "note": "Leatherworking 260, Elemental · pattern from Arkkoran Oracle (Azshara, 10%) or AH · Stormshroud set"
       },
       {
         "id": 226776,
         "name": "Feralheart Vest",
-        "dps": 1024.91,
+        "dps": 949.23,
         "loss": 39.69,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       },
       {
         "id": 16688,
         "name": "Magister's Robes",
-        "dps": 1022.75,
+        "dps": 947.07,
         "loss": 41.85,
-        "note": "General Drakkisath (Upper Blackrock Spire)",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "General Drakkisath (Upper Blackrock Spire)"
       },
       {
         "id": 226783,
         "name": "Feralheart Embrace",
-        "dps": 1022.54,
+        "dps": 946.86,
         "loss": 42.06,
-        "avail": "doubtful",
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after",
+        "avail": "doubtful",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · end of the Valthalak chain, step gold unknown · or the vendor after"
       }
     ],
     "wrist": [
       {
         "id": 19587,
         "name": "Forest Stalker's Bracers",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1248599,
-        "note": "Warsong Gulch Exalted",
-        "source": "Warsong Gulch Exalted"
+        "source": "Warsong Gulch Exalted",
+        "note": "Warsong Gulch Exalted"
       },
       {
         "id": 19589,
         "name": "Forest Stalker's Bracers",
-        "dps": 1061.8,
+        "dps": 986.12,
         "loss": 2.8,
-        "note": "Warsong Gulch Exalted",
-        "source": "Warsong Gulch Exalted"
+        "source": "Warsong Gulch Exalted",
+        "note": "Warsong Gulch Exalted"
       },
       {
         "id": 13120,
         "name": "Deepfury Bracers",
-        "dps": 1057.01,
+        "dps": 981.33,
         "loss": 7.59,
-        "note": "Rare world drop · BoE · Emerald Encrusted Chest",
         "source": "Rare world drop",
-        "detail": "BoE · Emerald Encrusted Chest"
+        "detail": "BoE · Emerald Encrusted Chest",
+        "note": "Rare world drop · BoE · Emerald Encrusted Chest"
       },
       {
         "id": 10256,
         "suffix": 696,
         "name": "Adventurer's Bracers of the Tiger",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
         "source": "No known source"
       },
       {
         "id": 18375,
         "name": "Bracers of the Eclipse",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
-        "note": "Prince Tortheldrin (Dire Maul)",
-        "source": "Dire Maul - Prince Tortheldrin"
+        "source": "Dire Maul - Prince Tortheldrin",
+        "note": "Prince Tortheldrin (Dire Maul)"
       },
       {
         "id": 10147,
         "suffix": 696,
         "name": "Mighty Armsplints of the Tiger",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
         "source": "No known source"
       },
@@ -1200,41 +1191,41 @@
         "id": 15436,
         "suffix": 696,
         "name": "Supreme Bracers of the Tiger",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
         "source": "No known source"
       },
       {
         "id": 270124,
         "name": "Warpwood Bracers",
-        "dps": 1056.78,
+        "dps": 981.1,
         "loss": 7.82,
-        "note": "Quest: Lethtendris's Web (Dire Maul)",
         "source": "Quest: Lethtendris's Web",
-        "detail": "Dire Maul"
+        "detail": "Dire Maul",
+        "note": "Quest: Lethtendris's Web (Dire Maul)"
       },
       {
         "id": 22204,
         "name": "Wristguards of Renown",
-        "dps": 1056.23,
+        "dps": 980.55,
         "loss": 8.37,
-        "note": "Emperor Dagran Thaurissan (Blackrock Depths)",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan",
+        "note": "Emperor Dagran Thaurissan (Blackrock Depths)"
       },
       {
         "id": 226788,
         "name": "Feralheart Bands",
-        "dps": 1055.43,
+        "dps": 979.75,
         "loss": 9.17,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
       },
       {
         "id": 11764,
         "suffix": 693,
         "name": "Cinderhide Armsplints of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
         "source": "Blackrock Depths - Lord Incendius"
       },
@@ -1242,54 +1233,54 @@
         "id": 15188,
         "suffix": 693,
         "name": "Grand Armguards of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10223,
         "suffix": 693,
         "name": "Nightshade Armguards of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15425,
         "suffix": 693,
         "name": "Peerless Bracers of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10107,
         "suffix": 693,
         "name": "Wanderer's Bracers of the Tiger",
-        "dps": 1055.39,
+        "dps": 979.71,
         "loss": 9.21,
         "source": "No known source"
       },
       {
         "id": 16710,
         "name": "Shadowcraft Bracers",
-        "dps": 1054.26,
+        "dps": 978.58,
         "loss": 10.34,
-        "note": "Instructor Malicia · Scholomance · or trash in Scholomance and Stratholme",
         "source": "Scholomance - Instructor Malicia",
-        "detail": "or trash in Scholomance and Stratholme"
+        "detail": "or trash in Scholomance and Stratholme",
+        "note": "Instructor Malicia · Scholomance · or trash in Scholomance and Stratholme"
       },
       {
         "id": 15387,
         "suffix": 690,
         "name": "Jadefire Bracelets of the Tiger",
-        "dps": 1054.23,
+        "dps": 978.55,
         "loss": 10.37,
         "source": "No known source"
       },
@@ -1297,7 +1288,7 @@
         "id": 15182,
         "suffix": 690,
         "name": "Praetorian Wristbands of the Tiger",
-        "dps": 1054.23,
+        "dps": 978.55,
         "loss": 10.37,
         "source": "No known source"
       },
@@ -1305,56 +1296,56 @@
         "id": 10184,
         "suffix": 690,
         "name": "Swashbuckler's Bracers of the Tiger",
-        "dps": 1054.23,
+        "dps": 978.55,
         "loss": 10.37,
         "source": "No known source"
       },
       {
         "id": 226796,
         "name": "Feralheart Wristguards",
-        "dps": 1052.06,
+        "dps": 976.38,
         "loss": 12.54,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
       },
       {
         "id": 12966,
         "name": "Blackmist Armguards",
-        "dps": 1051.58,
+        "dps": 975.9,
         "loss": 13.02,
-        "note": "The Beast · Blackrock Spire",
-        "source": "Blackrock Spire - The Beast"
+        "source": "Blackrock Spire - The Beast",
+        "note": "The Beast · Blackrock Spire"
       },
       {
         "id": 16714,
         "name": "Wildheart Bracers",
-        "dps": 1047,
+        "dps": 971.32,
         "loss": 17.6,
         "source": "Scholomance - Trash +1 more"
       },
       {
         "id": 226775,
         "name": "Feralheart Wraps",
-        "dps": 1044.02,
+        "dps": 968.34,
         "loss": 20.58,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
       },
       {
         "id": 226782,
         "name": "Feralheart Bindings",
-        "dps": 1043.81,
+        "dps": 968.13,
         "loss": 20.79,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · bracer quest · or the vendor after"
       },
       {
         "id": 16697,
         "name": "Devout Bracers",
-        "dps": 1043.69,
+        "dps": 968.01,
         "loss": 20.91,
         "source": "Stratholme - Trash"
       }
@@ -1363,131 +1354,131 @@
       {
         "id": 271948,
         "name": "Theramore Gloves",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1248640,
-        "note": "Alliance only · Theramore rep, its level unknown, taken as Exalted like the other Theramore gloves and the Darkspear Raider gloves",
         "source": "Theramore rep",
         "caveat": "Alliance only",
-        "detail": "its level unknown, taken as Exalted like the other Theramore gloves and the Darkspear Raider gloves"
+        "detail": "its level unknown, taken as Exalted like the other Theramore gloves and the Darkspear Raider gloves",
+        "note": "Alliance only · Theramore rep, its level unknown, taken as Exalted like the other Theramore gloves and the Darkspear Raider gloves"
       },
       {
         "id": 19049,
         "name": "Timbermaw Brawlers",
-        "dps": 1061.4,
+        "dps": 985.72,
         "loss": 3.2,
-        "note": "Leatherworking 300 · pattern from Meilosh (Timbermaw Hold Revered)",
         "source": "Leatherworking 300",
-        "detail": "pattern from Meilosh (Timbermaw Hold Revered)"
+        "detail": "pattern from Meilosh (Timbermaw Hold Revered)",
+        "note": "Leatherworking 300 · pattern from Meilosh (Timbermaw Hold Revered)"
       },
       {
         "id": 271949,
         "name": "Theramore Gloves",
-        "dps": 1060.86,
+        "dps": 985.18,
         "loss": 3.74,
-        "note": "Alliance only · Theramore Expeditionary Force Exalted (Bryanna Embreeze, Barrens)",
         "source": "Theramore Expeditionary Force Exalted",
         "caveat": "Alliance only",
-        "detail": "Bryanna Embreeze, Barrens"
+        "detail": "Bryanna Embreeze, Barrens",
+        "note": "Alliance only · Theramore Expeditionary Force Exalted (Bryanna Embreeze, Barrens)"
       },
       {
         "id": 13258,
         "suffix": 709,
         "name": "Slaghide Gauntlets of the Tiger",
-        "dps": 1057.34,
+        "dps": 981.66,
         "loss": 7.26,
-        "note": "Urok Doomhowl (Blackrock Spire) · random suffix",
-        "source": "Blackrock Spire - Urok Doomhowl"
+        "source": "Blackrock Spire - Urok Doomhowl",
+        "note": "Urok Doomhowl (Blackrock Spire) · random suffix"
       },
       {
         "id": 10260,
         "suffix": 706,
         "name": "Adventurer's Gloves of the Tiger",
-        "dps": 1056.04,
+        "dps": 980.36,
         "loss": 8.56,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10149,
         "suffix": 706,
         "name": "Mighty Gauntlets of the Tiger",
-        "dps": 1056.04,
+        "dps": 980.36,
         "loss": 8.56,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15438,
         "suffix": 706,
         "name": "Supreme Gloves of the Tiger",
-        "dps": 1056.04,
+        "dps": 980.36,
         "loss": 8.56,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15192,
         "suffix": 705,
         "name": "Grand Gauntlets of the Tiger",
-        "dps": 1055.35,
+        "dps": 979.67,
         "loss": 9.25,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10225,
         "suffix": 705,
         "name": "Nightshade Gloves of the Tiger",
-        "dps": 1055.35,
+        "dps": 979.67,
         "loss": 9.25,
         "source": "No known source"
       },
       {
         "id": 260211,
         "name": "Panic Hands",
-        "dps": 1055.35,
+        "dps": 979.67,
         "loss": 9.25,
-        "note": "Quest: Deadliest Catch (Azshara)",
         "source": "Quest: Deadliest Catch",
-        "detail": "Azshara"
+        "detail": "Azshara",
+        "note": "Quest: Deadliest Catch (Azshara)"
       },
       {
         "id": 15429,
         "suffix": 705,
         "name": "Peerless Gloves of the Tiger",
-        "dps": 1055.35,
+        "dps": 979.67,
         "loss": 9.25,
         "source": "No known source"
       },
       {
         "id": 21319,
         "name": "Gloves of the Pathfinder",
-        "dps": 1054.7,
+        "dps": 979.02,
         "loss": 9.9,
-        "note": "Quest: Winterfall Activity (Timbermaw Hold)",
         "source": "Quest: Winterfall Activity",
-        "detail": "Timbermaw Hold"
+        "detail": "Timbermaw Hold",
+        "note": "Quest: Winterfall Activity (Timbermaw Hold)"
       },
       {
         "id": 226793,
         "name": "Feralheart Fists",
-        "dps": 1054.48,
+        "dps": 978.8,
         "loss": 10.12,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 10110,
         "suffix": 702,
         "name": "Wanderer's Gloves of the Tiger",
-        "dps": 1054.03,
+        "dps": 978.35,
         "loss": 10.57,
         "source": "No known source"
       },
@@ -1495,7 +1486,7 @@
         "id": 15393,
         "suffix": 700,
         "name": "Jadefire Gloves of the Tiger",
-        "dps": 1053.48,
+        "dps": 977.8,
         "loss": 11.12,
         "source": "No known source"
       },
@@ -1503,78 +1494,78 @@
         "id": 15184,
         "suffix": 700,
         "name": "Praetorian Gloves of the Tiger",
-        "dps": 1053.48,
+        "dps": 977.8,
         "loss": 11.12,
         "source": "No known source"
       },
       {
         "id": 16712,
         "name": "Shadowcraft Gloves",
-        "dps": 1053.43,
+        "dps": 977.75,
         "loss": 11.17,
         "source": "Blackrock Spire - Shadow Hunter Vosh'gajin"
       },
       {
         "id": 15063,
         "name": "Devilsaur Gauntlets",
-        "dps": 1052.53,
+        "dps": 976.85,
         "loss": 12.07,
         "source": "Leatherworking"
       },
       {
         "id": 21278,
         "name": "Stormshroud Gloves",
-        "dps": 1050.09,
+        "dps": 974.41,
         "loss": 14.51,
-        "note": "Leatherworking 290 · pattern on AH ~250g · Sewing Machine on AH ~14g",
         "source": "Leatherworking 290",
-        "caveat": "pattern ~250g · Sewing Machine ~14g"
+        "caveat": "pattern ~250g · Sewing Machine ~14g",
+        "note": "Leatherworking 290 · pattern on AH ~250g · Sewing Machine on AH ~14g"
       },
       {
         "id": 226802,
         "name": "Feralheart Grips",
-        "dps": 1049.67,
+        "dps": 973.99,
         "loss": 14.93,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 16705,
         "name": "Dreadmist Wraps",
-        "dps": 1042.71,
+        "dps": 967.03,
         "loss": 21.89,
         "source": "Scholomance - Lorekeeper Polkelt"
       },
       {
         "id": 226777,
         "name": "Feralheart Hands",
-        "dps": 1038.43,
+        "dps": 962.75,
         "loss": 26.17,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 16684,
         "name": "Magister's Gloves",
-        "dps": 1037.88,
+        "dps": 962.2,
         "loss": 26.72,
         "source": "Scholomance - Doctor Theolen Krastinov"
       },
       {
         "id": 226784,
         "name": "Feralheart Gauntlets",
-        "dps": 1037.84,
+        "dps": 962.16,
         "loss": 26.76,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 16692,
         "name": "Devout Gloves",
-        "dps": 1037.66,
+        "dps": 961.98,
         "loss": 26.94,
         "source": "Stratholme - Archivist Galford"
       }
@@ -1583,124 +1574,124 @@
       {
         "id": 272396,
         "name": "Shifter's Belt",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "note": "Pix Xizzix · Reals (price not in data) · Druid only",
         "source": "Pix Xizzix",
-        "detail": "Reals (price not in data) · Druid only"
+        "detail": "Reals (price not in data) · Druid only",
+        "note": "Pix Xizzix · Reals (price not in data) · Druid only"
       },
       {
         "id": 19044,
         "name": "Might of the Timbermaw",
-        "dps": 1061.44,
+        "dps": 985.76,
         "loss": 3.16,
-        "note": "Leatherworking 300 · pattern from Meilosh (Timbermaw Hold Friendly)",
         "source": "Leatherworking 300",
-        "detail": "pattern from Meilosh (Timbermaw Hold Friendly)"
+        "detail": "pattern from Meilosh (Timbermaw Hold Friendly)",
+        "note": "Leatherworking 300 · pattern from Meilosh (Timbermaw Hold Friendly)"
       },
       {
         "id": 226789,
         "name": "Feralheart Girdle",
-        "dps": 1056.08,
+        "dps": 980.4,
         "loss": 8.52,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 10259,
         "suffix": 706,
         "name": "Adventurer's Belt of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 13252,
         "name": "Cloudrunner Girdle",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Quartermaster Zigris (Blackrock Spire)",
-        "source": "Blackrock Spire - Quartermaster Zigris"
+        "source": "Blackrock Spire - Quartermaster Zigris",
+        "note": "Quartermaster Zigris (Blackrock Spire)"
       },
       {
         "id": 15434,
         "suffix": 706,
         "name": "Supreme Sash of the Tiger",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10145,
         "suffix": 705,
         "name": "Mighty Girdle of the Tiger",
-        "dps": 1055.32,
+        "dps": 979.64,
         "loss": 9.28,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10221,
         "suffix": 705,
         "name": "Nightshade Girdle of the Tiger",
-        "dps": 1055.32,
+        "dps": 979.64,
         "loss": 9.28,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 20045,
         "name": "Highlander's Leather Girdle",
-        "dps": 1055.01,
+        "dps": 979.33,
         "loss": 9.59,
+        "source": "The League of Arathor Honored",
+        "caveat": "Alliance only · AB unconfirmed",
         "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
-        "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "note": "The League of Arathor Honored · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 15191,
         "suffix": 702,
         "name": "Grand Belt of the Tiger",
-        "dps": 1054.05,
+        "dps": 978.37,
         "loss": 10.55,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15428,
         "suffix": 702,
         "name": "Peerless Belt of the Tiger",
-        "dps": 1054.05,
+        "dps": 978.37,
         "loss": 10.55,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 22325,
         "name": "Belt of the Trickster",
-        "dps": 1053.96,
+        "dps": 978.28,
         "loss": 10.64,
-        "note": "Mor Grayhoof · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Mor Grayhoof",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Mor Grayhoof · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 15388,
         "suffix": 700,
         "name": "Jadefire Belt of the Tiger",
-        "dps": 1053.5,
+        "dps": 977.82,
         "loss": 11.1,
         "source": "No known source"
       },
@@ -1708,7 +1699,7 @@
         "id": 15180,
         "suffix": 700,
         "name": "Praetorian Girdle of the Tiger",
-        "dps": 1053.5,
+        "dps": 977.82,
         "loss": 11.1,
         "source": "No known source"
       },
@@ -1716,7 +1707,7 @@
         "id": 10190,
         "suffix": 700,
         "name": "Swashbuckler's Belt of the Tiger",
-        "dps": 1053.5,
+        "dps": 977.82,
         "loss": 11.1,
         "source": "No known source"
       },
@@ -1724,96 +1715,96 @@
         "id": 10109,
         "suffix": 700,
         "name": "Wanderer's Belt of the Tiger",
-        "dps": 1053.5,
+        "dps": 977.82,
         "loss": 11.1,
         "source": "No known source"
       },
       {
         "id": 16713,
         "name": "Shadowcraft Belt",
-        "dps": 1053.26,
+        "dps": 977.58,
         "loss": 11.34,
-        "note": "Trash (Blackrock Spire) · Shadowcraft set",
         "source": "Blackrock Spire - Trash",
-        "detail": "Shadowcraft set"
+        "detail": "Shadowcraft set",
+        "note": "Trash (Blackrock Spire) · Shadowcraft set"
       },
       {
         "id": 13118,
         "name": "Serpentine Sash",
-        "dps": 1053.2,
+        "dps": 977.52,
         "loss": 11.4,
-        "note": "Rare world drop · BoE",
         "source": "Rare world drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Rare world drop · BoE"
       },
       {
         "id": 19093,
         "name": "Stormpike Leather Girdle",
-        "dps": 1052.06,
+        "dps": 976.38,
         "loss": 12.54,
         "source": "Stormpike Guard, Honored"
       },
       {
         "id": 226797,
         "name": "Feralheart Waistguard",
-        "dps": 1051.41,
+        "dps": 975.73,
         "loss": 13.19,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 226772,
         "name": "Feralheart Sash",
-        "dps": 1046.77,
+        "dps": 971.09,
         "loss": 17.83,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 20046,
         "name": "Highlander's Lizardhide Girdle",
-        "dps": 1046.17,
+        "dps": 970.49,
         "loss": 18.43,
-        "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
         "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "caveat": "AB unconfirmed",
+        "avail": "doubtful",
+        "note": "Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 226780,
         "name": "Feralheart Cord",
-        "dps": 1038.92,
+        "dps": 963.24,
         "loss": 25.68,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · gloves and belt quest, after the bracer quest · or the vendor after"
       },
       {
         "id": 16685,
         "name": "Magister's Belt",
-        "dps": 1038.9,
+        "dps": 963.22,
         "loss": 25.7,
-        "note": "Trash (Blackrock Spire, Scholomance, Stratholme)",
         "source": "Trash",
-        "detail": "Blackrock Spire, Scholomance, Stratholme"
+        "detail": "Blackrock Spire, Scholomance, Stratholme",
+        "note": "Trash (Blackrock Spire, Scholomance, Stratholme)"
       },
       {
         "id": 16702,
         "name": "Dreadmist Belt",
-        "dps": 1038.86,
+        "dps": 963.18,
         "loss": 25.74,
-        "note": "Trash (Scholomance, Stratholme)",
         "source": "Trash",
-        "detail": "Scholomance, Stratholme"
+        "detail": "Scholomance, Stratholme",
+        "note": "Trash (Scholomance, Stratholme)"
       }
     ],
     "legs": [
       {
         "id": 15065,
         "name": "Warbear Woolies",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1508,
@@ -1822,26 +1813,26 @@
       {
         "id": 22749,
         "name": "Sentinel's Leather Pants",
-        "dps": 1061.78,
+        "dps": 986.1,
         "loss": 2.82,
-        "note": "Silverwing Sentinels Exalted · Alliance only",
         "source": "Silverwing Sentinels Exalted",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Silverwing Sentinels Exalted · Alliance only"
       },
       {
         "id": 18736,
         "name": "Plaguehound Leggings",
-        "dps": 1060.37,
+        "dps": 984.69,
         "loss": 4.23,
-        "note": "Trash (Stratholme) · Crypt Beast",
         "source": "Stratholme - Trash",
-        "detail": "Crypt Beast"
+        "detail": "Crypt Beast",
+        "note": "Trash (Stratholme) · Crypt Beast"
       },
       {
         "id": 10262,
         "suffix": 723,
         "name": "Adventurer's Legguards of the Tiger",
-        "dps": 1059.15,
+        "dps": 983.47,
         "loss": 5.45,
         "source": "No known source"
       },
@@ -1849,85 +1840,85 @@
         "id": 10152,
         "suffix": 723,
         "name": "Mighty Leggings of the Tiger",
-        "dps": 1059.15,
+        "dps": 983.47,
         "loss": 5.45,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 15440,
         "suffix": 723,
         "name": "Supreme Leggings of the Tiger",
-        "dps": 1059.15,
+        "dps": 983.47,
         "loss": 5.45,
-        "note": "Random world drop · BoE · also Dire Maul",
         "source": "World drop",
-        "detail": "BoE · also Dire Maul"
+        "detail": "BoE · also Dire Maul",
+        "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 15194,
         "suffix": 720,
         "name": "Grand Legguards of the Tiger",
-        "dps": 1057.56,
+        "dps": 981.88,
         "loss": 7.04,
-        "note": "Random world drop · BoE · also Dire Maul",
         "source": "World drop",
-        "detail": "BoE · also Dire Maul"
+        "detail": "BoE · also Dire Maul",
+        "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 10227,
         "suffix": 720,
         "name": "Nightshade Leggings of the Tiger",
-        "dps": 1057.56,
+        "dps": 981.88,
         "loss": 7.04,
-        "note": "Random world drop · BoE · or Eternium Lockbox",
         "source": "World drop",
-        "detail": "BoE · or Eternium Lockbox"
+        "detail": "BoE · or Eternium Lockbox",
+        "note": "Random world drop · BoE · or Eternium Lockbox"
       },
       {
         "id": 15431,
         "suffix": 717,
         "name": "Peerless Leggings of the Tiger",
-        "dps": 1056.39,
+        "dps": 980.71,
         "loss": 8.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 8300,
         "name": "Traveler's Leggings",
-        "dps": 1056.39,
+        "dps": 980.71,
         "loss": 8.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10112,
         "suffix": 717,
         "name": "Wanderer's Leggings of the Tiger",
-        "dps": 1056.39,
+        "dps": 980.71,
         "loss": 8.21,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 22750,
         "name": "Sentinel's Lizardhide Pants",
-        "dps": 1055.29,
+        "dps": 979.61,
         "loss": 9.31,
-        "note": "Silverwing Sentinels Exalted · Alliance only",
         "source": "Silverwing Sentinels Exalted",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Silverwing Sentinels Exalted · Alliance only"
       },
       {
         "id": 15186,
         "suffix": 714,
         "name": "Praetorian Leggings of the Tiger",
-        "dps": 1055.19,
+        "dps": 979.51,
         "loss": 9.41,
         "source": "No known source"
       },
@@ -1935,7 +1926,7 @@
         "id": 10188,
         "suffix": 714,
         "name": "Swashbuckler's Leggings of the Tiger",
-        "dps": 1055.19,
+        "dps": 979.51,
         "loss": 9.41,
         "source": "No known source"
       },
@@ -1943,139 +1934,139 @@
         "id": 9954,
         "suffix": 711,
         "name": "Chieftain's Leggings of the Tiger",
-        "dps": 1053.78,
+        "dps": 978.1,
         "loss": 10.82,
         "source": "No known source"
       },
       {
         "id": 15062,
         "name": "Devilsaur Leggings",
-        "dps": 1053.17,
+        "dps": 977.49,
         "loss": 11.43,
-        "note": "On AH ~56g · or Leatherworking 290 · pattern on AH ~22g",
         "source": "Auction House",
         "caveat": "~56g · pattern ~22g",
-        "detail": "or Leatherworking 290"
+        "detail": "or Leatherworking 290",
+        "note": "On AH ~56g · or Leatherworking 290 · pattern on AH ~22g"
       },
       {
         "id": 276340,
         "name": "Blademaster Hakama",
-        "dps": 1053.12,
+        "dps": 977.44,
         "loss": 11.48,
         "unsourced": true,
-        "note": "Forever item with no source on wowhead yet",
-        "source": "No known source"
+        "source": "No known source",
+        "note": "Forever item with no source on wowhead yet"
       },
       {
         "id": 12963,
         "name": "Blademaster Leggings",
-        "dps": 1052.6,
+        "dps": 976.92,
         "loss": 12,
         "source": "Blackrock Spire - The Beast"
       },
       {
         "id": 276746,
         "name": "Defias Enforcer's Legguards",
-        "dps": 1052.47,
+        "dps": 976.79,
         "loss": 12.13,
-        "avail": "doubtful",
-        "note": "Blazeroar · zone unknown",
         "source": "Blazeroar",
-        "caveat": "source unknown"
+        "caveat": "source unknown",
+        "avail": "doubtful",
+        "note": "Blazeroar · zone unknown"
       },
       {
         "id": 16709,
         "name": "Shadowcraft Pants",
-        "dps": 1051.47,
+        "dps": 975.79,
         "loss": 13.13,
         "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 226791,
         "name": "Feralheart Trousers",
-        "dps": 1050.7,
+        "dps": 975.02,
         "loss": 13.9,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 226799,
         "name": "Feralheart Legguards",
-        "dps": 1049.63,
+        "dps": 973.95,
         "loss": 14.97,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 15057,
         "name": "Stormshroud Pants",
-        "dps": 1048.67,
+        "dps": 972.99,
         "loss": 15.93,
         "source": "Leatherworking"
       },
       {
         "id": 16719,
         "name": "Wildheart Kilt",
-        "dps": 1041.43,
+        "dps": 965.75,
         "loss": 23.17,
         "source": "Stratholme - Baron Rivendare"
       },
       {
         "id": 16687,
         "name": "Magister's Leggings",
-        "dps": 1038.4,
+        "dps": 962.72,
         "loss": 26.2,
-        "note": "Baron Rivendare (Stratholme)",
-        "source": "Stratholme - Baron Rivendare"
+        "source": "Stratholme - Baron Rivendare",
+        "note": "Baron Rivendare (Stratholme)"
       }
     ],
     "feet": [
       {
         "id": 21532,
         "name": "Drudge Boots",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "enchant": 1887,
+        "source": "Quest: The Nightmare Manifests",
         "avail": "doubtful",
-        "note": "Quest: The Nightmare Manifests",
-        "source": "Quest: The Nightmare Manifests"
+        "note": "Quest: The Nightmare Manifests"
       },
       {
         "id": 15435,
         "suffix": 708,
         "name": "Supreme Shoes of the Tiger",
-        "dps": 1063.15,
+        "dps": 987.47,
         "loss": 1.45,
         "source": "No known source"
       },
       {
         "id": 20715,
         "name": "Dunestalker's Boots",
-        "dps": 1063.15,
+        "dps": 987.47,
         "loss": 1.45,
-        "avail": "doubtful",
-        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges",
         "source": "Quest: Armaments of War",
-        "detail": "end of the Roman'khan chain (Geologist Larksbane) · no badges"
+        "detail": "end of the Roman'khan chain (Geologist Larksbane) · no badges",
+        "avail": "doubtful",
+        "note": "Quest: Armaments of War · end of the Roman'khan chain (Geologist Larksbane) · no badges"
       },
       {
         "id": 10257,
         "suffix": 705,
         "name": "Adventurer's Boots of the Tiger",
-        "dps": 1061.84,
+        "dps": 986.16,
         "loss": 2.76,
-        "note": "Random world drop · other suffixes on AH ~5.5g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~5.5g"
+        "detail": "other suffixes on AH ~5.5g",
+        "note": "Random world drop · other suffixes on AH ~5.5g"
       },
       {
         "id": 15189,
         "suffix": 705,
         "name": "Grand Boots of the Tiger",
-        "dps": 1061.84,
+        "dps": 986.16,
         "loss": 2.76,
         "source": "No known source"
       },
@@ -2083,7 +2074,7 @@
         "id": 10146,
         "suffix": 705,
         "name": "Mighty Boots of the Tiger",
-        "dps": 1061.84,
+        "dps": 986.16,
         "loss": 2.76,
         "source": "No known source"
       },
@@ -2091,7 +2082,7 @@
         "id": 10222,
         "suffix": 705,
         "name": "Nightshade Boots of the Tiger",
-        "dps": 1061.84,
+        "dps": 986.16,
         "loss": 2.76,
         "source": "No known source"
       },
@@ -2099,84 +2090,84 @@
         "id": 15426,
         "suffix": 705,
         "name": "Peerless Boots of the Tiger",
-        "dps": 1061.84,
+        "dps": 986.16,
         "loss": 2.76,
         "source": "No known source"
       },
       {
         "id": 12553,
         "name": "Swiftwalker Boots",
-        "dps": 1061.76,
+        "dps": 986.08,
         "loss": 2.84,
-        "note": "Princess Moira Bronzebeard (Blackrock Depths)",
-        "source": "Blackrock Depths - Princess Moira Bronzebeard"
+        "source": "Blackrock Depths - Princess Moira Bronzebeard",
+        "note": "Princess Moira Bronzebeard (Blackrock Depths)"
       },
       {
         "id": 16711,
         "name": "Shadowcraft Boots",
-        "dps": 1060.95,
+        "dps": 985.27,
         "loss": 3.65,
-        "note": "Rattlegore (Scholomance) · Shadowcraft set",
         "source": "Scholomance - Rattlegore",
-        "detail": "Shadowcraft set"
+        "detail": "Shadowcraft set",
+        "note": "Rattlegore (Scholomance) · Shadowcraft set"
       },
       {
         "id": 18506,
         "name": "Mongoose Boots",
-        "dps": 1060.59,
+        "dps": 984.91,
         "loss": 4.01,
-        "note": "Leatherworking 290 · pattern from Knot Thimblejack's Cache (Dire Maul) · Black Diamond, Essence of Air",
         "source": "Leatherworking 290",
-        "detail": "pattern from Knot Thimblejack's Cache (Dire Maul) · Black Diamond, Essence of Air"
+        "detail": "pattern from Knot Thimblejack's Cache (Dire Maul) · Black Diamond, Essence of Air",
+        "note": "Leatherworking 290 · pattern from Knot Thimblejack's Cache (Dire Maul) · Black Diamond, Essence of Air"
       },
       {
         "id": 15181,
         "suffix": 702,
         "name": "Praetorian Boots of the Tiger",
-        "dps": 1060.28,
+        "dps": 984.6,
         "loss": 4.32,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10106,
         "suffix": 702,
         "name": "Wanderer's Boots of the Tiger",
-        "dps": 1060.28,
+        "dps": 984.6,
         "loss": 4.32,
         "source": "No known source"
       },
       {
         "id": 19052,
         "name": "Dawn Treaders",
-        "dps": 1059.84,
+        "dps": 984.16,
         "loss": 4.76,
-        "note": "Leatherworking 265 · pattern ~2.2g from Argent Dawn quartermasters, rep tier not in data · reagents are Rugged Leather, Guardian Stone, Essence of Water, Cured Rugged Hide, Rune Thread",
         "source": "Leatherworking 265",
-        "detail": "pattern ~2.2g from Argent Dawn quartermasters, rep tier not in data · reagents are Rugged Leather, Guardian Stone, Essence of Water, Cured Rugged Hide, Rune Thread"
+        "detail": "pattern ~2.2g from Argent Dawn quartermasters, rep tier not in data · reagents are Rugged Leather, Guardian Stone, Essence of Water, Cured Rugged Hide, Rune Thread",
+        "note": "Leatherworking 265 · pattern ~2.2g from Argent Dawn quartermasters, rep tier not in data · reagents are Rugged Leather, Guardian Stone, Essence of Water, Cured Rugged Hide, Rune Thread"
       },
       {
         "id": 280078,
         "name": "Apprentice's Protective Treads",
-        "dps": 1059.34,
+        "dps": 983.66,
         "loss": 5.26,
         "source": "Blackmaw Hold - Gortek the Apprentice"
       },
       {
         "id": 226794,
         "name": "Feralheart Walkers",
-        "dps": 1059.17,
+        "dps": 983.49,
         "loss": 5.43,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 15389,
         "suffix": 699,
         "name": "Jadefire Sabatons of the Tiger",
-        "dps": 1058.06,
+        "dps": 982.38,
         "loss": 6.54,
         "source": "No known source"
       },
@@ -2184,204 +2175,204 @@
         "id": 15171,
         "suffix": 699,
         "name": "Potent Boots of the Tiger",
-        "dps": 1058.06,
+        "dps": 982.38,
         "loss": 6.54,
         "source": "No known source"
       },
       {
         "id": 20052,
         "name": "Highlander's Leather Boots",
-        "dps": 1056.85,
+        "dps": 981.17,
         "loss": 7.75,
-        "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
         "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "caveat": "AB unconfirmed",
+        "avail": "doubtful",
+        "note": "Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 226803,
         "name": "Feralheart Treads",
-        "dps": 1055.94,
+        "dps": 980.26,
         "loss": 8.66,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 20053,
         "name": "Highlander's Lizardhide Boots",
-        "dps": 1053.48,
+        "dps": 977.8,
         "loss": 11.12,
-        "avail": "doubtful",
-        "note": "Arathi Basin in Forever unconfirmed",
         "source": "Vendor: Samuel Hawke",
-        "caveat": "AB unconfirmed"
+        "caveat": "AB unconfirmed",
+        "avail": "doubtful",
+        "note": "Arathi Basin in Forever unconfirmed"
       },
       {
         "id": 287021,
         "name": "Defias Enforcer's Prowlers",
-        "dps": 1050.58,
+        "dps": 974.9,
         "loss": 14.02,
         "source": "Alcaz Prison - Trash"
       },
       {
         "id": 226774,
         "name": "Feralheart Galoshes",
-        "dps": 1044.9,
+        "dps": 969.22,
         "loss": 19.7,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 226781,
         "name": "Feralheart Sandals",
-        "dps": 1044.15,
+        "dps": 968.47,
         "loss": 20.45,
-        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
         "source": "Dungeon Set 2 quest",
-        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
+        "detail": "quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after",
+        "note": "Forever's Dungeon Set 2 copy (set 1667) · quest, Dungeon Set 1 pieces + gold, quest giver not in our data yet · Anthion chain (Strat, Dire Maul), step gold unknown · or the vendor after"
       },
       {
         "id": 16682,
         "name": "Magister's Boots",
-        "dps": 1044.12,
+        "dps": 968.44,
         "loss": 20.48,
-        "note": "Hearthsinger Forresten (Stratholme)",
-        "source": "Stratholme - Hearthsinger Forresten"
+        "source": "Stratholme - Hearthsinger Forresten",
+        "note": "Hearthsinger Forresten (Stratholme)"
       }
     ],
     "finger": [
       {
         "id": 19325,
         "name": "Don Julio's Band",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions",
-        "source": "Frostwolf Exalted"
+        "source": "Frostwolf Exalted",
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 19514,
         "name": "Protector's Band",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "note": "Silverwing Sentinels Honored, Alliance only",
         "source": "Vendor: Illiyana Moonblaze",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Silverwing Sentinels Honored, Alliance only"
       },
       {
         "id": 272408,
         "name": "Cutthroat's Signet",
-        "dps": 1064,
+        "dps": 988.32,
         "loss": 0.6,
-        "note": "Pix Xizzix · 75 Reals",
         "source": "Pix Xizzix",
-        "caveat": "75 Reals"
+        "caveat": "75 Reals",
+        "note": "Pix Xizzix · 75 Reals"
       },
       {
         "id": 11980,
         "suffix": 699,
         "name": "Opal Ring of the Tiger",
-        "dps": 1063.62,
+        "dps": 987.94,
         "loss": 0.98,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12017,
         "suffix": 697,
         "name": "Prismatic Band of the Tiger",
-        "dps": 1063.07,
+        "dps": 987.39,
         "loss": 1.53,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12005,
         "suffix": 696,
         "name": "Granite Ring of the Tiger",
-        "dps": 1062.45,
+        "dps": 986.77,
         "loss": 2.15,
-        "note": "Random world drop · other suffixes on AH ~3.3g",
         "source": "World drop",
-        "detail": "other suffixes on AH ~3.3g"
+        "detail": "other suffixes on AH ~3.3g",
+        "note": "Random world drop · other suffixes on AH ~3.3g"
       },
       {
         "id": 12016,
         "suffix": 696,
         "name": "Jungle Ring of the Tiger",
-        "dps": 1062.45,
+        "dps": 986.77,
         "loss": 2.15,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 11979,
         "suffix": 696,
         "name": "Peridot Circle of the Tiger",
-        "dps": 1062.45,
+        "dps": 986.77,
         "loss": 2.15,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 11992,
         "suffix": 696,
         "name": "Vermilion Band of the Tiger",
-        "dps": 1062.45,
+        "dps": 986.77,
         "loss": 2.15,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 260219,
         "name": "Engraved Band",
-        "dps": 1062.1,
+        "dps": 986.42,
         "loss": 2.5,
-        "note": "Quest: Blackmaw Reclamation, Blackmaw Hold (as Eagle's Head Signet)",
         "source": "Quest: Blackmaw Reclamation",
-        "detail": "as Eagle's Head Signet · Blackmaw Hold"
+        "detail": "as Eagle's Head Signet · Blackmaw Hold",
+        "note": "Quest: Blackmaw Reclamation, Blackmaw Hold (as Eagle's Head Signet)"
       },
       {
         "id": 10795,
         "suffix": 694,
         "name": "Drakeclaw Band of the Tiger",
-        "dps": 1061.9,
+        "dps": 986.22,
         "loss": 2.7,
-        "note": "Drop: Dreamscythe, Weaver, Hazzas and Morphaz, Sunken Temple",
-        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas and Morphaz"
+        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas and Morphaz",
+        "note": "Drop: Dreamscythe, Weaver, Hazzas and Morphaz, Sunken Temple"
       },
       {
         "id": 19516,
         "name": "Protector's Band",
-        "dps": 1061.8,
+        "dps": 986.12,
         "loss": 2.8,
-        "note": "Silverwing Sentinels Honored, Alliance only",
         "source": "Vendor: Illiyana Moonblaze",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Silverwing Sentinels Honored, Alliance only"
       },
       {
         "id": 284282,
         "name": "Queen Guard's Royal Seal",
-        "dps": 1061.62,
+        "dps": 985.94,
         "loss": 2.98,
-        "note": "Drop: Varo'then's Ghost, Azshara",
-        "source": "Azshara - Varo'then's Ghost"
+        "source": "Azshara - Varo'then's Ghost",
+        "note": "Drop: Varo'then's Ghost, Azshara"
       },
       {
         "id": 22255,
         "name": "Magma Forged Band",
-        "dps": 1061.48,
+        "dps": 985.8,
         "loss": 3.12,
-        "note": "Drop: Watchman Doomgrip and Secret Safe, Blackrock Depths",
-        "source": "Blackrock Depths - Watchman Doomgrip and Secret Safe"
+        "source": "Blackrock Depths - Watchman Doomgrip and Secret Safe",
+        "note": "Drop: Watchman Doomgrip and Secret Safe, Blackrock Depths"
       },
       {
         "id": 18500,
         "name": "Tarnished Elven Ring",
-        "dps": 1061.35,
+        "dps": 985.67,
         "loss": 3.25,
         "source": "Dire Maul - Tribute"
       },
@@ -2389,16 +2380,16 @@
         "id": 11978,
         "suffix": 693,
         "name": "Jasper Link of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12002,
         "suffix": 693,
         "name": "Marble Circle of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
         "source": "No known source"
       },
@@ -2406,25 +2397,25 @@
         "id": 12004,
         "suffix": 693,
         "name": "Obsidian Band of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 11991,
         "suffix": 693,
         "name": "Quicksilver Ring of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 11990,
         "suffix": 693,
         "name": "Selenium Loop of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
         "source": "No known source"
       },
@@ -2432,7 +2423,7 @@
         "id": 11977,
         "suffix": 693,
         "name": "Serpentine Loop of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
         "source": "No known source"
       },
@@ -2440,27 +2431,27 @@
         "id": 12015,
         "suffix": 693,
         "name": "Swamp Ring of the Tiger",
-        "dps": 1061.25,
+        "dps": 985.57,
         "loss": 3.35,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 12548,
         "name": "Magni's Will",
-        "dps": 1061.16,
+        "dps": 985.48,
         "loss": 3.44,
-        "note": "Quest: The Princess's Surprise (Blackrock Depths chain) · Alliance only",
         "source": "Quest: The Princess's Surprise",
         "caveat": "Alliance only",
-        "detail": "Blackrock Depths chain"
+        "detail": "Blackrock Depths chain",
+        "note": "Quest: The Princess's Surprise (Blackrock Depths chain) · Alliance only"
       }
     ],
     "trinket": [
       {
         "id": 10455,
         "name": "Chained Essence of Eranikus",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "conditional": [
@@ -2481,14 +2472,14 @@
           "rank": 24,
           "loss": 25.92
         },
-        "note": "Quest: The Essence of Eranikus, Sunken Temple",
         "source": "Quest: The Essence of Eranikus",
-        "detail": "Sunken Temple"
+        "detail": "Sunken Temple",
+        "note": "Quest: The Essence of Eranikus, Sunken Temple"
       },
       {
         "id": 22321,
         "name": "Heart of Wyrmthalak",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
         "conditional": [
@@ -2499,13 +2490,13 @@
             "bis": true
           }
         ],
-        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Overlord Wyrmthalak"
+        "source": "Lower Blackrock Spire - Overlord Wyrmthalak",
+        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire"
       },
       {
         "id": 13965,
         "name": "Blackhand's Breadth",
-        "dps": 1063.87,
+        "dps": 988.19,
         "loss": 0.73,
         "conditional": [
           {
@@ -2519,33 +2510,31 @@
           "rank": 15,
           "loss": 9.25
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
         "id": 19289,
         "name": "Darkmoon Card: Maelstrom",
-        "dps": 1063.8,
+        "dps": 988.12,
         "loss": 0.8,
-        "avail": "doubtful",
-        "note": "Darkmoon Faire deck · Forever card drops unconfirmed",
         "source": "Darkmoon Faire deck",
-        "caveat": "card drops unconfirmed"
+        "note": "Darkmoon Faire deck · open from Phase 0 (user, 2026-12-11)"
       },
       {
         "id": 280065,
         "name": "Behemoth Bones",
-        "dps": 1058.98,
+        "dps": 983.3,
         "loss": 5.62,
-        "avail": "doubtful",
-        "note": "Blackmaw Hold? · no source in db",
         "source": "Blackmaw Hold?",
-        "caveat": "source unknown"
+        "caveat": "source unknown",
+        "avail": "doubtful",
+        "note": "Blackmaw Hold? · no source in db"
       },
       {
         "id": 11815,
         "name": "Hand of Justice",
-        "dps": 1058.85,
+        "dps": 983.17,
         "loss": 5.75,
         "conditional": [
           {
@@ -2555,52 +2544,52 @@
             "bis": true
           }
         ],
-        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan",
+        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths"
       },
       {
         "id": 18537,
         "name": "Counterattack Lodestone",
-        "dps": 1057.87,
+        "dps": 982.19,
         "loss": 6.73,
-        "note": "Drop: Gordok Tribute, Dire Maul",
-        "source": "Dire Maul - Gordok Tribute"
+        "source": "Dire Maul - Gordok Tribute",
+        "note": "Drop: Gordok Tribute, Dire Maul"
       },
       {
         "id": 14023,
         "name": "Barov Peasant Caller",
-        "dps": 1057.36,
+        "dps": 981.68,
         "loss": 7.24,
         "cooldown": {
           "loss": 15.15
         },
-        "note": "Quest: The Last Barov · Alliance only",
         "source": "Quest: The Last Barov",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: The Last Barov · Alliance only"
       },
       {
         "id": 270275,
         "name": "Cleansed Vilebranch Medallion",
-        "dps": 1057.16,
+        "dps": 981.48,
         "loss": 7.44,
-        "note": "Quest: Saving Sharpbeak · Alliance only",
         "source": "Quest: Saving Sharpbeak",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
         "id": 280060,
         "name": "Lucky Shovelnose Tuft",
-        "dps": 1057.09,
+        "dps": 981.41,
         "loss": 7.51,
-        "avail": "doubtful",
-        "note": "Bonesnout the Unbroken · Blackmaw Hold · not in guides yet",
         "source": "Blackmaw Hold - Bonesnout the Unbroken",
-        "caveat": "unconfirmed"
+        "caveat": "unconfirmed",
+        "avail": "doubtful",
+        "note": "Bonesnout the Unbroken · Blackmaw Hold · not in guides yet"
       },
       {
         "id": 272437,
         "name": "Adaptive Combat Assistant",
-        "dps": 1057.05,
+        "dps": 981.37,
         "loss": 7.55,
         "conditional": [
           {
@@ -2613,14 +2602,14 @@
           "rank": 12,
           "loss": 8.11
         },
-        "note": "Pix Xizzix · 125 Reals",
         "source": "Pix Xizzix",
-        "caveat": "125 Reals"
+        "caveat": "125 Reals",
+        "note": "Pix Xizzix · 125 Reals"
       },
       {
         "id": 280071,
         "name": "Flamebreak Talisman",
-        "dps": 1056.5,
+        "dps": 980.82,
         "loss": 8.1,
         "conditional": [
           {
@@ -2632,15 +2621,15 @@
         "cooldown": {
           "loss": 16.27
         },
-        "avail": "doubtful",
-        "note": "Drop: Unbound Spirit, Blackmaw Hold · not in guides yet",
         "source": "Blackmaw Hold - Unbound Spirit",
-        "caveat": "unconfirmed"
+        "caveat": "unconfirmed",
+        "avail": "doubtful",
+        "note": "Drop: Unbound Spirit, Blackmaw Hold · not in guides yet"
       },
       {
         "id": 280032,
         "name": "Bolt's Charged Eyeball",
-        "dps": 1056.4,
+        "dps": 980.72,
         "loss": 8.2,
         "conditional": [
           {
@@ -2650,315 +2639,282 @@
             "bis": true
           }
         ],
-        "avail": "doubtful",
-        "note": "Drop: Bolt · zone unknown",
         "source": "Bolt",
-        "caveat": "source unknown"
+        "note": "Drop: Bolt · owned"
       },
       {
         "id": 18370,
         "name": "Vigilance Charm",
-        "dps": 1056.22,
+        "dps": 980.54,
         "loss": 8.38,
-        "note": "Drop: Immol'thar, Dire Maul",
-        "source": "Dire Maul - Immol'thar"
+        "source": "Dire Maul - Immol'thar",
+        "note": "Drop: Immol'thar, Dire Maul"
       },
       {
         "id": 13213,
         "name": "Smolderweb's Eye",
-        "dps": 1055.72,
+        "dps": 980.04,
         "loss": 8.88,
-        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Mother Smolderweb"
+        "source": "Lower Blackrock Spire - Mother Smolderweb",
+        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire"
       },
       {
         "id": 274760,
         "name": "Everlook Delivery Bot",
-        "dps": 1055.12,
+        "dps": 979.44,
         "loss": 9.48,
         "cooldown": {
           "loss": 15.08
         },
-        "note": "Zippie Fizzbolt, Everlook",
-        "source": "Zippie Fizzbolt, Everlook"
+        "source": "Zippie Fizzbolt, Everlook",
+        "note": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 280074,
         "name": "Scalding Flamehoof",
-        "dps": 1054.76,
+        "dps": 979.08,
         "loss": 9.84,
-        "avail": "doubtful",
-        "note": "Drop: Varrox Bleakhoof, Blackmaw Hold · not in guides yet",
         "source": "Blackmaw Hold - Varrox Bleakhoof",
-        "caveat": "unconfirmed"
+        "caveat": "unconfirmed",
+        "avail": "doubtful",
+        "note": "Drop: Varrox Bleakhoof, Blackmaw Hold · not in guides yet"
       },
       {
         "id": 276337,
         "name": "Thaelemaches' Talisman",
-        "dps": 1054.57,
+        "dps": 978.89,
         "loss": 10.03,
+        "source": "Quest: Blind Vengeance",
         "avail": "doubtful",
-        "note": "Quest: Blind Vengeance",
-        "source": "Quest: Blind Vengeance"
+        "note": "Quest: Blind Vengeance"
       },
       {
         "id": 270276,
         "name": "Cleansed Vilebranch Icon",
-        "dps": 1054.43,
+        "dps": 978.75,
         "loss": 10.17,
-        "note": "Quest: Saving Sharpbeak · Alliance only",
         "source": "Quest: Saving Sharpbeak",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
         "id": 286556,
         "name": "Winds of Tanaris",
-        "dps": 1054.01,
+        "dps": 978.33,
         "loss": 10.59,
-        "note": "Drop: Soul of Tanaris, Tanaris",
-        "source": "Tanaris - Soul of Tanaris"
+        "source": "Tanaris - Soul of Tanaris",
+        "note": "Drop: Soul of Tanaris, Tanaris"
       },
       {
         "id": 13382,
         "name": "Cannonball Runner",
-        "dps": 1052.52,
+        "dps": 976.84,
         "loss": 12.08,
-        "note": "Drop: Cannon Master Willey, Stratholme",
-        "source": "Stratholme - Cannon Master Willey"
+        "source": "Stratholme - Cannon Master Willey",
+        "note": "Drop: Cannon Master Willey, Stratholme"
       },
       {
         "id": 1713,
         "name": "Ankh of Life",
-        "dps": 1049.97,
+        "dps": 974.29,
         "loss": 14.63,
-        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)",
-        "source": "No known source"
+        "source": "No known source",
+        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)"
       },
       {
         "id": 744,
         "name": "Thunderbrew's Boot Flask",
-        "dps": 1049.86,
+        "dps": 974.18,
         "loss": 14.74,
-        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)",
-        "source": "Quest: Sweet Amber"
+        "source": "Quest: Sweet Amber",
+        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)"
       },
       {
         "id": 13968,
         "name": "Eye of the Beast",
-        "dps": 1049.64,
+        "dps": 973.96,
         "loss": 14.96,
         "cooldown": {
           "rank": 24,
           "loss": 15.02
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       }
     ],
     "mainhand": [
       {
         "id": 19323,
         "name": "The Unstoppable Force",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "enchant": 1900,
+        "enchant": 1896,
         "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions · mace",
         "source": "Frostwolf Exalted",
         "detail": "mace"
       },
       {
-        "id": 280018,
-        "name": "Hammer of Thundering Hooves",
-        "dps": 1054.38,
-        "loss": 10.22,
-        "source": "The Shaper's Terrace - Thunderhoof"
-      },
-      {
         "id": 18420,
         "name": "Bonecrusher",
-        "dps": 1054.29,
-        "loss": 10.31,
+        "dps": 980.04,
+        "loss": 8.88,
+        "conditional": [
+          {
+            "label": "vs Undead",
+            "rank": 2,
+            "loss": 1.02
+          }
+        ],
         "source": "No known source"
+      },
+      {
+        "id": 280018,
+        "name": "Hammer of Thundering Hooves",
+        "dps": 978.79,
+        "loss": 10.13,
+        "source": "The Shaper's Terrace - Thunderhoof"
       },
       {
         "id": 287046,
         "name": "Pylon Poker",
-        "dps": 1048.8,
-        "loss": 15.79,
+        "dps": 972.5,
+        "loss": 16.42,
         "source": "No known source"
-      },
-      {
-        "id": 11684,
-        "name": "Ironfoe",
-        "dps": 1048,
-        "loss": 16.6,
-        "with": 15989,
-        "note": "Emperor Dagran Thaurissan · Blackrock Depths",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
       },
       {
         "id": 15267,
         "suffix": 720,
         "name": "Brutehammer of the Tiger",
-        "dps": 1044.16,
-        "loss": 20.43,
+        "dps": 968.59,
+        "loss": 20.33,
         "note": "Random world drop",
         "source": "World drop"
-      },
-      {
-        "id": 13167,
-        "name": "Fist of Omokk",
-        "dps": 1042.87,
-        "loss": 21.73,
-        "note": "Highlord Omokk · Blackrock Spire",
-        "source": "Blackrock Spire - Highlord Omokk"
-      },
-      {
-        "id": 10626,
-        "name": "Ragehammer",
-        "dps": 1040.89,
-        "loss": 23.71,
-        "source": "Sunken Temple - Trash"
       },
       {
         "id": 15266,
         "suffix": 720,
         "name": "Fierce Mauler of the Tiger",
-        "dps": 1040.73,
-        "loss": 23.86,
+        "dps": 964.98,
+        "loss": 23.94,
         "source": "No known source"
       },
       {
         "id": 12796,
         "name": "Hammer of the Titans",
-        "dps": 1040.43,
-        "loss": 24.17,
+        "dps": 964.11,
+        "loss": 24.81,
         "source": "Blacksmithing"
-      },
-      {
-        "id": 279261,
-        "name": "Greenhammer",
-        "dps": 1040.29,
-        "loss": 24.3,
-        "with": 15989,
-        "avail": "doubtful",
-        "note": "Blacksmithing craft, plans have no known source",
-        "source": "Blacksmithing",
-        "caveat": "recipe source unknown"
-      },
-      {
-        "id": 11803,
-        "name": "Force of Magma",
-        "dps": 1037.57,
-        "loss": 27.03,
-        "source": "Blackrock Depths - Bael'Gar"
       },
       {
         "id": 15278,
         "suffix": 717,
         "name": "Solstice Staff of the Tiger",
-        "dps": 1035.94,
-        "loss": 28.65,
+        "dps": 962.22,
+        "loss": 26.7,
+        "source": "No known source"
+      },
+      {
+        "id": 279910,
+        "name": "Beastslayer's Trident",
+        "dps": 961.99,
+        "loss": 26.93,
+        "note": "Quest reward (Wowhead source quest, no quest id known) · on timesaver.gg's Forever hunter BiS",
+        "source": "Quest reward",
+        "detail": "on timesaver.gg's Forever hunter BiS"
+      },
+      {
+        "id": 11684,
+        "name": "Ironfoe",
+        "dps": 960.87,
+        "loss": 28.05,
+        "with": 15989,
+        "note": "Emperor Dagran Thaurissan · Blackrock Depths",
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+      },
+      {
+        "id": 19106,
+        "name": "Ice Barbed Spear",
+        "dps": 960.23,
+        "loss": 28.69,
         "source": "No known source"
       },
       {
         "id": 15276,
         "suffix": 717,
         "name": "Magus Long Staff of the Tiger",
-        "dps": 1033.22,
-        "loss": 31.37,
+        "dps": 958.18,
+        "loss": 30.74,
         "source": "No known source"
+      },
+      {
+        "id": 15265,
+        "suffix": 717,
+        "name": "Painbringer of the Tiger",
+        "dps": 957.76,
+        "loss": 31.16,
+        "source": "No known source"
+      },
+      {
+        "id": 276732,
+        "name": "Alcaz Willcrusher",
+        "dps": 955.22,
+        "loss": 33.7,
+        "source": "Alcaz Prison - Overseer Wrex"
+      },
+      {
+        "id": 22314,
+        "name": "Huntsman's Harpoon",
+        "dps": 954.21,
+        "loss": 34.71,
+        "note": "Isalien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
+        "source": "Isalien",
+        "caveat": "summon unconfirmed",
+        "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
         "id": 9449,
         "name": "Manual Crowd Pummeler",
-        "dps": 1032.58,
-        "loss": 32.02,
+        "dps": 953.74,
+        "loss": 35.17,
         "conditional": [
           {
             "label": "use ready",
             "rank": 1,
-            "loss": -355.77,
+            "loss": -296.81,
             "bis": true
           }
         ],
         "cooldown": {
-          "rank": 25,
-          "loss": 79.33
+          "rank": 26,
+          "loss": 77.84
         },
         "note": "Crowd Pummeler 9-60, Gnomeregan · 3 charges, a 9-60 Battery Pack (274048) charges it again · one 30s haste per 180s fight (3 min cooldown)",
         "source": "Crowd Pummeler 9-60, Gnomeregan",
         "detail": "3 charges, a 9-60 Battery Pack (274048) charges it again · one 30s haste per 180s fight (3 min cooldown)"
       },
       {
-        "id": 18481,
-        "name": "Skullcracking Mace",
-        "dps": 1032.5,
-        "loss": 32.1,
-        "source": "Dire Maul - Tribute"
-      },
-      {
-        "id": 15265,
-        "suffix": 717,
-        "name": "Painbringer of the Tiger",
-        "dps": 1031.47,
-        "loss": 33.13,
-        "source": "No known source"
-      },
-      {
-        "id": 276732,
-        "name": "Alcaz Willcrusher",
-        "dps": 1030.44,
-        "loss": 34.15,
-        "source": "Alcaz Prison - Overseer Wrex"
+        "id": 10626,
+        "name": "Ragehammer",
+        "dps": 953.41,
+        "loss": 35.51,
+        "source": "Sunken Temple - Trash"
       },
       {
         "id": 15264,
         "suffix": 714,
         "name": "Backbreaker of the Tiger",
-        "dps": 1027.56,
-        "loss": 37.03,
-        "source": "World drop"
-      },
-      {
-        "id": 13393,
-        "name": "Malown's Slam",
-        "dps": 1026.57,
-        "loss": 38.03,
-        "source": "Stratholme - Postmaster Malown"
-      },
-      {
-        "id": 20069,
-        "name": "Ironbark Staff",
-        "dps": 1024.07,
-        "loss": 40.53,
-        "avail": "doubtful",
-        "note": "League of Arathor Exalted · Samuel Hawke · Alliance only · Arathi Basin in Forever unconfirmed · Arathi Basin in Forever unconfirmed",
-        "source": "League of Arathor Exalted",
-        "caveat": "Alliance only · AB unconfirmed",
-        "detail": "Samuel Hawke"
-      },
-      {
-        "id": 15275,
-        "suffix": 711,
-        "name": "Thaumaturgist Staff of the Tiger",
-        "dps": 1023.19,
-        "loss": 41.4,
-        "source": "No known source"
-      },
-      {
-        "id": 10698,
-        "name": "Enchanted Azsharite Felbane Staff",
-        "dps": 1022.75,
-        "loss": 41.84,
-        "source": "Quest: Enchanted Azsharite Fel Weaponry"
+        "dps": 952.75,
+        "loss": 36.17,
+        "note": "World drop (BoE, random suffix two-hand mace)",
+        "source": "World drop",
+        "detail": "BoE, random suffix two-hand mace"
       },
       {
         "id": 22317,
         "name": "Lefty's Brass Knuckle",
-        "dps": 1022.75,
-        "loss": 41.84,
+        "dps": 952.27,
+        "loss": 36.65,
         "with": 15989,
         "note": "Theldren · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Theldren",
@@ -2966,16 +2922,63 @@
         "detail": "Dungeon Set 2 chain (patch 1.10)"
       },
       {
+        "id": 250615,
+        "name": "Thorium Poleaxe",
+        "dps": 951.92,
+        "loss": 37,
+        "source": "Blacksmithing"
+      },
+      {
+        "id": 274419,
+        "name": "Bear Poking Stick",
+        "dps": 951.69,
+        "loss": 37.23,
+        "note": "Dala Fairmaw (npc 256629), zone 616, likely Mount Hyjal",
+        "source": "Dala Fairmaw, zone 616, likely Mount Hyjal"
+      },
+      {
+        "id": 18725,
+        "name": "Peacemaker",
+        "dps": 951.41,
+        "loss": 37.51,
+        "note": "Magistrate Barthilas (Strat)",
+        "source": "Magistrate Barthilas"
+      },
+      {
+        "id": 280059,
+        "name": "Tuskblade Halberd",
+        "dps": 951.07,
+        "loss": 37.85,
+        "source": "Blackmaw Hold - Bonesnout the Unbroken"
+      },
+      {
+        "id": 250618,
+        "name": "Bagh Nakh",
+        "dps": 950.93,
+        "loss": 37.99,
+        "with": 15989,
+        "note": "Blacksmithing · plans from Meilosh (Timbermaw Exalted, 10.5g)",
+        "source": "Blacksmithing",
+        "detail": "plans from Meilosh (Timbermaw Exalted, 10.5g)"
+      },
+      {
+        "id": 10698,
+        "name": "Enchanted Azsharite Felbane Staff",
+        "dps": 948.47,
+        "loss": 40.45,
+        "source": "Quest: Enchanted Azsharite Fel Weaponry"
+      },
+      {
         "id": 276419,
         "name": "Lightcrest Hammer",
-        "dps": 1021.24,
-        "loss": 43.35,
+        "dps": 943.19,
+        "loss": 45.73,
         "with": 15989,
         "conditional": [
           {
             "label": "vs Undead",
-            "rank": 16,
-            "loss": 32.02
+            "rank": 25,
+            "loss": 38.67
           }
         ],
         "note": "Drop: Crimson Hammersmith, Stratholme",
@@ -2987,118 +2990,120 @@
         "id": 15989,
         "suffix": 699,
         "name": "Eternal Rod of the Tiger",
-        "dps": 1048,
+        "dps": 972.32,
         "loss": 16.6,
         "unsourced": true,
         "with": 11684,
-        "note": "Random world drop · Forever item with no source on wowhead yet",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15941,
         "suffix": 699,
         "name": "High Councillor's Scepter of the Tiger",
-        "dps": 1048,
+        "dps": 972.32,
         "loss": 16.6,
         "with": 11684,
-        "note": "Gyth · Blackrock Spire",
-        "source": "Blackrock Spire - Gyth"
+        "source": "Blackrock Spire - Gyth",
+        "note": "Gyth · Blackrock Spire"
       },
       {
         "id": 15942,
         "suffix": 699,
         "name": "Master's Rod of the Tiger",
-        "dps": 1048,
+        "dps": 972.32,
         "loss": 16.6,
         "unsourced": true,
         "with": 11684,
-        "note": "Random world drop · Forever item with no source on wowhead yet",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15987,
         "suffix": 696,
         "name": "Astral Orb of the Tiger",
-        "dps": 1046.61,
+        "dps": 970.94,
         "loss": 17.98,
         "with": 11684,
-        "note": "Tar Lurker",
-        "source": "Tar Lurker"
+        "source": "Tar Lurker",
+        "note": "Tar Lurker"
       },
       {
         "id": 15986,
         "suffix": 696,
         "name": "Bonecaster's Star of the Tiger",
-        "dps": 1046.61,
+        "dps": 970.94,
         "loss": 17.98,
         "with": 11684,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15940,
         "suffix": 696,
         "name": "Elegant Scepter of the Tiger",
-        "dps": 1046.61,
+        "dps": 970.94,
         "loss": 17.98,
         "with": 11684,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15988,
         "suffix": 696,
         "name": "Resplendent Orb of the Tiger",
-        "dps": 1046.61,
+        "dps": 970.94,
         "loss": 17.98,
         "with": 11684,
-        "note": "Gordok Warlock · Dire Maul",
-        "source": "Dire Maul - Gordok Warlock"
+        "source": "Dire Maul - Gordok Warlock",
+        "note": "Gordok Warlock · Dire Maul"
       },
       {
         "id": 9944,
         "suffix": 693,
         "name": "Abjurer's Crystal of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15985,
         "suffix": 693,
         "name": "Arachnidian Branch of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15939,
         "suffix": 693,
         "name": "Councillor's Scepter of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15936,
         "suffix": 693,
         "name": "Duskwoven Branch of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
-        "source": "World drop"
+        "source": "World drop",
+        "note": "World drop (BoE, random suffix)",
+        "detail": "BoE, random suffix"
       },
       {
         "id": 15938,
         "suffix": 693,
         "name": "Mystical Orb of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
         "source": "No known source"
@@ -3107,7 +3112,7 @@
         "id": 15984,
         "suffix": 693,
         "name": "Opulent Scepter of the Tiger",
-        "dps": 1045.42,
+        "dps": 969.75,
         "loss": 19.17,
         "with": 11684,
         "source": "No known source"
@@ -3115,17 +3120,17 @@
       {
         "id": 13385,
         "name": "Tome of Knowledge",
-        "dps": 1043.81,
+        "dps": 968.14,
         "loss": 20.78,
         "with": 11684,
-        "note": "Drop: Archivist Galford, Stratholme",
-        "source": "Stratholme - Archivist Galford"
+        "source": "Stratholme - Archivist Galford",
+        "note": "Drop: Archivist Galford, Stratholme"
       },
       {
         "id": 15982,
         "suffix": 690,
         "name": "Bloodwoven Rod of the Tiger",
-        "dps": 1043.71,
+        "dps": 968.04,
         "loss": 20.88,
         "with": 11684,
         "source": "No known source"
@@ -3134,7 +3139,7 @@
         "id": 15983,
         "suffix": 690,
         "name": "Gaea's Scepter of the Tiger",
-        "dps": 1043.71,
+        "dps": 968.04,
         "loss": 20.88,
         "with": 11684,
         "source": "No known source"
@@ -3143,7 +3148,7 @@
         "id": 7557,
         "suffix": 690,
         "name": "Gossamer Rod of the Tiger",
-        "dps": 1043.71,
+        "dps": 968.04,
         "loss": 20.88,
         "with": 11684,
         "source": "No known source"
@@ -3151,74 +3156,74 @@
       {
         "id": 22329,
         "name": "Scepter of Interminable Focus",
-        "dps": 1042.77,
+        "dps": 967.09,
         "loss": 21.83,
         "with": 11684,
-        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Sothos and Jarien",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 10796,
         "suffix": 441,
         "name": "Drakestone of the Falcon",
-        "dps": 1039.9,
+        "dps": 964.23,
         "loss": 24.69,
         "with": 11684,
-        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple",
-        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas, Morphaz"
+        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas, Morphaz",
+        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple"
       },
       {
         "id": 13524,
         "name": "Skull of Burning Shadows",
-        "dps": 1037.92,
+        "dps": 962.25,
         "loss": 26.67,
         "with": 11684,
-        "note": "Maleki the Pallid · Stratholme",
-        "source": "Stratholme - Maleki the Pallid"
+        "source": "Stratholme - Maleki the Pallid",
+        "note": "Maleki the Pallid · Stratholme"
       },
       {
         "id": 18316,
         "name": "Obsidian Bauble",
-        "dps": 1037.37,
+        "dps": 961.69,
         "loss": 27.23,
         "with": 11684,
-        "note": "Pusillin · Dire Maul",
-        "source": "Dire Maul - Pusillin"
+        "source": "Dire Maul - Pusillin",
+        "note": "Pusillin · Dire Maul"
       },
       {
         "id": 15805,
         "name": "Penelope's Rose",
-        "dps": 1033.12,
+        "dps": 957.45,
         "loss": 31.47,
         "with": 11684,
-        "note": "Quest: Kirtonos the Herald",
-        "source": "Quest: Kirtonos the Herald"
+        "source": "Quest: Kirtonos the Herald",
+        "note": "Quest: Kirtonos the Herald"
       },
       {
         "id": 13353,
         "name": "Book of the Dead",
-        "dps": 1032.78,
+        "dps": 957.1,
         "loss": 31.82,
         "with": 11684,
-        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme",
-        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar"
+        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar",
+        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme"
       },
       {
         "id": 16768,
         "name": "Furbolg Medicine Pouch",
-        "dps": 1032.57,
+        "dps": 956.9,
         "loss": 32.02,
         "with": 11684,
-        "note": "Timbermaw Hold Honored · Gorn One Eye, Felwood",
         "source": "Timbermaw Hold Honored",
-        "detail": "Gorn One Eye, Felwood"
+        "detail": "Gorn One Eye, Felwood",
+        "note": "Timbermaw Hold Honored · Gorn One Eye, Felwood"
       },
       {
         "id": 4696,
         "name": "Lapidis Tankard of Tidesippe",
-        "dps": 1021.14,
+        "dps": 945.46,
         "loss": 43.46,
         "with": 11684,
         "source": "No known source"
@@ -3228,20 +3233,20 @@
       {
         "id": 22397,
         "name": "Idol of Ferocity",
-        "dps": 1064.6,
+        "dps": 988.92,
         "loss": 0,
         "bis": true,
-        "note": "Lord Roccor · Blackrock Depths",
-        "source": "Blackrock Depths - Lord Roccor"
+        "source": "Blackrock Depths - Lord Roccor",
+        "note": "Lord Roccor · Blackrock Depths"
       },
       {
         "id": 272427,
         "name": "Howling Idol",
-        "dps": 1062.64,
+        "dps": 986.96,
         "loss": 1.96,
-        "note": "Vendor Pix Xizzix · Stranglethorn Vale",
         "source": "Vendor: Pix Xizzix",
-        "detail": "Stranglethorn Vale"
+        "detail": "Stranglethorn Vale",
+        "note": "Vendor Pix Xizzix · Stranglethorn Vale"
       }
     ]
   },
@@ -3253,7 +3258,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true
       },
@@ -3263,7 +3268,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1063.25,
+        "dps": 987.72,
         "loss": 1.29
       },
       {
@@ -3272,7 +3277,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1062.5,
+        "dps": 986.97,
         "loss": 2.04,
         "note": "Libram ~0.5g · Pristine Black Diamond ~15g on AH"
       },
@@ -3282,7 +3287,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 1058.63,
+        "dps": 983.1,
         "loss": 5.91,
         "note": "Libram ~18g · Pristine Black Diamond ~15g on AH"
       },
@@ -3292,7 +3297,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1058.46,
+        "dps": 982.93,
         "loss": 6.08
       },
       {
@@ -3301,7 +3306,7 @@
         "item": 11622,
         "name": "Lesser Arcanum of Rumination",
         "effect": "+150 mana",
-        "dps": 1058.44,
+        "dps": 982.91,
         "loss": 6.1
       },
       {
@@ -3310,7 +3315,7 @@
         "item": 11649,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Spirit",
-        "dps": 1058.28,
+        "dps": 982.75,
         "loss": 6.26
       }
     ],
@@ -3321,7 +3326,7 @@
         "spell": 1249059,
         "name": "Enchant Necklace - Agility",
         "effect": "+5 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "120 Merchant's Favor"
@@ -3332,7 +3337,7 @@
         "spell": 1249019,
         "name": "Enchant Necklace - Strength",
         "effect": "+5 Strength",
-        "dps": 1064.36,
+        "dps": 988.83,
         "loss": 0.18,
         "note": "120 Merchant's Favor"
       },
@@ -3342,7 +3347,7 @@
         "spell": 1249057,
         "name": "Enchant Necklace - Spell Power",
         "effect": "+6 spell power",
-        "dps": 1061.39,
+        "dps": 985.86,
         "loss": 3.15,
         "note": "120 Merchant's Favor"
       },
@@ -3352,7 +3357,7 @@
         "spell": 1249058,
         "name": "Enchant Necklace - Healing Power",
         "effect": "+11 healing, +4 spell damage",
-        "dps": 1061.28,
+        "dps": 985.75,
         "loss": 3.26,
         "note": "120 Merchant's Favor"
       }
@@ -3364,7 +3369,7 @@
         "spell": 1219587,
         "name": "Enchant Cloak - Agility",
         "effect": "+5 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3374,7 +3379,7 @@
         "spell": 13882,
         "name": "Enchant Cloak - Lesser Agility",
         "effect": "+3 Agility",
-        "dps": 1063.07,
+        "dps": 987.54,
         "loss": 1.47,
         "note": "Formula on AH ~0.4g"
       },
@@ -3384,7 +3389,7 @@
         "spell": 13419,
         "name": "Enchant Cloak - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1063.07,
+        "dps": 987.54,
         "loss": 1.47
       }
     ],
@@ -3394,7 +3399,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "Formula on AH ~351g"
@@ -3404,7 +3409,7 @@
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
-        "dps": 1062.72,
+        "dps": 987.19,
         "loss": 1.82
       },
       {
@@ -3412,7 +3417,7 @@
         "spell": 13700,
         "name": "Enchant Chest - Lesser Stats",
         "effect": "+2 all stats",
-        "dps": 1061.36,
+        "dps": 985.83,
         "loss": 3.18
       },
       {
@@ -3421,7 +3426,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1061.32,
+        "dps": 985.79,
         "loss": 3.22
       },
       {
@@ -3430,7 +3435,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1060.77,
+        "dps": 985.24,
         "loss": 3.77,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3440,7 +3445,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1060.22,
+        "dps": 984.69,
         "loss": 4.32
       },
       {
@@ -3448,7 +3453,7 @@
         "spell": 13626,
         "name": "Enchant Chest - Minor Stats",
         "effect": "+1 all stats",
-        "dps": 1060.01,
+        "dps": 984.48,
         "loss": 4.53
       },
       {
@@ -3457,7 +3462,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1059.67,
+        "dps": 984.14,
         "loss": 4.87
       },
       {
@@ -3466,7 +3471,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 1058.9,
+        "dps": 983.37,
         "loss": 5.64,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3475,7 +3480,7 @@
         "spell": 20028,
         "name": "Enchant Chest - Major Mana",
         "effect": "+100 mana",
-        "dps": 1058.9,
+        "dps": 983.37,
         "loss": 5.64,
         "note": "1.1% formula drop (Major Intellect +10)"
       }
@@ -3487,7 +3492,7 @@
         "spell": 1248599,
         "name": "Enchant Bracer - Superior Agility",
         "effect": "+9 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "Formula 249524 drops from Thuzadin Acolyte (Stratholme), 8.41%"
@@ -3497,7 +3502,7 @@
         "spell": 20010,
         "name": "Enchant Bracer - Superior Strength",
         "effect": "+9 Strength",
-        "dps": 1063.17,
+        "dps": 987.64,
         "loss": 1.37,
         "note": "Formula on AH ~145g"
       },
@@ -3506,7 +3511,7 @@
         "spell": 13939,
         "name": "Enchant Bracer - Greater Strength",
         "effect": "+7 Strength",
-        "dps": 1062.08,
+        "dps": 986.55,
         "loss": 2.46
       },
       {
@@ -3515,7 +3520,7 @@
         "spell": 1248497,
         "name": "Enchant Bracer - Agility",
         "effect": "+5 Agility",
-        "dps": 1061.69,
+        "dps": 986.16,
         "loss": 2.85,
         "avail": "doubtful",
         "note": "No known source"
@@ -3526,7 +3531,7 @@
         "spell": 1248460,
         "name": "Enchant Bracer - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1061.06,
+        "dps": 985.53,
         "loss": 3.48,
         "avail": "doubtful",
         "note": "Forever formula, source unchecked"
@@ -3537,7 +3542,7 @@
         "spell": 13661,
         "name": "Enchant Bracer - Strength",
         "effect": "+5 Strength",
-        "dps": 1060.85,
+        "dps": 985.32,
         "loss": 3.69
       },
       {
@@ -3546,7 +3551,7 @@
         "spell": 13536,
         "name": "Enchant Bracer - Lesser Strength",
         "effect": "+4 Strength",
-        "dps": 1059.88,
+        "dps": 984.35,
         "loss": 4.66
       },
       {
@@ -3555,7 +3560,7 @@
         "spell": 7779,
         "name": "Enchant Bracer - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1059.6,
+        "dps": 984.07,
         "loss": 4.94
       },
       {
@@ -3564,7 +3569,7 @@
         "spell": 7782,
         "name": "Enchant Bracer - Minor Strength",
         "effect": "+3 Strength",
-        "dps": 1059.33,
+        "dps": 983.8,
         "loss": 5.21
       },
       {
@@ -3573,7 +3578,7 @@
         "spell": 1220624,
         "name": "Enchant Bracer - Greater Spellpower",
         "effect": "+16 spell power",
-        "dps": 1058.45,
+        "dps": 982.92,
         "loss": 6.09,
         "note": "Merchant's Favor Honored"
       }
@@ -3585,7 +3590,7 @@
         "spell": 1248640,
         "name": "Enchant Gloves - Superior Strength",
         "effect": "+15 Strength",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "Merchant's Favor Honored"
@@ -3596,7 +3601,7 @@
         "spell": 20012,
         "name": "Enchant Gloves - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1059.49,
+        "dps": 983.96,
         "loss": 5.05,
         "note": "Formula on AH ~6g"
       },
@@ -3606,7 +3611,7 @@
         "spell": 13815,
         "name": "Enchant Gloves - Agility",
         "effect": "+7 Agility",
-        "dps": 1059.49,
+        "dps": 983.96,
         "loss": 5.05
       },
       {
@@ -3615,7 +3620,7 @@
         "spell": 20013,
         "name": "Enchant Gloves - Greater Strength",
         "effect": "+7 Strength",
-        "dps": 1059.03,
+        "dps": 983.5,
         "loss": 5.51,
         "note": "7% formula drop"
       },
@@ -3625,7 +3630,7 @@
         "spell": 13887,
         "name": "Enchant Gloves - Strength",
         "effect": "+7 Strength",
-        "dps": 1059.03,
+        "dps": 983.5,
         "loss": 5.51
       },
       {
@@ -3633,7 +3638,7 @@
         "spell": 13948,
         "name": "Enchant Gloves - Minor Haste",
         "effect": "+1% attack speed",
-        "dps": 1058.26,
+        "dps": 982.73,
         "loss": 6.28
       },
       {
@@ -3642,7 +3647,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1056.95,
+        "dps": 981.42,
         "loss": 7.59
       },
       {
@@ -3651,7 +3656,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1056.4,
+        "dps": 980.87,
         "loss": 8.14,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3661,7 +3666,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1055.84,
+        "dps": 980.31,
         "loss": 8.7
       },
       {
@@ -3670,7 +3675,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1055.29,
+        "dps": 979.76,
         "loss": 9.25
       }
     ],
@@ -3681,7 +3686,7 @@
         "item": 11647,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true
       },
@@ -3691,7 +3696,7 @@
         "item": 11645,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Strength",
-        "dps": 1063.25,
+        "dps": 987.72,
         "loss": 1.29
       },
       {
@@ -3700,7 +3705,7 @@
         "item": 18329,
         "name": "Arcanum of Rapidity",
         "effect": "+1% attack speed",
-        "dps": 1062.5,
+        "dps": 986.97,
         "loss": 2.04,
         "note": "Libram ~0.5g · Pristine Black Diamond ~15g on AH"
       },
@@ -3710,7 +3715,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1060.93,
+        "dps": 985.4,
         "loss": 3.61
       },
       {
@@ -3719,7 +3724,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1060.38,
+        "dps": 984.85,
         "loss": 4.16,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3729,7 +3734,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1059.83,
+        "dps": 984.3,
         "loss": 4.71
       },
       {
@@ -3738,7 +3743,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1059.28,
+        "dps": 983.75,
         "loss": 5.26
       },
       {
@@ -3747,7 +3752,7 @@
         "item": 18330,
         "name": "Arcanum of Focus",
         "effect": "+8 spell power",
-        "dps": 1058.63,
+        "dps": 983.1,
         "loss": 5.91,
         "note": "Libram ~18g · Pristine Black Diamond ~15g on AH"
       },
@@ -3757,7 +3762,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 1058.51,
+        "dps": 982.98,
         "loss": 6.03,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3767,7 +3772,7 @@
         "item": 11648,
         "name": "Lesser Arcanum of Voracity",
         "effect": "+8 Intellect",
-        "dps": 1058.46,
+        "dps": 982.93,
         "loss": 6.08
       }
     ],
@@ -3777,7 +3782,7 @@
         "spell": 20023,
         "name": "Enchant Boots - Greater Agility",
         "effect": "+7 Agility",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
         "note": "Formula on AH ~8g"
@@ -3787,7 +3792,7 @@
         "spell": 13935,
         "name": "Enchant Boots - Agility",
         "effect": "+5 Agility",
-        "dps": 1063.07,
+        "dps": 987.54,
         "loss": 1.47
       },
       {
@@ -3796,7 +3801,7 @@
         "spell": 13637,
         "name": "Enchant Boots - Lesser Agility",
         "effect": "+4 Agility",
-        "dps": 1062.42,
+        "dps": 986.89,
         "loss": 2.12
       },
       {
@@ -3805,7 +3810,7 @@
         "spell": 7867,
         "name": "Enchant Boots - Minor Agility",
         "effect": "+3 Agility",
-        "dps": 1061.69,
+        "dps": 986.16,
         "loss": 2.85
       },
       {
@@ -3814,7 +3819,7 @@
         "spell": 1254965,
         "name": "Forceful Rugged Armor Kit",
         "effect": "+10 AP, +40 armor",
-        "dps": 1061.66,
+        "dps": 986.13,
         "loss": 2.88
       },
       {
@@ -3823,7 +3828,7 @@
         "spell": 1255073,
         "name": "Forceful Thick Armor Kit",
         "effect": "+8 AP, +32 armor",
-        "dps": 1061.11,
+        "dps": 985.58,
         "loss": 3.43,
         "note": "60 Merchant's Favor, Friendly"
       },
@@ -3833,7 +3838,7 @@
         "spell": 1255095,
         "name": "Forceful Heavy Armor Kit",
         "effect": "+6 AP, +24 armor",
-        "dps": 1060.56,
+        "dps": 985.03,
         "loss": 3.98
       },
       {
@@ -3842,7 +3847,7 @@
         "spell": 1255123,
         "name": "Forceful Medium Armor Kit",
         "effect": "+4 AP, +16 armor",
-        "dps": 1060.01,
+        "dps": 984.48,
         "loss": 4.53
       },
       {
@@ -3851,7 +3856,7 @@
         "spell": 1254966,
         "name": "Mystic Rugged Armor Kit",
         "effect": "+6 spell power, +40 armor",
-        "dps": 1059.25,
+        "dps": 983.72,
         "loss": 5.29,
         "note": "90 Merchant's Favor, Honored"
       },
@@ -3861,7 +3866,7 @@
         "spell": 1255074,
         "name": "Mystic Thick Armor Kit",
         "effect": "+5 spell power, +32 armor",
-        "dps": 1059.19,
+        "dps": 983.66,
         "loss": 5.35
       }
     ],
@@ -3870,27 +3875,26 @@
         "id": 1896,
         "spell": 20030,
         "name": "Enchant 2H Weapon - Superior Impact",
-        "dps": 1065.35,
-        "loss": -0.82,
-        "note": "Formula on AH ~25g"
-      },
-      {
-        "id": 1900,
-        "spell": 20034,
-        "name": "Enchant Weapon - Crusader",
-        "dps": 1064.54,
+        "dps": 989.01,
         "loss": 0,
         "bis": true,
-        "note": "Formula on AH ~400g"
+        "note": "Formula on AH ~25g"
       },
       {
         "id": 2646,
         "spell": 27837,
         "name": "Enchant 2H Weapon - Agility",
         "effect": "+25 Agility",
-        "dps": 1063.66,
-        "loss": 0.88,
+        "dps": 986.7,
+        "loss": 2.32,
         "note": "Timbermaw rep, tier unknown"
+      },
+      {
+        "id": 963,
+        "spell": 13937,
+        "name": "Enchant 2H Weapon - Greater Impact",
+        "dps": 984.31,
+        "loss": 4.71
       },
       {
         "id": 1248668,
@@ -3898,41 +3902,33 @@
         "spell": 1248668,
         "name": "Enchant 2H Weapon - Strength",
         "effect": "+25 Strength",
-        "dps": 1060.83,
-        "loss": 3.71,
+        "dps": 984.3,
+        "loss": 4.72,
         "avail": "doubtful",
         "note": "No known source"
-      },
-      {
-        "id": 963,
-        "spell": 13937,
-        "name": "Enchant 2H Weapon - Greater Impact",
-        "dps": 1060.67,
-        "loss": 3.87
       },
       {
         "id": 13695,
         "game": 8205,
         "spell": 13695,
         "name": "Enchant 2H Weapon - Impact",
-        "dps": 1058.33,
-        "loss": 6.21
+        "dps": 981.95,
+        "loss": 7.06
       },
       {
-        "id": 2564,
-        "spell": 23800,
-        "name": "Enchant Weapon - Agility",
-        "effect": "+15 Agility",
-        "dps": 1056.2,
-        "loss": 8.33,
-        "note": "Timbermaw rep, tier unknown"
+        "id": 1900,
+        "spell": 20034,
+        "name": "Enchant Weapon - Crusader",
+        "dps": 981.23,
+        "loss": 7.78,
+        "note": "Formula on AH ~259g · ~25g mats"
       },
       {
         "id": 1897,
         "spell": 20031,
         "name": "Enchant Weapon - Superior Striking",
-        "dps": 1055.99,
-        "loss": 8.55,
+        "dps": 979.6,
+        "loss": 9.41,
         "note": "Formula on AH ~50g"
       },
       {
@@ -3940,17 +3936,27 @@
         "game": 1897,
         "spell": 13529,
         "name": "Enchant 2H Weapon - Lesser Impact",
-        "dps": 1055.99,
-        "loss": 8.55
+        "dps": 979.6,
+        "loss": 9.41
       },
       {
-        "id": 34,
-        "spell": 7218,
-        "name": "Iron Counterweight",
-        "effect": "+3% attack speed",
-        "dps": 1054.52,
-        "loss": 10.02,
-        "note": "Iron Counterweight on AH ~0.2g"
+        "id": 2564,
+        "spell": 23800,
+        "name": "Enchant Weapon - Agility",
+        "effect": "+15 Agility",
+        "dps": 979.31,
+        "loss": 9.7,
+        "note": "Timbermaw rep, tier unknown"
+      },
+      {
+        "id": 2563,
+        "spell": 23799,
+        "name": "Enchant Weapon - Strength",
+        "effect": "+15 Strength",
+        "dps": 977.76,
+        "loss": 11.25,
+        "avail": "doubtful",
+        "note": "Thorium Brotherhood rep, tier unknown"
       }
     ]
   }
