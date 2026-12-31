@@ -116,7 +116,11 @@ func (druid *Druid) newFerociousBiteSpellConfig(rank FerociousBiteRankInfo) core
 	// points 20 that the server reads, and the tooltip names no number. The sim takes the most
 	// literal reading, as wowsims/forever does: the Bite still deals its rank's damage a point of
 	// extra Energy, and spends only its 35. The dummy's 20 is not used (the report's
-	// druid_predatory_discipline assumption).
+	// druid_predatory_discipline assumption). Forever's Warcraft Logs bear it out (2026-12-31, two
+	// checks): with the talent all 343 landed level 60 Bites of 27 cats cost 34 to 35 Energy, and
+	// the damage still rises with the excess Energy by about the rank's 3.1 a point (0.97 [0.93,
+	// 1.02] of it on the raw rank 5 numbers, 1.11 [1.01, 1.19] at level 60, which leans on the
+	// damage multipliers; 1.2 is ruled out).
 	keepsExtraEnergy := druid.Talents.PredatoryDiscipline
 
 	// The November 2 development notes raise the base points and the attack power part by about

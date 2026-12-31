@@ -131,6 +131,49 @@ func TestExposePreyWindow(t *testing.T) {
 	}
 }
 
+// TestDodgeKeepsExposePreyWindow checks that a dodge opens Mongoose Bite for 5 sec but never shortens
+// an Expose Prey window with 5 sec or more left (user ruling 2026-12-31, Forever's Warcraft Logs: 5
+// of 6 Expose Prey windows with a later dodge and no bite ran the full 10.0 sec).
+func TestDodgeKeepsExposePreyWindow(t *testing.T) {
+	sim, hunter := newHunterSim(t, "--500230230250122151", &proto.Debuffs{})
+	// The trigger reads only the outcome, so any spell stands in for the mob's swing.
+	dodge := func(at time.Duration) {
+		sim.CurrentTime = at
+		result := hunter.WingClip.NewResult(&hunter.Unit)
+		result.Outcome = core.OutcomeDodge
+		hunter.OnSpellHitTaken(sim, hunter.WingClip, result)
+	}
+	window := func() time.Duration {
+		if !hunter.DefensiveState.IsActive() {
+			return 0
+		}
+		return hunter.DefensiveState.RemainingDuration(sim)
+	}
+
+	// A dodge with no window open opens one for 5 sec.
+	dodge(0)
+	if got := window(); got != 5*time.Second {
+		t.Errorf("a dodge opened Mongoose Bite for %v, want 5s", got)
+	}
+	hunter.DefensiveState.Deactivate(sim)
+
+	// Expose Prey's 10 sec window, as its proc opens it.
+	hunter.DefensiveState.Duration = 10 * time.Second
+	hunter.DefensiveState.Activate(sim)
+	for _, c := range []struct {
+		at, want time.Duration
+	}{
+		{3 * time.Second, 7 * time.Second}, // 7 sec left: the dodge keeps the window to its end
+		{5 * time.Second, 5 * time.Second}, // 5 sec left: unchanged either way
+		{7 * time.Second, 5 * time.Second}, // 3 sec left: the dodge's 5 sec run longer
+	} {
+		dodge(c.at)
+		if got := window(); got != c.want {
+			t.Errorf("a dodge at %v into Expose Prey leaves Mongoose Bite open %v, want %v", c.at, got, c.want)
+		}
+	}
+}
+
 // TestImprovedTrackingGenericBoss checks that Improved Tracking's 5% counts against the generic
 // Level 60 boss (type Unknown, standards 19), whose real type a hunter can always track, and
 // against a Humanoid, but not against a Mechanical, which no tracking covers.
