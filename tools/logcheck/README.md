@@ -35,12 +35,16 @@ This checks every stretch of the archived logs that we haven't checked yet. The 
 (`.claude/skills/log-audit/SKILL.md`) runs it and triages what it flags.
 
 It splits each log into windows where the sim's character holds still: one of our characters,
-with the same gear, talents and level all through. It cuts at each change BayovCore's history
-recorded, at each change of the item level on our casts that the history doesn't have, at each
-logout or `/reload`, and at breaks of more than 30 minutes between fights. It runs logcheck on
-each new window (four at a time) and saves the report in `~/forever-logs/audit/reports/`. The
-ledger `~/forever-logs/audit/ledger.jsonl` keeps each window with its flags, so the next audit
-skips it. A window with fewer than 60 of our attacks is noted as skipped.
+with the same talents and level all through. It cuts at each level up or talent change
+BayovCore's history recorded, at each change of the item level on our casts that the history
+doesn't have, at each logout or `/reload`, and at breaks of more than 30 minutes between fights.
+A gear swap the history recorded doesn't cut, because the report follows it (Gear swaps, below).
+It runs logcheck on each new window (four at a time) and saves the report in
+`~/forever-logs/audit/reports/`. The ledger `~/forever-logs/audit/ledger.jsonl` keeps each window
+with its flags, so the next audit skips it. A window with fewer than 60 of our attacks is noted as
+skipped, and so is a window of a class logcheck doesn't sim yet (priests and warriors), so its
+log still settles. When the audit cuts a log another way than before, the ledger marks the old
+windows that are gone as superseded, and a window that now ends elsewhere runs again.
 
 A window waits until the history covers it, because WoW saves the history only at logout and
 `/reload`. The addon writes a logout record just before WoW saves, so a window is ready once
@@ -218,9 +222,18 @@ replayed in every level's run.
   happened somewhere between them, so the warning says which exports bracket it. With no export
   before or after the window, a note says changes at that end don't show. Between two history
   records the warning gives the time of the change instead, and a change recorded after the
-  window ends isn't one. Weapon skill ups are summed into one line per skill, because history
-  has a record for each point. Without history, take an export right before and right after a
-  test to pin it down.
+  window ends isn't one. A gear swap between two history records isn't a warning, because the
+  sim follows it (Gear swaps). Weapon skill ups are summed into one line per skill, because
+  history has a record for each point. Without history, take an export right before and right
+  after a test to pin it down.
+- **Gear swaps.** The user's addon swaps trinkets all through a fight, and BayovCore's history
+  records each swap. So the sim follows them: the report builds the character for each set of
+  gear the window had, sims the whole window in each set, and counts each set's results only
+  while the log wore that set. A set we wore more than once is one sim. The header lists the
+  sets, and each set gets a sheet check (the first in full, the others in a line). A swap goes
+  2 seconds before its record, since the addon waits for 2 seconds of quiet. A trinket's use
+  buff that stays up after we swap the trinket out comes from the log, like a buff from others.
+  Only swaps between two history records are followed: `-export` sims one export for all of it.
 - **Our logged stats changed.** Each of our casts carries max health, attack power, spell power,
   armor and item level. A change means a gear swap, a stat buff or a level up (more health with
   the same item level says a level up or a buff), and the sim uses the export's gear for the

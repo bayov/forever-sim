@@ -44,6 +44,22 @@ type plan struct {
 	// the share of those attempts, or 1 with -behind.
 	melee  meleeSide
 	behind float64
+	// record limits what we count to these stretches of the window, the ones a gear set covers
+	// (gearSets). Nil counts all of it.
+	record [][2]time.Duration
+}
+
+// records says whether we count what happens at this time from the window's start.
+func (p *plan) records(at time.Duration) bool {
+	if p.record == nil {
+		return true
+	}
+	for _, s := range p.record {
+		if at >= s[0] && at < s[1] {
+			return true
+		}
+	}
+	return false
 }
 
 // timedStats are stats from a time in the window on.
@@ -65,6 +81,7 @@ type recorder struct {
 	char        *core.Character
 	manaMetrics *core.ResourceMetrics
 	tallies     *tallies
+	plan        *plan
 }
 
 var (
@@ -92,11 +109,15 @@ func installHook() {
 func (rec *recorder) watch(unit *core.Unit) {
 	core.MakePermanent(unit.RegisterAura(core.Aura{
 		Label: "logcheck recorder",
-		OnSpellHitDealt: func(_ *core.Aura, _ *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			rec.record(spell, result, false)
+		OnSpellHitDealt: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			if rec.plan == nil || rec.plan.records(sim.CurrentTime) {
+				rec.record(spell, result, false)
+			}
 		},
-		OnPeriodicDamageDealt: func(_ *core.Aura, _ *core.Simulation, spell *core.Spell, result *core.SpellResult) {
-			rec.record(spell, result, true)
+		OnPeriodicDamageDealt: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+			if rec.plan == nil || rec.plan.records(sim.CurrentTime) {
+				rec.record(spell, result, true)
+			}
 		},
 	}))
 }
@@ -215,6 +236,7 @@ func replayOnce(base *proto.Player, p *plan, seed int64, behind bool) (*tallies,
 	}, simsignals.CreateSignals())
 	value, _ := recorders.LoadAndDelete(sim.Environment)
 	rec := value.(*recorder)
+	rec.plan = p
 	char := rec.char
 	stats := &replayStats{failed: map[string]int{}, missing: map[string]int32{}}
 
@@ -262,16 +284,20 @@ func replayOnce(base *proto.Player, p *plan, seed int64, behind bool) (*tallies,
 					char.AddMana(sim, char.MaxMana()-char.CurrentMana(), rec.manaMetrics)
 				}
 				if spell.Cast(sim, char.CurrentTarget) {
-					stats.cast++
-					if tries > 0 {
-						stats.late++
+					if p.records(c.at) {
+						stats.cast++
+						if tries > 0 {
+							stats.late++
+						}
 					}
 					return
 				}
 			}
 			tries++
 			if tries > 20 {
-				stats.failed[c.name]++
+				if p.records(c.at) {
+					stats.failed[c.name]++
+				}
 				return
 			}
 			at(sim.CurrentTime+100*time.Millisecond, attempt)

@@ -10,11 +10,12 @@ flags and GUIDs in the log, not names. BayovCore writes the GUID into history re
 
 ## How windows are cut
 
-- At gear, talent and level changes in the history (not skill ups; the report warns about
-  those), item level changes on our casts the history missed, each logout and `/reload`, and
+- At talent and level changes in the history (not gear swaps, which the report follows, and not
+  skill ups, which it warns about), item level changes on our casts the history missed, each
+  logout and `/reload`, and
   breaks over 30 minutes between fights.
 - Windows under 60 of our attacks on mobs are skipped, so a leveling character's first windows
-  mostly are. A character with no history waits until its log has been quiet 30 minutes.
+  mostly are. So are windows of a class logcheck doesn't sim (priests and warriors). A character with no history waits until its log has been quiet 30 minutes.
 - Logs from 2026-10-10 to 10-12 predate the history: they use pasted exports, mostly have
   `change` flags, and stay in the ledger as a baseline.
 - An archived log with no waiting windows goes in `~/forever-logs/audit/settled.json` with its
