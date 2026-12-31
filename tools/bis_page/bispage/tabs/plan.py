@@ -143,6 +143,13 @@ class Sources:
         bd = luatab.parse_assign(ctx.wow_path(rcfg['bis_data']), 'NS.UpgradesBiSData')
         game = next(l for l in bd['lists'] if l['id'] == cfg['game_list'])
         self.game_e = {e['id']: e for v in game['slots'].values() for e in v}
+        # BayovCore's auction prices are from its last build. The newest scan's go first.
+        for e in self.game_e.values():
+            if not e.get('ah') or not ctx.prices or (e.get('sfx') and not e.get('bonus')):
+                continue
+            got = ctx.prices.of(e['id'], e.get('bonus') if e.get('sfx') else None)
+            if got:
+                e['ah'] = int(round(got[0] * 10000))
         self.sources = bd['sources']
         self.turnins = bd['turnins']
         done = cfg.get('turnins_done')
