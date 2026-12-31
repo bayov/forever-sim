@@ -33,7 +33,7 @@ PART_INFO = {
     'shadowmeld': ('Shadowmeld', 'Slip into the shadows, 2 min cooldown in combat. It is not stealth: Ravage, Pounce, Ambush and Garrote cannot follow it.'),
     'leyline': ('Read Leyline', 'A 2s cast that raises health and mana regeneration by 50% for 15s away from a Ley Line, 2 min cooldown.'),
     'mind': ('Expansive Mind', 'Maximum Mana, Rage or Energy increased by 5%.'),
-    'eureka': ('Eureka!', 'For 8s, direct damage abilities cost 10% less and deal 10% more damage (DoTs too for Warlocks, heals too for Priests), 2 min cooldown.'),
+    'eureka': ('Eureka!', 'For 8s, direct damage abilities cost 10% less and deal 10% more damage (Drain Life, Drain Soul and Wrack ticks too for Warlocks, heals too for Priests), 2 min cooldown.'),
     'bloodfury': ('Blood Fury', 'Attack power and spell power increased by 10% for 15s, 2 min cooldown.'),
     'touch': ('Touch of the Grave', 'Spells and attacks have a 20% chance (30% for Mages, Priests and Warlocks) to deal Shadow damage equal to 5% of your maximum health and heal you for it. At most once every 15s, and it cannot crit.'),
     'endurance': ('Endurance', 'Health increased by 5%.'),
