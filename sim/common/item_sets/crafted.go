@@ -9,27 +9,32 @@ import (
 // Keep these in alphabetical order.
 
 // https://www.wowhead.com/classic/item-set=489/black-dragon-mail
+//
+// The set has three pieces, so Classic's 4-piece (+10 Fire Resistance) was never reached, and
+// Forever's client has no row for it (ItemSetSpell, 1.60.1.71619). Under Forever the 2-piece's hit
+// (15464) is melee and spell hit, as wowsims/forever has it.
 var ItemSetBlackDragonMail = core.NewItemSet(core.ItemSet{
 	Name: "Black Dragon Mail",
 	ID:   489,
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// Improves your chance to hit by 1%.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.MeleeHit, 1)
 		},
 		// Improves your chance to get a critical strike by 2%.
-		3: func(agent core.Agent) {
-			character := agent.GetCharacter()
-			character.AddStat(stats.MeleeCrit, 2*core.CritRatingPerCritChance)
-		},
-		// +10 Fire Resistance.
-		4: func(agent core.Agent) {
-			character := agent.GetCharacter()
-			character.AddStat(stats.FireResistance, 10)
-		},
-	},
+		3: blackDragonMailCrit,
+	}, map[int32]core.ApplyEffect{
+		// 15464: +1% hit with melee attacks and with spells.
+		2: core.SetBonusStats(stats.Stats{stats.MeleeHit: 1, stats.SpellHit: 1}),
+		// 7598: +2% crit with melee and ranged attacks.
+		3: blackDragonMailCrit,
+	}),
 })
+
+func blackDragonMailCrit(agent core.Agent) {
+	agent.GetCharacter().AddStat(stats.MeleeCrit, 2*core.CritRatingPerCritChance)
+}
 
 // https://www.wowhead.com/classic/item-set=491/blue-dragon-mail
 var ItemSetBlueDragonMail = core.NewItemSet(core.ItemSet{
@@ -53,8 +58,8 @@ var ItemSetBlueDragonMail = core.NewItemSet(core.ItemSet{
 var ItemSetBloodsoulEmbrace = core.NewItemSet(core.ItemSet{
 	Name: "Bloodsoul Embrace",
 	Bonuses: map[int32]core.ApplyEffect{
-		// Restores 12 mana per 5 sec.
-		2: func(agent core.Agent) {
+		// Restores 12 mana per 5 sec (21636, at 3 pieces: client 1.60.1.71619 and Classic).
+		3: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.MP5, 12)
 		},
@@ -76,6 +81,9 @@ var ItemSetBloodvineGarb = core.NewItemSet(core.ItemSet{
 })
 
 // https://www.wowhead.com/classic/item-set=442/blood-tiger-harness
+//
+// The client's set requires Leatherworking 300 (ItemSet RequiredSkill 165, 1.60.1.71619), as
+// wowsims/forever has it.
 var ItemSetBloodTigerHarness = core.NewItemSet(core.ItemSet{
 	Name: "Blood Tiger Harness",
 	Bonuses: map[int32]core.ApplyEffect{
@@ -83,6 +91,9 @@ var ItemSetBloodTigerHarness = core.NewItemSet(core.ItemSet{
 		// Improves your chance to get a critical strike with spells by 1%.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
+			if !character.HasProfession(proto.Profession_Leatherworking) {
+				return
+			}
 			character.AddStat(stats.MeleeCrit, 1*core.CritRatingPerCritChance)
 			character.AddStat(stats.SpellCrit, 1*core.SpellCritRatingPerCritChance)
 		},
@@ -304,13 +315,17 @@ var ItemSetStormshroudArmor = core.NewItemSet(core.ItemSet{
 })
 
 // https://www.wowhead.com/classic/item-set=444/the-darksoul
+//
+// The client's set requires Blacksmithing 300 (ItemSet RequiredSkill 164, 1.60.1.71619).
 var ItemSetTheDarksoul = core.NewItemSet(core.ItemSet{
 	Name: "The Darksoul",
 	Bonuses: map[int32]core.ApplyEffect{
-		// Increased Defense +20.
-		2: func(agent core.Agent) {
+		// Increased Defense +20 (21416, at 3 pieces: client 1.60.1.71619 and Classic).
+		3: func(agent core.Agent) {
 			character := agent.GetCharacter()
-			character.AddStat(stats.Defense, 20)
+			if character.HasProfession(proto.Profession_Blacksmithing) {
+				character.AddStat(stats.Defense, 20)
+			}
 		},
 	},
 })

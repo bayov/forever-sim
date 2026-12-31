@@ -85,8 +85,7 @@ var ItemSetDemoniacsThreads = core.NewItemSet(core.ItemSet{
 	Bonuses: map[int32]core.ApplyEffect{
 		// Increases damage and healing done by magical spells and effects by up to 12.
 		2: func(agent core.Agent) {
-			warlock := agent.(WarlockAgent).GetWarlock()
-			warlock.AddStat(stats.SpellPower, 12)
+			agent.GetCharacter().AddStat(stats.SpellPower, 12)
 		},
 		// 3 pieces: Increases the damage of Corruption by 2% (24486, a SPELLMOD_DOT row).
 		3: func(agent core.Agent) {

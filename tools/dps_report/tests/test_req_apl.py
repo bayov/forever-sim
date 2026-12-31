@@ -1,5 +1,5 @@
 """Every request plays the APL file its meta names, with the meta's talents (req_apl.py), so a re-tuned rotation
-reaches the report. After a class's presets script writes its APLs, `req_apl.py sync` copies them in.
+reaches the report, and talents that a preset of its class has. After a class's presets script writes its APLs, `req_apl.py sync` copies them in.
 
 Run: python3 -m unittest discover -s tools/dps_report/tests
 No sims run.

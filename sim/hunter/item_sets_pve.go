@@ -108,8 +108,7 @@ var ItemSetPredatorsArmor = core.NewItemSet(core.ItemSet{
 	Bonuses: map[int32]core.ApplyEffect{
 		// (2) Set: +20 Attack Power.
 		2: func(agent core.Agent) {
-			hunter := agent.(HunterAgent).GetHunter()
-			hunter.AddStats(stats.Stats{
+			agent.GetCharacter().AddStats(stats.Stats{
 				stats.AttackPower:       20,
 				stats.RangedAttackPower: 20,
 			})

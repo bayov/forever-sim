@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """req_apl.py: a request's rotation is the APL file its meta names (meta `apl`, ui/<spec>/apls/<apl>.apl.json), so the
-two can't drift apart.
+two can't drift apart. Its talents are one of the talent presets of its class (ui/*<class>/presets.ts), for the same
+reason.
 
   python3 tools/dps_report/req_apl.py sync [--talents T] <id>...   copy each request's APL file into req/<id>.json as its
                                                                    rotation (and T as its talents, request and meta)
-  python3 tools/dps_report/req_apl.py check                        list the requests whose rotation is not their APL file
+  python3 tools/dps_report/req_apl.py check                        list the requests whose rotation is not their APL file, or whose talents
+                                                                   aren't a preset of their class
 
 Run from the repository root. The class preset scripts call `sync` after writing an APL (tools/rotopt/warrior_presets.sh),
 and tests/test_req_apl.py runs `check`.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -21,6 +23,21 @@ KNOWN_DRIFT = {
     'druid__balance', 'druid__feral-cat', 'druid__feral-cat-duty-ff', 'priest__shadow', 'priest__shadow-holy',
     'shaman__elemental-level60',
 }
+
+
+# Requests whose talents are in no presets.ts of their class, each with why.
+KNOWN_TALENT_DRIFT = set()
+
+
+def preset_talents(cls):
+    """The talent strings in the presets.ts of every spec of the class (ui/hunter, ui/elemental_shaman, ...)."""
+    name, found = cls.lower(), set()
+    for path in glob.glob(os.path.join(ROOT, 'ui', '*', 'presets.ts')):
+        spec = os.path.basename(os.path.dirname(path))
+        if spec == name or spec.endswith('_' + name):
+            with open(path) as f:
+                found.update(re.findall(r"talentsString:\s*['\"]([0-9-]+)['\"]", f.read()))
+    return found
 
 
 def apl_path(meta):
@@ -61,16 +78,19 @@ def sync(ids, talents=None):
 
 
 def check():
-    """The ids whose rotation is not their APL file, or whose meta talents aren't the request's, with KNOWN_DRIFT
-    left out."""
+    """The ids whose rotation is not their APL file, or whose meta talents aren't the request's (KNOWN_DRIFT left
+    out of both), and the ids whose talents no preset of their class has (KNOWN_TALENT_DRIFT left out)."""
     bad = []
     for meta_path in sorted(glob.glob(os.path.join(REQ, '*.meta.json'))):
         meta = load(meta_path)
         rid = meta['id']
         path = apl_path(meta)
+        pl = player(load(os.path.join(REQ, rid + '.json')))
+        talents = pl.get('talentsString')
+        if rid not in KNOWN_TALENT_DRIFT and talents not in preset_talents(meta['class']):
+            bad.append(f'{rid}: talents {talents} are in no {meta["class"]} presets.ts')
         if rid in KNOWN_DRIFT or not path:
             continue
-        pl = player(load(os.path.join(REQ, rid + '.json')))
         if pl.get('rotation') != load(path):
             bad.append(f'{rid}: rotation is not {os.path.relpath(path, ROOT)}')
         elif meta.get('talents') and meta['talents'] != pl.get('talentsString'):

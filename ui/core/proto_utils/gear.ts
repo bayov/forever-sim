@@ -12,8 +12,9 @@ type InternalGear = Record<ItemSlot, EquippedItem | null>;
  * one unique-equip category (Don Julio's Band and Don Rodrigo's Band, say).
  */
 export function uniqueEquipConflict(a: Item, b: Item): boolean {
-	if (a.id == b.id) return a.unique;
-	return a.uniqueCategory != 0 && a.uniqueCategory == b.uniqueCategory;
+	// A category covers two copies of one item too (Talisman of Arathor isn't flagged unique).
+	if (a.uniqueCategory != 0 && a.uniqueCategory == b.uniqueCategory) return true;
+	return a.id == b.id && a.unique;
 }
 
 abstract class BaseGear {

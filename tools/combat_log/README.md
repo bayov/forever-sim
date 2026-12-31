@@ -42,13 +42,13 @@ so a script that checks the mark at the damage line calls those hits unmarked.
 
 ## The archive
 
-`archive.sh` copies every `WoWCombatLog-*.txt` into `~/forever-logs/<flavor>/`, so the logs
-outlive the beta install. The client never deletes its combat logs, but uninstalling the beta
-takes the whole `Logs` folder with it. Nothing runs it on a schedule. `tools/logcheck` runs it
-before it reads a log, so each `/log-audit` run (by hand or hourly) brings the archive up to
-date. `logcheck -audit` compresses a log once it's a day old and fully audited. `FLAVORS` in
-the script lists the game folders it copies, so add the live Forever folder there when it
-exists.
+`~/wow-combat-logs` is the only archive of our combat logs, as `<client>/WoWCombatLog-*.txt.xz`.
+The wow repo's `/sync` adds the new ones (its `archive.py`) and deletes the game's raw logs it
+holds once they are a week old. Read one with `xz -dc`. A `/sync` can be a week after we
+played, so `archive.sh` copies the game's logs that the archive doesn't hold in full yet into
+`~/.cache/forever-sim/live-logs/<client>/`, and drops each copy once the archive has it.
+`tools/logcheck` runs it before it reads a log, and reads both (`tools/logcheck/logs.go`).
+`FLAVORS` in the script lists the game folders it copies from (`_forever_`).
 
 The `/bayov export` JSONs go in `~/forever-logs/exports/` as `export-<date>_<time>.json`,
 named after their `when.date`. `tools/logcheck` pairs each log window with the export taken
@@ -58,8 +58,9 @@ closest before it.
 game's saved variables (`SavedVariables/BayovExportHistory.lua` since 2026-10-22, and
 `BayovCore.lua` before that) into `~/forever-logs/history/`. The addon records each
 gear swap, talent change, level up and skill up as it happens, and keeps the last 7 days. We
-keep every record, so the archive is the only full copy. That's why an audit has to run at
-least once a week, or the oldest records are gone before we copy them. `tools/logcheck` rebuilds an export
+keep every record, so `~/forever-logs/history/` is the only full copy. That's why an audit has
+to run at least once a week, or the oldest records are gone before we copy them. The wow repo's
+`/sync` backs the folder up into `~/wow-combat-logs/history/` once a month. `tools/logcheck` rebuilds an export
 for each record (its README has the details).
 
 Some scripts hold numbers from one character and one day, like the weapon models in
