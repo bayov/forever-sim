@@ -27,7 +27,7 @@ class Noise(unittest.TestCase):
     def test_bench_row(self):
         # 0.1% of the scoreRef per 1.0 of noise
         self.assertAlmostEqual(phase0_check.noise_of({'bench': 'tank', 'scoreRef': 3000}, 1.0), 15.0)
-        self.assertAlmostEqual(phase0_check.noise_of({'bench': 'heal', 'scoreRef': 130}, 2.0), 3.9)
+        self.assertAlmostEqual(phase0_check.noise_of({'bench': 'heal', 'scoreRef': 1100}, 2.0), 33.0)
 
 
 def pool_file(items, excluded=()):
@@ -161,7 +161,7 @@ def pack(path, tables):
 class HealBench(unittest.TestCase):
     """A healer list's score against the Healing pack's carries (the Holy priest list sat 1.4% over, 2026-11-27)."""
 
-    ROW = {'dir': 'heal', 'bench': 'heal', 'scoreRef': 130, 'healRoles': 'tank,raid',
+    ROW = {'dir': 'heal', 'bench': 'heal', 'scoreRef': 1100, 'healRoles': 'tank,raid',
            'reqFile': 'tools/healbench/req/holy.json', 'raidReqFile': 'tools/healbench/req/holy_raid.json'}
     TABLES = {'tank_onyxia.txt': {'holy': 1.2, 'other': 2.0}, 'tank_ragnaros.txt': {'holy': 0.6},
               'raid_onyxia.txt': {'holy_raid': 1.0}, 'raid_ragnaros.txt': {'holy_raid': 1.4}}
@@ -171,8 +171,8 @@ class HealBench(unittest.TestCase):
             pack(f'{d}/heal.tgz', self.TABLES)
             tables = phase0_check.heal_tables(f'{d}/heal.tgz')
         self.assertEqual(tables[('tank', 'onyxia')], {'holy': 1.2, 'other': 2.0})
-        # tank mean 0.9, raid mean 1.2: 105
-        self.assertAlmostEqual(phase0_check.heal_bench_score(self.ROW, tables), 105.0)
+        # tank mean 0.9, raid mean 1.2: 1.05 carried
+        self.assertAlmostEqual(phase0_check.heal_bench_score(self.ROW, tables), 1.05 * phase0_check.HEAL_POINTS)
         self.assertIsNone(phase0_check.heal_bench_score(dict(self.ROW, reqFile='x/none.json'), tables))
 
     def run_check(self, list_score):
@@ -205,13 +205,14 @@ class HealBench(unittest.TestCase):
             sys.argv = argv
 
     def test_within(self):
-        # 0.9% over the bench's 105
-        self.assertEqual(self.run_check(105.95), [])
+        # 0.9% over the bench
+        self.assertEqual(self.run_check(round(1.0595 * phase0_check.HEAL_POINTS, 2)), [])
 
     def test_over(self):
-        found = self.run_check(106.5)
+        score = round(1.065 * phase0_check.HEAL_POINTS, 2)
+        found = self.run_check(score)
         self.assertEqual(len(found), 1)
-        self.assertIn("holy: list score 106.5 is +1.4% off the Healing bench's 105.00", found[0])
+        self.assertIn(f"holy: list score {score} is +1.4% off the Healing bench's {1.05 * phase0_check.HEAL_POINTS:.2f}", found[0])
 
 
 if __name__ == '__main__':

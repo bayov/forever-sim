@@ -66,7 +66,7 @@ def faction_of(race):
 
 
 # The bench ranks run at 1000 iterations, and their noise is far above 0.1% of scoreRef: about 2 standard errors is
-# 0.5% of scoreRef on tankbench (warrior 17, paladin 14 points) and 1.5% on healbench (about 2 points at 130),
+# 0.5% of scoreRef on tankbench (warrior 17, paladin 14 points) and 1.5% on healbench (about 17 points at 1100),
 # as measured in the 2026-11-25 Phase 0 tank and healer round.
 BENCH_NOISE_PCT = {'tank': 0.5, 'heal': 1.5}
 
@@ -74,6 +74,9 @@ BENCH_NOISE_PCT = {'tank': 0.5, 'heal': 1.5}
 # How far a healer list's score may sit from the Healing report's bench, in percent of the bench score (see above).
 LIST_BENCH_PCT = {'heal': 1.0}
 HEAL_PACK = 'tools/dps_report/raw/bench/heal.tgz'
+# A healer's score per 1.0 of damage carried, the scale rotopt's lists are on.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../rotopt/heal_scale.json')) as _f:
+    HEAL_POINTS = json.load(_f)['pointsPerCarry']
 
 
 def heal_tables(pack):
@@ -100,7 +103,7 @@ def heal_tables(pack):
 
 
 def heal_bench_score(row, tables):
-    """A healer row's score on the bench: 100 x the mean over its roles (healRoles) of its request's mean carry over
+    """A healer row's score on the bench: HEAL_POINTS x the mean over its roles (healRoles) of its request's mean carry over
     the bosses, the tank role on reqFile and the raid role on raidReqFile. None when a role has no carries."""
     means = []
     for role in row.get('healRoles', 'tank').split(','):
@@ -110,7 +113,7 @@ def heal_bench_score(row, tables):
         if not carries:
             return None
         means.append(sum(carries) / len(carries))
-    return 100 * sum(means) / len(means)
+    return HEAL_POINTS * sum(means) / len(means)
 
 
 def noise_of(row, noise):

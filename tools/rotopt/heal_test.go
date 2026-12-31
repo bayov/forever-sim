@@ -61,21 +61,21 @@ func TestHealGainNoise(t *testing.T) {
 	for i := 0; i < 20; i++ {
 		fails[i*50] = 50
 	}
-	a := result{dps: 120, stderr: 3, healParts: []healPart{{slot: slot, fails: fails, stderr: 3}}}
+	a := result{dps: 1020, stderr: 30, healParts: []healPart{{slot: slot, fails: fails, stderr: 30}}}
 	if n := gainNoise(a, a); n != 0 {
 		t.Errorf("the same fights: noise %g, want 0", n)
 	}
 	moved := append([]float64(nil), fails...)
 	moved[1], moved[2] = 50, 50
-	b := result{dps: 118, stderr: 3, healParts: []healPart{{slot: slot, fails: moved, stderr: 3}}}
-	if n := gainNoise(a, b); !(n > 0 && n < 3) {
-		t.Errorf("two more failed fights: noise %g, want a paired error under the unpaired 3", n)
+	b := result{dps: 1003, stderr: 30, healParts: []healPart{{slot: slot, fails: moved, stderr: 30}}}
+	if n := gainNoise(a, b); !(n > 0 && n < 30) {
+		t.Errorf("two more failed fights: noise %g, want a paired error under the unpaired 30", n)
 	}
-	fb := result{dps: 118, stderr: 4, healParts: []healPart{{slot: slot, stderr: 4}}}
-	if n := gainNoise(a, fb); math.Abs(n-5) > 1e-9 {
-		t.Errorf("against a fallback: noise %g, want 5", n)
+	fb := result{dps: 1003, stderr: 40, healParts: []healPart{{slot: slot, stderr: 40}}}
+	if n := gainNoise(a, fb); math.Abs(n-50) > 1e-9 {
+		t.Errorf("against a fallback: noise %g, want 50", n)
 	}
-	if n := gainNoise(a, result{dps: 100, stderr: 4}); math.Abs(n-5) > 1e-9 {
-		t.Errorf("against a result without parts: noise %g, want 5", n)
+	if n := gainNoise(a, result{dps: 850, stderr: 40}); math.Abs(n-50) > 1e-9 {
+		t.Errorf("against a result without parts: noise %g, want 50", n)
 	}
 }

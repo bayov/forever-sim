@@ -86,8 +86,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - Healing scores are multiplied by one constant, the same for every healing spec we sim (Holy, Discipline and the
   report's paladin, druid and shaman healers), so they compare across specs and read like DPS: +1 is a tiny upgrade
   and +50 a big one, about 4% at BiS. It is picked once so the priests' Phase 1 BiS lands at about 1000 to 1200, then
-  frozen, never normalized per run, so scores grow with gear. The number comes from the Undead Phase 1 lists and
-  isn't picked yet (user, 2026-12-31, passed on by local-sim).
+  frozen, never normalized per run, so scores grow with gear (user, 2026-12-31, passed on by local-sim). The number,
+  picked from the Undead Phase 1 lists, is in `tools/rotopt/heal_scale.json`, and everything that shows a healing score
+  reads it there.
 
 ## Enchants and consumables
 
