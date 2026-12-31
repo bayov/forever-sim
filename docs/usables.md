@@ -21,7 +21,8 @@ it's ready at the pull, about 30 for an item we just equipped):
 uses  = 0 when r >= T - delay, else ceil((T - delay - r) / cd)
 clip  = min(1, (T - r - i * cd) / secs) for use i from 0, and 1 when secs is 0
 hit   = min(N, cap) when hits is "all", else 1
-total = passive * T + sum over the uses of (clip * damage * hit) - cost * uses
+reach = min(N, passiveCap) when passiveHits is "all", else 1
+total = passive * reach * T + sum over the uses of (clip * damage * hit) - cost * uses
 dps   = total / T
 ```
 
@@ -42,7 +43,8 @@ build of the client's facts), `dps` (the set's DPS at 170s) and `inputs` (see Ke
 
 - `name`, and `kind`: `trinket`, `consumable`, or `gear` for other equipment with a use.
 - `passive`: the DPS of its procs and equip effects, its use never pressed. Plain stats aren't in it,
-  since BayovCore's stat score has them.
+  since BayovCore's stat score has them. With `passiveHits` `"all"` it's for each enemy near us, up to
+  `passiveCap` of them: Dragonbreath Chili's fire burns the whole pack, where Shadow Oil's bolt hits one.
 - `use`, when it has one:
   - `cd`, and `group` with `groupCd` for the cooldown it shares: `burst` (offensive on-use trinkets),
     `explosive`, `potion`, `attack speed`, `defensive`.
@@ -75,6 +77,7 @@ The file keeps the loss, since that's what the sim measured. BayovCore counts su
   worth depends on the fight's length in a way a damage per use can't say. The few items with a mana
   use (Second Wind, Burst of Knowledge, Headmaster's Charge, Mindtap Talisman) are in the file with
   what they add before we run dry, and a `note` that says so.
+- **Consumables that are plain stats** (elixirs, food, stones, scrolls). The stat weights have those.
 - **Two uses at once.** Each item is measured on its own on the set. Two haste uses pressed together are
   worth a little more than their sum.
 - **Raid buffs' cooldowns lining up.** A use counts the same whenever it goes off after the first.
@@ -85,7 +88,9 @@ The file keeps the loss, since that's what the sim measured. BayovCore counts su
 the spec, with its rotation, buffs and consumables. Each number is the difference of two runs with the
 same seeds: with the item, and with its use never pressed, or with none of its effects. A trinket takes
 the place of the pick the set loses less without. A consumable is measured on the set without the ones
-it shares its cooldown with.
+it shares its cooldown with, and Shadow Oil in the main hand against no weapon buff there. The two
+consumables that proc all fight, the oil and Dragonbreath Chili, have a `passive` and no use, measured
+against 1 and 4 enemies.
 
 - A use runs on short fights it's pressed once in and on long ones it's pressed several times in,
   against 1 and 4 enemies. The two enemy counts tell its damage from its cost, and the two lengths

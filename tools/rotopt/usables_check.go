@@ -24,7 +24,7 @@ const atPull = 5
 // seconds after the pull. It lives here, out of the files the usables are stale by, since nothing
 // measures with it.
 func (it *usablesItem) score(T float64, n int, r float64) float64 {
-	total := it.Passive * T
+	total := it.passiveOn(n) * T
 	if u := it.Use; u != nil {
 		for i := range useCount(T-u.Delay, r, u.CD) {
 			damage := u.Damage

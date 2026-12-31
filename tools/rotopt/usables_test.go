@@ -42,6 +42,7 @@ func TestUsablesScore(t *testing.T) {
 	buff := usablesItem{Use: &usablesUse{CD: 120, Secs: 20, Damage: 1000, First: &first}}
 	fuse := usablesItem{Use: &usablesUse{CD: 60, Delay: 13.4, Damage: 505, Hits: hitsAll}}
 	proc := usablesItem{Passive: 13}
+	breath := usablesItem{Passive: 5, PassiveHits: hitsAll, PassiveCap: 10}
 	both := usablesItem{Passive: 5, Use: &usablesUse{CD: 180, Damage: 900}}
 	for _, c := range []struct {
 		name  string
@@ -70,6 +71,8 @@ func TestUsablesScore(t *testing.T) {
 		{"a second use too late to go off", fuse, 73, 4, 0, 505 * 4},
 		{"a second use that goes off", fuse, 74, 4, 0, 2 * 505 * 4},
 		{"passive only", proc, 170, 4, 0, 13 * 170},
+		{"a passive on every enemy", breath, 100, 4, 0, 5 * 4 * 100},
+		{"its cap", breath, 100, 14, 0, 5 * 10 * 100},
 		{"passive and uses", both, 200, 1, 0, 1000 + 1800},
 	} {
 		if got := c.it.score(c.T, c.n, c.r) * c.T; math.Abs(got-c.total) > 1e-6 {
@@ -241,6 +244,9 @@ func TestUsablesFilesAreComplete(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range usablesConsumables {
+		if c.passive {
+			continue
+		}
 		if row, ok := client.Items[keyOf(c.id)]; !ok || row.CD+row.CategoryCD == 0 {
 			t.Errorf("%s (%d) has no cooldown in %s: add it to CONSUMABLES in tools/sources/use_items.py", c.name, c.id, *usablesClient)
 		}
@@ -294,7 +300,7 @@ func TestUsablesFilesAreComplete(t *testing.T) {
 			t.Errorf("%s: no trinket of its lists has a use, so this test sees nothing", path)
 		}
 		for _, c := range usablesConsumables {
-			if it := file.Items[keyOf(c.id)]; it == nil || it.Use == nil || it.Kind != "consumable" {
+			if it := file.Items[keyOf(c.id)]; it == nil || (it.Use == nil) != c.passive || (c.passive && it.Passive <= 0) || it.Kind != "consumable" {
 				t.Errorf("%s has no consumable %s (%d)", path, c.name, c.id)
 			}
 		}

@@ -31,7 +31,12 @@ type usablesItem struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"`
 	// Passive is the DPS of its effects with the use never pressed, without its plain stats.
-	Passive     float64              `json:"passive"`
+	Passive float64 `json:"passive"`
+	// PassiveHits is "all" when Passive is on each enemy near it, up to PassiveCap of them, and left
+	// out when it's the same against any number.
+	PassiveHits usesHits             `json:"passiveHits,omitempty"`
+	PassiveCap  int                  `json:"passiveCap,omitempty"`
+	Note        string               `json:"note,omitempty"`
 	Use         *usablesUse          `json:"use,omitempty"`
 	Conditional []usablesConditional `json:"conditional,omitempty"`
 	SE          usablesSE            `json:"se"`
@@ -112,12 +117,19 @@ func useClip(T, r, cd, secs float64, i int) float64 {
 }
 
 // enemies is how many enemies' worth of damage a use does against n of them.
-func (u *usablesUse) enemies(n int) float64 {
-	if u.Hits != hitsAll {
+func (u *usablesUse) enemies(n int) float64 { return enemiesHit(u.Hits, u.Cap, n) }
+
+// passiveOn is the DPS of the item's passive against n enemies.
+func (it *usablesItem) passiveOn(n int) float64 {
+	return it.Passive * enemiesHit(it.PassiveHits, it.PassiveCap, n)
+}
+
+func enemiesHit(hits usesHits, limit, n int) float64 {
+	if hits != hitsAll {
 		return 1
 	}
-	if u.Cap > 0 {
-		n = min(n, u.Cap)
+	if limit > 0 {
+		n = min(n, limit)
 	}
 	return float64(n)
 }
@@ -184,7 +196,7 @@ func (it *usablesItem) keepOld(old *usablesItem) {
 	}
 	near := func(a, b, seA, seB float64) bool { return math.Abs(a-b) <= 2*math.Hypot(seA, seB) }
 	kept := true
-	if near(it.Passive, old.Passive, it.SE.Passive, old.SE.Passive) {
+	if it.PassiveHits == old.PassiveHits && near(it.Passive, old.Passive, it.SE.Passive, old.SE.Passive) {
 		it.Passive, it.SE.Passive = old.Passive, old.SE.Passive
 	} else {
 		kept = false

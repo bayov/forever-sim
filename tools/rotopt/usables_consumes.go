@@ -5,7 +5,8 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
-// The consumables the usables file measures: the ones a fight presses for damage or a stat. Mana
+// The consumables the usables file measures: the ones a fight presses for damage or a stat, and the
+// ones we put up before it that proc all fight (passive), which have no use in the file. Mana
 // potions, runes and gems aren't here, since what they add is mana, which is only worth damage on
 // a fight that runs dry. That needs another method (docs/usables.md).
 type usableConsume struct {
@@ -19,10 +20,15 @@ type usableConsume struct {
 	again bool
 	// stuns: enemies that can't be stunned (raid bosses) are immune to all of it.
 	stuns bool
-	note  string
+	// passive: it's up from the start and procs all fight, so what it adds is the item's passive.
+	passive bool
+	note    string
 }
 
 func (c usableConsume) actionID() core.ActionID {
+	if c.passive {
+		return core.ActionID{}
+	}
 	if c.action != (core.ActionID{}) {
 		return c.action
 	}
@@ -76,6 +82,9 @@ var usablesConsumables = []usableConsume{
 	{id: 250937, name: "Major Spellblasting Potion", group: groupPotion, on: drink(proto.Potions_MajorSpellblastingPotion)},
 	{id: 250953, name: "Dragonfire Potion", group: groupPotion, on: drink(proto.Potions_DragonfirePotion)},
 	{id: 250951, name: "Caustic Smog Potion", group: groupPotion, on: drink(proto.Potions_CausticSmogPotion)},
+	{id: 12217, name: "Dragonbreath Chili", passive: true, on: func(c *proto.Consumes) { c.DragonBreathChili = true }},
+	{id: 3824, name: "Shadow Oil", passive: true, note: "in the main hand, against no weapon buff there",
+		on: func(c *proto.Consumes) { c.MainHandImbue = proto.WeaponImbue_ShadowOil }},
 }
 
 // clearGroup takes off what the request already uses of the consumable's kind, so it's measured
@@ -86,6 +95,12 @@ func (c usableConsume) clearGroup(consumes *proto.Consumes) {
 		consumes.SapperExplosive, consumes.FillerExplosive = proto.SapperExplosive_SapperUnknown, proto.Explosive_ExplosiveUnknown
 	case groupPotion:
 		consumes.DefaultPotion = proto.Potions_UnknownPotion
+	}
+	switch c.id {
+	case 12217:
+		consumes.DragonBreathChili = false
+	case 3824:
+		consumes.MainHandImbue = proto.WeaponImbue_WeaponImbueUnknown
 	}
 	if m := consumes.MiscConsumes; m != nil {
 		switch c.id {

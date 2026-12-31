@@ -517,6 +517,10 @@ func (u *usablesRunner) measure(src usableSource) (*usablesItem, []string) {
 	if src.passive {
 		it.Passive, it.SE.Passive = passive(enc)
 	}
+	if src.consume != nil && src.consume.passive {
+		it.Note = src.consume.note
+		u.passiveHits(it, u.request(enc, src.on), u.request(enc, src.off), at)
+	}
 
 	var notes []string
 	var facts useFacts
@@ -678,6 +682,34 @@ func (u *usablesRunner) fit(src usableSource, facts useFacts, enc *proto.Encount
 		return fitUse(facts, samples, *hits, cost)
 	}
 	return fitUse(facts, samples, *hits, nil)
+}
+
+// passiveHits fills in the passive of a consumable that procs, and whether it reaches every enemy:
+// against 4 it adds what it does against one, or about 4 times that. Both runs count then.
+func (u *usablesRunner) passiveHits(it *usablesItem, on, off *proto.RaidSimRequest, w window) {
+	one, seOne := u.pair(u.run(on, w, 1), u.run(off, w, 1), *usablesNoise/3, 40e6)
+	many, seMany := u.pair(u.run(on, w, usablesMany), u.run(off, w, usablesMany), *usablesNoise*2/3, 40e6)
+	if u.err != nil {
+		return
+	}
+	if *usablesVerbose {
+		fmt.Printf("    %s: %+.2f ± %.2f DPS against one, %+.2f ± %.2f against %d\n", it.Name, one, seOne, many, seMany, usablesMany)
+	}
+	it.Passive, it.SE.Passive = one, seOne
+	if many <= 2*math.Abs(one) || many-one <= 3*math.Hypot(seOne, seMany) {
+		return
+	}
+	it.PassiveHits = hitsAll
+	each, seEach := many/usablesMany, seMany/usablesMany
+	a, b := 1/(seOne*seOne), 1/(seEach*seEach)
+	it.Passive, it.SE.Passive = (a*one+b*each)/(a+b), 1/math.Sqrt(a+b)
+	gain := func(n int) float64 {
+		v, _ := u.pair(u.run(on, w, n), u.run(off, w, n), *usablesNoise*2, 40e6)
+		return v
+	}
+	if reach := int(math.Round(gain(usablesCrowd) / it.Passive)); reach < usablesCrowd-1 {
+		it.PassiveCap = reach
+	}
 }
 
 // damageCap is the enemies a use's total damage stops growing at, 0 for none, from what its spells
@@ -982,6 +1014,12 @@ func (u *usablesRunner) dropRuns() {
 func (it *usablesItem) line() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "%-30s passive %+.1f ± %.1f", it.Name, it.Passive, it.SE.Passive)
+	if it.PassiveHits == hitsAll {
+		b.WriteString(" on every enemy")
+		if it.PassiveCap > 0 {
+			fmt.Fprintf(&b, " up to %d", it.PassiveCap)
+		}
+	}
 	if use := it.Use; use != nil {
 		fmt.Fprintf(&b, "  use %.0f ± %.0f", use.Damage, it.SE.Damage)
 		if use.First != nil {
