@@ -24,6 +24,7 @@ import (
 // char names the character for bayovui, which matches it against the logged in one. The guid is
 // what knows it for sure.
 func writePlayer(archive, exportPath, char string, fullSkill bool, out string) error {
+	gearOnlySpecs = true
 	var ex *export
 	var err error
 	switch {
