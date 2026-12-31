@@ -431,9 +431,14 @@ func (hp *HunterPet) newForeverFuriousHowl() (*core.Spell, func(*core.Simulation
 	}
 }
 
-// Dust Cloud (10 focus, no cooldown) lands on the melee table and lasts 30 sec. The pet casts it
-// when the enemy has no armor cut as strong in the slot, rather than as a filler, so not at all
-// beside the raid's Faerie Fire or Curse of Recklessness.
+// Dust Cloud (10 focus, no cooldown) lands on the melee table and lasts 30 sec. The pet casts it on
+// an enemy whose last Dust Cloud from this pet landed over 30 sec ago, or never, whatever else is in
+// the armor cut's slot (user ruling 2026-12-31; wowsims/forever's EV-0187 has it too). Forever's
+// Warcraft Logs (5 Tallstrider reports, 2,554 casts) show 50 casts onto enemies with Faerie Fire or
+// Curse of Recklessness up and no Dust Cloud of the pet's own, 47 of 52 landing. Before, it held off
+// while an armor cut as strong was up, so never beside those two. The pet keeps its own timer a
+// target, since beside an equal cut the debuff stays down and would have the pet cast it again at
+// once. Beside the raid's given Dust Cloud, the same debuff, it still casts none, as theirs.
 func (hp *HunterPet) newForeverDustCloud() (*core.Spell, func(*core.Simulation, *core.Unit) bool) {
 	rank, ok := foreverPetRankAt(hp.Owner.Level, foreverPetRanks[DustCloud])
 	if !ok {
@@ -443,16 +448,26 @@ func (hp *HunterPet) newForeverDustCloud() (*core.Spell, func(*core.Simulation, 
 		return core.ForeverDustCloudAura(target, rank.spellID, rank.base)
 	})
 
+	// When the pet's last landed Dust Cloud on each target runs out.
+	ownUntil := map[*core.Unit]time.Duration{}
+	hp.RegisterResetEffect(func(*core.Simulation) { clear(ownUntil) })
+
 	config := hp.foreverPetSpellConfig(rank, core.SpellSchoolPhysical, 10, 0)
 	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 		result := spell.CalcAndDealOutcome(sim, target, spell.OutcomeMeleeSpecialHit)
 		if result.Landed() {
+			ownUntil[target] = sim.CurrentTime + time.Second*30
 			auras.Get(target).Activate(sim)
 		}
 	}
 	config.RelatedAuras = []core.AuraArray{auras}
 	return hp.RegisterSpell(config), func(sim *core.Simulation, target *core.Unit) bool {
-		return auras.Get(target).ShouldRefreshExclusiveEffects(sim, 0)
+		// The raid's given Dust Cloud is this same debuff, and the pet leaves it be.
+		if auras.Get(target).IsActive() {
+			return false
+		}
+		until, ok := ownUntil[target]
+		return !ok || sim.CurrentTime >= until
 	}
 }
 

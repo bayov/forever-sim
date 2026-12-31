@@ -334,19 +334,21 @@ func TestHotfix113542(t *testing.T) {
 	}
 }
 
-// TestUnsealedWrathWindfuryTotemStoresNone checks Blizzard's November 11 hotfix ("Unsealed Fury no
-// longer generates echoes from Windfury Totem attacks"): a landed Windfury Totem extra swing stores
-// no copy of the seal, while another proc's extra swing (Hand of Justice) still does.
+// TestUnsealedWrathWindfuryTotemStoresNone checks that a landed Windfury Totem extra swing
+// neither stores a copy of the seal nor spends the other seals' copies (Blizzard's November 11
+// hotfix for storing, Forever's Warcraft Logs for both; user ruling 2026-12-31), while another
+// proc's extra swing (Hand of Justice) does both, even at the same instant as the swing before it.
 func TestUnsealedWrathWindfuryTotemStoresNone(t *testing.T) {
 	sim, ret := retSim(t, unsealedWrath, arcaniteReaper)
-	righteousness := ret.GetAura("Echo of Righteousness")
+	uw := ret.GetAura("Unsealed Wrath")
+	command, righteousness := ret.GetAura("Echo of Command"), ret.GetAura("Echo of Righteousness")
 	// Past the pull, between two normal swings.
 	for sim.CurrentTime < time.Second && !sim.Step() {
 	}
 
 	for _, c := range []struct {
-		source    int32
-		wantStore bool
+		source int32
+		want   bool // stores and spends
 	}{
 		{core.WindfuryBuffSpellId[3], false},
 		{core.WindfuryBuffSpellId[1], false},
@@ -357,15 +359,30 @@ func TestUnsealedWrathWindfuryTotemStoresNone(t *testing.T) {
 			if tries > 50 {
 				t.Fatalf("no lone extra swing from %d landed in 50 tries", c.source)
 			}
-			castByID(sim, ret, sealOfRighteousness9)
+			// No swing of the paladin's own until the extra swing has landed.
+			for ret.AutoAttacks.MainhandSwingAt() < sim.CurrentTime+100*time.Millisecond {
+				stepTo(t, sim, sim.CurrentTime+50*time.Millisecond)
+			}
+			// One stored Seal of Command, then a white swing under Seal of Righteousness that
+			// spends it and stores a Righteousness copy; the extra swing follows at once.
+			command.Deactivate(sim)
 			righteousness.Deactivate(sim)
+			castByID(sim, ret, sealOfCommand5)
+			whiteHit(sim, ret, uw, core.OutcomeHit)
+			castByID(sim, ret, sealOfRighteousness9)
+			whiteHit(sim, ret, uw, core.OutcomeHit)
+			castByID(sim, ret, sealOfCommand5)
+			if command.IsActive() || righteousness.GetStacks() != 1 {
+				t.Fatalf("setup: Echo of Command %v, Echo of Righteousness %d stacks, want none and 1",
+					command.IsActive(), righteousness.GetStacks())
+			}
 			start := sim.CurrentTime
 			ret.AutoAttacks.ExtraMHAttack(sim, 1, core.ActionID{SpellID: c.source}, core.ActionID{})
 			// The extra swings' metrics (split 1), which the call above switched to.
 			metrics := &ret.AutoAttacks.MHAuto().SpellMetrics()[ret.CurrentTarget.UnitIndex]
 			before := *metrics
-			for sim.CurrentTime == start && !sim.Step() {
-			}
+			// The swing lands a batch after its cast.
+			stepTo(t, sim, start+50*time.Millisecond)
 			if ret.AutoAttacks.ExtraAttackSource().SpellID != 0 {
 				t.Fatalf("the extra attack's source is still set after the swing")
 			}
@@ -373,8 +390,14 @@ func TestUnsealedWrathWindfuryTotemStoresNone(t *testing.T) {
 				t.Fatalf("%d extra swings, want 1", metrics.Casts-before.Casts)
 			}
 			landed = metrics.Misses == before.Misses && metrics.Dodges == before.Dodges && metrics.Parries == before.Parries
-			if landed && righteousness.IsActive() != c.wantStore {
-				t.Errorf("a landed extra swing from %d stored a copy: %v, want %v", c.source, righteousness.IsActive(), c.wantStore)
+			if !landed {
+				continue
+			}
+			if stored := command.IsActive(); stored != c.want {
+				t.Errorf("a landed extra swing from %d stored a copy: %v, want %v", c.source, stored, c.want)
+			}
+			if spent := !righteousness.IsActive(); spent != c.want {
+				t.Errorf("a landed extra swing from %d spent the other seal's copy: %v, want %v", c.source, spent, c.want)
 			}
 		}
 	}

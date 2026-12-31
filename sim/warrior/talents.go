@@ -171,8 +171,11 @@ func (warrior *Warrior) registerWeaponmasterExtraAttack(procMask core.ProcMask, 
 	// wowsims/forever's execute.go and talents_arms.go have it). Forever's Warcraft Logs: a landed
 	// Execute procs it 2.38 times each player's own rate for one roll [1.71, 3.45] (38 players,
 	// 978 landed Executes); their EV-0272 has 26 extra attacks off 597 avoided Executes, the one
-	// roll of the cast's strike. The 200 ms cooldown stays (the shortest gap the logs show is 326
-	// ms, none of 563 under 300), so the two rolls give at most one attack.
+	// roll of the cast's strike. The 200 ms cooldown stays, so the two rolls give at most one
+	// attack: of 2,258 consecutive proc pairs in the logs the shortest gap is 189 ms (one), then
+	// 210 to 305 ms, and of the other (not its own, not Windfury Totem) attacks 0-200 ms after a
+	// proc 1 of 153 procced (p = 0.0035 at 5%), against 8 of 111 at 200-300 ms (user ruling
+	// 2026-12-31).
 	warrior.rollWeaponmasterOnCast = func(sim *core.Simulation, spell *core.Spell) {
 		if spell.ProcMask.Matches(procMask) {
 			roll(sim, spell)
