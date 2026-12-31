@@ -156,6 +156,13 @@ func (dot *Dot) RescheduleNextTick(sim *Simulation) {
 	sim.AddPendingAction(dot.tickAction)
 }
 
+// StartTicksAt moves the next tick of a dot just applied to firstTick, and the ticks after it a
+// period apart from there, leaving its end alone (Searing Totem's first bolt under Forever).
+func (dot *Dot) StartTicksAt(sim *Simulation, firstTick time.Duration) {
+	dot.lastTickTime = firstTick - dot.tickPeriod
+	dot.RescheduleNextTick(sim)
+}
+
 // SetTickPeriod changes how often a running dot ticks without changing when it ends, on the grid of
 // its own expiry: from now on it ticks at the expiry less whole periods, so its last tick lands on the
 // expiry in full. An application puts the expiry on the dot's normal ticks, so a period that divides
