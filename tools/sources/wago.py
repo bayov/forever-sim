@@ -27,6 +27,11 @@ with a suffix, like 1.60.1.70707+hf, is a build with the realms' hotfix rows
 laid over it: tools/sources/hotfixes.py writes its tables from the hotfix rows
 it cached, and path() asks it for a table it hasn't written yet.
 
+A reader that names no build takes each table by one rule (forever_builds and
+table_path here, tools/wagocache in Go): only Forever's 1.60.x and +hf folders,
+the build .agents/skills/dps-report/state.json pins as current first (+hf before
+plain), then the newest build that has the table.
+
 `latest` asks wago.tools' build list for the newest Forever (1.60) build. That
 list has lagged behind the tables before, so --probe N also asks for SpellName
 at each of the next N build numbers, 20 at a time, and takes the newest that
@@ -62,6 +67,9 @@ URL = 'https://wago.tools/db2/%s/csv?build=%s'
 BUILDS = 'https://wago.tools/api/builds'
 AGENT = 'forever-sim tools/sources/wago.py'
 FOREVER = '1.60.1'
+FOREVER_DIR = re.compile(r'1\.60\.\d+\.\d+(\+hf)?')
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                     '.agents', 'skills', 'dps-report', 'state.json')
 
 csv.field_size_limit(10 ** 9)
 
@@ -133,6 +141,49 @@ def cached():
     if not os.path.isdir(CACHE):
         return []
     return sorted((v for v in os.listdir(CACHE) if re.fullmatch(r'\d+(\.\d+){3}', v)), key=key)
+
+
+def pinned():
+    """The client build the repo records as current, None when it can't be read."""
+    try:
+        with open(STATE, encoding='utf-8') as f:
+            return json.load(f).get('foreverClientBuild')
+    except (OSError, ValueError):
+        return None
+
+
+def forever_builds(table=None, root=None, current=None):
+    """The Forever folders in the cache (those with the table, when given), best first.
+
+    tools/wagocache has the same rule in Go. Only 1.60.x folders and their +hf
+    (hotfixes applied) copies, never Classic's 1.15.x or the hotfixes folder.
+    The build the repo pins as current comes first, its +hf copy before the
+    plain one, then the newest builds by build number.
+    """
+    root = root or CACHE
+    current = current or pinned()
+
+    def rank(v):
+        base, _, hf = v.partition('+')
+        return base == current, key(base)[-1], key(base), bool(hf)
+
+    if not os.path.isdir(root):
+        return []
+    return sorted((v for v in os.listdir(root) if FOREVER_DIR.fullmatch(v)
+                   and (table is None or os.path.isfile(os.path.join(root, v, table + '.csv')))),
+                  key=rank, reverse=True)
+
+
+def table_path(table, root=None, current=None):
+    """The table's CSV from the best cached Forever folder that has it, or None. Never downloads."""
+    builds = forever_builds(table, root, current)
+    return os.path.join(root or CACHE, builds[0], table + '.csv') if builds else None
+
+
+def current_build():
+    """The build to work on when none is given: the pinned one, else the newest we cache."""
+    builds = forever_builds()
+    return pinned() or (builds[0].partition('+')[0] if builds else None)
 
 
 def version(build):

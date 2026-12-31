@@ -415,12 +415,12 @@ def read(path=OUT):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
-    ap.add_argument('--build', help='the client build (default: the newest Forever build in our wago cache)')
+    ap.add_argument('--build', help='the client build (default: the one state.json pins as current, see wago.py current_build)')
     ap.add_argument('--client', help="the game's _forever_ folder, to read our client's hotfix cache")
     ap.add_argument('--no-fetch', action='store_true', help="don't ask wago.tools about the gaps")
     ap.add_argument('--dry-run', action='store_true', help='print, write nothing')
     a = ap.parse_args()
-    build = wago.version(a.build) if a.build else [v for v in wago.cached() if v.startswith(wago.FOREVER + '.')][-1]
+    build = wago.version(a.build or wago.current_build())
     scope, shipped = hidden_scope(build)
     group = grouper()
     print('build %s: %d items hidden in the client files' % (build, len(scope)))

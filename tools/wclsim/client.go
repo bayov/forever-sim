@@ -15,10 +15,11 @@ import (
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/tools/wagocache"
 )
 
 // clientTables is the little of the client's tables (the shared wago cache, see
-// tools/logcheck/wago.go) we need: which spells put an enchant on an item, what an enchant is
+// tools/wagocache) we need: which spells put an enchant on an item, what an enchant is
 // called and what it adds.
 type clientTables struct {
 	enchantSpells map[int32][]int32
@@ -46,18 +47,14 @@ type statAdd struct {
 	amount float64
 }
 
-func wagoDir() (string, error) {
-	root := os.Getenv("WOW_DATA_CACHE")
-	if root == "" {
-		home, _ := os.UserHomeDir()
-		root = filepath.Join(home, ".cache", "wow-data")
+// clientTable is one table's CSV, from the folder tools/wagocache picks for it. With no
+// folder that has it, it's a path that doesn't exist, so reading it says which table is missing.
+func clientTable(table string) string {
+	root := wagocache.Root()
+	if path, _, ok := wagocache.Table(root, table); ok {
+		return path
 	}
-	builds, _ := filepath.Glob(filepath.Join(root, "wago", "*", "SpellItemEnchantment.csv"))
-	if len(builds) == 0 {
-		return "", fmt.Errorf("no client tables under %s/wago (tools/sources/wago.py fetches them)", root)
-	}
-	slices.Sort(builds)
-	return filepath.Dir(builds[len(builds)-1]), nil
+	return filepath.Join(root, "*", table+".csv")
 }
 
 func readCSV(path string, fn func(get func(string) string)) error {
@@ -96,12 +93,8 @@ func readCSV(path string, fn func(get func(string) string)) error {
 func atoi(s string) int32 { n, _ := strconv.Atoi(s); return int32(n) }
 
 func loadClient() (*clientTables, error) {
-	dir, err := wagoDir()
-	if err != nil {
-		return nil, err
-	}
 	t := &clientTables{enchantSpells: map[int32][]int32{}, spellNames: map[int32]string{}, enchants: map[int32]clientEnchant{}}
-	if err := readCSV(filepath.Join(dir, "SpellEffect.csv"), func(get func(string) string) {
+	if err := readCSV(clientTable("SpellEffect"), func(get func(string) string) {
 		// 53 puts a permanent enchant on an item, 54 a temporary one.
 		if e := get("Effect"); e == "53" || e == "54" {
 			id := atoi(get("EffectMiscValue_0"))
@@ -110,12 +103,12 @@ func loadClient() (*clientTables, error) {
 	}); err != nil {
 		return nil, err
 	}
-	if err := readCSV(filepath.Join(dir, "SpellName.csv"), func(get func(string) string) {
+	if err := readCSV(clientTable("SpellName"), func(get func(string) string) {
 		t.spellNames[atoi(get("ID"))] = get("Name_lang")
 	}); err != nil {
 		return nil, err
 	}
-	if err := readCSV(filepath.Join(dir, "SpellItemEnchantment.csv"), func(get func(string) string) {
+	if err := readCSV(clientTable("SpellItemEnchantment"), func(get func(string) string) {
 		e := clientEnchant{name: get("Name_lang")}
 		for i := range 3 {
 			e.effects[i] = [3]int32{atoi(get(fmt.Sprintf("Effect_%d", i))), atoi(get(fmt.Sprintf("EffectPointsMin_%d", i))), atoi(get(fmt.Sprintf("EffectArg_%d", i)))}
@@ -126,7 +119,7 @@ func loadClient() (*clientTables, error) {
 	}
 	definitions := map[int32]int32{}
 	defNames := map[int32]string{}
-	if err := readCSV(filepath.Join(dir, "TraitDefinition.csv"), func(get func(string) string) {
+	if err := readCSV(clientTable("TraitDefinition"), func(get func(string) string) {
 		definitions[atoi(get("ID"))] = atoi(get("SpellID"))
 		if n := get("OverrideName_lang"); n != "" {
 			defNames[atoi(get("ID"))] = n
@@ -136,7 +129,7 @@ func loadClient() (*clientTables, error) {
 	}
 	t.traitSpell = map[int32]int32{}
 	t.traitName = map[int32]string{}
-	_ = readCSV(filepath.Join(dir, "TraitNodeEntry.csv"), func(get func(string) string) {
+	_ = readCSV(clientTable("TraitNodeEntry"), func(get func(string) string) {
 		def := atoi(get("TraitDefinitionID"))
 		t.traitSpell[atoi(get("ID"))] = definitions[def]
 		if n := defNames[def]; n != "" {
@@ -146,7 +139,7 @@ func loadClient() (*clientTables, error) {
 		}
 	})
 	t.bonusShares = map[int32][][2]int32{}
-	if err := readCSV(filepath.Join(dir, "ItemBonus.csv"), func(get func(string) string) {
+	if err := readCSV(clientTable("ItemBonus"), func(get func(string) string) {
 		// Type 2 is a stat: Value_0 is the ItemModType and Value_1 its share of the budget.
 		if get("Type") == "2" {
 			list := atoi(get("ParentItemBonusListID"))
@@ -156,7 +149,7 @@ func loadClient() (*clientTables, error) {
 		fmt.Fprintln(os.Stderr, "random suffixes will be left off:", err)
 	}
 	t.randPropPoints = map[int32][3][5]float64{}
-	_ = readCSV(filepath.Join(dir, "RandPropPoints.csv"), func(get func(string) string) {
+	_ = readCSV(clientTable("RandPropPoints"), func(get func(string) string) {
 		var budget [3][5]float64
 		for q, column := range []string{"Good", "Superior", "Epic"} {
 			for i := range 5 {
