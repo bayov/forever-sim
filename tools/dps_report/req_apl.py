@@ -26,11 +26,7 @@ KNOWN_DRIFT = {
 
 
 # Requests whose talents are in no presets.ts of their class, each with why.
-KNOWN_TALENT_DRIFT = {
-    # The request is 2.2 DPS over the Enh Mana Tide preset but ends the fight with less mana (2258 against 2413 on
-    # average, 2026-12-31), and the ruling of 2026-12-07 says not to take that on DPS alone: the user's call.
-    'shaman__enhancement-mana-tide',
-}
+KNOWN_TALENT_DRIFT = set()
 
 
 def preset_talents(cls):
