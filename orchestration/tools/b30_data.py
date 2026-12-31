@@ -19,7 +19,10 @@ Stat vocabulary (amounts in the item's own units, ratings in rating points):
 Anything else (resistances, defense, block, bonus armor, health regen, skill, haste,
 expertise, ...) marks the item 'other' and the fits leave it out.
 """
-import json, os, re
+import json, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools/sources'))
+from wago import SOD_FIRST_ID, FOREVER_FIRST_ID  # noqa: E402
 
 INPUTS = os.environ.get('FOREVER_INPUTS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/db_inputs'))
 
@@ -128,14 +131,14 @@ def _row(id_, name, ilvl, q, wslot, eq, src):
 
 def forever(max_ilvl=30, min_ilvl=5, sod_ids=False):
     """Forever listing rows, ilvl in [min_ilvl, max_ilvl]. src: 'classic-id' (an Era item id that
-    Forever kept or reworked), 'forever-new' (id >= 250000) or 'sod-id' (200000-249999, Season of
+    Forever kept or reworked), 'forever-new' (id >= FOREVER_FIRST_ID) or 'sod-id' (SOD_FIRST_ID up to there, Season of
     Discovery records the listing carries; left out unless sod_ids)."""
     d = json.load(open(os.path.join(INPUTS, 'forever_wowhead_items.json')))['items']
     rows = []
     for it in d:
         if not min_ilvl <= it.get('level', 0) <= max_ilvl:
             continue
-        src = 'forever-new' if it['id'] >= 250000 else ('sod-id' if it['id'] >= 200000 else 'classic-id')
+        src = 'forever-new' if it['id'] >= FOREVER_FIRST_ID else ('sod-id' if it['id'] >= SOD_FIRST_ID else 'classic-id')
         if src == 'sod-id' and not sod_ids:
             continue
         r = _row(it['id'], it['name'], it['level'], it.get('quality'), it.get('slot'), it.get('eq', {}), src)

@@ -288,7 +288,7 @@ report what the client says, so they rank with it when they show client data. Th
 - **Refresh:** weekly, locally (never in the cloud routine). `stale.py` says when a scrape
   is older than 7 days.
 - **Note:** plain curl gets a 403 from www.wowhead.com. `tools/audit/consumables/src.py` and
-  `tools/audit/consumables/srcid.py` still try it, and phase 2 moves them onto `wowhead.py`.
+  `tools/audit/consumables/srcid.py` fetch through `wowhead.py` too (run them with `uv run`).
 - **Leveling route:** `uv run tools/leveling_route/route.py` walks our RestedXP route and reads
   each quest's rewards and XP from these pages (through `wowhead.py`'s cache), into
   `ui/enhancement_shaman/leveling_route.json`. The leveling gear plan reads that file.

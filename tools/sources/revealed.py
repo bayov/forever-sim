@@ -70,7 +70,8 @@ An item's entry:
              (BayovCore), foreverchanges
     build    the build number of the row (0 when its source names none)
     locale   the locale of a wago row that had no enUS copy (its name is then
-             foreverchanges' or Raidbots' English one)
+             foreverchanges', Raidbots' or Wowhead's English one,
+             when one of them has it)
     first    the first day a source saw it revealed, when one says so
              (wago.tools' log time, the sweep's day)
     added    the day this file first had the item
@@ -97,6 +98,7 @@ OUT = os.path.join(INPUTS, 'forever_revealed.json')
 REPORT = os.path.join(ROOT, 'assets', 'database', 'reveal_coverage.json')
 OLD_CACHE = os.path.join(INPUTS, 'forever_client_cache.json')
 IN_GAME = os.path.join(INPUTS, 'forever_revealed_in_game.json')
+WOWHEAD_ITEMS = os.path.join(INPUTS, 'forever_wowhead_items.json')
 
 TABLE = 'ItemSparse'
 
@@ -300,8 +302,14 @@ def merge(old, sources):
     return out
 
 
+def from_wowhead_names():
+    """Wowhead's English names (forever_wowhead_items.json), for english(): only names, no rows."""
+    d = load_json(WOWHEAD_ITEMS)
+    return {e['id']: {'row': {'Display_lang': e['name']}} for e in (d or {}).get('items', []) if e.get('name')}
+
+
 def english(items, *named):
-    """A wago row in another locale gets an English name from foreverchanges or Raidbots."""
+    """A wago row in another locale gets an English name, from the first of the named sources that has one."""
     for rid, e in items.items():
         if e.get('locale'):
             for n in named:
@@ -458,7 +466,7 @@ def main():
             got, items, gaps = gather()
             print('after asking wago.tools: %d gaps' % len(gaps))
     items = merge(items, [{rid: c for rid, c in named.items() if rid in scope}])
-    english(items, named, raidbots)
+    english(items, named, raidbots, from_wowhead_names())
 
     ours = collections.Counter(group(rid) for rid in items if rid in scope and items[rid]['from'] != {'foreverchanges'})
     hidden = collections.Counter(group(rid) for rid in scope)

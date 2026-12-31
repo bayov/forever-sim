@@ -1,17 +1,18 @@
-# usage: AUDIT_WORK=<scratch> python3 -I src.py <db2_dir> <item name>...   Wowhead Forever sources (drop/vendor/quest) of an item and its recipe; flags raid-only (MC/ZG/BWL/AQ/Naxx/Ony).
-# Wowhead pages are cached in $AUDIT_WORK/wh. Wowhead sometimes returns 403 to the container; then say so instead of guessing.
-import csv,sys,os,re,json,subprocess,time
-D=sys.argv[1]; W=os.path.join(os.environ["AUDIT_WORK"],"wh"); os.makedirs(W,exist_ok=True)
+#!/usr/bin/env python3
+# /// script
+# dependencies = ["curl_cffi", "websocket-client"]
+# ///
+# usage: uv run src.py <db2_dir> <item name>...   Wowhead Forever sources (drop/vendor/quest) of an item and its recipe; flags raid-only (MC/ZG/BWL/AQ/Naxx/Ony).
+# Pages come through tools/database/forever_wowhead/wowhead.py. If it gives up, say so instead of guessing.
+import csv,sys,os,re,json
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','database','forever_wowhead'))
+from wowhead import Wowhead   # passes Wowhead's bot check and keeps its own page cache
+D=sys.argv[1]; WH=Wowhead()
 items=list(csv.DictReader(open(os.path.join(D,'ItemSparse.csv'),encoding='utf-8')))
 byname={}
 for it in items: byname.setdefault(it['Display_lang'],[]).append(it['ID'])
 RAID={2717:'MC',1977:'ZG',2677:'BWL',3428:'AQ40',3429:'AQ20',3456:'Naxx',2159:'Ony'}
-def fetch(i):
-    f=os.path.join(W,f'{i}.html')
-    if not os.path.exists(f) or os.path.getsize(f)<1000:
-        subprocess.run(['curl','-sSL','-A','Mozilla/5.0','-o',f,f'https://www.wowhead.com/forever/item={i}'])
-        time.sleep(0.5)
-    return open(f,encoding='utf-8',errors='ignore').read()
+def fetch(i): return WH.page(f'forever/item={i}') or ''
 def sources(i):
     s=fetch(i); out=[]
     for m in re.finditer(r"id: '([a-z-]+)',(.*?)data: (\[.*?\])\s*,?\s*\}\);",s,re.S):
