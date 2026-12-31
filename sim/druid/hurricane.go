@@ -24,14 +24,20 @@ func (druid *Druid) registerHurricaneSpell() {
 		{level: 60, spellID: 17402, manaCost: 1495, scaleLevel: 66, damage: 132, scale: 0.3},
 	}
 
-	// Under Forever each tick is a hit of its own that can miss but not crit: the tick rows
-	// carry no SPELL_ATTR8_PERIODIC_CAN_CRIT (0x200; 17402 and 1278759 have Attr8 0x1000), and
-	// wowsims/forever casts every tick with OutcomeMagicHit.
+	// Under Forever each wave is a direct-damage spell of its own (1278965, 1278968, 1278759) that
+	// rolls hit and crit, at the druid's spell crit for x1.5 (x2.0 with Vengeance 5/5): a direct hit
+	// crits unless its row is Can't Crit (Attributes_2 0x20000000), which these aren't, as in
+	// wowsims/forever (hurricane.go, OutcomeMagicHitAndCrit when the tick rank can crit). User ruling
+	// 2026-12-31, Forever's Warcraft Logs of Dec 18 to 29: rank 3's 1278759 crits 21.9% [20.4, 23.3]
+	// of 36,265 hits by 31 druids (our raw logs before Dec 17: 11.2% [9.7, 13.9] of 3,256), and on
+	// 10 druids 22.8% against their Starfire's 21.5% (+1.3 [-0.5, +2.8]). Until then they rolled
+	// hit but never crit (SpellFlagNoPeriodicCrit, read off the rows' missing
+	// SPELL_ATTR8_PERIODIC_CAN_CRIT, which only a periodic aura's ticks need). A wave is a tick in
+	// the sim, so its crits reach no OnSpellHitDealt listener and give no Nature's Grace, as in the
+	// logs (0 of 3,921 lone Hurricane crits against 2,589 of 2,682 Wrath and Starfire crits) and in
+	// wowsims/forever (talents_balance.go leaves Hurricane's waves out).
 	flags := SpellFlagOmen | core.SpellFlagChanneled | core.SpellFlagBinary | core.SpellFlagAPL
 	tickRollsHit := druid.Env.IsForever()
-	if tickRollsHit {
-		flags |= core.SpellFlagNoPeriodicCrit
-	}
 
 	for i, rank := range ranks {
 		if druid.Level < rank.level {
