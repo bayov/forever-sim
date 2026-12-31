@@ -2,7 +2,7 @@ character_stats_results: {
  key: "TestSurvival-Phase1-CharacterStats-Default"
  value: {
   final_stats: 249
-  final_stats: 804
+  final_stats: 808
   final_stats: 393
   final_stats: 124
   final_stats: 234
@@ -18,17 +18,17 @@ character_stats_results: {
   final_stats: 25.146
   final_stats: 0
   final_stats: 0
-  final_stats: 1723
+  final_stats: 1727
   final_stats: 8
-  final_stats: 34.6956
+  final_stats: 34.7712
   final_stats: 0
   final_stats: 0
   final_stats: 0
   final_stats: 3300
   final_stats: 0
   final_stats: 0
-  final_stats: 4487
-  final_stats: 2130
+  final_stats: 4495
+  final_stats: 2138
   final_stats: 0
   final_stats: 5
   final_stats: 0
@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestSurvival-Phase1-StatWeights-Default"
  value: {
   weights: 0
-  weights: 0.5937
+  weights: 0.56962
   weights: 0
   weights: 0
   weights: 0
@@ -67,9 +67,9 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.24284
-  weights: 10.76113
-  weights: 9.88759
+  weights: 0.24301
+  weights: 10.77235
+  weights: 9.83075
   weights: 0
   weights: 0
   weights: 0
@@ -155,16 +155,16 @@ dps_results: {
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 977.025
-  tps: 807.78933
+  dps: 978.938
+  tps: 809.5119
   dtps: 1.63
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 975.93467
-  tps: 806.28518
+  dps: 978.1525
+  tps: 808.12132
   dtps: 1.63
  }
 }
@@ -203,16 +203,16 @@ dps_results: {
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 995.80467
-  tps: 824.82265
+  dps: 997.716
+  tps: 826.41779
   dtps: 1.63
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 975.64167
-  tps: 806.31335
+  dps: 977.79183
+  tps: 808.21053
   dtps: 1.63
  }
 }
@@ -259,8 +259,8 @@ dps_results: {
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 950.2315
-  tps: 789.754
+  dps: 952.32367
+  tps: 791.59731
   dtps: 1.63
  }
 }
@@ -299,24 +299,24 @@ dps_results: {
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-RangedHunterSyntheticOn-UseTrinket(Phase1)-993016"
  value: {
-  dps: 972.68433
-  tps: 803.5453
+  dps: 974.522
+  tps: 805.15723
   dtps: 1.63
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-Renataki'sCharmofBeasts-19953"
  value: {
-  dps: 968.96833
-  tps: 799.78373
+  dps: 970.86417
+  tps: 801.4412
   dtps: 1.63
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-AllItems-Striker'sGarb"
  value: {
-  dps: 1006.35017
-  tps: 833.45556
+  dps: 1008.12483
+  tps: 835.05574
   dtps: 2.0635
  }
 }
@@ -339,112 +339,112 @@ dps_results: {
 dps_results: {
  key: "TestSurvival-Phase1-Average-Default"
  value: {
-  dps: 980.69507
-  tps: 811.60002
+  dps: 982.52335
+  tps: 813.20478
   dtps: 2.43944
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-LongMultiTarget"
  value: {
-  dps: 1057.758
-  tps: 897.35164
+  dps: 1059.39783
+  tps: 898.75776
   dtps: 1.8095
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-LongSingleTarget"
  value: {
-  dps: 971.42117
-  tps: 810.93167
+  dps: 973.05567
+  tps: 812.33791
   dtps: 1.87983
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-ShortSingleTarget"
  value: {
-  dps: 1082.02083
-  tps: 911.26032
+  dps: 1083.31917
+  tps: 912.40892
   dtps: 9.39917
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-LongMultiTarget"
  value: {
-  dps: 561.3255
-  tps: 423.07913
+  dps: 562.3825
+  tps: 423.95802
   dtps: 2.0305
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-LongSingleTarget"
  value: {
-  dps: 493.74667
-  tps: 355.50003
+  dps: 494.7985
+  tps: 356.37931
   dtps: 2.01533
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-NightElf-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-ShortSingleTarget"
  value: {
-  dps: 667.09583
-  tps: 518.52833
+  dps: 668.605
+  tps: 519.79183
   dtps: 10.07667
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-LongMultiTarget"
  value: {
-  dps: 1067.4365
-  tps: 899.84486
+  dps: 1069.44783
+  tps: 901.64642
   dtps: 1.8095
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-LongSingleTarget"
  value: {
-  dps: 981.92617
-  tps: 814.23381
+  dps: 983.94883
+  tps: 816.03561
   dtps: 1.76917
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-FullBuffs-Survival-ShortSingleTarget"
  value: {
-  dps: 1084.28417
-  tps: 909.15787
+  dps: 1086.62417
+  tps: 911.10418
   dtps: 8.84583
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-LongMultiTarget"
  value: {
-  dps: 557.949
-  tps: 414.73245
+  dps: 558.73467
+  tps: 415.40275
   dtps: 1.97733
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-LongSingleTarget"
  value: {
-  dps: 491.55733
-  tps: 348.36994
+  dps: 492.3365
+  tps: 349.04037
   dtps: 1.94
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-Settings-Orc-level60_phase1_synthetic_survival-Options-sv-NoBuffs-Survival-ShortSingleTarget"
  value: {
-  dps: 646.51417
-  tps: 495.12283
+  dps: 647.41
+  tps: 495.88649
   dtps: 9.7
  }
 }
 dps_results: {
  key: "TestSurvival-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 775.84417
-  tps: 602.03887
+  dps: 777.0375
+  tps: 603.0235
   dtps: 1.63
  }
 }

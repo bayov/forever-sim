@@ -1,4 +1,5 @@
-"""The user's gear and bags from the game folder (build.py --gear-from-game), read-only.
+"""The user's gear and bags from the game folder (build.py --gear-from-game), read-only, or from the
+wow repo's game snapshot of it (build.py --gear-from-snapshot), for a session with no game folder.
 
 BayovCore keeps two things we need in the game's SavedVariables:
 
@@ -28,6 +29,8 @@ sys.path.insert(0, os.path.join(core.REPO, 'tools', 'combat_log'))
 import history  # noqa: E402
 
 DEFAULT_GAME = '/mnt/d/Gaming/World of Warcraft'
+# The game snapshot's folder in the wow repo, for load_snapshot.
+SNAPSHOT = os.path.join('bayovui', 'data', 'game_snapshot')
 # Bank bags count as the bank. Mail isn't something BayovCore marks, so we leave it out too.
 WHERE = {'bags': 'bags', 'bank': 'bank', 'bankBags': 'bank'}
 
@@ -114,6 +117,38 @@ def load(ctx, game=None, guid=None):
     res['bags_seen'], res['bank_seen'] = stamp(seen.get('bags')), stamp(seen.get('bank'))
     res['files'] += [core_path]
     return res
+
+
+def snapshot_path(ctx, path=None):
+    """The character's file in the wow repo's game snapshot (bayovui/build/gamesnapshot.py there):
+    `path` itself when given, else <wow repo>/bayovui/data/game_snapshot/<guid>.json."""
+    if path:
+        return path
+    guid = json.load(open(ctx.path(ctx.spec['player'])))['guid']
+    return os.path.join(ctx.wow, SNAPSHOT, guid + '.json')
+
+
+def load_snapshot(ctx, path=None):
+    """load()'s answer from the game snapshot instead of the game folder, for a cloud session.
+
+    local-sim writes the snapshot on the user's PC from the same SavedVariables load() reads: the
+    player logcheck builds from the newest history record, and the bags and bank."""
+    path = snapshot_path(ctx, path)
+    if not os.path.exists(path):
+        raise SystemExit(f'--gear-from-snapshot: no {path} (pass --wow <wow repo> or ask local-sim for a snapshot)')
+    snap = json.load(open(path))
+    if not snap.get('player'):
+        raise SystemExit(f'--gear-from-snapshot: {path} has bags and bank but no gear (no history record)')
+    work = os.path.join(ctx.cache, 'game')
+    os.makedirs(work, exist_ok=True)
+    out = os.path.join(work, 'player.json')
+    with open(out, 'w') as f:
+        json.dump({k: snap[k] for k in ('player', 'notes', 'date', 'char', 'guid', 'class', 'level') if k in snap},
+                  f, indent=2)
+    owned = {i: w for w in ('bags', 'bank') for i in (snap.get('owned') or {}).get(w, [])}
+    ctx.log(f'gear from the game snapshot made {snap.get("made")}')
+    return {'player': out, 'owned': owned, 'gear_date': snap.get('date'), 'bags_seen': snap.get('bags_seen'),
+            'bank_seen': snap.get('bank_seen'), 'files': [path]}
 
 
 def apply(ctx, got):

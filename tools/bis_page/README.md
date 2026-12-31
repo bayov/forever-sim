@@ -6,7 +6,7 @@ Builds a spec's BiS page (today the "Enhancement Phase 1 BiS" artifact) into a f
 make sim/core/proto/api.pb.go          # once in a fresh checkout, so the Go tools build
 python3 tools/bis_page/build.py --spec enhancement_shaman --out tmp/bis_page/out/enhancement_shaman \
     [--live-files LIST] [--refresh bulk,raids_sim | all] [--reuse] [--offline] [--wow DIR] [--jobs N] \
-    [--gear-from-game [GAME_DIR]]
+    [--gear-from-game [GAME_DIR] | --gear-from-snapshot [FILE]]
 ```
 
 The folder gets `index.html`, `tips.json` (tooltips), `icons.css` (every icon, inlined once) and
@@ -35,7 +35,7 @@ Other tools here:
   `wow.zamimg.com`, and the Forever client tables from wago.tools if they aren't in `~/.cache/wow-data`
   yet (tools/sources/wago.py). Everything fetched is kept in `tmp/bis_page/shared`, so later runs (and
   `--offline`) work without it.
-- No game folder (unless `--gear-from-game`) and no files outside the two repos. So it can run in a cloud session, if that session
+- No game folder (unless `--gear-from-game`, and `--gear-from-snapshot` reads the wow repo's copy) and no files outside the two repos. So it can run in a cloud session, if that session
   can clone the wow repo and reach Wowhead.
 
 ## Inputs, by kind
@@ -72,6 +72,12 @@ reads the game folder. It finds the character by the GUID in `player.json`:
 WoW writes these files only on /reload, logout or exit. The gear changes the swap sims' inputs, so
 `bulk` and `raids_sim` rerun (about 15 minutes). To keep the gear, copy
 `tmp/bis_page/<spec>/game/player.json` over `data/<spec>/player.json` and the owned lists into the config.
+
+A cloud session has no game folder, so it passes `--gear-from-snapshot [FILE]` instead. That reads the
+same gear, bags and bank from the wow repo's game snapshot, `<wow>/bayovui/data/game_snapshot/<guid>.json`
+(pass `--wow <your wow clone>`). The note prices then come from the snapshot's `ah_prices.json`. `local-sim`
+makes the snapshot on the user's PC with the wow repo's `bayovui/build/gamesnapshot.py` and pushes it, and
+refreshes it when a session asks (docs/spec_sessions.md).
 - `consumables/slots.json` is the consumables config: slots, items, how each is valued, sim jobs and rules.
   It is long, so it has its own file.
 - `consumables/items.json` holds the consumables' sources and prices. The research and auction house scans

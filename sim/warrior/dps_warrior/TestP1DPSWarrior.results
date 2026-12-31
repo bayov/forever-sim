@@ -1,7 +1,7 @@
 character_stats_results: {
  key: "TestP1DPSWarrior-Phase1-CharacterStats-Default"
  value: {
-  final_stats: 438
+  final_stats: 442
   final_stats: 303
   final_stats: 408
   final_stats: 96
@@ -18,7 +18,7 @@ character_stats_results: {
   final_stats: 12.5
   final_stats: 0
   final_stats: 0
-  final_stats: 1452
+  final_stats: 1460
   final_stats: 10.5
   final_stats: 35.65
   final_stats: 0
@@ -51,7 +51,7 @@ stat_weights_results: {
  key: "TestP1DPSWarrior-Phase1-StatWeights-Default"
  value: {
   weights: 0.70111
-  weights: 0.91938
+  weights: 0.92146
   weights: 0
   weights: 0
   weights: 0
@@ -68,8 +68,8 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.31869
-  weights: 6.21978
-  weights: 12.31835
+  weights: 6.23445
+  weights: 12.35012
   weights: 0
   weights: 0
   weights: 0
@@ -155,8 +155,8 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Conqueror'sBattlegear"
  value: {
-  dps: 934.6045
-  tps: 812.05033
+  dps: 936.46917
+  tps: 813.57093
  }
 }
 dps_results: {
@@ -190,22 +190,22 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionSyntheticBulwarkTrinket(Phase1)-990617"
  value: {
-  dps: 921.55583
-  tps: 803.08934
+  dps: 924.0715
+  tps: 805.14215
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-ProtectionWarriorSynthetic(Phase1)"
  value: {
-  dps: 887.05333
-  tps: 774.23171
+  dps: 889.51
+  tps: 776.23509
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-Vindicator'sBattlegear"
  value: {
-  dps: 885.0795
-  tps: 773.50294
+  dps: 886.91083
+  tps: 774.99677
  }
 }
 dps_results: {
@@ -218,868 +218,868 @@ dps_results: {
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSynthetic(Phase1)"
  value: {
-  dps: 937.562
-  tps: 817.17099
+  dps: 939.494
+  tps: 818.75301
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-AllItems-WarriorSyntheticBattleTrinket(Phase1)-991018"
  value: {
-  dps: 943.1525
-  tps: 820.62751
+  dps: 945.67117
+  tps: 822.68033
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Average-Default"
  value: {
-  dps: 936.21789
-  tps: 815.04436
+  dps: 938.76075
+  tps: 817.11737
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 135.97167
-  tps: 134.78745
+  dps: 136.33817
+  tps: 135.14118
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.11033
-  tps: 51.83408
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 104.6775
-  tps: 104.16269
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.20433
-  tps: 71.19763
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.29183
-  tps: 36.60715
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 63.8775
-  tps: 73.86966
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 135.97167
-  tps: 134.78745
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.11033
-  tps: 51.83408
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 113.16417
-  tps: 112.51285
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.55867
-  tps: 71.54564
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.29183
-  tps: 36.60715
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 69.35333
-  tps: 79.24942
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 147.1645
-  tps: 145.47948
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 57.00167
-  tps: 56.08353
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 104.87833
-  tps: 104.30044
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 69.81933
-  tps: 76.23978
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 31.95517
-  tps: 39.98768
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 69.43417
-  tps: 78.46754
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 147.1645
-  tps: 145.47948
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 57.00167
-  tps: 56.08353
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 113.365
-  tps: 112.6506
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 70.41133
-  tps: 76.83118
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 32.0755
-  tps: 40.10798
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 76.31833
-  tps: 85.24824
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 137.617
-  tps: 136.34488
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.49467
-  tps: 52.13959
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 105.265
-  tps: 104.62152
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.62333
-  tps: 71.60955
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.51183
-  tps: 36.80334
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 65.0775
-  tps: 74.82231
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 137.617
-  tps: 136.34488
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.49467
-  tps: 52.13959
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 113.75167
-  tps: 112.97169
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.97767
-  tps: 71.95756
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.51183
-  tps: 36.80334
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 70.55333
-  tps: 80.20207
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 140.70333
-  tps: 139.22497
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 53.5
-  tps: 53.07445
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 107.01917
-  tps: 106.20462
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 67.03033
-  tps: 73.76106
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 29.13033
-  tps: 37.34432
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 65.5775
-  tps: 75.20661
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 140.70333
-  tps: 139.22497
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 53.5
-  tps: 53.07445
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 115.5025
-  tps: 114.55479
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 67.38433
-  tps: 74.10842
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 29.13033
-  tps: 37.34432
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 71.05333
-  tps: 80.58636
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 142.28517
-  tps: 140.79291
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 54.42283
-  tps: 53.81665
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 108.39833
-  tps: 107.37639
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 68.27017
-  tps: 75.08299
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 29.72617
-  tps: 37.85968
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 66.655
-  tps: 76.35344
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 142.28517
-  tps: 140.79291
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 54.42283
-  tps: 53.81665
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 116.95083
-  tps: 115.78015
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 68.628
-  tps: 75.43355
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 29.72617
-  tps: 37.85968
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 72.17833
-  tps: 81.77072
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 136.173
-  tps: 135.01046
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.109
-  tps: 51.82474
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 105.03167
-  tps: 104.42887
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 63.989
-  tps: 70.99069
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.29117
-  tps: 36.59062
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 63.63667
-  tps: 73.65406
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 136.173
-  tps: 135.01046
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.109
-  tps: 51.82474
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 113.51833
-  tps: 112.77904
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.34333
-  tps: 71.3387
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.29117
-  tps: 36.59062
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 69.1125
-  tps: 79.03381
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 136.0745
-  tps: 134.92175
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.06867
-  tps: 51.79177
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 104.9575
-  tps: 104.36465
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 63.93917
-  tps: 70.94206
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.2705
-  tps: 36.57067
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 63.59417
-  tps: 73.61094
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 136.0745
-  tps: 134.92175
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 52.06867
-  tps: 51.79177
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 113.44417
-  tps: 112.71482
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 64.2935
-  tps: 71.29007
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
- value: {
-  dps: 28.2705
-  tps: 36.57067
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
- value: {
-  dps: 69.07
-  tps: 78.99069
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
- value: {
-  dps: 136.18667
-  tps: 135.01967
- }
-}
-dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
   dps: 52.26883
   tps: 51.96538
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
   dps: 104.9825
   tps: 104.41715
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 64.229
-  tps: 71.23825
+  dps: 64.34983
+  tps: 71.3433
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
   dps: 28.355
   tps: 36.66668
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
   dps: 64.01667
   tps: 73.99902
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 136.18667
-  tps: 135.01967
+  dps: 136.33817
+  tps: 135.14118
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
   dps: 52.26883
   tps: 51.96538
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
   dps: 113.46917
   tps: 112.76732
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 64.58333
-  tps: 71.58626
+  dps: 64.70417
+  tps: 71.69131
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
   dps: 28.355
   tps: 36.66668
  }
 }
 dps_results: {
- key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ key: "TestP1DPSWarrior-Phase1-Settings-Dwarf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
   dps: 69.4925
   tps: 79.37878
  }
 }
 dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 147.4655
+  tps: 145.76608
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 57.13167
+  tps: 56.19163
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 105.10917
+  tps: 104.49309
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 69.97967
+  tps: 76.39658
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 32.0275
+  tps: 40.05499
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 69.57833
+  tps: 78.60054
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 147.4655
+  tps: 145.76608
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 57.13167
+  tps: 56.19163
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 113.59583
+  tps: 112.84325
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 70.57167
+  tps: 76.98797
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 32.14783
+  tps: 40.17528
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Gnome-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 76.4625
+  tps: 85.38124
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 137.8935
+  tps: 136.61297
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.6165
+  tps: 52.23922
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 105.49083
+  tps: 104.81417
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.77433
+  tps: 71.75577
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.57617
+  tps: 36.86355
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 65.225
+  tps: 74.95553
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 137.8935
+  tps: 136.61297
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.6165
+  tps: 52.23922
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 113.9775
+  tps: 113.16434
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 65.12867
+  tps: 72.10378
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.57617
+  tps: 36.86355
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Human-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 70.70083
+  tps: 80.33529
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 140.98683
+  tps: 139.49853
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 53.61967
+  tps: 53.17512
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 107.2575
+  tps: 106.40175
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 67.18233
+  tps: 73.91332
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 29.19383
+  tps: 37.40549
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 65.72667
+  tps: 75.34176
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 140.98683
+  tps: 139.49853
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 53.61967
+  tps: 53.17512
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 115.74083
+  tps: 114.75191
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 67.53633
+  tps: 74.26068
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 29.19383
+  tps: 37.40549
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-NightElf-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 71.2025
+  tps: 80.72151
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 142.672
+  tps: 141.16739
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 54.59
+  tps: 53.95605
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 108.70833
+  tps: 107.64337
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 68.4255
+  tps: 75.24063
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 29.7935
+  tps: 37.92387
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 66.80667
+  tps: 76.491
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 142.672
+  tps: 141.16739
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 54.59
+  tps: 53.95605
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 117.26083
+  tps: 116.04713
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 68.78333
+  tps: 75.59119
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 29.7935
+  tps: 37.92387
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Orc-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 72.33
+  tps: 81.90828
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.44617
+  tps: 135.27658
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.22517
+  tps: 51.92365
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 105.265
+  tps: 104.62152
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.1345
+  tps: 71.13656
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.35317
+  tps: 36.65047
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 63.77917
+  tps: 73.78342
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.44617
+  tps: 135.27658
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.22517
+  tps: 51.92365
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 113.75167
+  tps: 112.97169
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.48883
+  tps: 71.48457
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.35317
+  tps: 36.65047
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneHighOrder-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 69.255
+  tps: 79.16317
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.352
+  tps: 135.18788
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.1865
+  tps: 51.89068
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 105.1825
+  tps: 104.5573
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.085
+  tps: 71.08793
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.3335
+  tps: 36.63052
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 63.73333
+  tps: 73.7403
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.352
+  tps: 135.18788
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.1865
+  tps: 51.89068
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 113.66917
+  tps: 112.90747
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.43933
+  tps: 71.43594
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.3335
+  tps: 36.63052
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-SkyborneWindshaper-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 69.20917
+  tps: 79.12005
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.4595
+  tps: 135.28498
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.38667
+  tps: 52.06386
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 105.20833
+  tps: 104.608
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.3775
+  tps: 71.38381
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.418
+  tps: 36.72621
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 64.15667
+  tps: 74.12838
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 136.4595
+  tps: 135.28498
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 52.38667
+  tps: 52.06386
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 113.695
+  tps: 112.95817
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
+ value: {
+  dps: 64.73183
+  tps: 71.73182
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
+ value: {
+  dps: 28.418
+  tps: 36.72621
+ }
+}
+dps_results: {
+ key: "TestP1DPSWarrior-Phase1-Settings-Tauren-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
+ value: {
+  dps: 69.6325
+  tps: 79.50814
+ }
+}
+dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 136.398
-  tps: 135.22799
+  dps: 136.76817
+  tps: 135.58283
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 52.264
-  tps: 51.95662
+  dps: 52.42283
+  tps: 52.08849
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 105.33667
-  tps: 104.68574
+  dps: 105.645
+  tps: 104.9426
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 64.14217
-  tps: 71.1452
+  dps: 64.28817
+  tps: 71.29098
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 28.3755
-  tps: 36.67042
+  dps: 28.43783
+  tps: 36.73027
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 63.83083
-  tps: 73.82654
+  dps: 63.97167
+  tps: 73.9559
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 136.398
-  tps: 135.22799
+  dps: 136.76817
+  tps: 135.58283
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 52.264
-  tps: 51.95662
+  dps: 52.42283
+  tps: 52.08849
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 113.82333
-  tps: 113.0359
+  dps: 114.13167
+  tps: 113.29277
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 64.4965
-  tps: 71.49321
+  dps: 64.6425
+  tps: 71.63899
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 28.3755
-  tps: 36.67042
+  dps: 28.43783
+  tps: 36.73027
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Troll-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 69.30667
-  tps: 79.20629
+  dps: 69.4475
+  tps: 79.33566
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 141.3315
-  tps: 139.07266
+  dps: 141.61233
+  tps: 139.33821
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 54.24617
-  tps: 53.53897
+  dps: 54.36467
+  tps: 53.63744
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 108.46
-  tps: 107.17781
+  dps: 108.68417
+  tps: 107.36866
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 66.25167
-  tps: 72.80399
+  dps: 66.39717
+  tps: 72.94966
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 29.29883
-  tps: 37.40281
+  dps: 29.36017
+  tps: 37.46234
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_no_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 65.67833
-  tps: 75.29518
+  dps: 65.825
+  tps: 75.42454
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 141.3315
-  tps: 139.07266
+  dps: 141.61233
+  tps: 139.33821
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 54.24617
-  tps: 53.53897
+  dps: 54.36467
+  tps: 53.63744
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 116.9475
-  tps: 115.52798
+  dps: 117.17167
+  tps: 115.71883
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 66.606
-  tps: 73.152
+  dps: 66.7515
+  tps: 73.29767
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 29.29883
-  tps: 37.40281
+  dps: 29.36017
+  tps: 37.46234
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-Settings-Undead-phase_1-DPS-dps_reck-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 71.15333
-  tps: 80.67493
+  dps: 71.3
+  tps: 80.8043
  }
 }
 dps_results: {
  key: "TestP1DPSWarrior-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 724.83033
-  tps: 631.34422
+  dps: 726.84817
+  tps: 632.99015
  }
 }

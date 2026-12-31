@@ -7,10 +7,12 @@ AuctionDB.lua says which one is the price, and price() below does the same:
 - the real lowest, unless
 - a raw lowest seen later says more (the price went up since), or is a day newer than the real one.
 
-Every account folder has its own file. We take the newest price over all of them.
+Every account folder has its own file. We take the newest price over all of them. A session with no
+game folder reads the same newest prices from the wow repo's game snapshot instead (price_fixes' snapshot).
 """
 import datetime
 import glob
+import json
 import os
 import re
 
@@ -62,14 +64,28 @@ def fmt_g(g):
     return f'{g:.1f}'.rstrip('0').rstrip('.') if g < 10 else f'{g:.0f}'
 
 
-def price_fixes(note_prices, game, log=print):
+def snapshot_latest(item_id, items):
+    """(gold, 'YYYY-MM-DD') of one item in the game snapshot's ah_prices.json items, or None."""
+    got = items.get(str(item_id))
+    if not got:
+        return None
+    return got[0] / 10000, datetime.datetime.fromtimestamp(got[1]).strftime('%Y-%m-%d')
+
+
+def price_fixes(note_prices, game, log=print, snapshot=None):
     """Note fixes ([regex, replacement]) that write each item's latest scanned price in a note:
     "Pristine Black Diamond ~75g" becomes "Pristine Black Diamond ~15g" (also "Name (~75g on AH)"). note_prices is {item name: id}.
-    An item with no scan keeps the note's own price."""
-    paths = files(game) if game else []
+    An item with no scan keeps the note's own price.
+
+    snapshot is the wow repo's ah_prices.json (bayovui/build/gamesnapshot.py), which a session with
+    no game folder reads instead of the game's scans."""
+    paths = files(game) if game and not snapshot else []
+    items = json.load(open(snapshot))['items'] if snapshot and os.path.exists(snapshot) else {}
+    if snapshot and not items:
+        log(f'no auction prices in {snapshot}, notes keep their price')
     out = []
     for name, iid in (note_prices or {}).items():
-        got = latest(iid, paths)
+        got = snapshot_latest(iid, items) if snapshot else latest(iid, paths)
         if not got:
             log(f'no auction scan of {name} ({iid}), notes keep their price')
             continue

@@ -370,11 +370,32 @@ func setSpec(player *proto.Player, classFile string) error {
 		player.Spec = &proto.Player_RetributionPaladin{RetributionPaladin: &proto.RetributionPaladin{
 			Options: &proto.PaladinOptions{},
 		}}
+	case "PRIEST":
+		if !gearOnlySpecs {
+			return fmt.Errorf("logcheck doesn't know which spec to sim a %s as yet", classFile)
+		}
+		player.Class = proto.Class_ClassPriest
+		player.Spec = &proto.Player_HealingPriest{HealingPriest: &proto.HealingPriest{Options: &proto.HealingPriest_Options{}}}
+	case "WARRIOR":
+		if !gearOnlySpecs {
+			return fmt.Errorf("logcheck doesn't know which spec to sim a %s as yet", classFile)
+		}
+		player.Class = proto.Class_ClassWarrior
+		player.Spec = &proto.Player_TankWarrior{TankWarrior: &proto.TankWarrior{Options: &proto.TankWarrior_Options{}}}
 	default:
 		return fmt.Errorf("logcheck doesn't know which spec to sim a %s as yet", classFile)
 	}
 	return nil
 }
+
+// gearOnlySpecs lets -player-out build a player of a class the log checks don't sim yet: a Holy
+// or Discipline priest (as the healing priest) and a Protection warrior (as the tank warrior).
+//
+// The readers of -player-out (the wow repo's statweights.py and its game snapshot) take only the
+// gear, talents, race, level and professions from it, and their fight sets the spec. But a log
+// check of such a character would sim a rotation we never wrote for it, so the checks still skip
+// those classes.
+var gearOnlySpecs bool
 
 // equip puts the export's gear in the sim's slots.
 //
