@@ -373,8 +373,8 @@ func TestOmenFromFaerieFire(t *testing.T) {
 }
 
 // TestForeverMoonkinSwingAndHurricane checks that under Forever caster Faerie Fire leaves the
-// swing timer alone (770 and 9907 have no InterruptFlags 8) and that Hurricane's ticks can't
-// crit (17402 and its tick row 1278759 lack SPELL_ATTR8_PERIODIC_CAN_CRIT) but roll hit each.
+// swing timer alone (770 and 9907 have no InterruptFlags 8) and that Hurricane's ten waves each
+// roll hit and crit (user ruling 2026-12-31).
 func TestForeverMoonkinSwingAndHurricane(t *testing.T) {
 	sim, moonkin := newMoonkinSim(t, P1Talents)
 	target := sim.GetTargetUnit(0)
@@ -388,8 +388,8 @@ func TestForeverMoonkinSwingAndHurricane(t *testing.T) {
 	}
 
 	hurricane := topRank(moonkin.Hurricane)
-	if !hurricane.Flags.Matches(core.SpellFlagNoPeriodicCrit) {
-		t.Error("Hurricane ticks should not crit under Forever")
+	if hurricane.Flags.Matches(core.SpellFlagNoPeriodicCrit) {
+		t.Error("Hurricane's waves should crit under Forever")
 	}
 	hurricane.Cost.Multiplier = 0
 	moonkin.SetGCDTimer(sim, sim.CurrentTime)
@@ -401,11 +401,84 @@ func TestForeverMoonkinSwingAndHurricane(t *testing.T) {
 	for sim.CurrentTime < until && !sim.Step() {
 	}
 	metrics := hurricane.SpellMetrics()[target.UnitIndex]
-	if metrics.CritTicks != 0 {
-		t.Errorf("Hurricane critted %d ticks", metrics.CritTicks)
+	if rolls := metrics.Ticks + metrics.CritTicks + metrics.Misses; rolls != 10 {
+		t.Errorf("Hurricane rolled %d ticks, %d crits and %d misses, want 10 rolls", metrics.Ticks, metrics.CritTicks, metrics.Misses)
 	}
-	if metrics.Ticks+metrics.Misses != 10 {
-		t.Errorf("Hurricane rolled %d ticks and %d misses, want 10 rolls", metrics.Ticks, metrics.Misses)
+}
+
+// TestForeverHurricaneCrits checks that under Forever Hurricane's waves crit at the druid's spell
+// crit for x1.5, x2.0 with Vengeance 5/5, and that their crits give no Nature's Grace (user ruling
+// 2026-12-31: Forever's Warcraft Logs of Dec 18 to 29 have rank 3's waves crit 21.9% of 36,265,
+// about the casters' Starfire crit, and 0 of 3,921 lone Hurricane crits give Nature's Grace).
+func TestForeverHurricaneCrits(t *testing.T) {
+	cases := []struct {
+		name           string
+		talents        string
+		wantMultiplier float64
+	}{
+		{"Vengeance 5/5", P1Talents, 2.0},
+		{"no Vengeance", "5532220110001301--555203", 1.5},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			sim, moonkin := newMoonkinSimFor(t, c.talents, 4000)
+			if moonkin.NaturesGraceProcAura == nil {
+				t.Fatalf("talents %s have no Nature's Grace", c.talents)
+			}
+			target := sim.GetTargetUnit(0)
+			hurricane := topRank(moonkin.Hurricane)
+			hurricane.Cost.Multiplier = 0
+			metrics := func() core.SpellMetrics { return hurricane.SpellMetrics()[target.UnitIndex] }
+			// channel casts Hurricane n times with the given crit bonus, fails on any Nature's Grace,
+			// and returns the metrics of those channels.
+			channel := func(n int, critBonus float64) core.SpellMetrics {
+				hurricane.BonusCritRating += critBonus
+				defer func() { hurricane.BonusCritRating -= critBonus }()
+				before := metrics()
+				for i := 0; i < n; i++ {
+					moonkin.SetGCDTimer(sim, sim.CurrentTime)
+					if !hurricane.Cast(sim, target) {
+						t.Fatalf("Hurricane not cast")
+					}
+					until := sim.CurrentTime + 11*time.Second
+					sim.AddPendingAction(&core.PendingAction{NextActionAt: until, OnAction: func(*core.Simulation) {}})
+					for sim.CurrentTime < until && !sim.Step() {
+						if moonkin.NaturesGraceProcAura.IsActive() {
+							t.Fatalf("a Hurricane crit gave Nature's Grace at %s", sim.CurrentTime)
+						}
+					}
+				}
+				after := metrics()
+				return core.SpellMetrics{
+					Ticks:       after.Ticks - before.Ticks,
+					CritTicks:   after.CritTicks - before.CritTicks,
+					TotalDamage: after.TotalDamage - before.TotalDamage,
+				}
+			}
+
+			// The waves forced to hit, then forced to crit: a crit's average over a hit's.
+			allPct := 100 * float64(core.SpellCritRatingPerCritChance)
+			hits := channel(30, -allPct)
+			crits := channel(30, allPct)
+			if hits.CritTicks != 0 || hits.Ticks == 0 || crits.Ticks != 0 || crits.CritTicks == 0 {
+				t.Fatalf("forced hits %d/%d crits, forced crits %d/%d hits", hits.CritTicks, hits.Ticks, crits.CritTicks, crits.Ticks)
+			}
+			hit := hits.TotalDamage / float64(hits.Ticks)
+			crit := crits.TotalDamage / float64(crits.CritTicks)
+			if got := crit / hit; math.Abs(got-c.wantMultiplier) > 0.01 {
+				t.Errorf("a crit wave deals %.4f times a wave (%.3f / %.3f), want %.1f", got, crit, hit, c.wantMultiplier)
+			}
+
+			// At 20% more crit the waves crit about the spell's crit chance.
+			bonus := 20 * float64(core.SpellCritRatingPerCritChance)
+			hurricane.BonusCritRating += bonus
+			want := hurricane.SpellCritChance(target)
+			hurricane.BonusCritRating -= bonus
+			rolled := channel(300, bonus)
+			if got := float64(rolled.CritTicks) / float64(rolled.Ticks+rolled.CritTicks); math.Abs(got-want) > 0.03 {
+				t.Errorf("Hurricane's waves crit %.1f%% of %d, want %.1f%%", 100*got, rolled.Ticks+rolled.CritTicks, 100*want)
+			}
+		})
 	}
 }
 
