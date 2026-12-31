@@ -873,7 +873,10 @@ export class Player<SpecType extends Spec> {
 		let meleeHitCap = (skillDiff <= 10 ? 5.0 + skillDiff * 0.1 : 5.0 + skillDiff * 0.2) + hitSuppression;
 		meleeHitCap = this.getGear().isDualWielding() && (this.spec !== Spec.SpecWarrior || useDWPenalty) ? meleeHitCap + 19.0 : meleeHitCap + 0.0;
 
-		const dodgeCap = 5.0 + skillDiff * 0.1;
+		// As sim/core/target.go: Forever's level 63 bosses dodge less.
+		const bossDodgeReduction =
+			targetLevel === Mechanics.BOSS_LEVEL && this.sim.getRuleset() === Ruleset.RulesetForever ? Mechanics.FOREVER_BOSS_DODGE_REDUCTION : 0.0;
+		const dodgeCap = 5.0 + skillDiff * 0.1 - bossDodgeReduction;
 		let parryCap = 0.0;
 		if (this.getInFrontOfTarget()) {
 			parryCap = levelDiff === 3 ? 14.0 : 5.0 + skillDiff * 0.1; // 14% parry at +3 level and follows dodge scaling otherwise

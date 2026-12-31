@@ -127,7 +127,11 @@ func TankSheet(defender *Unit, attacker *Unit) *proto.TankSheet {
 			sheet.BossDodge = max(0, ours.BaseDodgeChance-attacker.PseudoStats.DodgeReduction-expertise)
 			sheet.BossParry = max(0, ours.BaseParryChance-expertise)
 			spellHit := defender.stats[stats.SpellHit] / (SpellHitRatingPerHitChance * 100)
-			sheet.SpellMiss = max(0.01, ours.BaseSpellMissChance-spellHit)
+			floor := 0.01 // Classic's; Forever has none (SpellChanceToMiss)
+			if attacker.Env != nil && attacker.Env.IsForever() {
+				floor = 0
+			}
+			sheet.SpellMiss = max(floor, ours.BaseSpellMissChance-spellHit)
 		}
 	}
 	return sheet

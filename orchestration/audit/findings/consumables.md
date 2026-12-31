@@ -20,6 +20,7 @@ Format and rules: `orchestration/audit/PASS.md`. Newest first.
 - new evidence (2026-12-06, master ba4bd132d): commit 61e81e82d replaced the x0.9 ranks with hotfix push 114597's exact ones (Trueshot 15/30/45/65/90, Hunter's Mark 15/35/60/90). `assumptions_def.py:348` still lists "ranks 18, 32, 45, 68 and 90" for Trueshot, so reword that list too. Rank 5 / rank 4 (90) unchanged, so no DPS effect.
 - proposed fix: reword the assumption (expected: "Rank 5 at 90", src Blizzard 2026-12-04 class tuning) and append an UPDATED 2026-12-05 line to standards 8a.
 - needs: orchestrator fix
+- resolved: 2026-12-31, the report text, spec_assumptions and standards 8a say 15/30/45/65/90 and +90.
 
 ### consumables-20261205-1: standards 7 still says casters don't use Enchant Weapon - Revelation, but the Phase 0 sets and the sim do
 - severity: low (docs only; no DPS effect)

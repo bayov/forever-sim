@@ -17,6 +17,7 @@
 #
 # Round 70753 phase 5 (2026-11-04, hit trade, orchestration/round_70753/hit_trade/warlock.md) searched with
 # -hit-steps on the build's set and -hit-cap spell:16, so the hit Suppression gives can come from gear instead.
+# (The spell cap is 17% since 2026-12-07, when Forever's 1% miss floor went: use -hit-cap spell:17 from now on.)
 # Destruction fire moved to 242-0050003201-0050355003101351 on the shared set's hit+1 step (+0.3 / +1.1 / +1.3
 # at 120 / 180 / 300 sec). Demonology keeps Suppression 5/5 (standards 26, -require suppression); without the pin it
 # found 101-0305003131221001351-0550005003 on hit+5 (+67.3 at 180 sec), left for a user ruling. Same knobs.

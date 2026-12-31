@@ -95,7 +95,7 @@ import (
 // Earlier sets: 524 spell power, 124 Intellect, 128 Stamina, 76 Spirit, 5% crit (all spell power, to
 // 2026-10-13), then the 1a set of 434 spell power, 161 Intellect, 7.9% crit (1.73 times the old budget).
 //
-//   - Hit is at the cap against a level 63 boss (17% miss, 1% of it can't be removed, so 16% hit counts):
+//   - Hit was set to 16% against a level 63 boss (17% miss; the cap is 17% since 2026-12-07, when the 1% floor went):
 //     10% here in both sets, 5% from Suppression and 1% from the 2 piece. Every Level 60 build takes
 //     Suppression 5/5 (standards 26).
 //   - Spirit is about 10% of the set. Under Forever it also adds a point of mana to every Life Tap, on top

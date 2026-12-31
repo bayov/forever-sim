@@ -42,7 +42,7 @@ type hitSteps struct {
 }
 
 // loadHitSteps reads <base>.gear.json and every <base>_hit±N.gear.json next to it. capSpec is
-// "melee:8", "ranged:8" or "spell:16"; school is "fieldName:pct,..." for school-only hit talents.
+// "melee:8", "ranged:8" or "spell:17"; school is "fieldName:pct,..." for school-only hit talents.
 func loadHitSteps(base, capSpec, school string, span int, class string) (*hitSteps, error) {
 	h := &hitSteps{base: strings.TrimSuffix(base, ".gear.json"), gear: map[int]*proto.EquipmentSpec{},
 		span: span, school: map[string]float64{}, auto: map[string]int{}, best: map[string]int{}}
@@ -89,7 +89,7 @@ func loadHitSteps(base, capSpec, school string, span int, class string) (*hitSte
 	kind, val, ok := strings.Cut(capSpec, ":")
 	cap, err := strconv.ParseFloat(val, 64)
 	if !ok || err != nil {
-		return nil, fmt.Errorf("-hit-cap %q: want melee:8, ranged:8 or spell:16", capSpec)
+		return nil, fmt.Errorf("-hit-cap %q: want melee:8, ranged:8 or spell:17", capSpec)
 	}
 	switch kind {
 	case "melee", "ranged":
