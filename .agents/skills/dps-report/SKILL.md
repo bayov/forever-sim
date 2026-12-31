@@ -40,6 +40,8 @@ Read only these four, then B1's summary:
 is read **by item number** when you rule or brief: `grep -n "^<n>\." orchestration/standards.md`.
 Often cited: 1b gear budget, 5a/5b stat mix, 8/8a launch availability, 10/11 consumables,
 17 Windfury ICD, 19 generic boss, 30 Changes tab, 41 Blizzard's word for unshipped tuning.
+`docs/user_rulings.md` holds the user's rulings on BiS lists, gear, enchants, consumables and
+the pages: name it in any brief that ranks, picks or shows gear.
 Class briefs, auditor briefs, gear targets, spec assumptions and the audit README are for
 the subagents that need them: name them in the brief, don't read them yourself.
 

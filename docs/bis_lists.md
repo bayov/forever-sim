@@ -8,6 +8,9 @@ The lists live with their spec, as `ui/<spec dir>/bis/<name>.bis.json`, for exam
 `ui/enhancement_shaman/bis/level60.bis.json`. BayovCore reads them: `bayovui/build/bis.py`
 in the user's WoW folder turns them into the addon's data.
 
+The user's rulings on lists, gear, enchants, consumables and the pages are in
+[user_rulings.md](user_rulings.md). They win over anything here.
+
 ## How a list is made
 
 `tools/rotopt -gear-search` finds the set the usual way (see `tools/rotopt/gear.go`), slot by
