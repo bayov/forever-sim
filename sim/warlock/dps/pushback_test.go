@@ -13,10 +13,11 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// TestWarlockChannelPushback hits us while we channel Drain Life (5 ticks, one a second). Each
-// hit ends the channel sooner: 1 sec for the first hit, then 0.8, 0.6 and so on, as on the
-// cmangos Classic server (Spell::DelayedChannel). The ticks past the new end are lost, and a
-// tick due right at the new end still comes.
+// TestWarlockChannelPushback hits us while we channel Drain Life (5 ticks, one a second). Under
+// Forever each hit ends the channel a quarter of its 5 sec sooner, 1.25 sec every hit (user
+// ruling 2026-12-31, our raw logs; the cmangos Classic server's 1 sec, then 0.8, 0.6
+// and so on before). The ticks past the new end are lost, and a hit that would take the end
+// past now ends the channel now.
 func TestWarlockChannelPushback(t *testing.T) {
 	sim, lock := newTankedWarlockSim(t)
 	swing := sim.Encounter.TargetUnits[0].AutoAttacks.MHAuto()
@@ -48,10 +49,10 @@ func TestWarlockChannelPushback(t *testing.T) {
 			t.Fatalf("Drain Life isn't channeling until 5.1 sec")
 		}
 	})
-	// 1 sec off: it ends at 4.1, with the tick due then.
+	// 1.25 sec off: it ends at 3.85, and the ticks at 4.1 and 5.1 are lost.
 	at(sim, 1.6, hit)
-	check(1.6, 4.1, 1)
-	check(4.1, 0, 4)
+	check(1.6, 3.85, 1)
+	check(3.85, 0, 3)
 	runSim(sim)
 
 	sim, lock = newTankedWarlockSim(t)
@@ -63,12 +64,12 @@ func TestWarlockChannelPushback(t *testing.T) {
 		castNow(t, sim, lock, drainLife)
 	})
 	at(sim, 1.6, hit)
-	// 0.8 off, at 3.3: the tick at 4.1 is lost.
-	at(sim, 2.6, hit)
-	check(2.6, 3.3, 2)
-	// 0.6 would take it past now, so it ends now, after 3 ticks.
-	at(sim, 3.2, hit)
-	check(3.2, 0, 3)
+	// Another 1.25 off, not 1.0 or less: it ends at 2.6 and the tick at 3.1 is lost.
+	at(sim, 2.3, hit)
+	check(2.3, 2.6, 2)
+	// A third would take it past now, so it ends now, after 2 ticks.
+	at(sim, 2.5, hit)
+	check(2.5, 0, 2)
 	runSim(sim)
 }
 

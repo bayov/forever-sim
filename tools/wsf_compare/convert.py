@@ -543,6 +543,10 @@ if not APL.startswith('theirs:'):
             for v in n: cast_ids(v, out)
         return out
     self_cast = cast_ids(apl, set())
+    # Vanish puts the rogue in Stealth (1787) itself, so Stealth counts as one the rotation casts: flagged, theirs
+    # missed the Stealth after a Vanish and Subtlety's Ambush went from 1.00 casts to 0.61 (10.2 DPS, 2026-12-31).
+    if self_cast & {1856, 1857}:
+        self_cast.add(1787)
     def react(n):
         if isinstance(n, dict):
             for k, v in n.items():

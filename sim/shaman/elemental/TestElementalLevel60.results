@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.13514
+  weights: 0.13441
   weights: 0
-  weights: 0.68201
+  weights: 0.68196
   weights: 0
-  weights: 0.07679
-  weights: 0
-  weights: 0
-  weights: 0.60522
+  weights: 0.07684
   weights: 0
   weights: 0
-  weights: 10.02857
-  weights: 7.1678
+  weights: 0.60512
+  weights: 0
+  weights: 0
+  weights: 10.4076
+  weights: 7.015
   weights: 0
   weights: 0
   weights: 0
@@ -99,348 +99,348 @@ stat_weights_results: {
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sEarthshaker"
  value: {
-  dps: 766.00067
-  tps: 671.54975
+  dps: 764.17417
+  tps: 671.37416
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sStormcaller"
  value: {
-  dps: 810.48233
-  tps: 709.49931
+  dps: 811.405
+  tps: 712.21049
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sThunderfist"
  value: {
-  dps: 817.23717
-  tps: 715.87777
+  dps: 815.97883
+  tps: 716.53282
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Champion'sWartide"
  value: {
-  dps: 784.93867
-  tps: 687.82809
+  dps: 783.19017
+  tps: 688.09556
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-ElementalSynthetic(Phase1)"
  value: {
-  dps: 941.29167
-  tps: 815.88327
+  dps: 940.0315
+  tps: 814.12986
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSynthetic(Phase1)"
  value: {
-  dps: 933.512
-  tps: 812.08273
+  dps: 930.5625
+  tps: 808.72625
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSyntheticOn-UseTrinket(Phase1)-990015"
  value: {
-  dps: 934.33283
-  tps: 809.98463
+  dps: 933
+  tps: 808.14933
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-EnhancementSyntheticSpellOn-UseTrinket(Phase1)-990016"
  value: {
-  dps: 957.39617
-  tps: 829.91381
+  dps: 956.11617
+  tps: 828.12442
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sEarthshaker"
  value: {
-  dps: 785.81583
-  tps: 688.1966
+  dps: 784.76117
+  tps: 689.07959
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sThunderfist"
  value: {
-  dps: 847.35567
-  tps: 741.7233
+  dps: 848.11717
+  tps: 744.57227
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-FieldMarshal'sWartide"
  value: {
-  dps: 807.25317
-  tps: 706.5505
+  dps: 806.966
+  tps: 708.19691
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-GiftoftheGatheringStorm"
  value: {
-  dps: 881.95617
-  tps: 771.51939
+  dps: 882.4255
+  tps: 773.07541
   dtps: 1.5705
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sEarthshaker"
  value: {
-  dps: 766.00067
-  tps: 671.54975
+  dps: 764.17417
+  tps: 671.37416
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sThunderfist"
  value: {
-  dps: 817.23717
-  tps: 715.87777
+  dps: 815.97883
+  tps: 716.53282
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-LieutenantCommander'sWartide"
  value: {
-  dps: 784.93867
-  tps: 687.82809
+  dps: 783.19017
+  tps: 688.09556
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-RestorationSynthetic(Phase1)"
  value: {
-  dps: 893.84883
-  tps: 774.71826
+  dps: 891.51783
+  tps: 771.93097
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-RoyalSealofEldre'Thalas-18471"
  value: {
-  dps: 958.538
-  tps: 831.04629
+  dps: 957.15783
+  tps: 829.148
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-SpiritcallerRestoration(Tier1)"
  value: {
-  dps: 807.22117
-  tps: 705.02554
+  dps: 805.66867
+  tps: 705.65532
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Stormcaller'sGarb"
  value: {
-  dps: 925.56217
-  tps: 805.85495
+  dps: 923.99433
+  tps: 803.93595
   dtps: 1.55883
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheEarthfury"
  value: {
-  dps: 724.47583
-  tps: 631.33505
+  dps: 725.22717
+  tps: 634.08804
   dtps: 1.42633
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheEarthshatterer"
  value: {
-  dps: 691.07983
-  tps: 601.08987
+  dps: 692.59017
+  tps: 604.67643
   dtps: 1.50317
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheFiveThunders"
  value: {
-  dps: 783.57417
-  tps: 684.16588
+  dps: 785.00583
+  tps: 688.05702
   dtps: 1.4695
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheFiveThunders-1679"
  value: {
-  dps: 781.3335
-  tps: 681.53614
+  dps: 783.07617
+  tps: 685.5464
   dtps: 1.4695
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sRage"
  value: {
-  dps: 844.48933
-  tps: 738.71581
+  dps: 836.6905
+  tps: 730.17897
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheSpiritcaller'sStorm"
  value: {
-  dps: 904.79383
-  tps: 788.59171
+  dps: 897.723
+  tps: 779.90608
   dtps: 1.5705
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-TheTenStorms"
  value: {
-  dps: 790.94267
-  tps: 690.13049
+  dps: 792.43467
+  tps: 693.21345
   dtps: 1.419
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-WardenSynthetic(Phase1)"
  value: {
-  dps: 889.59167
-  tps: 775.18608
+  dps: 889.70667
+  tps: 775.52074
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-WardenSyntheticOn-UseTrinket(Phase1)-999216"
  value: {
-  dps: 934.33283
-  tps: 809.98463
+  dps: 933
+  tps: 808.14933
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sEarthshaker"
  value: {
-  dps: 785.81583
-  tps: 688.1966
+  dps: 784.76117
+  tps: 689.07959
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sThunderfist"
  value: {
-  dps: 847.35567
-  tps: 741.7233
+  dps: 848.11717
+  tps: 744.57227
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-AllItems-Warlord'sWartide"
  value: {
-  dps: 807.25317
-  tps: 706.5505
+  dps: 806.966
+  tps: 708.19691
   dtps: 1.54217
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Average-Default"
  value: {
-  dps: 966.24963
-  tps: 840.14402
-  dtps: 2.34171
+  dps: 966.47479
+  tps: 840.31166
+  dtps: 2.3446
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 960.448
-  tps: 835.89944
+  dps: 965.20333
+  tps: 840.37966
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 960.448
-  tps: 835.89944
+  dps: 965.20333
+  tps: 840.37966
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 1010.73167
-  tps: 901.69496
+  dps: 1019.15167
+  tps: 914.10533
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 844.31767
-  tps: 738.26842
+  dps: 847.55283
+  tps: 740.86964
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 844.31767
-  tps: 738.26842
+  dps: 847.55283
+  tps: 740.86964
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Orc-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 890.69667
-  tps: 797.97009
+  dps: 893.15417
+  tps: 804.51913
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 949.884
-  tps: 826.66202
+  dps: 954.74567
+  tps: 831.29079
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 949.884
-  tps: 826.66202
+  dps: 954.74567
+  tps: 831.29079
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-FullBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 993.105
-  tps: 886.27322
+  dps: 1002.33833
+  tps: 899.41091
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-LongMultiTarget"
  value: {
-  dps: 834.89283
-  tps: 730.0169
+  dps: 838.21633
+  tps: 732.73546
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-LongSingleTarget"
  value: {
-  dps: 834.89283
-  tps: 730.0169
+  dps: 838.21633
+  tps: 732.73546
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-Settings-Tauren-level60_phase1_synthetic-Adaptive-level60-NoBuffs-Level60-Consumes-ShortSingleTarget"
  value: {
-  dps: 874.93333
-  tps: 784.15313
+  dps: 877.41417
+  tps: 790.64307
  }
 }
 dps_results: {
  key: "TestElementalLevel60-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 957.39617
-  tps: 829.91381
+  dps: 956.11617
+  tps: 828.12442
   dtps: 1.54217
  }
 }

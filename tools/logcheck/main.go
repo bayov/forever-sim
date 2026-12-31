@@ -163,24 +163,41 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	char, err := buildPlayer(ex, tables)
-	if err != nil {
-		log.Fatal(err)
+	// The sim follows the gear swaps the history recorded in the window (gearSets), unless we
+	// picked the export.
+	around := exportsAround(exports, ex, from, to)
+	sets, follows := []*gearSet{{ex: ex}}, false
+	if *exportPath == "" {
+		sets, follows = gearSets(around, ex, from, to)
 	}
-	if !*fullSkill {
-		setSkillGaps(char.player, ex)
+	for _, set := range sets {
+		if set.char, err = buildPlayer(set.ex, tables); err != nil {
+			log.Fatal(err)
+		}
+		if !*fullSkill {
+			setSkillGaps(set.char.player, set.ex)
+		}
+		setImbue(set.char, all, cl, set.ex, tables)
 	}
-	setImbue(char, all, cl, ex, tables)
 
-	r := &report{cl: cl, ex: ex, char: char, tables: tables, logPath: *logPath, minAttempts: *minAttempts, missing: map[string]bool{}, aliased: map[int32]bool{}, pooled: map[abilityKey]*pooledHits{}, rounding: *rounding}
+	r := &report{cl: cl, ex: sets[0].ex, char: sets[0].char, tables: tables, logPath: *logPath, minAttempts: *minAttempts, missing: map[string]bool{}, aliased: map[int32]bool{}, pooled: map[abilityKey]*pooledHits{}, rounding: *rounding}
 	r.behind = *behind
 	r.header()
-	r.sheet()
-	r.weaponSkills(*fullSkill)
-	r.exportChanges(exportsAround(exports, ex, from, to))
+	r.gearSets(sets)
+	for i, set := range sets {
+		r.ex, r.char, r.sheetPlayer, r.sheetWeapon = set.ex, set.char, nil, ""
+		if len(sets) > 1 {
+			fmt.Printf("--- Gear set %d: %s\n", i+1, filepath.Base(set.ex.path))
+		}
+		r.sheet()
+		r.weaponSkills(*fullSkill)
+		set.simSpells = simSpellIDs(set.char.player)
+		set.steps = windowBuffs(all, cl, set.ex, tables, set.simSpells)
+		r.windowBuffs(set.steps)
+	}
+	r.ex, r.char = sets[0].ex, sets[0].char
+	r.exportChanges(around, follows)
 	r.logNotes()
-	steps := windowBuffs(all, cl, ex, tables, simSpellIDs(char.player))
-	r.windowBuffs(steps)
 
 	logTallies := tallyLog(cl)
 	sides := cl.meleeSides()
@@ -192,17 +209,14 @@ func main() {
 		if *behind {
 			p.behind = 1
 		}
-		for _, step := range steps {
-			p.buffs = append(p.buffs, timedStats{at: step.at, stats: tables.buffTotal(step.ids, step.levels, char.unbuffed, char.camp)})
-		}
-		simTallies, stats := replay(char.player, p, *iterations)
+		simTallies, stats := replaySets(sets, p, tables, *iterations)
 		r.level(p, logTallies, simTallies, stats)
 	}
 	r.amountAllLevels()
 	fmt.Println()
 	r.flags()
 	if *flagsOut != "" {
-		data, err := json.Marshal(runResult{Export: ex.path, Findings: r.flagged})
+		data, err := json.Marshal(runResult{Export: sets[0].ex.path, Findings: r.flagged})
 		if err == nil {
 			err = os.WriteFile(*flagsOut, data, 0o644)
 		}

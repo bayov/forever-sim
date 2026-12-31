@@ -111,15 +111,15 @@ func TestOrcShamanPrepull(t *testing.T) {
 		}
 	})
 
-	// Searing Totem attacks every 2.5 sec from the cast, so first at 1.5 sec.
-	at(sim, 1.49, func(sim *core.Simulation) {
+	// Searing Totem first attacks 2.2 sec after the cast under Forever, so at 1.2 sec.
+	at(sim, 1.19, func(sim *core.Simulation) {
 		if got := casts(searing); got != 0 {
-			t.Errorf("Searing Totem attacked %d times by 1.49 sec, want 0", got)
+			t.Errorf("Searing Totem attacked %d times by 1.19 sec, want 0", got)
 		}
 	})
-	at(sim, 1.51, func(sim *core.Simulation) {
+	at(sim, 1.21, func(sim *core.Simulation) {
 		if got := casts(searing); got != 1 {
-			t.Errorf("Searing Totem attacked %d times by 1.51 sec, want 1", got)
+			t.Errorf("Searing Totem attacked %d times by 1.21 sec, want 1", got)
 		}
 	})
 	runSim(sim)
