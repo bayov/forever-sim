@@ -8,11 +8,11 @@ whichever comes first (user, 2026-12-18). This writes those sets next to the lis
 
   tools/rotopt/bis_sets.py ui/enhancement_shaman/bis/level60_phase1.bis.json
 
-Every set is a full set: each slot holds the pick or an item of the slot's list (the rings and
-the trinkets as unordered pairs), with the list's enchant on the slot. The trinkets always stay
-the list's picks: they are swapped all the time, so they aren't part of a set (user,
-2026-12-31, docs/user_rulings.md). We leave out what the list ranks only for a condition, and
-keep the doubtful items, since the list may pick one. The sets keep the unique-equip limits the search keeps (no item twice in
+Every set is a full set: each slot holds the pick or an item of the slot's list (the rings as an
+unordered pair), with the list's enchant on the slot. The trinkets are always the picks, since the
+player swaps them all the time and they aren't part of a "set" (user, 2026-12-31). We leave out
+what the list ranks only for a condition (the "zero" items), and keep the doubtful items, since
+the list may pick one. The sets keep the unique-equip limits the search keeps (no item twice in
 the paired slots, one item of a unique-equip category, two Artisan's Tier pieces).
 
 The sets are scored the way the list scores its picks: its fight (durations, use_dur, talents,
@@ -57,6 +57,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GEAR_SLOTS = ["head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet",
               "finger", "finger", "trinket", "trinket", "mainhand", "offhand", "ranged"]
 PAIRS = {10: 11, 11: 10, 12: 13, 13: 12}
+FIXED = {"trinket"}  # list slots every set keeps the picks in (user, 2026-12-31)
 ARTISAN_TIER = 708
 TWO_HAND = 4
 
@@ -104,9 +105,7 @@ def load(args):
         ids = []
         for e in entries:
             c.entry[e["id"]] = e
-            if name == "trinket":  # fixed at the picks, see the top of the file
-                continue
-            if e.get("zero") or e.get("avail") in ("out", "infeasible", "skipped"):
+            if name in FIXED or e.get("zero") or e.get("avail") in ("out", "infeasible", "skipped"):
                 continue
             if name == "mainhand" and c.items[e["id"]].get("handType") != TWO_HAND:
                 continue
@@ -185,7 +184,7 @@ def valid(c, gear):
 
 
 def swaps(c, gear, iid, name):
-    """The sets that put item iid of list slot name into gear: one, or two for a ring or trinket."""
+    """The sets that put item iid of list slot name into gear: one, or two for a ring."""
     out = []
     for g, n in enumerate(GEAR_SLOTS):
         if n != name or gear[g] == iid:
@@ -213,9 +212,9 @@ def changed(c, gear):
     return out
 
 
-def keeps_trinkets(c, gear):
-    """Whether gear wears the picks' trinkets (in either order)."""
-    return {gear[12], gear[13]} == {c.picks[12], c.picks[13]}
+def keeps_fixed(c, gear):
+    """Whether gear has the picks in every FIXED slot. The sets of an earlier run may not."""
+    return not any(name in FIXED for name, _ in changed(c, gear))
 
 
 def set_counts(c, gear):
@@ -276,7 +275,7 @@ class Screen:
             n = 0
             for r in rows:
                 g = tuple(r["gear"])
-                if key(g) not in self.res:
+                if key(g) not in self.res and keeps_fixed(c, g):
                     self.res[key(g)] = (g, r["loss"] - base, r["hit"])
                     n += 1
             log(f"{path}: {n} screened sets from an earlier run" + (f" (losses moved by {base:+.2f} to our picks)" if base else ""))
@@ -490,7 +489,8 @@ def main():
     log(f"{args.bis}: picks {c.bis['dps']}, threshold {c.threshold:.2f} DPS for the search")
 
     if args.reuse:
-        conf = {tuple(r["gear"]): r for r in json.load(open(os.path.join(args.reuse, "confirm.json")))}
+        conf = {tuple(r["gear"]): r for r in json.load(open(os.path.join(args.reuse, "confirm.json")))
+                if keeps_fixed(c, r["gear"])}
         for k, v in json.load(open(os.path.join(args.reuse, "meta.json"))).items():
             setattr(args, k, v)
     else:
@@ -559,8 +559,6 @@ def sim_commit():
 
 def select_and_write(c, args, conf, out_path):
     picks = tuple(c.picks)
-    # A --reuse or --cache folder of an earlier run can hold sets with other trinkets.
-    conf = {s: v for s, v in conf.items() if keeps_trinkets(c, s)}
     top = conf[picks]["dps"]
     T = args.threshold_pct / 100 * top
     noise = max([v["loss_se"] for v in conf.values()] + [0.05])

@@ -16,11 +16,11 @@ def gear(**swap):
     return tuple(g)
 
 
-def test_keeps_trinkets():
-    assert bis_sets.keeps_trinkets(C, gear())
-    assert bis_sets.keeps_trinkets(C, gear(g12=14, g13=13))  # the pair is unordered
-    assert bis_sets.keeps_trinkets(C, gear(g0=99))
-    assert not bis_sets.keeps_trinkets(C, gear(g12=99))
+def test_keeps_fixed_trinkets():
+    assert bis_sets.keeps_fixed(C, gear())
+    assert bis_sets.keeps_fixed(C, gear(g12=14, g13=13))  # the pair is unordered
+    assert bis_sets.keeps_fixed(C, gear(g0=99))
+    assert not bis_sets.keeps_fixed(C, gear(g12=99))
 
 
 def test_search_never_swaps_a_trinket():
