@@ -27,6 +27,16 @@ class BisListTest(unittest.TestCase):
         # no short fields: the note's first part stands in
         self.assertEqual(bislist.src_line({'note': 'Quest: X · revealed 2026-12-15'}), 'Quest: X')
 
+    def test_score_places_follow_the_score_with_ties_and_no_score_in_sim_order(self):
+        # sim ranks 1..5, scores: 10, None, 30, 10, 20
+        self.assertEqual(bislist.sort_places([10, None, 30, 10, 20], [1, 2, 3, 4, 5]), [3, 5, 1, 4, 2])
+
+    def test_by_sort_spans(self):
+        self.assertEqual(bislist.by_sort('#2', '#2', '#2'), '#2')
+        self.assertEqual(bislist.by_sort('#2', '#5'), '<span class="bys">#2</span><span class="byc">#5</span>')
+        self.assertEqual(bislist.by_sort('#2', '#5', '#4'), '<span class="bys">#2</span><span class="byc">'
+                         '<span class="bb">#5</span><span class="bm">#4</span></span>')
+
     def test_rank_text(self):
         self.assertEqual(bislist.rank_text(3, 0, True, 1000), 'BiS')
         self.assertEqual(bislist.rank_text(3, 10, False, 1000), '#3 · 1.0% behind')
