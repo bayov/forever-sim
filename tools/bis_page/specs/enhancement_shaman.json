@@ -48,7 +48,6 @@
               ["Armor", "Armor", 0]],
     "hit_stat": "MeleeHit",
     "score_unit": "AP",
-    "note_prices": {"Pristine Black Diamond": 18335},
     "note_fixes": [
       ["(Skipped for now|Five Thunders \\d+ kept) \\(user, [\\d-]+\\)( · )?", ""],
       ["\\(item level 65, (set \\d+)\\)", "(\\1)"],

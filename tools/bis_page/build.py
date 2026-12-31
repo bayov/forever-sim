@@ -48,8 +48,19 @@ def main():
     t0 = time.time()
     ctx = core.Ctx(spec, a.cache, wow=a.wow, offline=a.offline, refresh=refresh, reuse=a.reuse, jobs=a.jobs)
     snap = None if a.gear_from_snapshot is None else gamegear.snapshot_path(ctx, a.gear_from_snapshot or None)
-    ctx.ah_fixes = ahprice.price_fixes((spec.get('bis') or {}).get('note_prices'), a.gear_from_game or gamegear.DEFAULT_GAME,
-                                       log=ctx.log, snapshot=snap and not a.gear_from_game and os.path.join(os.path.dirname(snap), 'ah_prices.json'))
+    # The newest auction scan's prices go into the list's notes (and the Plan's auction house prices): the
+    # game folder's scans, or the snapshot's ah_prices.json in a session without the game folder. Without
+    # either, or for an item without a scan, the notes keep their own.
+    if snap and not a.gear_from_game:
+        ctx.prices = ahprice.Prices.from_snapshot(os.path.join(os.path.dirname(snap), 'ah_prices.json'), core.REPO)
+    else:
+        ctx.prices = ahprice.Prices.load(a.gear_from_game or gamegear.DEFAULT_GAME, core.REPO)
+    ctx.prices.fix_list(ctx.list)
+    if len(ctx.prices):
+        ctx.log(f'auction prices: {len(ctx.prices)} items scanned, {len(ctx.prices.summary())} note prices changed')
+        ctx.prices.report(log=lambda s: ctx.log('  ' + s))
+    else:
+        ctx.log('no auction scans, notes keep their prices')
     if a.gear_from_game:
         gamegear.apply(ctx, gamegear.load(ctx, a.gear_from_game))
     elif snap:

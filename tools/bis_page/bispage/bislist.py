@@ -107,8 +107,8 @@ def set0_mismatches(lst, sets):
 
 # ---------------------------------------------------------------- text
 def note_fixes(ctx):
-    """The spec's note fixes, then the latest auction prices for the items it names (ctx.ah_fixes)."""
-    return list((ctx.spec.get('bis') or {}).get('note_fixes') or []) + list(ctx.ah_fixes)
+    """The spec's note fixes. The auction prices are in the notes already (build.py, ahprice.Prices)."""
+    return list((ctx.spec.get('bis') or {}).get('note_fixes') or [])
 
 
 def fix_note(s, fixes):

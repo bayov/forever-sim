@@ -73,11 +73,58 @@ class AhPriceTest(unittest.TestCase):
             self.assertIsNone(ahprice.latest(99, paths))
         self.assertEqual(ahprice.fmt_g(14.0), '14')
         self.assertEqual(ahprice.fmt_g(5.1), '5.1')
-        fixes = ahprice.price_fixes({'Black Diamond': 7}, None, log=lambda *_: None)
-        self.assertEqual(fixes, [])  # no scan, no fix
-        pat, rep = '(' + re.escape('Black Diamond') + r' \(?)~\d+(?:\.\d+)?g', r'\g<1>~15g'
-        self.assertEqual(bislist.fix_note('Buy Black Diamond ~75g on AH', [[pat, rep]]), 'Buy Black Diamond ~15g on AH')
-        self.assertEqual(bislist.fix_note('Black Diamond (~75g on AH)', [[pat, rep]]), 'Black Diamond (~15g on AH)')
+
+    def test_notes_get_the_scan_prices(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'a.lua')
+            t = 1798392850
+            rows = {'18335': 150000, '279945': 120000, '252939': 800000, '16253': 3000000, '16673': 52000,
+                    '18332': 4400, '12036:12742': 61000, '12036:12743': 49000, '12036:12744': 1000}
+            with open(p, 'w') as f:
+                f.write('BayovAuctionDataDB = {\n["items"] = {\n')
+                for k, c in rows.items():
+                    # an old cheap roll of 12036 (12744) is a month older than the rest
+                    at = t - 40 * 86400 if k == '12036:12744' else t
+                    f.write(f'["{k}"] = "{at},{c},{at},{c},1,{at}",\n')
+                f.write('}}\n')
+            names = {'Pristine Black Diamond': [18335], 'Sewing Machine': [279945],
+                     'Pattern: Black Dragonscale Helm': [252939], 'Formula: Enchant Chest - Greater Stats': [16253],
+                     'Cord of Elements': [16673], 'Libram of Rapidity': [18332]}
+            P = ahprice.Prices([p], names)
+        helm = {'id': 252605, 'name': 'Black Dragonscale Helm'}
+        self.assertEqual(P.fix('On AH ~296g · or Leatherworking 300 · pattern on AH ~91g', helm),
+                         'On AH ~296g · or Leatherworking 300 · pattern on AH ~80g')
+        self.assertEqual(P.fix('pattern ~91g · Sewing Machine ~14g', helm), 'pattern ~80g · Sewing Machine ~12g')
+        self.assertEqual(P.fix('Azerothian Diamond (~1g) + Pristine Black Diamond (~75g on AH)', helm),
+                         'Azerothian Diamond (~1g) + Pristine Black Diamond (~15g on AH)')
+        five = {'id': 227006, 'name': 'Gauntlets of The Five Thunders'}
+        self.assertEqual(P.fix('Gauntlets of Elements (Emberseer, UBRS) + Cord of Elements (BoE ~6g) · or 47g at Mokvar after', five),
+                         'Gauntlets of Elements (Emberseer, UBRS) + Cord of Elements (BoE ~5.2g) · or 47g at Mokvar after')
+        self.assertEqual(P.fix('or ~9g at Mokvar after · ~25g mats', five), 'or ~9g at Mokvar after · ~25g mats')
+        # the cheapest roll seen lately, not the month old one
+        neck = {'id': 12036, 'suffix': 951, 'name': 'Granite Necklace of the Gorilla'}
+        self.assertEqual(P.fix('Random world drop · other suffixes on AH ~5.8g', neck), 'Random world drop · other suffixes on AH ~4.9g')
+        # a roll's own price needs the game's bonus ID
+        self.assertEqual(P.fix('On AH ~9g', neck), 'On AH ~9g')
+        self.assertEqual(P.fix('On AH ~9g', dict(neck, bonus=12742)), 'On AH ~6.1g')
+        gs = {'id': 1891, 'name': 'Enchant Chest - Greater Stats'}
+        self.assertEqual(P.fix('Formula on AH ~351g', gs, slot=False), 'Formula on AH ~300g')
+        # an enchant's "On AH" isn't its own item
+        self.assertEqual(P.fix('On AH ~9g', gs, slot=False), 'On AH ~9g')
+        arc = {'id': 2543, 'name': 'Arcanum of Rapidity'}
+        self.assertEqual(P.fix('Libram ~0.5g · Pristine Black Diamond ~75g on AH', arc, slot=False),
+                         'Libram ~0.44g · Pristine Black Diamond ~15g on AH')
+        self.assertIn(('Sewing Machine', 279945, 14.0, 12.0, ahprice.day(t)), P.summary())
+        self.assertEqual(ahprice.fmt_g(0.44), '0.44')
+
+    def test_snapshot_prices(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'ah_prices.json')
+            with open(p, 'w') as f:
+                json.dump({'made': 'x', 'items': {'252605': [950000, 1798392850]}}, f)
+            P = ahprice.Prices.from_snapshot(p, d)
+            self.assertEqual(len(ahprice.Prices.from_snapshot(os.path.join(d, 'none.json'), d)), 0)
+        self.assertEqual(P.fix('On AH ~296g', {'id': 252605, 'name': 'Black Dragonscale Helm'}), 'On AH ~95g')
 
 
 class SortRightTest(unittest.TestCase):
