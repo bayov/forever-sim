@@ -15,12 +15,13 @@ The leveling sim scores a rotation by the mobs it kills in a 20 min solo session
   and finds the decisions the rules get wrong, the ones that are hard to write as fixed code. Its findings
   become new rules or knobs in the template, and the optimizer tunes them next round.
 
-Run everything from the repo root.
+Run everything from the repo root. Binaries and output go in the workspace's `tmp/` (ignored by jj).
 
 ## 1. Set up
 
 ```sh
-go build -tags=with_db -o /tmp/rotopt ./tools/rotopt
+mkdir -p tmp/lvl
+go build -tags=with_db -o tmp/rotopt ./tools/rotopt
 ```
 
 Pick the template and settings. Today we use `shaman_enh_leveling`
@@ -32,8 +33,8 @@ settings file the same way and say so in the docs.
 ## 2. Optimize the knobs
 
 ```sh
-/tmp/rotopt -template shaman_enh_leveling -settings tools/rotopt/leveling/level30_enh_solo.json \
-  -iters 400 -confirm-iters 2000 -out /tmp/lvl -name pass1 > /tmp/lvl/pass1.log
+tmp/rotopt -template shaman_enh_leveling -settings tools/rotopt/leveling/level30_enh_solo.json \
+  -iters 400 -confirm-iters 2000 -out tmp/lvl -name pass1 > tmp/lvl/pass1.log
 ```
 
 A candidate takes about 2 s at 400 sessions on 4 cores, so a pass takes minutes. The log has
@@ -77,7 +78,7 @@ With the final rotation, score XP an hour at each mob level offset (the session'
 level plus the offset, ±1):
 
 ```sh
-for o in -3 -2 -1 0 1 2 3; do /tmp/rotopt -template shaman_enh_leveling -settings <file> \
+for o in -3 -2 -1 0 1 2 3; do tmp/rotopt -template shaman_enh_leveling -settings <file> \
   -knobs <best> -objective xp -mob-offset $o -eval -confirm-iters 2000 | head -1; done
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: update-sources
-description: Pull forever-sim's game data inputs from their sources (wago.tools, foreverchanges.pro, Wowhead, AtlasLoot) and regenerate the item database. Use when stale.py says an input is behind, a new Forever build is out, AtlasLoot updated, the dps-report full pass or /update-data needs it, or on /update-sources.
+description: Pull forever-sim's game data inputs from their sources (wago.tools, foreverchanges.pro, Wowhead, AtlasLoot) and regenerate the item database. Use when stale.py says an input is behind, a new Forever build is out, AtlasLoot updated, the dps-report full pass or /update-data needs it, or on /update-sources. The AtlasLoot step is local-sim only.
 ---
 
 # Update forever-sim's sources
@@ -10,7 +10,9 @@ is the registry: every source, its URL, fetcher, cache, the input it writes and 
 it. This skill gives the order to run them in. When the two disagree, the registry is
 right, so fix this file.
 
-It runs locally: AtlasLoot is only on our machine, and the daily cloud routine
+Any session can run it except the AtlasLoot step (section 5), which reads the game folder and runs
+only on `local-sim` (`docs/spec_sessions.md`). A cloud session runs the rest and asks `local-sim`
+for the AtlasLoot step with `SendMessage`. The daily cloud routine
 (`tools/forever_update/ROUTINE.md`) only detects new builds and reveals and prepares PRs.
 
 ## 1. What's behind
@@ -64,7 +66,9 @@ scrapes take a while.
 
 ## 5. AtlasLoot
 
-When `stale.py` says AtlasLoot Forever changed (CurseForge updated it):
+When `stale.py` says AtlasLoot Forever changed (CurseForge updated it). Only on `local-sim`, since
+it reads the game's AddOns folder. A cloud session sends `local-sim` the master commit and asks it
+to run this section and push.
 
 ```bash
 go run ./tools/database/gen_db -outDir=assets -gen=atlasloot -atlasloot="<release client>/Interface/AddOns"
