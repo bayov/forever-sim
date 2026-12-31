@@ -168,16 +168,19 @@ report what the client says, so they rank with it when they show client data. Th
 
 ### Enchant values: SpellItemEnchantment
 
-- **What:** what each enchant and armor kit in `tools/database/forever_enchants.go` gives.
-  The Go list says which enchants we offer, their slots and level rules. The numbers come
-  from the client.
+- **What:** what each enchant and armor kit in `tools/database/forever_enchants.go` and
+  `enchant_overrides.go` gives. The Go lists say which enchants we offer, their slots and
+  level rules. The numbers come from the client. The lists type by hand only the percent
+  chances and speeds the file can't express (`HandKeptEnchantStats`: Dodge +1%, Haste +1%),
+  and `TestEnchantStatsMatchClient` (sim/core) fails when an enchant in the database differs
+  from the file.
 - **Fetcher:** `python3 tools/sources/enchants.py <build>` reads SpellEffect,
   SpellItemEnchantment, SkillLineAbility, ItemEffect and ItemXItemEffect through `wago.py`,
   the same join as bayovui's `build/enchants.py`, into
   `assets/db_inputs/forever_enchants.json` (one entry per enchanting spell, kit item use and
   kit recipe, with a meta block naming the build).
-- **Generator:** `gen_db -gen=db` (`ApplyClientEnchantStats`). It stops when a listed enchant
-  is missing from the file or gives a stat the sim has no name for.
+- **Generator:** `gen_db -gen=db` (`ApplyClientEnchantStats`, over both lists). It stops when
+  a listed enchant is missing from the file or gives a stat the sim has no name for.
 - **Refresh:** each new client build. **Behind when:** `stale.py` compares the meta build with
   the newest client build.
 

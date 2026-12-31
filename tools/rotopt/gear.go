@@ -398,8 +398,8 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 	}
 	for _, enchant := range db.Enchants {
 		// Classic shares an effect between enchants with the same stats on different
-		// slots (852 is Stamina +5 on bracers, boots and shields). Those print without
-		// the slot, so the boots don't read "Enchant Shield - Stamina".
+		// slots (852 is Stamina +5 on bracers and boots). Those print without the
+		// slot, so the boots don't read "Enchant Bracer - Stamina".
 		if old, ok := enchantNames[enchant.EffectId]; ok && old != enchant.Name {
 			_, stat, _ := strings.Cut(enchant.Name, " - ")
 			enchantNames[enchant.EffectId] = "Enchant - " + stat
