@@ -46,8 +46,7 @@ Scheduled-task runs that start a fresh session aren't in `list_sessions`. Find t
 `list_triggers` (`last_run.session_id`, with `cse_` read as `session_`), the
 `Claude-Session` trailers of their commits, and the session links in the PRs they open.
 Their origin is `scheduled_trigger`, which `categories.json` buckets as "Scheduled
-routines". Estimate the runs you can't find from the ones you can (for the audit loop,
-cost per pass times the passes `orchestration/audit/log.md` counts).
+routines". Estimate the runs you can't find from the ones you can.
 
 ## 1. List the sessions
 
