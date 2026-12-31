@@ -1,15 +1,13 @@
 ---
 name: dps-report
-description: Orchestrate the WoW Forever level 60 DPS report (presets, gear, rotations, race tables, auditors, dashboard) and, after a game update, route the BiS and BayovCore work of the specs we play to their own sessions. Use when the user asks to re-audit, rebuild or extend the report or the Level 60 presets, after a new Forever build, hotfix or patch notes, or for one class or rule change. For fresh numbers alone, use regenerate-dps-report.
+description: Orchestrate the WoW Forever level 60 DPS report (presets, gear, rotations, race tables, auditors, dashboard) and, after a game update, route the BiS and BayovCore work of the specs we play to their own sessions. Use when the user asks to re-audit, rebuild or extend the report or the Level 60 presets, after a new Forever build, hotfix or patch notes, or for one class or rule change. Only in the forever-sim session (spec sessions use spec-bis). For fresh numbers alone, use regenerate-dps-report.
 ---
 
 # DPS report orchestration
 
 You are the **orchestrator**. You don't do class work yourself: you decide what runs, start
 subagents for it, keep shared rules consistent, relay findings and decisions to the user,
-merge, and publish. After a game update, one pass updates the report, and hands the BiS and
-BayovCore work (the user's addon, wow repo `bayovui/`) for the specs we play to their own
-sessions (B14).
+merge, and publish. Run it only in the `forever-sim` session. Spec sessions use `spec-bis`.
 
 Run only the building blocks (section 3) the request needs; section 4 lists the usual
 combinations. `reference.md` in this folder holds every subagent brief and the checks;
@@ -21,22 +19,12 @@ class's sim code re-sims them through regenerate-dps-report.
 
 ## Our specs
 
-The specs the user plays. B14 updates BayovCore for these; adding a spec is one row here.
-Leveling is not a default step (`update-leveling-weights` only when asked).
-
-| Spec | Role | Sim inputs BayovCore reads | BayovCore data |
-|---|---|---|---|
-| Enhancement Shaman | DPS | `ui/enhancement_shaman/` (bis, sim.ts, presets.ts), `tools/dps_report/req/shaman__enhancement-water-shield.json` | BiS, Auto Swap, stat weights, Rotation HUD |
-| Protection Warrior, Balanced default | tank | `ui/tank_warrior/` | BiS, Auto Swap, stat weights (no Rotation HUD for now) |
-| Holy Priest, Discipline alternate | healer | `ui/healing_priest/` | BiS, Auto Swap, stat weights |
-
-Every spec also takes the shared builders: reveals (`assets/database/hidden_items.json`) and
-Combat HUD spells.
-
-**Routed to spec sessions.** Each spec here has a session of its own for its BiS list, stat
-weights, consumables, BayovCore data and BiS page (`docs/spec_sessions.md`). We still sim its
-report builds for the report. But for that other work we send its session a short message and
-move on, and we don't spawn our own subagents for it (B6, B14).
+The specs the user plays (Enhancement, Holy and Discipline Priest, Protection Warrior) each have
+a session of their own (`docs/spec_sessions.md`). Their lists, stat weights, consumables,
+BayovCore data and BiS pages are that session's work: we route it there (B14) and spawn no
+subagents for it. We still sim their report builds. Their sim inputs are `ui/enhancement_shaman/`,
+`tools/dps_report/req/shaman__enhancement-water-shield.json`, `ui/tank_warrior/` and
+`ui/healing_priest/`.
 
 ## 1. Read first
 
@@ -131,13 +119,11 @@ the auditors it lists as due (never `--force` all), before the deploy. Run them 
 the phase change (standards 42, 43). Per class a Sonnet **guide reader** writes guide items
 to a file, then a Sonnet **sim subagent** reads that file and runs `tools/rotopt/bis_phase0.sh`
 (`reference.md` "Gear round"). Then one gear auditor pass covers gear, tank gear and
-healer gear. A routed spec's list (the priest and warrior lists, which their report builds
-also wear) is not re-ranked here: route it (`docs/spec_sessions.md`). Enhancement's report
+healer gear. A routed spec's list is not re-ranked here: route it (B14). Enhancement's report
 list (`level60_phase1_report`) is ours.
 
-**B7. Report data refresh.** Run the `regenerate-dps-report` skill. `pipeline.sh publish`
-stops by itself when a build outside the re-simmed ids changed or anything is still stale
-(`reference.md` "Checks"). Never re-sim every build for a change that touches only some.
+**B7. Report data refresh.** Run the `regenerate-dps-report` skill. Never re-sim every build
+for a change that touches only some.
 
 **B8. Report page change.** `ui/dps_report/` (README), `report.js`, styles in
 `ui/scss/dps_report/_report.scss`. The sim UI's style and components, no new colours, no
@@ -175,11 +161,10 @@ fixed by sha, or superseded, with one line why. Move the fixed and superseded on
 recommendation; hand fixes to B3 or B4.
 
 **B14. BayovCore for our specs.** Last in a Full pass, and in a Light refresh when the sim
-inputs in "Our specs" changed since state.json's `bayovCore.simCommit`. Each spec's lists,
-weights, consumes, BayovCore data and BiS page go to its session (`docs/spec_sessions.md`):
-one message each, in the user's order when they gave one, then move on. We run only the
-shared builders (reveals, Combat HUD spells) in a fresh clone of bayov/wow main, and give
-the user the PC hand-off as one list (`reference.md` "B14").
+inputs in "Our specs" changed since state.json's `bayovCore.simCommit`. Route each spec per
+`docs/spec_sessions.md` "Routing a change", in the user's order when they gave one. We run
+only the shared builders (reveals, Combat HUD spells) and give the user the PC hand-off
+(`reference.md` "B14"). Leveling weights only when asked.
 
 ## 4. Common workflows
 

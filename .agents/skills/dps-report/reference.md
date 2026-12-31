@@ -91,8 +91,8 @@ Then the bench tests; the bench scores move at B7.
 
 Every DPS, tank and healer preset wears a real list made by `tools/rotopt/bis_phase0.sh`.
 There is no acquisition budget: any item obtainable in the phase is fair, Exalted and long
-grinds included. The lists of our specs' sessions (`docs/spec_sessions.md`) are theirs: we
-send them the round's commit and re-sim our builds on what they push.
+grinds included. The lists of our specs are their sessions' (B14): we send them the round's
+commit and re-sim our builds on what they push.
 1. **Pool.** `tools/rotopt/item_pool.json` holds every candidate with its sources and
    earliest phase; each run writes it again from db.json and the hand check
    `tools/rotopt/phase0_content.json`. Fix tagging there (a note, `doubtful`, a hand
@@ -154,20 +154,12 @@ choice for the 71619 pass, 2026-12-27).
 
 ## Checks
 
-Scripts, so no agent has to remember them:
-- **`pipeline.sh publish`** runs `tools/dps_report/publish_guard.py` twice. Before anything
-  is recorded: every per-build row outside the re-simmed ids must equal origin/master's (a
-  stale local `$DASH_DIR` once republished unrelated builds' old numbers): `hydrate` first.
-  `DASH_GUARD_SKIP=<reason>` only for a publish meant to change other rows (a text or
-  `build_data.py` change). At the end: `stale.mjs` must list 0 stale builds and 0 stale
-  Tanking or Healing presets (a tank mode once stayed stale behind a DPS publish).
-  `DASH_ALLOW_STALE=<reason>` only when the user scoped the pass to some classes.
+- **`pipeline.sh publish`** stops by itself when a build outside the re-simmed ids changed or
+  anything is still stale (regenerate-dps-report step 2, `publish_guard.py`).
 - **Before a commit and a deploy:** `changes.py check --strict && changes.py build`.
-- **After any merge or pull touching `proto/`** (a pull in the main checkout too: the
-  generated files are gitignored, so a pull leaves them stale): regenerate before you build, test or push:
-  `PATH=$PATH:$HOME/go/bin protoc -I=./proto --go_out=./sim/core ./proto/*.proto` and
-  `make ui/core/proto/api.ts` (the TypeScript protos), then `go build ./...` and the tests
-  below.
+- **After any merge or pull touching `proto/`** (a pull too, since the generated files are
+  gitignored): regenerate the protos as regenerate-dps-report step 4 says, then
+  `go build ./...` and the tests below.
 
 ## Merging (B12)
 
@@ -205,16 +197,8 @@ One branch at a time, merged locally and pushed to master. No PRs.
 
 ## B14: BayovCore for our specs
 
-Every spec in "Our specs" has a session of its own (`docs/spec_sessions.md`). Its usables file,
-lists, stat weights, consumables, BayovCore data (`bis.py`, `weights.py`, `rotation.py`,
-`consumes.py`) and BiS page are that session's work, through its `spec-bis` skill. We don't
-spawn subagents for them.
-
-**Route.** Push first. Then `ListAgents`, and for each spec, in the user's order when they gave
-one, `SendMessage` its session in three lines: the master commit to use, what changed for the
-spec, and `urgent` or `when free`. Move on without waiting, and don't poll. A session that isn't
-listed: tell the user once, and leave that spec's work undone unless they say otherwise. When a
-session's one-line status arrives, record its commits in state.json `bayovCore`.
+**Route** each spec as `docs/spec_sessions.md` "Routing a change" says. When a session's
+one-line status arrives, record its commits in state.json `bayovCore`.
 
 **Shared builders**, one Sonnet subagent (≤10 lines: commits, what changed, any builder that
 stopped):
