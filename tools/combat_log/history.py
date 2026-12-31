@@ -17,7 +17,8 @@ keeps it there, so we read both.
 
 The addon keeps only the last 7 days, and WoW writes the file only on /reload, logout or exit.
 So archive.sh runs this on each logcheck run, and we keep every record we've ever seen. An
-audit has to run at least once a week, or the addon drops records we never copied:
+audit has to run at least once a week, or the addon drops records we never copied. The wow
+repo's /sync backs the folder up into ~/wow-combat-logs/history/ once a month:
 
     ~/forever-logs/history/<key>.jsonl        one record per line, in time order
     ~/forever-logs/history/<key>.blobs.json   the sheets and talent lists, by id
@@ -28,7 +29,7 @@ knows each character by its GUID, and places the older records by the logs (char
 A record we already have is skipped, so running this again changes nothing. logcheck reads these
 files and rebuilds an export for each moment a record describes.
 
-    python3 tools/combat_log/history.py [--game DIR] [--archive DIR] [--flavors "_classic_beta_ _forever_"]
+    python3 tools/combat_log/history.py [--game DIR] [--archive DIR] [--flavors _forever_]
 """
 import argparse
 import glob
@@ -225,8 +226,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     p.add_argument('--game', default=os.environ.get('WOW_DIR', '/mnt/d/Gaming/World of Warcraft'))
     p.add_argument('--archive', default=os.path.join(os.environ.get('FOREVER_LOGS', os.path.expanduser('~/forever-logs')), 'history'))
-    # The same game folders as archive.sh, which says why _forever_ is a guess.
-    p.add_argument('--flavors', default=os.environ.get('FLAVORS', '_classic_beta_ _forever_'))
+    # The same game folders as archive.sh.
+    p.add_argument('--flavors', default=os.environ.get('FLAVORS', '_forever_'))
     args = p.parse_args()
 
     for flavor in args.flavors.split():

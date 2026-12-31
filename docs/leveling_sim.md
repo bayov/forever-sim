@@ -824,7 +824,7 @@ A session with ten-mob pulls takes 1 to 1.5 times as long to sim as a shaman's n
 
 ## From the logs
 
-`go run --tags=with_db ./tools/logcheck -pacing` (2026-10-16) reads `~/forever-logs` and
+`go run --tags=with_db ./tools/logcheck -pacing` (2026-10-16) reads `~/wow-combat-logs` and
 measures our grinding, for mobs within 3 levels of ours that we killed:
 
 - the time from a kill to the next pull, less the time spent eating, drinking, bandaging or

@@ -54,13 +54,13 @@ the sim can't follow (a `change` flag, only seen before the history) are left ou
 counts, because their flags may only show that change. `-redo` runs every window again with the
 sim as it is now, which is how we see what a fix cleared.
 
-Once a log hasn't changed for a day and no window of it waits, the audit compresses it to
-`WoWCombatLog-*.txt.gz` (about a tenth of the size). logcheck reads those the same way, and
-`archive.sh` stops copying the game's plain copy. When two audits start at once, a lock makes
-the second one wait for the first.
+Once the archive holds a log and no window of it waits, the audit puts it in
+`~/forever-logs/audit/settled.json` with its raw size. Later audits don't read it again (the
+archive holds about 6 GB of logs) unless it grew. `-redo` and `-log` read it anyway. When two
+audits start at once, a lock makes the second one wait for the first.
 
-The skill runs the audit every hour while its session is open, and collects what it finds in
-`findings.md` (next to this README) for us to go through.
+The wow repo's `play` skill runs the audit once a day while the user plays, and its agent
+collects what it finds in `findings.md` (next to this README) for us to go through.
 
 ## The mobs
 
@@ -113,9 +113,12 @@ slow quartile.
 
 ## Inputs
 
-- **The log.** With no `-log`, it runs `tools/combat_log/archive.sh` first and reads the newest
-  log of every game folder in `~/forever-logs/` (`_classic_beta_/` now, and the release
-  client's folder once `archive.sh` lists it), or of `-flavor`. `-from` and `-to` take
+- **The log.** The logs are in `~/wow-combat-logs/<client>/` as `.txt.xz` (`-logs`, the only
+  archive, which the wow repo's `/sync` fills), and logcheck reads them through `xz -dc`.
+  `tools/combat_log/archive.sh` copies the game's logs that the archive doesn't hold in full yet
+  into `~/.cache/forever-sim/live-logs/<client>/` (`-staged`), and such a copy wins over the
+  archive's (`logs.go`). It reads the `forever` and `classic_beta` clients, or only `-flavor`.
+  With no `-log`, it runs `archive.sh` first and reads the newest log. `-from` and `-to` take
   `HH:MM:SS` on the log's first day (a time before the log starts is the next day) or
   `YYYY-MM-DD HH:MM:SS`.
 - **The character.** We know each character by its GUID (`Player-4620-01872808`), never by
@@ -125,7 +128,7 @@ slow quartile.
   at each moment. Exports and history records since 2026-10-16 carry the GUID in `who.guid`.
   An older one takes the GUID that the logs had as ours at its time, and a history session
   takes the one most of its records got (`characters.go`). `~/forever-logs/audit/me.json` keeps
-  which GUID wrote each log, so we read each log once for that.
+  which GUID wrote each log, by its name and raw size, so we read each log once for that.
 - **The export.** With no `-export`, it takes the newest export taken before the window ends,
   of the one character of ours (one we have exports of) that has lines in the window. When we
   played two of them in the window, `-char` picks one, by GUID or by name. A name that more

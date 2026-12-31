@@ -17,14 +17,15 @@ flags and GUIDs in the log, not names. BayovCore writes the GUID into history re
   mostly are. A character with no history waits until its log has been quiet 30 minutes.
 - Logs from 2026-10-10 to 10-12 predate the history: they use pasted exports, mostly have
   `change` flags, and stay in the ledger as a baseline.
-- A log unchanged for a day with no waiting windows is compressed to `WoWCombatLog-*.txt.gz`;
-  logcheck reads it the same and the ledger keeps the plain name.
+- An archived log with no waiting windows goes in `~/forever-logs/audit/settled.json` with its
+  raw size, and later audits skip it unless it grew. The ledger keeps the plain name
+  (`WoWCombatLog-*.txt`) for archived (`.txt.xz`) and staged logs alike.
 - Details: `tools/logcheck/audit.go`.
 
 ## Game folders
 
-The archive copies the folders listed in `FLAVORS` in `tools/combat_log/archive.sh` (`history.py`
-takes the same list). The beta is `_classic_beta_`; the release folder's name is unknown
-(`_forever_` is our guess). When the release is out, or the audit finds no new windows though
-the user played, check the folders in `/mnt/d/Gaming/World of Warcraft` and put the real one in
-`FLAVORS`. logcheck reads every archive folder, so it needs no change.
+`tools/combat_log/archive.sh` stages logs from, and `history.py` reads history from, the game
+folders in `FLAVORS`: `_forever_`, the only client we play. The combat log archive is
+`~/wow-combat-logs/<client>/` (the wow repo's `/sync` fills it). logcheck reads its `forever/`
+and `classic_beta/` folders, plus the staged copies in `~/.cache/forever-sim/live-logs/<client>/`
+(`tools/logcheck/logs.go`).
