@@ -21,6 +21,8 @@ const (
 	// The item's ItemLimitCategory: a character wears at most one item of a category.
 	// Classic's file has it, and the Forever client file since 2026-12-10 (itemsparse.py).
 	limitCategoryHeader = "LimitCategory"
+	maxCountHeader      = "MaxCount"
+	flags0Header        = "Flags_0"
 
 	flag1AllianceOnly = 0x6002
 	flag1HordeOnly    = 0x6001
@@ -36,6 +38,33 @@ type WagoDbItem struct {
 	ClassMask int
 	// The ItemSparse LimitCategory, 0 when the item has none.
 	LimitCategory int32
+	// Whether a character can wear only one copy: "Unique" (MaxCount 1) or "Unique-Equipped"
+	// (a Flags_0 bit). Only an item with an ItemSparse row says.
+	Unique    bool
+	HasUnique bool
+}
+
+// ItemSparse's Flags_0 bit for "Unique-Equipped".
+const flag0UniqueEquipped = 0x80000
+
+// parseUnique reads the MaxCount and Flags_0 cells, which are blank for an item only the
+// ItemSet table lists.
+func parseUnique(item *WagoDbItem, header map[string]int, row []string) {
+	maxCountCol, ok1 := header[maxCountHeader]
+	flags0Col, ok2 := header[flags0Header]
+	if !ok1 || !ok2 || row[maxCountCol] == "" || row[flags0Col] == "" {
+		return
+	}
+	maxCount, err := strconv.Atoi(row[maxCountCol])
+	if err != nil {
+		log.Fatalf("Cannot parse MaxCount from row %v: %v", row, err)
+	}
+	flags0, err := strconv.ParseInt(row[flags0Col], 10, 64)
+	if err != nil {
+		log.Fatalf("Cannot parse Flags_0 from row %v: %v", row, err)
+	}
+	item.Unique = maxCount == 1 || flags0&flag0UniqueEquipped != 0
+	item.HasUnique = true
 }
 
 // The class bits of the nine classes Classic has. A mask with all of them limits nothing.
@@ -174,6 +203,7 @@ func ParseWagoDB(dbContents string) map[int32]WagoDbItem {
 			}
 			item.LimitCategory = int32(category)
 		}
+		parseUnique(&item, headerMap, row)
 		result[int32(itemID)] = item
 	}
 
@@ -239,6 +269,7 @@ func OverlayForeverClientItems(wagoItems map[int32]WagoDbItem, contents string) 
 			}
 			item.LimitCategory = int32(category)
 		}
+		parseUnique(&item, col, row)
 		wagoItems[int32(itemID)] = item
 	}
 }

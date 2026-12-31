@@ -199,6 +199,7 @@ func main() {
 	AttachRaidTokenSources(db, foreverChangesLoot, database.ReadRevealedItems(tools.ReadFile(fmt.Sprintf("%s/forever_revealed.json", inputsDir))))
 	AttachWandSchools(db, wagoItems)
 	AttachUniqueCategories(db, wagoItems)
+	AttachUniqueFlags(db, wagoItems)
 	database.MarkHiddenStats(db, fmt.Sprintf("%s/hidden_items.json", dbDir), seenInGame)
 
 	leftovers := db.Clone()
@@ -492,6 +493,18 @@ func AttachUniqueCategories(db *database.WowDatabase, wagoItems map[int32]databa
 			item.UniqueCategory = category
 		} else if wagoItem, ok := wagoItems[item.Id]; ok {
 			item.UniqueCategory = wagoItem.LimitCategory
+		}
+	}
+}
+
+// AttachUniqueFlags takes whether a character can wear only one copy of an item from the
+// client: the Forever client's ItemSparse for an item its file has, Classic 1.15.3's
+// otherwise. It overrides what Wowhead, AtlasLoot or a hand entry said. An item neither file
+// has (a synthetic one, say) keeps its own.
+func AttachUniqueFlags(db *database.WowDatabase, wagoItems map[int32]database.WagoDbItem) {
+	for _, item := range db.Items {
+		if wagoItem, ok := wagoItems[item.Id]; ok && wagoItem.HasUnique {
+			item.Unique = wagoItem.Unique
 		}
 	}
 }
