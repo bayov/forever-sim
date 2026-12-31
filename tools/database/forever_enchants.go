@@ -215,10 +215,25 @@ type clientEnchant struct {
 	Enchant int32              `json:"enchant"`
 	Name    string             `json:"name"`
 	Stats   map[string]float64 `json:"stats"`
+	Other   []string           `json:"other"`
+}
+
+// HandKeptEnchantStats are the stats an enchant list may type by hand: percent chances and
+// speeds, which forever_enchants.json lists under `other` as the aura of a spell rather than as
+// a stat (Dodge +1% is aura 49, Haste +1% auras 342 and 65). ApplyClientEnchantStats keeps
+// these and takes every other stat from the client.
+var HandKeptEnchantStats = []stats.Stat{
+	stats.Dodge, stats.Parry, stats.Block, stats.MeleeHit, stats.SpellHit,
+	stats.MeleeCrit, stats.SpellCrit, stats.MeleeHaste, stats.SpellHaste,
 }
 
 // ApplyClientEnchantStats gives each enchant the stats the client's tables say it has,
-// from forever_enchants.json (see tools/sources/enchants.py).
+// from forever_enchants.json (see tools/sources/enchants.py). It runs over both lists,
+// ForeverEnchants and EnchantOverrides, so no hand-typed number can outlive a client change.
+//
+// The stats of HandKeptEnchantStats stay as the list types them, on top of the client's,
+// since the file can't express them. A hand-typed one is only allowed when the client's entry
+// has something the file couldn't read (`other`), and any other hand-typed stat is replaced.
 //
 // It stops gen_db when an enchant in the list isn't in the file, or gives a stat the sim
 // has no name for. Either one means the list and the client disagree, and a silent zero
@@ -246,6 +261,18 @@ func ApplyClientEnchantStats(arr []*proto.UIEnchant, path string) {
 				log.Fatalf("%s: spell %d (%s) gives %s, which the sim has no stat for", path, enchant.SpellId, enchant.Name, name)
 			}
 			s[stat] = value
+		}
+		if enchant.Stats != nil {
+			hand := stats.FromFloatArray(enchant.Stats)
+			for _, stat := range HandKeptEnchantStats {
+				if hand[stat] == 0 {
+					continue
+				}
+				if len(entry.Other) == 0 {
+					log.Fatalf("spell %d (%s) types %s by hand, but %s reads all of its enchant %d as stats", enchant.SpellId, enchant.Name, stat.StatName(), path, entry.Enchant)
+				}
+				s[stat] = hand[stat]
+			}
 		}
 		enchant.Stats = s.ToFloatArray()
 	}

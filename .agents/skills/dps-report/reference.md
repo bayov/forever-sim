@@ -206,12 +206,11 @@ stopped):
    `CLAUDE.md`. A clone has no game client (`.build.info`): the builders then take the
    client version from `WOW_VERSION` (set it to the build being taken in, like
    `WOW_VERSION=1.60.1.71619`), else from the newest version in our generated headers; set
-   `FOREVER_SIM=<sim>` too. `jj` isn't installed in the cloud: commit with git.
+   `FOREVER_SIM=<sim>` too.
 2. With this repo's master checkout as the forever-sim path, from the wow clone's root:
    `uv run bayovui/build/reveals.py <sim>` and `uv run bayovui/build/hudspells.py`. A builder
    that stops is reported, not patched around.
-3. Test what changed (`--changed` needs jj, so name the test files of the changed modules:
-   `uv run bayovui/test/run_addon.py --quiet core <files>`, plus `bayovui/test/build/test_*.py`
+3. Test what changed (`uv run bayovui/test/run_addon.py core --changed --quiet`, plus `bayovui/test/build/test_*.py`
    for the builders that ran), commit only the files the builders wrote and push `main`, as the
    wow repo's `CLAUDE.md` and its `cm` skill say.
 

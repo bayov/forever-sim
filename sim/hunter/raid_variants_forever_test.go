@@ -86,10 +86,13 @@ func TestForeverGivenDustCloud(t *testing.T) {
 	}
 }
 
-// A Tallstrider keeps its own Dust Cloud up when the minor armor slot is free, and leaves it to the
-// raid's (the given Dust Cloud or Faerie Fire) when it isn't.
+// A Tallstrider keeps its own Dust Cloud up, recasting it 30 sec after its last one landed, whatever
+// else is in the minor armor slot (Faerie Fire, Curse of Recklessness: user ruling 2026-12-31,
+// Forever's Warcraft Logs), and leaves the raid's given Dust Cloud, the same debuff, be. Beside an
+// equal cut it casts no more often than with the slot free, though its own debuff stays down.
 func TestForeverTallstriderDustCloud(t *testing.T) {
 	tallstrider := &proto.Hunter_Options{PetType: proto.Hunter_Options_Tallstrider, PetUptime: 1}
+	var free float64
 	for _, c := range []struct {
 		name    string
 		debuffs *proto.Debuffs
@@ -97,14 +100,21 @@ func TestForeverTallstriderDustCloud(t *testing.T) {
 	}{
 		{"no debuffs", &proto.Debuffs{}, true},
 		{"the given Dust Cloud", &proto.Debuffs{DustCloud: true}, false},
-		{"Faerie Fire", &proto.Debuffs{FaerieFire: true}, false},
+		{"Faerie Fire", &proto.Debuffs{FaerieFire: true}, true},
+		{"Curse of Recklessness", &proto.Debuffs{CurseOfRecklessness: true}, true},
 	} {
 		player := runHunterRaid(t, hunterRaidRequest(tallstrider, &proto.APLRotation{}, c.debuffs, proto.Ruleset_RulesetForever))
 		if len(player.Pets) != 1 {
 			t.Fatalf("%s: %d pets, want the Tallstrider", c.name, len(player.Pets))
 		}
-		if got := casts(player.Pets[0], 1265904); (got > 0) != c.cast {
+		got := casts(player.Pets[0], 1265904)
+		if (got > 0) != c.cast {
 			t.Errorf("%s: the Tallstrider cast Dust Cloud %.0f times in 20 fights, want any: %v", c.name, got, c.cast)
+		}
+		if c.name == "no debuffs" {
+			free = got
+		} else if got > free*1.3 {
+			t.Errorf("%s: the Tallstrider cast Dust Cloud %.0f times in 20 fights, against %.0f with the slot free", c.name, got, free)
 		}
 	}
 }

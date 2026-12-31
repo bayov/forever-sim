@@ -17,7 +17,7 @@ build is in `tools/bis_page/README.md`.
 
 ## Rules
 
-- Work in your own jj workspace from `master@origin`, never in `~/projects/forever-sim`. Use the
+- Work in your own git worktree from `origin/master`, never in `~/projects/forever-sim`. Use the
   commit the request names when it names one.
 - Never touch the DPS Report's files (`ui/dps_report/`, `ui/scss/dps_report/`, `tools/dps_report/`,
   the report's `*_report.*` lists) and never run `make dps-report-deploy`. When our change makes report builds
@@ -57,7 +57,7 @@ Add a row when a new spec session starts.
 6. **Consumables.** Update `tools/bis_page/data/<spec>/consumables/` for any consumable the change
    touched (its prices are by hand). The page's sims and BayovCore's seeds follow in steps 8 and 9.
 7. **Ship the sim side.** Commit by topic with the session's `Claude-Session:` line, rebase on
-   `master@origin`, move `master`, push.
+   `origin/master`, push `HEAD:master`.
 8. **BayovCore.** In a wow clone (`uv run bayovui/build/clone.py <name>`, its `CLAUDE.md`): `bis.py`,
    `weights.py`, `rotation.py` (Enhancement) and `consumes.py` on our master checkout, the builders'
    tests, commit, rebase, push `main`, then `uv run bayovui/build/deploy.py forever` on the user's PC (a cloud session sends

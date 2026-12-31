@@ -50,8 +50,8 @@ import Level60Phase1SyntheticGearJSON from './gear_sets/level60_phase1_synthetic
 // pure caster (each armor piece carries slot mod * (1.125 * item level + 2.0) * 1.053 / 1.026 /
 // 0.995 in weighted stats, spell power at 0.86, 4 stat lines a piece by the 1.7-norm shape check),
 // Forever's doubled caster weapon (the staff carries 193.4), the Elemental mix of gear_targets.md
-// (15% Stamina, 18% Intellect, 10% Spirit, 35% spell power, 11% crit) and hit to the spell cap
-// against a level 63 boss with Tidal Focus 5 and the 2 piece bonus. The armor is 709.3 and the staff
+// (15% Stamina, 18% Intellect, 10% Spirit, 35% spell power, 11% crit) and hit to 16% (the spell
+// cap until 2026-12-07, 17% since) against a level 63 boss with Tidal Focus 5 and the 2 piece bonus. The armor is 709.3 and the staff
 // 193.3 weighted points. The hands and legs carry The Spiritcaller's Storm, Forever's elemental Tier 1
 // set, so only its 2 piece bonus (+1% hit) is live. The 5 piece bonus (Lava Burst 1 sec sooner) does
 // nothing since the November 2 notes removed Lava Burst. The file has the budget math, the shares and the shape check per piece.

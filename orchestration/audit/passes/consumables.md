@@ -101,7 +101,7 @@ Then make variants with `python3 -I tools/audit/consumables/var.py base.json out
    - A CHANGED consumable a preset uses, or a changed Forever enchant, is a finding. Also check whether any
      preset uses the item, with `git grep` on presets.ts and level60 gear.
 5. New consumable, enchant or real item in a preset: check its source.
-   - `srcid.py <item id>` or `src.py <db2> "<name>"` for the item and its recipe.
+   - `uv run srcid.py <item id>` or `uv run src.py <db2> "<name>"` for the item and its recipe.
    - It's out if its only source is an unopened raid: MC 2717, ZG 1977, BWL 2677, AQ40 3428, AQ20 3429,
      Naxx 3456, Onyxia 2159.
 6. New consumable choice: sanity-check it's the best for the spec at Phase 1. One stat-preset elixir per slot,

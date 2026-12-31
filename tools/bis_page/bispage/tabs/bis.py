@@ -39,36 +39,45 @@ class Tab:
         self.cells = {c['cell']: c for c in bislist.doll_cells(self.lst)}
         self.G = mygear.MyGear(ctx, self.SC, ctx.step('bulk')) if ctx.spec.get('player') and ctx.spec.get('plan') else None
         self.vws = {}
+        self.places = {}
         self.mine = {}
 
     # ------------------------------------------------------------ tooltip rank blocks
-    def scored_block(self, x, is_pick, sc, vw, i, view, sit=None):
+    def by_sort(self, f):
+        """f(kind) for each place kind ('sim', 'bis', 'mine'), in the spans of the sort and the baseline
+        it shows in (bislist.by_sort). 'mine' only with the user's gear."""
+        return bislist.by_sort(f('sim'), f('bis'), f('mine') if self.G else None)
+
+    def scored_block(self, x, is_pick, sc, vw, pl, i, view, sit=None):
         """The tooltip's rank rows in one cap view, as BayovCore's tooltip has them: the list's row with
         the view's rank and the score on that side of the caps, then the other side of each cap (the item's
         own capped stats, or one where its rank moves), on cooldown and each condition, each with its
-        score."""
+        score. The ranks are the row's place in the sort the page shows (pl: self.places of the slot)."""
         R = self.R
-        r = vw[view]['rank'][i]
         behind = R.pct(vw[view]['loss'][i] - vw[view]['ref'])
-        if is_pick:
-            main = 'BiS'
-        elif behind >= 0.05:
-            main = f'#{r} · {behind:.1f}% behind'
-        elif behind <= -0.05:
-            main = f'#{r} · {-behind:.1f}% over BiS'
-        else:
-            main = f'#{r}'
+
+        def main(kind):
+            r = pl[view][kind][i]
+            if is_pick:
+                return 'BiS'
+            if behind >= 0.05:
+                return f'#{r} · {behind:.1f}% behind'
+            if behind <= -0.05:
+                return f'#{r} · {-behind:.1f}% over BiS'
+            return f'#{r}'
         s_main = sc[view] if sc else None
         tail = f' · {s_main:.1f}' if s_main is not None else ''
-        rows = [f'<tr><td class="q">{esc(R.rank_label)}</td><th class="{"gold" if is_pick else ""}">{esc(main)}{tail}</th></tr>']
+        rows = [f'<tr><td class="q">{esc(R.rank_label)}</td><th class="{"gold" if is_pick else ""}">{self.by_sort(main)}{tail}</th></tr>']
         for stat in self.SC.caps:
             other = score.flip(view, stat)
             if other not in vw or not sc:
                 continue
-            ro = vw[other]['rank'][i]
-            if sc['hit' if stat == 'Hit' else 'exp'] or (ro != r and not is_pick):
-                bits = ([f'#{ro}'] if ro != r and not is_pick else []) + [f'{sc[other]:.1f}']
-                rows.append(f'<tr><td class="dim indent">{esc(self.SC.side_label(stat, other))}</td><th class="dim">{" · ".join(bits)}</th></tr>')
+            kinds = ('sim', 'bis', 'mine') if self.G else ('sim', 'bis')
+            moves = {k: pl[other][k][i] != pl[view][k][i] and not is_pick for k in kinds}
+            if sc['hit' if stat == 'Hit' else 'exp'] or any(moves.values()):
+                def bits(kind, other=other):
+                    return ' · '.join(([f'#{pl[other][kind][i]}'] if moves.get(kind) else []) + [f'{sc[other]:.1f}'])
+                rows.append(f'<tr><td class="dim indent">{esc(self.SC.side_label(stat, other))}</td><th class="dim">{self.by_sort(bits)}</th></tr>')
         fx = sc and sc['fx']
         cd = x.get('cooldown')
         if cd or (fx and 'cooldown' in fx):
@@ -121,27 +130,29 @@ class Tab:
         pk = bislist.picks_of(slot, lst)
         vw = SC.views(slot, lst, pk)
         self.vws[slot] = vw
+        scs = [SC.score(x, slot) for x in lst]
+        gs = [self.G.entry(slot, x) if self.G else None for x in lst]
+        pl = self.places[slot] = self.slot_places(vw, scs, gs)
         rows = []
         for i, x in enumerate(lst):
             is_pick = x in pk
             key = f'p:{slot}:{i + 1}'
-            sc = SC.score(x, slot)
+            sc = scs[i]
             sit = R.sit_of(slot, x, is_pick)
             for view in V:
-                self.ranks[self.rank_key(key, view)] = self.scored_block(x, is_pick, sc, vw, i, view, sit) + bislist.src_tip(x)
-            rk = ''.join(f'<span class="v{vcode(v)}">#{vw[v]["rank"][i]}</span>' for v in V)
+                self.ranks[self.rank_key(key, view)] = self.scored_block(x, is_pick, sc, vw, pl, i, view, sit) + bislist.src_tip(x)
+            rk = per_view(V, lambda v: self.by_sort(lambda kind: f'#{pl[v][kind][i]}'))
             dls = {v: vw[v]['loss'][i] - vw[v]['ref'] for v in V}
             right = bislist.sort_right(V, dls, sc, is_pick, R.unit)
-            attrs = ' '.join(f'data-r{vcode(v)}="{vw[v]["rank"][i]}" data-s{vcode(v)}="{sc[v]:.2f}"' if sc else f'data-r{vcode(v)}="{vw[v]["rank"][i]}"' for v in V)
+            attrs = ' '.join(f'data-r{vcode(v)}="{pl[v]["sim"][i]}" data-c{vcode(v)}="{pl[v]["bis"][i]}"'
+                             + (f' data-m{vcode(v)}="{pl[v]["mine"][i]}"' if self.G else '') for v in V)
             dim = ' out' if x.get('avail') in ('out', 'skipped') else ''
-            g = self.G.entry(slot, x) if self.G else None
+            g = gs[i]
             self.mine[(slot, x['id'])] = g
             if g:
                 for view in V:
                     k = self.rank_key(key, view)
                     self.ranks[k] = self.mine_tip(g, view) + self.ranks[k]
-                if g['gain'] is not None and g['have'] != 'worn':
-                    attrs += ''.join(f' data-g{vcode(v)}="{g["gain"][v]:.3f}"' for v in V)
                 right = (f'<span class="bb">{right}</span><span class="bm">'
                          f'{mine_right(g, sc, V, R.unit)}</span>')
             icon = R.item_icon(x["id"])
@@ -153,6 +164,22 @@ class Tab:
   <div class="rt">{right}</div>
 </div>''')
         return ''.join(rows)
+
+    def slot_places(self, vw, scs, gs):
+        """{view: {'sim', 'bis', 'mine'}}: each row's place in the slot's list for each sort, so the rank
+        numbers follow the Sim | Score toggle (user, 2026-12-31). Sim is the list's rank in the cap view.
+        Score is by the stat weight score (over the BiS pick), or with My gear by the gain over what we
+        wear. What we wear counts as a gain of 0 there, so it sits among the rest. Rows with no score
+        go after, in sim order. The page sorts the rows by these places too."""
+        out = {}
+        for v in self.views:
+            sim = vw[v]['rank']
+            out[v] = {'sim': sim, 'bis': bislist.sort_places([sc[v] if sc else None for sc in scs], sim)}
+            if self.G:
+                keys = [0.0 if g and g['have'] == 'worn' else g['gain'][v] if g and g['gain'] is not None else None
+                        for g in gs]
+                out[v]['mine'] = bislist.sort_places(keys, sim)
+        return out
 
     def segs(self):
         """The slot pane's toggles: a thin one per capped stat (hit, then expertise when the run has its
@@ -200,15 +227,15 @@ class Tab:
         "not listed" for one the list doesn't have, and "Nothing worn"."""
         if not self.G:
             return []
-        vw, pk, out = self.vws[slot], bislist.picks_of(slot, lst), []
+        vw, pl, pk, out = self.vws[slot], self.places[slot], bislist.picks_of(slot, lst), []
         idx = {x['id']: i for i, x in enumerate(lst)}
         for iid in self.G.worn_ids(slot):
             i = idx.get(iid)
             if i is None:
                 where = 'not listed'
             else:
-                where = per_view(self.views, lambda v: esc(bislist.rank_text(
-                    vw[v]['rank'][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.dps)), same=True)
+                where = per_view(self.views, lambda v: self.by_sort(lambda kind: esc(bislist.rank_text(
+                    pl[v][kind][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.dps))), same=True)
                 if lst[i] in pk:
                     where = f'<span class="gold">{where}</span>'
             out.append(f'<div class="pn">Wearing: <span class="q{self.R.q(iid)}">{esc(self.G.worn_name(iid))}</span> · {where}</div>')
@@ -237,7 +264,7 @@ class Tab:
   <div class="ph"><h3>{self.cfg["slot_names"].get(slot, slot)}</h3><div class="ctl">{self.segs()}{seg}</div></div>
   {''.join(notes)}
   <div class="blist" data-view="items">{rows}</div>
-  {f'<div class="blist" data-view="ench" hidden>{self.ench_wearing(el, worn)}{R.ench_rows(slot, el, score=self.SC.enchant_score, worn=worn)}</div>' if el else ''}
+  {f'<div class="blist" data-view="ench" hidden>{self.ench_wearing(el, worn)}{R.ench_rows(slot, el, score=self.SC.enchant_score, worn=worn, views=self.views)}</div>' if el else ''}
 </div>'''
 
     def worn_enchants(self, slot):
@@ -278,7 +305,11 @@ class Tab:
         worn = self.G.worn_ids(slot)
         pick_ids = {p['id'] for p in pk}
         others = [i for i in worn if i not in pick_ids]
-        rank = self.vws[slot][view]['rank']
+        # The notes show only with My gear, so the Score sort's places are the ones over our gear.
+        pl = self.places[slot][view]
+
+        def rank_at(i):
+            return bislist.by_sort(f'#{pl["sim"][i]}', f'#{pl["mine"][i]}')
         idx = {x['id']: i for i, x in enumerate(lst)}
         gain = lambda g: (g.get('gain') or {}).get(view)
         gains = [(self.mine.get((slot, x['id'])) or {}, i) for i, x in enumerate(lst)]
@@ -293,13 +324,13 @@ class Tab:
             if p['id'] in worn:
                 notes.append(('worn', '<span class="good">\u2713 Worn</span>'))
             elif equip:
-                notes.append(('', f'<span class="hv">Equip #{rank[equip[1]]}</span>'))
+                notes.append(('', f'<span class="hv">Equip {rank_at(equip[1])}</span>'))
                 equip = None
             else:
                 iid = others[oi] if oi < len(others) else None
                 i = idx.get(iid)
                 where = ('Empty' if not iid else 'Not listed' if i is None else 'BiS' if lst[i] in pk or lst[i].get('bis')
-                         else f'#{rank[i]}')
+                         else rank_at(i))
                 g = best[oi] if oi < len(best) else None
                 oi += 1
                 notes.append(('', where + (f' · <span class="good">{mygear.percent_text(g)}</span>' if g else '')))

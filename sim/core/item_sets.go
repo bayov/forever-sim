@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"slices"
 	"sync"
+	"unsafe"
 
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
@@ -40,6 +41,11 @@ func (set *ItemSet) Items() []Item {
 }
 
 var sets []*ItemSet
+
+// ItemSets returns every registered set, in the order they were registered.
+func ItemSets() []*ItemSet {
+	return slices.Clone(sets)
+}
 
 // The set IDs and set names the items carry, so registering a set (193 of them at start-up)
 // doesn't scan all the items each time. Built at the first set registered, after the database
@@ -396,6 +402,9 @@ func (character *Character) GetActiveSetBonusNames() []string {
 // classic ones under any other. The two may grant their bonuses at different piece counts.
 func RulesetSetBonuses(classic, forever map[int32]ApplyEffect) map[int32]ApplyEffect {
 	bonuses := make(map[int32]ApplyEffect, len(classic)+len(forever))
+	rulesetLayoutsMu.Lock()
+	rulesetLayouts[reflect.ValueOf(bonuses).UnsafePointer()] = [2][]int32{piecesOf(classic), piecesOf(forever)}
+	rulesetLayoutsMu.Unlock()
 	for _, layout := range []map[int32]ApplyEffect{classic, forever} {
 		for numPieces := range layout {
 			bonuses[numPieces] = func(agent Agent) {
@@ -410,6 +419,39 @@ func RulesetSetBonuses(classic, forever map[int32]ApplyEffect) map[int32]ApplyEf
 		}
 	}
 	return bonuses
+}
+
+// The piece counts of the two layouts of each map RulesetSetBonuses made, classic then forever,
+// by the map's pointer.
+var (
+	rulesetLayoutsMu sync.Mutex
+	rulesetLayouts   = map[unsafe.Pointer][2][]int32{}
+)
+
+func piecesOf(layout map[int32]ApplyEffect) []int32 {
+	pieces := make([]int32, 0, len(layout))
+	for n, bonus := range layout {
+		if bonus != nil {
+			pieces = append(pieces, n)
+		}
+	}
+	slices.Sort(pieces)
+	return pieces
+}
+
+// Pieces returns the piece counts the set has a bonus at under a ruleset, in order: for a set whose
+// bonuses RulesetSetBonuses made, those of the layout of that ruleset, and otherwise all of them.
+func (set *ItemSet) Pieces(forever bool) []int32 {
+	rulesetLayoutsMu.Lock()
+	layouts, ok := rulesetLayouts[reflect.ValueOf(set.Bonuses).UnsafePointer()]
+	rulesetLayoutsMu.Unlock()
+	if !ok {
+		return piecesOf(set.Bonuses)
+	}
+	if forever {
+		return layouts[1]
+	}
+	return layouts[0]
 }
 
 // A set bonus that only adds stats.

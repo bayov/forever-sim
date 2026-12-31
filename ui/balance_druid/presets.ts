@@ -49,7 +49,7 @@ import Level60Phase1SyntheticWrathGearJSON from './gear_sets/level60_phase1_synt
 // caster weapon rate) on the shared item level table, in the standards 5a stat mix (the SoD level
 // 60 BiS proportions, orchestration/gear_targets.md): armor 709.5 and staff 193.0 weighted points,
 // 375 spell power, 147 Intellect, 136 Stamina (15%), 89 Spirit (10%), 7% crit and 11% hit, which
-// with Nature's Reach and the 2 piece is the 16% spell hit cap against a level 63 boss. Hit to the
+// with Nature's Reach and the 2 piece is 16% spell hit (the cap against a level 63 boss until the 1% miss floor went, 17% since 2026-12-07). Hit to the
 // cap still sims best: a set 50 hit rating under it, the rest in the same proportions, is 8.7
 // behind. Two synthetic item level 71 trinkets (standards 1b): 36 spell power and 15 crit rating,
 // and 140 spell power for 20 sec every 2 min, used on the pull. Only the head and chest carry

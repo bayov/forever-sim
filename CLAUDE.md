@@ -6,6 +6,23 @@
   events view and the replay), deploy it after the merge: `make dps-report-deploy`.
 - The BiS work of the user's own specs goes to the sessions in `docs/spec_sessions.md` (skill `spec-bis`).
 
+## Where to work
+
+Several sessions work on this repo at once, so each one that changes files works in a git worktree of its
+own, never in `~/projects/forever-sim` itself:
+
+```bash
+git -C ~/projects/forever-sim fetch origin master
+git -C ~/projects/forever-sim worktree add --detach ~/workspaces/<name> origin/master
+```
+
+Commit and push with the `cm` skill. When the work is on `origin/master`, remove the worktree with
+`git -C ~/projects/forever-sim worktree remove ~/workspaces/<name>`. It refuses while files are uncommitted,
+so look at those before you force it. A cloud session's clone is its own already.
+
+Folders in `~/workspaces` with a `.jj` and no `.git` are jj workspaces from before 2026-12-31, when we moved
+back to git. Make a new worktree rather than work in one.
+
 ## Keep the context small
 
 Every call reads the whole conversation again, and those reads were most of our spend in

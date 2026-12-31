@@ -62,7 +62,7 @@ class Ctx:
         self.sets = json.load(open(sp)) if self.sets_path else None
         self.effects_path = self.list_path.replace('.bis.json', '.effects.json')
         self.tips, self.ranks = {}, {}
-        self.ah_fixes = []  # note fixes with the latest auction prices (build.py fills them)
+        self.prices = None  # the newest auction scan's prices (ahprice.Prices, build.py fills them in)
         self._db = None
         self._bins = {}
         self._steps = {}

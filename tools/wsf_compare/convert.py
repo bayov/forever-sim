@@ -159,7 +159,7 @@ C = {'FlaskOfNaturalAggression': 274274, 'FlaskOfNaturalPrecision': 274275, 'Fla
      'MajorManaPotion': 13444, 'MajorFrenzyPotion': 250943, 'ConjuredDemonicRune': 12662,
      'ConjuredRogueThistleTea': 7676, 'SapperGoblinSapper': 10646, 'ExplosiveEZThroDarkBomb': 260817,
      'ExplosiveEZThroThoriumGrenade': 260816, 'ExplosiveDenseDynamite': 18641, 'ExplosiveThoriumGrenade': 15993,
-     'DenseSharpeningStone': 12404, 'DenseWeightstone': 12643,
+     'DenseSharpeningStone': 12404, 'DenseWeightstone': 12643, 'ElementalSharpeningStone': 18262,
      'DeadlyPoison': 8985, 'InstantPoison': 8928,
      'FoodSmokedDesertDumpling': 20452, 'MightyRagePotion': 13442, 'ROIDS': 8410,
      'FlaskOfSupremePower': 13512, 'FoodGrilledSquid': 13928, 'FoodLobsterStew': 13933, 'ElixirOfCunning': 250328,

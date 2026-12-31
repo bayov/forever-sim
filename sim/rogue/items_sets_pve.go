@@ -142,7 +142,7 @@ var ItemSetMadcapsOutfit = core.NewItemSet(core.ItemSet{
 	Bonuses: map[int32]core.ApplyEffect{
 		// +20 Attack Power.
 		2: func(agent core.Agent) {
-			c := agent.(RogueAgent).GetRogue()
+			c := agent.GetCharacter()
 			c.AddStats(stats.Stats{
 				stats.AttackPower:       20,
 				stats.RangedAttackPower: 20,

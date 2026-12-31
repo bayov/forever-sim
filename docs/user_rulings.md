@@ -63,6 +63,10 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   gear" gain over the worn item included. The user's current hit is never used there (user, 2026-12-28).
 - A separate "Exp <4.6% / Exp 4.6%+" toggle works the same way for expertise. They are two thin
   toggles with a tooltip per option, not one combined toggle (user, 2026-12-30).
+- The old "over hit cap" tooltip row is gone. BiS ranks and scores follow the Hit and Exp cap toggles, and the
+  item tooltip's BiS section shows the other cap side in a dim line ("Hit 8%+", "Exp 4.6%+") (user, 2026-12-31).
+- BiS and upgrade gains and losses show as DPS everywhere, on the page and in BayovCore: "+6.8 DPS", "-4.4 DPS",
+  "4.4 DPS behind". Never as a percent (user, 2026-12-31).
 - Only a feature that judges equipping a bag item right now (BayovCore Upgrades) may use current hit (user, 2026-12-28).
 - The BiS set is one set. The doll, the picks and the stars are always the sim's picks, and the hit
   toggle only reorders the slot lists (user, 2026-12-06).
@@ -71,9 +75,14 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - We keep every full BiS set within 0.5% DPS of the best one. Every item in any of those sets is tagged
   BiS, and clicking the tag shows the best set the item belongs to. This holds in BayovCore and on the
   BiS page (user, 2026-12-18).
+- Near-BiS set searches keep the BiS trinkets fixed. Trinkets aren't part of a "set" because the user auto
+  swaps them and changes them all the time (user, 2026-12-31).
 - An item whose conditional rank beats the picks gets a separate "Situational BiS" tag with its
   condition. The main BiS tag and the near sets stay on the general rank. An item that is already BiS
   keeps its BiS tag and adds the condition line (user, 2026-12-21).
+- The DPS Report's main presets use no cooldown of 30 minutes or more, since a player gets it on one
+  boss a night (Recklessness 30 min, Inferno 1 hour). A build with one gets a separate variant that
+  uses it, shown under the Ranking's "Long cooldowns" filter, off by default (user, 2026-12-30).
 
 ## Enchants and consumables
 
@@ -114,7 +123,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - When a talent change shows no DPS difference, the search takes the build with the most mana left
   at the end of the fight (user, 2026-09-25).
 - Enhancement keeps Improved Stormstrike 2 and Tidal Focus 2 for the mana. Don't propose a build that
-  runs out of mana sooner on DPS alone (user, 2026-12-07).
+  runs out of mana sooner on DPS alone (user, 2026-12-07). Kept for Phase 1 after
+  a recheck on its set at 170s: Improved Stormstrike 1 with Reverberation 4 gains 0.3% DPS but runs short
+  on mana in twice as many fights, and Tidal Focus pays through its hit (user, 2026-12-31).
 - Gear search chains should finish in minutes, not hours. Enchants go in their own pass on the picked
   set at the end (user, 2026-10-06).
 - A stat weight run should take about 2 minutes in total. Size the iterations from a quick timing run (user, 2026-10-02).
@@ -169,3 +180,5 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   Report builds, it says so once and leaves the regeneration to the report session (user, 2026-12-14).
 - forever-sim is a public repo. Never commit the user's gear, bags, bank or auction house data here
   (user, 2026-12-30). See [spec_sessions.md](spec_sessions.md).
+- Never share links that show the user's GitHub account name. That's why the DPS Report is on
+  forever-dps.pages.dev (user, 2026-12-31).

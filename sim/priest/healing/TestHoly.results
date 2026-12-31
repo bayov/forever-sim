@@ -43,7 +43,7 @@ character_stats_results: {
   final_stats: 65
   final_stats: 505
   final_stats: 604.75
-  final_stats: 54.48
+  final_stats: 62.48
   final_stats: 0
  }
 }
@@ -114,9 +114,9 @@ dps_results: {
 dps_results: {
  key: "TestHoly-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  tps: 60.45134
+  tps: 60.08357
   dtps: 118.17333
-  hps: 138.23185
+  hps: 137.19581
  }
 }
 dps_results: {

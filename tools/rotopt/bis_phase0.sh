@@ -259,13 +259,8 @@
 #   PHASE=1 USABLES_ONLY=1 tools/rotopt/bis_phase0.sh -usables-check /tmp/check.json
 set -e
 
-# The sim the list comes from: the last commit, with a + when the files differ from it. jj where
-# it is, git where it isn't (the cloud containers have no jj).
-if command -v jj >/dev/null 2>&1 && jj root >/dev/null 2>&1; then
-	sim="$(jj log --no-graph -r @- -T 'commit_id.short()')$(jj log --no-graph -r @ -T 'if(empty, "", "+")')"
-else
-	sim="$(git rev-parse --short=12 HEAD)$(if [ -n "$(git status --porcelain)" ]; then echo +; fi)"
-fi
+# The sim the list comes from: the last commit, with a + when the files differ from it.
+sim="$(git rev-parse --short=12 HEAD)$(if [ -n "$(git status --porcelain)" ]; then echo +; fi)"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
@@ -677,7 +672,7 @@ fi
 #   SHORTLIST_CHECK=1 SPEC=fury_dw tools/rotopt/bis_phase0.sh
 #
 # The caps whose sides get their own stat weights (the table's caps, or by role): 8% hit for
-# melee, hunters and tanks, 16% spell hit for casters, 440 Defense for tanks and uncrushable for shield tanks, none for healers.
+# melee, hunters and tanks, 17% spell hit for casters, 440 Defense for tanks and uncrushable for shield tanks, none for healers.
 spec_caps() {
 	c="$(field "$1" caps)"
 	if [ -n "$c" ]; then
@@ -696,7 +691,7 @@ spec_caps() {
 	heal) ;;
 	*)
 		case "$1" in
-		ele | balance | mage_* | shadow | smite | affliction | affliction_* | demonology | destruction | destruction_*) echo spell:16 ;;
+		ele | balance | mage_* | shadow | smite | affliction | affliction_* | demonology | destruction | destruction_*) echo spell:17 ;;
 		*) echo melee:8 ;;
 		esac
 		;;
@@ -709,7 +704,7 @@ spec_weapon_slots() {
 	hunter) echo mainhand,offhand,ranged ;;
 	druid) ;;
 	*)
-		if [ "$(field "$1" bench)" = heal ] || [ "$(spec_caps "$1")" = spell:16 ]; then
+		if [ "$(field "$1" bench)" = heal ] || [ "$(spec_caps "$1")" = spell:17 ]; then
 			echo ""
 		else
 			echo mainhand,offhand

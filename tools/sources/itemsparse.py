@@ -18,10 +18,12 @@ faction and set from here, and every other item keeps Classic's.
 
 The columns:
 
-    ID, Name, ItemLevel, Flags_1, RequiredPVPRank, ItemSet, DamageType, AllowableClass, LimitCategory
+    ID, Name, ItemLevel, Flags_1, RequiredPVPRank, ItemSet, DamageType, AllowableClass, LimitCategory, MaxCount,
+    Flags_0
 
-Name, ItemLevel, Flags_1, RequiredPVPRank, DamageType, AllowableClass and
-LimitCategory are blank for an item that is only in the ItemSet table.
+Name, ItemLevel, Flags_1, RequiredPVPRank, DamageType, AllowableClass, LimitCategory, MaxCount
+and Flags_0 are blank for an item that is only in the ItemSet table. gen_db makes an item
+unique from MaxCount 1 ("Unique") or the Flags_0 bit 0x80000 ("Unique-Equipped").
 LimitCategory is the item's unique-equip category (ItemLimitCategory), which
 gen_db takes over Classic's, so a Forever item made Unique-Equipped reaches the
 gear picker (Draconic Infused Emblem, server hotfix push 114864).
@@ -51,7 +53,7 @@ OUT = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.csv')
 META = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_client_items.meta.json')
 REVEALED = os.path.join(ROOT, 'assets', 'db_inputs', 'forever_revealed.json')
 COLUMNS = ['ID', 'Name', 'ItemLevel', 'Flags_1', 'RequiredPVPRank', 'ItemSet', 'DamageType', 'AllowableClass',
-           'LimitCategory']
+           'LimitCategory', 'MaxCount', 'Flags_0']
 
 
 def read(build):
@@ -60,7 +62,8 @@ def read(build):
         items[int(r['ID'])] = {'ID': r['ID'], 'Name': r['Display_lang'], 'ItemLevel': r['ItemLevel'],
                                'Flags_1': r['Flags_1'], 'RequiredPVPRank': r['RequiredPVPRank'],
                                'ItemSet': r['ItemSet'], 'DamageType': r['DamageType'],
-                               'AllowableClass': r['AllowableClass'], 'LimitCategory': r['LimitCategory']}
+                               'AllowableClass': r['AllowableClass'], 'LimitCategory': r['LimitCategory'],
+                               'MaxCount': r['MaxCount'], 'Flags_0': r['Flags_0']}
     # The items Forever hides have no row in the build's ItemSparse. Each reveal reaches the
     # clients as a hotfix row, which a `+hf` build has only when hotfixes.py fetched the whole
     # "<build> itemsparse" search: on 71427 that was 118,766 rows and about 10,000 requests to

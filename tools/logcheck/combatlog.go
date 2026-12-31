@@ -2,12 +2,9 @@ package main
 
 import (
 	"bufio"
-	"compress/gzip"
 	"encoding/csv"
 	"fmt"
 	"io"
-	"os"
-	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -46,23 +43,18 @@ const (
 // same time keep their file order, because a proc logged before a swing in the same ms didn't
 // come from that swing.
 //
-// A log the audit compressed (compressLog) ends in .gz, and we read it the same way.
+// A log in the archive is xz compressed, and openLog decompresses it as we read.
 func loadLog(path string) ([]*event, error) {
-	file, err := os.Open(path)
+	in, err := openLog(path)
 	if err != nil {
 		return nil, err
 	}
-	defer file.Close()
-	var in io.Reader = file
-	if strings.HasSuffix(path, ".gz") {
-		gz, err := gzip.NewReader(file)
-		if err != nil {
-			return nil, fmt.Errorf("%s: %w", path, err)
-		}
-		defer gz.Close()
-		in = gz
+	events, err := readEvents(in)
+	if closeErr := in.Close(); err == nil && closeErr != nil {
+		// A reader we stopped early (a bad line) also fails to close, and the first error says why.
+		err = closeErr
 	}
-	return readEvents(in)
+	return events, err
 }
 
 // readEvents reads combat log lines and returns them in time order, as loadLog says.
@@ -256,21 +248,6 @@ func (cl *combatLog) fights() []*fight {
 		f.end = e.t
 	}
 	return fights
-}
-
-// logName is a log's file name without the .gz of a compressed one, so the ledger knows a log
-// by one name before and after we compress it.
-func logName(path string) string {
-	return strings.TrimSuffix(filepath.Base(path), ".gz")
-}
-
-// archivedLogs are the logs in dir, plain and compressed.
-func archivedLogs(dir string) []string {
-	plain, _ := filepath.Glob(filepath.Join(dir, "WoWCombatLog-*.txt"))
-	compressed, _ := filepath.Glob(filepath.Join(dir, "WoWCombatLog-*.txt.gz"))
-	logs := append(plain, compressed...)
-	slices.SortFunc(logs, func(a, b string) int { return strings.Compare(logName(a), logName(b)) })
-	return logs
 }
 
 func isAttack(kind string) bool {

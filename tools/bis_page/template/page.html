@@ -358,6 +358,8 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .cseg button { font-size: 11px; padding: 1px 6px; }
 .rt .bys, .rt .byc { display: flex; flex-direction: column; align-items: flex-end; }
 .bw[data-sort="sim"] .byc, .bw[data-sort="score"] .bys { display: none; }
+#tt[data-sort="sim"] .byc, #tt[data-sort="score"] .bys { display: none; }
+#tt[data-base="mine"] .bb, #tt[data-base="bis"] .bm { display: none; }
 .ph { flex-wrap: wrap; row-gap: 4px; }
 .ctl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; margin-left: auto; }
 .seg button { white-space: nowrap; }
@@ -399,6 +401,10 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
     var h = TIPS[parts[0]];
     if (!h) return false;
     if (parts[1]) h += RANKS[parts[1] + ':' + hitView] || RANKS[parts[1]] || '';
+    // The rank rows show the place in the BiS tab's sort and baseline (.bys/.byc, .bb/.bm spans).
+    var w = document.querySelector('#bis .bw');
+    tt.dataset.sort = sortKey;
+    if (w && w.dataset.base) tt.dataset.base = w.dataset.base;
     if (tipFor !== id + hitView) { tt.innerHTML = h; tipFor = id + hitView; }
     tt.classList.toggle('touch', touch.matches);
     tt.hidden = false;
@@ -487,10 +493,11 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
     });
   });
   // BiS tab: the ranking for hit (under or over the cap), for expertise when it has a cap, and the sort
-  // (Sim or Score), one choice for every slot. Rows carry every view's ranks (data-ru, data-ro, or
-  // data-ruu to data-roo with expertise) and scores (data-su, data-so...).
-  // Compared with the user's gear (My gear), Score sorts by the gain over what is worn in the hit view
-  // (data-gu, data-go), as BayovCore does, with the worn item and rows without a gain after the rest.
+  // (Sim or Score), one choice for every slot. Rows carry their place in every view for each sort, worked
+  // out by the generator (tabs/bis.py slot_places): data-ru, data-ro (or data-ruu to data-roo with
+  // expertise) in the Sim sort, data-cu... by score, and data-mu... by the gain over the user's gear (My
+  // gear), as BayovCore does. The rows' "#N", their tooltips and the Wearing lines show the same places
+  // (.bys and .byc spans, and .bb and .bm in the Score sort), so the numbers follow the order.
   // The Enchants views sort the same way: the sim's enchant ranking, or the enchant's score (BayovCore's
   // Enchants pane follows the BiS tab's Sim and Score switch too).
   var bw = document.querySelector('#bis .bw');
@@ -498,19 +505,12 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
     var v = hitView.length === 2 ? hitView : hitView[0], byScore = sortKey === 'score', mine = bw && bw.dataset.base === 'mine';
     document.querySelectorAll('.pane .blist').forEach(function (l) {
       var ench = l.dataset.view === 'ench';
+      var k = (!byScore ? 'r' : mine && !ench ? 'm' : 'c') + v;
       var rows = Array.prototype.slice.call(l.querySelectorAll('.br'));
       rows.sort(function (a, b) {
-        var ra = +a.dataset['r' + v], rb = +b.dataset['r' + v];
-        if (byScore && mine && !ench) {
-          var ga = a.dataset['g' + v], gb = b.dataset['g' + v];
-          if ((ga != null) !== (gb != null)) return ga != null ? -1 : 1;
-          if (ga != null && +ga !== +gb) return gb - ga;
-        } else if (byScore) {
-          var sa = a.dataset['s' + v], sb = b.dataset['s' + v];
-          if ((sa != null) !== (sb != null)) return sa != null ? -1 : 1;
-          if (sa != null && +sa !== +sb) return sb - sa;
-        }
-        return ra - rb;
+        var pa = a.dataset[k] != null ? +a.dataset[k] : +a.dataset['c' + v];
+        var pb = b.dataset[k] != null ? +b.dataset[k] : +b.dataset['c' + v];
+        return pa - pb;
       });
       rows.forEach(function (r) { l.appendChild(r); });
     });

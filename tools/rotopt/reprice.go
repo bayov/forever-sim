@@ -10,13 +10,12 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
-// Forever's own items have ids from 247000 up (Novice's Practice Wand 247789, Northshire
-// Hammer 248005). Below that is Classic, and from 200000 to here Season of Discovery,
-// whose items the client carries but Forever does not use. From 990000 up are our made up
-// Phase 1 items (tools/database/forever_synthetic_items.go).
+// Forever's own items have ids from core.ForeverFirstItemID up (core.SodFirstItemID has the
+// ranges below). From 990000 up are our made up Phase 1 items
+// (tools/database/forever_synthetic_items.go).
 const (
-	foreverFirstItemID   = 247000
-	sodFirstItemID       = 200000
+	foreverFirstItemID   = core.ForeverFirstItemID
+	sodFirstItemID       = core.SodFirstItemID
 	syntheticFirstItemID = 990000
 )
 

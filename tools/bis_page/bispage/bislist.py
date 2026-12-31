@@ -107,8 +107,8 @@ def set0_mismatches(lst, sets):
 
 # ---------------------------------------------------------------- text
 def note_fixes(ctx):
-    """The spec's note fixes, then the latest auction prices for the items it names (ctx.ah_fixes)."""
-    return list((ctx.spec.get('bis') or {}).get('note_fixes') or []) + list(ctx.ah_fixes)
+    """The spec's note fixes. The auction prices are in the notes already (build.py, ahprice.Prices)."""
+    return list((ctx.spec.get('bis') or {}).get('note_fixes') or [])
 
 
 def fix_note(s, fixes):
@@ -211,6 +211,24 @@ def sort_right(views, dls, sc, is_pick, unit='DPS'):
     big = f'<b class="gain{" gold" if is_pick else ""}">{sc_txt or "No score"}</b>'
     small = '' if is_pick else f'<span class="sub2 sc">{per_view(views, lambda v: dps_text(dls[v], unit), same=True)}</span>'
     return f'<span class="bys">{sim}</span><span class="byc">{big}{small}</span>'
+
+
+def sort_places(keys, tie):
+    """Each row's place (1, 2, ...) in a Score sort: by key, highest first, then the rows without a key
+    (None). Ties and the rows without a key keep the order of `tie` (each row's sim rank)."""
+    order = sorted(range(len(keys)), key=lambda i: (keys[i] is None, -(keys[i] or 0), tie[i]))
+    out = [0] * len(keys)
+    for n, i in enumerate(order, 1):
+        out[i] = n
+    return out
+
+
+def by_sort(sim, bis, mine=None):
+    """One text for each sort, in spans the page shows one at a time: .bys in the Sim sort, .byc in the
+    Score sort, and in the Score sort .bb (over the BiS pick) or .bm (over My gear) when the two differ.
+    Without mine (no user's gear) the Score text is bis. Equal texts are the bare text."""
+    score = bis if mine is None or mine == bis else f'<span class="bb">{bis}</span><span class="bm">{mine}</span>'
+    return sim if sim == score else f'<span class="bys">{sim}</span><span class="byc">{score}</span>'
 
 
 def fmt_hit(h):
@@ -367,21 +385,25 @@ class Rows:
         return (f'<b class="q1">{esc(x["name"])}</b><br><span class="q2">{esc(x.get("effect", ""))}</span>'
                 + (f'<br><span class="dim">{esc(note)}</span>' if note else ''))
 
-    def ench_rows(self, slot, lst, limit=None, score=None, worn=()):
+    def ench_rows(self, slot, lst, limit=None, score=None, worn=(), views=('under',)):
         """An enchant list's rows (the BiS tab's Enchants view and the Enchants tab). With a limit, rows
         past it start hidden under a "+N more" button.
 
         The BiS tab passes `score` (Scorer.enchant_score) and `worn` (the enchant IDs we wear in the slot),
         as BayovCore's Enchants pane has them. Each row then carries its list rank and its score
-        (data-ru, data-su), so the Sim and Score toggle reorders it like the items, and the enchant we
-        wear gets a Worn badge. A row with no score (a proc) goes after the scored ones in Score order."""
+        and its place in the Score sort (data-ru, data-cu for each cap view), so the Sim and Score toggle
+        reorders it like the items and its "#N" follows, and the enchant we wear gets a Worn badge. A row
+        with no score (a proc) goes after the scored ones in Score order."""
         pk = ench_picks(lst)
         rows = []
+        scores = [score(x) for x in lst] if score else None
+        by_score = sort_places(scores, list(range(1, len(lst) + 1))) if score else None
         for n, x in enumerate(lst, 1):
             is_pick = x in pk
             tipkey = f'e:{slot}:{n - 1}'
             self.tips[tipkey] = self.ench_tip(x)
-            place = '' if is_pick else (f'#{n} · +{-x["loss"]:.1f} {self.unit}' if x['loss'] < 0 else f'#{n} · −{x["loss"]:.1f} {self.unit}')
+            delta = f'+{-x["loss"]:.1f} {self.unit}' if x['loss'] < 0 else f'−{x["loss"]:.1f} {self.unit}'
+            place = '' if is_pick else (by_sort(f'#{n} · {delta}', f'#{by_score[n - 1]} · {delta}') if score else f'#{n} · {delta}')
             bits = [esc(x.get('effect', ''))] + ([place] if place else []) + ([esc(fix_note(x['note'], self.fixes))] if x.get('note') else [])
             right = gain_html(x['loss'], self.dps, is_pick, same=None, sub=False)
             av = '<span class="ch ch-doubt">Doubtful</span>' if x.get('avail') == 'doubtful' else ''
@@ -389,8 +411,8 @@ class Rows:
             href = f'item={x["item"]}' if x.get('item') else f'spell={x["spell"]}'
             attrs = ''
             if score:
-                sc = score(x)
-                attrs = f' data-ru="{n}" data-ro="{n}"' + (f' data-su="{sc:.2f}" data-so="{sc:.2f}"' if sc is not None else '')
+                sc = scores[n - 1]
+                attrs = ''.join(f' data-r{vcode(v)}="{n}" data-c{vcode(v)}="{by_score[n - 1]}"' for v in views)
                 right += f'<span class="sub2 sc">{f"Score {sc:.1f}" if sc is not None else "no score"}</span>'
             wc = '<span class="ch ch-worn">Worn</span>' if x['id'] in worn else ''
             rows.append(f'''<div class="br er{" pk" if is_pick else ""}{more}" data-tip="{tipkey}"{attrs}{" hidden" if more else ""}>

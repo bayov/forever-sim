@@ -14,7 +14,7 @@ OUT is ~/.cache/forever-sim/dungeon_pulls unless --out says otherwise.
 
 usage: uv run tools/dungeon_logs/extract.py [--out DIR] [--curve] [--only LOGNAME ...]
 
-What a visit is: the time the zone (from ZONE_CHANGE) is a dungeon, with stays in the same dungeon
+What a visit is: the time the instance map (from ZONE_CHANGE) is a dungeon, with stays in the same dungeon
 merged when we were out of it under OUT_MERGE seconds (corpse runs, the entrance flickering
 between the dungeon and the zone outside). A visit splits where nobody in the party took a hit for
 SPLIT_GAP seconds, or where two or more of the party changed at once (a new group).
@@ -52,48 +52,20 @@ OUT_MERGE = 600.0   # seconds out of the dungeon that still count as the same vi
 MIN_PULLS = 3       # a visit with fewer pulls is left out
 FEIGN_CHECK = 8.0   # seconds a dead member must stay quiet for its death to count
 
-# Dungeon zone names as ZONE_CHANGE gives them, to the name we report. Subzones of the
-# Forever-new ones come under their dungeon. Raids (The Barrow Deeps, Onyxia's Lair), battlegrounds
-# and scenarios are left out.
-DUNGEONS = {
-    'Ragefire Chasm': 'Ragefire Chasm',
-    'Wailing Caverns': 'Wailing Caverns', 'The Wailing Caverns': 'Wailing Caverns',
-    'The Deadmines': 'The Deadmines', 'Deadmines': 'The Deadmines',
-    'Shadowfang Keep': 'Shadowfang Keep',
-    'The Stockade': 'The Stockade', 'Stormwind Stockade': 'The Stockade',
-    'Blackfathom Deeps': 'Blackfathom Deeps',
-    'Gnomeregan': 'Gnomeregan',
-    'Razorfen Kraul': 'Razorfen Kraul',
-    'Scarlet Monastery': 'Scarlet Monastery',
-    'Razorfen Downs': 'Razorfen Downs',
-    'The Drowned City': 'The Drowned City', "Atal'Byzal": 'The Drowned City',
-    'Uldaman': 'Uldaman',
-    "Zul'Farrak": "Zul'Farrak",
-    'Maraudon': 'Maraudon',
-    'Alcaz Prison': 'Alcaz Prison',
-    "The Temple of Atal'Hakkar": "Temple of Atal'Hakkar", "Temple of Atal'Hakkar": "Temple of Atal'Hakkar",
-    'Sunken Temple': "Temple of Atal'Hakkar",
-    'Blackrock Depths': 'Blackrock Depths',
-    'Blackmaw Hold': 'Blackmaw Hold', 'The Cave': 'Blackmaw Hold',
-    "The Shaper's Terrace": "Shaper's Terrace", 'Regrowth Vestibule': "Shaper's Terrace",
-    'The Hidden Wash': "Shaper's Terrace", 'Prismatic Talus': "Shaper's Terrace",
-    'Terrace Overlook': "Shaper's Terrace",
-    'Dire Maul': 'Dire Maul',
-    'Stratholme': 'Stratholme',
-    'Scholomance': 'Scholomance',
-    'Blackrock Spire': 'Blackrock Spire',
-    # Forever's new 5-player instances, with their own boss encounters (instance 2999, 2998, 2959).
-    'Ruins of Lordaeron': 'Ruins of Lordaeron', 'Excavation Site: Wetlands': 'Excavation Site: Wetlands',
-    'City of Dalaran': 'City of Dalaran', 'Dalaran': 'City of Dalaran',
-}
-# Map ids of dungeons whose zone shows as UNKNOWN AREA now and then.
+# Dungeons by their instance map id (the client's Map table), the first field of ZONE_CHANGE, to the
+# name we report. We don't go by the zone name: it changes with the subzone, shows as UNKNOWN AREA now
+# and then, and some are also open-world places (the city of Dalaran in the world is map 2980, "Dalaran
+# City"; the dungeon is 2959). Raids (The Barrow Deeps, Onyxia's Lair), battlegrounds and scenarios are
+# left out.
 DUNGEON_IDS = {389: 'Ragefire Chasm', 43: 'Wailing Caverns', 36: 'The Deadmines', 33: 'Shadowfang Keep',
                34: 'The Stockade', 48: 'Blackfathom Deeps', 90: 'Gnomeregan', 47: 'Razorfen Kraul',
                189: 'Scarlet Monastery', 129: 'Razorfen Downs', 70: 'Uldaman', 209: "Zul'Farrak",
                349: 'Maraudon', 109: "Temple of Atal'Hakkar", 230: 'Blackrock Depths', 229: 'Blackrock Spire',
-               429: 'Dire Maul', 329: 'Stratholme', 289: 'Scholomance', 2970: 'The Drowned City',
-               2974: 'Blackmaw Hold', 2994: 'Alcaz Prison', 3001: "Shaper's Terrace",
-               2999: 'Ruins of Lordaeron', 2998: 'Excavation Site: Wetlands', 2959: 'City of Dalaran'}
+               429: 'Dire Maul', 329: 'Stratholme', 289: 'Scholomance',
+               # Forever's new 5-player instances.
+               2959: 'City of Dalaran', 2970: 'The Drowned City', 2974: 'Blackmaw Hold', 2994: 'Alcaz Prison',
+               2998: 'Excavation Site: Wetlands', 2999: 'Ruins of Lordaeron', 3001: "Shaper's Terrace",
+               3039: "Krol'dok Stronghold", 3065: 'The Hall of Thanes'}
 
 # Spells only one class casts, to guess a member's class (the log doesn't say).
 CLASS_SPELLS = {
@@ -185,8 +157,8 @@ def read_log(path):
             if ev == 'ZONE_CHANGE':
                 p = next(csv.reader([body.rstrip('\n')]))
                 t = secs(line[:sp])
-                zone_id, name = toi(p[1]), p[2].strip()
-                dungeon = DUNGEONS.get(name) or (DUNGEON_IDS.get(zone_id) if name == 'UNKNOWN AREA' else None)
+                zone_id = toi(p[1])
+                dungeon = DUNGEON_IDS.get(zone_id)
                 if cur is not None and dungeon != cur['dungeon']:
                     last_out[cur['dungeon']] = (cur, t)
                     cur = None

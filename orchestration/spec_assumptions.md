@@ -77,7 +77,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 ### `natural_flask_zone`: the fight is in a natural flask zone (added 2026-10-23)
 
 - **Builds:** the builds whose preset takes a natural flask: Fury, Fury two-hand, Arms, Arms vs Dragonkin (Precision or Aggression), the twelve rogue builds and Survival (Precision), Beast Mastery, Marksmanship, Lone Wolf and Feral (Aggression). The casters, Retribution and Enhancement keep the Flask of Supreme Power (b0f368e6ed), which no zone changes.
-- **Sim now:** in the zone. The user decided the presets fight in Hyjal Summit or the Barrow Deeps (1bd41fea27: `Encounter.natural_flask_zone` on in every Level 60 encounter and in mksettings), where the natural flasks (1293740 to 1293743) add 5% hit, 4% crit, 5% expertise or 5% haste on top of 60 Stamina (f8557de17a, wowsims/forever's consumables_natural_flasks.go).
+- **Sim now:** in the zone. The user decided the presets fight in Hyjal Summit or the Barrow Deeps (1bd41fea27: `Encounter.natural_flask_zone` on in every Level 60 encounter and in mksettings), where the natural flasks (1293740 to 1293743) add 2% hit, crit, expertise or haste on top of 30 Stamina (client 1.60.1.70862 halved them from 60 and 5 / 4 / 5 / 5) (f8557de17a, wowsims/forever's consumables_natural_flasks.go).
 - **Settings:**
   - **Low, outside the zone.** The encounter's `naturalFlaskZone` off. The hunters and the cat take back the Flask of Distilled Wisdom they had before the zone (`NO_ZONE_FLASK` in `run_assumptions.py`); the warriors (Flask of the Titans before), rogues and Survival (none) keep the natural flask, whose 60 Stamina is worth as little as those.
   - **Expected, in the zone (Sim now, user decision 2026-10-23).**
@@ -89,7 +89,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 - **Ruling (2026-10-16):** main hand only, kept as a one-value row. Client 70425 edited the totem's description to "Each main hand hit has a 20% chance", and the user ruled: "Main hand only, and keep as assumption with only 1 value". `sim/core/buffs.go` (`WindfuryTotemBuffAura`) now uses `ProcMaskMeleeMH` under Forever too. The history below is kept for reference.
 
 - **Builds:** Fury (dual wield), all six rogue builds, Survival. These are the dual wielders in a Windfury Totem group (`tools/rotopt/mksettings/spec_warrior.go:12`, `spec_rogue60.go:16`, `spec_hunter.go:38`). Two-hand Fury, Arms and Retribution have no off hand.
-- **Sim now:** yes. Under Forever the totem's proc mask is `ProcMaskMelee`. `sim/core/buffs.go:1893-1896` (`WindfuryTotemBuffAura`).
+- **Sim now:** no, main hand hits only, white or special (a rogue's Shank is the one off-hand exception), by the user's ruling of 2026-10-16 and the logs. `windfuryTotemRollsOnForever`, `sim/core/buffs.go`. The settings below are history.
 - **Source:**
   - The Forever client (70291, 70338) makes the totem a party aura with ProcTypeMask 0x14 and nothing tying it to a weapon.
   - The user expects off-hand procs (notes.md, 2026-10-10).
@@ -117,7 +117,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** 200% on the ticks, the sim's value. Shadowform's client class mask lists Shadow Word: Pain, Mind Flay and Devouring Plague, and wowsims/forever reads the same client mask, so nothing is left for the 150% Low (last measured −3.7 to −3.8% on both builds, 180 s). The knob `priest_sf_tick_crit` stays in patch 0004 so a setting can come back without a rebase. The history below is kept for reference.
 
 - **Builds:** Shadow, Shadow + Holy.
-- **Sim now:** Shadowform adds +100% crit bonus (crits deal 200%) to Shadow Word: Pain, Mind Blast, Mind Flay and Devouring Plague. Their ticks crit under Forever, so the ticks get 200% crits. `sim/priest/talents.go:346-348` (the mask) and `:361-362`. The periodic crit rule is `sim/core/ruleset.go:15-16`.
+- **Sim now:** Shadowform adds +100% crit bonus (crits deal 200%) to Shadow Word: Pain, Mind Blast, Mind Flay and Devouring Plague. Their ticks crit under Forever, so the ticks get 200% crits. `sim/priest/talents.go` (`registerShadowform`). The periodic crit rule is `sim/core/ruleset.go:15-16`.
 - **Source:** Shadowform's client class mask covers the three periodic spells. That only matters if ticks crit, which the beta settled for Flame Shock (shaman PR #7, "Periodic crits: confirmed in the beta logs"). Forever's Inner Focus tooltip ("a non-periodic spell") agrees.
 - **Why uncertain:** no priest log at level 30 shows a Shadow Word: Pain or Mind Flay tick crit, or its size (notes.md, Priest).
 - **Settings:**
@@ -149,11 +149,11 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 
 - **Builds:** Demonology, Destruction, Affliction, Destruction Fire (the Succubus is out for every build).
 - **Sim now:** the demon gets:
-  - 0.5 attack power and 0.25 spell damage per point of the warlock's highest-school spell power;
-  - 100% of the warlock's spell hit as spell hit and 80% as melee hit;
-  - no crit, Stamina or Intellect.
+  - 0.17 attack power and 0.10 spell damage per point of the warlock's spell damage (spell power plus the higher of Fire and Shadow);
+  - 100% of the warlock's spell hit as spell hit and 8/17 of it as melee hit;
+  - the warlock's spell crit as its melee and spell crit.
   
-  `sim/warlock/pet.go:216-227` (values at `:222`, `:223`, `:225`).
+  `makeStatInheritance`, `sim/warlock/pet.go`. The settings below are history.
 - **Source:**
   - Blizzard's warlock deep dive (2026-10-07: "pets now scale from their summoner's stats") and the client's Warlock Pet Scaling aura 416189, every amount 0 (server side).
   - The numbers are Season of Discovery's: the 2024-12-04 hotfix for hit, and a 2024-01-06 player test for AP and spell damage (the tester was unsure of the spell damage). Details in `orchestration/pet_buffs.md` section 5.
@@ -170,7 +170,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 - **Resolved 2026-10-23 (one value):** the Succubus swings for 66 to 103 at 60 every 2.0 sec on its own fixed 186 attack power (our a3eab2e207). Evidence: wowsims/forever b207517048 read the Sayaad's weapon off naked-warlock sheets at levels 20 and 30, 12.05 and 17.1 dps, 0.704 and 0.692 of the level's creature auto attack dps (0.698 used), ±22.8% and ±20.7% around the average (±21.5% used), and its own attack power 66 at 20 and 96 at 30 (3 × level + 6). Not read at 60 yet. The 1.12 history below is kept for reference; the knob is out of patch 0004.
 
 - **Builds:** all four (the Succubus is out in each).
-- **Sim now:** 1.12's level 60 base melee, 95 to 131 every 2.0 sec. `sim/warlock/succubus.go:93-95`.
+- **Sim now:** not 1.12's weapon any more: 0.698 of the level 60 creature dps at 2.0 sec ±21.5% (`sayaadSwingAverage`, `sim/warlock/pet.go`), times 1.2 for Blizzard's 2026-12-01 hotfix, so 79.5 to 123.1 (user ruling 2026-12-23). The settings below are history.
 - **Source:** 1.12 creature data. Forever halved the demons' spells in the client (Lash of Pain 50, 1.12 99; Firebolt 43 to 48, 1.12 85 to 96), but melee is server side.
 - **Why uncertain:** nothing gives Forever's demon melee (client 70338 DB2, wow.gg's Demonology guide, ForeverChanges; notes.md). If Blizzard halved the melee along with the spells to make room for the new scaling, the Succubus is over-valued. The sim's Succubus also beats the Imp by 55 to 60 DPS, where 1.12 had them closer.
 - **Settings:**
@@ -186,7 +186,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 - **Confirmed 2026-12-21:** Warcraft Logs ticks give 4.005 (95% 3.99 to 4.02) (notes.md).
 
 - **Builds:** Demonology, Destruction, Affliction (Destruction Fire doesn't cast it).
-- **Sim now:** 1742 Shadow plus 4.0 × spell power after 60 sec. `sim/warlock/curses.go:290` (coefficient) and `:292` (base).
+- **Sim now:** 1742 Shadow plus 4.0 × spell power after 60 sec. `sim/warlock/curses.go`.
 - **Source:** client spell 603, Forever's own value (Era's client is 1.0).
 - **Why uncertain:** it hasn't changed in any of the 16 beta builds, and the spell is learned at 60, so no player has cast it. Forever's other DoTs got 1.2 to 1.6× their Era coefficients; this one got 4×. The rank tuning audit rates it "Unclear (Forever design, untested)".
 - **Settings:**
@@ -199,7 +199,7 @@ Close behind, until round 70753: `sham_lb_31plus` (−1.9% / +4.1% Elemental aro
 ### `lock_incinerate_bonus`: what Incinerate's 25% with Immolate covers
 
 - **Builds:** Destruction Fire (Incinerate is its filler, about 52 casts a fight).
-- **Sim now:** with the warlock's Immolate up, the whole hit (base and spell power) does 25% more. `sim/warlock/incinerate.go:39-46`.
+- **Sim now:** with the warlock's Immolate up, the whole hit (base and spell power) does 25% more. `sim/warlock/incinerate.go`.
 - **Source:** the tooltip; the client's second effect is a script holding 25.
 - **Why uncertain:** the script's meaning is server side, and Incinerate is a level 40 talent, beyond the beta cap (notes.md).
 - **Settings:**
@@ -231,7 +231,7 @@ Retribution was also affected by `flat_bonus_inside_pct`, settled 2026-10-16 (Ho
 - **Resolved 2026-10-23 (one value):** wowsims/forever d35afca4da states that in game One- and Two-Handed Weapon Specialization "also raise Seal and Judgement of Righteousness, Seal and Judgement of Fury and Holy Strike: all Holy, all melee defense", and the magic-defense Holy spells (Exorcism, Consecration, Holy Wrath) stay out. Our 9b7228699b follows it for Judgement of Righteousness. That is the sim's Expected, so the client-mask Low is dropped and its knob is out of patch 0004. The history below is kept for reference.
 
 - **Builds:** all three (the synthetic axe is a two-hander, 3/3 in every build).
-- **Sim now:** 2 / 4 / 6% on white hits, Holy Strike, the Seal of Righteousness and Seal of Command procs, and Judgement of Command. `sim/paladin/talents.go:228-233`, used as `DamageMultiplier` in `sor.go` and `soc.go`.
+- **Sim now:** 2 / 4 / 6% on all Holy damage and all physical damage with a two-hander (Blizzard's November 19 hotfix, t/2403040 post 13). `twoHandedSpecializationMultiplier`, `sim/paladin/talents.go`. The settings below are history.
 - **Source:** the Era sim's choice. Client 20111 is aura 79 misc 1 (Physical), the same as Era.
 - **Why uncertain:** the client mask says Physical, which would leave out the Holy seal damage; the Era sim applies it because the seals roll as melee (PR #3, "open assumption").
 - **Settings (until 2026-10-23):**
@@ -246,7 +246,7 @@ Retribution was also affected by `flat_bonus_inside_pct`, settled 2026-10-16 (Ho
 ### `pal_unsealed_wrath`: how Unsealed Wrath's stored seals fire (added 2026-11-01, one value)
 
 - **Builds:** the twisting presets (Level 60, sub Holy, their duty copies, sub Holy vs Undead).
-- **Sim now:** `sim/paladin/unsealed_wrath.go`. A landed white swing (extra attacks included) under a seal with an Echo stores a copy of it: a stack more, up to 3, and 15 sec again. A landed white swing under a seal first spends every other Echo's stacks, one roll of the stored seal's own chance a stack, with the rank that stored the last copy. Seal of Righteousness's chance is every swing; Seal of Command's is its 7 procs a minute on the main hand's speed (`pal_soc_ppm`), and its 1 sec proc cooldown neither stops nor starts the rolls. Holy Strike and the other abilities store and spend nothing; a miss, dodge or parry neither; a swing with no seal up spends nothing. Seal of the Crusader and Seal of Wisdom have no Echo, so they store nothing (and spend the others). The 20% seal cost cut is gone.
+- **Sim now:** `sim/paladin/unsealed_wrath.go`. A landed white swing (extra attacks included, Windfury Totem's aside: user ruling 2026-12-31) under a seal with an Echo stores a copy of it: a stack more, up to 3, and 15 sec again. A landed white swing under a seal first spends every other Echo's stacks, one roll of the stored seal's own chance a stack, with the rank that stored the last copy. Seal of Righteousness's chance is every swing; Seal of Command's is its 7 procs a minute on the main hand's speed (`pal_soc_ppm`), and its 1 sec proc cooldown neither stops nor starts the rolls. Holy Strike and the other abilities store and spend nothing; a miss, dodge or parry neither; a swing with no seal up spends nothing. Seal of the Crusader and Seal of Wisdom have no Echo, so they store nothing (and spend the others). The 20% seal cost cut is gone.
 - **Source:** the launch realms' hotfix rows for build 70707 (wago.tools hotfixes, region 91; `tools/sources/hotfixes.py`, the cached 1.60.1.70707+hf). Unsealed Wrath (1310735): "Your melee attacks store a copy of your active Seal for 15 sec, stacking up to 3 times. Landing an attack with a different Seal consumes all stacks, giving the stored Seal its normal chance to activate once per stack." It keeps Twist of Light's one aura options row, 100% on done melee auto attacks (proc type 4), and its cost effect at 0. The Echoes of Command (1311703), Righteousness (1311704), Fury (1311701) and Justice (1311705) went to 15 sec (duration index 8), CumulativeAura 3, no charges and no proc flags: "Empowers your next melee attack without Seal of Command active with $s3 instances of Seal of Command" ($s3 = 1). foreverchanges.pro's calculator has the same text.
 - **Why uncertain:** the server's script does the work and no log has shown it. The tooltip says "melee attacks", the proc row says auto attacks; the Echo says "without Seal of Command active", the talent "with a different Seal"; neither says whether Seal of Command's proc cooldown holds between the stacks.
 - **Settings:** one value, the reading above (each choice is the proc row's or the talent tooltip's). The twist rotations are built on it (`tools/rotopt/paladin_ret.go`: the seal's copies build to `twistStacks`, the other seal goes up for the swing that spends them).
@@ -257,7 +257,7 @@ Retribution was also affected by `flat_bonus_inside_pct`, settled 2026-10-16 (Ho
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** the client's ranks, the sim's value; the ≤30-trend Low (last measured −1.0 to −1.5%) is dropped. The knobs `pal_hs_flat31` and `pal_cons31` stay in patch 0004. The history below is kept for reference.
 
 - **Builds:** all three.
-- **Sim now:** client values: Holy Strike rank 8 flat 93 (+3.2 a level), Consecration rank 5 312. `sim/paladin/holy_strike.go:48-51` and `sim/paladin/consecration.go:27-30`.
+- **Sim now:** client values: Holy Strike rank 8 flat 93 (+3.2 a level), Consecration rank 5 312. `sim/paladin/holy_strike.go` and `sim/paladin/consecration.go`.
 - **Source:** client 1.60.1.70338 and wowhead Forever.
 - **Why uncertain** (rank tuning audit):
   - Holy Strike's flat part grows 0.1 to 0.3 a level up to 30, then 1.0 to 3.2 a level, a jump right past the beta cap.
@@ -286,7 +286,7 @@ Dual-wield Fury is also affected by `wf_totem_offhand` (est. −2 to −3% at it
 
 - **`warr_dt_rage_k` resolved 2026-10-25 (one value, user ruling 2026-10-25):** 2.5, the melee fit, for the raid's spell hits too (since 2026-11-25 those give twice the melee rule's Rage, wowsims/forever's EV-0052, above; the factor stays 2.5); the 3.0 High (spells at about 1.2 times it, last measured 0 to +0.2%) is dropped. The knob `warr_dt_rage_k` stays in patch 0004. The status below is kept for reference.
 
-- **Sim now (standards 21, since 2026-10-23):** a hit or periodic tick taken gives 2.5 × (1 − A) × D / c(attacker level) Rage (`core.ForeverDamageTakenRage`). c is the Rage conversion at the attacker's level (230.6 at 60, 243.6 at 63) and A the armor assumed by the attacker's level: 20% to 42, 30% at 44, 36% at 46, 38% at 50, 40% at 63, interpolated. Our level, health and armor don't count. Berserker Rage doubles it. A 1500 raid hit from the level 63 boss gives 9.2 Rage (it was 3.4).
+- **Sim now (standards 21, since 2026-10-23):** a melee white hit taken gives 2.5 × (1 − A) × D / c(attacker level) Rage, a spell hit or tick twice that, as does any other physical hit on the damage that lands, and a mana user's spells 0.57 of it (`core.ForeverDamageTakenRage`). c is the Rage conversion at the attacker's level (230.6 at 60, 243.6 at 63) and A the armor assumed by the attacker's level: 21.8% up to 38, 23.9% at 42, 31% at 44, 36% at 46, 37.7% at 47, 38% from 50 to 63, interpolated. Our level, health and armor don't count. Berserker Rage doubles it. A 1500 melee hit from the level 63 boss gives 9.5 Rage (it was 3.4), a raid hit (a Fire spell) 19.1.
 - **What changed on 2026-10-23 (user-approved alignment with wowsims/forever):** `warr_dt_rage_k` was K = 20 × (1 − a(our level)) × D / a normal mob's health at our level, with K fitted on pre-fix level 8 to 9 logs (magey/forever-warrior issue 3), and a High of K = 48. Both are superseded: wowsims/forever ee2d69b16a, 73b317c7cf and de550b7df9 fit the rule above on post-8 October logs (warriors at 18 and 20 and bears at 30, attackers 16 to 60, 187 melee hits at 16 to 42, geared and naked: health and armor don't move the rate). The key stays, now for the factor 2.5 (`core.ForeverDamageTakenRageFactor`): it is measured on melee hits, and their logs show spells landing at about 1 to 2 times it (Fireball about 1.2), which matters because the raid damage hits (standards 24) are Fire spells. `warr_dt_rage_mods` kept its None default until 2026-12-09, when it was settled to the damage after our modifiers (see "Settled, not a scenario"). Until then D was the attacker's hit before any of our modifiers, times the crit or crushing blow multiplier, which is also what wowsims/forever counts (their pre-mitigation damage leaves out the defender's damage taken modifiers). Only the formula it feeds changed, and Berserker Rage now doubles the Rage instead of adding a flat 2 a melee hit.
 
 ## Hunter
@@ -346,7 +346,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Changed 2026-10-25 (user ruling 2026-10-25):** Hunter's Mark is settled at 143 (the 2026-10-21 server hotfix), so no setting changes it any more, and the row is about Trueshot Aura's top rank alone. Settings: Low, "cast rank 4", Trueshot Aura +75 (the old Mid, now setting only `hunter_tsa60` = 75), and Expected (default), "fixed onto the curve", +100. The 50 / 71 Low ("top ranks as written") is dropped. The knob `hunter_hm60` stays in patch 0004, set by no setting. The history below is kept for reference.
 
 - **Builds:** Lone Wolf, Marksmanship, Beast Mastery, each casting its own Hunter's Mark (standards 23). Both are ranged attack power only, so Survival is unaffected.
-- **Sim now:** the top ranks cast directly, Trueshot Aura rank 5 +100 RAP (fixed onto the curve, user ruling 2026-10-15, PR #22) and Hunter's Mark rank 4 +143 RAP (`ForeverTrueshotAuraRank5RAP`, `ForeverHuntersMarkRank4` in sim/core; standards 8a). Hunter's Mark was +140 by the 2026-10-15 ruling; on 2026-10-23 the user took the +143 of the server hotfix foreverchanges.pro saw on 2026-10-21 (client 70532 still reads 71), so only Trueshot Aura's rank is still assumed.
+- **Sim now:** the top ranks cast directly, Trueshot Aura rank 5 +90 RAP and Hunter's Mark rank 4 +90 RAP (Blizzard 2026-12-04 class tuning; client 71619; `ForeverTrueshotAuraRank5RAP`, `ForeverHuntersMarkRank4` in sim/core; standards 8a). The 100 / 143 readings below are history.
 - **Source:**
   - Client 70338: Trueshot Aura ranks 30 / 40 / 50 / 75 / 50, Hunter's Mark 26 / 59 / 98 / 71. Both top ranks sit below the rank before them.
   - Standards 8a: use the strongest learned rank. The hunter branch implements it (PR #5), worth +10.7 to +14.3 DPS.
@@ -354,7 +354,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Settings:**
   - **Low, 50 / 71, top ranks as written.** If only the weaker top ranks count.
   - **Mid, 75 / 98, best older rank.** A player casts the stronger lower rank (the presets' setting before PR #22).
-  - **Expected, 100 / 143 (Sim now).** Blizzard fixes the top ranks onto the curve of the ranks before them: Trueshot Aura +25 a rank (user ruling 2026-10-15). Hunter's Mark was taken at about +40 a rank (140, Forever's ranks 1 to 3 running about 1.3× Classic's 20 / 45 / 75 / 110); the 2026-10-21 server hotfix put it at 143 (user, 2026-10-23).
+  - **Expected until 2026-12-04, 100 / 143.** Blizzard fixes the top ranks onto the curve of the ranks before them: Trueshot Aura +25 a rank (user ruling 2026-10-15). Hunter's Mark was taken at about +40 a rank (140, Forever's ranks 1 to 3 running about 1.3× Classic's 20 / 45 / 75 / 110); the 2026-10-21 server hotfix put it at 143 (user, 2026-10-23).
   - **High:** = Expected.
 - **Sensitivity (assumption sims, 180 s, 2026-10-25, with the hunter's own Hunter's Mark):** Low −2.2% BM, −3.1% LW, −2.6% MM; Mid −1.3% BM, −1.8% LW, −1.5% MM. Trueshot Aura is a raid buff in 38 of the 46 report requests (and in every hunter request since client 70425 made it a raid aura, 2026-10-16: the sensitivity above predates that and now covers Survival too), but it gives ranged attack power only, so only the hunters move.
 - **Knob:** `Assume("hunter_tsa60", …)` and `Assume("hunter_hm60", …)` override the level 60 values `bestLearnedRank` returns (patch 0004); the settings set 75 / 98 and 50 / 71. Since 2026-10-25 every hunter preset casts its own Hunter's Mark with the raid's off (standards 23, Mark duty assumed), so `hunter_hm60` sets the hunter's own mark (`ForeverHuntersMarkAura`) as well as the raid debuff.
@@ -364,7 +364,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** Classic's 0.0189% a point at 60. Forever's game files, PlayerExpectedStat as wowsims/forever generates its `CritPerAgiMaxLevel` from it (their sim/core/base_stats_auto_gen.go: Hunter 0.0189, the other classes Classic too), give Classic's value at 60. The table has a row per level (client 1.60.1.70532 on wago.tools), and its level 1 hunter is 0.2174, exactly the beta's level 1 sheet; it is ×1.22 Classic's at 1, ×1.18 at 10, ×1.05 at 20, ×1.015 at 30 and within half a percent of Classic from 40. So the ×1.22 was the low-level end of Forever's table, not a ratio that carries to 60. The sim now follows the table level by level under Forever (`ForeverCritPerAgiScale(level)`, sim/hunter/hunter.go; 1 at 60, so no stat dependency there). The table also explains the beta's level 1 warrior (0.25) and warlock (0.15); both are Classic's at 60, so the sim leaves their Classic tables. The hunter goldens lost 1.5 to 3.3% (Beast Mastery −1.8 to −2.7% with or without the hawks, Marksmanship −2.2 to −3.3%, Lone Wolf −2.2 to −3.3%, Survival −1.5 to −2.6%); the assumption sims had Classic at −2.5 to −2.8%. The knob `hunter_crit_per_agi` stays in patch 0004, now the whole scale over Classic at the hunter's level (1 for Classic). The history below is kept for reference.
 
 - **Builds:** all four. Lone Wolf, Marksmanship and Beast Mastery stack Agility; the pets inherit the hunter's melee crit.
-- **Sim now:** Classic's table ×1.22 at every level (`ForeverCritPerAgiScale`, a stat dependency in `sim/hunter/hunter.go` on top of Classic's 0.0189% a point at 60; user ruling 2026-10-15, PR #22), about 43 Agility a 1%.
+- **Sim now:** Classic's 0.0189% a point at 60. The beta's higher level 1 value fades out by level 40 (`ForeverCritPerAgiScale`, `sim/hunter/hunter.go`; user ruling 2026-10-25). The settings below are history.
 - **Source:** Classic base stats.
 - **Why uncertain:** at level 1 the beta's hunter gets 0.2174 crit a point where the sim has 0.1783 (dodge 0.4348 against 0.3567), 22% more (notes.md, All classes, 2026-10-10). The paladin, rogue, priest, mage and druid match the sim at level 1, so Forever changed the hunter's table; how that carries to 60 is unknown.
 - **Settings:**
@@ -395,7 +395,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Changed 2026-10-25 (user ruling 2026-10-25):** two settings. Low, 0.143: The Burning Crusade's 1/7, which wowsims/forever uses (their tools/database/overrides/spell_overrides.go, "TBC's 1/7 until measured", noting that "the spell scales with spell power in game", which argues against the client's 0). It keeps the `no_ice_lance` request edit, so each build takes the better of its Ice Lance rotation and the one that never casts Ice Lance (`tools/dps_report/asm_apls/`), since at 0.143 Ice Lance may not pay. Expected (default), 0.429. The 0 (client) and 0.2145 (half of SoD) settings are dropped. The history below is kept for reference.
 
 - **Builds:** Frostfire and Frost. Fire and Arcane don't take Ice Lance.
-- **Sim now:** 0.429 on all six ranks (`IceLanceSpellCoeff`, `sim/mage/ice_lance.go`), with ×4 against Frozen targets, and the Frost and Frostfire Level 60 rotations cast Ice Lance on every Fingers of Frost charge (user ruling 2026-10-15, PR #21). Since 2026-10-23 Ice Lance is not binary (row 1240047 has no slow; 6bfbc6d1bd), and Fingers of Frost is spent a spell batch after the cast as wowsims/forever's logs show (91387ae545), so a Frostbolt and an Ice Lance can both read one charge (a rotation question for the Frost worker).
+- **Sim now:** 0.11 on all six ranks (user ruling 2026-11-22, logs; 0.429 under other rulesets) (`IceLanceSpellCoeff`, `sim/mage/ice_lance.go`), with ×4 against Frozen targets, and the Frost and Frostfire Level 60 rotations cast Ice Lance on every Fingers of Frost charge (the rotation is the user's ruling of 2026-10-15, PR #21). Since 2026-10-23 Ice Lance is not binary (row 1240047 has no slow; 6bfbc6d1bd), and Fingers of Frost is spent a spell batch after the cast as wowsims/forever's logs show (91387ae545), so a Frostbolt and an Ice Lance can both read one charge (a rotation question for the Frost worker).
 - **Source:** client 70338 has 0. Season of Discovery's client had 0 on the same spell too (1.15.9 spell 400640 on wago.tools), and its server gave it 42.9%. Every other new Forever damage spell carries a client coefficient (Frostfire Bolt 0.814, Arcane Blast 0.714).
 - **Why uncertain:**
   - Forever's server could add a different value, or none.
@@ -431,7 +431,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** at range, no Cone of Cold, the preset's value; the 10-yard High (last measured +0.1%) is dropped. It had no knob in patch 0004 (a request edit), and `asm_apls/mage__frost.cone_of_cold.apl.json` stays for reference. The history below is kept for reference.
 
 - **Builds:** Frost.
-- **Sim now:** the preset stands at 25 yards like every caster and never casts Cone of Cold (user decision 2026-10-23: keep the Frost preset at range).
+- **Sim now:** the preset stands at 30 yards like every caster (standards 33) and never casts Cone of Cold (user decision 2026-10-23: keep the Frost preset at range).
 - **Source:** Cone of Cold and Winter's Chill are simulated since 2026-10-23 (`sim/mage/cone_of_cold.go`, the 2026-10-20 hotfix push 112694: 5% damage taken and 7% of spell power on the cone per Winter's Chill stack, up to 5). Cone of Cold only reaches 10 yards, so the mage has to stand that close. wowsims/forever's Frost preset does (41214cc8d0: 10 yards, Cone of Cold on cooldown, Cold Snap when it has 5 sec or more left, talents `05022050011003--053500030100331251`).
 - **Why uncertain:** whether a raid Frost mage can stand within 10 yards of the boss: melee cleaves, frontal and point-blank boss abilities, and the cone has to face the boss.
 - **Settings:**
@@ -469,7 +469,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** ×1.12, the sim's value; ×1.00 and ×1.38 (last measured −0.2 to −1.9% and +0.5 to +4.2%) are dropped. The knob `sham_lb_31plus` stays in patch 0004. The history below is kept for reference.
 
 - **Builds:** Elemental (Lightning Bolt about 65% of its damage with overloads), Elemental Mana Tide, and all four Enhancement builds (their Maelstrom Weapon Lightning Bolts are rank 10).
-- **Sim now:** rank 10's base damage ×1.12 (`LightningBoltRank10DamageScale` in `LightningBoltBaseDamageAt`, `sim/shaman/lightning_bolt.go`; user ruling 2026-10-15, PR #21). The client's rank 10 is 189.92 to 211.68 plus 1.2 a level to 60.
+- **Sim now:** the client's value, no scale (`LightningBoltRank10DamageScale` is 1, `sim/shaman/lightning_bolt.go`, since 2026-11-03). The settings below are history.
 - **Source:** client 70338 (the ForeverChanges downrank calculator reads the same).
 - **Why uncertain** (rank tuning audit, "stale-shaped"):
   - Lightning Bolt is 0.61× Era at levels 26, 32 and 38, then 0.54 / 0.48 / 0.44 at 44 / 50 / 56.
@@ -489,7 +489,7 @@ Survival is also affected by `wf_totem_offhand` (est. about −1.5% at its Low).
 - **Resolved 2026-10-25 (one value, user ruling 2026-10-25):** ×1.08, the sim's value; ×1.00 and ×1.16 (last measured 0 to −0.5% and 0 to +0.5%) are dropped. The knob `sham_es7_tuning` stays in patch 0004. The history below is kept for reference.
 
 - **Builds:** all four Enhancement builds (Earth Shock about 10% of the damage), and both Elemental builds, whose rotation casts no Earth Shock (0 change).
-- **Sim now:** rank 7's base damage ×1.08 (`EarthShockRank7DamageScale` in `EarthShockBaseDamageAt`, `sim/shaman/earth_shock.go`; user ruling 2026-10-15, PR #21). The client's rank 7 is 293.07 to 308.93.
+- **Sim now:** the client's value, no scale (`EarthShockRank7DamageScale` is 1, `sim/shaman/earth_shock.go`, since 2026-11-03). The settings below are history.
 - **Source:** client 70338.
 - **Why uncertain:** 0.66× Era at level 24, then 0.57 / 0.55 / 0.57 from 36 to 60 (rank tuning audit, "stale-shaped, mild").
 - **Settings:**
@@ -552,7 +552,7 @@ No assumptions of its own. The rogue's scenarios are the shared ones:
 **Removed 2026-11-08 (confirmed, user ruling).** The Nov 5-8 live logs had 0 partial resists in 1,389 hits on dungeon bosses (154 at +3 levels or more), 1,168 on dungeon trash above our level and 2,691 on world mobs above our level. Every partial came from mobs with a school resistance, in 10% steps. The sim has no level partials under Forever (`sim/core/spell_resistances.go`). The history below stays.
 
 - **Builds:** every caster and hybrid (mage, warlock, priest, Elemental, Enhancement, Balance, Retribution); not the rogues, warriors or hunters.
-- **Sim now:** Classic's 2% average partial resist per level above the caster on every non-binary spell, 6% against the level 63 boss (`AverageMagicPartialResistPerLevelMultiplier`, `sim/core/spell_resistances.go`, `spell.go`). notes.md said the sim drops it under Forever, but the code keeps it.
+- **Sim now:** no level-based partial resist under Forever (user ruling 2026-10-16; `partialResistPerLevel`, `sim/core/spell_resistances.go`). Classic keeps its 2% a level.
 - **Evidence:** 0 partial resists in about 520 landed non-binary hits on normal beta mobs 3 to 5 levels up (shaman_audit.md 5.2 and beta_results.txt; the earlier "313" counted only part of the log). Classic predicts 18 to 30% of such hits partly resisted, WotLK's model about 75%. Mobs with a school resistance do partly resist, in 10% steps: Elder Cloud Serpents (Nature 58) took 20% or 30% off all 15 Nature hits. No boss or elite data, and no Blizzard note or bug report on level resists (research 2026-10-16, orchestration/assumptions_audit.md section 7).
 - **Settings:** Low (the sim now) is Classic's 6% at +3, relabelled "bosses keep it", the only reading the beta leaves room for. Expected is none (the beta). A 10%-step setting isn't needed: step size changes the variance, not the mean, and WotLK's 5 resistance a level would give 4.5% at +3, close to Low. The default stays on the sim's value: the user asked for more verification (Q1, 2026-10-16), with the settling test in notes.md.
 - **Sensitivity (10k iterations, seed 1, 180 s, None against 6%):** Fire +7.1%, Arcane +6.3%, Elemental +6.4%, Balance +5.4%, Destruction +5.2%, Affliction +5.3%, Ret +4.2%, Shadow +3.8%, Enhancement +3.0%, Frost 0 (Frostbolt is binary).

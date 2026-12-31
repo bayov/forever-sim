@@ -91,8 +91,8 @@ var ItemSetWarlordsVestments = core.NewItemSet(core.ItemSet{
 			c := agent.GetCharacter()
 			c.AddStat(stats.Stamina, 20)
 		},
-		// Reduces the cooldown of your Gouge ability by 1 sec.
-		4: func(agent core.Agent) {
+		// Reduces the cooldown of your Gouge ability by 1 sec, at 3 pieces (ItemSetSpell, client 1.60.1.71619).
+		3: func(agent core.Agent) {
 			// Nothing to do
 		},
 		// +40 Attack Power.
@@ -115,8 +115,8 @@ var ItemSetFieldMarshalsVestments = core.NewItemSet(core.ItemSet{
 			c := agent.GetCharacter()
 			c.AddStat(stats.Stamina, 20)
 		},
-		// Reduces the cooldown of your Gouge ability by 1 sec.
-		4: func(agent core.Agent) {
+		// Reduces the cooldown of your Gouge ability by 1 sec, at 3 pieces (ItemSetSpell, client 1.60.1.71619).
+		3: func(agent core.Agent) {
 			// Nothing to do
 		},
 		// +40 Attack Power.

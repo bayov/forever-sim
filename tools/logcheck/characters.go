@@ -92,32 +92,15 @@ func meGUIDs(all []*event, from, to time.Time) map[string]bool {
 	return guids
 }
 
-// flavorDirs are the game folders the archive has logs of, like _classic_beta_. The release
-// client will have a folder of its own (maybe _forever_), and we take every one we find.
-func flavorDirs(archive string) []string {
-	dirs, _ := filepath.Glob(filepath.Join(archive, "_*_"))
-	return dirs
-}
-
-// allArchivedLogs are the logs of every game folder in the archive.
-func allArchivedLogs(archive string) []string {
-	var logs []string
-	for _, dir := range flavorDirs(archive) {
-		logs = append(logs, archivedLogs(dir)...)
-	}
-	return logs
-}
-
-// meCache is <archive>/audit/me.json: the meSpans of each log, so we read each log once
-// rather than every time we place an export. A log that changed since (it grew, or the audit
-// compressed it) is read again.
+// meCache is <archive>/audit/me.json: the meSpans of each log, by its name, so we read each log
+// once rather than every time we place an export. A log whose raw size changed since (it grew)
+// is read again. The raw size stays the same when the archive takes over a staged copy.
 type meCache map[string]struct {
-	Size  int64     `json:"size"`
-	Mod   time.Time `json:"mod"`
-	Spans []meSpan  `json:"spans"`
+	Size  int64    `json:"size"`
+	Spans []meSpan `json:"spans"`
 }
 
-// archivedMeSpans is the meSpans of every log in the archive.
+// archivedMeSpans is the meSpans of every log we have.
 func archivedMeSpans(archive string) ([]meSpan, error) {
 	path := filepath.Join(archive, "audit", "me.json")
 	cache := meCache{}
@@ -126,19 +109,19 @@ func archivedMeSpans(archive string) ([]meSpan, error) {
 	}
 	changed := false
 	var spans []meSpan
-	for _, log := range allArchivedLogs(archive) {
-		info, err := os.Stat(log)
+	for _, log := range allArchivedLogs() {
+		size, err := rawSize(log)
 		if err != nil {
 			return nil, err
 		}
-		key := filepath.Base(log)
+		key := logName(log)
 		entry, ok := cache[key]
-		if !ok || entry.Size != info.Size() || !entry.Mod.Equal(info.ModTime()) {
+		if !ok || entry.Size != size {
 			all, err := loadLog(log)
 			if err != nil {
 				return nil, err
 			}
-			entry.Size, entry.Mod, entry.Spans = info.Size(), info.ModTime(), meSpans(all)
+			entry.Size, entry.Spans = size, meSpans(all)
 			cache[key] = entry
 			changed = true
 		}
@@ -264,12 +247,4 @@ func findChar(exports []*export, char string) (string, error) {
 			len(guids), char, strings.Join(slices.Sorted(maps.Keys(guids)), ", "), newest.guid)
 	}
 	return newest.guid, nil
-}
-
-// flavorLogs are the archived logs of one game folder, or of every one when flavor is "".
-func flavorLogs(archive, flavor string) []string {
-	if flavor == "" {
-		return allArchivedLogs(archive)
-	}
-	return archivedLogs(filepath.Join(archive, flavor))
 }

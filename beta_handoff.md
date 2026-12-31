@@ -57,6 +57,9 @@ when a beta result changes something in the audit, or when you need to touch a f
 
 ### Rules for sharing the working copy
 
+These are from when we used jj with one shared folder. Since 2026-12-31 the repo is on git, and each
+session works in a worktree of its own (`CLAUDE.md`, "Where to work"), so follow the `cm` skill instead.
+
 - Commit only your own paths: `jj commit -m "<msg>" <path> <path>...`. Never run a bare
   `jj commit`, and never use the `/cm` skill's last step that commits everything left,
   because it would sweep up the audit session's unfinished edits.
@@ -86,15 +89,15 @@ when a beta result changes something in the audit, or when you need to touch a f
 Commit and push without asking once a piece of work is done (the user's standing rule):
 
 ```
-jj commit -m "<one line in the imperative>
+git commit -m "<one line in the imperative>
 
-Claude-Session: <your session link from your own system reminder>" <your paths>
-jj bookmark set master -r @-
-jj git push --remote origin --bookmark master
-jj bookmark list --all master
+Claude-Session: <your session link from your own system reminder>" -- <your paths>
+git fetch origin master && git rebase origin/master
+git push origin HEAD:master
+git rev-parse HEAD origin/master
 ```
 
-The push is done when `master` and `master@origin` show the same commit. Tell the user the
+The push is done when both print the same commit. Tell the user the
 commit ID and message.
 
 ## How beta testing has worked so far
@@ -120,7 +123,7 @@ commit ID and message.
   Boars of one level all have the same armor, so a ratio of two attacks on them doesn't
   depend on armor.
 - The raw data from every earlier test is in `beta_log.txt`, which is deleted in the working
-  copy. Read it with `jj file show -r master beta_log.txt`. It lists the weapons the user
+  copy. Read it with `git show origin/master:beta_log.txt`. It lists the weapons the user
   has (Barbaric Battle Axe of Healing 3.6, Twin-bladed Axe of the Owl 2.7, Bloody Brass
   Knuckles 1.6) and the past runs.
 

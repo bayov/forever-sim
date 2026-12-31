@@ -25,7 +25,7 @@ import (
 //
 // The mix follows standards 5a, the Elemental row of orchestration/gear_targets.md (after Season of
 // Discovery level 60 elemental BiS): 16.1% Stamina, 19.4% Intellect, 10% Spirit, 37.8% spell power, 4.8%
-// hit and 11.9% crit. The hit goes to the cap (item 4: 16% spell hit against a level 63 boss with Tidal
+// hit and 11.9% crit. The hit goes to the cap (item 4: 16% spell hit, the cap until 2026-12-07 and 17% since, against a level 63 boss with Tidal
 // Focus 5 and the 2 piece bonus's 1%, so 100 rating). Measured against the hit-adjusted target
 // (gear_targets.md 1a6968081): Stamina and Spirit hold their shares and Intellect, spell power and crit
 // share what the capped hit leaves in the table's proportions. A stat's share is its weight times its

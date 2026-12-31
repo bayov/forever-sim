@@ -2,6 +2,9 @@ export const MAX_CHARACTER_LEVEL = 60;
 export const MAX_TALENT_POINTS = MAX_CHARACTER_LEVEL - 9;
 export const CURRENT_LEVEL_CAP = MAX_CHARACTER_LEVEL;
 export const BOSS_LEVEL = MAX_CHARACTER_LEVEL + 3;
+// Forever's level 63 bosses dodge 4.6% of a full-skill attacker, 1.9 points under Classic's 6.5%.
+// The same number as ForeverBossDodgeReduction in sim/core/target.go: change both.
+export const FOREVER_BOSS_DODGE_REDUCTION = 1.9;
 
 export const EXPERTISE_PER_QUARTER_PERCENT_REDUCTION = 0.25;
 export const MELEE_CRIT_RATING_PER_CRIT_CHANCE = 1;

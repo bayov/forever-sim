@@ -55,13 +55,16 @@ CREATE_ITEM = 24
 TRIGGER_USE = 0
 PROC, DAMAGE, EQUIP_SPELL, RESISTANCE, STAT = 1, 2, 3, 4, 5
 
-# The item stat numbering of effect 5. 84 to 89 are Forever's own school
-# damage stats. 41 and 42 are the healing and the damage of a healing enchant.
+# The item stat numbering of effect 5. 50 to 56 are bonus armor and the
+# resistances (Cloak Fire Resistance, "+$k1 Fire Resistance", is 51). 84 to 89
+# are Forever's own school damage stats. 41 and 42 are the healing and the damage of a healing enchant.
 ITEM_MOD = {
     0: ['Mana'], 1: ['Health'], 3: ['Agility'], 4: ['Strength'], 5: ['Intellect'],
     6: ['Spirit'], 7: ['Stamina'], 12: ['Defense'],
     38: ['AttackPower', 'RangedAttackPower'], 39: ['RangedAttackPower'],
     43: ['MP5'], 45: ['SpellPower'], 47: ['SpellPenetration'], 48: ['BlockValue'],
+    50: ['BonusArmor'], 51: ['FireResistance'], 52: ['FrostResistance'],
+    54: ['ShadowResistance'], 55: ['NatureResistance'], 56: ['ArcaneResistance'],
     84: ['HolyPower'], 85: ['FirePower'], 86: ['NaturePower'], 87: ['FrostPower'],
     88: ['ShadowPower'], 89: ['ArcanePower'],
 }
@@ -140,7 +143,10 @@ def stats_of(e, effects):
                         if misc & bit and school != 'Holy':
                             add([school + 'Resistance'], v)
                 elif aura == MOD_AP:
-                    add(['AttackPower', 'RangedAttackPower'], v)
+                    # Melee only. A "+30 Attack Power" spell has a MOD_RAP aura of
+                    # its own for the ranged half (9336), and Death's Embrace
+                    # (24153) has none.
+                    add(['AttackPower'], v)
                 elif aura == MOD_RAP:
                     add(['RangedAttackPower'], v)
                 elif aura == MOD_POWER_REGEN and misc == 0:

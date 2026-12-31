@@ -84,11 +84,12 @@ var ItemSetFeralheartRaiment = core.NewItemSet(core.ItemSet{
 			})
 		},
 		// (6) Set : Increases damage and healing done by magical spells and effects by up to 15.
-		// (6) Set : +26 Attack Power.
+		// (6) Set : +26 Attack Power (9334: melee and ranged).
 		6: func(agent core.Agent) {
 			c := agent.GetCharacter()
 			c.AddStat(stats.SpellPower, 15)
 			c.AddStat(stats.AttackPower, 26)
+			c.AddStat(stats.RangedAttackPower, 26)
 		},
 		// (8) Set : +200 Armor.
 		8: func(agent core.Agent) {

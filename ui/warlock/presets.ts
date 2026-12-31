@@ -94,8 +94,8 @@ export const GearLevel60Phase1SyntheticDemonology = PresetUtils.makePresetGear('
 	group: 'Synthetic',
 });
 // The shared set's hit+1 step (round 70753 phase 5, hit trade, orchestration/round_70753/hit_trade/warlock.md):
-// 1% more hit rating in place of other stats, for Destruction fire with Suppression 4/5 (Aftermath 5/5), back at the
-// 16% spell hit cap. Demonology keeps Suppression 5/5 (standards 26) and its own set.
+// 1% more hit rating in place of other stats, for Destruction fire with Suppression 4/5 (Aftermath 5/5), back at
+// 16% spell hit (the cap then; 17% since 2026-12-07). Demonology keeps Suppression 5/5 (standards 26) and its own set.
 export const GearLevel60Phase1SyntheticHitPlus1 = PresetUtils.makePresetGear('Destruction Fire (hit+1)', Level60Phase1SyntheticHitPlus1GearJSON, {
 	tooltip: 'The Level 60 synthetic set with 1% more hit, for Destruction fire with Suppression 4/5.',
 	group: 'Synthetic',
@@ -577,7 +577,8 @@ export const EncounterLevel60RecklessnessDuty = level60Encounter(
 // so Shadow Bolt is rank IX, Immolate VII and Corruption VI. The demons take no player buffs and scale
 // from the warlock's stats (notes.md), and their melee and spell crit are the warlock's spell crit with
 // none of their own (Blizzard's intent, forever-bugs #331). The demon shares are read at levels 20 and
-// 30, not 60. Every build sits at the 16% spell hit cap.
+// 30, not 60. Every build was built to 16% spell hit,
+// the cap until 2026-12-07; it is 17% since.
 //
 // Races at 180 sec, both seed sets (standards 16: a switch needs a lead over 0.5 on both): the Human is
 // first on every build. Human Ruthless is 2% crit with every spell, and the demons take it from the

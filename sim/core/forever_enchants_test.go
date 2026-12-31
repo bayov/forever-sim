@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/wowsims/classic/assets/database"
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
@@ -142,6 +143,89 @@ func TestCastingHasteEnchants(t *testing.T) {
 		}
 		if !casting[id] && got != 0 {
 			t.Errorf("enchant %d gives %.1f%% casting speed with no aura 65", id, got)
+		}
+	}
+}
+
+// Every enchant in the database gives what the client's tables say (forever_enchants.json, by
+// spell): the overrides' Classic enchants as much as the Forever list. Until 2026-12-31 the
+// overrides typed their stats by hand and 30 still had Classic's numbers, like Chest Major Mana
+// at +100 mana for the client's +10 Intellect.
+//
+// The file can't express percent chances and speeds, so those stay hand-typed
+// (HandKeptEnchantStats in tools/database). Each must match an aura the file lists under
+// `other` for the enchant's spell, and every other stat must equal the file's.
+func TestEnchantStatsMatchClient(t *testing.T) {
+	raw, err := os.ReadFile("../../assets/db_inputs/forever_enchants.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var file struct {
+		Enchants map[string]struct {
+			Enchant int32              `json:"enchant"`
+			Stats   map[string]float64 `json:"stats"`
+			Other   []string           `json:"other"`
+		} `json:"enchants"`
+	}
+	if err := json.Unmarshal(raw, &file); err != nil {
+		t.Fatal(err)
+	}
+	// The aura that gives each hand-typed stat: 49 dodge, 47 parry, 51 block, 54 melee and
+	// ranged hit, 55 spell hit, 52 melee crit, 57 spell crit, 342 melee and ranged haste, 319
+	// and 138 melee haste, 65 casting speed.
+	handAuras := map[stats.Stat][]int{
+		stats.Dodge: {49}, stats.Parry: {47}, stats.Block: {51},
+		stats.MeleeHit: {54}, stats.SpellHit: {55}, stats.MeleeCrit: {52}, stats.SpellCrit: {57},
+		stats.MeleeHaste: {342, 319, 138}, stats.SpellHaste: {65},
+	}
+	byName := map[string]stats.Stat{}
+	for s := stats.Stat(0); s < stats.Len; s++ {
+		byName[s.StatName()] = s
+	}
+	auraRe := regexp.MustCompile(`aura (\d+)$`)
+	byEffect := map[int32]stats.Stats{}
+	enchants := database.Load().Enchants
+	if len(enchants) < 150 {
+		t.Fatalf("only %d enchants in the database", len(enchants))
+	}
+	for _, enchant := range enchants {
+		got := stats.FromFloatArray(enchant.Stats)
+		if other, ok := byEffect[enchant.EffectId]; ok && other != got {
+			t.Errorf("effect %d (%s) gives %v, another enchant of the same effect %v: the sim keeps only one", enchant.EffectId, enchant.Name, got.FlatString(), other.FlatString())
+		}
+		byEffect[enchant.EffectId] = got
+
+		entry, ok := file.Enchants[strconv.Itoa(int(enchant.SpellId))]
+		if !ok {
+			t.Errorf("%s (spell %d) is not in forever_enchants.json", enchant.Name, enchant.SpellId)
+			continue
+		}
+		auras := map[int]bool{}
+		for _, o := range entry.Other {
+			if m := auraRe.FindStringSubmatch(o); m != nil {
+				aura, _ := strconv.Atoi(m[1])
+				auras[aura] = true
+			}
+		}
+		var want stats.Stats
+		for name, v := range entry.Stats {
+			want[byName[name]] = v
+		}
+		for stat, list := range handAuras {
+			if got[stat] == 0 {
+				continue
+			}
+			found := false
+			for _, aura := range list {
+				found = found || auras[aura]
+			}
+			if !found {
+				t.Errorf("%s (spell %d) gives %s %g by hand, but its client enchant %d has no aura %v", enchant.Name, enchant.SpellId, stat.StatName(), got[stat], entry.Enchant, list)
+			}
+			want[stat] = got[stat]
+		}
+		if got != want {
+			t.Errorf("%s (spell %d, effect %d) gives %v, client enchant %d %v", enchant.Name, enchant.SpellId, enchant.EffectId, got.FlatString(), entry.Enchant, want.FlatString())
 		}
 	}
 }

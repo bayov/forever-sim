@@ -9,7 +9,7 @@ variants take their base build's files) and every race it runs at other than the
 
   hit      the race's hit from the gear, talents, set bonus, buffs and consumes (dashstats' final sheet at that race),
            plus a priest's school talent the sheet doesn't hold (Shadow Focus 1% a rank, Holy Precision 6% a rank)
-  cap      casters (spell power above attack power): the 16% spell cap; melee and hunters: the 8% yellow cap
+  cap      casters (spell power above attack power): the 17% spell cap; melee and hunters: the 8% yellow cap
 
 Where the build's gear set has hit-trade steps (standards 4, orchestration/tools/hit_steps.py: real synthetic sets
 `<set>_hit-1`, `_hit-2`, ... with 10, 20, ... less gear hit rating, 1% each, re-spent at the budget prices, and `_hit+1`,
@@ -72,7 +72,7 @@ PRICE = {'Strength': 1, 'Agility': 1, 'Intellect': 1, 'SpellPower': 0.86, 'Attac
          'MP5': 2.4, 'CritRating': 1.0, 'ArcanePower': 0.7, 'FirePower': 0.7, 'FrostPower': 0.7, 'NaturePower': 0.7,
          'ShadowPower': 0.7, 'HolyPower': 0.7}
 HIT_RATING, CRIT_RATING = 10.0, 14.0
-SPELL_CAP, MELEE_CAP = 16.0, 8.0
+SPELL_CAP, MELEE_CAP = 17.0, 8.0
 TRINKET = 12  # proto.ItemType
 
 

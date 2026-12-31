@@ -226,7 +226,7 @@ hash a build's override files (its base build's too), so adding, changing or del
 
 `race_gear.py [ids] [--write] [--to-cap]` makes each race's gear files (standards 29): for every build and every race it
 runs at other than the preset's, the race's hit (dashstats' final sheet, plus a priest's school talent) against the
-target (the standards 4 cap, 16% spell for casters and 8% yellow for melee and hunters, or the preset race's own hit
+target (the standards 4 cap, 17% spell for casters and 8% yellow for melee and hunters, or the preset race's own hit
 where the preset carries more; `--to-cap`: the cap). Where the set has hit-trade steps the race wears the step that
 lands it on the target, in either direction: a lower step (a race over it) is kept after a paired 20k sim where it gains
 2 SE, a higher step (a race under it) by the rule. Without steps, the Dwarf alone re-spends its excess (at most 1%, at

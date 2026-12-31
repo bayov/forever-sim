@@ -9,9 +9,9 @@ The audit checks each new stretch of the user's Forever play (combat logs plus B
 character history) against the sim. We triage each flag and record the answer so the next
 run doesn't ask again.
 
-It reads the game folder and `~/forever-logs`, so it runs only on `local-sim`, the session on the
-user's PC (`docs/spec_sessions.md`). Run everything from the root of your own forever-sim jj
-workspace or clone, made from `master@origin`.
+It reads the game folder, `~/wow-combat-logs` and `~/forever-logs`, so it runs only on `local-sim`, the session on the
+user's PC (`docs/spec_sessions.md`). Run everything from the root of your own forever-sim git
+worktree or clone, made from `origin/master`.
 
 ## Modes
 
@@ -28,8 +28,9 @@ workspace or clone, made from `master@origin`.
 go run --tags=with_db ./tools/logcheck -audit
 ```
 
-It first copies the game's logs and history into `~/forever-logs` (`tools/combat_log/archive.sh`;
-nothing else runs the archive). Then it splits logs into windows where the character holds
+It first runs `tools/combat_log/archive.sh`, which copies the history into `~/forever-logs` and
+stages the game's logs that `~/wow-combat-logs` (the only log archive, which the wow repo's
+`/sync` fills) doesn't hold in full yet. Then it splits logs into windows where the character holds
 still, runs logcheck on each new window, and prints a digest:
 
 - **Each new window**, with its flags: `NEW` (no earlier window flagged that ability and
@@ -44,7 +45,8 @@ Reports are in `~/forever-logs/audit/reports/`, the ledger in
 `tools/logcheck/README.md` before the first triage of a session.
 
 Options: `-redo` reruns every window on the current sim (after a fix, to see what it cleared),
-`-log <path>` audits one log, `-flavor <folder>` one archive folder (like `_classic_beta_`),
+`-log <path>` audits one log (plain or `.txt.xz`), `-flavor <client>` one client (`forever` or
+`classic_beta`),
 `-iters` sets replays per mob level (default 200).
 
 ## 2. Go through the findings and the new flags
@@ -99,8 +101,9 @@ from the sim passes silently. So after the triage, send agents to read the new p
 themselves and look for what logcheck can't see.
 
 Run it when the audit had new windows (run or skipped). Start the agents all in one message,
-as `sonnet`. Each brief gives the log paths (`~/forever-logs/<flavor>/`, a `.txt.gz` needs
-`zcat` into a scratch file), the time ranges, our character's GUID from the digest, and the
+as `sonnet`. Each brief gives the log paths (`~/wow-combat-logs/forever/*.txt.xz`, or the staged
+copy in `~/.cache/forever-sim/live-logs/forever/`; an `.xz` needs `xz -dc` into a scratch
+file), the time ranges, our character's GUID from the digest, and the
 report paths. It points the agent at `tools/combat_log/` (`cl.py` parses lines) and tells it to
 grep and count with scripts, never to read a log whole. It tells the agent to read
 `tools/logcheck/findings.md`, `known.json` and `notes.md` "Need to Verify" first, so it reports
@@ -181,8 +184,9 @@ what we did or propose; any sim change that needs their go.
 Publish a written report for others as an artifact only when asked.
 
 Remind the user to run `/log-audit` at least once a week: BayovCore keeps only 7 days of
-history in game and the archive (`history.py`, run by the audit) is the only full copy, so
-older records are lost without a run.
+history in game and `~/forever-logs/history` (`history.py`, run by the audit) is the only
+full copy, so older records are lost without a run. The wow repo's `/sync` backs that folder up
+into `~/wow-combat-logs/history/` once a month.
 
 ## 5. An unattended run
 
@@ -191,13 +195,12 @@ watching, so an unattended run:
 
 - doesn't change the sim, logcheck, `known.json`, `notes.md` or `beta_handoff.md`
 - writes and commits only `tools/logcheck/findings.md`:
-  `jj commit -m "Log audit findings" tools/logcheck/findings.md`, then `jj git fetch`,
-  `jj rebase -b @- -d master@origin`, `jj bookmark set master -r @-` and
-  `jj git push --remote origin --bookmark master`, with the session's attribution trailer in
-  the message
+  `git commit -m "Log audit findings" -- tools/logcheck/findings.md`, then
+  `git fetch origin master`, `git rebase origin/master` and `git push origin HEAD:master`,
+  with the session's attribution trailer in the message
 - stays cheap: dig (logcheck on one window, the `tools/combat_log/` scripts) only when a flag
-  looks like a real sim error. A compressed log
-  (`.txt.gz`) needs `zcat` into a scratch file before a Python script reads it.
+  looks like a real sim error. An archived log
+  (`.txt.xz`) needs `xz -dc` into a scratch file before a Python script reads it.
 
 Run the audit (section 1). With no new windows, say so in one line and stop. Otherwise also run
 the agent search (section 2b), but with only one lens per run: lens number (hour of the day mod

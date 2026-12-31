@@ -65,7 +65,7 @@ import (
 // item level 71, the same for both sets: 41 spell power and 11 crit rating (46.3, 1.7-norm 38.1),
 // and an on-use +140 spell power for 20 sec every 2 min.
 //
-// Hit stays at the cap against a level 63 boss (16% spell miss) in both sets. The main set has 90
+// Hit was set to the cap of the time against a level 63 boss (16%; 17% since 2026-12-07) in both sets. The main set has 90
 // hit rating (9%), with 6% from Elemental Precision 3 (three ranks of 2% since the 2026-10-20
 // hotfix) and Manaflare's 2 piece 1%. On 2026-10-23 its head gave 10 hit rating (the one percent
 // the hotfix put over the cap) to 3 Intellect and 8 spell power: +2 to +7 DPS on Frostfire, Fire

@@ -18,7 +18,7 @@
 set -e
 
 # The commit the lists are simmed on, with a "+" when the working copy has changes on top.
-sim="$(jj log --no-graph -r @- -T 'commit_id.short()')$(jj log --no-graph -r @ -T 'if(empty, "", "+")')"
+sim="$(git rev-parse --short=12 HEAD)$(if [ -n "$(git status --porcelain)" ]; then echo +; fi)"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 

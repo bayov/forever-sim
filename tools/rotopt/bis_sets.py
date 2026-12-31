@@ -546,9 +546,6 @@ def search_and_confirm(c, args):
 
 
 def sim_commit():
-    jj = subprocess.run(["jj", "log", "--no-graph", "-r", "@-", "-T", "commit_id.short()"], capture_output=True, text=True)
-    if jj.returncode == 0:
-        return jj.stdout.strip()
     return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 

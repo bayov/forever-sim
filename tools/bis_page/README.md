@@ -35,13 +35,27 @@ Other tools here:
   `wow.zamimg.com`, and the Forever client tables from wago.tools if they aren't in `~/.cache/wow-data`
   yet (tools/sources/wago.py). Everything fetched is kept in `tmp/bis_page/shared`, so later runs (and
   `--offline`) work without it.
-- No game folder (unless `--gear-from-game`, and `--gear-from-snapshot` reads the wow repo's copy) and no files outside the two repos. So it can run in a cloud session, if that session
-  can clone the wow repo and reach Wowhead.
+- No files outside the two repos, except what it reads from the game folder: the auction scans (below) and,
+  with `--gear-from-game`, the gear. `--gear-from-snapshot` reads both from the wow repo's copy instead, so
+  it can run in a cloud session, if that session can clone the wow repo and reach Wowhead. Without either it
+  still builds, with the notes' own prices.
+
+## Auction house prices in the notes
+
+The list's notes carry prices ("On AH ~296g", "pattern on AH ~91g", "Sewing Machine on AH ~14g"). Each
+build reads the newest price of every item from the auction scans in `BayovAuctionData.lua` (every account
+under `_forever_/WTF/Account` of the game folder, read-only), or with `--gear-from-snapshot` from the
+snapshot's `ah_prices.json`, and writes it into the notes, caveats and details (`bispage/ahprice.py`, which
+BayovCore's `bis.py` uses too). The note's words say which item a price is for: the entry itself, its
+recipe ("Pattern: <name>", "Formula: <name>"), an Arcanum's Libram, the cheapest other roll, or the item
+named just before the price (by the client's item names in `assets/db_inputs/forever_client_items.csv`).
+Prices of anything else (vendors, quests, mats) and items with no scan keep the note's price. The snapshot
+has no random suffix rolls, so their prices stay too. The build log lists each price it changed.
 
 ## Inputs, by kind
 
 The spec's config is `specs/<spec>.json` (on top of `specs/_defaults.json`): title, status line, race and
-professions, the loss unit and label, the hit cap toggle, the stat weights run, the tabs and one object per
+professions, the loss unit and label, the cap toggles (`hit_toggle`), the stat weights run, the tabs and one object per
 tab.
 
 From the repo, read on every build:
@@ -112,5 +126,6 @@ Add `specs/<spec>.json` with its list, request, player export and tab objects, a
   healer needs a scoring mode for the swap sims (tank or healing flags and their score line), weights that
   count Stamina, Armor, avoidance or healing, and a matching `loss` unit and `min_gain`.
 - The Trinkets tab's Auto Swap order assumes damage trinkets with uses and condition ranks.
-- The hit view toggle only makes sense for melee hit (`hit_toggle: false` turns it off).
+- The cap toggles (Hit, and Exp when the stat weights run has an expertise cap) only make sense for melee
+  hit and expertise. `hit_toggle: false` turns both off.
 - The page holds one spec. A spec selector over several specs in one artifact is the next step.

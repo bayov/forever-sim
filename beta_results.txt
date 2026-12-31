@@ -2,8 +2,8 @@ Forever beta test results, from 2026-10-10
 =========================================
 
 Every result from the beta verification session (beta_handoff.md), with the raw data. The
-results before 2026-10-10 are in beta_log.txt on master (`jj file show -r master
-beta_log.txt`), and the way to read hits is the same as there:
+results before 2026-10-10 are in beta_log.txt on master (`git show
+master:beta_log.txt`), and the way to read hits is the same as there:
 - Each number is the whole hit: the shown amount plus the overkill.
 - Crits are listed apart, at their full value. Melee crits are 2x a normal hit and spell
   crits 1.5x.

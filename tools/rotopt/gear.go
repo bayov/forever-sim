@@ -154,7 +154,7 @@ var weaponTypesFor = map[proto.Class][]proto.WeaponType{
 	proto.Class_ClassShaman:  {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeFist, proto.WeaponType_WeaponTypeAxe, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypeShield, proto.WeaponType_WeaponTypeOffHand},
 	proto.Class_ClassPaladin: {proto.WeaponType_WeaponTypeSword, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeAxe, proto.WeaponType_WeaponTypePolearm, proto.WeaponType_WeaponTypeShield, proto.WeaponType_WeaponTypeOffHand},
 	proto.Class_ClassHunter:  {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeSword, proto.WeaponType_WeaponTypeFist, proto.WeaponType_WeaponTypeAxe, proto.WeaponType_WeaponTypePolearm, proto.WeaponType_WeaponTypeStaff},
-	proto.Class_ClassDruid:   {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeFist, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypeOffHand},
+	proto.Class_ClassDruid:   {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeFist, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypePolearm, proto.WeaponType_WeaponTypeOffHand},
 	proto.Class_ClassMage:    {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeSword, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypeOffHand},
 	proto.Class_ClassPriest:  {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeMace, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypeOffHand},
 	proto.Class_ClassWarlock: {proto.WeaponType_WeaponTypeDagger, proto.WeaponType_WeaponTypeSword, proto.WeaponType_WeaponTypeStaff, proto.WeaponType_WeaponTypeOffHand},
@@ -398,8 +398,8 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 	}
 	for _, enchant := range db.Enchants {
 		// Classic shares an effect between enchants with the same stats on different
-		// slots (852 is Stamina +5 on bracers, boots and shields). Those print without
-		// the slot, so the boots don't read "Enchant Shield - Stamina".
+		// slots (852 is Stamina +5 on bracers and boots). Those print without the
+		// slot, so the boots don't read "Enchant Bracer - Stamina".
 		if old, ok := enchantNames[enchant.EffectId]; ok && old != enchant.Name {
 			_, stat, _ := strings.Cut(enchant.Name, " - ")
 			enchantNames[enchant.EffectId] = "Enchant - " + stat

@@ -19,7 +19,7 @@ Label every verdict with its tier. Never cite vmangos. Never decide anything fro
 Shared combat engine (sim/core and sim/common):
 - Rage from damage dealt and taken (the conversion constant at level 60/63, the hit-factor table, offhand factor). This was already fixed once: `^` was XOR, so 230.6 is the right value at 60. Re-check the rest of the formula.
 - Melee hit table against a level 63 boss: miss (dual wield too), dodge, parry (bosses attacking from the front; do presets attack from behind?), glancing blows (rate and damage reduction by weapon skill), the crit cap and crit suppression, block. Weapon skill effects, including racials.
-- Spell hit against level 63 (base 83%, the 99% cap), partial resists and binary spells, spell crit multiplier, school-specific modifiers.
+- Spell hit against level 63 (base 83% to hit; Forever has no 99% cap, so the hit cap is 17%), partial resists and binary spells, spell crit multiplier, school-specific modifiers.
 - Armor mitigation formula; Curse of Recklessness, Sunder Armor, Expose Armor and Faerie Fire values in Forever.
 - Haste: how melee, ranged and spell haste stack (Forever's Skyborne +1% haste racial and Troll Berserking at 10%). GCD, and whether haste lowers it in Forever.
 - Mana: the five-second rule, Spirit regen formula, the Mp5 and Int-to-crit and Agi-to-crit/AP conversions per class at 60. Energy regen and focus.

@@ -8,6 +8,15 @@ sections 2 and 6 have the format).
 
 ## Collect more data
 
+### Dec 2 to 8 backlog: spells under and physical over the sim in a few windows
+
+- **Flag**: `Magma Totem (10581): raw`, `Fire Nova (408428): raw`, `Melee: raw`, `Stormstrike (17364): raw`, `Windfury Weapon (439440): raw`. Player-6940-0038ED1A, levels 52 to 62.
+- **Windows**: the 19 logs from `120226_110348` to `120826_191951`, audited late on 2026-12-31 because they were only in `~/wow-combat-logs` (830 windows: 332 run, 490 skipped under 60 attacks, 8 warrior errors). Only 73 run windows have no `change` flag. Summed log over sim in those, flagged rows only: Magma Totem 0.97 to 0.98 at 56 to 59 (1431 hits), driven by `120526_201001` `22:30:16` (86.9 vs 92.6, 237 hits at 56) and Fire Nova 291.8 vs 323.0 (0.90, 79 hits) in the same window, while `22:24:56` reads 1.00. Melee 1.10 to 1.14 at 52 to 58 (220 hits), Windfury Weapon 1.10 to 1.13, Stormstrike 1.07 to 1.14, mostly `120826_191951` `20:03:48` (Melee 458.8 vs 407.2, 26 hits at 57), whose report has 26 logged stat changes in 5 minutes (AP 1823 on the log at `20:03:53`, 858 on the sheet).
+- **What we think**: one-off windows, not new mechanics. The physical rows read high because of buffs gained after the export (the sim keeps the export's buffs). The spell rows in `22:30:16` read low from something on those mobs. The level drift of "Fixed-damage hits move with the mob's level" does not show here.
+- **Next step**: list the auras on the mobs in `120526_201001` `22:30:16` to `22:31:51` and on us in `120826_191951` `20:03:48` to `20:08:48`. Close it when they explain the gap.
+- **Also**: the same audit adds to "Trinket swaps and skill ups flag as a character change" (259 of 332 run windows say the character changed, and most of the 490 skipped windows end at an on-use trinket swap: Heart of Wyrmthalak 99, Adaptive Combat Assistant 85, Blackhand's Breadth 83, Smokey's Lighter 76) and to "Warrior windows can't run" (8 windows).
+- **Status**: open, first seen 2026-12-31.
+
 ### Stormstrike raw reads about 6 percent under the sim on Dec 20
 
 - **Flag**: `Stormstrike (17364): raw` (not new as a flag, 130 windows in the ledger), levels 60 to 63.
