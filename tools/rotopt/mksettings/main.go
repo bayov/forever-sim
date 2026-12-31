@@ -39,7 +39,7 @@ func main() {
 	bonusTalents := flag.Int("bonus-talents", 0, "extra talent points beyond the level's, 5 for the Forever beta at level 20")
 	blessing := flag.String("blessing", "kings", "the ret paladin's own blessing below level 60: kings, might or wisdom")
 	targets := flag.Int("targets", 1, "number of enemies, copies of the level's target")
-	duration := flag.Float64("duration", 0, "fight length in seconds, 300 at level 60 and 60 at level 20 when left out")
+	duration := flag.Float64("duration", 0, "fight length in seconds, 170 at level 60 and 60 below it when left out")
 	out := flag.String("out", "", "file to write, stdout when empty")
 	sunder := flag.String("sunder", "ramp", "the raid's Sunder Armor at level 60: ramp (a warrior tank stacks it from the pull, standard 32), full (5 stacks at the pull) or none")
 	sunderPull := flag.Int("sunder-pull", -1, "with -sunder ramp, how many other DPS warriors cast one Sunder on their first GCD; -1 is the typical raid's one (none for a warrior, whose own pull Sunder is that one)")
@@ -108,7 +108,7 @@ func main() {
 	}
 
 	encounter := &proto.Encounter{
-		Duration:             300,
+		Duration:             170,
 		DurationVariation:    20,
 		ExecuteProportion_20: 0.2,
 		ExecuteProportion_25: 0.25,

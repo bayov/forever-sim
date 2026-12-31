@@ -10,11 +10,13 @@ import (
 	"path/filepath"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/stats"
+	"github.com/wowsims/classic/tools/wagocache"
 )
 
 // clientTables holds what we read from the Forever client's DB2 tables on wago.tools.
@@ -70,17 +72,9 @@ type enchantEffect struct {
 	kind, amount, arg int32
 }
 
-// wagoCache is the folder of client tables every tool shares, <version>/<Table>.csv under it.
-// It's ~/.cache/wow-data/wago, or wago/ under $WOW_DATA_CACHE when that's set (see
-// tools/sources/wago.py).
-func wagoCache() string {
-	root := os.Getenv("WOW_DATA_CACHE")
-	if root == "" {
-		home, _ := os.UserHomeDir()
-		root = filepath.Join(home, ".cache", "wow-data")
-	}
-	return filepath.Join(root, "wago")
-}
+// wagoCache is the folder of client tables every tool shares, <version>/<Table>.csv under it
+// (tools/wagocache).
+func wagoCache() string { return wagocache.Root() }
 
 func loadClientTables(dir, build string) (*clientTables, error) {
 	tables := &clientTables{build: build, spellNames: map[int32]string{}, enchantSpells: map[int32][]int32{}, enchants: map[int32]clientEnchant{}}
@@ -198,6 +192,7 @@ func (t *clientTables) loadBuffDurations(dir string) error {
 			byIndex[row.int("ID")] = time.Duration(ms) * time.Millisecond
 		}
 	}
+	build = t.build
 	misc, err := wagoTable(dir, &build, "SpellMisc")
 	if err != nil {
 		return err
@@ -345,18 +340,22 @@ func (r wagoRow) int(column string) int32 {
 }
 
 // wagoTable reads a table for *build, downloading it when we don't have it. When the download
-// fails it uses the newest build on disk and sets *build to it.
+// fails it falls back by tools/wagocache's rule and sets *build to the folder it used.
 func wagoTable(dir string, build *string, table string) (*wagoRows, error) {
 	path := filepath.Join(dir, *build, table+".csv")
 	if _, err := os.Stat(path); err != nil {
-		if err := download(fmt.Sprintf("https://wago.tools/db2/%s/csv?build=%s", table, *build), path); err != nil {
-			fallback := newestBuild(dir, table)
-			if fallback == "" {
+		// A +hf folder is made here (tools/sources/hotfixes.py), so there's nothing to download.
+		err := fmt.Errorf("not cached")
+		if !strings.Contains(*build, "+") {
+			err = download(fmt.Sprintf("https://wago.tools/db2/%s/csv?build=%s", table, *build), path)
+		}
+		if err != nil {
+			fallbackPath, fallback, ok := wagocache.Table(dir, table)
+			if !ok {
 				return nil, fmt.Errorf("%s for build %s: %w", table, *build, err)
 			}
 			fmt.Fprintf(os.Stderr, "wago.tools: no %s for build %s (%v), using build %s\n", table, *build, err, fallback)
-			*build = fallback
-			path = filepath.Join(dir, fallback, table+".csv")
+			*build, path = fallback, fallbackPath
 		}
 	}
 
@@ -427,16 +426,4 @@ func download(url, path string) error {
 		return err
 	}
 	return os.Rename(tmp.Name(), path)
-}
-
-// newestBuild is the highest build number under dir that has the table.
-func newestBuild(dir, table string) string {
-	entries, _ := os.ReadDir(dir)
-	best := ""
-	for _, entry := range entries {
-		if _, err := os.Stat(filepath.Join(dir, entry.Name(), table+".csv")); err == nil && entry.Name() > best {
-			best = entry.Name()
-		}
-	}
-	return best
 }

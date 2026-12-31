@@ -110,8 +110,7 @@ def zone(slug, name, areas):
 
 
 def main():
-    forever = [v for v in wago.cached() if v.startswith(wago.FOREVER + '.')]
-    build = forever[-1] if forever else wago.latest()
+    build = wago.current_build() or wago.latest()
     if not build:
         sys.exit('no Forever build in the wago.tools cache, and wago.tools did not answer')
     areas = wago.rows('AreaTable', build)

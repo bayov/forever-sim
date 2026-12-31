@@ -79,7 +79,9 @@ report what the client says, so they rank with it when they show client data. Th
   report grouped by class. logcheck has the same fetcher in Go, `tools/logcheck/wago.go`.
 - **Cache (not committed):** `~/.cache/wow-data/wago/<version>/<Table>.csv`, shared with
   bayovui's build scripts and logcheck. `WOW_DATA_CACHE` moves it, and `tools/audit/setup.sh`
-  points it into `$AUDIT_WORK` for a cloud pass.
+  points it into `$AUDIT_WORK` for a cloud pass. A reader that names no build takes each table
+  from the current Forever build (state.json), else the newest 1.60 one with it (`tools/wagocache`,
+  `wago.table_path`), never Classic 1.15 or `hotfixes`.
 - **Committed results:** the diffs `orchestration/audit/ref/client_update/diffs/<a>-<b>.md`
   (from `tools/sources/db2diff.py`), `orchestration/audit/ref/consumables/builddiff_*.txt`, the talent
   files in `tools/forever_talents/client/`, and `assets/db_inputs/basestats/octregenhp.txt`
@@ -290,7 +292,7 @@ report what the client says, so they rank with it when they show client data. Th
 - **Refresh:** weekly, locally (never in the cloud routine). `stale.py` says when a scrape
   is older than 7 days.
 - **Note:** plain curl gets a 403 from www.wowhead.com. `tools/audit/consumables/src.py` and
-  `tools/audit/consumables/srcid.py` still try it, and phase 2 moves them onto `wowhead.py`.
+  `tools/audit/consumables/srcid.py` fetch through `wowhead.py` too (run them with `uv run`).
 - **Leveling route:** `uv run tools/leveling_route/route.py` walks our RestedXP route and reads
   each quest's rewards and XP from these pages (through `wowhead.py`'s cache), into
   `ui/enhancement_shaman/leveling_route.json`. The leveling gear plan reads that file.

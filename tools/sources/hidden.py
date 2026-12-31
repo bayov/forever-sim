@@ -76,10 +76,7 @@ OUT = os.path.join(DATABASE, 'hidden_items.json')
 
 # source: Item.ClassID and ItemSparse.InventoryType numbers, client beta 1.60.1.70450
 WEAPON, ARMOR = '2', '4'
-# Forever's own items have IDs from here up. Below are Classic's and Season of
-# Discovery's (200000 on), which the Forever client still carries.
-FOREVER_FIRST_ID = 250000
-SOD_FIRST_ID = 200000
+FOREVER_FIRST_ID, SOD_FIRST_ID = wago.FOREVER_FIRST_ID, wago.SOD_FIRST_ID
 # Wowhead's names for the primary stats in a listing's "eq".
 PRIMARY = ('str', 'agi', 'sta', 'int', 'spi')
 SLOTS = {1: 'head', 2: 'neck', 3: 'shoulder', 4: 'shirt', 5: 'chest', 6: 'waist', 7: 'legs',
