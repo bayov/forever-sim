@@ -74,6 +74,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - An item whose conditional rank beats the picks gets a separate "Situational BiS" tag with its
   condition. The main BiS tag and the near sets stay on the general rank. An item that is already BiS
   keeps its BiS tag and adds the condition line (user, 2026-12-21).
+- The DPS Report's main presets use no cooldown of 30 minutes or more, since a player gets it on one
+  boss a night (Recklessness 30 min, Inferno 1 hour). A build with one gets a separate variant that
+  uses it, shown under the Ranking's "Long cooldowns" filter, off by default (user, 2026-12-30).
 
 ## Enchants and consumables
 
