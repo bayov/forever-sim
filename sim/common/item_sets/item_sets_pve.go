@@ -14,10 +14,14 @@ import (
 //                                 Cloth
 ///////////////////////////////////////////////////////////////////////////
 
+// Necropile Raiment's pieces carry client set 122. Forever's rows for it (client 1.60.1.71619,
+// ItemSetSpell): 0.5% hit (1299734, 5 melee, ranged and spell hit rating) at 2 pieces, Necropile
+// Drain (1299737) at 3, +5 all resistances (18676) at 4 and +23 spell damage and healing (14047) at
+// 5, as wowsims/forever has them. Classic gave Stamina, Intellect and 15 resistances.
 var ItemSetNecropileRaiment = core.NewItemSet(core.ItemSet{
 	Name: "Necropile Raiment",
-	Bonuses: map[int32]core.ApplyEffect{
-		// +3 Defense.
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
+		// +5 Stamina.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.Stamina, 5)
@@ -26,9 +30,6 @@ var ItemSetNecropileRaiment = core.NewItemSet(core.ItemSet{
 		3: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.Intellect, 5)
-			if character.Env.IsForever() {
-				foreverNecropileDrain(character)
-			}
 		},
 		// +15 All Resistances.
 		4: func(agent core.Agent) {
@@ -40,12 +41,30 @@ var ItemSetNecropileRaiment = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.SpellPower, 23)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 1299734: +0.5% hit with melee and ranged attacks and with spells.
+		2: core.SetBonusStats(stats.Stats{stats.MeleeHit: 0.5, stats.SpellHit: 0.5}),
+		// 1299737: Necropile Drain.
+		3: func(agent core.Agent) {
+			foreverNecropileDrain(agent.GetCharacter())
+		},
+		// 18676: +5 all resistances.
+		4: func(agent core.Agent) {
+			agent.GetCharacter().AddResistances(5)
+		},
+		// 14047: +23 spell damage and healing.
+		5: core.SetBonusStats(stats.Stats{stats.SpellPower: 23}),
+	}),
 })
 
+// Ironweave Battlesuit's pieces carry client set 520. Forever's rows for it (client 1.60.1.71619,
+// ItemSetSpell): +200 armor (14803) at 2 pieces, 5 spell penetration (26283) at 3, a 10% chance to
+// resist Silence and Interrupt effects (27733) at 4, +23 spell damage and healing (14047) at 5 and 15%
+// less damage taken while stunned (1302374) at 6, as wowsims/forever has them. Classic gave the
+// resistance at 4 and the armor at 8.
 var ItemSetIronweaveBattlesuit = core.NewItemSet(core.ItemSet{
 	Name: "Ironweave Battlesuit",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// Increases your chance to resist Silence and Interrupt effects by 10%.
 		4: func(agent core.Agent) {
 			// Nothing to do
@@ -55,12 +74,28 @@ var ItemSetIronweaveBattlesuit = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.Armor, 200)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 14803: +200 armor.
+		2: core.SetBonusStats(stats.Stats{stats.BonusArmor: 200}),
+		// 26283: reduces the magical resistances of your spell targets by 5.
+		3: core.SetBonusStats(stats.Stats{stats.SpellPenetration: 5}),
+		// 27733: resists Silence and Interrupt effects: not simmed, a boss fight casts none.
+		4: func(agent core.Agent) {},
+		// 14047: +23 spell damage and healing.
+		5: core.SetBonusStats(stats.Stats{stats.SpellPower: 23}),
+		// 1302374: 15% less damage taken while stunned: not simmed, the sim stuns no player.
+		6: func(agent core.Agent) {},
+	}),
 })
 
+// The Postmaster's pieces carry client set 81. Forever's rows for it (client 1.60.1.71619,
+// ItemSetSpell): 8% run speed (1302376) at 2 pieces, +23 spell damage and healing (14047) at 3, Return
+// to Sender (1302380: below 25% health, reflects the next spell cast on you within 6 sec, once in 3
+// min) at 4 and 1% hit (432639, melee and spell) at 5, as wowsims/forever has them. Classic gave
+// armor, resistances, 12 spell power and Intellect.
 var ItemSetThePostmaster = core.NewItemSet(core.ItemSet{
 	Name: "The Postmaster",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// +50 Armor.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
@@ -84,7 +119,16 @@ var ItemSetThePostmaster = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.Intellect, 10)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 1302376: 8% run speed: not simmed.
+		2: func(agent core.Agent) {},
+		// 14047: +23 spell damage and healing.
+		3: core.SetBonusStats(stats.Stats{stats.SpellPower: 23}),
+		// 1302380: Return to Sender: not simmed, no boss spell is reflected.
+		4: func(agent core.Agent) {},
+		// 432639: +1% hit with melee attacks and with spells.
+		5: core.SetBonusStats(stats.Stats{stats.MeleeHit: 1, stats.SpellHit: 1}),
+	}),
 })
 
 ///////////////////////////////////////////////////////////////////////////
@@ -105,10 +149,11 @@ var ItemSetEmbraceOfTheViper = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.Intellect, 10)
 		},
-		// +10 Attack Power.
+		// +10 Attack Power (9140: melee and ranged).
 		3: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStat(stats.AttackPower, 10)
+			character.AddStat(stats.RangedAttackPower, 10)
 		},
 	},
 })
@@ -205,9 +250,13 @@ var ItemSetDefiasLeather = core.NewItemSet(core.ItemSet{
 	},
 })
 
+// Cadaverous Garb's pieces carry client set 121. Forever's rows for it (client 1.60.1.71619,
+// ItemSetSpell): +10 attack power (9140) and 10% shorter snares and roots (1292546, not simmed) at 3
+// pieces, +5 all resistances (18676) at 4 and 2% hit (460230, melee and spell) at 5, as
+// wowsims/forever has them. Classic gave Defense at 2 and 15 resistances.
 var ItemSetCadaverousGarb = core.NewItemSet(core.ItemSet{
 	Name: "Cadaverous Garb",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// Increased Defense +3.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
@@ -229,7 +278,16 @@ var ItemSetCadaverousGarb = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.MeleeHit, 2)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 9140: +10 attack power.
+		3: core.SetBonusStats(stats.Stats{stats.AttackPower: 10, stats.RangedAttackPower: 10}),
+		// 18676: +5 all resistances.
+		4: func(agent core.Agent) {
+			agent.GetCharacter().AddResistances(5)
+		},
+		// 460230: +2% hit with melee attacks and with spells.
+		5: core.SetBonusStats(stats.Stats{stats.MeleeHit: 2, stats.SpellHit: 2}),
+	}),
 })
 
 ///////////////////////////////////////////////////////////////////////////
@@ -288,9 +346,13 @@ var ItemSetBloodmailRegalia = core.NewItemSet(core.ItemSet{
 //                                 Plate
 ///////////////////////////////////////////////////////////////////////////
 
+// Deathbone Guardian's pieces carry client set 124. Forever's rows for it (client 1.60.1.71619,
+// ItemSetSpell): Defense +3 (7516) at 2 pieces, Deathbone Surge (1299743) at 3, +5 all resistances
+// (18676) at 4 and 2% expertise (1213289) at 5, as wowsims/forever has them. Classic gave 50 armor
+// at 3, 15 resistances and parry at 5.
 var ItemSetDeathboneGuardian = core.NewItemSet(core.ItemSet{
 	Name: "Deathbone Guardian",
-	Bonuses: map[int32]core.ApplyEffect{
+	Bonuses: core.RulesetSetBonuses(map[int32]core.ApplyEffect{
 		// Increased Defense +3.
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
@@ -311,7 +373,20 @@ var ItemSetDeathboneGuardian = core.NewItemSet(core.ItemSet{
 			character := agent.GetCharacter()
 			character.AddStat(stats.Parry, 1)
 		},
-	},
+	}, map[int32]core.ApplyEffect{
+		// 7516: Increased Defense +3.
+		2: core.SetBonusStats(stats.Stats{stats.Defense: 3}),
+		// 1299743: Deathbone Surge.
+		3: func(agent core.Agent) {
+			foreverDeathboneSurge(agent.GetCharacter())
+		},
+		// 18676: +5 all resistances.
+		4: func(agent core.Agent) {
+			agent.GetCharacter().AddResistances(5)
+		},
+		// 1213289: reduces the chance for your attacks to be dodged or parried by 2%.
+		5: core.SetBonusStats(stats.Stats{stats.Expertise: 2 * core.ExpertiseRatingPerExpertiseChance}),
+	}),
 })
 
 ///////////////////////////////////////////////////////////////////////////
@@ -578,14 +653,13 @@ var ItemSetTwinBladesofHakkari = core.NewItemSet(core.ItemSet{
 var ItemSetZanzilsConcentration = core.NewItemSet(core.ItemSet{
 	Name: "Zanzil's Concentration",
 	Bonuses: map[int32]core.ApplyEffect{
-		// Increases damage and healing done by magical spells and effects by up to 6.
-		// Improves your chance to hit with all spells and attacks by 1%.
+		// Increases damage and healing done by magical spells and effects by up to 6 (9396).
+		// Improves your chance to hit with spells by 1% (23727: spell hit only, client 1.60.1.71619).
 		2: func(agent core.Agent) {
 			character := agent.GetCharacter()
 			character.AddStats(stats.Stats{
 				stats.SpellPower: 6,
 				stats.SpellHit:   1 * core.SpellHitRatingPerHitChance,
-				stats.MeleeHit:   1 * core.MeleeHitRatingPerHitChance,
 			})
 		},
 	},
@@ -736,6 +810,25 @@ func foreverBloodmailBleed(character *core.Character) {
 			}
 		},
 	}))
+}
+
+// Deathbone Guardian's 3-piece under Forever (1299743, client 1.60.1.71619): a melee hit taken
+// (proc flags 0x28) has a 15% chance, once a minute, to give Deathbone Surge (1299746), +70 spell
+// damage and healing for 10 sec.
+func foreverDeathboneSurge(character *core.Character) {
+	buff := character.NewTemporaryStatsAura("Deathbone Surge", core.ActionID{SpellID: 1299746}, stats.Stats{stats.SpellPower: 70}, time.Second*10)
+	core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
+		ActionID:   core.ActionID{SpellID: 1299743},
+		Name:       "Deathbone Guardian - 3pc",
+		Callback:   core.CallbackOnSpellHitTaken,
+		Outcome:    core.OutcomeLanded,
+		ProcMask:   core.ProcMaskMelee,
+		ProcChance: 0.15,
+		ICD:        time.Minute,
+		Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
+			buff.Activate(sim)
+		},
+	})
 }
 
 // EV-0168: under Forever Necropile Raiment's 3-piece (1299737) casts Necropile Drain (1299735), 28

@@ -149,8 +149,7 @@ var ItemSetVindicatorsBattlegear = core.NewItemSet(core.ItemSet{
 	Bonuses: map[int32]core.ApplyEffect{
 		// Increases your chance to block attacks with a shield by 2%.
 		2: func(agent core.Agent) {
-			warrior := agent.(WarriorAgent).GetWarrior()
-			warrior.AddStat(stats.Block, 2)
+			agent.GetCharacter().AddStat(stats.Block, 2)
 		},
 		// Decreases the cooldown of Intimidating Shout by 15 sec.
 		3: func(agent core.Agent) {
@@ -602,59 +601,6 @@ var ItemSetImmoveableWrath = core.NewItemSet(core.ItemSet{
 					}
 				},
 			}))
-		},
-	},
-})
-
-var ItemSetVindicatorsBattlegear = core.NewItemSet(core.ItemSet{
-	Name: "Vindicator's Battlegear",
-	Bonuses: map[int32]core.ApplyEffect{
-		// Increased Defense +7.
-		2: func(agent core.Agent) {
-			warrior := agent.(WarriorAgent).GetWarrior()
-			warrior.AddStat(stats.Defense, 7)
-		},
-		// Reduces the cooldown on your Shield Slam ability by 2 sec.
-		3: func(agent core.Agent) {
-			warrior := agent.(WarriorAgent).GetWarrior()
-			if !warrior.Talents.ShieldSlam {
-				return
-			}
-
-			warrior.RegisterAura(core.Aura{
-				Label: "S03 - Item - ZG - Warrior - Gladiator 3P Bonus",
-				OnInit: func(aura *core.Aura, sim *core.Simulation) {
-					warrior.ShieldSlam.CD.Duration -= time.Second * 2
-				},
-			})
-		},
-		// Reduces the cooldown on your Bloodrage ability by 30 sec while you are in Gladiator Stance.
-		5: func(agent core.Agent) {
-			warrior := agent.(WarriorAgent).GetWarrior()
-			if !warrior.HasRune(proto.WarriorRune_RuneGladiatorStance) {
-				return
-			}
-
-			warrior.RegisterAura(core.Aura{
-				Label: "S03 - Item - T2 - Warrior - Protection 6P Bonus",
-				OnInit: func(aura *core.Aura, sim *core.Simulation) {
-					idx := slices.IndexFunc(warrior.GladiatorStanceAura.ExclusiveEffects, func(ee *core.ExclusiveEffect) bool {
-						return ee.Category.Name == stanceEffectCategory
-					})
-					ee := warrior.GladiatorStanceAura.ExclusiveEffects[idx]
-					oldOnGain := ee.OnGain
-					ee.OnGain = func(ee *core.ExclusiveEffect, sim *core.Simulation) {
-						oldOnGain(ee, sim)
-						warrior.Bloodrage.CD.Duration -= time.Second * 30
-					}
-
-					oldOnExpire := ee.OnExpire
-					ee.OnExpire = func(ee *core.ExclusiveEffect, sim *core.Simulation) {
-						oldOnExpire(ee, sim)
-						warrior.Bloodrage.CD.Duration += time.Second * 30
-					}
-				},
-			})
 		},
 	},
 })
