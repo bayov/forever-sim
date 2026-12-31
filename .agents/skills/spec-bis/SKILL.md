@@ -35,7 +35,7 @@ build is in `tools/bis_page/README.md`.
 | Spec | List | Settings |
 |---|---|---|
 | `enh` | `ui/enhancement_shaman/bis/level60_phase1.bis.json` | `PHASE=1 DUR=170 USE_DUR=170 USE_BOSS_DUR=0`, page `--spec enhancement_shaman` |
-| `priest` | `ui/healing_priest/bis/level60_phase1_priest_holy.bis.json` and `level60_phase1_priest_discipline.bis.json` | `PHASE=1 SPEC=priest_holy`, then `SPEC=priest_discipline`. Both are heal bench specs (`tools/rotopt/phase0_specs.json`): scored by damage carried on the report's bosses, Holy in the tank and raid roles, Discipline in the tank role. The bench sets `DUR=0 USE_DUR=0`. No dungeon list and no near sets yet. Stat weights and page: ask the user |
+| `priest` | `ui/healing_priest/bis/level60_phase1_priest_holy.bis.json` and `level60_phase1_priest_discipline.bis.json` | `PHASE=1 RACE=RaceUndead SPEC=priest_holy`, then `SPEC=priest_discipline` (the healbench requests are Human, the report's race, so `RACE` makes the list Undead and Horde). The gear sets keep Insight (1248757) on the main hand. Both are heal bench specs (`tools/rotopt/phase0_specs.json`): scored by damage carried on the report's bosses, Holy in the tank and raid roles, Discipline in the tank role. The bench sets `DUR=0 USE_DUR=0`. No dungeon list and no near sets yet. Stat weights and page: ask the user |
 | `warrior` | `ui/tank_warrior/bis/level60_phase1_warrior_protection_balanced.bis.json`, `_max_threat` and `_max_survival` | `PHASE=1 SPEC=warrior_protection_<preset>` for each of the three. Tank bench specs: scored by the preset's tank score on the report's bosses. The bench sets `DUR=0 USE_DUR=0`. No dungeon list and no near sets yet. Stat weights and page: ask the user |
 
 Add a row when a new spec session starts.
