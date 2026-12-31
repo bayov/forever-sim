@@ -207,7 +207,9 @@ export const DefaultAPL = APLLoneWolf;
 // (seed 1000003 +1.9, 20000 iterations), +0.8 at 120 and -2.3 at 300. Marksmanship, Lone Wolf and
 // Survival hold, and a Marksmanship / Survival hybrid for Lightning Reflexes' 15% (0/21/30) ends
 // 81 behind deep Marksmanship.
-export const TalentsBeastMastery = PresetUtils.makePresetTalents('Beast Mastery', SavedTalents.create({ talentsString: '5021201505021241-00510504005' }), {
+// Summon Hawk for a Spirit Bond point, the report request's talents (2026-12-31, 20,000 iterations: 1142.7 DPS
+// against 1105.1 for the talents before, +37 to +38 with the cat, wolf and tallstrider).
+export const TalentsBeastMastery = PresetUtils.makePresetTalents('Beast Mastery', SavedTalents.create({ talentsString: '5021201505101251-00520503005' }), {
 	tooltip: 'Level 60 Beast Mastery 31/20 from the talent search.',
 	group: 'Synthetic',
 });
