@@ -85,8 +85,8 @@ procs, auras, resources, the APLs of every other unit) stay in the core, and the
 The page's entry is `practice.html`, not `index.html`. The regular build takes every `ui/**/index.html` as an input
 (`vite.config.mts:119`) and `.gitignore` ignores `ui/*/index.html`.
 
-Generated files live outside the repo, like `~/forever-logs`. jj tracks every new file under 8 MB on its own, in all
-five workspaces, so extracted game files inside the repo would end up in commits.
+Generated files live outside the repo, like `~/forever-logs`. The `cm` skill commits every file git
+doesn't ignore, so extracted game files inside the repo would end up in commits.
 
 ### Rules for touching shared code
 

@@ -10,8 +10,8 @@ character history) against the sim. We triage each flag and record the answer so
 run doesn't ask again.
 
 It reads the game folder and `~/forever-logs`, so it runs only on `local-sim`, the session on the
-user's PC (`docs/spec_sessions.md`). Run everything from the root of your own forever-sim jj
-workspace or clone, made from `master@origin`.
+user's PC (`docs/spec_sessions.md`). Run everything from the root of your own forever-sim git
+worktree or clone, made from `origin/master`.
 
 ## Modes
 
@@ -191,10 +191,9 @@ watching, so an unattended run:
 
 - doesn't change the sim, logcheck, `known.json`, `notes.md` or `beta_handoff.md`
 - writes and commits only `tools/logcheck/findings.md`:
-  `jj commit -m "Log audit findings" tools/logcheck/findings.md`, then `jj git fetch`,
-  `jj rebase -b @- -d master@origin`, `jj bookmark set master -r @-` and
-  `jj git push --remote origin --bookmark master`, with the session's attribution trailer in
-  the message
+  `git commit -m "Log audit findings" -- tools/logcheck/findings.md`, then
+  `git fetch origin master`, `git rebase origin/master` and `git push origin HEAD:master`,
+  with the session's attribution trailer in the message
 - stays cheap: dig (logcheck on one window, the `tools/combat_log/` scripts) only when a flag
   looks like a real sim error. A compressed log
   (`.txt.gz`) needs `zcat` into a scratch file before a Python script reads it.

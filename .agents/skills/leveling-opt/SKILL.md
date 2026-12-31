@@ -15,7 +15,7 @@ The leveling sim scores a rotation by the mobs it kills in a 20 min solo session
   and finds the decisions the rules get wrong, the ones that are hard to write as fixed code. Its findings
   become new rules or knobs in the template, and the optimizer tunes them next round.
 
-Run everything from the repo root. Binaries and output go in the workspace's `tmp/` (ignored by jj).
+Run everything from the repo root. Binaries and output go in the workspace's `tmp/` (ignored by git).
 
 ## 1. Set up
 

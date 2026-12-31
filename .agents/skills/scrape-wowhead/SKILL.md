@@ -56,7 +56,7 @@ check, and plain urllib works for it. `scrape.py` uses it for binding.
 
 ## Steps
 
-Run everything from the root of your own forever-sim jj workspace or clone, made from `master@origin`. The scripts declare their own
+Run everything from the root of your own forever-sim git worktree or clone, made from `origin/master`. The scripts declare their own
 dependencies, so `uv run` them.
 
 1. **Scrape.** They are long, so run them in the background, one after the other, in
@@ -72,7 +72,7 @@ dependencies, so `uv run` them.
    file was scraped with (its `maxReqLevel`). Each prints what it found per listing and a
    total at the end.
 
-2. **Check the diff before using it.** Run `jj diff --stat assets/db_inputs` and compare
+2. **Check the diff before using it.** Run `git diff --stat assets/db_inputs` and compare
    the totals with the last run. Far fewer items, or a profession listing with 0 recipes,
    means Wowhead changed its pages, not that Forever removed things. Fix the parser in
    `wowhead.py` and run again (the page cache makes that quick). A listing at 1,000 rows
