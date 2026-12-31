@@ -83,6 +83,11 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - The DPS Report's main presets use no cooldown of 30 minutes or more, since a player gets it on one
   boss a night (Recklessness 30 min, Inferno 1 hour). A build with one gets a separate variant that
   uses it, shown under the Ranking's "Long cooldowns" filter, off by default (user, 2026-12-30).
+- Healing scores are multiplied by one constant, the same for every healing spec we sim (Holy, Discipline and the
+  report's paladin, druid and shaman healers), so they compare across specs and read like DPS: +1 is a tiny upgrade
+  and +50 a big one, about 4% at BiS. It is picked once so the priests' Phase 1 BiS lands at about 1000 to 1200, then
+  frozen, never normalized per run, so scores grow with gear. The number comes from the Undead Phase 1 lists and
+  isn't picked yet (user, 2026-12-31, passed on by local-sim).
 
 ## Enchants and consumables
 
