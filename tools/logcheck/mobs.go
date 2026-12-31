@@ -30,10 +30,10 @@ const (
 func runMobs(archive, flavor, logPath string) error {
 	logs := []string{logPath}
 	if logPath == "" {
-		logs = flavorLogs(archive, flavor)
+		logs = flavorLogs(flavor)
 	}
 	if len(logs) == 0 {
-		return fmt.Errorf("no combat logs in %s", archive)
+		return fmt.Errorf("no combat logs in %s", logsDir)
 	}
 	exports, err := loadExports(archive)
 	if err != nil {

@@ -603,8 +603,11 @@ spell text in them (tooltip templates filled in, cost lines, icons) comes from o
 
 - **What:** combat logs, BayovCore's character history from the saved variables, `/bayov
   export` text.
-- **Fetchers:** `tools/combat_log/archive.sh` (rsync into `~/forever-logs/`),
-  `python3 tools/combat_log/history.py`, logcheck's `-archive`.
+- **Fetchers:** the wow repo's `/sync` archives the combat logs into `~/wow-combat-logs/`
+  (the only archive, and it backs up `~/forever-logs/history/` there once a month).
+  `tools/combat_log/archive.sh` stages the logs it doesn't hold yet in
+  `~/.cache/forever-sim/live-logs/`, and runs `python3 tools/combat_log/history.py` into
+  `~/forever-logs/history/`. logcheck's `-logs` and `-archive`.
 - **Readers:** `tools/logcheck` (`-audit`, `-mobs`), `tools/combat_log/*.py`, bayovui's
   `statweights.py` (the history).
 

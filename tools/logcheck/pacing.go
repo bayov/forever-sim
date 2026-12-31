@@ -42,10 +42,10 @@ var restAuras = map[string]bool{"Food": true, "Drink": true, "Refreshment": true
 func runPacing(archive, flavor, logPath, fromFlag, toFlag string) error {
 	logs := []string{logPath}
 	if logPath == "" {
-		logs = flavorLogs(archive, flavor)
+		logs = flavorLogs(flavor)
 	}
 	if len(logs) == 0 {
-		return fmt.Errorf("no combat logs in %s", archive)
+		return fmt.Errorf("no combat logs in %s", logsDir)
 	}
 	exports, err := loadExports(archive)
 	if err != nil {

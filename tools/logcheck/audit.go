@@ -18,15 +18,15 @@ package main
 // up to its time. So a window is ready once the character has a record from after it ends. A
 // character with no history at all waits until the log hasn't changed for 30 minutes.
 //
-// A log that hasn't changed for a day, with no window waiting, gets compressed to .gz
-// (compressLog).
+// A log the archive holds, with no window waiting, goes in ~/forever-logs/audit/settled.json
+// with its raw size. The next audit doesn't read it again (the archive has about 6 GB of logs),
+// unless it grew.
 //
 // With -redo it runs every window again, with the sim as it is now, and the newest run of a
 // window is the one that counts.
 
 import (
 	"bufio"
-	"compress/gzip"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -52,8 +52,6 @@ const (
 	// auditMinAttacks is the fewest attack lines of ours on mobs that make a window worth
 	// running. A shorter one is too small for any row to flag, so we only note it.
 	auditMinAttacks = 60
-	// auditCompressAfter is how long a log stays unchanged before we compress it.
-	auditCompressAfter = 24 * time.Hour
 	// auditWorkers is how many windows run at once.
 	auditWorkers = 4
 )
@@ -119,9 +117,7 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 		return err
 	}
 
-	if err := exec.Command(filepath.Join(repoRoot, "tools/combat_log/archive.sh")).Run(); err != nil {
-		fmt.Fprintln(os.Stderr, "archive.sh:", err)
-	}
+	runArchive()
 	ledger, err := readLedger(ledgerPath)
 	if err != nil {
 		return err
@@ -142,22 +138,35 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 	}
 	logs := []string{onlyLog}
 	if onlyLog == "" {
-		logs = flavorLogs(archive, flavor)
+		logs = flavorLogs(flavor)
+	}
+	settledPath := filepath.Join(dir, "settled.json")
+	settledLogs, err := readSettled(settledPath)
+	if err != nil {
+		return err
 	}
 
 	var todo []auditWindow
 	var waiting []string
-	var settled []string
+	var settled []string // the archived logs this audit finished, for settled.json
 	paths := map[string]string{}
 	for _, path := range logs {
+		size, err := rawSize(path)
+		if err != nil {
+			return err
+		}
+		if !redo && onlyLog == "" && settledLogs[logName(path)] == size {
+			continue
+		}
 		paths[logName(path)] = path
 		windows, wait, err := planLog(path, exports)
 		if err != nil {
 			return err
 		}
 		waiting = append(waiting, wait...)
-		if len(wait) == 0 {
-			settled = append(settled, path)
+		if len(wait) == 0 && isArchived(path) {
+			settledLogs[logName(path)] = size
+			settled = append(settled, logName(path))
 		}
 		for _, w := range windows {
 			if redo || !done[w.key()] {
@@ -208,57 +217,47 @@ func runAudit(archive, flavor, onlyLog string, iterations int, redo bool) error 
 	}
 	fmt.Print(digest.String())
 
-	for _, path := range settled {
-		info, err := os.Stat(path)
-		if err != nil || strings.HasSuffix(path, ".gz") || time.Since(info.ModTime()) < auditCompressAfter {
-			continue
+	// A window that failed runs again next time, so its log isn't settled yet.
+	for _, entry := range results {
+		if entry.Error != "" {
+			delete(settledLogs, entry.Log)
 		}
-		if err := compressLog(path, info); err != nil {
+	}
+	if len(settled) > 0 {
+		if err := writeSettled(settledPath, settledLogs); err != nil {
 			return err
 		}
-		fmt.Printf("\ncompressed %s, every window of it is in the ledger\n", logName(path))
 	}
 	return nil
 }
 
-// compressLog replaces a log with its .gz, which keeps the log's write time.
-//
-// A log holds about 15 MB a play session, and a tenth of that compressed. We compress a log
-// once it hasn't changed for auditCompressAfter and no window of it waits for history, so we
-// won't run its windows again (except with -redo, and logcheck reads the .gz the same way).
-// archive.sh skips the game's plain copy once we hold the .gz.
-func compressLog(path string, info os.FileInfo) error {
-	in, err := os.Open(path)
+// readSettled reads settled.json: the archived logs whose every window is in the ledger, by
+// name, with the raw size they had then.
+func readSettled(path string) (map[string]int64, error) {
+	settled := map[string]int64{}
+	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return settled, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err := json.Unmarshal(data, &settled); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return settled, nil
+}
+
+func writeSettled(path string, settled map[string]int64) error {
+	data, err := json.MarshalIndent(settled, "", "  ")
 	if err != nil {
 		return err
 	}
-	defer in.Close()
-	tmp := path + ".gz.tmp"
-	out, err := os.Create(tmp)
-	if err != nil {
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, append(data, '\n'), 0o644); err != nil {
 		return err
 	}
-	gz := gzip.NewWriter(out)
-	gz.Name = filepath.Base(path)
-	gz.ModTime = info.ModTime()
-	_, err = io.Copy(gz, in)
-	if closeErr := gz.Close(); err == nil {
-		err = closeErr
-	}
-	if closeErr := out.Close(); err == nil {
-		err = closeErr
-	}
-	if err == nil {
-		err = os.Chtimes(tmp, info.ModTime(), info.ModTime())
-	}
-	if err == nil {
-		err = os.Rename(tmp, path+".gz")
-	}
-	if err != nil {
-		os.Remove(tmp)
-		return err
-	}
-	return os.Remove(path)
+	return os.Rename(tmp, path)
 }
 
 // fixLedgerChars moves the ledger's windows from before 2026-10-16, whose Char is a Name-Realm,
@@ -329,11 +328,7 @@ func planLog(path string, exports []*export) ([]auditWindow, []string, error) {
 	if err != nil || len(all) == 0 {
 		return nil, nil, err
 	}
-	info, err := os.Stat(path)
-	if err != nil {
-		return nil, nil, err
-	}
-	idle := time.Since(info.ModTime()) > auditIdle
+	idle := time.Since(logModTime(path)) > auditIdle
 	logStart, logEnd := all[0].t, all[len(all)-1].t
 
 	var windows []auditWindow
@@ -531,7 +526,7 @@ func runWindow(self, archive, logPath string, w auditWindow, iterations int) led
 	name := fmt.Sprintf("%s_%s_%s", strings.TrimSuffix(w.Log, ".txt"), w.Char, strings.NewReplacer("-", "", ":", "", " ", "_").Replace(w.From))
 	entry.Report = filepath.Join(archive, "audit", "reports", name+".txt")
 	flagsPath := filepath.Join(archive, "audit", "reports", name+".json")
-	cmd := exec.Command(self, "-archive", archive, "-log", logPath, "-from", w.From, "-to", w.To,
+	cmd := exec.Command(self, "-archive", archive, "-logs", logsDir, "-staged", stagedDir, "-log", logPath, "-from", w.From, "-to", w.To,
 		"-char", w.Char, "-iters", fmt.Sprint(iterations), "-flags-out", flagsPath)
 	out, err := cmd.CombinedOutput()
 	if writeErr := os.WriteFile(entry.Report, out, 0o644); writeErr != nil && err == nil {

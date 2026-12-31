@@ -96,8 +96,9 @@ def load(ctx, game=None, guid=None):
     for _, char in found:
         history.merge(os.path.join(work, 'history'), guid, char)
     out = os.path.join(work, 'player.json')
-    subprocess.run(['go', 'run', '-tags', 'with_db', './tools/logcheck', '-archive', work, '-char', guid,
-                    '-player-out', out], cwd=core.REPO, check=True)
+    # -logs '' reads no combat logs: the scratch history carries the GUID, so it needs none.
+    subprocess.run(['go', 'run', '-tags', 'with_db', './tools/logcheck', '-archive', work, '-logs', '',
+                    '-char', guid, '-player-out', out], cwd=core.REPO, check=True)
     res = {'player': out, 'owned': {}, 'gear_date': json.load(open(out))['date'], 'bags_seen': None,
            'bank_seen': None, 'files': [p for p, _ in found]}
 
