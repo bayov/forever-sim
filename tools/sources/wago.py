@@ -67,6 +67,10 @@ URL = 'https://wago.tools/db2/%s/csv?build=%s'
 BUILDS = 'https://wago.tools/api/builds'
 AGENT = 'forever-sim tools/sources/wago.py'
 FOREVER = '1.60.1'
+# Item ID ranges in Forever's client. Forever's own items start at FOREVER_FIRST_ID (Skullthumper), the first
+# item above Classic Era's highest (246062 in 1.15.9) that no Classic client has. From SOD_FIRST_ID up to
+# there are Season of Discovery's, which the Forever client still carries. Go's twin is core.ForeverFirstItemID.
+SOD_FIRST_ID, FOREVER_FIRST_ID = 200000, 246164
 FOREVER_DIR = re.compile(r'1\.60\.\d+\.\d+(\+hf)?')
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
                      '.agents', 'skills', 'dps-report', 'state.json')
