@@ -48,10 +48,23 @@
       ["( · )?open from Phase 0 \\(user, [\\d-]+\\)", ""]
     ]
   },
+  "consumables": {
+    "slots": "tools/bis_page/data/protection_warrior/consumables/slots.json",
+    "items": ["tools/bis_page/data/enhancement_shaman/consumables/items.json",
+              "tools/bis_page/data/protection_warrior/consumables/items.json"],
+    "iters": 20000,
+    "zone_label": "Hyjal",
+    "ah_prices": true,
+    "gold_points": 10,
+    "min_gain": 1,
+    "share": {"full_secs": 600, "kept": 0.95, "lost": 0.80},
+    "gold_default": 4
+  },
   "tabs": [
     {"id": "bis", "label": "BiS"},
     {"id": "trinkets", "label": "Trinkets"},
     {"id": "enchants", "label": "Enchants"},
-    {"id": "talents", "label": "Talents"}
+    {"id": "talents", "label": "Talents"},
+    {"id": "consumables", "label": "Consumables"}
   ]
 }

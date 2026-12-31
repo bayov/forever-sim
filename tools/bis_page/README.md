@@ -122,8 +122,9 @@ reruns the sim steps by itself, because the binary is part of their inputs.
 Add `specs/<spec>.json` with its list, request, player export and tab objects, and data under
 `data/<spec>/`. The tab code reads everything spec specific from the config. Limits today:
 
-- Plan, Raids and Consumables measure DPS (`rotopt -eval`). A tank or healer needs a scoring mode for those swap
-  sims (tank or healing flags and their score line) and a matching `min_gain`. The other tabs work for any score.
+- Swap sims (`rotopt -eval`) score a tank list by its tank score (`bispage/bench.py`, below), and a healer list has no
+  mode there yet. Plan and Raids haven't been tried on a tank and need a matching `min_gain`. The other tabs work
+  for any score.
 - The Trinkets tab's Auto Swap order assumes damage trinkets with uses and condition ranks.
 - The cap toggles (Hit, and Exp when the stat weights run has an expertise cap) only make sense for melee
   hit and expertise. `hit_toggle: false` turns both off.
@@ -141,4 +142,12 @@ add to the spec's own. Every tab is built once per preset, and a selector shows 
 - `weights_run: "shortlist"` takes the Score sort from the list's own `.shortlist.json`, which `bis_phase0.sh`
   writes with the list: each item's measured points under and over 8% hit, in the list's unit.
 - `loss.unit` is the word after a number ("pts"), and `fight` says what the score is measured on.
+- The scale is the sim's (`tankscore.ScoreScale`), so lists and sims arrive scaled. The config holds only the labels.
+- A tank list's sims take their flags from the list's `spec`: its preset's weight from
+  `tools/rotopt/phase0_specs.json` and the bosses from `tankheal.py`.
+- `consumables` for such a list: `gold_points` (the slider prices this many points, since 1% of a score with an
+  arbitrary zero means little), `min_gain` over the sims' noise, `ah_prices` (prices from the build's auction scan)
+  and, in the slots file, `cur_from_request` (each preset's own request says what the list uses).
+- `tank_weights.py --spec <spec>` measures the stat weights of each preset's BiS set in score points
+  (`<list>.weights.json`), which BayovCore's level 60 tank weights read.
 - Without `player` and `plan` the page has no My gear.

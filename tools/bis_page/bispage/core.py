@@ -26,6 +26,10 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def as_list(x):
+    return x if isinstance(x, list) else [x]
+
+
 def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else str(b).encode()).hexdigest()
 
@@ -243,15 +247,16 @@ class Ctx:
 
 
 def run_rotopt(ctx, settings_path, apl_path, iters, extra=(), env=None):
-    """rotopt -eval on one request (the user's or the BiS gear), at the list's fight length and use valuation.
-    Returns (dps, stderr-of-mean) or None, plus the full output."""
+    """rotopt -eval on one request (the user's or the BiS gear), at the list's fight length and use valuation,
+    or by a tank list's score (bench.py). Returns (dps or score, stderr-of-mean) or None, plus the full output."""
     import re
-    o = subprocess.run([ctx.binary('rotopt'), '-apl', apl_path, '-settings', settings_path, '-durs', str(ctx.dur),
-                        '-eval', '-iters', str(iters), '-confirm-iters', str(iters), '-use-dur', str(ctx.use_dur),
-                        '-use-iters', '20000', *extra], capture_output=True, text=True, cwd=REPO,
+    from bispage import bench
+    fight = bench.flags(ctx) or ['-durs', str(ctx.dur), '-use-dur', str(ctx.use_dur)]
+    o = subprocess.run([ctx.binary('rotopt'), '-apl', apl_path, '-settings', settings_path, *fight,
+                        '-eval', '-iters', str(iters), '-confirm-iters', str(iters), '-use-iters', '20000', *extra], capture_output=True, text=True, cwd=REPO,
                        env={**os.environ, **env} if env else None)
     out = o.stdout + o.stderr
-    m = re.search(r'\]s: ([\d.]+)\(([\d.]+)\)', out)
+    m = re.search(r'\]s: (-?[\d.]+)\(([\d.]+)\)', out)
     return (float(m.group(1)), float(m.group(2))) if m else None, out
 
 
