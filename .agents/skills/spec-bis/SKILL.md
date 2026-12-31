@@ -22,8 +22,12 @@ build is in `tools/bis_page/README.md`.
 - Never touch the DPS Report's files (`ui/dps_report/`, `ui/scss/dps_report/`, `tools/dps_report/`,
   the report's `*_report.*` lists) and never run `make dps-report-deploy`. When our change makes report builds
   stale, say so once in the status.
-- Horde only. The user's rulings in `docs/bis_lists.md` and the memory notes hold (Phase 1 BiS,
-  near sets, conditional ranks, raid vs dungeon uses, owned items feasible, situational BiS).
+- Horde only. Read `docs/user_rulings.md` first: the user's rulings there win over defaults (Phase 1
+  BiS, near sets, conditional ranks, raid vs dungeon uses, situational BiS, source lines).
+- The user's gear, bags, bank, race, level, talents, professions and AH prices come from the wow
+  repo's game snapshot (`bayovui/data/game_snapshot/`, docs/spec_sessions.md). Check its `made` and
+  `date` fields first. When the user has played since then, `SendMessage` `local-sim` to refresh it
+  and go on with the old one meanwhile, unless the run needs the new gear.
 - Sims run in the background with their output in a file. Read only the summary lines.
 
 ## Spec settings
@@ -48,7 +52,8 @@ Add a row when a new spec session starts.
 4. **Near sets.** Score the sets already in `<list>.sets.json` again on the new sim (the way
    `tools/rotopt/bis_sets.py` confirms them) and keep those still within 0.5%. No new search.
 5. **Stat weights.** The BiS run and the own-gear run, with the wow repo's `/update-stat-weights`
-   (`statweights.py --bis level60_phase1`, then the plain run). The own-gear run reads the game history, so a cloud session asks `local-sim` for it.
+   (`statweights.py --bis level60_phase1`, then the plain run). A cloud session passes
+   `--snapshot "<character>"` to both, so they read the character from the game snapshot.
 6. **Consumables.** Update `tools/bis_page/data/<spec>/consumables/` for any consumable the change
    touched (its prices are by hand). The page's sims and BayovCore's seeds follow in steps 8 and 9.
 7. **Ship the sim side.** Commit by topic with the session's `Claude-Session:` line, rebase on
@@ -57,9 +62,9 @@ Add a row when a new spec session starts.
    `weights.py`, `rotation.py` (Enhancement) and `consumes.py` on our master checkout, the builders'
    tests, commit, rebase, push `main`, then `uv run bayovui/build/deploy.py forever` on the user's PC (a cloud session sends
    `local-sim` the wow commit and asks it to deploy). Wow commits get no `Claude-Session:` line.
-9. **Page.** `python3 tools/bis_page/build.py --spec <spec> --gear-from-game --out
-   tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh` (`--gear-from-game` only works on `local-sim`, a cloud
-   session builds from the committed gear in `tools/bis_page/data/<spec>/` until game data reaches the cloud),
+9. **Page.** `python3 tools/bis_page/build.py --spec <spec> --gear-from-snapshot --wow <wow clone> --out
+   tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh`
+   (`local-sim` may use `--gear-from-game` instead),
    then republish the "Phase 1 BiS" artifact (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12, link claude.ai/artifact/YKQAefvoBM7S798ots39MT) yourself:
    `list_files` first, the manifest's files, and the listed files removed in the same publish.
 
