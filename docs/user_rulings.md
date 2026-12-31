@@ -123,7 +123,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - When a talent change shows no DPS difference, the search takes the build with the most mana left
   at the end of the fight (user, 2026-09-25).
 - Enhancement keeps Improved Stormstrike 2 and Tidal Focus 2 for the mana. Don't propose a build that
-  runs out of mana sooner on DPS alone (user, 2026-12-07). This was a Phase 0 ruling: recheck in Phase 1.
+  runs out of mana sooner on DPS alone (user, 2026-12-07). Kept for Phase 1 after
+  a recheck on its set at 170s: Improved Stormstrike 1 with Reverberation 4 gains 0.3% DPS but runs short
+  on mana in twice as many fights, and Tidal Focus pays through its hit (user, 2026-12-31).
 - Gear search chains should finish in minutes, not hours. Enchants go in their own pass on the picked
   set at the end (user, 2026-10-06).
 - A stat weight run should take about 2 minutes in total. Size the iterations from a quick timing run (user, 2026-10-02).

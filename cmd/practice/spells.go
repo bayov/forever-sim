@@ -7,11 +7,12 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 	"strconv"
 
 	"github.com/wowsims/classic/assets/database"
 	"github.com/wowsims/classic/sim/core/proto"
+	"github.com/wowsims/classic/tools/wagocache"
 )
 
 // Spell names and ranks from the wago.tools tables the repo already caches by client build. The
@@ -38,37 +39,35 @@ type spellNames struct {
 
 func loadSpellNames(wagoDir string) *spellNames {
 	s := &spellNames{names: map[int32]spellName{}}
-	builds, _ := os.ReadDir(wagoDir)
-	var dirs []string
-	for _, b := range builds {
-		if b.IsDir() {
-			dirs = append(dirs, filepath.Join(wagoDir, b.Name()))
+	// Every Forever build's copy of the table, the best one (tools/wagocache) last, so its rows win.
+	pinned := wagocache.Pinned()
+	eachBuild := func(table string, each func(row map[string]string)) {
+		builds := wagocache.Builds(wagoDir, table, pinned)
+		slices.Reverse(builds)
+		for _, build := range builds {
+			readCSV(filepath.Join(wagoDir, build, table+".csv"), each)
 		}
 	}
-	// Newest build last, so its rows win.
-	sort.Strings(dirs)
-	for _, dir := range dirs {
-		readCSV(filepath.Join(dir, "SpellName.csv"), func(row map[string]string) {
-			id := atoi32(row["ID"])
-			n := s.names[id]
-			n.Name = row["Name_lang"]
+	eachBuild("SpellName", func(row map[string]string) {
+		id := atoi32(row["ID"])
+		n := s.names[id]
+		n.Name = row["Name_lang"]
+		s.names[id] = n
+	})
+	eachBuild("Spell", func(row map[string]string) {
+		id := atoi32(row["ID"])
+		if n, ok := s.names[id]; ok {
+			n.Rank = row["NameSubtext_lang"]
 			s.names[id] = n
-		})
-		readCSV(filepath.Join(dir, "Spell.csv"), func(row map[string]string) {
-			id := atoi32(row["ID"])
-			if n, ok := s.names[id]; ok {
-				n.Rank = row["NameSubtext_lang"]
-				s.names[id] = n
-			}
-		})
-		readCSV(filepath.Join(dir, "SpellMisc.csv"), func(row map[string]string) {
-			id := atoi32(row["SpellID"])
-			if n, ok := s.names[id]; ok {
-				n.Icon, _ = strconv.Atoi(row["SpellIconFileDataID"])
-				s.names[id] = n
-			}
-		})
-	}
+		}
+	})
+	eachBuild("SpellMisc", func(row map[string]string) {
+		id := atoi32(row["SpellID"])
+		if n, ok := s.names[id]; ok {
+			n.Icon, _ = strconv.Atoi(row["SpellIconFileDataID"])
+			s.names[id] = n
+		}
+	})
 	return s
 }
 

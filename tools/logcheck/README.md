@@ -146,8 +146,8 @@ slow quartile.
   logcheck rebuilds a whole export for each record, so the header
   names a history line like `Bayov-ClassicBetaPvP.jsonl:5 (history, change)`.
 - **Client tables.** It downloads SpellName and SpellEffect for the export's client build from
-  wago.tools into `~/forever-logs/wago/<build>/`, or uses the newest build there when wago.tools
-  doesn't have it.
+  wago.tools into `~/.cache/wow-data/wago/<build>/`. When wago.tools doesn't have it, it takes each
+  table from the current Forever build there, else the newest that has it (`tools/wagocache`).
 
 ## What the sim gets
 
