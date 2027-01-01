@@ -5,6 +5,7 @@
         {"action":{"castSpell":{"spellId":{"spellId":1239570}}},"doAtValue":{"const":{"val":"-1.5s"}}}
     ],
     "priorityList": [
+        {"action":{"castSpell":{"spellId":{"itemId":18370}},"condition":{"cmp":{"lhs":{"remainingTime":{}},"op":"OpLe","rhs":{"const":{"val":"60s"}}}}},"notes":"When Vigilance Charm is worn, it's pressed in the last 60 sec. Without it ignore the warning on this line."},
         {"action":{"autocastOtherCooldowns":{}},"notes":"Trinkets on cooldown from the pull, off the global cooldown."},
         {"action":{"castSpell":{"spellId":{"spellId":1311015}},"condition":{"cmp":{"lhs":{"currentHealthPercent":{}},"op":"OpLt","rhs":{"const":{"val":"0.25"}}}}},"notes":"Templar's Bulwark when health drops under 25%, as the tank bench's survival replay presses it (TankScoring templars_bulwark_below 0.25, docs/tank_paladin.md). Off the global cooldown. Without the talent ignore the warning on this line."},
         {"action":{"castSpell":{"spellId":{"spellId":20423}},"condition":{"cmp":{"lhs":{"currentSealRemainingTime":{}},"op":"OpLt","rhs":{"const":{"val":"3s"}}}}},"notes":"Seal of Fury again when it has less than 3.0 sec left."},
