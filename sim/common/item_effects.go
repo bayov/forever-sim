@@ -12,6 +12,16 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
+// chainedEssenceRadius is how many yards the cloud of Chained Essence of Eranikus reaches from where
+// it was dropped (user ruling 2027-01-01). The client's area trigger has it: AreaTriggerSphere 1150,
+// through AreaTriggerCreateProperties 43368, MaxRadius 6. Two checks of the logs agree. In our raw
+// logs (445 uses, 7,559 ticks) none landed past 8 yd of the spot and 97% of the debuffs came within
+// 7. On Warcraft Logs none of 522 ticks from ranged wearers landed past 7.0. The cloud doesn't
+// follow us, and a boss's big hitbox doesn't bring it into reach (Onyxia, Nythus).
+//
+// assets/db_inputs/forever_use_items.json has the client's number, see TestChainedEssenceRadius.
+const chainedEssenceRadius = 6
+
 // HeadmastersCharge sits apart so the block below keeps its alignment.
 const HeadmastersCharge = 13937
 
@@ -3800,8 +3810,9 @@ func init() {
 	// The ticks are never resisted in part either. Over our logs of Nov 11 to Dec 2, none of 3665
 	// ticks lost any damage to a resist, so each tick deals its full 140.
 	//
-	// The cloud has no target cap, so it hits every enemy. We take it that the boss stays in it
-	// for the whole 20 sec.
+	// The cloud has no target cap, so it hits every enemy in it. It stays where we dropped it and
+	// reaches chainedEssenceRadius from there, so from further away it hits nothing and we never
+	// press it on our own. In melee we take it that the boss stays in it for the whole 20 sec.
 	//
 	// A Troll target (Target.mob_family) takes twice as much from each tick (280). The client has
 	// the 2 as the second effect of the tick spell (1300240), and the tooltip says "Deals 2 times
@@ -3817,6 +3828,14 @@ func init() {
 		}
 
 		const tickCritChance = 57.0 / 2151
+		// The enemies in reach when we drop the cloud. In a raid fight every enemy stands at the
+		// target, DistanceFromTarget from us. In a leveling session TargetsNear measures each mob.
+		inCloud := func(sim *core.Simulation) []*core.Unit {
+			if !sim.Encounter.IsLeveling() && character.DistanceFromTarget > chainedEssenceRadius {
+				return nil
+			}
+			return sim.Encounter.TargetsNear(sim, nil, chainedEssenceRadius)
+		}
 		var cloud *core.Spell
 		tickOutcome := func(sim *core.Simulation, result *core.SpellResult, _ *core.AttackTable) {
 			metrics := &cloud.SpellMetrics()[result.Target.UnitIndex]
@@ -3885,7 +3904,7 @@ func init() {
 			},
 
 			ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
-				for _, target := range sim.Encounter.ActiveTargetUnits {
+				for _, target := range inCloud(sim) {
 					cloud.Cast(sim, target)
 				}
 			},
@@ -3894,6 +3913,9 @@ func init() {
 		character.AddMajorCooldown(core.MajorCooldown{
 			Type:  core.CooldownTypeDPS,
 			Spell: spell,
+			ShouldActivate: func(sim *core.Simulation, _ *core.Character) bool {
+				return len(inCloud(sim)) > 0
+			},
 		})
 	})
 

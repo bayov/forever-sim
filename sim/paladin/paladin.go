@@ -135,6 +135,8 @@ type Paladin struct {
 	illuminationBaseCost map[*core.Spell]float64
 	// What Infusion of Light takes off the next Holy Light while its buff is up.
 	infusionReduction time.Duration
+	// What Libram of Holy Alacrity takes off the next Holy Light while its buff is up.
+	alacrityReduction time.Duration
 	// Our Oath of Light on each player, nil without the talent.
 	oathAuras core.AuraArray
 	// Our Light's Vigil on each player, the rank each was cast at, and the rank's heal.

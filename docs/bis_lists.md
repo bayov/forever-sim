@@ -175,6 +175,13 @@ Enhancement list `level60_phase0.bis.json`) passes the hand check's "skipped" it
 leaves out of their own character for now. The report's lists pick them like any other item (user,
 2026-12-07; the report's Enhancement list is `enh_report`, `level60_phase0_report.bis.json`).
 
+The hand check's `"noPick"` (its value is the reason) marks an item that is only a swap, never one
+of the picks: Chained Essence of Eranikus (user, 2027-01-01). Every list, the character's own too,
+passes it as `-gear-swap-only`. The item keeps its rank and loss but the next best one is picked, and
+GEAR_ONLY gives its place to that one too. Its conditional ranks ("vs 4 mobs") still say `bis` when it
+beats the picks there, unlike a `-gear-no-pick` item's. `tools/dps_report/no_pick.py` checks the
+report's builds and the gear sets.
+
 The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
 2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
 other item of that slot is ranked with its real loss but never picked. So a rerun ranks only the

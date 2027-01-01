@@ -191,6 +191,39 @@ func TestForeverEverlookPathcarver(t *testing.T) {
 	}
 }
 
+// The cloud of Chained Essence of Eranikus stays where we drop it and reaches 6 yd (user ruling
+// 2027-01-01): up to there every enemy takes its 9 ticks, and from further away nobody is hit and
+// the rotation never presses it.
+func TestForeverChainedEssenceOfEranikusRange(t *testing.T) {
+	for _, tc := range []struct {
+		distance float64
+		reaches  bool
+	}{
+		{5, true}, {6, true}, {6.5, false}, {20, false},
+	} {
+		sim, enh := newTrinketSimWith(t, func(request *proto.RaidSimRequest) {
+			request.Raid.Parties[0].Players[0].DistanceFromTarget = tc.distance
+		}, 2, 30, common.ChainedEssenceOfEranikus)
+		use := enh.GetMajorCooldown(core.ActionID{ItemID: common.ChainedEssenceOfEranikus})
+		cloud := enh.GetSpell(core.ActionID{SpellID: 1300240})
+		if got := use.ShouldActivate(sim, enh.GetCharacter()); got != tc.reaches {
+			t.Errorf("%g yd: the rotation wants the use: %t, want %t", tc.distance, got, tc.reaches)
+		}
+		at(sim, 1, func(sim *core.Simulation) {
+			if !use.Spell.Cast(sim, enh.CurrentTarget) {
+				t.Errorf("%g yd: the use didn't cast", tc.distance)
+			}
+		})
+		runSim(sim)
+		for _, target := range sim.Encounter.TargetUnits {
+			m := cloud.SpellMetrics()[target.UnitIndex]
+			if ticks := m.Ticks + m.CritTicks; ticks != core.TernaryInt32(tc.reaches, 9, 0) {
+				t.Errorf("%g yd: %s took %d ticks, want 9 in reach and 0 out of it", tc.distance, target.Label, ticks)
+			}
+		}
+	}
+}
+
 // Chained Essence of Eranikus' cloud ticks 140 Nature on every enemy every 2 sec, 9 times
 // before it ends at 20 sec. The ticks can crit (210). It has a 10 min cooldown and puts the
 // other burst trinkets on a 20 sec cooldown.

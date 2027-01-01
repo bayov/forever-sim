@@ -155,6 +155,9 @@ def item_facts(c, ids, pool):
         if r.returncode != 0:
             sys.exit(f"rotopt -gear-pool-why failed: {r.stdout[-2000:]}{r.stderr[-2000:]}")
         facts = {int(k): v for k, v in json.load(open(out)).items()}
+    for iid, why in no_picks().items():
+        if iid in facts:
+            facts[iid]["reasons"].append({"rule": "no pick", "why": why})
     # A two-hander list's search also tries one handers, but the list never ranks them.
     if c.spec["weapons"] == "two-hand":
         for iid, f in facts.items():
@@ -198,6 +201,11 @@ def versions_of(c, slots):
     raid = {n: list(dict.fromkeys(raid_twin(c, i) or i for i in l or [])) for n, l in slots.items()}
     linked = {n: list(l or []) for n, l in slots.items()}
     return [("as linked", linked)] + ([("with the raid versions", raid)] if raid != linked else [])
+
+
+def no_picks(path=os.path.join(ROOT, "tools/rotopt/phase0_content.json")):
+    """The items a list only swaps in, never picks, with the reason ("noPick" in the hand check, swap_only in bis_phase0.sh)."""
+    return {int(k): v["noPick"] for k, v in json.load(open(path)).items() if v.get("noPick")}
 
 
 def class_cant(f):
@@ -291,7 +299,8 @@ def fill(c, facts, gear, g):
     name = GEAR_SLOTS[g]
     ours = [c.picks[g]] + ([c.picks[PAIRS[g]]] if g in PAIRS else [])
     ours += [e["id"] for e in c.bis["slots"].get(name, [])
-             if not e.get("zero") and e.get("avail") not in ("out", "infeasible", "skipped")]
+             if not e.get("zero") and not any(r["rule"] == "no pick" for r in facts.get(e["id"], {}).get("reasons", ()))
+             and e.get("avail") not in ("out", "infeasible", "skipped")]
     return next((i for i in ours if i and not clash(c, facts, gear, g, i)), 0)
 
 

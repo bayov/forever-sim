@@ -216,7 +216,8 @@ def check_partial(ids):
 
 def plan(run, commit, heal_groups=None, heal_presets=None, logs=(), modes=('dps', 'tank', 'heal'), dps_ids=None, dps_n=None):
     """The worker sessions of a run: [{'session', 'mode', 'presets' or 'ids', 'main', 'carriesFrom', 'estimate', 'command'}]."""
-    import tankheal
+    import no_pick, tankheal
+    no_pick.check()
     sessions = []
     cmd = lambda name, *more: ' '.join(['python3 tools/dps_report/parallel.py worker', run, name, '--commit', commit, *more])  # noqa: E731
     if 'tank' in modes:

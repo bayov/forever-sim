@@ -876,6 +876,26 @@ a button in every Dwarf-capable request: 0.6 for the warrior and paladin, 0.35 f
 +17.5 at 0.6 against +24.6 at 0.35 (seed 1). The warrior's and paladin's 0.35 was not tried; the threshold is a knob
 for the next search. The GCD the live run no longer spends on it is a small bias for the button, as for the others.
 
+### Vigilance Charm and The Lion Horn of Stormwind (2027-01-01)
+
+Both have their effects since 2027-01-01 (`sim/common/forever_item_procs.go` says what the client gives). Each was
+scored in each trinket slot of the shipped paladin and bear presets, for the trinket worn there: the mean of the four
+Hyjal bosses, `-labeled -gaps`, 5,000 fights a boss on each of seeds 3 and 4, in points (± one standard error).
+
+| Preset | First trinket | Vigilance | Lion Horn | Second trinket | Vigilance | Lion Horn |
+|---|---|---|---|---|---|---|
+| Paladin Max threat | Blackhand's Breadth | −0.7 (0.2) | −2.2 (0.2) | Rune of the Guard Captain | +0.5 (0.2) | −0.9 (0.2) |
+| Paladin Balanced | Onyxia Blood Talisman | +3.1 (0.6) | −1.5 (0.5) | Frostwolf Insignia Rank 6 | +4.7 (0.6) | +0.6 (0.5) |
+| Paladin Max survival | Onyxia Blood Talisman | −6.7 (1.3) | −6.7 (1.1) | Frostwolf Insignia Rank 6 | −2.1 (1.3) | −3.0 (1.0) |
+| Bear Max threat | Cannonball Runner | −5.8 (0.3) | −5.3 (0.3) | Darkmoon Card: Heroism | +0.4 (0.2) | +1.2 (0.2) |
+| Bear Balanced | Darkmoon Card: Heroism | +1.0 (0.5) | +2.4 (0.5) | Seed of Eternity | −4.1 (0.6) | −2.1 (0.4) |
+| Bear Max survival | Darkmoon Card: Heroism | −2.0 (1.4) | −6.2 (1.4) | Defender's Grip Stabilizer | −0.9 (1.7) | −4.0 (1.3) |
+
+Vigilance Charm is a defensive use, which the autocast never presses in a tank score, so its runs have a line of
+their own above the autocast: cast it with 60 sec or less left. On seed 2 (2,000 fights) 45 to 75 sec were level,
+and the pull, 150 and 120 sec were worse. It has one use a fight whenever it's pressed (6 min cooldown). **A
+preset that wears it needs that line, and a gear search without it scores the charm as its 10 Strength alone.**
+
 ### The threat curve
 
 **f(x) = E[min(x, D)]** (2026-12-14, the user's choice; `tankscore.ThreatCurve`): D is what the hungriest DPS members

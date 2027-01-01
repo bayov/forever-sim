@@ -65,6 +65,9 @@ def stale():
 
 
 def main(argv):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import no_pick
+    no_pick.check()
     if argv == ['--stale']:
         return stale()
     base, bench, ids = 'origin/master', set(), {'dps': set(), 'tank': set(), 'heal': set()}
