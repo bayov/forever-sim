@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.17838
+  weights: 0.17763
   weights: 0
-  weights: 0.81016
-  weights: 0
-  weights: 0
+  weights: 0.79673
   weights: 0
   weights: 0
   weights: 0
   weights: 0
   weights: 0
-  weights: 8.39904
-  weights: 8.56786
+  weights: 0
+  weights: 0
+  weights: 7.64083
+  weights: 8.32745
   weights: 0
   weights: 0
   weights: 0
@@ -99,378 +99,378 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-BalanceSynthetic(Phase1)"
  value: {
-  dps: 938.25133
-  tps: 671.71896
+  dps: 926.43517
+  tps: 663.39151
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-CenarionRaiment"
  value: {
-  dps: 686.98767
-  tps: 494.79518
+  dps: 677.20467
+  tps: 488.02072
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Champion'sRefuge"
  value: {
-  dps: 754.42967
-  tps: 542.85956
+  dps: 741.87283
+  tps: 534.09427
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Champion'sSanctuary"
  value: {
-  dps: 711.25083
-  tps: 512.81934
+  dps: 699.844
+  tps: 504.84874
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Champion'sWildhide"
  value: {
-  dps: 768.97917
-  tps: 553.14383
+  dps: 757.05417
+  tps: 544.8212
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralSynthetic(Phase1)"
  value: {
-  dps: 873.59717
-  tps: 626.72472
+  dps: 853.7095
+  tps: 612.80203
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralSyntheticStrengthTrinket(Phase1)-998115"
  value: {
-  dps: 922.1825
-  tps: 660.47276
+  dps: 910.86367
+  tps: 652.53132
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralTankSynthetic(Phase1)"
  value: {
-  dps: 873.57983
-  tps: 626.70695
+  dps: 853.69117
+  tps: 612.78334
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralTankSyntheticArmorTrinket(Phase1)-990815"
  value: {
-  dps: 922.0685
-  tps: 660.35896
+  dps: 910.77717
+  tps: 652.44502
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralheartRaiment"
  value: {
-  dps: 711.8905
-  tps: 512.6318
+  dps: 700.922
+  tps: 504.92553
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FeralheartRaiment-1667"
  value: {
-  dps: 718.92617
-  tps: 518.79517
+  dps: 708.6275
+  tps: 511.55929
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FieldMarshal'sRefuge"
  value: {
-  dps: 771.77517
-  tps: 554.93776
+  dps: 759.04583
+  tps: 546.08314
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FieldMarshal'sSanctuary"
  value: {
-  dps: 716.647
-  tps: 516.59441
+  dps: 700.40983
+  tps: 505.25895
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-FieldMarshal'sWildhide"
  value: {
-  dps: 803.378
-  tps: 577.12306
+  dps: 790.3605
+  tps: 567.93422
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-GrovekeeperEclipse"
  value: {
-  dps: 877.41417
-  tps: 628.96298
+  dps: 864.796
+  tps: 620.16308
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-GrovekeeperFerocity"
  value: {
-  dps: 719.31433
-  tps: 518.68606
+  dps: 707.40517
+  tps: 510.20473
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-GrovekeeperRage"
  value: {
-  dps: 710.10817
-  tps: 511.81661
+  dps: 700.31817
+  tps: 504.89103
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-GrovekeeperRaiment"
  value: {
-  dps: 782.05367
-  tps: 561.81148
+  dps: 769.76733
+  tps: 553.2057
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Haruspex'sGarb"
  value: {
-  dps: 796.7335
-  tps: 572.18338
+  dps: 785.55133
+  tps: 564.33901
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-LieutenantCommander'sRefuge"
  value: {
-  dps: 754.42967
-  tps: 542.85956
+  dps: 741.87283
+  tps: 534.09427
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-LieutenantCommander'sSanctuary"
  value: {
-  dps: 711.25083
-  tps: 512.81934
+  dps: 699.844
+  tps: 504.84874
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-LieutenantCommander'sWildhide"
  value: {
-  dps: 768.97917
-  tps: 553.14383
+  dps: 757.05417
+  tps: 544.8212
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-RestorationDruidSynthetic(Phase1)"
  value: {
-  dps: 887.11817
-  tps: 635.90481
+  dps: 873.56667
+  tps: 626.32459
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-StormrageRaiment"
  value: {
-  dps: 663.1065
-  tps: 477.67173
+  dps: 655.35467
+  tps: 472.29912
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-SymbolsofUnendingLife"
  value: {
-  dps: 870.80267
-  tps: 624.69778
+  dps: 852.27633
+  tps: 611.4919
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Warlord'sRefuge"
  value: {
-  dps: 771.77517
-  tps: 554.93776
+  dps: 759.04583
+  tps: 546.08314
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Warlord'sSanctuary"
  value: {
-  dps: 716.64867
-  tps: 516.59631
+  dps: 700.4115
+  tps: 505.26102
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-AllItems-Warlord'sWildhide"
  value: {
-  dps: 803.378
-  tps: 577.12306
+  dps: 790.3605
+  tps: 567.93422
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Average-Default"
  value: {
-  dps: 960.4996
-  tps: 687.24621
+  dps: 942.89479
+  tps: 674.90117
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 940.88617
-  tps: 673.45985
+  dps: 927.94317
+  tps: 664.38504
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 940.88617
-  tps: 673.45985
+  dps: 927.94317
+  tps: 664.38504
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 976.48083
-  tps: 697.69732
+  dps: 959.815
+  tps: 686.03377
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 664.53533
-  tps: 474.2162
+  dps: 652.89333
+  tps: 466.06681
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 664.53533
-  tps: 474.2162
+  dps: 652.89333
+  tps: 466.06681
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 878.2775
-  tps: 629.97858
+  dps: 861.60833
+  tps: 618.3139
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 888.18633
-  tps: 630.69446
+  dps: 866.77133
+  tps: 615.62157
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 888.18633
-  tps: 630.69446
+  dps: 866.77133
+  tps: 615.62157
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 897.9525
-  tps: 637.34824
+  dps: 881.55917
+  tps: 625.82378
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 790.33783
-  tps: 560.20694
+  dps: 776.1085
+  tps: 550.24679
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 790.33783
-  tps: 560.20694
+  dps: 776.1085
+  tps: 550.24679
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-NightElf-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 804.91583
-  tps: 567.93312
+  dps: 797.41833
+  tps: 561.82054
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 932.668
-  tps: 667.51067
+  dps: 919.2065
+  tps: 658.27033
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 932.668
-  tps: 667.51067
+  dps: 919.2065
+  tps: 658.27033
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 951.3925
-  tps: 679.50646
+  dps: 932.4025
+  tps: 666.14396
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 661.65767
-  tps: 472.20027
+  dps: 649.3835
+  tps: 463.60637
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 661.65767
-  tps: 472.20027
+  dps: 649.3835
+  tps: 463.60637
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 849.41
-  tps: 609.77419
+  dps: 836.85417
+  tps: 600.98723
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 878.592
-  tps: 623.89775
+  dps: 858.22017
+  tps: 609.54041
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 878.592
-  tps: 623.89775
+  dps: 858.22017
+  tps: 609.54041
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 873.88417
-  tps: 620.36857
+  dps: 863.09833
+  tps: 612.80568
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 782.65433
-  tps: 554.68594
+  dps: 769.29533
+  tps: 545.33402
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 782.65433
-  tps: 554.68594
+  dps: 769.29533
+  tps: 545.33402
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-Settings-Tauren-level60_phase1_synthetic-Default-level60_wrath-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 785.95
-  tps: 556.74134
+  dps: 773.465
+  tps: 548.00281
  }
 }
 dps_results: {
  key: "TestP1Balance-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 942.66683
-  tps: 674.74416
+  dps: 930.99467
+  tps: 666.56442
  }
 }

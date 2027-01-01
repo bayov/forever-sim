@@ -332,13 +332,19 @@ func (spell *Spell) spellCritRating(_ *Unit) float64 {
 	return spell.Unit.stats[stats.SpellCrit] +
 		spell.BonusCritRating
 }
+
+// SpellCritChance is the spell's chance to crit the target, less what a higher level target takes
+// off it under Forever (SpellCritSuppression in NewAttackTable, which is 0 in Classic and for a
+// friendly target, so a HoT's ticks lose nothing).
 func (spell *Spell) SpellCritChance(target *Unit) float64 {
-	// TODO: Classic verify crit suppression
-	return spell.spellCritRating(target)/(SpellCritRatingPerCritChance*100) +
+	critChance := spell.spellCritRating(target)/(SpellCritRatingPerCritChance*100) +
 		target.GetSchoolCritTakenChance(spell) +
 		(spell.Unit.GetSchoolBonusCritChance(spell) / (SpellCritRatingPerCritChance * 100)) +
 		spell.Unit.critChanceAgainst(target)
-	// - spell.Unit.AttackTables[target.UnitIndex][spell.CastType].SpellCritSuppression
+	if suppression := spell.Unit.AttackTables[target.UnitIndex][spell.CastType].SpellCritSuppression; suppression > 0 {
+		return max(0, critChance-suppression)
+	}
+	return critChance
 }
 func (spell *Spell) MagicCritCheck(sim *Simulation, target *Unit) bool {
 	critChance := spell.SpellCritChance(target)

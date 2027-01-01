@@ -73,25 +73,26 @@ func TestOrcShamanMeleeCrit(t *testing.T) {
 	}
 }
 
-// TestOrcShamanSpellCrit checks that a mob's level doesn't change our spell crit chance, and
+// TestOrcShamanSpellCrit checks that a mob's level cuts our spell crit chance as it should, and
 // that a spell crit deals 1.5 times a normal hit.
 //
-// Melee crit is cut against higher mobs (TestOrcShamanMeleeCrit), but spell crit isn't. On
-// the beta our spells crit on 13% of hits against level 33 mobs with 12.3% on the sheet, but
-// on only 4% against level 34 mobs. So a cut at 4 levels up is still open (notes.md). We
-// check Lightning Bolt, Earth Shock, Flame Shock's direct part and a Searing Totem attack.
+// A target 2 levels up takes 0.3 points off and one 3 or more up 2.1, less than off melee crit
+// (TestOrcShamanMeleeCrit; user ruling 2027-01-01, Forever's Warcraft Logs, core's
+// SpellCritSuppression). Before, none took any: on the beta our spells crit on 13% of hits against
+// level 33 mobs with 12.3% on the sheet, but on only 4% against level 34 mobs. We check Lightning Bolt, Earth Shock, Flame Shock's direct part and a Searing Totem attack.
 func TestOrcShamanSpellCrit(t *testing.T) {
 	cases := []struct {
 		name               string
 		level, targetLevel int32
 		weapon             int32
+		cut                float64
 	}{
-		{"level 60 against a level 63 boss", 60, 63, darkEdge},
-		{"level 30 against a level 34", 30, 34, whirlwind},
-		{"level 30 against a level 33", 30, 33, whirlwind},
-		{"level 30 against Vishas (level 32)", 30, 32, whirlwind},
-		{"the same level", 30, 30, whirlwind},
-		{"5 levels below us", 30, 25, whirlwind},
+		{"level 60 against a level 63 boss", 60, 63, darkEdge, 0.021},
+		{"level 30 against a level 34", 30, 34, whirlwind, 0.021},
+		{"level 30 against a level 33", 30, 33, whirlwind, 0.021},
+		{"level 30 against Vishas (level 32)", 30, 32, whirlwind, 0.003},
+		{"the same level", 30, 30, whirlwind, 0},
+		{"5 levels below us", 30, 25, whirlwind, 0},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -104,8 +105,8 @@ func TestOrcShamanSpellCrit(t *testing.T) {
 			}
 			ours := enh.GetStat(stats.SpellCrit) / (core.SpellCritRatingPerCritChance * 100)
 			for _, spell := range spells {
-				if got := spell.SpellCritChance(enh.CurrentTarget); math.Abs(got-ours) > 1e-9 {
-					t.Errorf("%s crits %.4f, want our %.4f", spell.ActionID, got, ours)
+				if got := spell.SpellCritChance(enh.CurrentTarget); math.Abs(got-max(0, ours-c.cut)) > 1e-9 {
+					t.Errorf("%s crits %.4f, want our %.4f less %.4f", spell.ActionID, got, ours, c.cut)
 				}
 			}
 			if c.targetLevel != c.level {

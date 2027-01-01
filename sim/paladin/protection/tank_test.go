@@ -675,8 +675,13 @@ func TestHolyShieldOutcomes(t *testing.T) {
 	if crits, misses := rolls(sim, pal, block, nil); crits != 0 || math.Abs(misses-want) > 0.01 {
 		t.Errorf("Forever block damage: %.3f crits, %.3f misses, want 0 and %.3f", crits, misses, want)
 	}
-	if crits, misses := rolls(sim, pal, strike, holyStrike); crits < 0.03 || math.Abs(misses-want) > 0.01 {
-		t.Errorf("Shieldsworn's strike: %.3f crits, %.3f misses, want some crits and %.3f misses", crits, misses, want)
+	// The crit roll comes after the hit roll.
+	wantCrits := strike.SpellCritChance(pal.CurrentTarget) * (1 - want)
+	if wantCrits <= 0.01 {
+		t.Fatalf("Shieldsworn's strike crits %v of the time against the level 63 boss, want a few percent", wantCrits)
+	}
+	if crits, misses := rolls(sim, pal, strike, holyStrike); math.Abs(crits-wantCrits) > 0.007 || math.Abs(misses-want) > 0.01 {
+		t.Errorf("Shieldsworn's strike: %.3f crits, %.3f misses, want %.3f and %.3f", crits, misses, wantCrits, want)
 	}
 
 	sim, classic := protSimRuleset(t, proto.Ruleset_RulesetClassic, "-00000000000001", nil)
@@ -718,6 +723,70 @@ func TestHolyShieldSetsOffNoTouchOfTheGrave(t *testing.T) {
 	}
 	if got := drains(); got != 1 {
 		t.Errorf("200 landed Holy Strikes set off Touch of the Grave %d times, want 1 (the 15 sec cooldown)", got)
+	}
+}
+
+// TestSealHitsAndTouchOfTheGrave checks that Seal of Fury's and Seal of Righteousness's hits never
+// set off an Undead paladin's Touch of the Grave while Seal of Command's does (user ruling
+// 2027-01-01, Forever's Warcraft Logs: swings with the first two's hit beside them drain no more
+// often than plain ones, swings with Seal of Command's 31.8% of the time).
+func TestSealHitsAndTouchOfTheGrave(t *testing.T) {
+	for _, c := range []struct {
+		name    string
+		talents string
+		procID  int32
+		want    int
+	}{
+		{"Seal of Fury", "", 20418, 0},
+		{"Seal of Righteousness", "", 25713, 0},
+		{"Seal of Command", "--00000001", 20947, 1},
+	} {
+		sim, pal := protSimRace(t, proto.Ruleset_RulesetForever, proto.Race_RaceUndead, c.talents, nil)
+		var proc *core.Spell
+		for _, s := range pal.Spellbook {
+			if s.ActionID.SpellID == c.procID && s.ProcMask.Matches(core.ProcMaskMeleeMHSpecial) {
+				proc = s
+			}
+		}
+		if proc == nil {
+			t.Fatalf("no %s hit %d", c.name, c.procID)
+		}
+		for range 200 {
+			proc.CalcAndDealDamage(sim, pal.CurrentTarget, 100, proc.OutcomeAlwaysHit)
+		}
+		got := 0
+		for _, m := range spell(t, pal, 1260189).SpellMetrics() {
+			got += int(m.Casts)
+		}
+		if got != c.want {
+			t.Errorf("200 hits of %s set off Touch of the Grave %d times, want %d", c.name, got, c.want)
+		}
+	}
+}
+
+// TestTouchOfTheGraveHeal checks the drain's damage, 4% of maximum health, and its heal: 1.25 times
+// the damage on a level 60 target and 11/12 of that on a level 63 one (user ruling 2027-01-01,
+// Forever's Warcraft Logs).
+func TestTouchOfTheGraveHeal(t *testing.T) {
+	for _, c := range []struct {
+		level int32
+		want  float64
+	}{{60, 1.25}, {63, 1.25 * 11 / 12}} {
+		sim, pal := protSimRace(t, proto.Ruleset_RulesetForever, proto.Race_RaceUndead, "", nil)
+		target := pal.CurrentTarget
+		target.Level = c.level
+		drain := spell(t, pal, 1260189)
+		drain.BonusHitRating = 1e6
+		pal.RemoveHealth(sim, pal.MaxHealth()/2)
+		before := pal.CurrentHealth()
+		drain.ApplyEffects(sim, target, drain)
+		damage := drain.SpellMetrics()[target.UnitIndex].TotalDamage
+		if want := pal.MaxHealth() * 0.04; math.Abs(damage-want) > 0.5 { // a whole number
+			t.Errorf("level %d: the drain does %.2f, want %.2f", c.level, damage, want)
+		}
+		if got := (pal.CurrentHealth() - before) / damage; math.Abs(got-c.want) > 1e-6 {
+			t.Errorf("level %d: the drain heals %.4f times its damage, want %.4f", c.level, got, c.want)
+		}
 	}
 }
 

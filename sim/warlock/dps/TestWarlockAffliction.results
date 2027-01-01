@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.28322
+  weights: 0.28935
   weights: 0
-  weights: 0.88937
-  weights: 0
-  weights: 0
+  weights: 0.87284
   weights: 0
   weights: 0
   weights: 0
   weights: 0
   weights: 0
-  weights: 4.17789
-  weights: 9.77357
+  weights: 0
+  weights: 0
+  weights: 4.60154
+  weights: 9.66175
   weights: 0
   weights: 0
   weights: 0
@@ -99,182 +99,182 @@ stat_weights_results: {
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Champion'sDreadgear"
  value: {
-  dps: 990.13
-  tps: 814.65617
+  dps: 971.254
+  tps: 799.55472
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Champion'sThreads"
  value: {
-  dps: 923.93333
-  tps: 762.11464
+  dps: 905.96167
+  tps: 747.73924
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-DeathmistRaiment"
  value: {
-  dps: 915.90767
-  tps: 754.26349
+  dps: 898.57517
+  tps: 740.3969
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-DeathmistRaiment-1681"
  value: {
-  dps: 914.32517
-  tps: 752.08463
+  dps: 896.6975
+  tps: 737.9828
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-DemonheartRaiment"
  value: {
-  dps: 1026.24767
-  tps: 841.91709
+  dps: 1009.07533
+  tps: 828.17985
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Demoniac'sThreads"
  value: {
-  dps: 981.723
-  tps: 807.17613
+  dps: 962.54733
+  tps: 791.83547
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Doomcaller'sAttire"
  value: {
-  dps: 1064.28217
-  tps: 871.42237
+  dps: 1045.65483
+  tps: 856.51948
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-FelheartRaiment"
  value: {
-  dps: 920.1265
-  tps: 752.76067
+  dps: 903.39433
+  tps: 739.37552
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-FieldMarshal'sThreads"
  value: {
-  dps: 967.51333
-  tps: 796.16875
+  dps: 948.44467
+  tps: 780.91518
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Hazza'rah'sCharmofDestruction-19957"
  value: {
-  dps: 1060.47833
-  tps: 869.52017
+  dps: 1039.5865
+  tps: 852.80619
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 828.17733
-  tps: 684.95101
+  dps: 811.3635
+  tps: 671.49954
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-LieutenantCommander'sDreadgear"
  value: {
-  dps: 990.13
-  tps: 814.65617
+  dps: 971.254
+  tps: 799.55472
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-LieutenantCommander'sThreads"
  value: {
-  dps: 923.93333
-  tps: 762.11464
+  dps: 905.96167
+  tps: 747.73924
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-NemesisRaiment"
  value: {
-  dps: 988.6425
-  tps: 803.89109
+  dps: 971.075
+  tps: 789.92749
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-PlagueheartRaiment"
  value: {
-  dps: 1130.321
-  tps: 811.53002
+  dps: 1110.11633
+  tps: 797.51919
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-TheBlackBook-19337"
  value: {
-  dps: 1058.62567
-  tps: 868.03844
+  dps: 1038.662
+  tps: 852.0671
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 1079.37767
-  tps: 884.8816
+  dps: 1060.16417
+  tps: 869.51044
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-AllItems-Warlord'sThreads"
  value: {
-  dps: 968.80583
-  tps: 797.14277
+  dps: 950.291
+  tps: 782.33173
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Average-Default"
  value: {
-  dps: 1088.29709
-  tps: 891.58343
+  dps: 1068.77159
+  tps: 875.96329
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-FullBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 1085.3965
-  tps: 889.45133
+  dps: 1064.66817
+  tps: 872.86888
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-FullBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 1085.3965
-  tps: 889.45133
+  dps: 1064.66817
+  tps: 872.86888
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-FullBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 1071.68667
-  tps: 884.34313
+  dps: 1052.04167
+  tps: 868.62796
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-NoBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 916.0865
-  tps: 760.6372
+  dps: 897.63017
+  tps: 745.87085
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-NoBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 916.0865
-  tps: 760.6372
+  dps: 897.63017
+  tps: 745.87085
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-Settings-Gnome-level60_phase1_synthetic-Affliction Warlock-level60_affliction-NoBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 942.53583
-  tps: 779.1877
+  dps: 920.93917
+  tps: 761.90554
  }
 }
 dps_results: {
  key: "TestWarlockAffliction-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1083.6565
-  tps: 888.06396
+  dps: 1063.06567
+  tps: 871.59163
  }
 }

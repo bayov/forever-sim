@@ -627,7 +627,8 @@ at 3,000 within 10 of their old scores (Human Balanced 2432.0 to 2422.5, Undead 
   2793 / 2935, Chromaggus 1467 / 1446 / 1582. It leads on every encounter by about the same, fear or no fear, so
   it is not Will of the Forsaken (the scoring fights leave Panic and Bellowing Roar out anyway). It is Forever's
   Touch of the Grave (`sim/core/racials_forever.go`): every ability rolls 20% to drain up to 5% of max health, at
-  most once every 15 sec, as Shadow damage that heals the tank. Against Human it is +26 to +47 SafeDPS a fight (the
+  most once every 15 sec, as Shadow damage that heals the tank (since 2027-01-01 Seal of Fury's and Seal of
+  Righteousness's hits don't roll it and it heals 1.25 times the drain; the numbers here are from before). Against Human it is +26 to +47 SafeDPS a fight (the
   drain's damage at Righteous Fury's threat) and 3 to 23 less healing needed. The drain is modelled at its cap
   ("up to" isn't published), so this is the racial's upper bound: a call (below). Undead's 10 Shadow resistance
   and its base stats (below Human's but for Spirit) don't explain it. Night Elf is second, a tie at Max threat

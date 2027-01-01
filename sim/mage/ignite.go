@@ -8,11 +8,6 @@ import (
 
 const IgniteTicks = 2
 
-// igniteLevelMultiplier is the share of an Ignite that reaches a target of targetLevel.
-func igniteLevelMultiplier(mageLevel int32, targetLevel int32) float64 {
-	return 1 - float64(min(max(targetLevel-mageLevel, 0), 3))/36
-}
-
 // Ignite: Fire crits burn the target for 8% of the crit's damage per point over 4 sec (2 ticks).
 //
 // A new crit adds its share to what is left of the mage's own Ignite on the target and starts the
@@ -20,7 +15,7 @@ func igniteLevelMultiplier(mageLevel int32, targetLevel int32) float64 {
 // Ignites, 12,845 ticks): ticks match this up to 7 crits, past Classic's 5, never crit, and each
 // mage keeps their own. Fireball's and Pyroblast's DoT crits add nothing.
 //
-// The ticks lose 1/36 for each level the target is above the mage: 11/12 of 40% on a raid boss,
+// The ticks lose 1/36 for each level the target is above the mage (core.LevelPayoutShare): 11/12 of 40% on a raid boss,
 // 17/18 on a level 62 mob and all of it at level 60 (the same logs; the mage's other Fire hits lose
 // nothing). Only level 60 mages were measured.
 //
@@ -82,7 +77,7 @@ func (mage *Mage) applyIgnite() {
 		dot := mage.Ignite.Dot(result.Target)
 		newDamage := result.Damage * igniteMultiplier
 		if mage.Env.IsForever() {
-			newDamage *= igniteLevelMultiplier(mage.Level, result.Target.Level)
+			newDamage *= core.LevelPayoutShare(mage.Level, result.Target.Level)
 		}
 		outstanding := 0.0
 		if dot.IsActive() {

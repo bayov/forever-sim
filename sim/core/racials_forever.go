@@ -577,10 +577,12 @@ func applyEureka(spell *Spell, scope uint8, pct eurekaPercent, sign float64) {
 // no coefficient, so the drain was 5% of maximum health (docs/tank_warrior.md, Racials 2026-11-24).
 // The server hotfixes of build 71346 (push 114672, wago.tools; Blizzard's hotfixes of 2026-12-08)
 // take SpellEffect 1269533/1269548/1269551 of 1260189/1260198/1260201 from 5 to 4 base points:
-// 4% of maximum health. The same post raised its healing by 25%, which only matters for survival
-// and is not modeled.
-// It is Shadow damage that cannot crit, cannot proc anything and heals the caster for what it
-// deals.
+// 4% of maximum health. The same post raised its healing by 25%.
+// It is Shadow damage that cannot crit, cannot proc anything and heals the caster for 1.25 times
+// what it deals, less the 1/36 a level a target above the caster's level takes off what is made of
+// a hit (LevelPayoutShare; user ruling 2027-01-01, Forever's Warcraft Logs: the heal is 1.25 times
+// the damage at level 60 and 1.143 times at 63, and wowsims/forever's EV-0355 reads 1.14 over 4,113
+// drains of 105 players). Before, it healed what it dealt.
 //
 // The triggers below share the internal cooldown (15 sec, below).
 //
@@ -626,10 +628,17 @@ func applyEureka(spell *Spell, scope uint8, pct eurekaPercent, sign float64) {
 // ticks (0 of 4,276) roll nothing as well, as the sim had them: Ignite, Deep Wound and the spikes
 // carry no direct proc mask and deal no direct hit, and Consecration's ticks are an area dot's.
 //
+// Nor do Seal of Fury's and Seal of Righteousness's hits (the same flag; user ruling 2027-01-01,
+// Forever's Warcraft Logs, white swings with the cooldown ready): with Seal of Fury's hit beside them
+// they drain 18.3% of the time (2,945 swings), plain ones 17.6%, and with Seal of Righteousness's
+// 19.6% (626), plain 17.5%. Seal of Command's hit does roll (31.8% beside a swing). Before, all
+// three rolled.
+//
 // The Blizzard hotfix of 2026-12-01 ("can no longer activate on targets affected by breakable
 // crowd control or roots, such as Frost Nova") has nothing to act on here: the sim never roots or
 // crowd-controls a target (raid bosses are immune, and a leveling Charge's stun breaks on nothing).
 func (character *Character) registerTouchOfTheGrave() {
+	const healShare = 1.25
 	actionID := ActionID{SpellID: 1260189}
 	procChance := 0.20
 	switch character.Class {
@@ -660,7 +669,7 @@ func (character *Character) registerTouchOfTheGrave() {
 			amount := character.MaxHealth() * 0.04 // 5% before the 2026-12-08 hotfixes
 			result := spell.CalcAndDealDamage(sim, target, amount, spell.OutcomeMagicHit)
 			if result.Landed() {
-				character.GainHealth(sim, result.Damage, healthMetrics)
+				character.GainHealth(sim, result.Damage*healShare*LevelPayoutShare(character.Level, target.Level), healthMetrics)
 			}
 		},
 	})

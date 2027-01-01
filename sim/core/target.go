@@ -403,6 +403,15 @@ func NewAttackTable(attacker *Unit, defender *Unit, weapon *Item) *AttackTable {
 	return newWeaponAttackTable(attacker, defender, weapon, 0)
 }
 
+// LevelPayoutShare is the share that Forever keeps of what is made of a hit's damage (an Ignite, the
+// heal of Touch of the Grave) on a target above the attacker's level: 1/36 less a level, up to 3.
+// Measured on Ignite (sim/mage/ignite.go); wowsims/forever's EV-0355 reads the same on other bleeds,
+// copies and leeches, as a level 60 creature's health over one of the target's level (0.971, 0.943
+// and 0.916).
+func LevelPayoutShare(attackerLevel int32, targetLevel int32) float64 {
+	return 1 - float64(min(max(targetLevel-attackerLevel, 0), 3))/36
+}
+
 // newWeaponAttackTable is the attack table for a weapon whose skill is skillGap below the most
 // for the attacker's level.
 func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap float64) *AttackTable {
@@ -501,7 +510,16 @@ func newWeaponAttackTable(attacker *Unit, defender *Unit, weapon *Item, skillGap
 		// A weapon below full skill crits 0.04% less for each point, like the client's character
 		// sheet shows (the beta's 10-10 export at Unarmed 85 of 150).
 		table.MeleeCritSuppression += (baseWeaponSkill - cappedSkill) * 0.0004
-		table.SpellCritSuppression = UnitLevelFloat64(defender.Level-attacker.Level, 0, 0, 0.003, 0.021)
+		// Under Forever spells lose crit against a target above the caster's level: none at +1, 0.3
+		// points at +2 and 2.1 at +3 (user ruling 2027-01-01, Forever's Warcraft Logs, two separate
+		// checks: 441,000 hits crit 2.3 points less at level 63 [1.9, 2.7], about 0.6 less at 62 and
+		// none at 61, and about 1,000 player-reports 1.9 less at 63 [1.5, 2.3] and 0 to 0.3 at 62; 0,
+		// 1 and 3 points at 63 are ruled out). The target's level counts, not being a boss. DoT
+		// ticks, item procs and poisons lose it too, heals don't. Before, and still in Classic, no
+		// spell lost any (SpellCritChance); wowsims/forever has no such cut.
+		if attacker.Env != nil && attacker.Env.IsForever() {
+			table.SpellCritSuppression = UnitLevelFloat64(defender.Level-attacker.Level, 0, 0, 0.003, 0.021)
+		}
 	} else {
 
 		levelDelta := 0.0004 * 5 * float64(defender.Level-attacker.Level)
