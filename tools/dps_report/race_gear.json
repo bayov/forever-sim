@@ -178,26 +178,27 @@
   "bonusStats": {
    "MeleeHit": -1.0,
    "MeleeCrit": 0.154,
-   "Agility": 4.198,
-   "Intellect": 2.747,
-   "AttackPower": 1.263,
-   "RangedAttackPower": 1.263,
-   "Strength": 0.273
+   "Agility": 4.357,
+   "Intellect": 2.417,
+   "AttackPower": 1.259,
+   "RangedAttackPower": 1.668,
+   "Strength": 0.272
   },
   "shares": {
-   "Agility": 42.0,
-   "Intellect": 27.5,
-   "CritRating": 21.5,
+   "Agility": 43.6,
+   "Intellect": 24.2,
+   "CritRating": 21.6,
    "AttackPowerBoth": 6.3,
-   "Strength": 2.7
+   "Strength": 2.7,
+   "RangedAttackPower": 1.6
   },
-  "dpsPreset": 1126.67,
-  "dpsSwap": 1132.1,
-  "gain": 5.43,
-  "se": 0.07,
+  "dpsPreset": 1134.3,
+  "dpsSwap": 1140.76,
+  "gain": 6.46,
+  "se": 0.08,
   "seUnpaired": 0.42,
   "keep": true,
-  "note": "1% hit over the cap re-spent as 4.2 Agility, 2.7 Intellect, 0.15% crit and 1.3 attack power"
+  "note": "1% hit over the cap re-spent as 4.4 Agility, 2.4 Intellect, 0.15% crit and 1.7 ranged attack power"
  },
  "hunter__lone-wolf.SkyborneHighOrder": {
   "build": "hunter__lone-wolf",
