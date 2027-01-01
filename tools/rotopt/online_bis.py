@@ -167,6 +167,20 @@ def name_of(c, iid):
     return c.items[iid]["name"] if iid in c.items else f"item {iid}"
 
 
+def same_name(c, iid):
+    """The other items of our database with this item's name but another item level, as [[id, item level]]:
+    a crafted and a raid tier piece can share a name, and a page's item may be matched to the wrong one."""
+    if not hasattr(c, "by_name"):
+        c.by_name = collections.defaultdict(list)
+        for i, item in c.items.items():
+            c.by_name[item["name"]].append(i)
+    item = c.items.get(iid)
+    if not item:
+        return []
+    ilvl = item.get("ilvl", 0)
+    return [[i, c.items[i].get("ilvl", 0)] for i in sorted(c.by_name[item["name"]]) if c.items[i].get("ilvl", 0) != ilvl]
+
+
 def cant_wear(f, name):
     """Why the character can't wear the item in the list slot at all, or ""."""
     if not f["inDB"]:
@@ -521,12 +535,18 @@ def score_list(c, sets, pool, folder):
                     status, text = explain(c, iid, name, facts[iid], shortlist)
                     items[(name, iid)] = {"slot": name, "id": iid, "name": name_of(c, iid), "status": status, "why": text,
                                           "obtainable": not cant_get(facts[iid]) and facts[iid]["inDB"], "on": []}
+                    others = same_name(c, iid)
+                    if others:
+                        items[(name, iid)].update(ilvl=c.items[iid].get("ilvl", 0), sameName=others)
                     for k in ("effect", "hidden"):
                         if facts[iid].get(k):
                             items[(name, iid)][k] = facts[iid][k]
                 items[(name, iid)]["on"].append([s.get("source"), s.get("variant"), n + 1])
                 if items[(name, iid)]["status"] in ("never", "cut") and not cant_wear(facts[iid], name):
                     add_swap(iid, name)
+    shared = [i for i in items.values() if i.get("sameName")]
+    if shared:
+        log(f"{c.key}: {len(shared)} online items share their name with an item of another item level, the report names both IDs")
     # The full sets come after the swaps, which take our use values.
     full = {}  # a full set's gear -> its entry
     for r in results:
@@ -737,6 +757,10 @@ def spec_lines(doc, l):
             lambda x: f"{source(x[0])}: {x[1]['name']} ({x[1]['slot']}) by {x[1]['byName']}; {x[1]['why']}")
     section("Listed items we passed over", [(s, r) for s in pages(l) for r in s["skipped"]],
             lambda x: f"{source(x[0])}: {x[1]['name']} ({', '.join(str(v) for v in (x[1]['id'], x[1]['slot']) if v)}): {x[1]['why']}")
+    section("Names that belong to more than one item, so check the page means this one", [i for i in items if i.get("sameName")],
+            lambda i: f"{i['name']} ({i['slot']}): scored as {i['id']} (item level {i['ilvl']}), but "
+                      + ", ".join(f"{n} (item level {v})" for n, v in i["sameName"]) + " has the same name; on "
+                      + ", ".join(sorted({f"{a} ({b})" if b else str(a) for a, b, _ in i["on"] if a != OWN}) or ["our own list"]))
     section("Online sets with items the sim may sell short", [s for s in l["sets"] if s["doubts"]],
             lambda s: f"{sources(s)}: {'; '.join(s['doubts'])}")
     return out

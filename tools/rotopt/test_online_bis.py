@@ -195,6 +195,12 @@ def test_why_our_list_doesnt_rank_an_item(fact, entry, shortlist, status):
     assert got == status and why
 
 
+def test_a_name_two_items_share_is_reported():
+    c, _ = context(i201={"name": "Spaulders", "ilvl": 60}, i202={"name": "Spaulders", "ilvl": 71}, i203={"name": "Spaulders", "ilvl": 60})
+    assert ob.same_name(c, 201) == [[202, 71]] and ob.same_name(c, 202) == [[201, 60], [203, 60]]
+    assert not ob.same_name(c, 204) and not ob.same_name(c, 999)
+
+
 def test_a_weapon_our_search_never_tries_in_that_hand():
     c, facts = context()
     c.spec["mhTypes"] = "Dagger"
@@ -318,12 +324,13 @@ def test_report():
                      "filled": [{"slot": "neck", "id": 2, "name": "Ours"}],
                      "replaced": [{"slot": "legs", "id": 9, "name": "Later Legs", "by": 1, "byName": "Our Legs", "why": "phase 3"}],
                      "skipped": [{"slot": "feet", "id": 999, "name": "item 999", "why": "not in our item database"}]}],
-           "items": [dict(item, status="never", why="no row", swap=scores(3, "wins")),
+           "items": [dict(item, status="never", why="no row", swap=scores(3, "wins"), ilvl=60, sameName=[[301, 71]]),
                      dict(item, id=202, name="Cap", status="rule", why="phase 3", obtainable=False, swap=scores(9, "wins"))]}
     text = ob.markdown([{"spec": "arms", "notes": [], "lists": [lst]}, {"spec": "fury", "notes": ["we have no list"], "lists": []}], 1)
     assert "| arms | 1000.0 | 996.0 | -4.0 ± 0.2 | ours wins | [guide](http://g) | no date |" in text
     wins = text.split("### Single items that beat our pick")[1].split("###")[0]
     assert "Hat (201, head): +3.0 ± 0.2 DPS" in wins and "Cap" not in wins
-    for line in ("neck (Ours)", "Later Legs (legs) by Our Legs; phase 3", "item 999 (999, feet): not in our item database", "we have no list"):
+    for line in ("neck (Ours)", "Later Legs (legs) by Our Legs; phase 3", "item 999 (999, feet): not in our item database", "we have no list",
+                 "Hat (head): scored as 201 (item level 60), but 301 (item level 71) has the same name"):
         assert line in text
     assert "%" not in text  # gains are never in percent (user, 2026-12-31)
