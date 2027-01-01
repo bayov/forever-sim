@@ -41,8 +41,8 @@ def context(two_hand=False, **items):
     facts = {}
     for name in ob.SLOT_NAMES:
         for i in OURS[name] + MORE.get(name, []) + PAGE[name]:
-            facts[i] = {"inDB": True, "inPool": True, "reasons": [],
-                        "slots": [name + "1", name + "2"] if name in ("finger", "trinket") else [name]}
+            at = [name + "1", name + "2"] if name in ("finger", "trinket") else [name]
+            facts[i] = {"inDB": True, "inPool": True, "reasons": [], "slots": at, "poolSlots": at}
     return c, facts
 
 
@@ -193,6 +193,14 @@ def test_why_our_list_doesnt_rank_an_item(fact, entry, shortlist, status):
     facts[iid].update(fact)
     got, why = ob.explain(c, iid, "head", facts[iid], shortlist)
     assert got == status and why
+
+
+def test_a_weapon_our_search_never_tries_in_that_hand():
+    c, facts = context()
+    c.spec["mhTypes"] = "Dagger"
+    facts[215].update(slots=["mainhand", "offhand"], poolSlots=["offhand"])
+    got, why = ob.explain(c, 215, "mainhand", facts[215], {"mainhand": {215}})
+    assert got == "cut" and "only tries Dagger weapons as the mainhand" in why
 
 
 def test_verdicts():

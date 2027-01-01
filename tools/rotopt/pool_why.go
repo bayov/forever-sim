@@ -31,6 +31,9 @@ type whyRow struct {
 	Slots []string `json:"slots"`
 	// InPool is whether the search considers it, with every rule applied.
 	InPool bool `json:"inPool"`
+	// PoolSlots is the slots the search considers it in: a sword stays an off hand candidate when
+	// -gear-mh-types wants a dagger in the main hand.
+	PoolSlots []string `json:"poolSlots"`
 	// Reasons is every rule that leaves it out, none when it's a candidate.
 	Reasons []gearWhy `json:"reasons"`
 	// Once marks an item a character can only hold one of (heldOnce).
@@ -76,7 +79,7 @@ func writePoolWhy(path string, ids []int32, pool [][]gearOption, factions *facti
 	armor := armorTypesFor(player.Class, core.CharacterMaxLevel)
 	out := map[string]whyRow{}
 	for _, id := range ids {
-		row := whyRow{ID: id, Slots: []string{}, Reasons: []gearWhy{}}
+		row := whyRow{ID: id, Slots: []string{}, PoolSlots: []string{}, Reasons: []gearWhy{}}
 		item := itemsByID[id]
 		if item == nil {
 			out[strconv.Itoa(int(id))] = row
@@ -86,7 +89,10 @@ func writePoolWhy(path string, ids []int32, pool [][]gearOption, factions *facti
 		slots, _ := gearSlotsFor(player.Class, armor, item)
 		for _, slot := range slots {
 			row.Slots = append(row.Slots, gearSlotNames[slot])
-			row.InPool = row.InPool || slices.ContainsFunc(pool[slot], func(o gearOption) bool { return o.spec.Id == id })
+			if slices.ContainsFunc(pool[slot], func(o gearOption) bool { return o.spec.Id == id }) {
+				row.InPool = true
+				row.PoolSlots = append(row.PoolSlots, gearSlotNames[slot])
+			}
 		}
 		for _, w := range gearWhys[id] {
 			// What the item pool says of an item that isn't open.

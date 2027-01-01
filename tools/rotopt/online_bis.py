@@ -203,6 +203,9 @@ def explain(c, iid, name, f, shortlist):
         return "rule", "; ".join(r["why"] for r in f["reasons"])
     if cant_wear(f, name):
         return "rule", cant_wear(f, name)
+    if not any(s.rstrip("12") == name for s in f["poolSlots"]):
+        types = c.spec.get({"mainhand": "mhTypes", "offhand": "ohTypes"}.get(name))
+        return "cut", f"our search only tries {types or c.spec['weapons']} weapons as the {name}, so it was never simmed there"
     if shortlist is None:
         return "cut", "in the pool, but not on the list (no shortlist file to say how far it got)"
     if iid in shortlist.get(name, ()):
@@ -723,7 +726,7 @@ def spec_lines(doc, l):
     section("Single items that beat our pick", [i for i in wins if i["obtainable"]], lambda i: f"{label(i)}: {swap(i)}; {i['why']}{extra(i)}")
     section("Better, but not obtainable under our rules", [i for i in wins if not i["obtainable"]], lambda i: f"{label(i)}: {swap(i)}; {i['why']}{extra(i)}")
     section("Never in our pool", [i for i in items if i["status"] == "never"], lambda i: f"{label(i)}: {i['why']}; {swap(i)}{extra(i)}")
-    section("In our pool, but never simmed", [i for i in items if i["status"] == "cut"], lambda i: f"{label(i)}: {swap(i)}{extra(i)}")
+    section("In our pool, but never simmed", [i for i in items if i["status"] == "cut"], lambda i: f"{label(i)}: {swap(i)}{extra(i)}" + (f"; {i['why']}" if i["why"].startswith("our search") else ""))
     section("Left out by a rule", [i for i in items if i["status"] == "rule"],
             lambda i: f"{label(i)}: {i['why']}" + (f"; {swap(i)}" if i.get("swap") else "") + extra(i))
     by = collections.defaultdict(list)
