@@ -26,7 +26,7 @@ var defensiveUseSpecs = []struct {
 	{"../tankbench/req/druid_bear_%s.json", "../../ui/feral_tank_druid/apls/%s.apl.json", druidTank{}, bearDefensiveUses},
 	{"../tankbench/req/paladin_protection_%s.json", "../../ui/protection_paladin/apls/level60_%s.apl.json", paladinTank{}, paladinDefensiveUses},
 	{"../tankbench/req/shaman_warden_%s.json", "../../ui/warden_shaman/apls/level60_%s.apl.json", shamanTank{}, wardenDefensiveUses},
-	{"../tankbench/req/warrior_protection_%s.json", "../../ui/tank_warrior/apls/level60_%s.apl.json", warriorTank{}, warriorDefensiveUseAt},
+	{"../tankbench/req/warrior_protection_%s.json", "../../ui/tank_warrior/apls/level60_%s.apl.json", warriorTank{}, warriorDefensiveUses},
 }
 
 func readProto(t *testing.T, path string, m goproto.Message) {
@@ -148,9 +148,6 @@ func TestTankDefensiveUsesPressed(t *testing.T) {
 		base := &proto.RaidSimRequest{}
 		readProto(t, fmt.Sprintf(spec.req, "balanced"), base)
 		for _, use := range tankDefensiveUses {
-			if !spec.timing.has(use.id) {
-				continue
-			}
 			r := wearing(base, proto.ItemSlot_ItemSlotTrinket1, &proto.UIItem{Id: use.id})
 			r.SimOptions.Iterations = 10
 			tankscore.MakeTank(r, &proto.HealingModel{Hps: 2000, CadenceSeconds: 2, CadenceVariation: 1}, r.Raid.Parties[0].Players[0].TankScoring)

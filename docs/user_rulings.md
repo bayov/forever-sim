@@ -129,6 +129,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   Zul'Gurub, Blackwing Lair, Ahn'Qiraj, Naxxramas), and no holiday soulbound items. So Brilliant oils
   are out and Enhancement uses Elemental Sharpening Stone (2026-12-28). See
   [standards.md](../orchestration/standards.md#consumables).
+- Assume the user's Enhancement Shaman uses Elemental Sharpening Stone, whatever it costs. It's locked on the BiS
+  page's Consumables tab (`lock` in its `slots.json`) and in BayovCore (`LS.LOCKS` in `LoadoutSeeds.lua`) until they
+  say otherwise (user, 2027-01-01).
 - Under Forever a shaman imbue and a totem's weapon buff act as character buffs, so every class can
   add an oil or a stone on top. The shaman imbue is a class setting, not a consumable (user, 2026-10-08).
 - Enhancement presets assume we provide Windfury Totem for the group (user, 2026-10-07).

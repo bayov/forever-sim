@@ -443,6 +443,17 @@ kept its talents. At 1,000 iterations (`tankbench`, default seed) the presets be
 (Max survival unchanged). Raw output, scripts and the A/B index: `orchestration/tank_handoff/warrior/round5/`
 (`README.txt`, `ab_summary.txt`).
 
+## Balanced's consumables and the trinkets (2027-01-01)
+
+On the Phase 1 lists, in score points (mean of the four Hyjal bosses, three seeds). Balanced takes the Flask of the Titans,
+Flank au Poivre and the Mighty Rage Potion now. On its final gear (10,000 fights a boss): Natural Precision for the Titans
+-3.9, the Dumpling for Flank au Poivre -2.7, the Greater Stoneshield Potion for Mighty Rage -1.5. With Chained Essence of
+Eranikus, which is a swap and never a pick, Greater Stoneshield was 9 ahead instead.
+
+Trinkets, with every on-use trinket pressed: Balanced 18466 + 18370, with 13965 (-0.2), 19024 (-0.7) and 19287 (-1.2) about
+tied for the second; 19024's source is unsure, so the tie went to the Charm. Max survival 19024 + 18466 (18370 for 19024: -4.4,
+19287: -6.0). Max threat 18466 + 13965 (272437 for 13965: -1.2, 18370: -2.6).
+
 ## Flask after the Natural flask cut (2026-11-12)
 
 Client 70862 halved the Natural flasks (30 Stamina, a 2% zone bonus), so each preset's flask was re-picked by its own objective (tank_fairness-20261111-1): the request against copies with each other flask, 3,000 iterations at seed 1, the winners at 10,000 on seeds 1 and 2 (`abtest`, paired, six-boss mean at the preset's weight). Max survival takes the Flask of the Titans: +46.5 ± 7.8 / +41.8 ± 7.8, 1,561.5 → **1,608.2** (seed 1).
