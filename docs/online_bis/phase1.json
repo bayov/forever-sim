@@ -3344,7 +3344,7 @@
      "effectId": null
     }
    },
-   "notes": "Horde set, marked still updating. Alternatives truncated. Enchant names as on page ('Lesser Arcane Amalgamation' for head/legs). | FLAG: two agent reads disagreed on trinket, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 (raids) | unmatched: trinket: Gnomish Battle Chicken [not in db]; mainhand: Drazhuul [not in db]; mainhand: Wyr...",
+   "notes": "Horde set, marked still updating. Alternatives truncated. Enchant names as on page ('Lesser Arcane Amalgamation' for head/legs). | FLAG: two agent reads disagreed on trinket, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 (raids) | unmatched: trinket: Gnomish Battle Chicken [not in db]; mainhand: Drazhuul [added last as Drazhuul, Harvester of Empires 278678, its rank on the page unknown]; mainhand: Wyr...",
    "excludedFromStats": false
   },
   {
@@ -3519,7 +3519,7 @@
      "effectId": null
     }
    },
-   "notes": "Horde set, marked still updating. Alternatives truncated by page ('3 more' per slot). Dual wield only. | page phase label: Phase 1 (raids) | unmatched: trinket: Gnomish Battle Chicken [not in db]; offhand: Quel'Shalla [not in db]",
+   "notes": "Horde set, marked still updating. Alternatives truncated by page ('3 more' per slot). Dual wield only. | page phase label: Phase 1 (raids) | unmatched: trinket: Gnomish Battle Chicken [not in db]; offhand: Quel'Shalla [added last as Quel'Shalla, the Perfect Darkness 276786, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -3597,7 +3597,8 @@
     ],
     "mainhand": [
      278478,
-     278678
+     278678,
+     278217
     ],
     "offhand": [],
     "ranged": [
@@ -3648,7 +3649,7 @@
      "effectId": 664
     }
    },
-   "notes": "Page lists Arms 2H and Fury DW only. Legs for Fury is Blacksmithing. | page phase label: Phase 1 | unmatched: mainhand: Wyr'raendor [not in db]",
+   "notes": "Page lists Arms 2H and Fury DW only. Legs for Fury is Blacksmithing. | page phase label: Phase 1 | unmatched: mainhand: Wyr'raendor [added last as Wyr'raendor, the Rotcleaver 278217, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -12094,7 +12095,8 @@
     "mainhand": [
      278614,
      278669,
-     278661
+     278661,
+     278478
     ],
     "offhand": [],
     "ranged": [
@@ -12104,7 +12106,7 @@
     ]
    },
    "enchants": {},
-   "notes": "No enchants listed. | page phase label: Phase 1 (Tier 1 raid) | unmatched: mainhand: Temerabor [not in db]",
+   "notes": "No enchants listed. | page phase label: Phase 1 (Tier 1 raid) | unmatched: mainhand: Temerabor [added last as Temerabor, Greatsword of Reckoning 278478, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -16871,7 +16873,8 @@
      22383,
      278221,
      17068,
-     278222
+     278222,
+     278224
     ],
     "offhand": [
      278658,
@@ -16908,7 +16911,7 @@
      "effectId": 1254966
     }
    },
-   "notes": "Sim based, author not named. Enchants only partly listed | FLAG: phase label: Tier 1 (pre-raid also on page) | page phase label: Tier 1 (pre-raid also on page) | unmatched: legs: Sentinel's Lamellar Legguards [2 db items named Sentinel's Lamellar Legguards: 22753,237814]; mainhand: Yjn'raathma [not in db]; mainhand: Sword of the Still Wind [not in db]",
+   "notes": "Sim based, author not named. Enchants only partly listed | FLAG: phase label: Tier 1 (pre-raid also on page) | page phase label: Tier 1 (pre-raid also on page) | unmatched: legs: Sentinel's Lamellar Legguards [2 db items named Sentinel's Lamellar Legguards: 22753,237814]; mainhand: Yjn'raathma [added last as Yjn'raathma, Sword of the Still Wind 278224, its rank on the page unknown]; mainhand: Sword of the Still Wind [not in db]",
    "excludedFromStats": true
   },
   {
@@ -21929,7 +21932,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -21986,7 +21990,8 @@
      17068,
      278218,
      17075,
-     278555
+     278555,
+     278224
     ],
     "offhand": [
      18202,
@@ -22002,7 +22007,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]; mainhand: Yjn'raathma, Sword of the Still [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]; mainhand: Yjn'raathma, Sword of the Still [added last as Yjn'raathma, Sword of the Still Wind 278224, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22035,7 +22040,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -22092,7 +22098,8 @@
      17068,
      278218,
      17075,
-     278555
+     278555,
+     278224
     ],
     "offhand": [
      18202,
@@ -22108,7 +22115,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]; mainhand: Yjn'raathma, Sword of the Still [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]; mainhand: Yjn'raathma, Sword of the Still [added last as Yjn'raathma, Sword of the Still Wind 278224, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22141,7 +22148,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -22217,7 +22225,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22250,7 +22258,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -22326,7 +22335,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22359,7 +22368,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -22435,7 +22445,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22468,7 +22478,8 @@
     "back": [
      18204,
      278962,
-     278412
+     278412,
+     272414
     ],
     "chest": [
      280879,
@@ -22544,7 +22555,7 @@
     ]
    },
    "enchants": {},
-   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [not in db]",
+   "notes": "One set for all rogue specs, no enchants, no update date on page (header said patch 1.60.1). Author shown: Nevermore. | page gives one list for several specs, repeated under each | page phase label: Phase 1 raid | unmatched: back: Howler's Fur [added last as Howler's Furs 272414, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
@@ -22987,7 +22998,8 @@
     "offhand": [
      278218,
      278224,
-     276786
+     276786,
+     278461
     ],
     "ranged": [
      228165,
@@ -23037,7 +23049,7 @@
      "effectId": 1900
     }
    },
-   "notes": "page labelled Alliance; only swords list seen | page phase label: Phase 1 (sim based, Horde for assassination) | unmatched: trinket: Gnomish Battle Chicken [not in db]; offhand: Secare'alas [not in db]",
+   "notes": "page labelled Alliance; only swords list seen | page phase label: Phase 1 (sim based, Horde for assassination) | unmatched: trinket: Gnomish Battle Chicken [not in db]; offhand: Secare'alas [added last as Secare'alas, Edge of Shattering Skies 278461, its rank on the page unknown]",
    "excludedFromStats": false
   },
   {
