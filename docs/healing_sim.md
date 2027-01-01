@@ -588,7 +588,7 @@ healer objective pairs gains on it the same way.
   (`healscore.Influence`, the slope the bisection's two closest scales give). Its spread over the square root of the
   fights is the carry's error (`Carry SE`), and the spread of two presets' difference fight by fight is their gap's
   paired error, printed as a table below the carries. The report ships `carrySe` (heal_builds, heal_bosses and the
-  race rows: the preset race's own, another race's added to its paired gap) and `carryPse` / `carryNormPse` by preset
+  race rows: the preset race's own, another race's added to its paired gap) and `carryPse` by preset
   id. Over the four bosses the errors add as independent (each boss is its own fights; the seeds are shared, so the
   mean's error is a little understated: on the tank side, before it gave each boss its own iterations, the four-boss
   mean spread about 1.2 times its independent error; Open decisions 6).
@@ -597,7 +597,9 @@ healer objective pairs gains on it the same way.
   spaces seeds a billion fights apart as the tank bench does (`tankscore.Seed`), and `-first-seed` gives a raw first
   seed (bench_races.py tops vectors up with it, as for the tanks).
 
-**5. A normalized mean.** The plain mean let the bosses where every carry runs high weigh most. The ranking's score is
+**5. A normalized mean** (until 2027-01-01: the report's score is now `pointsPerCarry` times the plain mean carry, [the
+scale](#the-rotopt-objective-2026-11-25), by the user's ruling that scores are never normalized per run; the tables
+below keep the old unit). The plain mean let the bosses where every carry runs high weigh most. The ranking's score is
 now the **arithmetic mean of each boss's carry over the median carry of the role's presets there** (`carryNorm`,
 1.00 is the middle preset on average), with each preset's worst boss by it (`worstBoss`). The arithmetic mean of the
 ratios, not a geometric mean: the ratios stay near 1 (0.8 to 1.3), where the two differ by under 0.01, and the
@@ -633,7 +635,7 @@ the raid (in its own party when cast at its own party), and the page's Method ca
 **The user's calls on it** (the coordinator's, 2026-12-14): the raid line stays the logs' deaths, the page leading
 with the normalized score and the carry noted as running over 1.00 for raid healers; the tank line stays pooled;
 Dusksong's raid line leaves Ruination's kills out (4.83); the stand-in order stays; the race rows rank on the
-normalized score as the presets do (`tankheal.race_norm`: each boss's carry, the main run's moved by the race's gap
+normalized score as the presets did (`tankheal.race_norm`, gone with it: each boss's carry, the main run's moved by the race's gap
 in the race sims, `bench_races`' `carryBosses`, over the role's median there); Dusksong's tank-side share goes to the
 encounter worker, who owns the swap stretches.
 
@@ -1382,7 +1384,10 @@ boss (`-heal-encounter`, the 4 Hyjal boss files by default since 2026-12-13) in 
 the mean carry over the slots times one multiplier, the same for every healing spec, and with both roles each role
 weighs half. The multiplier is `pointsPerCarry` in `tools/rotopt/heal_scale.json`, frozen on 2026-12-31 so a priest in
 Phase 1 BiS scores about 1000 to 1200 and a gain reads like DPS: +1 is tiny, +50 is about 4%. Scores written down
-before that day (lists, notes, commits) were 100 times the carry. healbench and the report's data keep the raw carry.
+before that day (lists, notes, commits) were 100 times the carry. healbench and its carry cache keep the raw carry;
+the DPS Report scales it (`tools/dps_report/score_scale.py`: presets, races, racials, errors and `adaptive.py`'s luck
+goals, so the fight counts stay the same). Report data simmed before 2027-01-01 holds the raw carry, and its page shows
+it as ×.
 The bench is healbench's, moved into `tools/healscore`: the same raid (`-heal-tank`, `-heal-filler`, their
 defaults), healers, fight lengths and seed (`-heal-seed 101`). The tank slots sim the setup's player with its
 rotation. The raid slots sim the raid preset's player (`-heal-raid-settings`, the `_raid` request: its talents,

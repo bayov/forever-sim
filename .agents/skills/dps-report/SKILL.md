@@ -123,6 +123,11 @@ to a file, then a Sonnet **sim subagent** reads that file and runs `tools/rotopt
 (`reference.md` "Gear round"). Then one gear auditor pass covers gear, tank gear and
 healer gear. A routed spec's list is not re-ranked here: route it (B14). Enhancement's report
 list (`level60_phase1_report`) is ours.
+After the lists are ranked, compare them with the web (user, 2027-01-01): collect the current
+online lists, tanks and healers too, into `docs/online_bis/phase<N>.json`, run
+`tools/rotopt/online_bis.py run` and `merge` (`docs/bis_lists.md` "Against online lists"), fix
+each list an online set or a single online item beats and each item that was never in our pool,
+and give the user the table. Routed specs' own sessions run it for their rows.
 
 **B7. Report data refresh.** Run the `regenerate-dps-report` skill. Never re-sim every build
 for a change that touches only some.

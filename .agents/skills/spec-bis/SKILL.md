@@ -81,6 +81,9 @@ tools/rotopt/bis_sets.py <list> --keep 10 --beam 100 --margin 4 --wide 25 --max-
 
 The other steps are the same as Quick.
 
+After step 1, score the online lists against ours: `tools/rotopt/online_bis.py run --specs <key>` and
+`merge` (`docs/bis_lists.md` "Against online lists"), and fix what loses before the near sets.
+
 ## Report back
 
 When the request came from another session, answer it with `SendMessage` to the message's `from`, in one

@@ -387,16 +387,7 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 	for _, item := range db.Items {
 		slot := poolSlot(item)
 		entry, listed := content[item.Id]
-		// What a level 60 search never looks at: not gear, under uncommon quality, another
-		// expansion's or a higher level's, the made up Phase 1 items, the client's Season of
-		// Discovery items Forever doesn't use, and items under item level 50 (they can't compete
-		// at 60, and their random suffix rolls would make the search hours long), unless the hand
-		// check lets them in, like Manual Crowd Pummeler (item level 34).
-		if slot == "" || item.Quality < proto.ItemQuality_ItemQualityUncommon || item.Expansion > proto.Expansion_ExpansionVanilla ||
-			item.RequiredLevel > 60 || isSyntheticItem(item.Id) {
-			continue
-		}
-		if (item.Ilvl < 50 || isSodItem(item.Id)) && !entry.Include {
+		if neverPooled(item, entry) != "" {
 			continue
 		}
 		if pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name) {
@@ -465,7 +456,31 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 	return pool
 }
 
-// writeItemPool builds the pool and writes it, one row a line so a diff reads.
+// neverPooled is why the pool has no row for the item at all, or "": what a level 60 search never
+// looks at. Not gear, under uncommon quality, another expansion's or a higher level's, the made up
+// Phase 1 items, the client's Season of Discovery items Forever doesn't use, and items under item
+// level 50 (they can't compete at 60, and their random suffix rolls would make the search hours
+// long), unless the hand check lets them in, like Manual Crowd Pummeler (item level 34).
+func neverPooled(item *proto.UIItem, entry contentEntry) string {
+	switch {
+	case poolSlot(item) == "":
+		return "no gear slot takes it"
+	case item.Quality < proto.ItemQuality_ItemQualityUncommon:
+		return "its quality is under uncommon"
+	case item.Expansion > proto.Expansion_ExpansionVanilla:
+		return "an item of a later expansion"
+	case item.RequiredLevel > 60:
+		return fmt.Sprintf("needs level %d", item.RequiredLevel)
+	case isSyntheticItem(item.Id):
+		return "a made up item, not in the game"
+	case isSodItem(item.Id) && !entry.Include:
+		return "a Season of Discovery item, and the hand check doesn't say Forever has it"
+	case item.Ilvl < 50 && !entry.Include:
+		return fmt.Sprintf("item level %d, under the floor of 50, and the hand check doesn't let it in", item.Ilvl)
+	}
+	return ""
+}
+
 // poolAvail is a pool row's avail: the hand check's "skipped" (the user leaves the item out for
 // now), or "doubtful" when we don't know a way to get it yet.
 func poolAvail(entry contentEntry, why string) string {
@@ -478,6 +493,7 @@ func poolAvail(entry contentEntry, why string) string {
 	return ""
 }
 
+// writeItemPool builds the pool and writes it, one row a line so a diff reads.
 func writeItemPool(path, dbPath, levelsPath, foreverPath, contentPath string) error {
 	data, err := os.ReadFile(dbPath)
 	if err != nil {

@@ -141,6 +141,9 @@ A spec with several lists (Protection Warrior's Balanced, Max threat and Max sur
 add to the spec's own. Every tab is built once per preset, and a selector shows one at a time
 (`bispage/presets.py`). `status` gets `{presets}`, each preset's label and score.
 
+Protection Warrior's page is its own artifact, private to the user: slug ae38f7b6-bae7-41cf-b1d9-bbaa88364471, link
+claude.ai/artifact/NWoDywHaoYyuMqprFZvXZr. Republish that one, never Enhancement's.
+
 ### A list that isn't scored in DPS
 
 - `weights_run: "shortlist"` takes the Score sort from the list's own `.shortlist.json`, which `bis_phase0.sh`

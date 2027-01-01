@@ -54,6 +54,20 @@ type gearOption struct {
 	// doesn't count on it. The Phase 0 lists used it for Exalted rewards and the gold line until
 	// those budgets went (user ruling 2026-12-06), so bis_phase0.sh no longer passes any.
 	noPick bool
+	// swapOnly marks a noPick item the user swaps in when a condition holds (-gear-swap-only). It is
+	// never one of the picks, but its conditional ranks still say when it beats them (conditionEntry).
+	swapOnly bool
+}
+
+// markSwapOnly sets swapOnly on every option of the pool whose item is in ids.
+func markSwapOnly(pool [][]gearOption, ids []int32) {
+	for _, options := range pool {
+		for i := range options {
+			if slices.Contains(ids, options[i].spec.Id) {
+				options[i].noPick, options[i].swapOnly = true, true
+			}
+		}
+	}
 }
 
 // markNoPick sets noPick on every option of the pool whose item is in ids.
@@ -84,7 +98,7 @@ func pinGear(pool [][]gearOption, equipment *proto.EquipmentSpec, pins []int32) 
 		}
 		for j := range options {
 			if !slices.Contains(pins, options[j].spec.Id) {
-				options[j].noPick = true
+				options[j].noPick, options[j].swapOnly = true, false
 			}
 		}
 		if equipment == nil || slot >= len(equipment.Items) {
@@ -339,7 +353,7 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 	if err != nil {
 		return nil, err
 	}
-	suffixes := map[int32]*proto.ItemRandomSuffix{}
+	suffixes := randomSuffixes
 	for _, s := range db.RandomSuffixes {
 		suffixes[s.Id] = s
 	}
@@ -358,9 +372,7 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		}
 		twoHand := item.HandType == proto.HandType_HandTypeTwoHand
 		unsourced := len(item.Sources) == 0 && unsourcedItems[item.Id]
-		once := item.Unique || len(item.Sources) > 0 && !slices.ContainsFunc(item.Sources, func(src *proto.UIItemSource) bool {
-			return src.GetQuest() == nil
-		})
+		once := heldOnce(item)
 		itemHit := hasHit(item.Stats) || item.HitRating > 0 || slices.ContainsFunc(item.WeaponSkills, func(v float64) bool { return v > 0 })
 		if len(item.RandomSuffixOptions) == 0 {
 			if hitOnly && !itemHit {
@@ -408,13 +420,18 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		}
 		enchantLevels[enchant.EffectId] = enchant.RequiredLevel
 	}
-	for _, item := range db.Items {
-		itemsByID[item.Id] = item
-		if item.HandType == proto.HandType_HandTypeTwoHand {
-			twoHandItems[item.Id] = true
+	// Every rule that leaves an item out of the pool, none for a candidate.
+	leftOut := func(item *proto.UIItem) []gearWhy {
+		var out []gearWhy
+		no := func(rule, format string, args ...any) { out = append(out, gearWhy{rule, fmt.Sprintf(format, args...)}) }
+		if item.Quality < minQuality {
+			no("quality", "its quality is under %s", strings.TrimPrefix(minQuality.String(), "ItemQuality"))
 		}
-		if item.Quality < minQuality || item.Expansion > proto.Expansion_ExpansionVanilla || item.RequiredLevel > level {
-			continue
+		if item.Expansion > proto.Expansion_ExpansionVanilla {
+			no("expansion", "an item of a later expansion")
+		}
+		if item.RequiredLevel > level {
+			no("level", "needs level %d", item.RequiredLevel)
 		}
 		// The phase is the raid tier the item drops in (1 MC/Onyxia, 2 Dire Maul, 3 BWL,
 		// 4 ZG, 5 AQ, 6 Naxx), for a "phase 2 BiS" style search. An included item is open
@@ -426,52 +443,52 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		// Season of Discovery and PvP rank rules below decide, so they are skipped.
 		pooled := searchPool != nil
 		if pooled && !poolOpen(item.Id, *gearPoolPhase) {
-			continue
+			no("open", "not open at phase %d in the item pool", *gearPoolPhase)
 		}
 		if !pooled && maxPhase > 0 && item.Phase > maxPhase && !included {
-			continue
+			no("open", "Classic phase %d", item.Phase)
 		}
 		// Forever's new items know no raid tier, so the item level is what keeps a
 		// "phase 1" search to Phase 1 power.
 		if maxIlvl > 0 && item.Ilvl > maxIlvl {
-			continue
+			no("ilvl", "item level %d, over %d", item.Ilvl, maxIlvl)
 		}
 		// An included item joins whatever its item level, like Manual Crowd Pummeler (item level 34),
 		// whose on-use haste keeps it in the running at 60.
 		if !pooled && item.Ilvl < minIlvl && !included {
-			continue
+			no("ilvl", "item level %d, under %d", item.Ilvl, minIlvl)
 		}
 		// The client carries Season of Discovery's items, with sources, but Forever does
 		// not use them (the item level 98 Scarlet Enclave sets came up in a level 60 search).
 		// An included one is in Forever after all (Meilosh trades the Timbermaw upgrades,
 		// Ferocity of the Timbermaw and the rest, seen on Wowhead's Forever vendor page).
 		if !pooled && isSodItem(item.Id) && !included {
-			continue
+			no("open", "a Season of Discovery item")
 		}
 		// The synthetic Phase 1 items are not in the game. They join only when we ask for them.
 		if isSyntheticItem(item.Id) && !synthetic {
-			continue
+			no("open", "a made up item, not in the game")
 		}
 		if contains(exclude, item.Id) {
-			continue
+			no("open", "excluded from this search")
 		}
 		if !pooled && noRaids && raidOnly(item) && !included {
-			continue
+			no("open", "raid loot")
 		}
 		// A few items have no level of their own (Olmann Sewar, the engineering goggles),
 		// the quest or profession is the gate. A quest's reward sits a few item levels above
 		// the quest level, so that stands in.
 		if item.RequiredLevel == 0 && item.Ilvl > level+6 {
-			continue
+			no("level", "no required level, and item level %d is over %d", item.Ilvl, level+6)
 		}
 		// PvP rank gear is a separate grind, it stays out of the pool. Forever's own rank
 		// sets ("Premier High Warlord's Blade", "Warlord's Linked Armor") are not in the wago
 		// export and have no source on wowhead, so their rank title gives them away.
 		if !pooled && (pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name)) {
-			continue
+			no("open", "PvP rank gear")
 		}
 		if len(item.ClassAllowlist) > 0 && !contains(item.ClassAllowlist, class) {
-			continue
+			no("class", "for other classes only")
 		}
 		// Engineering goggles need the profession to be worn, and Forever's bind on pickup
 		// crafted sets need it to be made. The player's two professions come from the
@@ -480,60 +497,110 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		hasProfession := func(prof proto.Profession) bool {
 			return prof == proto.Profession_ProfessionUnknown || prof == player.Profession1 || prof == player.Profession2
 		}
-		if !hasProfession(item.RequiredProfession) || item.BindOnPickup && !hasProfession(craftedProfession(item)) {
+		if !hasProfession(item.RequiredProfession) {
+			no("profession", "needs %s to wear", item.RequiredProfession)
+		} else if item.BindOnPickup && !hasProfession(craftedProfession(item)) {
+			no("profession", "needs %s to make, and it binds on pickup", craftedProfession(item))
+		}
+		if _, why := gearSlotsFor(class, armor, item); why != "" {
+			no("class", "%s", why)
+		}
+		return out
+	}
+	for _, item := range db.Items {
+		itemsByID[item.Id] = item
+		if item.HandType == proto.HandType_HandTypeTwoHand {
+			twoHandItems[item.Id] = true
+		}
+		why := leftOut(item)
+		gearWhys[item.Id] = why
+		if len(why) > 0 {
 			continue
 		}
-		switch item.Type {
-		case proto.ItemType_ItemTypeWeapon:
-			if !contains(weaponTypesFor[class], item.WeaponType) {
-				continue
-			}
-			// A class that can't dual wield holds only a shield or an item held in the off hand
-			// there, see core.CanDualWield.
-			offHandWeapon := item.WeaponType != proto.WeaponType_WeaponTypeShield && item.WeaponType != proto.WeaponType_WeaponTypeOffHand
-			canHoldInOffHand := !offHandWeapon || core.CanDualWield(class)
-			switch item.HandType {
-			case proto.HandType_HandTypeMainHand:
-				add(proto.ItemSlot_ItemSlotMainHand, item)
-			case proto.HandType_HandTypeOffHand:
-				if canHoldInOffHand {
-					add(proto.ItemSlot_ItemSlotOffHand, item)
-				}
-			case proto.HandType_HandTypeOneHand:
-				add(proto.ItemSlot_ItemSlotMainHand, item)
-				if canHoldInOffHand {
-					add(proto.ItemSlot_ItemSlotOffHand, item)
-				}
-			case proto.HandType_HandTypeTwoHand:
-				if class != proto.Class_ClassRogue {
-					add(proto.ItemSlot_ItemSlotMainHand, item)
-				}
-			}
-		case proto.ItemType_ItemTypeRanged:
-			if contains(rangedTypesFor[class], item.RangedWeaponType) {
-				add(proto.ItemSlot_ItemSlotRanged, item)
-			}
-		case proto.ItemType_ItemTypeFinger:
-			add(proto.ItemSlot_ItemSlotFinger1, item)
-			add(proto.ItemSlot_ItemSlotFinger2, item)
-		case proto.ItemType_ItemTypeTrinket:
-			add(proto.ItemSlot_ItemSlotTrinket1, item)
-			add(proto.ItemSlot_ItemSlotTrinket2, item)
-		case proto.ItemType_ItemTypeNeck, proto.ItemType_ItemTypeBack:
-			add(proto.ItemSlot(item.Type-1), item)
-		default:
-			if item.ArmorType != proto.ArmorType_ArmorTypeUnknown && !contains(armor, item.ArmorType) {
-				continue
-			}
-			if item.Type >= proto.ItemType_ItemTypeHead && item.Type <= proto.ItemType_ItemTypeFeet {
-				add(proto.ItemSlot(item.Type-1), item)
-			}
+		slots, _ := gearSlotsFor(class, armor, item)
+		for _, slot := range slots {
+			add(slot, item)
 		}
 	}
 	for _, options := range pool {
 		sort.Slice(options, func(i, j int) bool { return options[i].name < options[j].name })
 	}
 	return pool, nil
+}
+
+// randomSuffixes is the database's random suffixes by ID, from loadGearPool.
+var randomSuffixes = map[int32]*proto.ItemRandomSuffix{}
+
+// heldOnce is whether a character can only hold one of the item: a unique item, or a quest reward
+// with no other source.
+func heldOnce(item *proto.UIItem) bool {
+	return item.Unique || len(item.Sources) > 0 && !slices.ContainsFunc(item.Sources, func(src *proto.UIItemSource) bool {
+		return src.GetQuest() == nil
+	})
+}
+
+// gearWhy is one rule that leaves an item out of the gear search's pool (-gear-pool-why).
+type gearWhy struct {
+	Rule string `json:"rule"`
+	Why  string `json:"why"`
+}
+
+// gearWhys is why loadGearPool left each item out, by every rule it breaks. The other faction's
+// items aren't in it (faction.go), nor what the weapon setup drops later (applyWeaponRules).
+var gearWhys = map[int32][]gearWhy{}
+
+// gearSlotsFor is the slots the class can wear the item in, armor the armor types it wears, or why
+// it can't.
+func gearSlotsFor(class proto.Class, armor []proto.ArmorType, item *proto.UIItem) ([]proto.ItemSlot, string) {
+	one := func(slot proto.ItemSlot) ([]proto.ItemSlot, string) { return []proto.ItemSlot{slot}, "" }
+	switch item.Type {
+	case proto.ItemType_ItemTypeWeapon:
+		if !contains(weaponTypesFor[class], item.WeaponType) {
+			return nil, "the class can't use a " + strings.ToLower(strings.TrimPrefix(item.WeaponType.String(), "WeaponType"))
+		}
+		// A class that can't dual wield holds only a shield or an item held in the off hand
+		// there, see core.CanDualWield.
+		offHandWeapon := item.WeaponType != proto.WeaponType_WeaponTypeShield && item.WeaponType != proto.WeaponType_WeaponTypeOffHand
+		canHoldInOffHand := !offHandWeapon || core.CanDualWield(class)
+		switch item.HandType {
+		case proto.HandType_HandTypeMainHand:
+			return one(proto.ItemSlot_ItemSlotMainHand)
+		case proto.HandType_HandTypeOffHand:
+			if canHoldInOffHand {
+				return one(proto.ItemSlot_ItemSlotOffHand)
+			}
+			return nil, "the class can't dual wield"
+		case proto.HandType_HandTypeOneHand:
+			if canHoldInOffHand {
+				return []proto.ItemSlot{proto.ItemSlot_ItemSlotMainHand, proto.ItemSlot_ItemSlotOffHand}, ""
+			}
+			return one(proto.ItemSlot_ItemSlotMainHand)
+		case proto.HandType_HandTypeTwoHand:
+			if class != proto.Class_ClassRogue {
+				return one(proto.ItemSlot_ItemSlotMainHand)
+			}
+			return nil, "the class can't use a two hander"
+		}
+	case proto.ItemType_ItemTypeRanged:
+		if contains(rangedTypesFor[class], item.RangedWeaponType) {
+			return one(proto.ItemSlot_ItemSlotRanged)
+		}
+		return nil, "the class can't use a " + strings.ToLower(strings.TrimPrefix(item.RangedWeaponType.String(), "RangedWeaponType"))
+	case proto.ItemType_ItemTypeFinger:
+		return []proto.ItemSlot{proto.ItemSlot_ItemSlotFinger1, proto.ItemSlot_ItemSlotFinger2}, ""
+	case proto.ItemType_ItemTypeTrinket:
+		return []proto.ItemSlot{proto.ItemSlot_ItemSlotTrinket1, proto.ItemSlot_ItemSlotTrinket2}, ""
+	case proto.ItemType_ItemTypeNeck, proto.ItemType_ItemTypeBack:
+		return one(proto.ItemSlot(item.Type - 1))
+	default:
+		if item.ArmorType != proto.ArmorType_ArmorTypeUnknown && !contains(armor, item.ArmorType) {
+			return nil, "the class can't wear " + strings.ToLower(strings.TrimPrefix(item.ArmorType.String(), "ArmorType"))
+		}
+		if item.Type >= proto.ItemType_ItemTypeHead && item.Type <= proto.ItemType_ItemTypeFeet {
+			return one(proto.ItemSlot(item.Type - 1))
+		}
+	}
+	return nil, "no gear slot takes it"
 }
 
 // Whether the stats give melee or spell hit.

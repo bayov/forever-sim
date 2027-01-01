@@ -1,742 +1,726 @@
 # Shortlist: warrior_protection_max_survival
 
-Made 2026-12-31 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `580f3e3d59b40744b580`, in 0s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2027-01-01 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `d93b7ed9c9e08ece8582`, in 6m36s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
-Current set: hit 7.9% (below 8% hit), Defense 403.0 (below 440 Defense), miss+dodge+parry+block 64.8% (below uncrushable).
+Current set: hit 8.1% (above 8% hit), Defense 414.0 (below 440 Defense), miss+dodge+parry+block 65.5% (below uncrushable).
 
-Final set: hit 7.9% (below 8% hit), Defense 405.0 (below 440 Defense), miss+dodge+parry+block 64.4% (below uncrushable).
+Final set: hit 8.1% (above 8% hit), Defense 414.0 (below 440 Defense), miss+dodge+parry+block 65.5% (below uncrushable).
 
 Weights per point (the six largest):
 
-- current: Expertise 9.6567, Dodge 9.1001, Parry 8.6165, MeleeHaste 5.7789, Crit 5.5793, Hit 5.3549
-- below 8% hit: Hit 18.4254, Expertise 15.2604, Parry 13.8443, Dodge 13.4215, Crit 10.6586, MeleeHaste 9.3205
-- above 8% hit: Expertise 9.7282, Parry 7.2556, Dodge 6.8212, MeleeHaste 4.9278, Crit 2.4520, Hit 1.6593
-- below 440 Defense: Expertise 11.6167, Parry 11.0408, Dodge 10.3725, Crit 9.4428, MeleeHaste 7.0047, Hit 3.5434
-- above 440 Defense: Parry 12.0795, MeleeHaste 10.2508, Dodge 9.8572, Crit 9.8516, Expertise 9.2657, Block 5.1340
-- below uncrushable: Dodge 11.9659, Parry 11.5290, MeleeHaste 10.3918, Expertise 8.8250, Crit 7.6708, Hit 3.0093
-- above uncrushable: Parry 14.7972, Dodge 13.0528, Expertise 10.9111, MeleeHaste 6.7898, Crit 4.8148, Hit 3.8197
+- current: Expertise 17.8566, Parry 9.8249, Dodge 7.1515, MeleeHaste 5.6604, Crit 5.1841, Block 2.6840
+- below 8% hit: Hit 14.3102, Parry 7.5968, Crit 5.3436, Dodge 4.5172, Expertise 1.9612, MeleeHaste 1.3292
+- above 8% hit: Expertise 18.1200, Parry 9.8588, Dodge 6.9978, MeleeHaste 5.7009, Crit 5.3045, Block 2.7055
+- below 440 Defense: Expertise 13.4766, Parry 11.8468, Dodge 9.0671, Crit 4.2324, MeleeHaste 2.9107, Block 2.1935
+- above 440 Defense: Crit 8.1944, Parry 6.9585, Dodge 6.5987, Expertise 6.0769, MeleeHaste 4.1235, Hit 1.7816
+- below uncrushable: Dodge 12.5039, Parry 11.5251, Expertise 5.1410, MeleeHaste 5.1264, Crit 4.5210, Hit 1.9440
+- above uncrushable: Dodge 10.7784, Expertise 10.2322, Parry 9.8517, MeleeHaste 5.7975, Crit 4.7140, Hit 2.7580
 
-## head (42 of 2023 options)
+## head (44 of 2023 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Greathelm of Glory (280910) | 95.7 |  |  | 4.8 | 100.5 | 109.8 | 94.0 | 101.5 | 88.2 | 104.8 | 108.9 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 2 | Helm of Wrath (16963) | 94.0 |  |  |  | 94.0 | 96.8 | 86.0 | 90.1 | 80.7 | 98.6 | 102.0 | top, current: Battlegear of Wrath: 3 piece bonus not modelled | yes |
-| 3 | Helm of the Unbreakable (278315) | 89.5 |  |  |  | 89.5 | 98.4 | 84.2 | 90.5 | 77.9 | 92.3 | 97.2 | top |  |
-| 4 | Crown of the Crescent Hunt (278302) | 69.3 |  |  |  | 69.3 | 92.3 | 60.6 | 80.4 | 52.5 | 74.4 | 73.8 | top |  |
-| 5 | Helm of Glory (280904) | 77.8 |  |  | 3.6 | 81.3 | 85.3 | 75.2 | 86.3 | 79.0 | 91.3 | 82.7 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 6 | Lionheart Helm (12640) | 58.6 |  |  |  | 58.6 | 91.0 | 44.1 | 63.0 | 56.0 | 60.5 | 55.1 | top, guide |  |
-| 7 | Thaloruun, Crown of the Wild King (278488) | 69.5 |  |  |  | 69.5 | 88.2 | 62.9 | 85.7 | 67.7 | 78.3 | 74.7 | top |  |
-| 8 | Hood of Fractured Halls (278972) | 59.5 |  |  |  | 59.5 | 86.9 | 51.0 | 64.7 | 46.7 | 61.6 | 61.8 | top |  |
-| 9 | Faceguard of Heroism (226869) | 76.0 |  |  | 3.0 | 79.0 | 80.8 | 73.3 | 76.8 | 68.2 | 83.2 | 85.4 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 10 | Roostkeeper's Visage (278273) | 69.6 |  |  |  | 69.6 | 81.0 | 64.2 | 69.7 | 62.8 | 73.3 | 77.3 | top |  |
-| 11 | Greathelm of the Colossus (278258) | 72.0 |  |  |  | 72.0 | 80.7 | 66.3 | 69.0 | 58.4 | 72.3 | 72.4 | top |  |
-| 12 | Mask of Festering Madness (278237) | 57.9 |  |  |  | 57.9 | 80.7 | 50.1 | 66.4 | 45.0 | 61.8 | 61.7 | top |  |
-| 13 | Helm of the Executioner (22411) | 62.2 |  |  |  | 62.2 | 77.3 | 54.6 | 58.2 | 48.0 | 60.2 | 61.2 | top, guide |  |
-| 14 | Mask of the Unforgiven (13404) | 41.6 |  |  |  | 41.6 | 75.8 | 28.1 | 40.9 | 37.6 | 40.8 | 41.4 | top, guide |  |
-| 15 | Crown of Heroism (226860) | 68.8 |  |  | 3.0 | 71.8 | 72.2 | 66.2 | 74.0 | 64.2 | 75.5 | 72.5 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 16 | Mask of the Dreadmother (278936) | 65.2 |  |  |  | 65.2 | 75.5 | 59.2 | 69.5 | 57.5 | 72.2 | 74.3 | top |  |
-| 17 | Outlaw's Collar (279253) | 61.9 |  |  |  | 61.9 | 73.5 | 53.8 | 75.3 | 56.6 | 69.8 | 65.2 | top, guide |  |
-| 18 | Vanguard Greathelm (279490) | 70.5 |  |  |  | 70.5 | 69.0 | 65.0 | 68.3 | 58.0 | 73.2 | 75.2 | top |  |
-| 19 | Helm of the Empty Vessel (278432) | 71.8 |  |  |  | 71.8 | 73.5 | 69.8 | 73.0 | 60.3 | 72.8 | 74.8 | top |  |
-| 20 | Helm of Valor (16731) | 65.0 |  |  | 3.5 | 68.5 | 66.6 | 65.6 | 71.1 | 55.9 | 72.1 | 71.5 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 21 | Enchanted Thorium Helm (12620) | 64.9 |  |  |  | 64.9 | 66.8 | 59.5 | 63.1 | 56.0 | 68.8 | 70.9 | top, guide |  |
-| 22 | Crown of the Blackmaw (278960) | 65.7 |  |  |  | 65.7 | 66.0 | 60.5 | 68.3 | 59.0 | 69.8 | 66.5 | top |  |
-| 23 | Helm of Narv (2245) | 63.5 |  |  |  | 63.5 | 65.5 | 60.0 | 69.7 | 50.5 | 68.0 | 67.5 | top |  |
-| 24 | Howling Peak Helm (279515) | 57.2 |  |  |  | 57.2 | 61.8 | 53.6 | 68.5 | 45.0 | 64.2 | 62.7 | top |  |
-| 25 | The Black Helm (276071) | 62.9 |  |  |  | 62.9 | 64.3 | 57.9 | 61.1 | 54.0 | 66.5 | 68.3 | top |  |
-| 26 | Helm of Awareness (18313) | 58.6 |  |  |  | 58.6 | 62.5 | 52.1 | 60.2 | 51.1 | 65.1 | 67.1 | top |  |
-| 27 | Dinofrill Casque (280019) | 56.8 |  |  |  | 56.8 | 63.6 | 50.6 | 67.0 | 49.9 | 63.1 | 59.7 | top |  |
-| 29 | Exalted Helmet of the Monkey (14979, suffix 638) | 58.3 |  |  |  | 58.3 | 59.1 | 55.0 | 65.9 | 45.7 | 63.6 | 62.5 | top |  |
-| 35 | Lightforge Helm (16727) | 56.7 |  |  | 0.9 | 57.6 | 55.4 | 55.2 | 59.8 | 46.9 | 60.9 | 60.1 | top, unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 38 | Beaststalker's Cap (16677) | 50.0 |  |  | 2.5 | 52.5 | 55.2 | 49.4 | 60.4 | 41.6 | 57.5 | 56.6 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 45 | Savage Gladiator Helm (11729) | 50.8 |  |  | 3.7 | 54.5 | 55.3 | 51.9 | 58.4 | 44.2 | 57.9 | 57.5 | set partner |  |
-| 53 | Shadowcraft Cap (16707) | 44.5 |  |  | 2.5 | 47.0 | 51.5 | 44.4 | 54.9 | 38.0 | 52.0 | 51.2 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 55 | Imperial Plate Helm (12427) | 46.2 |  |  | 6.3 | 52.5 | 49.0 | 50.9 | 51.5 | 44.3 | 54.1 | 53.6 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 95 | Defias Enforcer's Mask (287019) | 39.0 |  |  |  | 39.0 | 43.4 | 37.9 | 39.7 | 33.2 | 38.3 | 40.8 | guide: set not in the sim |  |
-| 135 | Coif of Elements (16667) | 29.8 |  |  | 0.9 | 30.8 | 28.1 | 29.6 | 30.0 | 24.9 | 31.5 | 31.4 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 168 | Wildheart Cowl (16720) | 18.6 |  |  | 2.5 | 21.1 | 19.9 | 20.4 | 20.5 | 17.6 | 21.5 | 21.6 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 180 | Dreadmist Mask (16698) | 16.9 |  |  | 0.9 | 17.9 | 16.8 | 16.9 | 16.9 | 14.0 | 17.6 | 18.1 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 186 | Devout Crown (16693) | 15.2 |  |  | 0.9 | 16.1 | 15.1 | 15.2 | 15.3 | 12.7 | 15.9 | 16.4 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 194 | The Postmaster's Band (13390) | 12.4 |  |  | 1.8 | 14.2 | 13.3 | 13.5 | 13.6 | 11.4 | 14.1 | 14.4 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 198 | Magister's Crown (16686) | 12.5 |  |  | 0.9 | 13.4 | 12.6 | 12.8 | 12.8 | 10.7 | 13.3 | 13.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 223 | Twilight Cultist Cowl (20408) | 3.2 |  |  |  | 3.2 | 2.7 | 3.1 | 3.2 | 2.5 | 3.4 | 3.3 | unvalued: set not in the sim |  |
+| 1 | Greathelm of Glory (280910) | 102.9 |  |  | 6.0 | 108.9 | 80.8 | 110.9 | 104.9 | 83.9 | 88.1 | 98.4 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 2 | Helm of the Unbreakable (278315) | 99.3 |  |  |  | 99.3 | 69.4 | 101.0 | 93.6 | 73.1 | 76.7 | 87.8 | top |  |
+| 3 | Helm of Wrath (16963) | 89.3 |  |  |  | 89.3 | 83.2 | 91.0 | 91.0 | 78.3 | 85.2 | 88.7 | top, current: Battlegear of Wrath: 3 piece bonus not modelled |  |
+| 4 | Helm of Glory (280904) | 76.2 |  |  | 6.2 | 82.4 | 76.1 | 83.4 | 77.3 | 77.9 | 77.7 | 83.8 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 5 | Helm of the Empty Vessel (278432) | 80.4 |  |  |  | 80.4 | 59.2 | 81.5 | 73.9 | 60.3 | 61.8 | 72.0 | top |  |
+| 6 | Thaloruun, Crown of the Wild King (278488) | 78.4 |  |  |  | 78.4 | 57.0 | 80.5 | 75.1 | 68.5 | 66.1 | 70.2 | top |  |
+| 7 | Greathelm of the Colossus (278258) | 66.5 |  |  |  | 66.5 | 78.1 | 68.1 | 65.2 | 61.7 | 65.3 | 70.9 | top |  |
+| 8 | Faceguard of Heroism (226869) | 73.2 |  |  | 3.1 | 76.4 | 69.7 | 77.8 | 77.8 | 67.8 | 73.0 | 75.8 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 9 | Lionheart Helm (12640) | 48.5 |  |  |  | 48.5 | 76.4 | 51.0 | 45.4 | 53.4 | 48.4 | 55.1 | top, guide |  |
+| 10 | Roostkeeper's Visage (278273) | 74.3 |  |  |  | 74.3 | 52.5 | 75.7 | 73.0 | 57.1 | 61.1 | 66.6 | top |  |
+| 11 | Crown of the Crescent Hunt (278302) | 62.5 |  |  |  | 62.5 | 72.1 | 65.9 | 66.7 | 60.6 | 64.6 | 61.6 | top |  |
+| 12 | Helm of the Executioner (22411) | 53.3 |  |  |  | 53.3 | 72.0 | 55.1 | 52.3 | 50.0 | 52.4 | 56.8 | top, guide |  |
+| 13 | Crown of Heroism (226860) | 66.5 |  |  | 3.1 | 69.7 | 67.0 | 70.5 | 67.7 | 66.6 | 65.5 | 68.9 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 14 | Hood of Fractured Halls (278972) | 51.9 |  |  |  | 51.9 | 69.6 | 54.8 | 54.5 | 51.5 | 55.6 | 55.2 | top |  |
+| 15 | Helm of Valor (16731) | 63.6 |  |  | 3.5 | 67.1 | 62.7 | 68.3 | 67.5 | 61.5 | 64.6 | 66.0 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 16 | Mask of the Dreadmother (278936) | 63.8 |  |  |  | 63.8 | 54.2 | 65.8 | 68.3 | 57.8 | 63.9 | 62.2 | top |  |
+| 17 | Vanguard Greathelm (279490) | 66.7 |  |  |  | 66.7 | 60.9 | 67.9 | 67.5 | 58.2 | 61.9 | 64.3 | top |  |
+| 18 | Crown of the Blackmaw (278960) | 64.1 |  |  |  | 64.1 | 62.0 | 64.9 | 61.9 | 61.2 | 60.2 | 64.3 | top |  |
+| 19 | Helm of Narv (2245) | 61.8 |  |  |  | 61.8 | 55.0 | 63.3 | 63.9 | 57.2 | 60.3 | 57.8 | top |  |
+| 20 | Enchanted Thorium Helm (12620) | 62.4 |  |  |  | 62.4 | 56.4 | 63.8 | 63.9 | 54.7 | 59.3 | 62.0 | top, guide |  |
+| 21 | Stalwart Helm (250599) | 35.2 |  |  |  | 35.2 | 62.9 | 37.4 | 34.0 | 34.1 | 36.1 | 42.1 | top |  |
+| 22 | Mask of Festering Madness (278237) | 51.7 |  |  |  | 51.7 | 62.0 | 54.6 | 55.4 | 50.6 | 54.7 | 51.5 | top |  |
+| 23 | The Black Helm (276071) | 60.5 |  |  |  | 60.5 | 54.9 | 61.8 | 61.7 | 53.2 | 57.6 | 60.2 | top |  |
+| 24 | Outlaw's Collar (279253) | 59.7 |  |  |  | 59.7 | 52.7 | 61.3 | 61.2 | 60.7 | 58.0 | 54.3 | top, guide |  |
+| 25 | Helm of Awareness (18313) | 52.8 |  |  |  | 52.8 | 46.1 | 53.0 | 55.8 | 47.2 | 60.2 | 59.1 | top |  |
+| 26 | Howling Peak Helm (279515) | 56.7 |  |  |  | 56.7 | 49.3 | 58.8 | 60.1 | 53.0 | 56.4 | 53.2 | top |  |
+| 27 | Exalted Helmet of the Monkey (14979, suffix 638) | 57.3 |  |  |  | 57.3 | 51.5 | 59.0 | 59.2 | 52.6 | 55.5 | 54.6 | top |  |
+| 28 | Lightforge Helm (16727) | 55.7 |  |  | 1.5 | 57.3 | 53.9 | 58.3 | 57.3 | 52.1 | 54.9 | 56.9 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 29 | Golem Skull Helm (11746) | 56.1 |  |  |  | 56.1 | 51.1 | 57.4 | 57.3 | 49.4 | 54.0 | 57.0 | top |  |
+| 32 | Dinofrill Casque (280019) | 55.0 |  |  |  | 55.0 | 49.4 | 56.5 | 56.1 | 54.2 | 53.0 | 51.2 | top |  |
+| 34 | Beaststalker's Cap (16677) | 49.1 |  |  | 3.1 | 52.2 | 46.2 | 53.7 | 54.6 | 48.7 | 51.4 | 49.0 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 36 | Savage Gladiator Helm (11729) | 49.4 |  |  | 3.6 | 53.0 | 48.1 | 54.1 | 54.3 | 49.1 | 51.6 | 50.6 | set partner |  |
+| 37 | Mask of the Unforgiven (13404) | 29.7 |  |  |  | 29.7 | 54.1 | 32.0 | 30.2 | 32.1 | 31.0 | 32.9 | guide |  |
+| 52 | Imperial Plate Helm (12427) | 45.4 |  |  | 3.8 | 49.2 | 47.5 | 49.7 | 48.3 | 44.7 | 46.9 | 50.0 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 53 | Shadowcraft Cap (16707) | 44.1 |  |  | 3.1 | 47.2 | 41.1 | 48.6 | 49.9 | 44.7 | 47.4 | 44.4 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 65 | Defias Enforcer's Mask (287019) | 46.0 |  |  |  | 46.0 | 28.1 | 46.5 | 41.3 | 31.7 | 31.9 | 36.8 | guide: set not in the sim |  |
+| 129 | Coif of Elements (16667) | 28.8 |  |  | 1.5 | 30.3 | 29.1 | 30.7 | 29.8 | 27.3 | 28.5 | 30.2 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 158 | Wildheart Cowl (16720) | 18.0 |  |  | 3.1 | 21.1 | 20.2 | 21.3 | 20.8 | 19.4 | 20.1 | 20.9 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 176 | Dreadmist Mask (16698) | 15.6 |  |  | 1.5 | 17.1 | 15.8 | 17.2 | 17.1 | 15.5 | 15.9 | 15.6 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 185 | Devout Crown (16693) | 14.0 |  |  | 1.5 | 15.5 | 14.4 | 15.6 | 15.4 | 14.1 | 14.4 | 14.2 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 195 | Magister's Crown (16686) | 11.6 |  |  | 1.5 | 13.1 | 12.2 | 13.2 | 13.0 | 11.9 | 12.2 | 12.2 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 202 | The Postmaster's Band (13390) | 11.5 |  |  | 0.0 | 11.6 | 10.7 | 11.6 | 11.5 | 10.4 | 10.7 | 10.6 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 223 | Twilight Cultist Cowl (20408) | 3.2 |  |  |  | 3.2 | 3.2 | 3.2 | 3.1 | 2.8 | 2.9 | 3.3 | unvalued: set not in the sim |  |
 | 229 | Bloodsail Admiral's Hat (12185) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
 ## neck (38 of 532 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Hunter's Trophy (278980) | 28.5 |  |  |  | 28.5 | 52.7 | 21.2 | 30.4 | 20.0 | 27.4 | 28.4 | top |  |
-| 2 | Locket of Forbidden Love (279498) | 35.4 |  |  |  | 35.4 | 51.3 | 29.6 | 47.0 | 37.6 | 39.9 | 37.5 | top |  |
-| 3 | Gorget of Remorse (278475) | 33.0 |  |  |  | 33.0 | 46.1 | 30.7 | 33.4 | 28.6 | 31.4 | 34.3 | top |  |
-| 4 | Great Bear's Mark (278323) | 34.8 |  |  |  | 34.8 | 44.2 | 32.5 | 35.6 | 32.4 | 35.6 | 39.4 | top |  |
-| 5 | Skywarden Pendant (278298) | 24.5 |  |  |  | 24.5 | 43.9 | 18.1 | 30.2 | 20.6 | 26.2 | 25.1 | top |  |
-| 6 | Onyxia Tooth Pendant (18404) | 24.6 |  |  |  | 24.6 | 43.5 | 16.1 | 27.1 | 23.0 | 25.2 | 22.7 | top |  |
-| 7 | Oath of Elune (278538) | 34.3 |  |  |  | 34.3 | 42.2 | 29.4 | 34.2 | 32.5 | 38.6 | 41.5 | top, current | yes |
-| 8 | Horn of Ve'han (275736) | 21.7 |  |  |  | 21.7 | 42.0 | 14.6 | 18.5 | 17.1 | 19.9 | 22.6 | top, guide |  |
-| 9 | Amulet of the Darkmoon (19491) | 29.3 |  |  |  | 29.3 | 35.2 | 27.6 | 37.4 | 24.2 | 34.2 | 33.3 | top, guide |  |
-| 10 | Talisman of Evasion (13177) | 22.9 |  |  |  | 22.9 | 34.1 | 18.1 | 27.7 | 23.6 | 29.6 | 31.6 | top |  |
-| 11 | Evil Eye Pendant (18381) | 21.0 |  |  |  | 21.0 | 30.7 | 17.6 | 27.6 | 19.8 | 26.8 | 27.6 | top |  |
-| 12 | Pendant of Celerity (22340) | 13.8 |  |  |  | 13.8 | 29.9 | 9.5 | 16.6 | 9.5 | 14.0 | 14.2 | top, guide |  |
-| 13 | Star of Mystaria (12103) | 13.2 |  |  |  | 13.2 | 29.9 | 8.0 | 10.3 | 8.2 | 9.9 | 11.2 | top |  |
-| 14 | Everstaring Abomination Eye (284097) | 16.9 |  |  |  | 16.9 | 29.5 | 12.4 | 14.2 | 11.6 | 14.2 | 15.5 | top |  |
-| 15 | Beads of Ogre Might (22150) | 15.8 |  |  |  | 15.8 | 29.1 | 11.8 | 13.5 | 11.8 | 13.6 | 14.4 | top, guide |  |
-| 16 | Eskhandar's Collar (18205) | 20.1 |  |  | 3.0 | 23.1 | 28.1 | 19.4 | 26.1 | 24.9 | 25.1 | 22.5 | top |  |
-| 17 | Verek's Collar (11755) | 21.4 |  |  |  | 21.4 | 28.0 | 17.8 | 22.1 | 21.4 | 25.2 | 27.2 | top |  |
-| 18 | Scout's Medallion (19534) | 21.6 |  |  |  | 21.6 | 25.8 | 20.1 | 27.9 | 17.0 | 25.1 | 24.6 | top |  |
-| 19 | Riptide Pendant (278933) | 21.7 |  |  |  | 21.7 | 27.4 | 18.3 | 24.9 | 24.2 | 24.4 | 21.6 | top |  |
-| 20 | Artifact Seeker's Pendant (277202) | 23.1 |  |  |  | 23.1 | 25.5 | 21.9 | 25.8 | 19.0 | 25.1 | 25.0 | top |  |
-| 21 | Whisperchain Amulet (278453) | 19.6 |  |  |  | 19.6 | 25.4 | 15.0 | 21.6 | 21.4 | 21.2 | 19.6 | top |  |
-| 22 | Medallion of Grand Marshal Morris (13091) | 17.9 |  |  |  | 17.9 | 25.1 | 14.2 | 17.1 | 18.4 | 20.7 | 23.4 | top, guide |  |
-| 25 | Prismatic Pendant of Eluding (12048, suffix 1772) | 16.8 |  |  |  | 16.8 | 23.8 | 13.9 | 22.1 | 16.0 | 21.9 | 22.4 | top |  |
-| 25 | Prismatic Pendant of the Beast (12048, suffix 990309) | 18.7 |  |  |  | 18.7 | 20.7 | 17.7 | 21.1 | 15.2 | 20.4 | 20.4 | top |  |
-| 25 | Prismatic Pendant of the Monkey (12048, suffix 612) | 18.2 |  |  |  | 18.2 | 21.2 | 16.9 | 22.6 | 14.3 | 20.6 | 20.4 | top |  |
-| 26 | Shockseed Amulet (278546) | 18.0 |  |  |  | 18.0 | 23.4 | 14.0 | 20.1 | 19.6 | 19.7 | 17.1 | top |  |
-| 27 | Jungle Necklace of Eluding (12046, suffix 1769) | 15.9 |  |  |  | 15.9 | 22.6 | 13.1 | 20.9 | 15.3 | 20.8 | 21.4 | top |  |
-| 28 | Woven Ivy Necklace (19159) | 19.1 |  |  |  | 19.1 | 21.8 | 18.1 | 22.6 | 15.6 | 21.4 | 21.1 | top |  |
-| 29 | Scout's Medallion (19535) | 17.3 |  |  |  | 17.3 | 20.6 | 16.1 | 22.2 | 13.6 | 20.1 | 19.6 | top |  |
-| 30 | Mark of Captivity (287024) | 18.3 |  |  |  | 18.3 | 21.9 | 16.0 | 17.4 | 17.1 | 19.6 | 21.1 | top |  |
-| 33 | Sunprism Pendant (20649) | 16.4 |  |  |  | 16.4 | 19.8 | 15.2 | 21.4 | 12.9 | 19.1 | 18.8 | top |  |
-| 34 | Vermilion Necklace of the Monkey (12027, suffix 611) | 17.4 |  |  |  | 17.4 | 20.1 | 16.1 | 21.3 | 13.6 | 19.6 | 19.4 | top |  |
-| 35 | Granite Necklace of the Monkey (12036, suffix 611) | 17.4 |  |  |  | 17.4 | 20.1 | 16.1 | 21.3 | 13.6 | 19.6 | 19.4 | top |  |
-| 38 | Conqueror's Medallion (12059) | 18.2 |  |  |  | 18.2 | 19.9 | 17.5 | 19.9 | 15.3 | 19.8 | 19.6 | top |  |
-| 47 | Abyssal War Beads (20695) | 16.9 |  |  |  | 16.9 | 16.6 | 16.1 | 15.8 | 13.8 | 16.6 | 17.1 | top |  |
-| 49 | Mark of Fordring (15411) | 10.2 |  |  |  | 10.2 | 15.7 | 7.2 | 14.0 | 14.6 | 12.6 | 9.5 | guide |  |
-| 50 | Will of the Martyr (17044) | 14.2 |  |  |  | 14.2 | 14.3 | 13.8 | 13.4 | 12.2 | 14.2 | 14.4 | guide |  |
-| 71 | Lei of Lilies (1315) | 8.8 |  |  |  | 8.8 | 8.6 | 8.3 | 8.2 | 6.8 | 8.6 | 9.0 | unvalued: unmodelled use |  |
+| 1 | Locket of Forbidden Love (279498) | 42.7 |  |  |  | 42.7 | 24.0 | 43.8 | 38.4 | 34.6 | 29.3 | 32.5 | top |  |
+| 2 | Great Bear's Mark (278323) | 42.0 |  |  |  | 42.0 | 22.6 | 42.8 | 39.0 | 27.6 | 29.2 | 34.0 | top |  |
+| 3 | Gorget of Remorse (278475) | 39.3 |  |  |  | 39.3 | 27.4 | 40.1 | 34.4 | 25.8 | 26.1 | 32.4 | top |  |
+| 4 | Hunter's Trophy (278980) | 20.3 |  |  |  | 20.3 | 39.0 | 22.3 | 22.1 | 21.7 | 23.2 | 22.0 | top |  |
+| 5 | Oath of Elune (278538) | 31.0 |  |  |  | 31.0 | 24.7 | 31.3 | 34.3 | 27.7 | 35.9 | 33.6 | top, current |  |
+| 6 | Amulet of the Darkmoon (19491) | 30.0 |  |  |  | 30.0 | 25.0 | 31.3 | 32.8 | 29.1 | 31.6 | 28.6 | top, guide |  |
+| 7 | Onyxia Tooth Pendant (18404) | 18.0 |  |  |  | 18.0 | 30.7 | 19.3 | 17.9 | 23.0 | 20.3 | 20.4 | top |  |
+| 8 | Skywarden Pendant (278298) | 19.5 |  |  |  | 19.5 | 30.3 | 21.2 | 21.0 | 22.0 | 21.6 | 20.0 | top |  |
+| 9 | Horn of Ve'han (275736) | 14.0 |  |  |  | 14.0 | 29.2 | 15.5 | 15.5 | 13.8 | 15.7 | 16.1 | top, guide |  |
+| 10 | Talisman of Evasion (13177) | 21.0 |  |  |  | 21.0 | 14.3 | 21.9 | 25.7 | 19.0 | 27.3 | 24.1 | top |  |
+| 11 | Evil Eye Pendant (18381) | 21.3 |  |  |  | 21.3 | 15.3 | 22.9 | 25.4 | 19.5 | 22.9 | 20.3 | top |  |
+| 12 | Verek's Collar (11755) | 19.0 |  |  |  | 19.0 | 14.5 | 19.1 | 21.7 | 17.1 | 24.3 | 22.5 | top |  |
+| 13 | Artifact Seeker's Pendant (277202) | 22.8 |  |  |  | 22.8 | 19.8 | 23.4 | 24.0 | 21.6 | 23.1 | 21.6 | top |  |
+| 14 | Scout's Medallion (19534) | 21.6 |  |  |  | 21.6 | 17.5 | 22.5 | 23.8 | 20.8 | 22.3 | 19.4 | top |  |
+| 15 | Beads of Ogre Might (22150) | 10.7 |  |  |  | 10.7 | 23.8 | 11.6 | 10.6 | 11.4 | 12.1 | 12.6 | top, guide |  |
+| 16 | Star of Mystaria (12103) | 6.1 |  |  |  | 6.1 | 23.6 | 7.1 | 6.2 | 7.4 | 7.7 | 8.4 | top |  |
+| 17 | Everstaring Abomination Eye (284097) | 10.8 |  |  |  | 10.8 | 23.6 | 11.6 | 10.9 | 11.2 | 11.6 | 11.8 | top |  |
+| 18 | Riptide Pendant (278933) | 21.4 |  |  |  | 21.4 | 20.6 | 21.7 | 20.4 | 23.5 | 21.0 | 21.7 | top |  |
+| 19 | Eskhandar's Collar (18205) | 19.1 |  |  | 2.1 | 21.2 | 20.1 | 21.4 | 20.2 | 23.1 | 20.0 | 19.6 | top |  |
+| 20 | Prismatic Pendant of Eluding (12048, suffix 1772) | 15.3 |  |  |  | 15.3 | 10.7 | 15.7 | 18.5 | 14.7 | 21.4 | 18.2 | top |  |
+| 20 | Prismatic Pendant of the Beast (12048, suffix 990309) | 18.4 |  |  |  | 18.4 | 15.8 | 18.8 | 19.4 | 17.4 | 18.5 | 17.1 | top |  |
+| 20 | Prismatic Pendant of the Monkey (12048, suffix 612) | 17.9 |  |  |  | 17.9 | 14.7 | 18.6 | 19.6 | 17.2 | 18.4 | 16.0 | top |  |
+| 21 | Pendant of Celerity (22340) | 9.4 |  |  |  | 9.4 | 21.2 | 10.9 | 10.9 | 10.8 | 11.9 | 11.0 | top, guide |  |
+| 22 | Sentimental Locket (276740) | 5.3 |  |  |  | 5.3 | 21.0 | 6.1 | 5.3 | 6.2 | 7.5 | 8.9 | top |  |
+| 23 | Jungle Necklace of Eluding (12046, suffix 1769) | 14.4 |  |  |  | 14.4 | 10.0 | 14.7 | 17.5 | 13.8 | 20.5 | 17.4 | top |  |
+| 24 | Woven Ivy Necklace (19159) | 19.1 |  |  |  | 19.1 | 16.2 | 19.7 | 20.4 | 18.2 | 19.6 | 17.9 | top |  |
+| 25 | Fire Opal Necklace of Eluding (11946, suffix 1766) | 13.5 |  |  |  | 13.5 | 9.4 | 13.8 | 16.4 | 12.9 | 19.5 | 16.6 | top |  |
+| 26 | Swamp Pendant of Eluding (12045, suffix 1768) | 13.5 |  |  |  | 13.5 | 9.4 | 13.8 | 16.4 | 12.9 | 19.5 | 16.6 | top |  |
+| 27 | Medallion of Grand Marshal Morris (13091) | 16.7 |  |  |  | 16.7 | 12.0 | 17.5 | 19.4 | 13.6 | 16.7 | 16.1 | top, guide |  |
+| 28 | Nacreous Shell Necklace (22403) | 6.0 |  |  |  | 6.0 | 19.3 | 6.8 | 6.1 | 6.9 | 7.1 | 7.6 | top |  |
+| 29 | Scout's Medallion (19535) | 17.3 |  |  |  | 17.3 | 14.0 | 18.0 | 19.1 | 16.6 | 17.9 | 15.5 | top |  |
+| 30 | Conqueror's Medallion (12059) | 18.2 |  |  |  | 18.2 | 16.1 | 18.6 | 18.9 | 17.2 | 18.5 | 17.7 | top |  |
+| 31 | Whisperchain Amulet (278453) | 17.2 |  |  |  | 17.2 | 18.3 | 17.4 | 16.4 | 18.9 | 16.2 | 15.9 | top |  |
+| 32 | Mark of Captivity (287024) | 17.3 |  |  |  | 17.3 | 14.1 | 17.8 | 18.6 | 15.1 | 17.0 | 16.3 | top |  |
+| 39 | Shockseed Amulet (278546) | 16.1 |  |  |  | 16.1 | 15.6 | 16.5 | 15.5 | 17.4 | 14.1 | 14.2 | top |  |
+| 49 | Will of the Martyr (17044) | 13.9 |  |  |  | 13.9 | 12.7 | 14.0 | 13.8 | 12.9 | 13.6 | 13.1 | guide |  |
+| 50 | Mark of Fordring (15411) | 10.3 |  |  |  | 10.3 | 10.2 | 10.5 | 9.2 | 13.1 | 9.9 | 10.1 | guide |  |
+| 70 | Lei of Lilies (1315) | 8.0 |  |  |  | 8.0 | 7.1 | 8.0 | 8.1 | 7.2 | 7.4 | 6.9 | unvalued: unmodelled use |  |
 
-## shoulder (43 of 1782 options)
+## shoulder (41 of 1782 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Thundercrest Pauldrons (278297) | 85.7 |  |  |  | 85.7 | 96.7 | 80.5 | 91.7 | 75.4 | 92.2 | 95.0 | top |  |
-| 2 | Pauldrons of Glory (280909) | 80.4 |  |  | 4.8 | 85.2 | 92.5 | 80.2 | 86.5 | 74.6 | 88.6 | 91.8 | top, current: Battleplate of Glory: 3 piece bonus not modelled | yes |
-| 3 | Pit Lord Pauldrons (278613) | 79.8 |  |  |  | 79.8 | 90.0 | 75.4 | 81.8 | 71.2 | 83.1 | 87.6 | top |  |
-| 4 | Shoulders of Glory (280903) | 77.4 |  |  | 3.6 | 81.0 | 85.5 | 78.3 | 88.5 | 67.8 | 85.8 | 85.5 | top, guide: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 5 | Defiler's Plate Spaulders (20212) | 68.3 |  |  | 3.9 | 72.2 | 72.8 | 69.2 | 78.9 | 59.5 | 78.2 | 76.7 | top |  |
-| 6 | Pauldrons of Glory (273950) | 68.3 |  |  | 4.8 | 73.2 | 78.8 | 68.8 | 73.9 | 64.1 | 76.2 | 78.8 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 7 | Shoulders of Glory (273946) | 67.8 |  |  | 3.6 | 71.5 | 75.4 | 69.0 | 77.8 | 59.9 | 75.4 | 75.3 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 8 | Drake Root Pauldrons (278394) | 67.3 |  |  |  | 67.3 | 67.3 | 64.4 | 73.8 | 54.9 | 73.3 | 71.6 | top |  |
-| 9 | Pauldrons of Shattered Summits (278915) | 55.5 |  |  |  | 55.5 | 73.4 | 45.9 | 59.5 | 52.7 | 58.8 | 53.9 | top |  |
-| 10 | Doomwarden Spaulders (278987) | 59.0 |  |  |  | 59.0 | 71.0 | 54.6 | 59.5 | 53.9 | 61.2 | 66.3 | top |  |
-| 11 | Defiler's Lamellar Spaulders (20184) | 63.9 |  |  |  | 63.9 | 64.7 | 61.1 | 70.9 | 52.1 | 70.0 | 68.3 | top |  |
-| 12 | Darkspear Epaulets (272106) | 55.2 |  |  |  | 55.2 | 65.3 | 49.0 | 70.8 | 49.0 | 64.4 | 59.9 | top |  |
-| 13 | Pauldrons of Heroism (226867) | 61.5 |  |  | 3.0 | 64.5 | 66.9 | 60.3 | 67.9 | 54.7 | 69.8 | 70.1 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 14 | Spaulders of the King's Hunt (278410) | 52.6 |  |  |  | 52.6 | 69.3 | 45.8 | 58.4 | 39.6 | 55.1 | 54.9 | top |  |
-| 15 | Darkspear Spaulders (272108) | 63.0 |  |  |  | 63.0 | 63.1 | 57.5 | 65.3 | 55.9 | 66.4 | 63.5 | top |  |
-| 16 | Mantle of the Greatstag (278212) | 55.9 |  |  |  | 55.9 | 65.8 | 49.9 | 59.0 | 49.8 | 62.1 | 64.7 | top |  |
-| 17 | Spaulders of Heroism (226858) | 58.2 |  |  | 3.0 | 61.2 | 60.5 | 58.5 | 65.7 | 49.9 | 65.5 | 64.5 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 18 | Spaulders of Valor (16733) | 56.3 |  |  | 3.5 | 59.8 | 61.4 | 56.1 | 62.9 | 50.5 | 64.5 | 64.6 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 19 | Darkspear Pauldrons (272105) | 46.8 |  |  |  | 46.8 | 58.3 | 41.0 | 62.3 | 42.4 | 55.5 | 51.3 | top |  |
-| 20 | Defiler's Chain Pauldrons (20158) | 49.0 |  |  | 3.9 | 52.9 | 55.6 | 50.0 | 61.0 | 42.4 | 58.1 | 57.1 | top |  |
-| 21 | Pauldrons of Zin-Azshari (278526) | 58.1 |  |  |  | 58.1 | 59.2 | 56.6 | 59.5 | 49.0 | 59.3 | 60.6 | top |  |
-| 22 | Lightforge Spaulders (16729) | 50.4 |  |  | 0.9 | 51.4 | 60.5 | 46.0 | 51.2 | 40.0 | 51.7 | 51.8 | top, guide: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 23 | Defiler's Leather Shoulders (20194) | 49.0 |  |  | 3.9 | 52.9 | 56.0 | 50.4 | 60.0 | 43.5 | 57.8 | 56.7 | top |  |
-| 24 | Spaulders of Lost Paths (278421) | 43.6 |  |  |  | 43.6 | 60.0 | 37.5 | 49.6 | 32.5 | 46.0 | 45.2 | top |  |
-| 25 | Stockade Pauldrons (14552) | 53.8 |  |  |  | 53.8 | 56.4 | 48.2 | 52.2 | 46.4 | 57.3 | 59.8 | top |  |
-| 26 | Darkspear Mantle (272107) | 55.2 |  |  |  | 55.2 | 54.8 | 49.6 | 57.8 | 48.5 | 58.0 | 55.2 | top |  |
-| 27 | Ebonsteel Spaulders (12557) | 53.7 |  |  |  | 53.7 | 51.5 | 51.2 | 57.0 | 42.9 | 57.2 | 56.2 | top, guide |  |
-| 28 | Mantle of Desire (278968) | 48.8 |  |  |  | 48.8 | 48.6 | 47.1 | 50.2 | 47.2 | 56.4 | 51.2 | top |  |
-| 37 | Sentinel's Pauldrons (250577) | 46.0 |  |  |  | 46.0 | 50.1 | 41.2 | 44.9 | 41.3 | 49.9 | 52.1 | guide |  |
-| 38 | Savage Gladiator Shoulders (277117) | 37.2 |  |  | 3.7 | 41.0 | 51.9 | 36.0 | 38.2 | 32.5 | 39.4 | 40.2 | guide |  |
-| 56 | Truestrike Shoulders (12927) | 27.8 |  |  |  | 27.8 | 46.4 | 21.6 | 24.4 | 20.4 | 24.6 | 25.8 | guide |  |
-| 58 | Shadowcraft Spaulders (16708) | 34.3 |  |  | 2.5 | 36.8 | 44.5 | 33.8 | 45.9 | 29.2 | 41.8 | 40.8 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 63 | Beaststalker's Mantle (16679) | 38.1 |  |  | 2.5 | 40.5 | 41.0 | 38.3 | 44.5 | 32.2 | 43.5 | 43.0 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 68 | Spaulders of Containment (287022) | 39.2 |  |  |  | 39.2 | 42.9 | 38.1 | 40.2 | 33.4 | 39.0 | 41.1 | guide |  |
-| 71 | Imperial Plate Shoulders (12428) | 34.4 |  |  | 6.3 | 40.7 | 37.7 | 39.5 | 40.1 | 34.5 | 42.0 | 41.5 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 79 | Stormshroud Shoulders (15058) | 31.8 |  |  | 1.4 | 33.2 | 41.1 | 26.9 | 37.6 | 34.4 | 38.2 | 36.7 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 123 | Pauldrons of Elements (16669) | 28.9 |  |  | 0.9 | 29.8 | 27.8 | 28.4 | 28.4 | 24.1 | 30.3 | 30.2 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 138 | Defias Enforcer's Shoulderpads (276741) | 25.2 |  |  |  | 25.2 | 26.8 | 22.8 | 26.2 | 23.4 | 26.4 | 25.1 | unvalued: set not in the sim |  |
-| 177 | Wildheart Spaulders (16718) | 14.5 |  |  | 2.5 | 16.9 | 15.6 | 16.2 | 16.4 | 13.7 | 17.0 | 17.1 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 180 | Dreadmist Mantle (16701) | 15.7 |  |  | 0.9 | 16.6 | 15.7 | 15.8 | 15.8 | 13.1 | 16.4 | 16.9 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 205 | Magister's Mantle (16689) | 8.6 |  |  | 0.9 | 9.6 | 8.8 | 9.1 | 9.2 | 7.7 | 9.6 | 9.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 208 | Devout Mantle (16695) | 6.8 |  |  | 0.9 | 7.8 | 7.1 | 7.5 | 7.5 | 6.2 | 7.8 | 7.9 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 225 | Twilight Cultist Mantle (20406) | 3.0 |  |  |  | 3.0 | 2.5 | 2.9 | 3.0 | 2.4 | 3.1 | 3.0 | unvalued: set not in the sim |  |
+| 1 | Thundercrest Pauldrons (278297) | 94.3 |  |  |  | 94.3 | 69.4 | 96.6 | 91.9 | 73.8 | 78.9 | 86.9 | top |  |
+| 2 | Pauldrons of Glory (280909) | 87.7 |  |  | 6.0 | 93.7 | 69.1 | 95.3 | 89.5 | 71.6 | 74.8 | 84.5 | top, current: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 3 | Pit Lord Pauldrons (278613) | 91.8 |  |  |  | 91.8 | 61.5 | 93.6 | 85.7 | 65.5 | 68.9 | 81.3 | top |  |
+| 4 | Shoulders of Glory (280903) | 85.0 |  |  | 6.2 | 91.2 | 70.6 | 92.9 | 87.5 | 73.8 | 76.1 | 83.4 | top, guide: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 5 | Shoulders of Glory (273946) | 74.6 |  |  | 6.2 | 80.8 | 62.5 | 82.3 | 77.4 | 65.3 | 67.3 | 73.8 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 6 | Pauldrons of Glory (273950) | 73.6 |  |  | 6.0 | 79.6 | 60.4 | 80.9 | 76.5 | 62.1 | 65.0 | 72.7 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 7 | Defiler's Plate Spaulders (20212) | 68.1 |  |  | 3.0 | 71.1 | 65.6 | 72.8 | 72.5 | 65.8 | 69.7 | 70.5 | top |  |
+| 8 | Drake Root Pauldrons (278394) | 67.4 |  |  |  | 67.4 | 62.4 | 69.1 | 68.5 | 61.9 | 65.8 | 67.4 | top |  |
+| 9 | Doomwarden Spaulders (278987) | 67.0 |  |  |  | 67.0 | 42.0 | 68.3 | 63.9 | 47.5 | 50.7 | 57.5 | top |  |
+| 10 | Pauldrons of Zin-Azshari (278526) | 65.8 |  |  |  | 65.8 | 48.5 | 66.7 | 60.2 | 49.0 | 50.3 | 59.5 | top |  |
+| 11 | Defiler's Lamellar Spaulders (20184) | 64.1 |  |  |  | 64.1 | 59.0 | 65.8 | 65.5 | 59.1 | 62.9 | 64.0 | top |  |
+| 12 | Pauldrons of Shattered Summits (278915) | 50.3 |  |  |  | 50.3 | 65.5 | 52.0 | 47.5 | 52.0 | 49.1 | 55.6 | top |  |
+| 13 | Pauldrons of Heroism (226867) | 60.5 |  |  | 3.1 | 63.6 | 57.7 | 65.2 | 65.4 | 57.5 | 61.8 | 63.1 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 14 | Spaulders of Heroism (226858) | 57.5 |  |  | 3.1 | 60.7 | 56.3 | 62.0 | 61.5 | 55.8 | 58.8 | 59.8 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 15 | Darkspear Spaulders (272108) | 60.6 |  |  |  | 60.6 | 58.3 | 61.3 | 58.6 | 57.8 | 56.3 | 59.4 | top |  |
+| 16 | Spaulders of Valor (16733) | 55.3 |  |  | 3.5 | 58.8 | 53.6 | 60.2 | 60.3 | 53.3 | 57.0 | 58.3 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 17 | Mantle of the Greatstag (278212) | 54.2 |  |  |  | 54.2 | 45.2 | 56.0 | 58.5 | 48.5 | 54.0 | 52.3 | top |  |
+| 18 | Darkspear Epaulets (272106) | 55.0 |  |  |  | 55.0 | 48.3 | 57.1 | 57.5 | 55.0 | 54.5 | 51.7 | top |  |
+| 19 | Lightforge Spaulders (16729) | 45.0 |  |  | 1.5 | 46.5 | 56.6 | 48.1 | 46.4 | 43.5 | 45.7 | 48.4 | top, guide: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 20 | Spaulders of the King's Hunt (278410) | 46.6 |  |  |  | 46.6 | 56.5 | 49.0 | 48.8 | 44.7 | 47.5 | 46.7 | top |  |
+| 21 | Mantle of Desire (278968) | 49.8 |  |  |  | 49.8 | 45.2 | 50.6 | 45.7 | 44.0 | 47.8 | 54.0 | top |  |
+| 22 | Ebonsteel Spaulders (12557) | 52.8 |  |  |  | 52.8 | 49.4 | 54.0 | 53.1 | 47.9 | 50.4 | 52.2 | top, guide |  |
+| 23 | Defiler's Leather Shoulders (20194) | 48.8 |  |  | 3.0 | 51.9 | 46.2 | 53.3 | 53.9 | 48.6 | 51.5 | 49.4 | top |  |
+| 24 | Defiler's Chain Pauldrons (20158) | 48.3 |  |  | 3.0 | 51.3 | 45.5 | 52.9 | 53.7 | 47.9 | 50.5 | 48.4 | top |  |
+| 25 | Darkspear Mantle (272107) | 52.4 |  |  |  | 52.4 | 50.4 | 53.0 | 50.5 | 49.9 | 47.6 | 50.2 | top |  |
+| 29 | Slamshot Shoulders (13166) | 44.7 |  |  |  | 44.7 | 49.6 | 45.6 | 43.8 | 40.6 | 42.2 | 44.6 | top |  |
+| 35 | Savage Gladiator Shoulders (277117) | 31.4 |  |  | 3.6 | 35.0 | 47.4 | 36.1 | 34.5 | 33.4 | 34.9 | 37.2 | guide |  |
+| 37 | Spaulders of Containment (287022) | 46.5 |  |  |  | 46.5 | 29.2 | 47.0 | 41.7 | 31.9 | 32.3 | 38.7 | guide |  |
+| 41 | Sentinel's Pauldrons (250577) | 44.3 |  |  |  | 44.3 | 39.0 | 45.6 | 46.3 | 38.3 | 42.5 | 44.6 | guide |  |
+| 56 | Beaststalker's Mantle (16679) | 37.0 |  |  | 3.1 | 40.1 | 36.2 | 41.0 | 41.3 | 37.0 | 38.8 | 37.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 63 | Shadowcraft Spaulders (16708) | 33.6 |  |  | 3.1 | 36.7 | 34.0 | 38.3 | 39.7 | 35.4 | 37.8 | 34.7 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 64 | Truestrike Shoulders (12927) | 19.8 |  |  |  | 19.8 | 39.6 | 21.2 | 19.5 | 20.1 | 21.2 | 22.8 | guide |  |
+| 69 | Imperial Plate Shoulders (12428) | 33.9 |  |  | 3.8 | 37.6 | 36.6 | 38.1 | 36.9 | 34.2 | 35.7 | 38.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 98 | Stormshroud Shoulders (15058) | 28.3 |  |  | 1.0 | 29.3 | 25.8 | 29.4 | 30.1 | 30.0 | 32.7 | 31.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 119 | Pauldrons of Elements (16669) | 27.4 |  |  | 1.5 | 29.0 | 28.0 | 29.4 | 28.7 | 25.6 | 26.7 | 28.4 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 135 | Defias Enforcer's Shoulderpads (276741) | 24.3 |  |  |  | 24.3 | 23.0 | 24.6 | 23.5 | 23.8 | 23.0 | 23.2 | unvalued: set not in the sim |  |
+| 172 | Wildheart Spaulders (16718) | 13.6 |  |  | 3.1 | 16.7 | 15.9 | 16.8 | 16.5 | 15.2 | 15.5 | 15.9 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 177 | Dreadmist Mantle (16701) | 14.4 |  |  | 1.5 | 16.0 | 14.7 | 16.0 | 15.9 | 14.5 | 14.8 | 14.6 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 205 | Magister's Mantle (16689) | 8.0 |  |  | 1.5 | 9.6 | 9.0 | 9.6 | 9.5 | 8.7 | 8.9 | 9.0 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 206 | Devout Mantle (16695) | 6.4 |  |  | 1.5 | 8.0 | 7.6 | 8.0 | 7.9 | 7.2 | 7.4 | 7.6 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 225 | Twilight Cultist Mantle (20406) | 2.9 |  |  |  | 2.9 | 2.9 | 3.0 | 2.8 | 2.6 | 2.7 | 3.0 | unvalued: set not in the sim |  |
 
 ## back (32 of 1115 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Omenfur Pelt (278962) | 33.7 |  |  |  | 33.7 | 55.4 | 27.1 | 39.0 | 24.6 | 35.0 | 35.2 | top, current | yes |
-| 2 | Cloak of the Verdant Conclave (278446) | 39.5 |  |  |  | 39.5 | 53.5 | 36.8 | 41.9 | 37.9 | 40.7 | 45.9 | top |  |
-| 3 | Regent's Veil (278550) | 34.3 |  |  |  | 34.3 | 49.6 | 28.1 | 31.0 | 27.7 | 33.0 | 35.5 | top |  |
-| 4 | Cloak of the Unerring (278412) | 31.6 |  |  |  | 31.6 | 46.7 | 26.9 | 32.2 | 24.9 | 31.6 | 32.0 | top |  |
-| 5 | Eskhandar's Pelt (18204) | 25.2 |  |  | 3.0 | 28.1 | 45.8 | 20.8 | 29.5 | 27.2 | 27.9 | 26.1 | top |  |
-| 6 | Shifting Cloak (18511) | 33.1 |  |  |  | 33.1 | 41.9 | 29.2 | 41.7 | 28.8 | 40.0 | 40.4 | top, guide |  |
-| 7 | Stalwart Cloak (272415) | 24.2 |  |  |  | 24.2 | 35.8 | 19.5 | 21.6 | 17.3 | 21.8 | 22.9 | top, guide |  |
-| 8 | Phantom Commander Cloak (278259) | 24.1 |  |  |  | 24.1 | 30.6 | 22.4 | 34.5 | 19.6 | 29.9 | 28.4 | top |  |
-| 9 | Howler's Furs (272414) | 19.8 |  |  |  | 19.8 | 32.6 | 15.7 | 17.4 | 15.1 | 17.6 | 18.4 | top, guide |  |
-| 10 | Shroud of Bygone Thrones (278514) | 27.2 |  |  |  | 27.2 | 30.4 | 25.9 | 31.6 | 22.6 | 30.4 | 29.9 | top |  |
-| 11 | Astral Veil (278539) | 17.4 |  |  |  | 17.4 | 31.0 | 12.7 | 14.8 | 11.8 | 14.7 | 15.9 | top |  |
-| 12 | Shadow Prowler's Cloak (22269) | 23.9 |  |  |  | 23.9 | 28.1 | 22.2 | 30.6 | 18.9 | 27.7 | 27.0 | top, guide |  |
-| 13 | Decayer's Drape (278270) | 16.6 |  |  |  | 16.6 | 30.1 | 12.1 | 12.8 | 11.8 | 14.1 | 14.8 | top |  |
-| 14 | Drape of the Black Thorn (278215) | 25.5 |  |  |  | 25.5 | 30.1 | 21.6 | 28.4 | 26.4 | 27.6 | 25.1 | top |  |
-| 15 | Stoneskin Gargoyle Cape (13397) | 27.0 |  |  |  | 27.0 | 28.6 | 25.6 | 29.9 | 21.9 | 29.2 | 29.0 | top, guide |  |
-| 16 | Redoubt Cloak (18495) | 23.8 |  |  |  | 23.8 | 28.1 | 20.5 | 22.6 | 21.6 | 25.6 | 27.9 | top, guide |  |
-| 17 | Predator's Shroud (287044) | 24.2 |  |  |  | 24.2 | 26.2 | 22.8 | 27.4 | 19.4 | 26.2 | 26.1 | top |  |
-| 18 | Fel Cape (279269) | 22.3 |  |  |  | 22.3 | 26.4 | 18.2 | 25.1 | 22.8 | 24.1 | 21.8 | top, guide |  |
-| 19 | The Emperor's New Cape (11930) | 23.1 |  |  |  | 23.1 | 24.7 | 21.7 | 25.8 | 18.1 | 24.8 | 24.9 | top |  |
-| 20 | Pale Moon Cloak (18734) | 20.9 |  |  |  | 20.9 | 25.6 | 18.4 | 18.5 | 17.4 | 20.3 | 21.4 | top |  |
-| 21 | Cape of the Black Baron (13340) | 18.6 |  |  |  | 18.6 | 23.1 | 17.6 | 25.5 | 15.7 | 22.6 | 21.5 | top |  |
-| 22 | Drape of the Black March (278917) | 18.2 |  |  |  | 18.2 | 25.1 | 13.1 | 23.6 | 22.4 | 21.4 | 17.3 | top |  |
-| 23 | Blisterbane Wrap (12552) | 19.0 |  |  |  | 19.0 | 23.7 | 17.2 | 25.0 | 15.4 | 22.6 | 22.1 | top |  |
-| 24 | Chromatic Cloak (18509) | 20.7 |  |  |  | 20.7 | 25.0 | 15.0 | 19.9 | 22.1 | 21.7 | 19.5 | top |  |
-| 25 | Cloak of the Tidemistress (276737) | 19.1 |  |  |  | 19.1 | 24.4 | 16.4 | 17.4 | 14.1 | 17.9 | 18.6 | guide |  |
-| 26 | Deathguard's Cloak (20068) | 22.6 |  |  |  | 22.6 | 23.9 | 21.7 | 24.1 | 19.0 | 24.0 | 23.8 | top |  |
-| 27 | Master's Cloak of the Monkey (10249, suffix 611) | 19.4 |  |  |  | 19.4 | 21.7 | 18.1 | 23.3 | 15.2 | 21.6 | 21.4 | top |  |
-| 28 | Masterwork Cape of the Monkey (10267, suffix 611) | 19.4 |  |  |  | 19.4 | 21.7 | 18.1 | 23.3 | 15.2 | 21.6 | 21.4 | top |  |
-| 31 | Cloak of Wild Majesty (280205) | 18.4 |  |  |  | 18.4 | 21.1 | 16.8 | 18.9 | 19.9 | 22.8 | 19.6 | top |  |
-| 32 | Bloodmoon Cloak (12967) | 20.9 |  |  |  | 20.9 | 22.2 | 18.6 | 19.8 | 17.9 | 21.4 | 22.8 | top |  |
-| 39 | Horseman's Unyielding Shroud (284100) | 18.6 |  |  | 2.9 | 21.4 | 21.1 | 20.8 | 20.6 | 18.4 | 21.5 | 21.7 | top |  |
-| 41 | Phantasmal Cloak (18689) | 20.7 |  |  |  | 20.7 | 20.0 | 20.1 | 20.1 | 17.4 | 21.4 | 21.4 | top |  |
+| 1 | Cloak of the Verdant Conclave (278446) | 51.9 |  |  |  | 51.9 | 22.7 | 53.0 | 46.7 | 30.1 | 31.5 | 39.9 | top |  |
+| 2 | Omenfur Pelt (278962) | 27.3 |  |  |  | 27.3 | 40.7 | 29.5 | 29.9 | 28.0 | 30.1 | 28.0 | top, current |  |
+| 3 | Cloak of the Unerring (278412) | 26.8 |  |  |  | 26.8 | 38.1 | 28.2 | 27.7 | 26.8 | 28.8 | 29.1 | top |  |
+| 4 | Regent's Veil (278550) | 27.6 |  |  |  | 27.6 | 38.1 | 28.9 | 28.7 | 26.0 | 28.2 | 28.6 | top |  |
+| 5 | Shifting Cloak (18511) | 31.4 |  |  |  | 31.4 | 24.4 | 32.3 | 35.7 | 29.9 | 37.5 | 32.9 | top, guide |  |
+| 6 | Eskhandar's Pelt (18204) | 19.2 |  |  | 2.1 | 21.3 | 34.4 | 22.3 | 20.3 | 24.5 | 21.5 | 22.4 | top |  |
+| 7 | Stalwart Cloak (272415) | 18.0 |  |  |  | 18.0 | 30.7 | 18.9 | 17.8 | 17.5 | 18.1 | 19.0 | top, guide |  |
+| 8 | Shroud of Bygone Thrones (278514) | 27.4 |  |  |  | 27.4 | 23.9 | 28.2 | 28.9 | 26.0 | 28.0 | 26.5 | top |  |
+| 9 | Phantom Commander Cloak (278259) | 25.4 |  |  |  | 25.4 | 20.4 | 26.9 | 28.6 | 24.9 | 27.3 | 23.9 | top |  |
+| 10 | Stoneskin Gargoyle Cape (13397) | 26.6 |  |  |  | 26.6 | 23.6 | 27.2 | 27.6 | 24.8 | 26.4 | 25.4 | top, guide |  |
+| 11 | Howler's Furs (272414) | 14.6 |  |  |  | 14.6 | 27.6 | 15.6 | 14.4 | 14.9 | 15.8 | 16.5 | top, guide |  |
+| 12 | Shadow Prowler's Cloak (22269) | 23.9 |  |  |  | 23.9 | 19.8 | 25.0 | 26.3 | 22.9 | 24.6 | 21.8 | top, guide |  |
+| 13 | Drape of the Black Thorn (278215) | 24.4 |  |  |  | 24.4 | 23.1 | 24.7 | 23.3 | 25.8 | 23.0 | 22.8 | top |  |
+| 14 | Astral Veil (278539) | 11.1 |  |  |  | 11.1 | 25.5 | 12.0 | 11.0 | 11.5 | 11.9 | 12.7 | top |  |
+| 15 | Predator's Shroud (287044) | 23.7 |  |  |  | 23.7 | 20.4 | 24.3 | 24.9 | 22.2 | 23.6 | 21.7 | top |  |
+| 16 | Decayer's Drape (278270) | 10.2 |  |  |  | 10.2 | 24.2 | 11.4 | 10.7 | 9.5 | 10.1 | 11.7 | top |  |
+| 17 | Redoubt Cloak (18495) | 22.0 |  |  |  | 22.0 | 17.9 | 22.7 | 23.9 | 18.8 | 21.2 | 20.6 | top, guide |  |
+| 18 | The Emperor's New Cape (11930) | 22.2 |  |  |  | 22.2 | 19.1 | 22.8 | 23.4 | 20.7 | 21.8 | 20.0 | top |  |
+| 19 | Deathguard's Cloak (20068) | 22.5 |  |  |  | 22.5 | 20.2 | 23.0 | 23.0 | 21.1 | 22.5 | 21.4 | top |  |
+| 20 | Pale Moon Cloak (18734) | 18.0 |  |  |  | 18.0 | 23.0 | 18.3 | 17.9 | 16.7 | 18.3 | 19.0 | top |  |
+| 21 | Fel Cape (279269) | 20.5 |  |  |  | 20.5 | 19.3 | 20.7 | 19.6 | 22.0 | 18.7 | 18.4 | top, guide |  |
+| 22 | Cape of the Black Baron (13340) | 19.8 |  |  |  | 19.8 | 16.4 | 20.8 | 21.8 | 19.3 | 21.1 | 18.9 | top |  |
+| 23 | Cloak of the Tidemistress (276737) | 15.5 |  |  |  | 15.5 | 21.3 | 16.0 | 15.4 | 14.6 | 15.1 | 15.4 | top, guide |  |
+| 24 | Blisterbane Wrap (12552) | 18.9 |  |  |  | 18.9 | 16.7 | 19.9 | 21.1 | 18.2 | 20.1 | 17.9 | top |  |
+| 25 | Phantasmal Cloak (18689) | 20.4 |  |  |  | 20.4 | 19.3 | 20.6 | 20.1 | 18.7 | 19.8 | 20.7 | top |  |
+| 26 | Drape of the Black March (278917) | 17.0 |  |  |  | 17.0 | 16.5 | 17.2 | 15.5 | 20.5 | 15.2 | 15.5 | top |  |
+| 27 | Master's Cloak of the Monkey (10249, suffix 611) | 19.0 |  |  |  | 19.0 | 16.0 | 19.7 | 20.5 | 18.0 | 19.1 | 17.3 | top |  |
+| 28 | Masterwork Cape of the Monkey (10267, suffix 611) | 19.0 |  |  |  | 19.0 | 16.0 | 19.7 | 20.5 | 18.0 | 19.1 | 17.3 | top |  |
+| 29 | Supreme Cape of the Monkey (15437, suffix 611) | 19.0 |  |  |  | 19.0 | 16.0 | 19.7 | 20.5 | 18.0 | 19.1 | 17.3 | top |  |
+| 30 | Chromatic Cloak (18509) | 17.2 |  |  |  | 17.2 | 19.9 | 17.4 | 15.9 | 20.2 | 17.7 | 18.7 | top |  |
+| 31 | Bloodmoon Cloak (12967) | 19.0 |  |  |  | 19.0 | 16.8 | 19.3 | 20.0 | 17.1 | 18.1 | 17.4 | top |  |
+| 36 | Horseman's Unyielding Shroud (284100) | 17.9 |  |  | 1.4 | 19.4 | 18.0 | 19.5 | 19.2 | 17.9 | 18.7 | 18.3 | top |  |
 
-## chest (47 of 2475 options)
-
-| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Breastplate of Glory (280902) | 99.7 |  |  | 3.6 | 103.3 | 130.7 | 93.8 | 102.7 | 83.7 | 100.5 | 103.5 | top, current: Battlegear of Glory: 3 piece bonus not modelled | yes |
-| 2 | Chestguard of Glory (280908) | 103.0 |  |  | 4.8 | 107.8 | 124.3 | 96.8 | 107.5 | 90.0 | 112.6 | 113.9 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 3 | Warden's Resolve (278979) | 115.2 |  |  |  | 115.2 | 121.0 | 107.2 | 114.3 | 101.5 | 122.0 | 123.0 | top |  |
-| 4 | Scarletfang Vest (278935) | 64.2 |  |  |  | 64.2 | 106.2 | 54.0 | 80.2 | 49.8 | 68.5 | 69.8 | top |  |
-| 5 | Dynastic Breastplate (279486) | 82.2 |  |  |  | 82.2 | 101.0 | 70.3 | 84.5 | 73.1 | 84.8 | 80.7 | top |  |
-| 6 | Chestguard of Heroism (226872) | 89.3 |  |  | 3.0 | 92.3 | 96.7 | 85.8 | 95.8 | 78.8 | 99.8 | 101.0 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 7 | Breastplate of Heroism (226862) | 83.6 |  |  | 3.0 | 86.5 | 97.9 | 79.5 | 89.3 | 69.2 | 89.5 | 89.0 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 8 | Warplate of Burden (278452) | 82.9 |  |  |  | 82.9 | 89.5 | 77.3 | 97.2 | 75.2 | 94.5 | 88.2 | top |  |
-| 9 | Breastplate of the Chromatic Flight (12895) | 89.2 |  |  |  | 89.2 | 91.1 | 82.8 | 92.1 | 74.5 | 96.1 | 95.8 | top, guide |  |
-| 10 | Ironoak Breastplate (278207) | 87.9 |  |  |  | 87.9 | 89.0 | 80.8 | 85.3 | 74.5 | 92.5 | 95.3 | top |  |
-| 11 | Convergence Plate (278500) | 86.6 |  |  |  | 86.6 | 86.6 | 84.1 | 87.8 | 72.5 | 88.5 | 89.9 | top |  |
-| 12 | Cuirass of the Broken Oath (278275) | 72.9 |  |  |  | 72.9 | 84.1 | 64.3 | 89.8 | 65.5 | 83.2 | 77.3 | top |  |
-| 13 | Tunic of the Restless (278449) | 64.5 |  |  |  | 64.5 | 89.3 | 55.2 | 74.0 | 49.4 | 68.8 | 69.1 | top |  |
-| 14 | Vest of the Lightless Sky (278509) | 62.3 |  |  |  | 62.3 | 87.4 | 51.9 | 73.7 | 58.2 | 68.8 | 64.0 | top |  |
-| 15 | Breastplate of Bloodthirst (12757) | 64.8 |  |  |  | 64.8 | 85.2 | 58.0 | 75.0 | 51.4 | 70.4 | 69.6 | top |  |
-| 16 | Ornate Adamantium Breastplate (15413) | 76.6 |  |  |  | 76.6 | 76.8 | 70.5 | 75.0 | 65.3 | 81.4 | 83.2 | top, guide |  |
-| 17 | Warrior's Embrace (10845) | 69.8 |  |  |  | 69.8 | 78.5 | 61.2 | 73.3 | 62.2 | 78.8 | 81.8 | top |  |
-| 18 | Deathbone Chestplate (14624) | 67.0 |  |  | 4.2 | 71.1 | 77.7 | 63.0 | 69.6 | 64.1 | 77.2 | 81.0 | top |  |
-| 19 | Dreambound Husk (278429) | 68.9 |  |  |  | 68.9 | 80.9 | 62.9 | 73.2 | 63.0 | 77.4 | 79.4 | top |  |
-| 20 | Dawn Armor (252483) | 52.1 |  |  |  | 52.1 | 79.7 | 42.4 | 71.1 | 45.3 | 61.4 | 56.8 | top, guide |  |
-| 21 | Kromcrush's Chestplate (18503) | 72.8 |  |  |  | 72.8 | 73.8 | 67.1 | 71.6 | 63.1 | 78.0 | 79.5 | top |  |
-| 22 | Enchanted Thorium Breastplate (12618) | 72.5 |  |  |  | 72.5 | 73.3 | 66.8 | 70.7 | 61.9 | 76.8 | 78.7 | top, guide |  |
-| 23 | Warhide Vest (278973) | 66.0 |  |  |  | 66.0 | 70.0 | 62.0 | 78.1 | 51.9 | 73.7 | 72.0 | top |  |
-| 24 | Furbolg Rib Protector (280084) | 55.8 |  |  |  | 55.8 | 78.0 | 47.4 | 61.3 | 41.5 | 57.5 | 57.6 | top |  |
-| 25 | Breastplate of Valor (16730) | 70.0 |  |  | 3.5 | 73.5 | 70.8 | 70.4 | 76.7 | 59.9 | 77.7 | 76.7 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 27 | Savage Gladiator Chain (11726) | 62.0 |  |  | 3.7 | 65.8 | 74.7 | 58.6 | 77.0 | 62.3 | 73.6 | 68.2 | top, guide |  |
-| 28 | Onyxia Scale Breastplate (15141) | 66.8 |  |  |  | 66.8 | 70.9 | 60.2 | 74.7 | 59.4 | 73.8 | 69.0 | top |  |
-| 30 | Exalted Harness of the Beast (14975, suffix 990594) | 64.3 |  |  |  | 64.3 | 62.4 | 61.2 | 68.7 | 51.3 | 68.7 | 67.5 | top |  |
-| 31 | Enriched Thorium Breastplate (250595) | 66.0 |  |  |  | 66.0 | 66.2 | 60.2 | 64.2 | 55.5 | 69.5 | 71.7 | top |  |
-| 35 | General's Ceremonial Plate (12970) | 67.5 |  |  |  | 67.5 | 59.7 | 64.2 | 65.8 | 52.5 | 68.7 | 68.5 | top |  |
-| 39 | Burnished Pridescales (280073) | 59.1 |  |  |  | 59.1 | 67.0 | 53.5 | 56.5 | 46.5 | 58.8 | 58.9 | guide |  |
-| 42 | Shadowcraft Tunic (16721) | 47.0 |  |  | 2.5 | 49.4 | 65.8 | 43.6 | 59.1 | 38.2 | 54.0 | 53.3 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 44 | Beaststalker's Tunic (16674) | 54.5 |  |  | 2.5 | 57.0 | 60.0 | 54.0 | 65.7 | 46.1 | 63.0 | 61.6 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 46 | Lightforge Breastplate (16726) | 60.8 |  |  | 0.9 | 61.7 | 58.5 | 57.9 | 62.5 | 52.5 | 64.5 | 62.5 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 54 | Imperial Plate Chest (12422) | 52.0 |  |  | 6.3 | 58.4 | 53.9 | 56.5 | 57.5 | 48.9 | 60.2 | 59.6 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 79 | Bloodmail Hauberk (14611) | 45.6 |  |  | 3.8 | 49.4 | 50.6 | 45.6 | 49.8 | 43.2 | 53.2 | 54.1 | set partner |  |
-| 85 | Defias Enforcer's Chest (287020) | 42.5 |  |  |  | 42.5 | 48.1 | 40.4 | 51.9 | 35.0 | 48.7 | 47.3 | unvalued: set not in the sim |  |
-| 123 | Stormshroud Armor (15056) | 28.6 |  |  | 1.4 | 30.1 | 43.2 | 21.2 | 39.1 | 37.6 | 37.5 | 32.6 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 140 | Cadaverous Armor (14637) | 33.0 |  |  | 2.8 | 35.8 | 37.0 | 34.0 | 35.6 | 32.3 | 38.0 | 38.1 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
-| 162 | Vest of Elements (16666) | 31.2 |  |  | 0.9 | 32.1 | 29.0 | 30.6 | 30.8 | 25.4 | 32.6 | 32.4 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 169 | Dragonscale Breastplate (8367) | 30.6 |  |  |  | 30.6 | 27.3 | 26.9 | 26.9 | 25.2 | 30.8 | 29.4 | unvalued: unmodelled use |  |
-| 210 | Dreadmist Robe (16700) | 23.2 |  |  | 0.9 | 24.2 | 23.5 | 22.7 | 22.0 | 19.1 | 23.8 | 24.2 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 217 | Wildheart Vest (16706) | 20.6 |  |  | 2.5 | 23.0 | 21.1 | 21.9 | 22.2 | 18.4 | 23.1 | 23.3 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 243 | The Postmaster's Tunic (13388) | 15.9 |  |  | 1.8 | 17.8 | 16.6 | 16.9 | 16.9 | 14.1 | 17.6 | 18.0 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 246 | Devout Robe (16690) | 16.1 |  |  | 0.9 | 17.1 | 15.8 | 16.1 | 16.2 | 13.4 | 16.9 | 17.3 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 254 | Magister's Robes (16688) | 12.6 |  |  | 0.9 | 13.5 | 12.4 | 12.8 | 12.9 | 10.7 | 13.5 | 13.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 286 | Twilight Cultist Robe (20407) | 4.0 |  |  |  | 4.0 | 3.3 | 3.8 | 4.0 | 3.1 | 4.2 | 4.0 | unvalued: set not in the sim |  |
-
-## wrist (39 of 1551 options)
+## chest (44 of 2475 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Destructive Bindings (278948) | 41.3 |  |  |  | 41.3 | 62.4 | 35.0 | 45.0 | 38.4 | 47.1 | 43.4 | top |  |
-| 2 | Nightwarden Bindings (278977) | 37.9 |  |  |  | 37.9 | 62.0 | 30.4 | 43.2 | 27.6 | 39.0 | 39.3 | top |  |
-| 3 | Kindred Bands (278499) | 42.9 |  |  |  | 42.9 | 59.5 | 36.8 | 49.0 | 32.2 | 45.4 | 45.1 | top, current | yes |
-| 4 | Vambraces of Bound Spirit (278445) | 50.0 |  |  |  | 50.0 | 54.0 | 46.0 | 50.8 | 46.0 | 54.4 | 58.0 | top |  |
-| 5 | Dream Prison Shackles (278507) | 44.8 |  |  |  | 44.8 | 56.5 | 38.0 | 42.0 | 35.8 | 44.6 | 46.6 | top |  |
-| 6 | Armplates of Dominion (278685) | 48.4 |  |  |  | 48.4 | 52.2 | 47.5 | 50.0 | 42.2 | 49.3 | 50.9 | top |  |
-| 7 | Stillwind's Bindings (278502) | 32.9 |  |  |  | 32.9 | 49.2 | 27.4 | 37.2 | 24.3 | 34.1 | 34.3 | top |  |
-| 8 | Astral Bindings (278300) | 40.4 |  |  |  | 40.4 | 49.0 | 37.4 | 40.8 | 36.8 | 41.6 | 45.4 | top |  |
-| 9 | Bracers of Borrowed Power (280211) | 43.5 |  |  |  | 43.5 | 43.5 | 41.7 | 47.0 | 35.8 | 47.0 | 46.1 | top |  |
-| 10 | Bearclaw Bracers (278322) | 42.1 |  |  |  | 42.1 | 44.6 | 37.8 | 45.2 | 39.9 | 45.5 | 42.4 | top |  |
-| 11 | Berserker Bracers (19578) | 41.3 |  |  |  | 41.3 | 41.5 | 39.8 | 44.4 | 34.5 | 44.8 | 43.8 | top |  |
-| 12 | Wristguards of Heroism (226865) | 38.9 |  |  | 3.0 | 41.9 | 42.4 | 39.2 | 42.2 | 35.5 | 44.2 | 44.8 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 13 | Bracers of Royal Authority (278549) | 38.7 |  |  |  | 38.7 | 43.2 | 36.0 | 37.3 | 32.0 | 39.3 | 39.1 | top |  |
-| 14 | Bracers of Heroism (226863) | 36.5 |  |  | 3.0 | 39.5 | 38.6 | 38.0 | 41.0 | 32.8 | 41.7 | 41.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 15 | Battleborn Armbraces (12936) | 25.7 |  |  |  | 25.7 | 41.4 | 18.3 | 27.9 | 24.1 | 26.1 | 23.6 | top, guide |  |
-| 16 | Spike Crested Bracers (280061) | 31.4 |  |  |  | 31.4 | 40.7 | 26.9 | 29.1 | 23.9 | 29.8 | 30.4 | top, guide |  |
-| 17 | Forest Stalker's Bracers (19587) | 32.4 |  |  |  | 32.4 | 37.6 | 30.7 | 40.6 | 26.8 | 37.6 | 36.5 | top |  |
-| 18 | Gargantuan Wristguards (280010) | 32.4 |  |  |  | 32.4 | 40.2 | 28.2 | 30.2 | 24.9 | 31.1 | 31.6 | top, guide |  |
-| 19 | Vigorsteel Vambraces (13951) | 37.1 |  |  |  | 37.1 | 40.2 | 34.1 | 38.8 | 28.6 | 38.4 | 38.5 | top |  |
-| 20 | Bracers of Valor (16735) | 33.7 |  |  | 3.5 | 37.2 | 37.2 | 35.1 | 37.7 | 31.4 | 39.2 | 39.5 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 21 | Slashclaw Bracers (13211) | 25.5 |  |  |  | 25.5 | 39.1 | 20.6 | 26.4 | 18.5 | 25.1 | 25.4 | top, guide |  |
-| 22 | Deepwell Armguards (278657) | 33.9 |  |  |  | 33.9 | 34.2 | 31.6 | 34.4 | 32.1 | 39.0 | 35.4 | top |  |
-| 23 | Scarlet Forgemaster's Bindings (284091) | 34.1 |  |  |  | 34.1 | 34.5 | 32.2 | 38.5 | 26.8 | 37.2 | 36.5 | top |  |
-| 24 | Sentinel's Wristguards (250582) | 33.6 |  |  |  | 33.6 | 37.5 | 29.9 | 32.6 | 30.4 | 36.5 | 38.5 | top |  |
-| 25 | Berserker Bracers (19580) | 35.4 |  |  |  | 35.4 | 35.6 | 34.1 | 38.1 | 29.6 | 38.4 | 37.5 | top |  |
-| 26 | Blackmist Armguards (12966) | 24.8 |  |  |  | 24.8 | 37.8 | 19.7 | 21.4 | 18.8 | 22.4 | 23.9 | top |  |
-| 27 | Beaststalker's Bindings (16681) | 27.4 |  |  | 2.5 | 29.9 | 32.9 | 28.1 | 36.3 | 24.1 | 33.8 | 32.9 | top, unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 29 | Fel Hardened Bracers (18754) | 33.9 |  |  |  | 33.9 | 33.9 | 31.8 | 33.0 | 29.1 | 35.8 | 36.2 | top |  |
-| 33 | Black Steel Bindings (22205) | 32.5 |  |  |  | 32.5 | 32.5 | 31.1 | 35.1 | 26.6 | 35.1 | 34.5 | top, guide |  |
-| 34 | Bracers of Unending Watch (278978) | 28.4 |  |  |  | 28.4 | 30.9 | 26.3 | 29.4 | 29.6 | 34.6 | 30.1 | top |  |
-| 39 | Vambraces of the Sadist (13400) | 29.8 |  |  |  | 29.8 | 32.5 | 25.8 | 33.2 | 29.5 | 32.6 | 29.6 | top, guide |  |
-| 42 | Lightforge Bracers (16722) | 29.9 |  |  | 0.9 | 30.9 | 30.2 | 29.6 | 32.6 | 25.3 | 33.0 | 32.5 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 43 | Shadowcraft Bracers (16710) | 22.6 |  |  | 2.5 | 25.1 | 28.7 | 23.6 | 31.5 | 20.3 | 28.8 | 28.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 51 | Imperial Plate Bracers (12425) | 22.5 |  |  | 6.3 | 28.8 | 27.1 | 28.1 | 28.4 | 24.9 | 29.6 | 29.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 130 | Bindings of Elements (16671) | 15.4 |  |  | 0.9 | 16.4 | 18.8 | 14.6 | 15.4 | 12.5 | 15.8 | 16.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 176 | Dreadmist Bracers (16703) | 10.7 |  |  | 0.9 | 11.6 | 11.0 | 11.0 | 11.0 | 9.2 | 11.4 | 11.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 185 | Devout Bracers (16697) | 8.0 |  |  | 0.9 | 8.9 | 8.4 | 8.5 | 8.5 | 7.2 | 8.8 | 9.1 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 186 | Magister's Bindings (16683) | 7.8 |  |  | 0.9 | 8.7 | 8.7 | 8.2 | 7.7 | 7.1 | 8.6 | 8.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 188 | Wildheart Bracers (16714) | 5.8 |  |  | 2.5 | 8.2 | 7.9 | 8.2 | 8.2 | 7.5 | 8.7 | 8.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Warden's Resolve (278979) | 111.4 |  |  |  | 111.4 | 106.4 | 112.9 | 113.0 | 102.2 | 109.8 | 117.6 | top |  |
+| 2 | Breastplate of Glory (280902) | 102.5 |  |  | 6.2 | 108.7 | 105.8 | 111.5 | 99.6 | 83.9 | 85.2 | 101.2 | top, current: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 3 | Chestguard of Glory (280908) | 94.6 |  |  | 6.0 | 100.6 | 107.4 | 103.7 | 102.8 | 91.7 | 98.1 | 102.8 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 4 | Convergence Plate (278500) | 95.3 |  |  |  | 95.3 | 73.9 | 96.5 | 88.3 | 73.5 | 75.8 | 87.8 | top |  |
+| 5 | Chestguard of Heroism (226872) | 87.4 |  |  | 3.1 | 90.5 | 81.6 | 92.8 | 93.4 | 81.3 | 87.8 | 89.7 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 6 | Dynastic Breastplate (279486) | 74.1 |  |  |  | 74.1 | 90.3 | 76.2 | 71.2 | 73.7 | 71.5 | 77.9 | top |  |
+| 7 | Breastplate of Heroism (226862) | 77.8 |  |  | 3.1 | 80.9 | 89.6 | 83.3 | 81.5 | 75.6 | 79.8 | 82.8 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 8 | Breastplate of the Chromatic Flight (12895) | 86.9 |  |  |  | 86.9 | 79.6 | 89.2 | 89.1 | 79.7 | 85.7 | 88.1 | top, guide |  |
+| 9 | Warplate of Burden (278452) | 85.2 |  |  |  | 85.2 | 80.3 | 87.8 | 85.6 | 82.4 | 84.5 | 88.5 | top |  |
+| 10 | Ironoak Breastplate (278207) | 84.0 |  |  |  | 84.0 | 76.2 | 85.7 | 85.6 | 73.4 | 79.2 | 82.4 | top |  |
+| 11 | Ornate Adamantium Breastplate (15413) | 73.9 |  |  |  | 73.9 | 67.8 | 75.6 | 75.0 | 64.3 | 69.5 | 74.0 | top, guide |  |
+| 12 | Cuirass of the Broken Oath (278275) | 71.6 |  |  |  | 71.6 | 64.2 | 73.9 | 73.3 | 71.5 | 69.6 | 67.3 | top |  |
+| 13 | Breastplate of Valor (16730) | 68.8 |  |  | 3.5 | 72.3 | 67.9 | 73.6 | 72.5 | 66.0 | 69.3 | 71.6 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 14 | Dreambound Husk (278429) | 68.8 |  |  |  | 68.8 | 59.0 | 71.0 | 73.4 | 62.3 | 69.7 | 69.5 | top |  |
+| 15 | Kromcrush's Chestplate (18503) | 71.0 |  |  |  | 71.0 | 65.3 | 72.7 | 72.1 | 61.9 | 67.4 | 72.4 | top |  |
+| 16 | Deathbone Chestplate (14624) | 63.9 |  |  | 4.9 | 68.8 | 60.5 | 70.9 | 72.2 | 59.1 | 65.5 | 68.4 | top |  |
+| 17 | Enchanted Thorium Breastplate (12618) | 69.8 |  |  |  | 69.8 | 63.8 | 71.3 | 71.0 | 61.2 | 66.1 | 69.5 | top, guide |  |
+| 18 | Warrior's Embrace (10845) | 64.9 |  |  |  | 64.9 | 55.2 | 66.3 | 69.8 | 57.3 | 70.2 | 69.4 | top |  |
+| 19 | Scarletfang Vest (278935) | 65.2 |  |  |  | 65.2 | 67.4 | 69.7 | 65.6 | 53.6 | 56.7 | 59.0 | top |  |
+| 20 | Warhide Vest (278973) | 65.4 |  |  |  | 65.4 | 57.5 | 67.7 | 68.9 | 60.8 | 64.6 | 61.8 | top |  |
+| 21 | Tunic of the Restless (278449) | 56.8 |  |  |  | 56.8 | 68.6 | 60.0 | 61.1 | 55.3 | 59.8 | 56.3 | top |  |
+| 22 | Onyxia Scale Breastplate (15141) | 65.5 |  |  |  | 65.5 | 61.7 | 67.2 | 65.4 | 64.7 | 64.5 | 66.4 | top |  |
+| 23 | Vest of the Lightless Sky (278509) | 57.6 |  |  |  | 57.6 | 66.4 | 60.0 | 58.4 | 60.8 | 59.0 | 59.0 | top |  |
+| 24 | Savage Gladiator Chain (11726) | 61.3 |  |  | 3.6 | 64.9 | 60.4 | 66.4 | 64.7 | 65.4 | 63.1 | 63.4 | top, guide |  |
+| 25 | Breastplate of Bloodthirst (12757) | 60.5 |  |  |  | 60.5 | 66.3 | 63.4 | 64.4 | 58.9 | 63.4 | 60.6 | top |  |
+| 26 | Burnished Pridescales (280073) | 53.2 |  |  |  | 53.2 | 65.5 | 54.7 | 51.9 | 49.0 | 51.5 | 56.6 | top, guide |  |
+| 30 | Skul's Cold Embrace (13394) | 63.6 |  |  |  | 63.6 | 59.2 | 64.8 | 64.0 | 56.2 | 60.6 | 64.6 | top |  |
+| 40 | Lightforge Breastplate (16726) | 58.9 |  |  | 1.5 | 60.5 | 58.6 | 61.2 | 58.7 | 55.9 | 56.4 | 60.4 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 41 | Beaststalker's Tunic (16674) | 54.4 |  |  | 3.1 | 57.5 | 51.5 | 59.2 | 59.8 | 53.7 | 57.0 | 55.6 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 49 | Imperial Plate Chest (12422) | 51.2 |  |  | 3.8 | 55.0 | 53.3 | 55.6 | 53.8 | 49.7 | 52.1 | 56.0 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 56 | Dawn Armor (252483) | 48.5 |  |  |  | 48.5 | 54.7 | 52.0 | 52.6 | 51.6 | 51.8 | 47.9 | guide |  |
+| 74 | Shadowcraft Tunic (16721) | 43.1 |  |  | 3.1 | 46.2 | 50.7 | 48.7 | 49.8 | 45.1 | 48.2 | 45.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 81 | Bloodmail Hauberk (14611) | 42.7 |  |  | 2.5 | 45.3 | 41.2 | 45.5 | 46.5 | 41.1 | 48.5 | 49.0 | set partner |  |
+| 89 | Defias Enforcer's Chest (287020) | 43.4 |  |  |  | 43.4 | 37.6 | 45.0 | 46.3 | 41.3 | 44.6 | 42.3 | unvalued: set not in the sim |  |
+| 138 | Cadaverous Armor (14637) | 32.1 |  |  | 1.0 | 33.1 | 30.2 | 33.3 | 33.4 | 30.4 | 35.0 | 34.7 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
+| 159 | Vest of Elements (16666) | 29.5 |  |  | 1.5 | 31.0 | 30.1 | 31.5 | 30.5 | 27.1 | 28.0 | 30.2 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 160 | Stormshroud Armor (15056) | 25.8 |  |  | 1.0 | 26.8 | 24.4 | 27.0 | 26.5 | 31.2 | 30.0 | 29.7 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 165 | Dragonscale Breastplate (8367) | 26.1 |  |  |  | 26.1 | 30.3 | 26.4 | 25.8 | 25.6 | 26.0 | 28.7 | unvalued: unmodelled use |  |
+| 207 | Dreadmist Robe (16700) | 21.0 |  |  | 1.5 | 22.5 | 21.3 | 22.9 | 22.8 | 19.7 | 20.4 | 20.5 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 211 | Wildheart Vest (16706) | 19.3 |  |  | 3.1 | 22.4 | 21.2 | 22.5 | 22.1 | 20.2 | 20.8 | 21.3 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 243 | Devout Robe (16690) | 14.9 |  |  | 1.5 | 16.4 | 15.3 | 16.5 | 16.3 | 14.9 | 15.2 | 15.2 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 248 | The Postmaster's Tunic (13388) | 14.8 |  |  | 0.0 | 14.8 | 13.7 | 14.9 | 14.7 | 13.3 | 13.7 | 13.6 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 254 | Magister's Robes (16688) | 11.7 |  |  | 1.5 | 13.2 | 12.4 | 13.3 | 13.1 | 12.0 | 12.3 | 12.4 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 286 | Twilight Cultist Robe (20407) | 3.9 |  |  |  | 3.9 | 3.9 | 4.0 | 3.7 | 3.4 | 3.5 | 4.0 | unvalued: set not in the sim |  |
 
-## hands (49 of 1917 options)
-
-| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Handguards of Glory (280905) | 71.5 |  |  | 4.8 | 76.4 | 81.4 | 70.5 | 78.5 | 66.8 | 82.9 | 83.8 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 2 | Gauntlets of Glory (280899) | 71.6 |  |  | 3.6 | 75.2 | 82.0 | 72.8 | 83.7 | 63.4 | 79.8 | 80.0 | top, current: Battlegear of Glory: 3 piece bonus not modelled | yes |
-| 3 | Talons of the Iron Raven (279503) | 62.4 |  |  |  | 62.4 | 81.2 | 58.9 | 70.0 | 57.6 | 66.3 | 71.5 | top |  |
-| 4 | Gloves of Bitter Service (278464) | 53.6 |  |  |  | 53.6 | 79.3 | 45.5 | 52.0 | 48.2 | 54.3 | 59.4 | top |  |
-| 5 | Great-Horn Gauntlets (278537) | 59.6 |  |  |  | 59.6 | 75.5 | 51.0 | 60.7 | 52.9 | 61.1 | 58.5 | top |  |
-| 6 | Gauntlets of Glory (273945) | 62.6 |  |  | 3.6 | 66.3 | 72.4 | 64.2 | 73.7 | 56.0 | 70.1 | 70.5 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 7 | Handguards of Glory (273949) | 61.2 |  |  | 4.8 | 66.0 | 69.9 | 61.1 | 67.8 | 57.6 | 71.5 | 72.1 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 8 | Handguards of Heroism (226870) | 57.6 |  |  | 3.0 | 60.5 | 65.2 | 54.9 | 60.5 | 54.0 | 65.9 | 68.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 9 | Suffocating Gauntlets (278418) | 59.1 |  |  |  | 59.1 | 61.3 | 55.2 | 62.1 | 62.0 | 67.6 | 65.4 | top |  |
-| 10 | Mooncrusher Handguards (278924) | 56.7 |  |  |  | 56.7 | 67.3 | 52.8 | 57.2 | 51.5 | 59.0 | 63.5 | top |  |
-| 11 | Heavy Thorium Gauntlets (279264) | 59.2 |  |  |  | 59.2 | 64.8 | 53.7 | 58.0 | 54.0 | 64.6 | 67.0 | top, guide |  |
-| 12 | Huntmaster's Gauntlets (278277) | 60.0 |  |  |  | 60.0 | 62.6 | 58.6 | 61.4 | 51.4 | 61.2 | 62.9 | top |  |
-| 13 | Raider Gauntlets (272095) | 57.9 |  |  |  | 57.9 | 58.1 | 55.9 | 62.1 | 48.4 | 62.8 | 61.4 | top |  |
-| 14 | Gloves of Stolen Divinity (280209) | 47.4 |  |  |  | 47.4 | 58.2 | 42.1 | 60.6 | 44.2 | 55.6 | 51.4 | top |  |
-| 15 | Voone's Vice Grips (13963) | 40.4 |  |  |  | 40.4 | 60.2 | 32.9 | 40.9 | 29.3 | 39.1 | 40.0 | top, guide |  |
-| 16 | Songwood Grasps (278941) | 33.3 |  |  |  | 33.3 | 60.1 | 24.5 | 30.4 | 28.9 | 33.5 | 31.6 | top |  |
-| 17 | Chillhowl's Dominion (279493) | 55.1 |  |  |  | 55.1 | 55.9 | 51.8 | 54.4 | 48.5 | 59.2 | 59.8 | top |  |
-| 18 | Stronghold Gauntlets (12639) | 52.8 |  |  |  | 52.8 | 58.8 | 46.4 | 58.0 | 52.0 | 58.4 | 58.8 | top, guide |  |
-| 19 | Raider Gloves (272099) | 47.3 |  |  |  | 47.3 | 54.5 | 44.6 | 58.8 | 38.5 | 54.4 | 53.0 | top |  |
-| 20 | Longwatch Handguards (278205) | 42.0 |  |  |  | 42.0 | 52.9 | 36.5 | 58.2 | 38.8 | 51.3 | 46.4 | top |  |
-| 21 | Godhunter Grips (278390) | 46.5 |  |  |  | 46.5 | 58.1 | 42.6 | 53.5 | 37.9 | 51.0 | 50.2 | top |  |
-| 22 | Octofinger Gauntlets (280086) | 46.8 |  |  |  | 46.8 | 57.8 | 39.9 | 45.6 | 38.0 | 48.2 | 50.0 | top, guide |  |
-| 23 | Legionmaster's Handgrips (278988) | 38.6 |  |  |  | 38.6 | 57.5 | 29.6 | 38.4 | 34.1 | 38.2 | 36.0 | top |  |
-| 24 | Sentinel's Gloves (250552) | 49.5 |  |  |  | 49.5 | 54.5 | 44.2 | 48.2 | 44.5 | 53.7 | 56.2 | top |  |
-| 25 | Felclaw Gauntlets (278655) | 46.8 |  |  |  | 46.8 | 50.4 | 43.9 | 55.9 | 36.7 | 52.4 | 51.2 | top |  |
-| 26 | Mourning Handguards (279257) | 47.2 |  |  |  | 47.2 | 50.6 | 44.2 | 55.7 | 37.0 | 52.5 | 51.5 | top |  |
-| 27 | Deathbone Gauntlets (14622) | 44.6 |  |  | 4.2 | 48.8 | 52.3 | 43.8 | 47.6 | 43.5 | 52.4 | 54.8 | top |  |
-| 28 | Stonegrip Gauntlets (13072) | 48.1 |  |  |  | 48.1 | 52.2 | 43.3 | 47.0 | 43.1 | 52.2 | 54.4 | top |  |
-| 29 | Force Imbued Gauntlets (18383) | 45.2 | 4.8 |  |  | 50.0 | 50.6 | 45.9 | 49.0 | 43.2 | 52.9 | 54.4 | top |  |
-| 30 | Boneclenched Gauntlets (14525) | 49.1 |  |  |  | 49.1 | 51.1 | 45.4 | 48.0 | 43.2 | 52.6 | 54.0 | top |  |
-| 31 | Raider Gauntlets (272096) | 49.2 |  |  |  | 49.2 | 49.6 | 47.5 | 53.1 | 41.1 | 53.5 | 52.3 | top |  |
-| 32 | Gauntlets of Heroism (226861) | 45.9 |  |  | 3.0 | 48.9 | 51.0 | 44.5 | 52.0 | 46.2 | 52.5 | 49.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 35 | Gauntlets of Valor (16737) | 43.2 |  |  | 3.5 | 46.8 | 47.8 | 44.1 | 47.5 | 41.0 | 50.2 | 50.5 | unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 42 | Reiver Claws (13162) | 44.0 |  |  |  | 44.0 | 45.8 | 39.5 | 47.0 | 41.0 | 47.3 | 44.1 | guide |  |
-| 68 | Imperial Plate Gauntlets (250589) | 33.2 |  |  | 6.3 | 39.5 | 36.8 | 38.3 | 38.9 | 33.5 | 40.6 | 40.3 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 72 | Beaststalker's Gloves (16676) | 32.0 |  |  | 2.5 | 34.5 | 36.4 | 32.5 | 40.2 | 27.6 | 38.1 | 37.3 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 73 | Savage Gladiator Grips (11730) | 33.0 |  |  | 3.7 | 36.8 | 37.5 | 35.0 | 40.0 | 30.1 | 39.4 | 38.9 | set partner |  |
-| 82 | Shadowcraft Gloves (16712) | 30.0 |  |  | 2.5 | 32.5 | 35.9 | 30.9 | 38.2 | 27.1 | 36.4 | 35.5 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 86 | Bloodmail Gauntlets (14615) | 30.7 |  |  | 3.8 | 34.5 | 37.9 | 30.5 | 37.8 | 34.4 | 37.4 | 34.4 | set partner |  |
-| 92 | Lightforge Gauntlets (16724) | 33.8 |  |  | 0.9 | 34.8 | 31.9 | 33.7 | 34.4 | 28.9 | 36.2 | 35.6 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 96 | Stormshroud Gloves (21278) | 16.6 |  |  | 1.4 | 18.0 | 35.2 | 10.9 | 20.1 | 18.4 | 18.0 | 15.8 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 115 | Dreadmist Wraps (16705) | 19.5 |  |  | 0.9 | 20.5 | 32.7 | 16.0 | 17.9 | 14.6 | 17.9 | 19.2 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 138 | Gauntlets of Elements (16672) | 19.6 |  |  | 0.9 | 20.6 | 30.3 | 16.6 | 18.7 | 14.9 | 18.9 | 19.4 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 153 | Edgemaster's Handguards (14551) | 20.0 |  | 4.7 |  | 24.7 | 28.6 | 24.4 | 26.8 | 22.1 | 24.4 | 26.1 | guide |  |
-| 165 | Cadaverous Gloves (14640) | 22.9 |  |  | 2.8 | 25.6 | 24.9 | 25.1 | 25.0 | 22.4 | 26.2 | 26.0 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
-| 200 | Gloves of Holy Might (867) | 11.8 |  |  |  | 11.8 | 16.2 | 8.5 | 15.7 | 15.2 | 14.2 | 11.1 | guide |  |
-| 222 | Magister's Gloves (16684) | 9.8 |  |  | 0.9 | 10.7 | 10.0 | 10.2 | 10.2 | 8.5 | 10.7 | 10.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 223 | Devout Gloves (16692) | 9.8 |  |  | 0.9 | 10.7 | 10.0 | 10.2 | 10.2 | 8.5 | 10.7 | 10.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 233 | Wildheart Gloves (16717) | 5.4 |  |  | 2.5 | 7.8 | 7.0 | 7.6 | 7.8 | 6.7 | 8.1 | 7.9 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-
-## waist (44 of 1789 options)
+## wrist (38 of 1551 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Fallen World Girdle (278926) | 74.6 |  |  |  | 74.6 | 80.7 | 68.1 | 73.8 | 65.9 | 78.9 | 80.7 | top | yes |
-| 2 | Cord of Ancient Burden (278497) | 59.0 |  |  |  | 59.0 | 74.5 | 52.1 | 69.5 | 52.5 | 69.2 | 70.8 | top |  |
-| 3 | Belt of Fallen Kingdoms (278513) | 62.8 |  |  |  | 62.8 | 69.7 | 57.2 | 63.7 | 59.0 | 69.0 | 73.8 | top, current |  |
-| 4 | Lover's Guile (278965) | 49.6 |  |  |  | 49.6 | 70.8 | 43.0 | 56.1 | 38.5 | 52.5 | 52.4 | top |  |
-| 5 | Valiant's Waistguard (272403) | 56.0 |  |  |  | 56.0 | 60.2 | 53.2 | 66.4 | 45.6 | 63.2 | 61.4 | top, guide |  |
-| 6 | Shattering Star Girdle (278303) | 57.6 |  |  |  | 57.6 | 65.8 | 50.8 | 59.2 | 51.5 | 59.9 | 57.4 | top |  |
-| 7 | Rootbound Girdle (278240) | 52.4 |  |  |  | 52.4 | 65.6 | 44.5 | 49.0 | 42.0 | 52.2 | 54.6 | top |  |
-| 8 | Darklash Girdle (278951) | 50.9 |  |  |  | 50.9 | 59.9 | 44.9 | 63.9 | 45.5 | 58.6 | 54.5 | top |  |
-| 9 | Waistguard of Heroism (226866) | 53.5 |  |  | 3.0 | 56.5 | 60.0 | 52.2 | 57.5 | 49.4 | 61.0 | 62.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 10 | Moonsplitter Cord (278308) | 37.1 |  |  |  | 37.1 | 61.5 | 28.4 | 50.1 | 33.4 | 43.0 | 39.3 | top |  |
-| 11 | Brigam Girdle (13142) | 46.2 |  |  |  | 46.2 | 56.3 | 41.0 | 43.4 | 36.1 | 45.1 | 45.7 | top, guide |  |
-| 12 | Belt of Valor (16736) | 47.1 |  |  | 3.5 | 50.6 | 54.6 | 47.0 | 53.0 | 44.7 | 55.4 | 56.1 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 13 | Girdle of the Drowned (278424) | 46.0 |  |  |  | 46.0 | 55.8 | 40.9 | 43.4 | 36.1 | 45.1 | 45.5 | top |  |
-| 14 | Belt of Endless Marches (278256) | 42.6 |  |  |  | 42.6 | 48.4 | 39.9 | 54.5 | 33.7 | 49.6 | 48.0 | top |  |
-| 15 | Warbelt of the Wildlord (279497) | 45.1 |  |  |  | 45.1 | 54.0 | 41.0 | 42.6 | 36.9 | 44.8 | 45.2 | top |  |
-| 16 | Belt of Heroism (226864) | 46.9 |  |  | 3.0 | 49.9 | 49.9 | 47.9 | 53.6 | 41.4 | 53.6 | 52.7 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 17 | Primeval Beast Girdle (278393) | 48.2 |  |  |  | 48.2 | 49.7 | 43.5 | 46.9 | 41.1 | 51.2 | 53.1 | top |  |
-| 18 | Blackmaw Chain Belt (280067) | 44.6 |  |  |  | 44.6 | 51.9 | 40.1 | 53.0 | 37.8 | 51.8 | 52.0 | top |  |
-| 19 | Handcrafted Mastersmith Girdle (13502) | 48.8 |  |  |  | 48.8 | 47.5 | 46.7 | 52.9 | 39.5 | 52.8 | 51.5 | top, guide |  |
-| 20 | Sentinel's Waistguard (250572) | 46.4 |  |  |  | 46.4 | 51.2 | 41.7 | 45.2 | 42.1 | 50.5 | 52.6 | top, guide |  |
-| 21 | Deathbone Girdle (14620) | 42.2 |  |  | 4.2 | 46.5 | 49.5 | 41.8 | 45.2 | 41.2 | 49.6 | 51.8 | top |  |
-| 22 | Marksman's Girdle (22232) | 33.6 |  |  |  | 33.6 | 51.2 | 28.1 | 41.5 | 25.1 | 37.0 | 36.1 | top |  |
-| 23 | Frost Giant Belt (279517) | 46.9 |  |  |  | 46.9 | 49.4 | 42.8 | 50.2 | 44.9 | 51.0 | 47.5 | top |  |
-| 24 | Waistguard of the Inexorable (278944) | 46.7 |  |  |  | 46.7 | 43.2 | 45.1 | 45.8 | 38.5 | 48.4 | 48.0 | top |  |
-| 25 | Worldbreaker Belt (278989) | 45.0 |  |  |  | 45.0 | 44.7 | 42.5 | 46.6 | 41.0 | 48.4 | 46.0 | top |  |
-| 26 | Defiler's Plate Girdle (20204) | 40.7 |  |  | 3.9 | 44.5 | 47.0 | 40.5 | 48.0 | 43.0 | 48.2 | 44.8 | top |  |
-| 27 | Waistguard of Hidden Splendor (278916) | 40.2 |  |  |  | 40.2 | 46.4 | 32.7 | 47.6 | 42.5 | 45.4 | 39.1 | top |  |
-| 29 | Warder's Waistguard (250573) | 40.8 |  |  |  | 40.8 | 45.0 | 36.0 | 39.6 | 36.3 | 44.2 | 46.7 | top |  |
-| 30 | Officer's Waistguard (250571) | 42.6 |  |  |  | 42.6 | 43.2 | 40.9 | 46.5 | 35.0 | 46.4 | 45.4 | guide |  |
-| 38 | Bloodmail Belt (14614) | 35.5 |  |  | 3.8 | 39.2 | 41.4 | 37.6 | 44.1 | 32.9 | 43.0 | 42.1 | set partner |  |
-| 50 | Omokk's Girth Restrainer (13959) | 37.7 |  |  |  | 37.7 | 40.1 | 33.6 | 41.1 | 36.5 | 41.1 | 37.8 | guide |  |
-| 64 | Defiler's Chain Girdle (20150) | 31.2 |  |  | 3.9 | 35.1 | 38.5 | 31.1 | 38.2 | 35.0 | 37.8 | 34.7 | set partner |  |
-| 69 | Shadowcraft Belt (16713) | 29.4 |  |  | 2.5 | 31.9 | 35.4 | 30.4 | 37.6 | 26.6 | 35.7 | 35.0 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 70 | Lightforge Belt (16723) | 32.5 |  |  | 0.9 | 33.5 | 37.2 | 30.6 | 32.0 | 26.7 | 33.4 | 33.4 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 72 | Imperial Plate Belt (12424) | 29.5 |  |  | 6.3 | 35.8 | 33.6 | 34.9 | 35.2 | 30.6 | 36.9 | 36.6 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 83 | Girdle of Extracted Answers (276742) | 34.5 |  |  |  | 34.5 | 31.9 | 33.2 | 33.6 | 28.2 | 35.5 | 35.4 | guide |  |
-| 92 | Defiler's Leather Girdle (20190) | 26.0 |  |  | 3.9 | 29.9 | 33.9 | 26.2 | 33.2 | 31.1 | 32.5 | 29.4 | set partner |  |
-| 93 | Beaststalker's Belt (16680) | 27.2 |  |  | 2.5 | 29.6 | 31.1 | 28.4 | 33.9 | 24.7 | 32.8 | 31.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 105 | Cadaverous Belt (14636) | 27.3 |  |  | 2.8 | 30.1 | 31.6 | 28.2 | 29.9 | 27.0 | 31.9 | 32.4 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
-| 165 | Cord of Elements (16673) | 19.7 |  |  | 0.9 | 20.7 | 19.8 | 20.0 | 19.8 | 17.5 | 21.4 | 21.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 187 | Wildheart Belt (16716) | 12.8 |  |  | 2.5 | 15.2 | 14.1 | 14.5 | 14.7 | 12.3 | 15.2 | 15.3 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 194 | Dreadmist Belt (16702) | 11.6 |  |  | 0.9 | 12.5 | 12.0 | 11.8 | 11.6 | 9.9 | 12.3 | 12.6 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 213 | Magister's Belt (16685) | 8.0 |  |  | 0.9 | 8.9 | 8.6 | 8.4 | 8.3 | 7.2 | 8.9 | 9.0 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 219 | Devout Belt (16696) | 5.9 |  |  | 0.9 | 6.8 | 6.3 | 6.5 | 6.7 | 5.5 | 6.9 | 7.0 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Armplates of Dominion (278685) | 57.5 |  |  |  | 57.5 | 39.0 | 58.3 | 51.9 | 41.1 | 42.3 | 51.1 | top |  |
+| 2 | Vambraces of Bound Spirit (278445) | 49.4 |  |  |  | 49.4 | 44.2 | 50.1 | 51.4 | 42.3 | 48.5 | 48.9 | top |  |
+| 3 | Astral Bindings (278300) | 46.3 |  |  |  | 46.3 | 27.9 | 47.2 | 43.9 | 32.2 | 34.1 | 38.8 | top |  |
+| 4 | Dream Prison Shackles (278507) | 38.2 |  |  |  | 38.2 | 47.2 | 39.7 | 38.9 | 34.5 | 37.0 | 39.2 | top |  |
+| 5 | Kindred Bands (278499) | 37.7 |  |  |  | 37.7 | 46.5 | 39.9 | 40.2 | 36.8 | 39.2 | 37.7 | top, current |  |
+| 6 | Nightwarden Bindings (278977) | 30.5 |  |  |  | 30.5 | 46.5 | 33.0 | 33.2 | 31.2 | 33.5 | 31.7 | top |  |
+| 7 | Bracers of Borrowed Power (280211) | 43.5 |  |  |  | 43.5 | 40.4 | 44.5 | 44.1 | 40.1 | 42.7 | 43.8 | top |  |
+| 8 | Destructive Bindings (278948) | 36.0 |  |  |  | 36.0 | 43.1 | 37.8 | 34.4 | 34.2 | 37.6 | 38.1 | top |  |
+| 9 | Berserker Bracers (19578) | 41.6 |  |  |  | 41.6 | 38.8 | 42.5 | 42.1 | 38.4 | 41.0 | 42.4 | top |  |
+| 10 | Bracers of Royal Authority (278549) | 36.4 |  |  |  | 36.4 | 42.3 | 37.3 | 35.7 | 33.9 | 36.1 | 39.5 | top |  |
+| 11 | Wristguards of Heroism (226865) | 37.7 |  |  | 3.1 | 40.8 | 37.5 | 41.6 | 41.5 | 36.8 | 39.3 | 40.3 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 12 | Bearclaw Bracers (278322) | 41.0 |  |  |  | 41.0 | 39.7 | 41.6 | 39.4 | 40.5 | 38.5 | 41.0 | top |  |
+| 13 | Bracers of Heroism (226863) | 36.0 |  |  | 3.1 | 39.2 | 36.8 | 39.9 | 39.3 | 36.1 | 37.9 | 39.0 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 14 | Spike Crested Bracers (280061) | 26.1 |  |  |  | 26.1 | 37.6 | 27.2 | 25.6 | 24.7 | 25.8 | 27.9 | top, guide |  |
+| 15 | Gargantuan Wristguards (280010) | 27.6 |  |  |  | 27.6 | 37.5 | 28.5 | 27.0 | 25.8 | 27.0 | 29.0 | top, guide |  |
+| 16 | Stillwind's Bindings (278502) | 27.7 |  |  |  | 27.7 | 37.4 | 29.5 | 29.8 | 27.6 | 29.4 | 27.9 | top |  |
+| 17 | Bracers of Valor (16735) | 32.7 |  |  | 3.5 | 36.2 | 33.5 | 36.9 | 36.7 | 32.9 | 34.8 | 35.7 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 18 | Berserker Bracers (19580) | 35.7 |  |  |  | 35.7 | 33.3 | 36.5 | 36.1 | 33.0 | 35.3 | 36.4 | top |  |
+| 19 | Forest Stalker's Bracers (19587) | 33.3 |  |  |  | 33.3 | 28.4 | 34.6 | 35.9 | 32.0 | 34.6 | 32.3 | top |  |
+| 20 | Vigorsteel Vambraces (13951) | 34.4 |  |  |  | 34.4 | 35.6 | 35.3 | 34.9 | 31.6 | 33.1 | 33.2 | top |  |
+| 21 | Scarlet Forgemaster's Bindings (284091) | 33.5 |  |  |  | 33.5 | 30.2 | 34.5 | 34.6 | 30.8 | 32.4 | 32.0 | top |  |
+| 22 | Battleborn Armbraces (12936) | 20.1 |  |  |  | 20.1 | 34.2 | 21.3 | 18.6 | 22.6 | 19.6 | 22.5 | top, guide |  |
+| 23 | Sentinel's Wristguards (250582) | 32.3 |  |  |  | 32.3 | 28.0 | 33.2 | 34.0 | 27.8 | 31.1 | 32.2 | top |  |
+| 24 | Fel Hardened Bracers (18754) | 33.1 |  |  |  | 33.1 | 30.7 | 33.7 | 33.3 | 29.4 | 31.7 | 33.6 | top |  |
+| 25 | Black Steel Bindings (22205) | 32.4 |  |  |  | 32.4 | 29.9 | 33.1 | 32.9 | 29.8 | 31.7 | 32.3 | top, guide |  |
+| 26 | Deepwell Armguards (278657) | 32.4 |  |  |  | 32.4 | 26.9 | 32.8 | 29.1 | 27.8 | 29.5 | 31.7 | top |  |
+| 27 | Beaststalker's Bindings (16681) | 27.5 |  |  | 3.1 | 30.5 | 26.6 | 31.6 | 32.5 | 28.9 | 30.7 | 28.8 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 28 | Blackmist Armguards (12966) | 18.3 |  |  |  | 18.3 | 32.4 | 19.2 | 18.2 | 17.8 | 19.2 | 20.3 | top |  |
+| 29 | Slashclaw Bracers (13211) | 20.2 |  |  |  | 20.2 | 32.0 | 21.6 | 20.9 | 20.0 | 21.2 | 21.5 | guide |  |
+| 31 | Lightforge Bracers (16722) | 29.6 |  |  | 1.5 | 31.1 | 29.1 | 31.7 | 31.4 | 28.6 | 30.1 | 31.0 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 42 | Vambraces of the Sadist (13400) | 28.8 |  |  |  | 28.8 | 28.2 | 29.3 | 27.3 | 29.4 | 26.7 | 28.7 | guide |  |
+| 48 | Shadowcraft Bracers (16710) | 22.8 |  |  | 3.1 | 25.8 | 22.0 | 26.8 | 27.9 | 24.8 | 26.4 | 24.1 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 58 | Imperial Plate Bracers (12425) | 22.2 |  |  | 3.8 | 25.9 | 25.2 | 26.2 | 25.5 | 23.8 | 24.8 | 26.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 120 | Bindings of Elements (16671) | 13.2 |  |  | 1.5 | 14.7 | 18.3 | 15.1 | 14.5 | 13.6 | 14.1 | 14.9 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 172 | Dreadmist Bracers (16703) | 9.8 |  |  | 1.5 | 11.3 | 10.4 | 11.3 | 11.3 | 10.3 | 10.5 | 10.3 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 178 | Wildheart Bracers (16714) | 6.0 |  |  | 3.1 | 9.1 | 9.0 | 9.2 | 8.9 | 8.6 | 9.0 | 9.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 181 | Devout Bracers (16697) | 7.4 |  |  | 1.5 | 8.9 | 8.3 | 8.9 | 8.9 | 8.1 | 8.3 | 8.2 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 186 | Magister's Bindings (16683) | 6.9 |  |  | 1.5 | 8.4 | 8.2 | 8.6 | 8.6 | 7.3 | 7.5 | 7.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## legs (48 of 2136 options)
+## hands (47 of 1917 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Legguards of Glory (280907) | 92.5 |  |  | 4.8 | 97.3 | 105.7 | 89.3 | 98.8 | 90.4 | 106.8 | 111.4 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 2 | Legplates of Glory (280901) | 93.5 |  |  | 3.6 | 97.1 | 110.5 | 89.4 | 102.1 | 77.8 | 101.6 | 99.7 | top, current: Battlegear of Glory: 3 piece bonus not modelled | yes |
-| 3 | Mortal King Legguards (278486) | 96.3 |  |  |  | 96.3 | 108.1 | 90.2 | 109.1 | 86.1 | 103.9 | 101.8 | top |  |
-| 4 | Talusguard Legplates (278920) | 99.1 |  |  |  | 99.1 | 106.7 | 92.7 | 101.1 | 94.6 | 108.2 | 107.0 | top |  |
-| 5 | Outrider's Chain Leggings (22673) | 72.8 |  |  |  | 72.8 | 97.8 | 62.0 | 90.0 | 61.3 | 81.5 | 77.4 | top |  |
-| 6 | Legguards of Glory (273948) | 78.3 |  |  | 4.8 | 83.2 | 90.6 | 76.3 | 84.7 | 77.7 | 91.3 | 95.5 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 7 | Legguards of Heroism (226868) | 86.4 |  |  | 3.0 | 89.3 | 93.2 | 83.5 | 88.5 | 78.7 | 94.2 | 95.0 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 8 | Legplates of Glory (273944) | 79.5 |  |  | 3.6 | 83.1 | 94.2 | 76.6 | 87.7 | 66.7 | 87.1 | 85.4 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 9 | Outrider's Plate Legguards (22651) | 80.0 |  |  |  | 80.0 | 93.2 | 70.8 | 80.6 | 69.5 | 82.2 | 79.5 | top |  |
-| 10 | Legplates of Vigilance (22328) | 72.0 |  |  |  | 72.0 | 90.5 | 60.8 | 68.4 | 61.5 | 75.0 | 79.4 | top, guide |  |
-| 11 | Greatbear Legguards (278958) | 74.2 |  |  |  | 74.2 | 90.1 | 68.5 | 80.6 | 66.3 | 80.5 | 84.7 | top |  |
-| 12 | Dusksong Dungarees (278294) | 71.1 |  |  |  | 71.1 | 89.8 | 63.5 | 86.5 | 64.1 | 78.5 | 77.8 | top |  |
-| 13 | Azerothium Legplates (279265) | 82.7 |  |  |  | 82.7 | 83.0 | 79.1 | 89.5 | 67.5 | 89.3 | 87.7 | top, guide |  |
-| 14 | Legplates of Predatory Instinct (278411) | 73.4 |  |  |  | 73.4 | 87.6 | 65.7 | 69.5 | 57.8 | 72.3 | 72.8 | top |  |
-| 15 | Titanic Leggings (22385) | 59.9 |  |  |  | 59.9 | 87.5 | 48.6 | 60.4 | 52.9 | 60.4 | 57.5 | top, guide |  |
-| 16 | Legplates of Valor (16732) | 76.7 |  |  | 3.5 | 80.2 | 82.4 | 76.9 | 85.0 | 68.8 | 85.8 | 84.0 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 17 | Nightsaber Leggings (279488) | 64.3 |  |  |  | 64.3 | 83.3 | 56.8 | 73.5 | 48.9 | 68.5 | 68.5 | top |  |
-| 18 | Cloudkeeper Legplates (14554) | 75.0 |  |  |  | 75.0 | 76.1 | 71.7 | 83.1 | 61.1 | 82.0 | 80.2 | top |  |
-| 19 | Warmaster Legguards (12935) | 71.0 |  |  |  | 71.0 | 76.9 | 64.0 | 73.7 | 64.5 | 79.5 | 82.4 | top |  |
-| 20 | Legguards of the Last Stand (278267) | 74.3 |  |  |  | 74.3 | 75.3 | 68.0 | 74.4 | 67.8 | 80.6 | 81.3 | top |  |
-| 21 | Prestor's Stride (278553) | 65.3 |  |  |  | 65.3 | 81.2 | 57.2 | 72.0 | 49.6 | 69.2 | 68.2 | top |  |
-| 22 | Outrider's Leather Pants (22740) | 65.3 |  |  |  | 65.3 | 75.9 | 58.4 | 80.3 | 56.6 | 74.1 | 70.2 | top |  |
-| 23 | Leggings of the White Summit (278319) | 55.9 |  |  |  | 55.9 | 76.7 | 46.5 | 55.8 | 49.5 | 55.9 | 54.4 | top |  |
-| 24 | Legguards of the Chromatic Defier (12903) | 63.8 |  |  |  | 63.8 | 70.0 | 59.4 | 76.0 | 51.8 | 72.2 | 69.7 | top |  |
-| 25 | Wraithplate Leggings (18690) | 66.5 |  |  |  | 66.5 | 65.6 | 62.1 | 68.2 | 58.2 | 71.2 | 74.7 | top |  |
-| 26 | Legplates of Heroism (226859) | 66.0 |  |  | 3.0 | 69.0 | 68.2 | 66.5 | 73.7 | 57.7 | 74.4 | 72.8 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 28 | Deathbone Legguards (14623) | 61.6 |  |  | 4.2 | 65.8 | 70.0 | 59.1 | 64.2 | 58.1 | 70.5 | 73.6 | top |  |
-| 29 | Enchanted Thorium Leggings (12619) | 66.1 |  |  |  | 66.1 | 67.5 | 61.4 | 64.7 | 57.4 | 70.4 | 71.8 | top |  |
-| 36 | Blademaster Leggings (12963) | 41.4 |  |  |  | 41.4 | 67.2 | 29.8 | 45.9 | 42.8 | 47.5 | 47.1 | guide |  |
-| 37 | Legplates of Reinforced Crystal (280024) | 62.3 |  |  |  | 62.3 | 62.7 | 57.1 | 65.0 | 56.1 | 66.2 | 62.9 | guide |  |
-| 44 | Savage Gladiator Leggings (11728) | 52.5 |  |  | 3.7 | 56.2 | 59.0 | 53.5 | 63.4 | 46.2 | 61.5 | 60.4 | set partner |  |
-| 45 | Legplates of the Eternal Guardian (11927) | 51.8 |  |  |  | 51.8 | 58.0 | 45.8 | 56.1 | 58.4 | 63.0 | 61.8 | top |  |
-| 47 | Lightforge Legplates (16728) | 57.2 |  |  | 0.9 | 58.2 | 56.7 | 56.0 | 61.6 | 48.0 | 62.5 | 61.2 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 48 | Handcrafted Mastersmith Leggings (13498) | 59.1 |  |  |  | 59.1 | 61.0 | 57.9 | 60.5 | 50.8 | 60.7 | 61.9 | guide |  |
-| 54 | Beaststalker's Pants (16678) | 46.2 |  |  | 2.5 | 48.6 | 53.9 | 46.0 | 60.3 | 39.6 | 56.0 | 54.0 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 58 | Imperial Plate Leggings (12429) | 49.7 |  |  | 6.3 | 56.0 | 52.0 | 54.2 | 55.0 | 47.0 | 57.8 | 57.2 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 59 | Krol'dok Warplate Legplates (287013) | 51.7 |  |  |  | 51.7 | 53.8 | 47.1 | 50.4 | 44.8 | 55.0 | 56.9 | unvalued: set not in the sim |  |
-| 61 | Bloodmail Legguards (14612) | 47.0 |  |  | 3.8 | 50.8 | 51.9 | 48.6 | 55.3 | 42.2 | 54.9 | 53.9 | set partner |  |
-| 69 | Shadowcraft Pants (16709) | 41.4 |  |  | 2.5 | 43.9 | 49.6 | 41.1 | 54.4 | 35.0 | 50.0 | 48.8 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 99 | Defias Enforcer's Legguards (276746) | 30.4 |  |  |  | 30.4 | 46.5 | 23.9 | 34.2 | 22.4 | 32.4 | 31.1 | unvalued: set not in the sim |  |
-| 113 | Cadaverous Leggings (14638) | 37.5 |  |  | 2.8 | 40.2 | 41.4 | 38.0 | 39.6 | 35.4 | 42.1 | 42.7 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
-| 116 | Stormshroud Pants (15057) | 27.4 |  |  | 1.4 | 28.9 | 42.1 | 20.0 | 37.9 | 36.6 | 36.2 | 31.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
-| 175 | Magister's Leggings (16687) | 19.4 |  |  | 0.9 | 20.3 | 31.1 | 16.1 | 17.9 | 14.7 | 18.1 | 19.1 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 181 | Wildheart Kilt (16719) | 25.2 |  |  | 2.5 | 27.6 | 26.6 | 26.8 | 26.9 | 23.4 | 28.3 | 28.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 191 | Kilt of Elements (16668) | 23.1 |  |  | 0.9 | 24.0 | 21.6 | 22.9 | 23.1 | 19.1 | 24.6 | 24.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 217 | Dreadmist Leggings (16699) | 17.1 |  |  | 0.9 | 18.1 | 17.0 | 17.1 | 17.2 | 14.2 | 17.9 | 18.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 221 | The Postmaster's Trousers (13389) | 14.5 |  |  | 1.8 | 16.3 | 15.2 | 15.4 | 15.6 | 13.0 | 16.1 | 16.5 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 224 | Devout Skirt (16694) | 14.5 |  |  | 0.9 | 15.5 | 14.4 | 14.7 | 14.8 | 12.2 | 15.3 | 15.7 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Gauntlets of Glory (280899) | 81.1 |  |  | 6.2 | 87.3 | 63.6 | 89.0 | 83.0 | 68.4 | 70.3 | 77.8 | top, current: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 2 | Talons of the Iron Raven (279503) | 78.9 |  |  |  | 78.9 | 40.9 | 80.9 | 73.1 | 51.5 | 54.2 | 64.0 | top |  |
+| 3 | Gauntlets of Glory (273945) | 71.4 |  |  | 6.2 | 77.5 | 56.1 | 79.1 | 73.6 | 60.5 | 62.1 | 68.9 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 4 | Handguards of Glory (280905) | 69.5 |  |  | 6.0 | 75.5 | 67.8 | 77.3 | 78.3 | 67.8 | 73.1 | 75.0 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 5 | Huntmaster's Gauntlets (278277) | 68.7 |  |  |  | 68.7 | 49.5 | 69.6 | 62.8 | 51.0 | 52.5 | 61.8 | top |  |
+| 6 | Handguards of Glory (273949) | 59.5 |  |  | 6.0 | 65.5 | 59.0 | 67.0 | 67.7 | 58.9 | 63.4 | 65.0 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 7 | Great-Horn Gauntlets (278537) | 53.4 |  |  |  | 53.4 | 67.3 | 55.0 | 51.4 | 53.3 | 52.2 | 57.0 | top |  |
+| 8 | Mooncrusher Handguards (278924) | 64.2 |  |  |  | 64.2 | 41.4 | 65.4 | 61.1 | 46.1 | 49.1 | 55.7 | top |  |
+| 9 | Suffocating Gauntlets (278418) | 63.4 |  |  |  | 63.4 | 53.8 | 64.6 | 63.4 | 49.8 | 57.5 | 58.0 | top |  |
+| 10 | Handguards of Heroism (226870) | 53.9 |  |  | 3.1 | 57.1 | 50.5 | 57.8 | 59.6 | 51.0 | 60.1 | 60.4 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 11 | Heavy Thorium Gauntlets (279264) | 58.0 |  |  |  | 58.0 | 51.7 | 59.6 | 60.3 | 50.7 | 56.5 | 59.7 | top, guide |  |
+| 12 | Raider Gauntlets (272095) | 58.4 |  |  |  | 58.4 | 54.5 | 59.7 | 59.0 | 53.9 | 57.6 | 59.5 | top |  |
+| 13 | Chillhowl's Dominion (279493) | 54.7 |  |  |  | 54.7 | 50.9 | 55.8 | 55.1 | 48.5 | 52.8 | 56.9 | top |  |
+| 14 | Gloves of Bitter Service (278464) | 53.8 |  |  |  | 53.8 | 50.8 | 56.0 | 52.7 | 41.2 | 45.1 | 51.1 | top |  |
+| 15 | Stronghold Gauntlets (12639) | 51.7 |  |  |  | 51.7 | 48.1 | 52.3 | 52.0 | 47.6 | 49.6 | 50.1 | top, guide |  |
+| 16 | Raider Gloves (272099) | 48.0 |  |  |  | 48.0 | 40.8 | 49.9 | 51.7 | 45.9 | 49.5 | 45.7 | top |  |
+| 17 | Raider Gauntlets (272096) | 49.7 |  |  |  | 49.7 | 46.3 | 50.9 | 50.3 | 45.9 | 49.1 | 50.7 | top |  |
+| 18 | Force Imbued Gauntlets (18383) | 43.1 | 5.9 |  |  | 49.1 | 45.0 | 50.1 | 50.1 | 43.1 | 46.2 | 48.5 | top |  |
+| 19 | Sentinel's Gloves (250552) | 47.6 |  |  |  | 47.6 | 41.7 | 49.0 | 49.9 | 41.2 | 45.8 | 47.6 | top |  |
+| 20 | Gloves of Stolen Divinity (280209) | 47.8 |  |  |  | 47.8 | 42.1 | 49.5 | 49.8 | 48.8 | 48.4 | 45.9 | top |  |
+| 21 | Voone's Vice Grips (13963) | 31.9 |  |  |  | 31.9 | 49.6 | 33.9 | 32.9 | 31.4 | 33.1 | 33.5 | top, guide |  |
+| 22 | Deathbone Gauntlets (14622) | 42.4 |  |  | 4.9 | 47.4 | 42.0 | 48.6 | 49.3 | 41.2 | 45.0 | 46.7 | set partner |  |
+| 23 | Mourning Handguards (279257) | 46.5 |  |  |  | 46.5 | 40.5 | 48.1 | 49.2 | 43.4 | 46.1 | 43.5 | top |  |
+| 25 | Boneclenched Gauntlets (14525) | 48.0 |  |  |  | 48.0 | 43.6 | 49.0 | 49.0 | 42.2 | 46.2 | 48.8 | top |  |
+| 26 | Gauntlets of Heroism (226861) | 45.0 |  |  | 3.1 | 48.2 | 46.9 | 48.8 | 46.4 | 47.3 | 45.6 | 48.7 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 28 | Gauntlets of Valor (16737) | 42.9 |  |  | 3.5 | 46.4 | 43.1 | 47.4 | 47.1 | 41.9 | 45.2 | 47.6 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 29 | Godhunter Grips (278390) | 44.8 |  |  |  | 44.8 | 46.2 | 46.6 | 47.3 | 43.2 | 46.6 | 45.0 | top |  |
+| 30 | Legionmaster's Handgrips (278988) | 30.4 |  |  |  | 30.4 | 46.8 | 32.1 | 29.4 | 31.4 | 28.8 | 31.9 | top |  |
+| 31 | Octofinger Gauntlets (280086) | 39.1 |  |  |  | 39.1 | 46.2 | 40.0 | 40.4 | 36.0 | 43.0 | 43.6 | top, guide |  |
+| 32 | Thunderwake Handguards (278510) | 28.1 |  |  |  | 28.1 | 46.0 | 29.5 | 27.7 | 27.0 | 28.0 | 29.9 | top |  |
+| 35 | Longwatch Handguards (278205) | 42.8 |  |  |  | 42.8 | 37.2 | 44.8 | 45.3 | 44.0 | 43.3 | 40.7 | top |  |
+| 40 | Reiver Claws (13162) | 42.7 |  |  |  | 42.7 | 41.4 | 43.2 | 40.9 | 41.8 | 39.7 | 42.4 | guide |  |
+| 70 | Savage Gladiator Grips (11730) | 32.4 |  |  | 3.6 | 36.0 | 32.8 | 36.8 | 37.0 | 33.5 | 35.2 | 34.7 | set partner |  |
+| 71 | Imperial Plate Gauntlets (250589) | 32.6 |  |  | 3.8 | 36.4 | 35.2 | 36.8 | 35.7 | 33.1 | 34.6 | 36.9 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 76 | Beaststalker's Gloves (16676) | 31.7 |  |  | 3.1 | 34.8 | 30.9 | 35.9 | 36.4 | 32.5 | 34.4 | 33.0 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 78 | Lightforge Gauntlets (16724) | 33.5 |  |  | 1.5 | 35.1 | 34.1 | 35.5 | 34.2 | 31.7 | 33.3 | 36.2 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 80 | Edgemaster's Handguards (14551) | 28.0 |  | 7.3 |  | 35.3 | 19.4 | 35.8 | 30.5 | 22.2 | 21.6 | 28.0 | guide |  |
+| 84 | Shadowcraft Gloves (16712) | 30.3 |  |  | 3.1 | 33.4 | 29.5 | 34.5 | 35.3 | 31.8 | 34.0 | 32.4 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 95 | Bloodmail Gauntlets (14615) | 29.9 |  |  | 2.5 | 32.5 | 31.6 | 32.9 | 31.0 | 33.1 | 30.7 | 32.4 | set partner |  |
+| 128 | Gauntlets of Elements (16672) | 14.6 |  |  | 1.5 | 16.1 | 28.3 | 17.0 | 15.7 | 15.6 | 16.2 | 18.2 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 131 | Dreadmist Wraps (16705) | 13.4 |  |  | 1.5 | 14.9 | 27.7 | 15.8 | 14.9 | 15.0 | 15.5 | 16.0 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 146 | Stormshroud Gloves (21278) | 11.1 |  |  | 1.0 | 12.1 | 26.2 | 13.1 | 10.9 | 15.8 | 12.4 | 14.2 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 157 | Cadaverous Gloves (14640) | 22.8 |  |  | 1.0 | 23.8 | 22.5 | 24.0 | 23.3 | 21.8 | 23.0 | 23.5 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
+| 204 | Gloves of Holy Might (867) | 11.5 |  |  |  | 11.5 | 11.6 | 11.7 | 10.3 | 13.9 | 10.5 | 11.3 | guide |  |
+| 220 | Magister's Gloves (16684) | 9.0 |  |  | 1.5 | 10.5 | 9.9 | 10.6 | 10.5 | 9.6 | 9.8 | 9.8 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 221 | Devout Gloves (16692) | 9.0 |  |  | 1.5 | 10.5 | 9.9 | 10.6 | 10.5 | 9.6 | 9.8 | 9.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 232 | Wildheart Gloves (16717) | 5.3 |  |  | 3.1 | 8.4 | 8.4 | 8.5 | 8.2 | 7.7 | 7.9 | 8.5 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## feet (48 of 1791 options)
-
-| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Sabatons of Glory (280906) | 75.4 |  |  | 4.8 | 80.2 | 87.2 | 74.8 | 80.7 | 71.0 | 84.5 | 87.4 | top, current: Battleplate of Glory: 3 piece bonus not modelled | yes |
-| 2 | Monolith Sabatons (278439) | 67.5 |  |  |  | 67.5 | 84.9 | 58.0 | 63.5 | 58.3 | 69.8 | 73.0 | top |  |
-| 3 | Sabatons of Glory (273951) | 64.7 |  |  | 4.8 | 69.5 | 75.0 | 64.9 | 69.9 | 61.3 | 72.9 | 75.3 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
-| 4 | Ashleaf Treads (278409) | 53.0 |  |  |  | 53.0 | 73.5 | 44.5 | 49.0 | 44.9 | 53.1 | 56.5 | top |  |
-| 5 | Boots of Emerald Lightning (278444) | 51.1 |  |  |  | 51.1 | 70.3 | 44.0 | 58.4 | 38.5 | 54.1 | 53.8 | top |  |
-| 6 | Sabatons of Heroism (226871) | 59.6 |  |  | 3.0 | 62.5 | 69.7 | 56.8 | 59.6 | 51.0 | 62.9 | 64.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 7 | Greaves of Glory (280900) | 60.0 |  |  | 3.6 | 63.7 | 64.5 | 58.9 | 67.2 | 58.4 | 68.3 | 63.9 | top, guide: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 8 | Battleboots of Heroism (226857) | 55.8 |  |  | 3.0 | 58.8 | 68.2 | 53.3 | 55.9 | 47.2 | 58.1 | 58.5 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
-| 9 | Earthshaker Sabatons (278961) | 64.7 |  |  |  | 64.7 | 67.5 | 62.9 | 66.8 | 54.3 | 65.7 | 66.8 | top |  |
-| 10 | Rootbreaker Boots (278214) | 59.6 |  |  |  | 59.6 | 59.5 | 57.1 | 66.0 | 48.4 | 65.3 | 62.7 | top |  |
-| 11 | Pulsewalker Boots (278919) | 51.4 |  |  |  | 51.4 | 60.8 | 45.4 | 65.5 | 45.9 | 59.7 | 55.4 | top |  |
-| 12 | Stillwater Striders (278930) | 49.1 |  |  |  | 49.1 | 60.3 | 43.1 | 63.9 | 44.1 | 57.5 | 53.5 | top |  |
-| 13 | Foreststalker Treads (278480) | 47.5 |  |  |  | 47.5 | 57.1 | 41.7 | 59.8 | 42.8 | 54.6 | 51.0 | top |  |
-| 14 | Greaves of Glory (273947) | 51.3 |  |  | 3.6 | 54.9 | 56.4 | 50.5 | 58.6 | 51.3 | 59.2 | 54.9 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
-| 15 | Defiler's Plate Greaves (20208) | 50.1 |  |  | 3.9 | 54.0 | 54.0 | 51.9 | 58.9 | 44.8 | 58.5 | 57.2 | top |  |
-| 16 | Boots of Hidden Tracks (278503) | 44.0 |  |  |  | 44.0 | 51.4 | 41.1 | 57.0 | 34.8 | 51.5 | 49.9 | top |  |
-| 17 | Drudge Boots (21532) | 48.7 |  |  |  | 48.7 | 51.7 | 46.4 | 56.6 | 39.0 | 54.4 | 51.4 | top |  |
-| 18 | Summitrider Footpads (278274) | 33.5 |  |  |  | 33.5 | 56.5 | 25.2 | 28.9 | 23.2 | 28.9 | 30.9 | top |  |
-| 19 | Boots of Valor (16734) | 50.0 |  |  | 3.5 | 53.5 | 52.6 | 50.6 | 54.5 | 44.4 | 56.2 | 56.4 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 20 | Grimy Metal Boots (18521) | 51.0 |  |  |  | 51.0 | 51.2 | 47.5 | 52.0 | 44.5 | 55.9 | 56.0 | top, guide |  |
-| 21 | Ribsteel Footguards (13259) | 52.1 |  |  |  | 52.1 | 51.2 | 49.7 | 55.6 | 41.9 | 55.7 | 54.9 | top, guide |  |
-| 22 | Shalehusk Boots (11787) | 49.1 |  |  |  | 49.1 | 50.8 | 44.0 | 50.5 | 42.5 | 54.4 | 55.5 | top |  |
-| 23 | Bloodmail Boots (14616) | 37.5 |  |  | 3.8 | 41.3 | 54.8 | 36.2 | 42.6 | 32.7 | 41.8 | 41.9 | top |  |
-| 24 | Dreadbound Sabatons (278974) | 50.2 |  |  |  | 50.2 | 50.1 | 45.9 | 49.2 | 42.4 | 53.3 | 54.7 | top |  |
-| 25 | Deathbone Sabatons (14621) | 44.0 |  |  | 4.2 | 48.2 | 51.5 | 43.2 | 47.2 | 43.0 | 52.0 | 54.1 | top |  |
-| 27 | Grovewalker Treads (278211) | 33.6 |  |  |  | 33.6 | 52.1 | 28.6 | 41.1 | 26.3 | 37.1 | 36.3 | top |  |
-| 28 | Depleted Thorium Sabatons (279263) | 50.6 |  |  |  | 50.6 | 46.4 | 48.7 | 49.5 | 41.0 | 52.1 | 51.8 | top |  |
-| 29 | Windreaver Greaves (13967) | 35.1 |  |  |  | 35.1 | 52.0 | 29.6 | 42.5 | 26.3 | 38.2 | 37.5 | top, guide |  |
-| 30 | Defiler's Lamellar Greaves (20181) | 46.5 |  |  |  | 46.5 | 46.7 | 44.6 | 51.7 | 38.1 | 51.1 | 49.7 | top |  |
-| 31 | Sapphiron's Scale Boots (13070) | 47.5 |  |  |  | 47.5 | 46.9 | 45.5 | 50.9 | 38.8 | 51.1 | 50.1 | top, guide |  |
-| 35 | Savage Gladiator Greaves (11731) | 40.1 |  |  | 3.7 | 43.8 | 46.4 | 41.8 | 50.0 | 36.2 | 48.2 | 47.2 | set partner |  |
-| 37 | Defiler's Chain Greaves (20154) | 40.0 |  |  | 3.9 | 44.0 | 45.8 | 41.5 | 49.9 | 35.3 | 47.8 | 47.1 | set partner |  |
-| 39 | Beaststalker's Boots (16675) | 38.2 |  |  | 2.5 | 40.6 | 44.5 | 38.2 | 49.8 | 32.5 | 46.1 | 44.9 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 40 | Direclaw Greaves (278459) | 44.2 |  |  |  | 44.2 | 46.0 | 40.5 | 48.4 | 43.0 | 49.0 | 44.8 | top |  |
-| 49 | Defiler's Leather Boots (20186) | 36.5 |  |  | 3.9 | 40.5 | 42.2 | 38.5 | 44.9 | 33.1 | 43.5 | 43.0 | set partner |  |
-| 50 | Shadowcraft Boots (16711) | 33.4 |  |  | 2.5 | 35.8 | 44.8 | 32.6 | 44.4 | 28.3 | 40.3 | 39.5 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 51 | Lightforge Boots (16725) | 42.5 |  |  | 0.9 | 43.4 | 39.8 | 41.8 | 42.4 | 35.2 | 44.5 | 44.4 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 58 | Imperial Plate Boots (12426) | 36.0 |  |  | 6.3 | 42.4 | 39.3 | 41.1 | 41.7 | 35.9 | 43.6 | 43.2 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
-| 66 | Furbolg Berserker's Boots (287033) | 38.8 |  |  |  | 38.8 | 41.8 | 38.4 | 41.0 | 34.1 | 40.0 | 41.0 | guide |  |
-| 120 | Cadaverous Walkers (14641) | 30.1 |  |  | 2.8 | 32.9 | 31.2 | 31.6 | 31.6 | 27.1 | 33.0 | 33.4 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
-| 164 | Boots of Elements (16670) | 20.0 |  |  | 0.9 | 21.0 | 21.6 | 19.9 | 25.2 | 16.8 | 23.8 | 22.9 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 167 | Defias Enforcer's Prowlers (287021) | 24.6 |  |  |  | 24.6 | 23.6 | 23.6 | 23.4 | 20.1 | 24.6 | 24.9 | unvalued: set not in the sim |  |
-| 196 | Dreadmist Sandals (16704) | 18.0 |  |  | 0.9 | 19.0 | 17.9 | 17.9 | 17.9 | 14.8 | 18.7 | 19.2 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 205 | The Postmaster's Treads (13391) | 15.4 |  |  | 1.8 | 17.2 | 16.2 | 16.4 | 16.4 | 13.7 | 17.0 | 17.4 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 206 | Wildheart Boots (16715) | 14.8 |  |  | 2.5 | 17.2 | 15.9 | 16.4 | 16.6 | 13.8 | 17.2 | 17.4 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 227 | Devout Sandals (16691) | 10.9 |  |  | 0.9 | 11.9 | 11.2 | 11.3 | 11.3 | 9.4 | 11.8 | 12.1 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 229 | Stormcloth Boots (10039) | 11.2 |  |  |  | 11.2 | 10.4 | 10.5 | 10.6 | 8.6 | 11.0 | 11.3 | unvalued: set not in the sim |  |
-| 232 | Magister's Boots (16682) | 9.2 |  |  | 0.9 | 10.2 | 9.4 | 9.7 | 9.7 | 8.1 | 10.1 | 10.3 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-
-## finger (40 of 835 options)
+## waist (43 of 1789 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Basaltus' Seal (278269) | 45.1 |  |  |  | 45.1 | 53.7 | 41.2 | 44.8 | 42.5 | 48.1 | 49.5 | top, current | yes |
-| 2 | Gloomrunner's Ring (278426) | 30.6 |  |  |  | 30.6 | 53.7 | 23.5 | 33.0 | 21.8 | 29.9 | 30.9 | top, current | yes |
-| 3 | Band of Fallen Ambition (280212) | 27.4 |  |  |  | 27.4 | 53.3 | 20.8 | 30.9 | 21.1 | 27.9 | 28.0 | top |  |
-| 4 | The Uncertain Circle (278945) | 36.4 |  |  |  | 36.4 | 47.0 | 34.5 | 46.5 | 30.1 | 40.2 | 41.4 | top |  |
-| 5 | Warden's Signet of Vigilance (275984) | 35.9 |  |  |  | 35.9 | 46.8 | 32.1 | 36.3 | 33.1 | 36.9 | 41.7 | top, guide |  |
-| 6 | Watcher's Signet of Vigilance (275980) | 33.2 |  |  |  | 33.2 | 44.2 | 29.6 | 33.9 | 31.1 | 34.3 | 39.0 | top |  |
-| 7 | Cutthroat's Signet (272408) | 24.4 |  |  |  | 24.4 | 41.4 | 19.3 | 28.4 | 17.7 | 25.2 | 25.5 | top, guide |  |
-| 8 | Tracker's Signet of Vigilance (275975) | 30.2 |  |  |  | 30.2 | 40.6 | 27.1 | 31.1 | 28.4 | 31.1 | 35.5 | top |  |
-| 9 | Ring of Root and Star (278506) | 31.6 |  |  |  | 31.6 | 40.6 | 29.6 | 32.6 | 29.0 | 31.8 | 35.5 | top |  |
-| 10 | Don Julio's Band (19325) | 22.2 |  |  |  | 22.2 | 40.3 | 14.9 | 23.6 | 21.9 | 21.9 | 20.1 | top, guide |  |
-| 11 | Ring of Last Light (278311) | 23.9 |  |  |  | 23.9 | 39.7 | 17.4 | 25.6 | 24.2 | 24.4 | 22.4 | top |  |
-| 12 | Warden's Signet of Ferocity (275981) | 24.9 |  |  |  | 24.9 | 38.0 | 20.5 | 22.0 | 19.2 | 22.4 | 23.6 | top |  |
-| 13 | Nordrassil's Ward (279518) | 32.9 |  |  |  | 32.9 | 38.0 | 29.1 | 31.4 | 30.0 | 35.4 | 37.8 | top |  |
-| 14 | Band of the Better Half (284716) | 28.1 |  |  |  | 28.1 | 35.5 | 27.9 | 29.9 | 25.9 | 27.9 | 30.4 | top |  |
-| 15 | Watcher's Signet of Ferocity (275976) | 22.2 |  |  |  | 22.2 | 35.3 | 17.9 | 19.4 | 16.9 | 19.8 | 20.9 | top |  |
-| 16 | Initiate's Signet of Vigilance (275971) | 25.6 |  |  |  | 25.6 | 35.3 | 23.0 | 26.6 | 24.3 | 26.2 | 30.2 | top |  |
-| 17 | Tracker's Signet of Ferocity (275972) | 19.4 |  |  |  | 19.4 | 32.5 | 15.2 | 16.8 | 14.5 | 16.9 | 18.0 | top |  |
-| 18 | Signet of Darkhallow (278981) | 15.3 |  |  |  | 15.3 | 31.4 | 10.2 | 11.7 | 10.3 | 12.2 | 13.3 | top |  |
-| 19 | Initiate's Signet of Ferocity (275968) | 17.8 |  |  |  | 17.8 | 30.8 | 13.6 | 15.2 | 13.1 | 15.3 | 16.4 | top |  |
-| 20 | Band of the Bound Wyrm (278395) | 14.1 |  |  |  | 14.1 | 30.8 | 8.8 | 11.2 | 8.9 | 10.8 | 12.2 | top |  |
-| 21 | Naglering (11669) | 17.8 | 9.8 |  |  | 27.6 | 30.4 | 25.1 | 26.7 | 25.8 | 28.9 | 30.4 | top |  |
-| 22 | Drakeclaw Band of Eluding (10795, suffix 1769) | 20.6 |  |  |  | 20.6 | 30.3 | 16.4 | 25.4 | 20.8 | 26.6 | 28.2 | top |  |
-| 24 | Venomvessel Ring (280015) | 15.6 |  |  |  | 15.6 | 29.6 | 10.9 | 12.9 | 10.4 | 12.8 | 14.1 | guide |  |
-| 25 | Ring of Awareness (272409) | 22.9 |  |  |  | 22.9 | 29.6 | 19.4 | 21.9 | 22.7 | 25.6 | 28.1 | top |  |
-| 26 | Myrmidon's Signet (2246) | 25.7 |  |  |  | 25.7 | 27.9 | 24.5 | 27.9 | 21.2 | 27.6 | 27.6 | top, guide |  |
-| 27 | Blackstone Ring (17713) | 14.2 |  |  |  | 14.2 | 27.4 | 10.3 | 11.9 | 10.4 | 11.9 | 12.8 | guide |  |
-| 28 | Innervating Band (18701) | 20.8 |  |  |  | 20.8 | 24.9 | 19.2 | 27.0 | 16.4 | 24.2 | 23.6 | top |  |
-| 29 | Ezra's Seal of Authenticity (276396) | 22.6 |  |  |  | 22.6 | 27.0 | 19.9 | 22.3 | 21.2 | 25.0 | 26.6 | top, guide |  |
-| 30 | Band of the Steadfast Hero (22331) | 21.9 |  |  |  | 21.9 | 27.0 | 18.9 | 20.8 | 20.9 | 23.9 | 26.1 | top |  |
-| 31 | Legionnaire's Band (19510) | 21.6 |  |  |  | 21.6 | 25.2 | 20.6 | 26.1 | 18.3 | 24.7 | 24.1 | top |  |
-| 32 | Rune Band of Wizardry (22339) | 11.6 |  |  |  | 11.6 | 24.5 | 7.2 | 9.5 | 8.1 | 9.1 | 10.1 | guide |  |
-| 33 | Magma Forged Band (22255) | 19.4 |  |  |  | 19.4 | 23.1 | 18.4 | 24.4 | 16.1 | 22.6 | 21.9 | top |  |
-| 35 | Nighthunt Signet (278547) | 20.4 |  |  |  | 20.4 | 23.2 | 19.4 | 23.9 | 16.9 | 22.8 | 22.4 | top |  |
-| 38 | Sawyer Family Seal (276333) | 20.8 |  |  |  | 20.8 | 22.9 | 19.5 | 20.6 | 18.4 | 21.2 | 21.2 | top |  |
-| 41 | Band of Flesh (13373) | 21.3 |  |  |  | 21.3 | 21.7 | 20.2 | 21.7 | 17.2 | 22.1 | 22.4 | top, guide |  |
-| 52 | Painweaver Band (13098) | 15.7 |  |  |  | 15.7 | 20.6 | 12.1 | 18.9 | 18.1 | 17.6 | 15.1 | guide |  |
-| 65 | Signet of the Soulless Rider (284102) | 8.7 |  |  | 2.9 | 11.6 | 18.8 | 9.9 | 10.7 | 10.5 | 11.2 | 11.2 | set partner |  |
-| 71 | Band of the Ogre King (18522) | 17.4 |  |  |  | 17.4 | 17.8 | 17.0 | 16.7 | 15.1 | 17.9 | 18.1 | guide |  |
-| 133 | The Postmaster's Seal (13392) | 5.3 |  |  | 1.8 | 7.0 | 6.9 | 6.8 | 6.7 | 5.8 | 6.9 | 7.2 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 1 | Fallen World Girdle (278926) | 70.8 |  |  |  | 70.8 | 66.6 | 71.8 | 72.9 | 64.7 | 69.8 | 73.8 | top, current |  |
+| 2 | Cord of Ancient Burden (278497) | 58.5 |  |  |  | 58.5 | 46.7 | 61.4 | 65.4 | 53.4 | 60.2 | 56.1 | top |  |
+| 3 | Belt of Fallen Kingdoms (278513) | 62.2 |  |  |  | 62.2 | 55.1 | 63.3 | 65.3 | 53.1 | 61.6 | 62.2 | top |  |
+| 4 | Valiant's Waistguard (272403) | 56.8 |  |  |  | 56.8 | 50.6 | 58.8 | 59.5 | 53.2 | 57.1 | 55.9 | top, guide |  |
+| 5 | Shattering Star Girdle (278303) | 53.3 |  |  |  | 53.3 | 58.2 | 54.4 | 51.6 | 52.3 | 50.8 | 53.9 | top |  |
+| 6 | Waistguard of Heroism (226866) | 52.2 |  |  | 3.1 | 55.4 | 49.7 | 56.7 | 57.2 | 49.6 | 53.8 | 55.2 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 7 | Lover's Guile (278965) | 44.1 |  |  |  | 44.1 | 54.8 | 46.5 | 46.9 | 43.6 | 46.9 | 45.1 | top |  |
+| 8 | Rootbound Girdle (278240) | 44.8 |  |  |  | 44.8 | 54.5 | 46.5 | 45.8 | 40.4 | 43.4 | 45.7 | top |  |
+| 9 | Girdle of the Drowned (278424) | 40.4 |  |  |  | 40.4 | 52.9 | 41.7 | 39.5 | 37.8 | 39.9 | 43.6 | top |  |
+| 10 | Brigam Girdle (13142) | 40.3 |  |  |  | 40.3 | 52.5 | 41.5 | 39.6 | 37.7 | 39.7 | 42.8 | top, guide |  |
+| 11 | Belt of Valor (16736) | 46.6 |  |  | 3.5 | 50.1 | 45.0 | 51.5 | 52.1 | 45.3 | 49.3 | 50.4 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 12 | Darklash Girdle (278951) | 50.1 |  |  |  | 50.1 | 44.3 | 51.9 | 52.0 | 50.3 | 49.3 | 46.8 | top |  |
+| 13 | Belt of Heroism (226864) | 46.8 |  |  | 3.1 | 49.9 | 46.4 | 51.0 | 50.6 | 46.2 | 48.9 | 49.8 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 14 | Warbelt of the Wildlord (279497) | 40.9 |  |  |  | 40.9 | 50.2 | 42.0 | 40.3 | 38.6 | 41.1 | 44.0 | top |  |
+| 15 | Handcrafted Mastersmith Girdle (13502) | 48.7 |  |  |  | 48.7 | 45.5 | 49.8 | 49.1 | 44.3 | 47.0 | 48.8 | top, guide |  |
+| 16 | Frost Giant Belt (279517) | 46.7 |  |  |  | 46.7 | 45.6 | 47.3 | 44.8 | 45.8 | 44.5 | 48.2 | top |  |
+| 17 | Worldbreaker Belt (278989) | 45.3 |  |  |  | 45.3 | 44.4 | 45.9 | 43.8 | 42.9 | 43.6 | 47.8 | top |  |
+| 18 | Blackmaw Chain Belt (280067) | 42.3 |  |  |  | 42.3 | 35.0 | 43.5 | 46.4 | 39.5 | 47.5 | 43.7 | top |  |
+| 19 | Primeval Beast Girdle (278393) | 45.8 |  |  |  | 45.8 | 40.9 | 46.9 | 47.2 | 39.5 | 42.9 | 44.7 | top |  |
+| 20 | Sentinel's Waistguard (250572) | 45.0 |  |  |  | 45.0 | 39.6 | 46.2 | 47.0 | 39.1 | 43.6 | 45.5 | top, guide |  |
+| 21 | Waistguard of the Inexorable (278944) | 46.0 |  |  |  | 46.0 | 44.3 | 46.6 | 45.1 | 41.5 | 43.7 | 46.9 | top |  |
+| 22 | Deathbone Girdle (14620) | 40.1 |  |  | 4.9 | 45.0 | 40.0 | 46.1 | 46.8 | 39.3 | 42.8 | 44.2 | top |  |
+| 23 | Belt of Endless Marches (278256) | 43.2 |  |  |  | 43.2 | 36.7 | 45.1 | 46.7 | 40.9 | 43.9 | 40.7 | top |  |
+| 24 | Winterhide Cinch (278616) | 44.4 |  |  |  | 44.4 | 28.9 | 44.9 | 39.3 | 34.9 | 31.6 | 37.1 | top |  |
+| 25 | Defiler's Plate Girdle (20204) | 40.1 |  |  | 3.0 | 43.1 | 42.3 | 43.7 | 41.4 | 42.8 | 40.9 | 44.0 | top |  |
+| 26 | Officer's Waistguard (250571) | 42.6 |  |  |  | 42.6 | 39.2 | 43.7 | 43.4 | 39.4 | 41.9 | 42.5 | guide |  |
+| 28 | Moonsplitter Cord (278308) | 32.9 |  |  |  | 32.9 | 41.9 | 35.5 | 35.3 | 36.5 | 35.4 | 33.2 | top |  |
+| 29 | Waistguard of Hidden Splendor (278916) | 38.5 |  |  |  | 38.5 | 38.2 | 39.2 | 35.7 | 41.0 | 34.6 | 37.5 | top |  |
+| 36 | Bloodmail Belt (14614) | 35.7 |  |  | 2.5 | 38.3 | 34.6 | 39.3 | 39.6 | 35.9 | 38.3 | 37.8 | set partner |  |
+| 44 | Omokk's Girth Restrainer (13959) | 37.1 |  |  |  | 37.1 | 36.3 | 37.6 | 35.3 | 36.9 | 34.8 | 37.7 | guide |  |
+| 47 | Lightforge Belt (16723) | 29.5 |  |  | 1.5 | 31.0 | 37.1 | 31.8 | 30.3 | 28.7 | 30.1 | 32.9 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 65 | Shadowcraft Belt (16713) | 29.7 |  |  | 3.1 | 32.8 | 28.9 | 33.8 | 34.7 | 31.3 | 33.5 | 31.8 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 70 | Girdle of Extracted Answers (276742) | 33.7 |  |  |  | 33.7 | 32.2 | 34.0 | 33.0 | 30.3 | 31.9 | 33.8 | guide |  |
+| 71 | Defiler's Chain Girdle (20150) | 30.4 |  |  | 3.0 | 33.4 | 32.3 | 33.9 | 31.9 | 34.0 | 31.5 | 32.6 | set partner |  |
+| 72 | Imperial Plate Belt (12424) | 29.1 |  |  | 3.8 | 32.8 | 31.8 | 33.2 | 32.3 | 30.0 | 31.4 | 33.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 88 | Beaststalker's Belt (16680) | 27.5 |  |  | 3.1 | 30.6 | 27.8 | 31.4 | 31.6 | 28.7 | 30.6 | 30.3 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 98 | Defiler's Leather Girdle (20190) | 25.5 |  |  | 3.0 | 28.5 | 27.7 | 28.9 | 27.1 | 29.7 | 27.1 | 27.9 | set partner |  |
+| 105 | Cadaverous Belt (14636) | 25.9 |  |  | 1.0 | 26.9 | 24.2 | 27.1 | 27.5 | 24.8 | 28.9 | 28.0 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
+| 158 | Cord of Elements (16673) | 19.3 |  |  | 1.5 | 20.8 | 20.5 | 21.2 | 20.6 | 18.5 | 19.6 | 21.4 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 184 | Wildheart Belt (16716) | 11.9 |  |  | 3.1 | 15.0 | 14.2 | 15.1 | 14.8 | 13.7 | 14.0 | 14.2 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 195 | Dreadmist Belt (16702) | 10.5 |  |  | 1.5 | 12.0 | 11.3 | 12.1 | 12.1 | 10.7 | 11.0 | 11.0 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 211 | Magister's Belt (16685) | 7.3 |  |  | 1.5 | 8.8 | 8.4 | 8.9 | 8.9 | 7.8 | 8.1 | 8.2 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 218 | Devout Belt (16696) | 5.5 |  |  | 1.5 | 7.0 | 6.7 | 7.1 | 7.0 | 6.4 | 6.6 | 6.7 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+
+## legs (47 of 2136 options)
+
+| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | Mortal King Legguards (278486) | 106.7 |  |  |  | 106.7 | 80.9 | 109.0 | 100.9 | 88.0 | 87.7 | 97.0 | top |  |
+| 2 | Talusguard Legplates (278920) | 99.7 |  |  |  | 99.7 | 93.6 | 101.0 | 100.8 | 89.1 | 98.0 | 104.4 | top, current |  |
+| 3 | Legplates of Glory (280901) | 87.2 |  |  | 6.2 | 93.3 | 102.4 | 96.1 | 94.4 | 87.8 | 92.3 | 95.5 | top, guide: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 4 | Legguards of Glory (280907) | 91.3 |  |  | 6.0 | 97.3 | 87.7 | 99.1 | 101.2 | 84.4 | 95.3 | 98.3 | top, guide: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 5 | Legguards of Heroism (226868) | 83.5 |  |  | 3.1 | 86.6 | 82.8 | 87.7 | 87.7 | 79.7 | 85.3 | 90.9 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 6 | Legplates of Glory (273944) | 74.3 |  |  | 6.2 | 80.4 | 87.5 | 82.8 | 81.4 | 75.7 | 79.5 | 82.1 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 7 | Legguards of Glory (273948) | 77.4 |  |  | 6.0 | 83.4 | 75.1 | 84.9 | 86.9 | 72.3 | 81.8 | 84.2 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 8 | Outrider's Plate Legguards (22651) | 73.5 |  |  |  | 73.5 | 84.9 | 75.2 | 71.2 | 71.3 | 71.0 | 76.5 | top |  |
+| 9 | Azerothium Legplates (279265) | 82.2 |  |  |  | 82.2 | 75.8 | 84.1 | 83.6 | 75.6 | 80.3 | 81.6 | top, guide |  |
+| 10 | Legplates of Valor (16732) | 76.2 |  |  | 3.5 | 79.7 | 76.8 | 80.9 | 80.4 | 75.2 | 79.7 | 83.8 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 11 | Legplates of Predatory Instinct (278411) | 64.9 |  |  |  | 64.9 | 83.6 | 66.9 | 63.5 | 60.5 | 63.8 | 69.8 | top |  |
+| 12 | Greatbear Legguards (278958) | 81.2 |  |  |  | 81.2 | 55.7 | 83.5 | 81.2 | 63.5 | 68.6 | 72.0 | top |  |
+| 13 | Dusksong Dungarees (278294) | 77.8 |  |  |  | 77.8 | 56.0 | 80.1 | 75.8 | 64.4 | 64.0 | 65.8 | top |  |
+| 14 | Titanic Leggings (22385) | 50.8 |  |  |  | 50.8 | 78.5 | 53.3 | 48.5 | 52.3 | 51.8 | 59.2 | top, guide |  |
+| 15 | Cloudkeeper Legplates (14554) | 75.0 |  |  |  | 75.0 | 68.8 | 77.0 | 76.7 | 69.2 | 73.6 | 74.5 | top |  |
+| 16 | Legguards of the Last Stand (278267) | 73.5 |  |  |  | 73.5 | 64.3 | 75.0 | 74.5 | 60.7 | 67.0 | 68.6 | top |  |
+| 17 | Warmaster Legguards (12935) | 66.4 |  |  |  | 66.4 | 58.7 | 66.8 | 69.9 | 59.1 | 74.7 | 74.3 | top |  |
+| 18 | Outrider's Chain Leggings (22673) | 67.6 |  |  |  | 67.6 | 72.9 | 71.1 | 71.2 | 68.5 | 69.0 | 65.9 | top |  |
+| 19 | Legplates of Heroism (226859) | 66.4 |  |  | 3.1 | 69.5 | 65.4 | 71.0 | 70.0 | 64.1 | 68.1 | 70.8 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 20 | Legplates of Vigilance (22328) | 63.7 |  |  |  | 63.7 | 69.6 | 66.3 | 66.7 | 55.9 | 61.8 | 64.9 | top, guide |  |
+| 21 | Handcrafted Mastersmith Leggings (13498) | 67.3 |  |  |  | 67.3 | 50.1 | 68.3 | 61.8 | 50.8 | 52.5 | 61.9 | top, guide |  |
+| 22 | Legguards of the Chromatic Defier (12903) | 63.1 |  |  |  | 63.1 | 57.0 | 65.5 | 67.0 | 60.4 | 64.5 | 61.9 | top |  |
+| 23 | Outrider's Leather Pants (22740) | 63.9 |  |  |  | 63.9 | 55.7 | 66.0 | 66.8 | 63.3 | 63.0 | 58.8 | top |  |
+| 24 | Wraithplate Leggings (18690) | 65.5 |  |  |  | 65.5 | 61.1 | 66.3 | 66.6 | 55.7 | 62.8 | 64.7 | top |  |
+| 25 | Prestor's Stride (278553) | 58.8 |  |  |  | 58.8 | 66.3 | 61.6 | 61.7 | 57.4 | 61.0 | 59.6 | top |  |
+| 26 | Deathbone Legguards (14623) | 58.6 |  |  | 4.9 | 63.5 | 56.5 | 65.2 | 66.0 | 55.1 | 60.2 | 62.5 | set partner |  |
+| 27 | Enchanted Thorium Leggings (12619) | 64.5 |  |  |  | 64.5 | 59.2 | 65.8 | 65.5 | 56.9 | 61.7 | 65.4 | top |  |
+| 31 | Nightsaber Leggings (279488) | 58.2 |  |  |  | 58.2 | 63.6 | 61.0 | 62.2 | 56.2 | 59.7 | 55.7 | top |  |
+| 32 | Leggings of the White Summit (278319) | 47.8 |  |  |  | 47.8 | 63.5 | 49.3 | 46.6 | 49.1 | 47.8 | 50.0 | top |  |
+| 33 | Legplates of Reinforced Crystal (280024) | 60.6 |  |  |  | 60.6 | 58.7 | 61.4 | 58.5 | 58.0 | 56.8 | 60.6 | guide |  |
+| 36 | Lightforge Legplates (16728) | 57.2 |  |  | 1.5 | 58.8 | 55.4 | 60.0 | 58.9 | 53.8 | 57.0 | 59.6 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 42 | Savage Gladiator Leggings (11728) | 52.3 |  |  | 3.6 | 55.9 | 50.2 | 57.4 | 57.9 | 52.3 | 55.5 | 54.2 | set partner |  |
+| 51 | Beaststalker's Pants (16678) | 47.2 |  |  | 3.1 | 50.2 | 44.1 | 52.2 | 53.4 | 47.6 | 51.0 | 48.8 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 52 | Imperial Plate Leggings (12429) | 48.8 |  |  | 3.8 | 52.6 | 50.8 | 53.2 | 51.6 | 47.7 | 50.0 | 53.4 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 59 | Krol'dok Warplate Legplates (287013) | 49.7 |  |  |  | 49.7 | 44.6 | 50.8 | 51.0 | 43.3 | 47.2 | 49.3 | unvalued: set not in the sim |  |
+| 61 | Bloodmail Legguards (14612) | 46.9 |  |  | 2.5 | 49.4 | 45.3 | 50.6 | 50.5 | 46.0 | 48.8 | 48.9 | set partner |  |
+| 74 | Shadowcraft Pants (16709) | 41.4 |  |  | 3.1 | 44.5 | 37.9 | 46.2 | 47.9 | 42.4 | 45.2 | 41.3 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 90 | Blademaster Leggings (12963) | 32.4 |  |  |  | 32.4 | 40.9 | 33.2 | 34.8 | 34.5 | 43.5 | 42.0 | guide |  |
+| 111 | Cadaverous Leggings (14638) | 35.8 |  |  | 1.0 | 36.8 | 33.3 | 37.0 | 37.2 | 33.7 | 38.2 | 37.4 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
+| 124 | Defias Enforcer's Legguards (276746) | 24.9 |  |  |  | 24.9 | 35.9 | 27.2 | 27.2 | 27.4 | 29.7 | 29.1 | unvalued: set not in the sim |  |
+| 166 | Stormshroud Pants (15057) | 24.5 |  |  | 1.0 | 25.5 | 23.2 | 25.7 | 25.2 | 30.1 | 28.9 | 28.4 | unvalued: Stormshroud Armor: 3 piece bonus not modelled |  |
+| 174 | Wildheart Kilt (16719) | 24.6 |  |  | 3.1 | 27.7 | 26.3 | 27.9 | 27.4 | 25.5 | 26.7 | 27.7 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 177 | Magister's Leggings (16687) | 13.8 |  |  | 1.5 | 15.3 | 26.8 | 16.1 | 15.3 | 15.2 | 15.6 | 16.3 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 186 | Kilt of Elements (16668) | 21.9 |  |  | 1.5 | 23.4 | 23.1 | 23.9 | 23.0 | 20.3 | 21.1 | 23.1 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 209 | Dreadmist Leggings (16699) | 15.8 |  |  | 1.5 | 17.4 | 16.1 | 17.4 | 17.3 | 15.7 | 16.1 | 15.9 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 222 | Devout Skirt (16694) | 13.4 |  |  | 1.5 | 15.0 | 13.9 | 15.0 | 14.9 | 13.6 | 13.9 | 13.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 229 | The Postmaster's Trousers (13389) | 13.4 |  |  | 0.0 | 13.5 | 12.4 | 13.5 | 13.4 | 12.1 | 12.4 | 12.3 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+
+## feet (47 of 1791 options)
+
+| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | Sabatons of Glory (280906) | 79.5 |  |  | 6.0 | 85.5 | 66.5 | 87.1 | 83.6 | 68.0 | 72.0 | 79.4 | top, current: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 2 | Sabatons of Glory (273951) | 68.2 |  |  | 6.0 | 74.2 | 57.9 | 75.6 | 72.4 | 59.2 | 62.5 | 68.9 | top, unvalued: Battleplate of Glory: 3 piece bonus not modelled |  |
+| 3 | Earthshaker Sabatons (278961) | 73.9 |  |  |  | 73.9 | 51.4 | 74.8 | 67.2 | 53.6 | 54.2 | 64.5 | top |  |
+| 4 | Monolith Sabatons (278439) | 60.2 |  |  |  | 60.2 | 70.6 | 62.5 | 61.9 | 53.8 | 59.9 | 64.3 | top |  |
+| 5 | Greaves of Glory (280900) | 58.9 |  |  | 6.2 | 65.0 | 63.5 | 65.8 | 62.9 | 62.9 | 61.5 | 66.0 | top, guide: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 6 | Battleboots of Heroism (226857) | 49.9 |  |  | 3.1 | 53.0 | 65.0 | 54.4 | 52.1 | 49.6 | 52.1 | 56.1 | top, unvalued: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 7 | Sabatons of Heroism (226871) | 54.0 |  |  | 3.1 | 57.1 | 63.3 | 58.5 | 57.1 | 52.2 | 55.1 | 58.1 | top, guide: Battlegear of Heroism: 3 piece bonus not modelled |  |
+| 8 | Rootbreaker Boots (278214) | 59.4 |  |  |  | 59.4 | 55.0 | 60.8 | 60.4 | 54.7 | 57.7 | 59.4 | top |  |
+| 9 | Greaves of Glory (273947) | 50.3 |  |  | 6.2 | 56.5 | 55.3 | 57.2 | 54.6 | 55.2 | 53.5 | 57.5 | top, unvalued: Battlegear of Glory: 3 piece bonus not modelled |  |
+| 10 | Ashleaf Treads (278409) | 45.2 |  |  |  | 45.2 | 56.2 | 47.1 | 47.1 | 41.7 | 45.9 | 47.3 | top |  |
+| 11 | Boots of Emerald Lightning (278444) | 45.1 |  |  |  | 45.1 | 56.1 | 47.8 | 47.8 | 43.8 | 46.8 | 45.6 | top |  |
+| 12 | Grimy Metal Boots (18521) | 48.9 |  |  |  | 48.9 | 45.5 | 49.4 | 49.7 | 44.0 | 52.0 | 54.5 | top, guide |  |
+| 13 | Defiler's Plate Greaves (20208) | 50.1 |  |  | 3.0 | 53.2 | 49.4 | 54.4 | 54.0 | 49.1 | 52.0 | 53.2 | top |  |
+| 14 | Pulsewalker Boots (278919) | 51.0 |  |  |  | 51.0 | 44.9 | 52.9 | 53.0 | 51.1 | 50.4 | 47.9 | top |  |
+| 15 | Boots of Valor (16734) | 48.6 |  |  | 3.5 | 52.1 | 48.3 | 53.0 | 52.5 | 47.2 | 49.8 | 51.2 | top, unvalued: Battlegear of Valor: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 16 | Ribsteel Footguards (13259) | 51.3 |  |  |  | 51.3 | 47.4 | 52.4 | 51.9 | 46.8 | 49.4 | 50.2 | top, guide |  |
+| 17 | Stillwater Striders (278930) | 48.6 |  |  |  | 48.6 | 41.9 | 50.5 | 51.3 | 49.5 | 48.7 | 44.7 | top |  |
+| 18 | Shalehusk Boots (11787) | 44.9 |  |  |  | 44.9 | 40.0 | 45.2 | 46.8 | 39.9 | 49.8 | 50.1 | top |  |
+| 19 | Drudge Boots (21532) | 47.8 |  |  |  | 47.8 | 42.3 | 49.0 | 50.0 | 45.0 | 46.9 | 45.6 | top |  |
+| 20 | Depleted Thorium Sabatons (279263) | 49.3 |  |  |  | 49.3 | 47.3 | 49.8 | 48.3 | 44.2 | 46.2 | 49.3 | top |  |
+| 21 | Dreadbound Sabatons (278974) | 48.0 |  |  |  | 48.0 | 43.8 | 49.2 | 48.9 | 41.5 | 44.7 | 47.5 | top |  |
+| 22 | Deathbone Sabatons (14621) | 42.0 |  |  | 4.9 | 47.0 | 41.9 | 48.3 | 48.9 | 40.7 | 44.6 | 46.7 | top |  |
+| 23 | Boots of Hidden Tracks (278503) | 44.5 |  |  |  | 44.5 | 37.0 | 46.5 | 48.6 | 42.5 | 45.7 | 41.2 | top |  |
+| 24 | Furbolg Berserker's Boots (287033) | 47.7 |  |  |  | 47.7 | 31.6 | 48.5 | 42.4 | 33.0 | 33.8 | 42.7 | top, guide |  |
+| 25 | Foreststalker Treads (278480) | 46.5 |  |  |  | 46.5 | 40.5 | 48.1 | 48.5 | 47.1 | 45.9 | 42.6 | top |  |
+| 26 | Sapphiron's Scale Boots (13070) | 47.2 |  |  |  | 47.2 | 44.0 | 48.3 | 47.7 | 43.3 | 45.9 | 47.2 | top, guide |  |
+| 27 | Defiler's Lamellar Greaves (20181) | 46.9 |  |  |  | 46.9 | 43.5 | 48.2 | 47.7 | 43.2 | 46.0 | 47.4 | top |  |
+| 28 | Direclaw Greaves (278459) | 44.9 |  |  |  | 44.9 | 44.8 | 45.7 | 42.6 | 44.0 | 42.8 | 47.9 | top |  |
+| 29 | Summitrider Footpads (278274) | 22.4 |  |  |  | 22.4 | 47.3 | 24.1 | 22.3 | 22.8 | 23.6 | 25.2 | top |  |
+| 33 | Bloodmail Boots (14616) | 32.5 |  |  | 2.5 | 35.0 | 46.3 | 36.6 | 35.7 | 33.9 | 36.0 | 37.1 | top |  |
+| 34 | Savage Gladiator Greaves (11731) | 40.1 |  |  | 3.6 | 43.7 | 39.3 | 44.9 | 45.5 | 41.1 | 43.6 | 42.5 | set partner |  |
+| 38 | Defiler's Chain Greaves (20154) | 39.3 |  |  | 3.0 | 42.3 | 37.7 | 43.5 | 44.1 | 39.4 | 41.5 | 39.9 | set partner |  |
+| 40 | Beaststalker's Boots (16675) | 38.3 |  |  | 3.1 | 41.4 | 36.1 | 43.0 | 44.1 | 39.1 | 41.6 | 39.2 | unvalued: Beaststalker Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 44 | Lightforge Boots (16725) | 41.2 |  |  | 1.5 | 42.7 | 41.0 | 43.2 | 41.9 | 38.4 | 40.1 | 42.6 | unvalued: Lightforge Armor: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 49 | Windreaver Greaves (13967) | 31.0 |  |  |  | 31.0 | 40.6 | 33.3 | 33.4 | 30.7 | 33.1 | 32.2 | guide |  |
+| 51 | Defiler's Leather Boots (20186) | 36.0 |  |  | 3.0 | 39.0 | 34.9 | 40.0 | 40.4 | 36.4 | 38.4 | 36.8 | set partner |  |
+| 55 | Imperial Plate Boots (12426) | 35.4 |  |  | 3.8 | 39.2 | 38.0 | 39.7 | 38.4 | 35.6 | 37.3 | 39.9 | unvalued: Imperial Plate: 4 piece bonus not modelled |  |
+| 67 | Shadowcraft Boots (16711) | 32.1 |  |  | 3.1 | 35.2 | 34.1 | 36.9 | 38.1 | 34.1 | 36.5 | 33.5 | unvalued: Shadowcraft Armor: 4 piece bonus not modelled, 5 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 126 | Cadaverous Walkers (14641) | 28.7 |  |  | 1.0 | 29.7 | 27.7 | 29.9 | 29.4 | 26.9 | 28.0 | 28.1 | unvalued: Cadaverous Garb: 2 piece bonus not modelled |  |
+| 160 | Defias Enforcer's Prowlers (287021) | 23.6 |  |  |  | 23.6 | 21.9 | 23.8 | 23.3 | 21.5 | 22.5 | 22.4 | unvalued: set not in the sim |  |
+| 169 | Boots of Elements (16670) | 20.3 |  |  | 1.5 | 21.8 | 19.9 | 22.6 | 22.6 | 20.2 | 21.4 | 21.5 | unvalued: The Elements: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 195 | Dreadmist Sandals (16704) | 16.5 |  |  | 1.5 | 18.0 | 16.6 | 18.1 | 18.0 | 16.4 | 16.8 | 16.3 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 200 | Wildheart Boots (16715) | 13.8 |  |  | 3.1 | 16.9 | 16.0 | 17.0 | 16.7 | 15.4 | 15.7 | 16.0 | unvalued: Wildheart Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 215 | The Postmaster's Treads (13391) | 14.2 |  |  | 0.0 | 14.3 | 13.1 | 14.3 | 14.2 | 12.8 | 13.2 | 12.9 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 225 | Devout Sandals (16691) | 10.1 |  |  | 1.5 | 11.6 | 10.9 | 11.7 | 11.6 | 10.6 | 10.8 | 10.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 230 | Stormcloth Boots (10039) | 10.3 |  |  |  | 10.3 | 9.4 | 10.3 | 10.2 | 9.2 | 9.5 | 9.3 | unvalued: set not in the sim |  |
+| 232 | Magister's Boots (16682) | 8.5 |  |  | 1.5 | 10.1 | 9.4 | 10.1 | 10.0 | 9.1 | 9.4 | 9.4 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+
+## finger (43 of 835 options)
+
+| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | Basaltus' Seal (278269) | 43.1 |  |  |  | 43.1 | 40.7 | 43.5 | 45.2 | 41.2 | 45.0 | 46.9 | top, current |  |
+| 2 | The Uncertain Circle (278945) | 43.8 |  |  |  | 43.8 | 24.2 | 45.3 | 42.8 | 32.2 | 33.4 | 34.1 | top |  |
+| 3 | Warden's Signet of Vigilance (275984) | 41.9 |  |  |  | 41.9 | 21.1 | 42.9 | 39.8 | 26.7 | 28.4 | 32.4 | top, guide |  |
+| 4 | Watcher's Signet of Vigilance (275980) | 39.5 |  |  |  | 39.5 | 19.0 | 40.5 | 37.4 | 24.5 | 26.2 | 30.3 | top |  |
+| 5 | Band of Fallen Ambition (280212) | 21.1 |  |  |  | 21.1 | 40.2 | 23.3 | 23.0 | 23.1 | 25.6 | 25.5 | top |  |
+| 6 | Ring of Root and Star (278506) | 39.5 |  |  |  | 39.5 | 19.0 | 40.1 | 35.8 | 24.3 | 25.1 | 30.3 | top |  |
+| 7 | Gloomrunner's Ring (278426) | 22.7 |  |  |  | 22.7 | 39.7 | 24.8 | 24.8 | 23.8 | 25.5 | 23.9 | top, current |  |
+| 8 | Band of the Better Half (284716) | 38.2 |  |  |  | 38.2 | 18.1 | 38.6 | 32.8 | 23.1 | 23.2 | 29.8 | top |  |
+| 9 | Tracker's Signet of Vigilance (275975) | 36.8 |  |  |  | 36.8 | 16.9 | 37.7 | 34.4 | 22.2 | 23.6 | 27.8 | top |  |
+| 10 | Initiate's Signet of Vigilance (275971) | 32.5 |  |  |  | 32.5 | 13.3 | 33.3 | 29.8 | 18.5 | 19.4 | 23.9 | top |  |
+| 11 | Nordrassil's Ward (279518) | 31.2 |  |  |  | 31.2 | 26.3 | 32.0 | 33.2 | 27.2 | 30.5 | 30.4 | top |  |
+| 12 | Warden's Signet of Ferocity (275981) | 19.3 |  |  |  | 19.3 | 31.5 | 20.2 | 19.2 | 19.2 | 20.3 | 20.4 | top |  |
+| 13 | Cutthroat's Signet (272408) | 19.4 |  |  |  | 19.4 | 29.7 | 21.1 | 21.6 | 20.2 | 21.8 | 19.9 | top, guide |  |
+| 14 | Ring of Last Light (278311) | 19.3 |  |  |  | 19.3 | 29.6 | 20.2 | 18.4 | 22.6 | 19.9 | 20.9 | top |  |
+| 15 | Don Julio's Band (19325) | 16.3 |  |  |  | 16.3 | 29.4 | 17.3 | 15.4 | 19.8 | 16.8 | 17.3 | top, guide |  |
+| 16 | Watcher's Signet of Ferocity (275976) | 16.7 |  |  |  | 16.7 | 29.2 | 17.6 | 16.6 | 16.8 | 17.8 | 18.0 | top |  |
+| 17 | Tracker's Signet of Ferocity (275972) | 13.9 |  |  |  | 13.9 | 26.6 | 14.8 | 13.9 | 14.3 | 15.1 | 15.3 | top |  |
+| 18 | Myrmidon's Signet (2246) | 25.3 |  |  |  | 25.3 | 22.2 | 25.8 | 26.3 | 23.9 | 25.4 | 24.1 | top, guide |  |
+| 19 | Initiate's Signet of Ferocity (275968) | 12.3 |  |  |  | 12.3 | 25.2 | 13.2 | 12.3 | 12.8 | 13.5 | 13.8 | top |  |
+| 20 | Drakeclaw Band of Eluding (10795, suffix 1769) | 18.8 |  |  |  | 18.8 | 12.9 | 19.5 | 23.0 | 17.2 | 25.0 | 21.9 | top |  |
+| 20 | Drakeclaw Band of the Monkey (10795, suffix 609) | 20.7 |  |  |  | 20.7 | 16.1 | 21.6 | 23.3 | 19.0 | 21.2 | 19.0 | top |  |
+| 21 | Signet of Darkhallow (278981) | 8.2 |  |  |  | 8.2 | 24.6 | 9.4 | 8.6 | 8.5 | 8.9 | 10.0 | top |  |
+| 22 | Band of the Bound Wyrm (278395) | 6.9 |  |  |  | 6.9 | 24.3 | 7.9 | 7.0 | 8.1 | 8.5 | 9.1 | top |  |
+| 23 | Ring of Awareness (272409) | 21.9 |  |  |  | 21.9 | 17.3 | 22.7 | 24.3 | 18.7 | 22.0 | 21.8 | top |  |
+| 24 | Legionnaire's Band (19510) | 22.2 |  |  |  | 22.2 | 19.0 | 22.9 | 23.8 | 21.4 | 23.3 | 21.7 | top |  |
+| 25 | Venomvessel Ring (280015) | 9.2 |  |  |  | 9.2 | 23.6 | 10.1 | 9.3 | 9.9 | 10.3 | 10.7 | top, guide |  |
+| 26 | Ring of Violet Diamonds (278921) | 23.2 |  |  |  | 23.2 | 7.2 | 23.5 | 18.7 | 11.3 | 11.0 | 16.7 | top |  |
+| 27 | Ezra's Seal of Authenticity (276396) | 20.9 |  |  |  | 20.9 | 17.2 | 21.1 | 22.6 | 18.8 | 23.4 | 22.4 | top, guide |  |
+| 28 | Innervating Band (18701) | 20.8 |  |  |  | 20.8 | 16.8 | 21.7 | 23.0 | 20.1 | 21.6 | 18.7 | top |  |
+| 29 | Band of the Steadfast Hero (22331) | 20.8 |  |  |  | 20.8 | 16.8 | 21.4 | 22.7 | 18.0 | 20.7 | 20.3 | top |  |
+| 30 | Blackstone Ring (17713) | 9.1 |  |  |  | 9.1 | 22.3 | 10.0 | 9.1 | 9.9 | 10.5 | 11.1 | top, guide |  |
+| 31 | Tarnished Elven Ring (18500) | 9.1 |  |  |  | 9.1 | 21.9 | 10.5 | 10.9 | 11.3 | 11.9 | 10.8 | top |  |
+| 32 | Nighthunt Signet (278547) | 20.5 |  |  |  | 20.5 | 17.6 | 21.1 | 21.8 | 19.6 | 21.2 | 19.7 | top |  |
+| 33 | Magma Forged Band (22255) | 19.9 |  |  |  | 19.9 | 16.6 | 20.7 | 21.6 | 19.2 | 20.9 | 18.9 | top |  |
+| 34 | Prismatic Band of Eluding (12017, suffix 1772) | 15.3 |  |  |  | 15.3 | 10.7 | 15.7 | 18.5 | 14.7 | 21.4 | 18.2 | top |  |
+| 35 | Sawyer Family Seal (276333) | 19.4 |  |  |  | 19.4 | 19.5 | 19.3 | 19.7 | 19.3 | 20.2 | 21.1 | top |  |
+| 36 | Band of Flesh (13373) | 20.4 |  |  |  | 20.4 | 18.4 | 20.7 | 20.9 | 18.9 | 19.9 | 19.2 | guide |  |
+| 40 | Rune Band of Wizardry (22339) | 5.7 |  |  |  | 5.7 | 19.8 | 6.5 | 6.0 | 7.2 | 7.1 | 7.4 | top, guide |  |
+| 57 | Band of the Ogre King (18522) | 17.2 |  |  |  | 17.2 | 15.9 | 17.3 | 17.2 | 16.1 | 17.1 | 17.3 | guide |  |
+| 58 | Painweaver Band (13098) | 14.7 |  |  |  | 14.7 | 14.0 | 14.9 | 13.8 | 17.0 | 13.7 | 13.4 | guide |  |
+| 74 | Signet of the Soulless Rider (284102) | 7.0 |  |  | 1.4 | 8.4 | 15.3 | 8.9 | 8.3 | 9.0 | 9.9 | 11.1 | set partner |  |
+| 138 | The Postmaster's Seal (13392) | 4.8 |  |  | 0.0 | 4.8 | 4.3 | 4.8 | 4.9 | 4.4 | 4.5 | 4.2 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
 | 157 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (65 of 121 options)
+## trinket (66 of 121 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Royal Seal of Eldre'Thalas (18466) | 29.6 |  |  |  | 29.6 | 34.4 | 27.9 | 31.6 | 27.5 | 31.8 | 29.3 | top, current | yes |
-| 2 | Onyxia Blood Talisman (18406) | 19.4 |  |  |  | 19.4 | 27.9 | 13.4 | 15.9 | 23.7 | 23.2 | 27.6 | top |  |
-| 3 | Seed of Eternity (278208) | 20.6 |  |  |  | 20.6 | 27.7 | 16.6 | 19.6 | 20.5 | 23.3 | 26.1 | top |  |
-| 4 | Frostwolf Insignia Rank 6 (17909) | 18.2 |  |  |  | 18.2 | 26.9 | 13.7 | 20.8 | 19.7 | 23.9 | 26.1 | top, unvalued: unmodelled use |  |
-| 5 | Adaptive Combat Assistant (272437) | 10.6 | 8.3 |  |  | 18.9 | 25.1 | 19.1 | 21.1 | 18.6 | 18.1 | 20.4 | top, guide |  |
-| 6 | Defender's Grip Stabilizer (272440) | 15.3 |  |  |  | 15.3 | 24.9 | 10.8 | 14.8 | 17.9 | 19.1 | 22.4 | top, guide |  |
-| 7 | Prism of Duality (278304) | 6.5 | 0.4 |  |  | 6.8 | 22.5 | 2.4 | 4.7 | 3.6 | 4.0 | 5.0 | top |  |
-| 8 | Darkmoon Card: Heroism (19287) | 0.0 | 20.8 |  |  | 20.8 | 20.8 | 20.8 | 20.8 | 20.8 | 20.8 | 20.8 | top, current | yes |
-| 9 | Left Tusk of Umbrinoth (278990) | 5.9 |  |  |  | 5.9 | 20.2 | 1.9 | 3.9 | 3.0 | 3.3 | 4.2 | top |  |
-| 10 | The Hanging Thread (278939) | 18.1 |  |  |  | 18.1 | 19.8 | 16.4 | 15.7 | 16.1 | 17.9 | 19.0 | top |  |
-| 11 | Smolderweb's Eye (13213) | 6.1 |  |  |  | 6.1 | 18.9 | 2.4 | 4.6 | 3.1 | 4.0 | 4.2 | top, guide |  |
-| 12 | Right Tusk of Umbrinoth (280573) | 10.6 |  |  |  | 10.6 | 16.8 | 10.7 | 12.8 | 10.2 | 9.7 | 12.0 | top |  |
-| 13 | Rune of the Guard Captain (19120) | 6.2 |  |  |  | 6.2 | 15.6 | 3.7 | 5.0 | 4.4 | 4.8 | 5.2 | top, guide |  |
-| 14 | Inverted Stopwatch (278975) | 8.7 |  |  |  | 8.7 | 14.0 | 7.4 | 10.5 | 15.4 | 15.6 | 10.2 | top |  |
-| 15 | The Lion Horn of Stormwind (14557) | 9.4 |  |  |  | 9.4 | 15.3 | 6.7 | 9.1 | 10.9 | 11.8 | 13.8 | top, guide |  |
-| 16 | Smotts' Compass (4130) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, guide |  |
-| 17 | Mark of Tyranny (13966) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, guide |  |
-| 18 | Frostwolf Insignia Rank 3 (17906) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, unvalued: unmodelled use |  |
-| 19 | Frostwolf Insignia Rank 4 (17907) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, unvalued: unmodelled use |  |
-| 20 | Frostwolf Insignia Rank 5 (17908) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, unvalued: unmodelled use |  |
-| 21 | Arena Grand Master (19024) | 9.1 |  |  |  | 9.1 | 13.4 | 6.8 | 10.3 | 9.8 | 11.9 | 13.1 | top, guide: unmodelled use |  |
-| 22 | Demon's Blood (10779) | 8.6 |  |  |  | 8.6 | 13.2 | 6.0 | 6.8 | 9.4 | 9.5 | 11.4 | top |  |
-| 24 | Shen'dralar Relic (277559) | 11.2 |  |  |  | 11.2 | 10.7 | 9.3 | 8.9 | 9.4 | 10.8 | 10.5 | top |  |
-| 25 | Defiler's Talisman (20072) | 10.6 |  |  |  | 10.6 | 10.2 | 9.9 | 9.8 | 8.2 | 10.3 | 10.8 | top, unvalued: unmodelled use |  |
-| 26 | Relentless Raider's Seal (272060) | 10.7 |  |  |  | 10.7 | 10.2 | 9.3 | 9.1 | 8.7 | 10.3 | 10.3 | top |  |
-| 27 | Blackhand's Breadth (13965) | 5.6 |  |  |  | 5.6 | 10.7 | 2.5 | 9.4 | 9.8 | 7.7 | 4.8 | top, guide |  |
-| 28 | Scalding Flamehoof (280074) | 8.7 |  |  |  | 8.7 | 9.9 | 8.2 | 10.2 | 7.2 | 9.8 | 9.6 | top, guide |  |
-| 29 | Force of Will (11810) | 4.7 | 2.3 |  |  | 7.0 | 9.9 | 5.6 | 6.8 | 7.8 | 8.2 | 9.2 | guide |  |
-| 30 | Darkmoon Card: Maelstrom (19289) | 0.0 | 9.6 |  |  | 9.6 | 9.6 | 9.6 | 9.6 | 9.6 | 9.6 | 9.6 | top, guide |  |
-| 31 | Cannonball Runner (13382) | 2.7 |  |  |  | 2.7 | 9.2 | 0.8 | 1.8 | 1.4 | 1.5 | 1.9 | guide |  |
-| 32 | Defiler's Talisman (21115) | 8.8 |  |  |  | 8.8 | 8.6 | 8.3 | 8.2 | 6.8 | 8.6 | 9.0 | top, unvalued: unmodelled use |  |
-| 33 | Darkspear Voodoo Seal (272061) | 8.8 |  |  |  | 8.8 | 8.6 | 8.3 | 8.2 | 6.8 | 8.6 | 9.0 | top |  |
-| 34 | Heart of Wyrmthalak (22321) | 0.8 | 7.7 |  |  | 8.4 | 7.0 | 7.5 | 5.5 | 8.1 | 7.7 | 7.2 | top, guide |  |
-| 35 | Guardian Talisman (1490) | 8.0 |  |  |  | 8.0 | 7.7 | 7.5 | 7.4 | 6.1 | 7.7 | 8.1 | top |  |
-| 36 | Ultra-Flash Shadow Reflector (18639) | 5.2 |  |  |  | 5.2 | 7.3 | 3.5 | 3.0 | 5.3 | 4.8 | 6.1 | unvalued: unmodelled use |  |
-| 39 | Behemoth Bones (280065) | 6.0 |  |  |  | 6.0 | 6.5 | 6.2 | 6.0 | 6.2 | 6.4 | 6.2 | guide |  |
-| 40 | Counterattack Lodestone (18537) | 5.3 |  |  |  | 5.3 | 5.8 | 5.5 | 5.2 | 5.4 | 5.7 | 5.4 | guide |  |
-| 42 | Glimmering Mithril Insignia (10418) | 5.2 |  |  |  | 5.2 | 4.3 | 5.0 | 5.2 | 4.0 | 5.4 | 5.2 | unvalued: unmodelled use |  |
-| 49 | Hand of Justice (11815) | 2.1 | 2.1 |  |  | 4.2 | 4.4 | 4.3 | 4.2 | 4.2 | 4.3 | 4.2 | guide |  |
-| 58 | Heart of Noxxion (17744) | 1.8 |  |  |  | 1.8 | 1.3 | 1.8 | 2.5 | 1.0 | 2.4 | 1.0 | unvalued: unmodelled use |  |
-| 61 | Hyper-Radiant Flame Reflector (18638) | 1.1 |  |  |  | 1.1 | -0.9 | -0.3 | -3.0 | 0.5 | -0.1 | -0.7 | unvalued: unmodelled use |  |
-| 65 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 66 | Ankh of Life (1713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 67 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 68 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 69 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 78 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 81 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 83 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 86 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 87 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 88 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 90 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 91 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 92 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 94 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 95 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 96 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 97 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 98 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 102 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 103 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 104 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 105 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 112 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
+| 1 | Royal Seal of Eldre'Thalas (18466) | 27.8 |  |  |  | 27.8 | 29.7 | 27.6 | 28.4 | 28.9 | 29.8 | 33.4 | top, current |  |
+| 2 | Adaptive Combat Assistant (272437) | 19.6 | 8.0 |  |  | 27.6 | 10.1 | 27.9 | 22.8 | 14.7 | 13.6 | 19.2 | top, guide |  |
+| 3 | Darkmoon Card: Heroism (19287) | 0.0 | 25.2 |  |  | 25.2 | 25.2 | 25.2 | 25.2 | 25.2 | 25.2 | 25.2 | top, current |  |
+| 4 | Frostwolf Insignia Rank 6 (17909) | 14.3 |  |  |  | 14.3 | 9.0 | 14.0 | 18.1 | 13.2 | 25.0 | 21.6 | top, unvalued: unmodelled use |  |
+| 5 | Onyxia Blood Talisman (18406) | 17.9 |  |  |  | 17.9 | 14.5 | 18.6 | 21.4 | 16.1 | 23.1 | 22.7 | top |  |
+| 6 | Seed of Eternity (278208) | 19.1 |  |  |  | 19.1 | 14.1 | 19.9 | 21.8 | 15.8 | 18.9 | 18.2 | top |  |
+| 7 | Right Tusk of Umbrinoth (280573) | 19.6 |  |  |  | 19.6 | 2.2 | 19.9 | 14.8 | 6.7 | 5.7 | 11.3 | top |  |
+| 8 | The Hanging Thread (278939) | 16.4 |  |  |  | 16.4 | 18.2 | 16.5 | 16.3 | 14.8 | 16.7 | 16.5 | top |  |
+| 9 | Defender's Grip Stabilizer (272440) | 14.4 |  |  |  | 14.4 | 9.1 | 15.5 | 17.9 | 11.1 | 14.9 | 14.6 | top, guide |  |
+| 10 | Prism of Duality (278304) | 0.5 | -0.7 |  |  | -0.2 | 16.5 | 0.8 | -0.2 | 1.5 | 1.7 | 2.6 | top |  |
+| 11 | Left Tusk of Umbrinoth (278990) | 0.4 |  |  |  | 0.4 | 15.7 | 1.3 | 0.5 | 2.0 | 2.1 | 3.0 | top |  |
+| 12 | Smolderweb's Eye (13213) | 0.9 |  |  |  | 0.9 | 14.9 | 1.7 | 1.0 | 2.3 | 2.2 | 3.2 | top, guide |  |
+| 13 | Rune of the Guard Captain (19120) | 3.0 |  |  |  | 3.0 | 12.6 | 3.6 | 3.0 | 3.9 | 4.3 | 4.8 | top, guide |  |
+| 14 | Smotts' Compass (4130) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, guide |  |
+| 15 | Mark of Tyranny (13966) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, guide |  |
+| 16 | Frostwolf Insignia Rank 3 (17906) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, unvalued: unmodelled use |  |
+| 17 | Frostwolf Insignia Rank 4 (17907) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, unvalued: unmodelled use |  |
+| 18 | Frostwolf Insignia Rank 5 (17908) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, unvalued: unmodelled use |  |
+| 19 | Arena Grand Master (19024) | 7.2 |  |  |  | 7.2 | 4.5 | 7.0 | 9.1 | 6.6 | 12.5 | 10.8 | top, guide: unmodelled use |  |
+| 20 | Darkmoon Card: Maelstrom (19289) | 0.0 | 11.3 |  |  | 11.3 | 11.3 | 11.3 | 11.3 | 11.3 | 11.3 | 11.3 | top, guide |  |
+| 21 | The Lion Horn of Stormwind (14557) | 8.9 |  |  |  | 8.9 | 5.6 | 9.5 | 11.0 | 6.8 | 9.2 | 9.0 | top, guide |  |
+| 22 | Shen'dralar Relic (277559) | 8.6 |  |  |  | 8.6 | 10.6 | 8.6 | 8.8 | 9.1 | 9.1 | 9.3 | top |  |
+| 23 | Heart of Wyrmthalak (22321) | -0.4 | 8.1 |  |  | 7.7 | 8.8 | 7.7 | 7.4 | 9.4 | 9.4 | 10.2 | top, guide |  |
+| 24 | Defiler's Talisman (20072) | 9.6 |  |  |  | 9.6 | 8.6 | 9.6 | 9.7 | 8.7 | 8.9 | 8.3 | top, unvalued: unmodelled use |  |
+| 25 | Relentless Raider's Seal (272060) | 8.8 |  |  |  | 8.8 | 9.5 | 8.8 | 8.9 | 8.7 | 8.8 | 8.7 | top |  |
+| 26 | Scalding Flamehoof (280074) | 8.8 |  |  |  | 8.8 | 7.5 | 9.0 | 9.3 | 8.4 | 9.1 | 8.4 | top, guide |  |
+| 27 | Inverted Stopwatch (278975) | 8.5 |  |  |  | 8.5 | 2.0 | 8.6 | 4.4 | 6.2 | 7.7 | 8.7 | top |  |
+| 28 | Demon's Blood (10779) | 6.9 |  |  |  | 6.9 | 8.3 | 7.3 | 8.0 | 5.3 | 7.6 | 7.8 | top |  |
+| 30 | Blackhand's Breadth (13965) | 5.2 |  |  |  | 5.2 | 5.3 | 5.3 | 4.2 | 8.2 | 4.5 | 4.7 | top, guide |  |
+| 31 | Defiler's Talisman (21115) | 8.0 |  |  |  | 8.0 | 7.1 | 8.0 | 8.1 | 7.2 | 7.4 | 6.9 | top, unvalued: unmodelled use |  |
+| 32 | Darkspear Voodoo Seal (272061) | 8.0 |  |  |  | 8.0 | 7.1 | 8.0 | 8.1 | 7.2 | 7.4 | 6.9 | top |  |
+| 33 | Ultra-Flash Shadow Reflector (18639) | 3.3 |  |  |  | 3.3 | 7.3 | 3.3 | 3.4 | 2.5 | 4.0 | 4.4 | unvalued: unmodelled use |  |
+| 34 | Parachute-Priest Pager (274761) | 3.3 |  |  |  | 3.3 | 7.3 | 3.3 | 3.4 | 2.5 | 4.0 | 4.4 | top |  |
+| 36 | Guardian Talisman (1490) | 7.2 |  |  |  | 7.2 | 6.4 | 7.2 | 7.3 | 6.5 | 6.7 | 6.2 | top |  |
+| 37 | Cannonball Runner (13382) | 0.2 |  |  |  | 0.2 | 7.2 | 0.6 | 0.2 | 0.9 | 1.0 | 1.4 | guide |  |
+| 38 | Behemoth Bones (280065) | 6.7 |  |  |  | 6.7 | 6.3 | 6.8 | 6.5 | 6.4 | 7.0 | 7.0 | guide |  |
+| 39 | Hand of Justice (11815) | 2.4 | 4.3 |  |  | 6.7 | 6.6 | 6.7 | 6.6 | 6.6 | 6.8 | 6.8 | guide |  |
+| 41 | Force of Will (11810) | 4.4 | 0.8 |  |  | 5.2 | 3.6 | 5.5 | 6.3 | 4.2 | 5.4 | 5.3 | guide |  |
+| 42 | Counterattack Lodestone (18537) | 5.9 |  |  |  | 5.9 | 5.6 | 6.0 | 5.7 | 5.6 | 6.2 | 6.2 | guide |  |
+| 46 | Glimmering Mithril Insignia (10418) | 5.1 |  |  |  | 5.1 | 5.1 | 5.2 | 4.9 | 4.4 | 4.6 | 5.2 | unvalued: unmodelled use |  |
+| 51 | Hyper-Radiant Flame Reflector (18638) | -0.6 |  |  |  | -0.6 | 0.9 | -0.6 | -1.1 | 1.7 | 1.7 | 2.8 | unvalued: unmodelled use |  |
+| 63 | Heart of Noxxion (17744) | 1.3 |  |  |  | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 0.7 | 1.1 | unvalued: unmodelled use |  |
+| 66 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 67 | Ankh of Life (1713) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 68 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 69 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 70 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 79 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 82 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 84 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 87 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 88 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 89 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 91 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 92 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 93 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 95 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 96 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 97 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 98 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 99 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 103 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 104 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 105 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 106 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 113 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
-## mainhand (45 of 762 options)
-
-| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Secare'alas, Edge of Shattering Skies (278461) | 14.1 | 13.9 | -13.2 |  | 14.8 | 31.6 | 9.6 | 11.9 | 9.8 | 11.6 | 12.9 | top |  |
-| 2 | Amalgamation Splitter (280207) | 19.9 | 7.5 | -7.6 |  | 19.8 | 23.7 | 18.4 | 25.6 | 15.6 | 22.9 | 22.5 | top |  |
-| 3 | Yjn'raathma, Sword of the Still Wind (278224) | 17.1 | 11.1 | -27.9 |  | 0.4 | 16.6 | -4.5 | 1.2 | -5.0 | -0.7 | 0.1 | top |  |
-| 4 | Quel'Serrar (18348) | 11.5 | 17.2 | -13.2 |  | 15.4 | 15.1 | 14.8 | 14.7 | 12.8 | 15.2 | 15.7 | top, guide |  |
-| 5 | Stormwraith's Talon (278220) | 28.2 |  | -24.0 |  | 4.2 | 14.4 | 1.8 | 10.3 | 2.6 | 5.5 | 6.5 | top |  |
-| 6 | Edge of Obsession (278670) | 17.2 |  | -10.8 |  | 6.5 | 10.5 | 5.2 | 12.5 | 2.9 | 9.8 | 9.2 | top |  |
-| 7 | Greenhammer (279261) | 22.8 |  | -31.2 |  | -8.4 | 6.7 | -13.3 | -7.4 | -14.9 | -9.2 | -8.3 | top, guide |  |
-| 8 | Alcor's Sunrazor (14555) | 0.6 | 5.2 |  |  | 5.8 | 4.7 | 5.0 | 3.5 | 5.5 | 5.2 | 4.8 | top, current | yes |
-| 9 | Sacred Glade Talwar (278447) | 16.4 |  | -15.4 |  | 0.9 | 4.0 | 0.2 | 4.8 | -1.4 | 3.5 | 3.0 | top |  |
-| 10 | Ironwood Blade (279259) | 19.4 |  | -28.2 |  | -8.9 | 4.2 | -13.1 | -11.4 | -13.8 | -11.1 | -10.0 | top, guide |  |
-| 11 | Iceblade Hacker (13952) | 0.0 | 69.2 | -66.9 |  | 2.3 | 2.3 | 2.3 | 2.3 | 2.3 | 2.3 | 2.3 | top, guide |  |
-| 12 | Scout's Blade (19542) | 15.5 |  | -21.8 |  | -6.3 | -2.6 | -7.5 | -0.7 | -9.6 | -3.2 | -3.9 | top |  |
-| 13 | Felstriker (12590) | 0.0 | 12.5 | -14.3 |  | -1.9 | -1.9 | -1.9 | -1.9 | -1.9 | -1.9 | -1.9 | top, guide |  |
-| 14 | Bone Slicing Hatchet (18737) | 15.5 |  | -23.2 |  | -7.8 | -4.0 | -8.9 | -2.1 | -11.0 | -4.7 | -5.3 | top |  |
-| 15 | Flurry Axe (871) | 0.0 | 37.1 | -39.4 |  | -2.2 | -2.2 | -2.2 | -2.2 | -2.2 | -2.2 | -2.2 | top |  |
-| 16 | Pip's Skinner (12709) | 3.5 |  | -8.0 |  | -4.4 | -4.2 | -4.3 | -4.5 | -4.4 | -4.2 | -4.4 | top |  |
-| 17 | Tooth of the Matriarch (280021) | 12.3 |  | -23.6 |  | -11.2 | -6.0 | -13.4 | -4.2 | -11.2 | -7.4 | -10.2 | top |  |
-| 18 | Ironfoe (11684) | 0.0 | 30.5 | -35.5 |  | -5.0 | -5.0 | -5.0 | -5.0 | -5.0 | -5.0 | -5.0 | top, guide |  |
-| 19 | Shadowblade (2163) | 9.6 | 3.8 | -33.5 |  | -20.1 | -5.5 | -24.1 | -19.6 | -23.6 | -21.2 | -20.6 | top |  |
-| 20 | King Mosh's Tooth (286613) | 11.7 |  | -22.9 |  | -11.2 | -7.8 | -11.9 | -6.2 | -13.1 | -8.4 | -9.2 | top |  |
-| 21 | Beastbreaker (278222) | 9.4 |  | -16.4 |  | -7.0 | -7.0 | -7.3 | -7.5 | -8.4 | -7.0 | -6.9 | top |  |
-| 22 | Scarlet Kris (5267) | 17.4 |  | -29.1 |  | -11.8 | -9.1 | -12.9 | -7.8 | -15.5 | -9.6 | -9.8 | top |  |
-| 23 | Dark Whisper Blade (20720) | 5.3 |  | -13.4 |  | -8.1 | -8.3 | -8.4 | -8.5 | -9.3 | -8.2 | -8.0 | top |  |
-| 26 | Scaleguard Scimitar (280022) | 20.5 |  | -32.8 |  | -12.2 | -10.2 | -13.2 | -12.4 | -14.3 | -11.8 | -11.8 | guide |  |
-| 27 | Riftbite (278665) | 0.0 |  | -10.2 |  | -10.2 | -10.2 | -10.2 | -10.2 | -10.2 | -10.2 | -10.2 | top |  |
-| 32 | Vis'kag the Bloodletter (17075) | 0.0 | 12.3 | -24.5 |  | -12.2 | -12.2 | -12.2 | -12.2 | -12.2 | -12.2 | -12.2 | top |  |
-| 34 | Eskhandar's Right Claw (18203) | 0.0 | 4.0 | -20.5 | 3.0 | -13.6 | -13.6 | -13.6 | -13.6 | -13.6 | -13.6 | -13.6 | set partner |  |
-| 36 | Mirah's Song (15806) | 11.5 |  | -31.2 |  | -19.7 | -16.6 | -20.1 | -15.6 | -21.1 | -17.0 | -17.8 | guide |  |
-| 40 | Julie's Dagger (6660) | 0.0 |  | -16.6 |  | -16.6 | -16.6 | -16.6 | -16.6 | -16.6 | -16.6 | -16.6 | unvalued: unmodelled chance on hit |  |
-| 44 | Cinderedge Crescent (280029) | 14.2 |  | -35.2 |  | -21.1 | -18.7 | -23.2 | -19.9 | -21.1 | -20.2 | -21.4 | guide |  |
-| 48 | Thrash Blade (17705) | 0.0 | 32.5 | -52.1 |  | -19.6 | -19.6 | -19.6 | -19.6 | -19.6 | -19.6 | -19.6 | guide |  |
-| 51 | Talon of Tor'Rel (280012) | 7.2 |  | -27.4 |  | -20.1 | -20.0 | -20.3 | -20.4 | -21.1 | -20.1 | -19.9 | guide |  |
-| 67 | Krol Blade (2244) | 13.0 |  | -41.4 |  | -28.4 | -23.1 | -31.6 | -24.8 | -24.9 | -26.0 | -28.8 | guide |  |
-| 82 | Silent Fang (13953) | 0.0 |  | -25.9 |  | -25.9 | -25.9 | -25.9 | -25.9 | -25.9 | -25.9 | -25.9 | unvalued: unmodelled chance on hit |  |
-| 85 | Dal'Rend's Sacred Charge (12940) | 7.3 |  | -38.9 |  | -31.6 | -26.3 | -34.6 | -27.7 | -27.2 | -29.3 | -32.2 | guide |  |
-| 94 | Blade of Senseless Slaughter (284101) | 12.5 |  | -44.5 | 2.9 | -29.0 | -27.4 | -29.4 | -27.5 | -30.5 | -27.6 | -27.9 | set partner |  |
-| 131 | Enchanted Azsharite Felbane Dagger (10697) | 3.2 |  | -38.4 |  | -35.2 | -35.0 | -35.1 | -35.2 | -35.1 | -35.0 | -35.1 | unvalued: unmodelled use |  |
-| 146 | Fist of Stone (17733) | 9.7 |  | -47.0 |  | -37.3 | -37.6 | -37.9 | -38.0 | -39.5 | -37.5 | -37.1 | unvalued: unmodelled chance on hit |  |
-| 157 | Hurd Smasher (13198) | 0.0 |  | -39.0 |  | -39.0 | -39.0 | -39.0 | -39.0 | -39.0 | -39.0 | -39.0 | unvalued: unmodelled chance on hit |  |
-| 173 | Fist of the Damned (10804) | 2.4 |  | -44.7 |  | -42.4 | -40.9 | -43.0 | -42.5 | -42.0 | -41.8 | -41.2 | unvalued: unmodelled chance on hit |  |
-| 174 | Jang'thraze the Protector (9380) | 0.0 |  | -41.0 |  | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | unvalued: unmodelled use, chance on hit |  |
-| 175 | Jang'thraze the Protector (11086) | 0.0 |  | -41.0 |  | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | -41.0 | unvalued: unmodelled use, chance on hit |  |
-| 191 | Fist of Stone (17943) | 2.0 |  | -46.6 |  | -44.6 | -45.0 | -44.6 | -44.5 | -45.0 | -44.5 | -44.5 | unvalued: unmodelled chance on hit |  |
-| 202 | Demonfork (12621) | 0.0 |  | -49.5 |  | -49.5 | -49.5 | -49.5 | -49.5 | -49.5 | -49.5 | -49.5 | unvalued: unmodelled chance on hit |  |
-| 225 | Serenity (12781) | 0.0 |  | -59.2 |  | -59.2 | -59.2 | -59.2 | -59.2 | -59.2 | -59.2 | -59.2 | unvalued: unmodelled chance on hit |  |
-
-## offhand (30 of 1097 options)
+## mainhand (47 of 763 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Bulwark of Lost Seasons (278216) | 200.9 |  |  |  | 200.9 | 192.0 | 189.3 | 202.1 | 168.7 | 211.7 | 208.5 | top, current | yes |
-| 2 | Barrow Bastion (278992) | 198.2 |  |  |  | 198.2 | 192.4 | 185.4 | 201.1 | 167.3 | 210.9 | 207.8 | top |  |
-| 3 | Crystalline Rampart (278658) | 195.1 |  |  |  | 195.1 | 193.4 | 182.7 | 194.9 | 159.0 | 201.2 | 196.8 | top |  |
-| 4 | The Immovable Object (19321) | 190.6 |  |  |  | 190.6 | 182.1 | 181.4 | 192.6 | 159.8 | 199.0 | 194.0 | top, guide |  |
-| 5 | Evergreen Shield (279262) | 186.9 |  |  |  | 186.9 | 177.9 | 175.4 | 191.9 | 158.9 | 196.8 | 189.2 | top, guide |  |
-| 6 | Intricately Runed Shield (18696) | 172.8 |  |  |  | 172.8 | 165.3 | 164.7 | 175.1 | 145.3 | 180.8 | 176.0 | top, guide |  |
-| 7 | Barrier Shield (18499) | 164.8 |  |  |  | 164.8 | 158.5 | 157.6 | 172.2 | 150.2 | 178.2 | 169.2 | top, guide |  |
-| 8 | Draconian Deflector (12602) | 165.8 |  |  |  | 165.8 | 160.5 | 154.7 | 165.1 | 140.7 | 175.2 | 173.1 | top, guide |  |
-| 9 | Bloodfur Bulwark (280063) | 162.2 |  |  |  | 162.2 | 154.4 | 155.0 | 168.6 | 146.5 | 174.6 | 166.4 | top, guide |  |
-| 10 | Petrified Bark Shield (18352) | 165.7 |  |  |  | 165.7 | 158.2 | 157.9 | 168.9 | 139.4 | 174.2 | 167.9 | top |  |
-| 11 | Avalanchion's Stony Hide (18673) | 165.7 |  |  |  | 165.7 | 156.2 | 157.8 | 166.9 | 137.7 | 172.7 | 168.6 | top, guide |  |
-| 12 | Darrowshire Strongguard (14002) | 161.8 |  |  |  | 161.8 | 153.3 | 152.9 | 163.7 | 135.1 | 170.7 | 166.5 | top |  |
-| 13 | Raptorscale Bulwark (280014) | 159.2 |  |  |  | 159.2 | 150.9 | 151.8 | 163.2 | 135.4 | 169.2 | 165.2 | top |  |
-| 14 | Antique Bulwark (281637) | 156.4 |  |  |  | 156.4 | 151.1 | 146.8 | 157.1 | 131.8 | 165.1 | 163.2 | top |  |
-| 15 | Dreadguard's Protector (18756) | 156.9 |  |  |  | 156.9 | 146.2 | 150.4 | 158.6 | 131.2 | 164.8 | 160.1 | top, guide |  |
-| 16 | Sacred Protector (16998) | 158.1 |  |  |  | 158.1 | 146.2 | 150.7 | 159.0 | 130.0 | 164.7 | 160.8 | top |  |
-| 17 | Triumphant Shield of the Monkey (15687, suffix 614) | 155.4 |  |  |  | 155.4 | 148.1 | 147.9 | 161.6 | 128.0 | 164.5 | 160.0 | top |  |
-| 18 | Masterwork Shield of Blocking (10271, suffix 1678) | 139.7 |  |  |  | 139.7 | 131.8 | 134.7 | 150.9 | 138.9 | 157.2 | 145.0 | top |  |
-| 18 | Masterwork Shield of the Monkey (10271, suffix 612) | 154.6 |  |  |  | 154.6 | 147.2 | 147.1 | 160.8 | 127.3 | 163.7 | 159.1 | top |  |
-| 19 | Hyperion Shield of Blocking (10367, suffix 1678) | 139.7 |  |  |  | 139.7 | 131.8 | 134.7 | 150.9 | 138.9 | 157.2 | 145.0 | top |  |
-| 19 | Hyperion Shield of the Monkey (10367, suffix 612) | 154.6 |  |  |  | 154.6 | 147.2 | 147.1 | 160.8 | 127.3 | 163.7 | 159.1 | top |  |
-| 20 | Exalted Shield of Blocking (14982, suffix 1678) | 139.7 |  |  |  | 139.7 | 131.8 | 134.7 | 150.9 | 138.9 | 157.2 | 145.0 | top |  |
-| 20 | Exalted Shield of the Monkey (14982, suffix 612) | 154.6 |  |  |  | 154.6 | 147.2 | 147.1 | 160.8 | 127.3 | 163.7 | 159.1 | top |  |
-| 21 | Fatebound Buckler (279831) | 155.3 |  |  |  | 155.3 | 148.7 | 148.2 | 159.2 | 130.0 | 163.6 | 159.2 | top |  |
-| 22 | Husk of Nerub'enkan (13529) | 155.7 |  |  |  | 155.7 | 144.8 | 147.9 | 157.8 | 128.4 | 163.6 | 158.3 | top |  |
-| 23 | Skullflame Shield (1168) | 155.8 | 0.3 |  |  | 156.2 | 143.7 | 147.7 | 154.8 | 129.3 | 162.8 | 158.2 | top |  |
-| 24 | Argent Defender (13243) | 154.5 |  |  |  | 154.5 | 142.8 | 147.4 | 155.7 | 127.2 | 161.3 | 157.2 | top |  |
-| 25 | Mercurial Guard of Blocking (10158, suffix 1677) | 137.2 |  |  |  | 137.2 | 129.5 | 132.4 | 148.4 | 136.9 | 154.7 | 142.6 | top |  |
-| 30 | Observer's Shield (18485) | 153.8 |  |  |  | 153.8 | 155.3 | 143.3 | 153.4 | 125.1 | 158.2 | 154.8 | top, guide |  |
-| 53 | Blackskull Shield (1169) | 139.1 |  |  |  | 139.1 | 133.4 | 133.2 | 142.2 | 115.5 | 144.1 | 142.4 | guide |  |
+| 1 | Secare'alas, Edge of Shattering Skies (278461) | 6.9 | 11.7 |  |  | 18.6 | 36.0 | 19.6 | 18.6 | 19.8 | 20.1 | 20.8 | top, current | yes |
+| 2 | Yjn'raathma, Sword of the Still Wind (278224) | 11.6 | 6.3 | -15.1 |  | 2.8 | 16.1 | 4.1 | 3.9 | 3.9 | 4.8 | 4.2 | top |  |
+| 3 | Greenhammer (279261) | 17.2 |  | -23.1 |  | -5.9 | 5.3 | -4.6 | -4.6 | -5.4 | -4.3 | -5.4 | top, guide |  |
+| 4 | Ironwood Blade (279259) | 13.9 |  | -23.6 |  | -9.7 | 3.1 | -8.9 | -9.7 | -9.3 | -8.5 | -7.8 | top, guide |  |
+| 5 | Deceit (228162) | 14.3 |  | -20.5 |  | -6.2 | -9.6 | -6.3 | -4.2 | -7.4 | -1.4 | -3.5 | top |  |
+| 6 | Amalgamation Splitter (280207) | 19.9 | 11.9 | -37.4 |  | -5.6 | -9.4 | -4.7 | -3.5 | -6.3 | -4.9 | -7.6 | top |  |
+| 7 | Edge of Obsession (278670) | 17.5 |  | -24.1 |  | -6.6 | -10.1 | -5.7 | -4.5 | -7.1 | -5.7 | -8.3 | top |  |
+| 8 | Shadowblade (2163) | 4.9 | 6.7 | -30.7 |  | -19.1 | -6.3 | -18.0 | -18.4 | -17.7 | -17.1 | -17.1 | top |  |
+| 9 | Alcor's Sunrazor (14555) | -0.3 | 6.8 | -17.6 |  | -11.2 | -10.3 | -11.2 | -11.4 | -9.9 | -9.9 | -9.3 | top |  |
+| 10 | Quel'Serrar (18348) | 10.4 | 19.6 | -42.1 |  | -12.1 | -13.2 | -12.1 | -12.0 | -13.1 | -12.9 | -13.5 | top, guide |  |
+| 11 | Iceblade Hacker (13952) | 0.0 | 82.7 | -95.7 |  | -13.0 | -13.0 | -13.0 | -13.0 | -13.0 | -13.0 | -13.0 | top, guide |  |
+| 12 | Beastbreaker (278222) | 9.1 |  | -23.7 |  | -14.6 | -15.4 | -14.5 | -14.6 | -15.3 | -14.8 | -15.1 | top |  |
+| 13 | Stormwraith's Talon (278220) | 36.5 |  | -52.9 |  | -16.5 | -36.1 | -15.7 | -20.8 | -28.7 | -30.9 | -26.7 | top |  |
+| 14 | Sacred Glade Talwar (278447) | 17.0 |  | -36.3 |  | -19.3 | -21.7 | -18.6 | -18.0 | -19.8 | -18.3 | -19.4 | top |  |
+| 15 | Flurry Axe (871) | 0.0 | 36.1 | -54.6 |  | -18.5 | -18.5 | -18.5 | -18.5 | -18.5 | -18.5 | -18.5 | top |  |
+| 16 | Pip's Skinner (12709) | 3.9 |  | -26.8 |  | -22.9 | -23.1 | -22.8 | -23.0 | -23.1 | -22.7 | -22.7 | top |  |
+| 17 | Dream's Divide (279513) | 9.2 |  | -44.9 |  | -35.8 | -22.8 | -35.0 | -35.7 | -35.2 | -34.8 | -34.6 | top |  |
+| 18 | Heartseeker (12783) | 8.8 |  | -34.7 |  | -25.9 | -26.6 | -25.5 | -26.3 | -22.9 | -26.2 | -26.7 | top |  |
+| 19 | Serathil (13015) | 9.4 |  | -33.7 |  | -24.3 | -24.4 | -24.2 | -24.6 | -25.1 | -24.4 | -23.2 | top |  |
+| 20 | Tooth of Eranikus (10837) | 3.3 |  | -40.8 |  | -37.5 | -23.6 | -36.7 | -37.5 | -36.2 | -35.7 | -34.5 | top |  |
+| 21 | Well Balanced Axe (18347) | 17.1 |  | -42.5 |  | -25.3 | -28.5 | -24.6 | -23.7 | -26.0 | -24.9 | -27.1 | top |  |
+| 22 | Dark Whisper Blade (20720) | 4.8 |  | -29.1 |  | -24.3 | -24.8 | -24.3 | -24.3 | -24.8 | -24.7 | -25.0 | top |  |
+| 23 | Tooth of the Matriarch (280021) | 12.4 |  | -38.9 |  | -26.5 | -28.5 | -25.8 | -25.5 | -25.0 | -26.3 | -27.6 | top |  |
+| 24 | Felstriker (12590) | 0.0 | 11.5 | -37.2 |  | -25.6 | -25.6 | -25.6 | -25.6 | -25.6 | -25.6 | -25.6 | top, guide |  |
+| 25 | Riftbite (278665) | 0.0 |  | -26.2 |  | -26.2 | -26.2 | -26.2 | -26.2 | -26.2 | -26.2 | -26.2 | top |  |
+| 26 | Bonescraper (13368) | 5.9 |  | -32.4 |  | -26.5 | -26.9 | -26.4 | -26.7 | -26.8 | -26.2 | -26.2 | top |  |
+| 30 | Eskhandar's Right Claw (18203) | 0.0 | 6.1 | -35.9 | 2.1 | -27.7 | -27.7 | -27.7 | -27.7 | -27.7 | -27.7 | -27.7 | set partner |  |
+| 33 | Scaleguard Scimitar (280022) | 19.6 |  | -49.9 |  | -30.3 | -30.4 | -30.3 | -30.1 | -30.6 | -29.5 | -28.7 | guide |  |
+| 37 | Mirah's Song (15806) | 12.5 |  | -44.3 |  | -31.7 | -33.8 | -31.1 | -30.5 | -31.9 | -30.5 | -31.5 | guide |  |
+| 39 | Talon of Tor'Rel (280012) | 7.1 |  | -39.2 |  | -32.1 | -32.7 | -32.0 | -32.2 | -32.6 | -32.2 | -32.5 | guide |  |
+| 45 | Ironfoe (11684) | 0.0 | 22.8 | -57.0 |  | -34.2 | -34.2 | -34.2 | -34.2 | -34.2 | -34.2 | -34.2 | guide |  |
+| 52 | Julie's Dagger (6660) | 0.0 |  | -35.4 |  | -35.4 | -35.4 | -35.4 | -35.4 | -35.4 | -35.4 | -35.4 | unvalued: unmodelled chance on hit |  |
+| 65 | Cinderedge Crescent (280029) | 13.3 |  | -52.8 |  | -39.5 | -40.4 | -39.4 | -40.0 | -38.8 | -40.2 | -40.6 | guide |  |
+| 68 | Silent Fang (13953) | 0.0 |  | -39.3 |  | -39.3 | -39.3 | -39.3 | -39.3 | -39.3 | -39.3 | -39.3 | unvalued: unmodelled chance on hit |  |
+| 78 | Thrash Blade (17705) | 0.0 | 31.2 | -73.6 |  | -42.4 | -42.4 | -42.4 | -42.4 | -42.4 | -42.4 | -42.4 | guide |  |
+| 85 | Krol Blade (2244) | 12.6 |  | -58.2 |  | -45.7 | -46.0 | -45.5 | -46.6 | -43.1 | -46.3 | -45.9 | guide |  |
+| 108 | Dal'Rend's Sacred Charge (12940) | 7.1 |  | -59.1 |  | -51.9 | -51.8 | -51.8 | -52.9 | -49.0 | -52.4 | -52.0 | guide |  |
+| 111 | Blade of Senseless Slaughter (284101) | 13.0 |  | -64.8 | 1.4 | -50.4 | -51.8 | -50.1 | -49.9 | -50.9 | -49.8 | -50.1 | set partner |  |
+| 113 | Jang'thraze the Protector (9380) | 0.0 |  | -50.1 |  | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | unvalued: unmodelled use, chance on hit |  |
+| 114 | Jang'thraze the Protector (11086) | 0.0 |  | -50.1 |  | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | -50.1 | unvalued: unmodelled use, chance on hit |  |
+| 119 | Enchanted Azsharite Felbane Dagger (10697) | 3.5 |  | -54.1 |  | -50.5 | -50.7 | -50.5 | -50.6 | -50.7 | -50.3 | -50.3 | unvalued: unmodelled use |  |
+| 126 | Fist of Stone (17733) | 8.8 |  | -60.0 |  | -51.2 | -52.1 | -51.2 | -51.1 | -52.0 | -51.8 | -52.4 | unvalued: unmodelled chance on hit |  |
+| 143 | Hurd Smasher (13198) | 0.0 |  | -53.8 |  | -53.8 | -53.8 | -53.8 | -53.8 | -53.8 | -53.8 | -53.8 | unvalued: unmodelled chance on hit |  |
+| 147 | Fist of the Damned (10804) | 2.2 |  | -57.4 |  | -55.2 | -56.0 | -55.0 | -54.7 | -55.7 | -55.1 | -55.2 | unvalued: unmodelled chance on hit |  |
+| 154 | Fist of Stone (17943) | 2.0 |  | -59.1 |  | -57.1 | -57.1 | -57.0 | -57.1 | -57.3 | -57.3 | -57.0 | unvalued: unmodelled chance on hit |  |
+| 199 | Demonfork (12621) | 0.0 |  | -66.3 |  | -66.3 | -66.3 | -66.3 | -66.3 | -66.3 | -66.3 | -66.3 | unvalued: unmodelled chance on hit |  |
+| 232 | Serenity (12781) | 0.0 |  | -78.9 |  | -78.9 | -78.9 | -78.9 | -78.9 | -78.9 | -78.9 | -78.9 | unvalued: unmodelled chance on hit |  |
 
-## ranged (37 of 333 options)
+## offhand (25 of 1097 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Wraithfang Knives (278260) | 13.8 |  |  |  | 13.8 | 28.1 | 9.4 | 11.4 | 9.6 | 11.2 | 12.3 | top |  |
-| 2 | Crystalstring Hornbow (278666) | 13.7 |  |  |  | 13.7 | 28.1 | 9.3 | 11.2 | 9.6 | 11.1 | 12.1 | top, current | yes |
-| 3 | Blackcrow (12651) | 7.4 |  |  |  | 7.4 | 20.1 | 3.9 | 7.1 | 4.5 | 6.0 | 6.5 | top, guide |  |
-| 4 | Satyr's Bow (18323) | 6.0 |  |  |  | 6.0 | 19.2 | 2.4 | 4.2 | 3.5 | 3.8 | 4.5 | top, guide |  |
-| 5 | Eaglehorn Long Bow (13023) | 12.1 |  |  |  | 12.1 | 14.9 | 11.2 | 16.4 | 9.6 | 14.4 | 13.9 | top |  |
-| 6 | Deep Jungle Rifle (280020) | 9.6 |  |  |  | 9.6 | 16.2 | 7.5 | 8.3 | 7.2 | 8.4 | 8.9 | top, guide |  |
-| 7 | Heartseeking Crossbow (13040) | 11.2 |  |  |  | 11.2 | 13.8 | 10.4 | 15.1 | 8.8 | 13.3 | 12.9 | top |  |
-| 8 | Ancient Bone Bow (18680) | 9.3 |  |  |  | 9.3 | 12.7 | 8.7 | 14.4 | 7.5 | 12.1 | 11.4 | top |  |
-| 9 | Assassin's Throwing Axe (21135) | 9.3 |  |  |  | 9.3 | 12.7 | 8.7 | 14.4 | 7.5 | 12.1 | 11.4 | top |  |
-| 10 | Escape Plan (287026) | 9.3 |  |  |  | 9.3 | 12.7 | 8.7 | 14.4 | 7.5 | 12.1 | 11.4 | top |  |
-| 11 | Carapace Spine Crossbow (18738) | 12.2 |  |  |  | 12.2 | 13.4 | 11.4 | 13.9 | 9.5 | 13.2 | 13.2 | top |  |
-| 12 | Precisely Calibrated Boomstick (2100) | 8.8 |  |  |  | 8.8 | 13.4 | 6.8 | 13.9 | 9.7 | 11.5 | 9.7 | top, guide |  |
-| 13 | Gryphonwing Long Bow (13022) | 10.3 |  |  |  | 10.3 | 12.7 | 9.6 | 13.8 | 8.2 | 12.2 | 11.9 | top |  |
-| 14 | Outrider's Bow (19558) | 12.2 |  |  |  | 12.2 | 13.2 | 11.4 | 13.4 | 9.5 | 12.9 | 13.1 | top |  |
-| 15 | Archstrike Bow of the Beast (15289, suffix 990031) | 10.9 |  |  |  | 10.9 | 12.0 | 10.3 | 12.2 | 8.8 | 11.8 | 11.8 | top |  |
-| 15 | Archstrike Bow of the Champion (15289, suffix 990176) | 10.2 |  |  |  | 10.2 | 11.7 | 9.2 | 9.8 | 9.3 | 10.8 | 11.6 | top |  |
-| 15 | Archstrike Bow of the Monkey (15289, suffix 599) | 10.4 |  |  |  | 10.4 | 12.1 | 9.7 | 12.8 | 8.2 | 11.8 | 11.6 | top |  |
-| 16 | Bloodseeker (19107) | 9.4 |  |  |  | 9.4 | 11.9 | 9.1 | 12.6 | 8.3 | 11.6 | 10.9 | top, guide |  |
-| 17 | Starlight Throwing Knives (278540) | 8.9 |  |  |  | 8.9 | 12.4 | 7.8 | 8.8 | 9.9 | 10.7 | 11.5 | top |  |
-| 18 | Hawkeye Bow of the Beast (15296, suffix 990031) | 10.9 |  |  |  | 10.9 | 12.0 | 10.3 | 12.2 | 8.8 | 11.8 | 11.8 | top |  |
-| 18 | Hawkeye Bow of the Champion (15296, suffix 990176) | 10.2 |  |  |  | 10.2 | 11.7 | 9.2 | 9.8 | 9.3 | 10.8 | 11.6 | top |  |
-| 19 | Gorewood Bow (16996) | 11.3 |  |  |  | 11.3 | 12.1 | 10.7 | 12.2 | 9.1 | 11.9 | 12.1 | top, guide |  |
-| 20 | Ogre Toothpick Shooter (18482) | 9.6 |  |  |  | 9.6 | 11.2 | 8.8 | 11.9 | 7.5 | 10.8 | 10.7 | top |  |
-| 21 | Guttbuster (13139) | 8.1 |  |  |  | 8.1 | 10.7 | 7.6 | 11.8 | 6.8 | 10.2 | 9.7 | top |  |
-| 22 | Blasthorn Bow of the Beast (15288, suffix 990159) | 9.2 |  |  |  | 9.2 | 10.0 | 8.7 | 10.2 | 7.5 | 9.9 | 9.9 | top |  |
-| 22 | Blasthorn Bow of the Champion (15288, suffix 990160) | 8.9 |  |  |  | 8.9 | 10.4 | 8.0 | 8.5 | 8.2 | 9.6 | 10.2 | top |  |
-| 22 | Blasthorn Bow of the Monkey (15288, suffix 596) | 8.7 |  |  |  | 8.7 | 10.0 | 8.1 | 10.7 | 6.8 | 9.8 | 9.7 | top |  |
-| 23 | Quillfire Bow of the Monkey (15295, suffix 596) | 8.7 |  |  |  | 8.7 | 10.0 | 8.1 | 10.7 | 6.8 | 9.8 | 9.7 | top |  |
-| 24 | Burnside Rifle of the Beast (15324, suffix 990159) | 9.2 |  |  |  | 9.2 | 10.0 | 8.7 | 10.2 | 7.5 | 9.9 | 9.9 | top |  |
-| 24 | Burnside Rifle of the Champion (15324, suffix 990160) | 8.9 |  |  |  | 8.9 | 10.4 | 8.0 | 8.5 | 8.2 | 9.6 | 10.2 | top |  |
-| 24 | Burnside Rifle of the Monkey (15324, suffix 596) | 8.7 |  |  |  | 8.7 | 10.0 | 8.1 | 10.7 | 6.8 | 9.8 | 9.7 | top |  |
-| 25 | Sharpshooter Harquebus of the Beast (15325, suffix 990159) | 9.2 |  |  |  | 9.2 | 10.0 | 8.7 | 10.2 | 7.5 | 9.9 | 9.9 | top |  |
-| 25 | Sharpshooter Harquebus of the Champion (15325, suffix 990160) | 8.9 |  |  |  | 8.9 | 10.4 | 8.0 | 8.5 | 8.2 | 9.6 | 10.2 | top |  |
-| 26 | Outrider's Bow (19559) | 9.7 |  |  |  | 9.7 | 10.3 | 9.0 | 10.5 | 7.5 | 10.2 | 10.3 | top |  |
-| 28 | Truesight Rifle (280083) | 7.8 |  |  |  | 7.8 | 10.3 | 6.0 | 9.4 | 9.1 | 8.8 | 7.5 | top, guide |  |
-| 29 | Ankle Slicers (284587) | 10.1 |  |  |  | 10.1 | 10.0 | 9.7 | 9.5 | 8.2 | 10.0 | 10.2 | top |  |
-| 31 | Willey's Portable Howitzer (13380) | 9.8 |  |  |  | 9.8 | 9.6 | 9.3 | 9.2 | 7.9 | 9.6 | 9.9 | top |  |
+| 1 | Bulwark of Lost Seasons (278216) | 195.0 |  |  |  | 195.0 | 193.4 | 197.8 | 192.8 | 176.4 | 186.1 | 207.3 | top, current |  |
+| 2 | Barrow Bastion (278992) | 190.2 |  |  |  | 190.2 | 186.3 | 192.5 | 189.7 | 172.4 | 186.4 | 204.7 | top |  |
+| 3 | Crystalline Rampart (278658) | 184.9 |  |  |  | 184.9 | 200.6 | 187.9 | 180.6 | 169.9 | 177.4 | 199.7 | top |  |
+| 4 | The Immovable Object (19321) | 184.8 |  |  |  | 184.8 | 187.4 | 186.4 | 181.5 | 171.1 | 178.8 | 199.7 | top, guide |  |
+| 5 | Evergreen Shield (279262) | 181.3 |  |  |  | 181.3 | 182.6 | 183.4 | 176.3 | 168.5 | 171.7 | 191.6 | top, guide |  |
+| 6 | Intricately Runed Shield (18696) | 167.9 |  |  |  | 167.9 | 170.8 | 169.4 | 164.8 | 155.6 | 162.7 | 182.4 | top, guide |  |
+| 7 | Barrier Shield (18499) | 166.8 |  |  |  | 166.8 | 166.0 | 168.4 | 162.7 | 148.4 | 158.8 | 176.9 | top, guide |  |
+| 8 | Petrified Bark Shield (18352) | 161.0 |  |  |  | 161.0 | 164.6 | 162.4 | 157.9 | 149.5 | 155.9 | 176.1 | top |  |
+| 9 | Draconian Deflector (12602) | 160.3 |  |  |  | 160.3 | 158.6 | 162.9 | 159.2 | 145.6 | 154.5 | 172.4 | top, guide |  |
+| 10 | Avalanchion's Stony Hide (18673) | 160.5 |  |  |  | 160.5 | 162.1 | 162.1 | 157.4 | 147.7 | 154.2 | 171.8 | top, guide |  |
+| 11 | Bloodfur Bulwark (280063) | 163.7 |  |  |  | 163.7 | 161.5 | 165.3 | 159.7 | 144.6 | 154.6 | 170.9 | top, guide |  |
+| 12 | Raptorscale Bulwark (280014) | 156.7 |  |  |  | 156.7 | 157.5 | 158.5 | 154.3 | 142.1 | 150.9 | 169.0 | top |  |
+| 13 | Skullflame Shield (1168) | 150.4 | 3.0 |  |  | 153.4 | 158.6 | 155.3 | 149.4 | 140.9 | 147.7 | 167.3 | top |  |
+| 14 | Darrowshire Strongguard (14002) | 156.9 |  |  |  | 156.9 | 156.5 | 159.0 | 154.7 | 142.3 | 149.3 | 167.2 | top |  |
+| 15 | Dreadguard's Protector (18756) | 154.1 |  |  |  | 154.1 | 155.8 | 155.9 | 150.5 | 141.0 | 147.9 | 166.5 | top, guide |  |
+| 16 | Fatebound Buckler (279831) | 151.8 |  |  |  | 151.8 | 152.6 | 153.6 | 149.6 | 140.3 | 147.1 | 163.3 | top |  |
+| 17 | Sacred Protector (16998) | 153.4 |  |  |  | 153.4 | 154.3 | 155.1 | 149.9 | 139.7 | 145.7 | 162.8 | top |  |
+| 18 | Antique Bulwark (281637) | 151.6 |  |  |  | 151.6 | 149.3 | 153.9 | 150.5 | 136.8 | 144.7 | 160.5 | top |  |
+| 19 | Triumphant Shield of the Monkey (15687, suffix 614) | 151.9 |  |  |  | 151.9 | 150.7 | 154.1 | 150.3 | 139.4 | 146.1 | 160.4 | top |  |
+| 20 | Observer's Shield (18485) | 144.9 |  |  |  | 144.9 | 160.4 | 147.4 | 141.5 | 133.4 | 139.3 | 157.2 | top, guide |  |
+| 21 | Husk of Nerub'enkan (13529) | 150.7 |  |  |  | 150.7 | 151.2 | 152.6 | 147.9 | 137.1 | 142.8 | 160.2 | top |  |
+| 22 | Argent Defender (13243) | 150.2 |  |  |  | 150.2 | 151.5 | 151.9 | 146.7 | 136.8 | 142.8 | 160.0 | top |  |
+| 25 | Hyperion Shield of the Monkey (10367, suffix 612) | 151.1 |  |  |  | 151.1 | 150.0 | 153.3 | 149.5 | 138.7 | 145.3 | 159.7 | top |  |
+| 26 | Exalted Shield of the Monkey (14982, suffix 612) | 151.1 |  |  |  | 151.1 | 150.0 | 153.3 | 149.5 | 138.7 | 145.3 | 159.7 | top |  |
+| 49 | Blackskull Shield (1169) | 143.9 |  |  |  | 143.9 | 129.3 | 145.8 | 136.4 | 120.4 | 124.5 | 144.7 | guide |  |
+
+## ranged (29 of 334 options)
+
+| rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | total below uncrushable | total above uncrushable | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | Crystalstring Hornbow (278666) | 8.0 |  |  |  | 8.0 | 22.6 | 8.9 | 8.0 | 8.9 | 9.5 | 10.1 | top, current | yes |
+| 2 | Wraithfang Knives (278260) | 8.0 |  |  |  | 8.0 | 22.6 | 8.9 | 8.0 | 8.9 | 9.4 | 10.0 | top |  |
+| 3 | Satyr's Bow (18323) | 1.2 |  |  |  | 1.2 | 15.1 | 2.0 | 1.2 | 2.5 | 2.8 | 3.6 | top, guide |  |
+| 4 | Blackcrow (12651) | 3.1 |  |  |  | 3.1 | 15.0 | 4.0 | 3.5 | 4.3 | 4.7 | 5.0 | top, guide |  |
+| 5 | Eaglehorn Long Bow (13023) | 12.2 |  |  |  | 12.2 | 9.8 | 12.9 | 13.7 | 11.9 | 12.9 | 11.1 | top |  |
+| 6 | Deep Jungle Rifle (280020) | 6.9 |  |  |  | 6.9 | 13.3 | 7.4 | 6.9 | 7.1 | 7.6 | 7.7 | top, guide |  |
+| 7 | Heartseeking Crossbow (13040) | 11.3 |  |  |  | 11.3 | 9.1 | 11.9 | 12.7 | 11.0 | 11.9 | 10.2 | top |  |
+| 8 | Carapace Spine Crossbow (18738) | 11.7 |  |  |  | 11.7 | 9.9 | 12.0 | 12.5 | 11.0 | 11.6 | 10.4 | top |  |
+| 9 | Outrider's Bow (19558) | 11.6 |  |  |  | 11.6 | 9.9 | 11.9 | 12.3 | 10.9 | 11.4 | 10.2 | top |  |
+| 10 | Gryphonwing Long Bow (13022) | 10.4 |  |  |  | 10.4 | 8.4 | 10.9 | 11.6 | 10.1 | 10.9 | 9.4 | top |  |
+| 11 | Ancient Bone Bow (18680) | 10.0 |  |  |  | 10.0 | 7.6 | 10.6 | 11.6 | 9.9 | 10.9 | 9.1 | top |  |
+| 12 | Assassin's Throwing Axe (21135) | 10.0 |  |  |  | 10.0 | 7.6 | 10.6 | 11.6 | 9.9 | 10.9 | 9.1 | top |  |
+| 13 | Escape Plan (287026) | 10.0 |  |  |  | 10.0 | 7.6 | 10.6 | 11.6 | 9.9 | 10.9 | 9.1 | top |  |
+| 14 | Gorewood Bow (16996) | 10.9 |  |  |  | 10.9 | 9.4 | 11.1 | 11.4 | 10.2 | 10.7 | 9.9 | top, guide |  |
+| 15 | Archstrike Bow of the Beast (15289, suffix 990031) | 10.7 |  |  |  | 10.7 | 9.2 | 10.9 | 11.3 | 10.1 | 10.8 | 9.9 | top |  |
+| 16 | Hawkeye Bow of the Beast (15296, suffix 990031) | 10.7 |  |  |  | 10.7 | 9.2 | 10.9 | 11.3 | 10.1 | 10.8 | 9.9 | top |  |
+| 17 | Bloodseeker (19107) | 10.2 |  |  |  | 10.2 | 8.7 | 10.7 | 11.2 | 10.1 | 11.2 | 10.5 | top, guide |  |
+| 18 | Precisely Calibrated Boomstick (2100) | 8.9 |  |  |  | 8.9 | 7.5 | 9.4 | 9.5 | 10.4 | 9.2 | 8.2 | top, guide |  |
+| 19 | Starlight Throwing Knives (278540) | 9.3 |  |  |  | 9.3 | 7.6 | 9.7 | 10.3 | 8.2 | 9.9 | 10.4 | top |  |
+| 20 | Ogre Toothpick Shooter (18482) | 9.4 |  |  |  | 9.4 | 7.7 | 9.8 | 10.3 | 9.0 | 9.7 | 8.4 | top |  |
+| 21 | Guttbuster (13139) | 8.7 |  |  |  | 8.7 | 7.0 | 9.2 | 9.8 | 8.6 | 9.6 | 8.4 | top |  |
+| 22 | Outrider's Bow (19559) | 9.1 |  |  |  | 9.1 | 7.8 | 9.3 | 9.6 | 8.5 | 8.9 | 8.0 | top |  |
+| 23 | Ankle Slicers (284587) | 9.6 |  |  |  | 9.6 | 8.7 | 9.6 | 9.5 | 8.8 | 9.2 | 8.7 | top |  |
+| 24 | Blasthorn Bow of the Beast (15288, suffix 990159) | 9.0 |  |  |  | 9.0 | 7.8 | 9.2 | 9.4 | 8.5 | 9.0 | 8.4 | top |  |
+| 25 | Burnside Rifle of the Beast (15324, suffix 990159) | 9.0 |  |  |  | 9.0 | 7.8 | 9.2 | 9.4 | 8.5 | 9.0 | 8.4 | top |  |
+| 26 | Sharpshooter Harquebus of the Beast (15325, suffix 990159) | 9.0 |  |  |  | 9.0 | 7.8 | 9.2 | 9.4 | 8.5 | 9.0 | 8.4 | top |  |
+| 28 | Dragonslayer's Javelin (228165) | 8.2 |  |  |  | 8.2 | 7.8 | 8.2 | 7.6 | 9.2 | 7.7 | 7.6 | top |  |
+| 29 | Willey's Portable Howitzer (13380) | 9.2 |  |  |  | 9.2 | 8.3 | 9.2 | 9.2 | 8.4 | 8.7 | 8.3 | top |  |
+| 30 | Truesight Rifle (280083) | 7.4 |  |  |  | 7.4 | 7.0 | 7.5 | 6.9 | 8.5 | 6.9 | 6.8 | guide |  |
 

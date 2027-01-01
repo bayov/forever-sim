@@ -84,7 +84,8 @@ func (paladinTank) Build(k Knobs) *proto.APLRotation {
 
 	// The on-use trinket is off the global cooldown, so it goes first: behind the GCD lines it only
 	// waited (tank_rotations-20261104-6).
-	items := []*proto.APLListItem{autocastOtherCooldowns(nil, "Trinkets on cooldown from the pull, off the global cooldown.")}
+	items := append(tankDefensiveUseLines(paladinDefensiveUses),
+		autocastOtherCooldowns(nil, "Trinkets on cooldown from the pull, off the global cooldown."))
 	if k["bulwarkAt"] >= 0 {
 		items = append(items, cast(bulwark, ge(currentTime(), seconds(k["bulwarkAt"])),
 			fmt.Sprintf("Templar's Bulwark on cooldown from %d sec in, on a timer (a scoring run reads no health). Off the global cooldown. Without the talent ignore the warning on this line.", int(k["bulwarkAt"]))))

@@ -175,6 +175,13 @@ Enhancement list `level60_phase0.bis.json`) passes the hand check's "skipped" it
 leaves out of their own character for now. The report's lists pick them like any other item (user,
 2026-12-07; the report's Enhancement list is `enh_report`, `level60_phase0_report.bis.json`).
 
+The hand check's `"noPick"` (its value is the reason) marks an item that is only a swap, never one
+of the picks (user, 2027-01-01; docs/user_rulings.md names them). Every list, the character's own too,
+passes it as `-gear-swap-only`. The item keeps its rank and loss but the next best one is picked, and
+GEAR_ONLY gives its place to that one too. Its conditional ranks ("vs 4 mobs") still say `bis` when it
+beats the picks there, unlike a `-gear-no-pick` item's. `tools/dps_report/no_pick.py` checks the
+report's builds, the gear sets and the lists' picks.
+
 The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
 2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
 other item of that slot is ranked with its real loss but never picked. So a rerun ranks only the
@@ -237,11 +244,20 @@ With `-use-dur` (`tools/rotopt/use_values.go`) a set is scored in two parts (use
     score(S) = DPS at -durs of S with every use off + the sum of useValue(i, S) over S's uses
     useValue(i, S) = DPS at -use-dur of S - the same with only i's use off
 
-A list scores at 170s with a 90s `-use-dur`. Everything but the uses counts on 170s,
-because there's little or no time to regen mana between the user's fights. The uses count on 90s,
-pressed at the pull as the APL's `autocastOtherCooldowns` does. The user's level 60 dungeon fights
-are short, an addon swaps trinkets between them, and swapping a usable item in puts it on a 30s
-equip cooldown, so sometimes its use never gets pressed. 90s takes that into account roughly.
+A list scores at 170s. Everything but the uses counts on 170s, because there's little or no time
+to regen mana between the user's fights. The uses are pressed at the pull as the APL's
+`autocastOtherCooldowns` does, and count on `-use-dur`:
+
+- A DPS list values each use on the DPS Report's own fight, the spec's request's
+  `encounter.duration` (170s), since its picks are the report's gear (user, 2027-01-01). There is
+  one list a spec and no second run for trinkets: in game, BayovCore's Auto Swap values each use
+  for the next fight's length from the spec's usables file (docs/usables.md). Every DPS list
+  ranked before then values its uses on 90s and says so in its `use_dur`.
+- A dungeon list (`<list>.dungeon.bis.json`, only Enhancement's) values them on 90s. The user's
+  level 60 dungeon fights are short, and swapping a usable item in puts it on a 30s equip
+  cooldown, so sometimes its use never gets pressed. 90s takes that into account roughly (user,
+  2026-11-20).
+- A tank or healer list counts its uses inside its boss fights (`-use-dur 0`).
 
 Every score of the gear search works this way: the search, the list's ranks, picks and losses, the
 conditional ranks (with the condition met in both parts) and the enchants. An item has a use when
@@ -325,8 +341,8 @@ of the trinkets and to the effects pass.
 
 ## Uses on a boss
 
-A use counts on the `-use-dur` fight (90s), for the short pulls and the 30s equip cooldown a
-swapped in usable item gets. On a boss we wear the item from the pull, and the fight is as long as
+On a dungeon list a use counts on the `-use-dur` fight (90s), for the short pulls and the 30s
+equip cooldown a swapped in usable item gets. On a boss we wear the item from the pull, and the fight is as long as
 the list's (170s, user, 2026-12-21). So with `-use-boss-dur 170` (`tools/rotopt/bis_aoe.go`) an
 item with a use gets one more conditional rank, `vs boss`, with the rank rule of the other
 conditionals.
@@ -576,15 +592,22 @@ is set, since then the list isn't the real one.
 
 It uses two fight lengths (user, 2026-11-20, see How uses count). Everything but the uses counts
 on `DUR` (170s), because there's little or no time to regen mana between fights. Each use counts
-for what it adds on `USE_DUR` (90s), for the short dungeon fights and the 30s equip cooldown a
-swapped in usable item gets. The list records them as `durations` and `use_dur`, and the effects
-file as `dur` and `use_dur`.
+for what it adds on `USE_DUR`: for a DPS list the report's fight, read from the spec's request
+(`encounter.duration`, 170s, user 2027-01-01), for a dungeon list (`OUT` is
+`<list>.dungeon.bis.json`) 90s. `USE_DUR` set by hand wins. The list records them as `durations`
+and `use_dur`, and the effects file as `dur` and `use_dur`.
 
 `DUR` is 170 since 2026-12-21 (user). Hyjal was nerfed about 2026-12-16, and the median boss kill on
 Warcraft Logs is now 2:47 (1,216 kills of December 20 and 21). Every DPS list we had then was ranked
 on 180s, and the two Enhancement Phase 1 lists on 240s. We didn't rank them again for this, so each
-one moves to 170s the next time it is ranked in full. `USE_DUR` stays 90, and tank and healer lists
-take their lengths from the boss encounters. From 2026-11-20 to the rework the same day, the list was ranked on 45s with the uses in.
+one moves to 170s the next time it is ranked in full. Tank and healer lists take their lengths from
+the boss encounters.
+
+`USE_DUR` was 90 for every DPS list until 2027-01-01, when it became the report's fight (user). The
+DPS lists ranked before then keep `use_dur` 90 until they are ranked again. A list already on 170s
+only needs its slots with a use item (those with a `cooldown` line, usually `trinket`, often
+`mainhand`, `offhand`, `head`, `legs` or `chest`) ranked again, with `MIX_DURS=1`: a slot without
+one shares the base set's use values with every item it ranks, so its losses don't move. From 2026-11-20 to the rework the same day, the list was ranked on 45s with the uses in.
 
 It runs the DPS Report's default
 Enhancement fight (Orc, Engineering and Leatherworking, level 63 boss) with the talents
@@ -615,8 +638,9 @@ never get it. When it is on, it is the same 170 as `DUR` (user, 2026-12-21).
 
 The Enhancement Phase 1 raid list was ranked with `DUR=240 USE_DUR=240 USE_BOSS_DUR=0`, so its uses
 count on the whole boss fight, and the dungeon list with `DUR=240 USE_DUR=90` (user, 2026-12-11). The
-240 is now 170, so the next raid list takes `PHASE=1 USE_DUR=170` and the next dungeon list takes
-`PHASE=1` with the default lengths.
+240 is now 170, so the next raid list takes `PHASE=1` with the default lengths (`USE_DUR` is the
+request's 170 since 2027-01-01) and the next dungeon list takes `PHASE=1
+OUT=ui/enhancement_shaman/bis/level60_phase1.dungeon.bis.json`, whose `USE_DUR` is 90.
 
 `RANK_ONLY=1 tools/rotopt/bis_phase0.sh` skips the gear search (`-gear-rank-only`) and ranks the
 list's own picks again, enchants included. It is for a rerun after
@@ -633,7 +657,9 @@ list whose pick went out keeps it, and the run warns, so name that slot in `SLOT
 
 A `SLOTS`, `EFFECTS_ONLY` or `USE_READY_ONLY` rerun stops when `FROM` was ranked on other lengths
 than `DUR` and `USE_DUR`. A few slots ranked on 170s next to lists copied from a 180s list would read
-as one list. `MIX_DURS=1` goes on anyway. `RANK_ONLY` without `SLOTS` ranks every slot again and takes
+as one list. `MIX_DURS=1` goes on anyway. A run also stops when its race is of another faction than `FROM` or the
+list at `OUT` (a forgotten `RACE`); `MIX_FACTIONS=1` goes on, and a faction copy (`RACE` with an `OUT` of its own) may
+start from the other faction's `FROM`. `RANK_ONLY` without `SLOTS` ranks every slot again and takes
 only the picks from `FROM`, so it is how a list moves to a new length. The faction lists copy most
 slots from the main list, so rank the main list first.
 
@@ -660,6 +686,41 @@ top-level `dps` is the final set's, measured in this run as in a full one, and e
 keeps its `loss` but gets its `dps` again from that measure (the set's DPS less the loss), so no
 figure is left from the old set (2026-11-24). The output prints how far the set moved from the old
 list's `dps`. A `SLOTS` run writes the effect values only when `EFFECTS_OUT` is set.
+
+## Against online lists
+
+`tools/rotopt/online_bis.py` scores the full sets of online BiS pages against our lists (user,
+2027-01-01). The pages are in `docs/online_bis/phase<N>.json`. A set that beats ours, or an item our
+search never looked at, means our list needs a fix.
+
+```
+tools/rotopt/online_bis.py run --specs mage_frost,arms --work tmp/online_bis
+tools/rotopt/online_bis.py merge --work tmp/online_bis
+```
+
+`run` writes one file per spec into the work folder and skips the specs that are done, so several
+machines can share the specs, and `merge` takes several `--work` folders. It writes
+`docs/online_bis/phase<N>_result.md` and `.json`. Without `--specs` it runs every spec of the input but
+the ones whose own sessions do it (`--routed` adds them).
+
+Both sets run through `rotopt -gear-eval-sets` on the same seeds, on our list's race, talents, fight
+length and `use_dur`, with our enchants. Tanks and healers get the score their lists use. A set is
+scored as listed, and again with our pick in place of what a player can't get in the phase. Then each
+online item goes alone into our set, trinkets and rings too. A difference counts as a win only past 3
+standard errors and 0.5 DPS or points.
+
+A page may link a crafted tier piece and mean the raid one of the same name, so such a set is scored both
+ways and compared by the better one, and the report says which. An item the class can't wear leaves its
+slot to our pick. Sites that copy each other (`copyClusters` in `diff.json`) count as one set, the best of
+them.
+
+For each online item the report says what our list did with it: ranked it, simmed it but left it off,
+cut it before the full sims (the shortlist), left it out by a rule, or never had it in the pool. The
+reasons come from the search's own rules (`rotopt -gear-pool-why`, `pool_why.go`). It also
+names the slots we filled, the items we replaced, passed over or don't have in our database, and the
+items whose effect the sim doesn't model. When an online item shares its name with one of another item
+level (a crafted and a raid tier piece), it names both IDs, since the input may hold the wrong one.
+`--self-check` adds our own list as an online set, whose difference must be exactly 0.
 
 ## Before release
 

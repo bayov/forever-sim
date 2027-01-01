@@ -22,7 +22,7 @@
     "enchant": 1891
    },
    {
-    "id": 278499,
+    "id": 278948,
     "enchant": 1248599
    },
    {
@@ -54,10 +54,10 @@
    },
    {
     "id": 17068,
-    "enchant": 803
+    "enchant": 1900
    },
    {
-    "id": 18392,
+    "id": 18202,
     "enchant": 2564
    },
    {
@@ -65,6 +65,22 @@
    }
   ]
  },
- "note": "Alliance: wears level60_phase1_hunter_sv_alliance, the set without the Horde rewards",
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_hunter_sv. It wears level60_phase1_hunter_sv_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 10.8% against the 8% yellow cap: trading the 1% excess for bonus stats lost or tied at 2 SE (+0.14 \u00b1 0.15), so the set is worn as it is."
+ "bonusStats": {
+  "MeleeHit": -1.0,
+  "MeleeCrit": 0.201,
+  "Strength": 1.15,
+  "Agility": 3.613,
+  "Intellect": 1.807,
+  "AttackPower": 1.241,
+  "RangedAttackPower": 1.241
+ },
+ "note": "Alliance: wears level60_phase1_hunter_sv_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 3.6 Agility, 0.20% crit, 1.8 Intellect and 1.2 attack power",
+ "gain": {
+  "dps": 0.54,
+  "se": 0.15,
+  "iterations": 20000,
+  "seed": 1,
+  "duration": 170
+ },
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_hunter_sv. It wears level60_phase1_hunter_sv_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 10.9% against the 8% yellow cap, the set's own hit 6.9%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Agility 36.1%, CritRating 28.1%, Intellect 18.1%, Strength 11.5%, AttackPowerBoth 6.2%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1146.5 with the set, 1147.0 with the swap; gain.se is the paired error (the same seeded fights), 0.44 unpaired."
 }

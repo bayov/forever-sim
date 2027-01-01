@@ -51,6 +51,8 @@ const (
 	Bonecrusher                 = 18420
 	RoyalSealOfEldreThalas      = 18471
 	InfernalLasso               = 219345
+	VigilanceCharm              = 18370
+	LionHornOfStormwind         = 14557
 )
 
 // foreverProc is a Forever chance on hit: DmgMin to DmgMin + DmgRange when the spell lands, then
@@ -461,6 +463,100 @@ func init() {
 			ICD:        time.Second * 30,
 			Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
 				buff.Activate(sim)
+			},
+		})
+	})
+
+	// Vigilance Charm: Use: Vigilant (1302264), 20% Dodge for 20 sec or until we dodge 3 attacks.
+	// 6 min cooldown, and 20 sec on category 2554, which the other defensive uses share (ItemEffect
+	// 235432; SpellAuraOptions ProcCharges 3). The row's ProcFlags name hits taken, and the tooltip
+	// says it's a dodge that spends a charge, so a hit, a miss, a parry or a block spends none
+	// (wowsims/forever has it so too).
+	core.NewItemEffect(VigilanceCharm, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() {
+			return
+		}
+		const dodge = 20 * core.DodgeRatingPerDodgeChance
+		actionID := core.ActionID{ItemID: VigilanceCharm}
+		buff := character.RegisterAura(core.Aura{
+			Label:     "Vigilant",
+			ActionID:  actionID,
+			Duration:  time.Second * 20,
+			MaxStacks: 3,
+			OnGain: func(aura *core.Aura, sim *core.Simulation) {
+				character.AddStatDynamic(sim, stats.Dodge, dodge)
+			},
+			OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+				character.AddStatDynamic(sim, stats.Dodge, -dodge)
+			},
+			OnSpellHitTaken: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell, result *core.SpellResult) {
+				if result.Outcome.Matches(core.OutcomeDodge) {
+					aura.RemoveStack(sim)
+				}
+			},
+		})
+		character.AddMajorCooldown(core.MajorCooldown{
+			Type: core.CooldownTypeSurvival,
+			Spell: character.RegisterSpell(core.SpellConfig{
+				ActionID: actionID,
+				Flags:    core.SpellFlagNoOnCastComplete | core.SpellFlagDefensiveEquipment,
+				Cast: core.CastConfig{
+					CD: core.Cooldown{
+						Timer:    character.NewTimer(),
+						Duration: time.Minute * 6,
+					},
+					SharedCD: core.Cooldown{
+						Timer:    character.GetDefensiveTrinketCD(),
+						Duration: time.Second * 20,
+					},
+				},
+				ApplyEffects: func(sim *core.Simulation, _ *core.Unit, _ *core.Spell) {
+					buff.Activate(sim)
+					buff.SetStacks(sim, buff.MaxStacks)
+				},
+			}),
+		})
+	})
+
+	// The Lion Horn of Stormwind: equip aura 20847 rolls on a melee swing or ability that hits us
+	// (ProcFlags 0x28), on a 60 sec cooldown (ProcCategoryRecovery), and its buff 18946 gives the
+	// party 725 bonus armor (aura 674) for 30 sec. ProcChance is 10, which the tooltip prints halved
+	// as 5%, "doubled in Strongholds and Cities", so a raid or dungeon fight rolls 5%
+	// (wowsims/forever's R-0057 has it so too). We don't model the 30 yards it reaches, or pets.
+	core.NewItemEffect(LionHornOfStormwind, func(agent core.Agent) {
+		character := agent.GetCharacter()
+		if !character.Env.IsForever() {
+			return
+		}
+		const armor = 725
+		buffs := character.NewPartyAuraArray(func(unit *core.Unit) *core.Aura {
+			return unit.GetOrRegisterAura(core.Aura{
+				Label:    "The Lion Horn of Stormwind",
+				ActionID: core.ActionID{SpellID: 18946},
+				Duration: time.Second * 30,
+				OnGain: func(aura *core.Aura, sim *core.Simulation) {
+					aura.Unit.AddStatDynamic(sim, stats.BonusArmor, armor)
+				},
+				OnExpire: func(aura *core.Aura, sim *core.Simulation) {
+					aura.Unit.AddStatDynamic(sim, stats.BonusArmor, -armor)
+				},
+			})
+		})
+		core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
+			Name:       "The Lion Horn of Stormwind Trigger",
+			ActionID:   core.ActionID{SpellID: 20847},
+			Callback:   core.CallbackOnSpellHitTaken,
+			ProcMask:   core.ProcMaskMelee,
+			Outcome:    core.OutcomeLanded,
+			ProcChance: 0.05,
+			ICD:        time.Minute,
+			Handler: func(sim *core.Simulation, _ *core.Spell, _ *core.SpellResult) {
+				for _, buff := range buffs {
+					if buff != nil {
+						buff.Activate(sim)
+					}
+				}
 			},
 		})
 	})
