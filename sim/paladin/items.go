@@ -34,6 +34,10 @@ const (
 	// Invocation 5% off the seals' mana cost (sealCostFactor).
 	TenetsOfTheSilverHand = 249397
 	LibramOfInvocation    = 249442
+
+	// Libram of Holy Alacrity (crafted, spell 449980): a Holy Shock takes 0.2 sec off the next Holy
+	// Light cast within 10 sec (applyLibramOfHolyAlacrity, healing.go).
+	LibramOfHolyAlacrity = 228175
 )
 
 func init() {
@@ -66,6 +70,10 @@ func init() {
 				}
 			},
 		}))
+	})
+
+	core.NewItemEffect(LibramOfHolyAlacrity, func(agent core.Agent) {
+		agent.(PaladinAgent).GetPaladin().applyLibramOfHolyAlacrity()
 	})
 
 	// The Judgement of the Crusader PvP gloves (Knight-Lieutenant's Lamellar Gauntlets 16410 and

@@ -7,7 +7,9 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
-// Recklessness now increases critical strike chance by 50% (was 100%) and the duration is reduced to 12 seconds, but the cooldown is reduced to 5 minutes.
+// Recklessness: 100% critical strike chance, 20% more damage taken and no fear for 15 sec, on a 30 min
+// cooldown. Forever's client has the same numbers (spell 1719, build 1.60.1.71619: SpellEffect 687178
+// and 687179, duration index 8, RecoveryTime 1800000).
 func (warrior *Warrior) RegisterRecklessnessCD() {
 	if !warrior.KnowsRank(1719, 50) {
 		return

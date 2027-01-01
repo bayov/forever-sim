@@ -73,10 +73,15 @@ func TestRealTrinketPerSlot(t *testing.T) {
 		t.Fatal(err)
 	}
 	rot := warriorTank{}.Build(defaultKnobs(warriorTank{}))
+	// Not a trinket line: the Goblin Sapper Charge. The defensive uses have their own test.
+	other := map[int32]bool{0: true, 10646: true}
+	for _, use := range tankDefensiveUses {
+		other[use.id] = true
+	}
 	casts := func(r *proto.APLRotation) []int32 {
 		var ids []int32
 		for _, l := range r.PriorityList {
-			if id := l.GetAction().GetCastSpell().GetSpellId().GetItemId(); id != 0 && id != 10646 {
+			if id := l.GetAction().GetCastSpell().GetSpellId().GetItemId(); !other[id] {
 				ids = append(ids, id)
 			}
 		}

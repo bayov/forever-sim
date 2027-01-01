@@ -474,17 +474,13 @@ skipped=""
 if [ "$(field "$spec" character)" = true ] && [ "$choices" = 1 ]; then
 	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 fi
-not_picks="$exclude${skipped:+,$skipped}"
-# no_pick_for gives the items a spec's list ranks but never picks ("noPick" in the hand check, with
-# the reason): what no DPS Report build may wear (user, 2027-01-01). Every list but a character's
-# ("character": true) is a report build's gear, so it gives such a pick's place up. The user's own character may
-# still wear it, so its lists, their usables and the Auto Swap ranks don't change.
-# tools/dps_report/no_pick.py checks the report's builds.
-no_pick_for() {
-	if [ "$(field "$1" character)" != true ]; then
-		jq -r '[to_entries[] | select(.value.noPick) | .key] | join(",")' "$content"
-	fi
-}
+# swap_only is the items the user only swaps in when a condition holds ("noPick" in the hand check,
+# with the reason), like Chained Essence of Eranikus (user, 2027-01-01). No list picks one, the user's own
+# character lists included, and no DPS Report build wears one (tools/dps_report/no_pick.py). The
+# lists still rank it with its real loss, and its conditional ranks ("vs 4 mobs") still say bis
+# when it beats the picks (-gear-swap-only), so Auto Swap and the usables keep it.
+swap_only="$(jq -r '[to_entries[] | select(.value.noPick) | .key] | join(",")' "$content")"
+not_picks="$exclude${skipped:+,$skipped}${swap_only:+,$swap_only}"
 # The pool's unique-equip categories by item, for the picks' limits (ARTISAN_TIER_CAP above).
 cats="$(jq -c '[.items[] | select(.uniqueCategory) | {key: (.id | tostring), value: .uniqueCategory}] | from_entries' "$pool")"
 # pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
@@ -578,16 +574,13 @@ if [ -n "$GEAR_ONLY" ]; then
 			exit 1
 		fi
 		mkdir -p "$(dirname "$g")"
-		jq -n --slurpfile list "$f" --arg gone "$not_picks,$(no_pick_for "$s")" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' | {items: .}' >"$g"
+		jq -n --slurpfile list "$f" --arg gone "$not_picks" --argjson cats "$cats" --argjson artisan "$artisan_cap" "$picks"' | {items: .}' >"$g"
 		echo "wrote $g from $f"
 	done
 	exit 0
 fi
 
 # From here on there's one spec.
-no_pick="$(no_pick_for "$spec")"
-skipped="$skipped${no_pick:+${skipped:+,}$no_pick}"
-not_picks="$exclude${skipped:+,$skipped}"
 
 jq '.raid.parties[0].players[0].rotation' "$req" >"$tmp/enh.apl.json"
 settings "$spec" >"$tmp/enh.json"
@@ -828,7 +821,7 @@ fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
-	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
+	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-swap-only "$swap_only" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
 	-gear-rank-name "Phase $phase" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
@@ -861,11 +854,11 @@ fi
 jq --arg gone "$exclude" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| .slots |= map_values(map(select(.bis or (.id as $i | $np | index($i) | not))))' "$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
-out_picks="$(jq -r --arg gone "$exclude,$no_pick" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
+out_picks="$(jq -r --arg gone "$exclude,$swap_only" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| .slots | to_entries[] | .key as $slot | .value[]
 	| select(.bis and (.id as $i | $np | index($i))) | "\(.id) \(.name) (\($slot))"' "$out")"
 if [ -n "$out_picks" ]; then
-	echo "Picks phase $phase doesn't have now, or that no report build may wear, so rank their slots again (SLOTS):" >&2
+	echo "Picks phase $phase doesn't have now, or that is only a swap, so rank their slots again (SLOTS):" >&2
 	echo "$out_picks" >&2
 fi
 # A list that honours no character choices (CHOICES above) drops the "skipped" tag too.

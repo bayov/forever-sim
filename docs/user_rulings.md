@@ -53,11 +53,16 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   with a second trinket ranking or trinket swaps in the report: BayovCore's Auto Swap values each
   use for the next fight's length in game ("use same fight length we sim ... No need for trinket
   swaps in report", user, 2027-01-01).
-- No DPS Report build wears Chained Essence of Eranikus (10455): not a DPS, tank or healer build, of
-  either faction. The next best trinket takes its place (user, 2027-01-01). The lists still rank it,
-  for the user's Auto Swap list and the Enhancement usables. It's `noPick` in
-  `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or publish
-  with a build that wears it.
+- The two picked trinkets of a list are the mainstays: what you wear all the time. They may have a use.
+  Some trinkets are only swaps for when their conditions hold: Chained Essence of Eranikus (10455),
+  Cannonball Runner (13382), Smokey's Lighter (13171), Barov Peasant Caller (14022) and Everlook
+  Pathcarver (274759). They do almost nothing until pressed. No list picks one, the user's own lists
+  included, and no DPS Report build of either faction wears one. The next best trinket takes its place
+  ("I consider eranikus to be a 'swap' I can use when conditions are met", user, 2027-01-01). Every list
+  still ranks them and marks the conditions they win under, for Auto Swap and the usables. They are
+  `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or
+  publish with a build that wears one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
+  user before another trinket becomes a swap.
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
 - A use counts in the main rank, so a trinket with a strong use can be the overall BiS. Items with a

@@ -1865,6 +1865,24 @@ func makeHealthConsumableMCD(itemId int32, character *Character, cdTimer *Timer)
 // demonicRuneHealthFloor is the share of our max health a Demonic Rune's top cost must leave.
 const demonicRuneHealthFloor = 0.5
 
+// The life a Demonic Rune costs, see makeManaConsumableMCD.
+const demonicRuneLifeMin, demonicRuneLifeMax = 600.0, 1000.0
+
+var DemonicRuneActionID = ActionID{ItemID: 12662}
+
+// paysDemonicRuneLife is whether a Demonic Rune costs us health: only where the sim keeps it.
+func (character *Character) paysDemonicRuneLife() bool {
+	return character.HasHealthBar() && (character.Env.Encounter.TrackHealth || character.IsTanking())
+}
+
+// HasHealthForDemonicRune is whether a careful player would take a Demonic Rune now: only when its
+// top cost still leaves half their health. A tank score's replay may not read health: it takes the
+// tank as topped up, and the replay pays the cost itself.
+func (character *Character) HasHealthForDemonicRune() bool {
+	return !character.paysDemonicRuneLife() || character.readsNoHealth() ||
+		character.CurrentHealth()-demonicRuneLifeMax >= demonicRuneHealthFloor*character.MaxHealth()
+}
+
 func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) MajorCooldown {
 	minRoll := map[int32]float64{
 		3385:  280.0,
@@ -1905,11 +1923,7 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 	// health cost (PayHealthCost), unmitigated, and only where the sim keeps our health: when we
 	// tank or every player's health is tracked (a healing fight). A DPS sim heals nobody, so there
 	// the cost would only run health down, and leaving its roll out keeps those results as they were.
-	lifeCost := itemId == 12662
-	const lifeMin, lifeMax = 600.0, 1000.0
-	paysLife := func() bool {
-		return lifeCost && character.HasHealthBar() && (character.Env.Encounter.TrackHealth || character.IsTanking())
-	}
+	isRune := actionID.SameAction(DemonicRuneActionID)
 
 	return MajorCooldown{
 		Type: CooldownTypeMana,
@@ -1919,11 +1933,7 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 			if !((character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxRoll) && character.canUseItemsInForm()) {
 				return false
 			}
-			// A careful player takes a rune only when its top cost still leaves half their health. A
-			// tank score's replay may not read health: it takes the tank as topped up, and the replay
-			// pays the cost itself.
-			return !paysLife() || character.readsNoHealth() ||
-				character.CurrentHealth()-lifeMax >= demonicRuneHealthFloor*character.MaxHealth()
+			return !isRune || character.HasHealthForDemonicRune()
 		},
 		// Regen only adds mana, so we only come to miss enough of it when we spend some.
 		ShouldActivateNeedsEvent: true,
@@ -1945,8 +1955,8 @@ func makeManaConsumableMCD(itemId int32, character *Character, cdTimer *Timer) M
 			ApplyEffects: func(sim *Simulation, _ *Unit, _ *Spell) {
 				manaGain := sim.RollWithLabel(minRoll, maxRoll, "Mana Consumable")
 				character.AddMana(sim, manaGain, manaMetrics)
-				if paysLife() {
-					character.PayHealthCost(sim, sim.RollWithLabel(lifeMin, lifeMax, "Demonic Rune Life Cost"))
+				if isRune && character.paysDemonicRuneLife() {
+					character.PayHealthCost(sim, sim.RollWithLabel(demonicRuneLifeMin, demonicRuneLifeMax, "Demonic Rune Life Cost"))
 					if character.CurrentHealth() <= 0 {
 						character.died(sim)
 					}

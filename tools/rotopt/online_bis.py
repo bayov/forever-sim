@@ -155,10 +155,9 @@ def item_facts(c, ids, pool):
         if r.returncode != 0:
             sys.exit(f"rotopt -gear-pool-why failed: {r.stdout[-2000:]}{r.stderr[-2000:]}")
         facts = {int(k): v for k, v in json.load(open(out)).items()}
-    if not c.spec.get("character"):
-        for iid, why in no_picks().items():
-            if iid in facts:
-                facts[iid]["reasons"].append({"rule": "no pick", "why": why})
+    for iid, why in no_picks().items():
+        if iid in facts:
+            facts[iid]["reasons"].append({"rule": "no pick", "why": why})
     # A two-hander list's search also tries one handers, but the list never ranks them.
     if c.spec["weapons"] == "two-hand":
         for iid, f in facts.items():
@@ -205,7 +204,7 @@ def versions_of(c, slots):
 
 
 def no_picks(path=os.path.join(ROOT, "tools/rotopt/phase0_content.json")):
-    """The items no report build may wear, with the reason ("noPick" in the hand check, no_pick_for in bis_phase0.sh)."""
+    """The items a list only swaps in, never picks, with the reason ("noPick" in the hand check, swap_only in bis_phase0.sh)."""
     return {int(k): v["noPick"] for k, v in json.load(open(path)).items() if v.get("noPick")}
 
 
