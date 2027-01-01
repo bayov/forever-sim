@@ -3661,7 +3661,7 @@ export function startReport(dash, events) {
       // what the score means, for the role picked and the boss (none: the average)
       noteFor: (pick, e) => {
         const tank = pick === 'tank';
-        const who = tank ? 'a team of healers on both tanks, this healer one of them,' : 'a team of healers on a raid of 18, this healer one of them,';
+        const who = tank ? 'one healer alone on both tanks' : 'a team of three healers on a raid of 18, this healer one of them,';
         const lost = tank ? 'tanks' : 'players';
         const k = healPoints() || 1, at = (x) => fmtV(k * x, 'pts');
         if (!e) return `The score is how much damage ${who} can take while losing no more than a fixed number of ${lost} a fight, averaged over the bosses: ${at(1)} is the damage real raids took, ${at(1.2)} is 20% more. The scale is the same for every healer and never changes, so scores grow with gear. The line is set so the score ranks healers well, not as a count of deaths that are fine.`;
