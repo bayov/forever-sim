@@ -69,7 +69,7 @@ stat_weights_results: {
   weights: 0
   weights: 0.00356
   weights: 8.24017
-  weights: 11.46963
+  weights: 11.45699
   weights: 0
   weights: 0
   weights: 0
@@ -115,24 +115,24 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1236.976
-  tps: 1094.43149
+  dps: 1236.91283
+  tps: 1094.36836
   dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1236.22533
-  tps: 1093.84389
+  dps: 1236.16783
+  tps: 1093.78635
   dtps: 1.498
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Champion'sPursuance"
  value: {
-  dps: 1195.787
-  tps: 1056.84034
+  dps: 1195.7235
+  tps: 1056.77672
   dtps: 1.47033
  }
 }
@@ -195,8 +195,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-GiantstalkerArmor"
  value: {
-  dps: 1197.44317
-  tps: 1062.00909
+  dps: 1197.382
+  tps: 1061.94802
   dtps: 1.3735
  }
 }
@@ -211,32 +211,32 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1236.358
-  tps: 1093.68794
+  dps: 1236.3005
+  tps: 1093.63041
   dtps: 1.53267
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1236.976
-  tps: 1094.43149
+  dps: 1236.91283
+  tps: 1094.36836
   dtps: 1.57483
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1236.22533
-  tps: 1093.84389
+  dps: 1236.16783
+  tps: 1093.78635
   dtps: 1.498
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-LieutenantCommander'sPursuance"
  value: {
-  dps: 1195.787
-  tps: 1056.84034
+  dps: 1195.7235
+  tps: 1056.77672
   dtps: 1.47033
  }
 }
@@ -259,8 +259,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1211.82533
-  tps: 1075.72637
+  dps: 1211.75733
+  tps: 1075.65833
   dtps: 1.53983
  }
 }
@@ -331,24 +331,24 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1260.30383
-  tps: 1117.78044
+  dps: 1260.2425
+  tps: 1117.71908
   dtps: 1.69983
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Average-Default"
  value: {
-  dps: 1270.92959
-  tps: 1125.01597
+  dps: 1270.90519
+  tps: 1124.99157
   dtps: 1.5819
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1310.37333
-  tps: 1171.33151
+  dps: 1309.99383
+  tps: 1170.95231
   dtps: 1.7905
  }
 }
@@ -371,8 +371,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 775.15167
-  tps: 662.64145
+  dps: 775.06067
+  tps: 662.5506
   dtps: 1.1175
  }
 }
@@ -387,16 +387,16 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 999.115
-  tps: 888.93292
+  dps: 998.87417
+  tps: 888.69194
   dtps: 9.21833
  }
 }
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1310.63667
-  tps: 1165.58248
+  dps: 1310.22767
+  tps: 1165.17358
   dtps: 1.79433
  }
 }
@@ -419,8 +419,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 770.93917
-  tps: 653.07158
+  dps: 770.82833
+  tps: 652.9606
   dtps: 0.54667
  }
 }
@@ -435,8 +435,8 @@ dps_results: {
 dps_results: {
  key: "TestMarksmanship-Phase1-Settings-Orc-level60_phase1_synthetic_ranged-Options-mm-NoBuffs-Ranged-ShortSingleTarget"
  value: {
-  dps: 994.39667
-  tps: 880.52819
+  dps: 994.15583
+  tps: 880.28722
   dtps: 9.21833
  }
 }

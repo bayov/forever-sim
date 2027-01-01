@@ -380,7 +380,8 @@ func TestHolyPowerShockAndVigil(t *testing.T) {
 			t.Errorf("Light's Vigil's heal crits for %.3f times a hit, want %.2f", r, c.want)
 		}
 
-		// Holy Shock at the boss: every landing a crit at 100 crit, none at 0.
+		// Holy Shock at the boss: every landing a crit at 110 crit (the boss's level takes 2.1 off), none
+		// at 0.
 		pal.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
 		boss := pal.CurrentTarget
 		m := &hs.SpellMetrics()[boss.UnitIndex]
@@ -394,12 +395,12 @@ func TestHolyPowerShockAndVigil(t *testing.T) {
 			}
 			nl := m.Hits + m.ResistedHits + m.Crits + m.ResistedCrits - landed
 			nc := m.Crits + m.ResistedCrits - crits
-			if (crit == 0 && nc != 0) || (crit == 100 && nc != nl) {
+			if (crit == 0 && nc != 0) || (crit == 110 && nc != nl) {
 				t.Errorf("%d crits of %d landings at %.0f crit", nc, nl, crit)
 			}
 			return (m.TotalDamage - dmg) / float64(nl)
 		}
-		if r := perLanding(100) / perLanding(0); math.Abs(r-1.5) > 0.02 {
+		if r := perLanding(110) / perLanding(0); math.Abs(r-1.5) > 0.02 {
 			t.Errorf("Holy Shock's damage crits for %.3f times a hit with %s, want 1.5", r, c.talents)
 		}
 	}

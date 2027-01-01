@@ -1340,7 +1340,7 @@ func TestMageIgniteLevelMultiplier(t *testing.T) {
 		targetLevel int32
 		want        float64
 	}{{58, 1}, {60, 1}, {62, 17.0 / 18}, {63, 11.0 / 12}} {
-		if got := igniteLevelMultiplier(60, c.targetLevel); math.Abs(got-c.want) > 1e-9 {
+		if got := core.LevelPayoutShare(60, c.targetLevel); math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("Ignite on a level %d target is %.4f of its share, want %.4f", c.targetLevel, got, c.want)
 		}
 	}
