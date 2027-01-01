@@ -876,6 +876,54 @@ a button in every Dwarf-capable request: 0.6 for the warrior and paladin, 0.35 f
 +17.5 at 0.6 against +24.6 at 0.35 (seed 1). The warrior's and paladin's 0.35 was not tried; the threshold is a knob
 for the next search. The GCD the live run no longer spends on it is a small bias for the button, as for the others.
 
+### Vigilance Charm and The Lion Horn of Stormwind (2027-01-01)
+
+Both have their effects since 2027-01-01 (`sim/common/forever_item_procs.go` says what the client gives). Each was
+scored in each trinket slot of the shipped paladin and bear presets, for the trinket worn there: the mean of the four
+Hyjal bosses, `-labeled -gaps`, 5,000 fights a boss on each of seeds 3 and 4, in points (± one standard error).
+
+| Preset | First trinket | Vigilance | Lion Horn | Second trinket | Vigilance | Lion Horn |
+|---|---|---|---|---|---|---|
+| Paladin Max threat | Blackhand's Breadth | −0.7 (0.2) | −2.2 (0.2) | Rune of the Guard Captain | +0.5 (0.2) | −0.9 (0.2) |
+| Paladin Balanced | Onyxia Blood Talisman | +3.1 (0.6) | −1.5 (0.5) | Frostwolf Insignia Rank 6 | +4.7 (0.6) | +0.6 (0.5) |
+| Paladin Max survival | Onyxia Blood Talisman | −6.7 (1.3) | −6.7 (1.1) | Frostwolf Insignia Rank 6 | −2.1 (1.3) | −3.0 (1.0) |
+| Bear Max threat | Cannonball Runner | −5.8 (0.3) | −5.3 (0.3) | Darkmoon Card: Heroism | +0.4 (0.2) | +1.2 (0.2) |
+| Bear Balanced | Darkmoon Card: Heroism | +1.0 (0.5) | +2.4 (0.5) | Seed of Eternity | −4.1 (0.6) | −2.1 (0.4) |
+| Bear Max survival | Darkmoon Card: Heroism | −2.0 (1.4) | −6.2 (1.4) | Defender's Grip Stabilizer | −0.9 (1.7) | −4.0 (1.3) |
+
+Vigilance Charm is a defensive use, which the autocast never presses in a tank score, so its runs have a line of
+their own above the autocast: cast it with 60 sec or less left. It has one use a fight whenever it's pressed (6 min
+cooldown). [Defensive trinkets](#defensive-trinkets-2027-01-01) has the lines the presets ship since.
+
+### Defensive trinkets (2027-01-01)
+
+The cooldown autocast never presses a survival use in a tank score, so a gear search scored such an item at its
+stats alone. The bear, paladin and Warden rotations now have a cast line for each of them above the autocast, in the
+requests, the UI's APL files and the templates (`tools/rotopt/tank_defensive_uses.go` has the list and the timing, and
+its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing. At pool
+phase 1 the list is Vigilance Charm alone.
+
+What pressing it adds to a set that wears it in the second trinket slot, in points (± one standard error): the mean
+of the four Hyjal bosses, `tankbench -labeled -gaps`, 5,000 fights a boss. 0 is never pressed.
+
+| Preset | Seed | As soon as ready | 120 sec left | 90 sec | 60 sec | 30 sec |
+|---|---|---|---|---|---|---|
+| Paladin Balanced | 5 | +6.1 (0.8) | +5.4 (0.7) | +8.3 (0.7) | **+10.2 (0.7)** | +8.9 (0.6) |
+| Paladin Max survival | 6 | +3.5 (2.0) | | | **+20.4 (1.6)** | |
+| Paladin Max threat | 6 | +1.9 (0.4) | | | **+3.2 (0.3)** | |
+| Bear Balanced | 5 | +5.2 (0.8) | +5.4 (0.7) | +5.6 (0.6) | **+5.8 (0.6)** | +5.5 (0.5) |
+| Bear Max survival | 5 | −17.2 (3.1) | +8.9 (2.2) | +15.1 (1.9) | **+20.6 (1.8)** | +16.9 (1.7) |
+| Warden Balanced | 5 | **+17.2 (1.9)** | +8.0 (0.9) | +6.8 (0.9) | +9.0 (0.9) | +8.3 (0.8) |
+| Warden Balanced | 6 | **+16.9 (1.4)** | | | +7.8 (0.8) | |
+| Warden Max survival | 5 | **+45.9 (3.8)** | +29.9 (2.8) | +21.2 (2.7) | +28.8 (2.8) | +23.3 (2.3) |
+| Warden Max threat | 6 | **+6.5 (0.8)** | | | +2.8 (0.4) | |
+
+So the bear and the paladin press it with 60 sec or less left, and the Warden at the pull (bold). A low-health
+condition can't be scored: an APL reads a scored tank as at full health, so that line never fires.
+
+Several open trinkets have a defensive use the sim doesn't model, so no line can help them yet: Seed of Eternity
+(healing received), Defender's Grip Stabilizer and Lucky Shovelnose Tuft (5% dodge) among them.
+
 ### The threat curve
 
 **f(x) = E[min(x, D)]** (2026-12-14, the user's choice; `tankscore.ThreatCurve`): D is what the hungriest DPS members

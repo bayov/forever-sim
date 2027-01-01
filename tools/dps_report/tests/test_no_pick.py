@@ -7,10 +7,7 @@ import no_pick  # noqa: E402
 
 def tree(files):
     d = tempfile.mkdtemp()
-    base = {'tools/rotopt/phase0_content.json': {'7': {'name': 'Banned', 'noPick': 'why'}, '8': {'name': 'Fine'}},
-            'tools/rotopt/phase0_specs.json': {'specs': {
-                'enh': {'dir': 'enhancement_shaman', 'character': True, 'gearOut': 'ui/enhancement_shaman/gear_sets/level60_phase0.gear.json'},
-                'fury': {'dir': 'warrior', 'gearOut': 'ui/warrior/gear_sets/level60_phase0_fury.gear.json'}}}}
+    base = {'tools/rotopt/phase0_content.json': {'7': {'name': 'Banned', 'noPick': 'why'}, '8': {'name': 'Fine'}}}
     for path, doc in {**base, **files}.items():
         os.makedirs(os.path.dirname(os.path.join(d, path)), exist_ok=True)
         with open(os.path.join(d, path), 'w') as f:
@@ -27,12 +24,12 @@ class NoPick(unittest.TestCase):
         files = {'tools/dps_report/req/a.json': player('equipment'), 'tools/dps_report/req/b.json': player('itemSwap'),
                  'tools/dps_report/req/races/a.Orc.json': {'equipment': {'items': [{'id': 7}]}},
                  'tools/tankbench/req/t.json': player('equipment'), 'tools/healbench/req/h.json': player('equipment'),
+                 'ui/enhancement_shaman/gear_sets/level60_phase1.gear.json': {'items': [{'id': 7}]},
                  'ui/warrior/gear_sets/level60_phase1_fury_alliance.gear.json': {'items': [{'id': 7}]}}
         self.assertEqual(sorted(f for f, _, _ in no_pick.worn(tree(files))), sorted(files))
 
     def test_leaves_alone(self):
         d = tree({'tools/dps_report/req/a.json': {'rotation': {'itemId': 7}, 'equipment': {'items': [{'id': 8}]}},
-                  'ui/enhancement_shaman/gear_sets/level60_phase1.gear.json': {'items': [{'id': 7}]},
                   'ui/warrior/gear_sets/level60_phase0_fury.gear.json': {'items': [{'id': 7}]}})
         self.assertEqual(no_pick.worn(d), [])
 
