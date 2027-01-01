@@ -1,0 +1,7881 @@
+{
+ "spec": "ele",
+ "phase": 1,
+ "made": "2027-01-01",
+ "commit": "0ca5c624be3c",
+ "sim": "8e82272f9b483091",
+ "inputs": "04df317ee9fff2f3",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "2 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 2,
+ "lists": [
+  {
+   "list": "ui/elemental_shaman/bis/level60_phase1_ele.bis.json",
+   "race": "SkyborneWindshaper",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1050.37,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.15,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1042.98,
+    "ours": 1050.37,
+    "se": 0.15,
+    "diff": 7.39,
+    "listSim": "a9a445adcd84",
+    "simCommitsSince": 56
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 55,
+   "seconds": 112.9,
+   "sets": [
+    {
+     "source": "forever.bisbeard.com",
+     "url": "https://forever.bisbeard.com/guides/elemental-shaman-phase-1-bis",
+     "date": "2026-12-31",
+     "variant": "Elemental Shaman",
+     "faction": null,
+     "notes": "Guide site, not a creator list. Sim-style with next-best percentages. Its combined shaman guide reportedly lists a different main hand (not fetched). | page phase label: Phase 1 | id fixes: renamed item: Totem of the Storm 23199 -> 272432",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "trinket",
+       "id": 270276,
+       "name": "Cleansed Vilebranch Icon",
+       "why": "only the other faction gets it (content)",
+       "by": 272438,
+       "byName": "Weakness Analyzer"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278959,
+        "name": "Skyhowl Spaulder"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 279489,
+        "name": "Starcaller Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 270276,
+        "name": "Cleansed Vilebranch Icon"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart"
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278959,
+        "name": "Skyhowl Spaulder"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 279489,
+        "name": "Starcaller Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart"
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1031.15,
+       "blocks": 1,
+       "diff": -19.09,
+       "se": 0.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1036.04,
+       "blocks": 3,
+       "diff": -14.33,
+       "se": 0.06,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "classicwowforever.com",
+       "url": "https://classicwowforever.com/bis-list/elemental-shaman/p1/",
+       "date": "2026-12-28",
+       "variant": "Elemental Shaman",
+       "faction": null,
+       "notes": "Guide site. Enchant names as on page (Shoulders: Chromatic Mantle of the Dawn, Back: Greater Resistance). | page phase label: Phase 1 | id fixes: Classic id replaced by the Forever copy: Coif of The Five Thunders 22097 -> 227002, Pauldrons of The Five Thunders 22101 -> 227003; id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18471; renamed item: Totem of the Storm 23199 -> 272432; faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+       "also": [
+        {
+         "source": "conquestcapped.com",
+         "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-elemental-shaman-bis/",
+         "date": null,
+         "variant": "Elemental Shaman",
+         "faction": null,
+         "notes": "Guide site. Lists both one-hand+shield and two-hand set. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18471, Royal Seal of Eldre'Thalas 18465 -> 18471; renamed item: Totem of the Storm 23199 -> 272432",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        },
+        {
+         "source": "wowforever.be",
+         "url": "https://wowforever.be/bis/forever/p1/shaman-elemental/",
+         "date": "2026-12-29 (page header date, no update stamp)",
+         "variant": "Elemental Shaman BiS WoW Forever Phase 1",
+         "faction": null,
+         "notes": "Three options per slot with sources. Has 2H staff (Soulrip Staff) as alt build. Enchant alternatives dropped. | page phase label: Phase 1 | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18471, Royal Seal of Eldre'Thalas 18465 -> 18471; renamed item: Totem of the Storm 23199 -> 272432",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        },
+        {
+         "source": "wowtbc.gg",
+         "url": "https://wowtbc.gg/warcraftforever/bis-list/elemental-shaman/",
+         "date": null,
+         "variant": "elemental-shaman",
+         "faction": null,
+         "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: renamed item: Totem of the Storm 23199 -> 272432; faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        }
+       ],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278959,
+          "name": "Skyhowl Spaulder"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279494,
+          "name": "Vambraces of Echoing Stone",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278988,
+          "name": "Legionmaster's Handgrips",
+          "enchant": 1248645
+         },
+         {
+          "slot": "waist",
+          "id": 279489,
+          "name": "Starcaller Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278301,
+          "name": "Phasewalkers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278209,
+          "name": "Bandalar's Grasp",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 278658,
+          "name": "Crystalline Rampart"
+         },
+         {
+          "slot": "ranged",
+          "id": 272432,
+          "name": "Totem of the Maelstrom"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278959,
+          "name": "Skyhowl Spaulder"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279494,
+          "name": "Vambraces of Echoing Stone",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278988,
+          "name": "Legionmaster's Handgrips",
+          "enchant": 1248645
+         },
+         {
+          "slot": "waist",
+          "id": 279489,
+          "name": "Starcaller Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278301,
+          "name": "Phasewalkers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278209,
+          "name": "Bandalar's Grasp",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 278658,
+          "name": "Crystalline Rampart"
+         },
+         {
+          "slot": "ranged",
+          "id": 272432,
+          "name": "Totem of the Maelstrom"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1036.04,
+         "blocks": 3,
+         "diff": -14.33,
+         "se": 0.06,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1036.04,
+         "blocks": 3,
+         "diff": -14.33,
+         "se": 0.06,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "wowhead.com/forever",
+       "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
+       "date": "2026-12-22",
+       "variant": "ele",
+       "faction": null,
+       "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever) | id fixes: renamed item: 23199 -> 272432",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "offhand",
+         "id": 278658,
+         "name": "Crystalline Rampart",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 19315,
+         "name": "Therazane's Touch",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 279262,
+         "name": "Evergreen Shield",
+         "why": "no off hand next to a two-hander"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278959,
+          "name": "Skyhowl Spaulder"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279494,
+          "name": "Vambraces of Echoing Stone",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278988,
+          "name": "Legionmaster's Handgrips",
+          "enchant": 1248645
+         },
+         {
+          "slot": "waist",
+          "id": 279489,
+          "name": "Starcaller Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278301,
+          "name": "Phasewalkers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 272432,
+          "name": "Totem of the Maelstrom"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278959,
+          "name": "Skyhowl Spaulder"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279494,
+          "name": "Vambraces of Echoing Stone",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278988,
+          "name": "Legionmaster's Handgrips",
+          "enchant": 1248645
+         },
+         {
+          "slot": "waist",
+          "id": 279489,
+          "name": "Starcaller Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278301,
+          "name": "Phasewalkers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 272432,
+          "name": "Totem of the Maelstrom"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1017.26,
+         "blocks": 1,
+         "diff": -32.98,
+         "se": 0.23,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1017.26,
+         "blocks": 1,
+         "diff": -32.98,
+         "se": 0.23,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/elemental-shaman",
+     "date": "2026-12-30 (sim date)",
+     "variant": "Elemental Shaman BiS Tier 1 (mythicsim)",
+     "faction": null,
+     "notes": "Sim based, no enchants. Picks differ from others: Robe of Withered Boughs chest, Wildkeeper's Cord waist, Royal Seal + Briarwood Reed trinkets, Soulrip Staff main hand (no shield). Page also has a pre-raid list (not recorded). | page phase label: Phase 1 Tier 1 | id fixes: Classic id replaced by the Forever copy: Coif of The Five Thunders 22097 -> 227002; id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18471; renamed item: Totem of the Storm 23199 -> 272432; faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278959,
+        "name": "Skyhowl Spaulder"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18471,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278959,
+        "name": "Skyhowl Spaulder"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18471,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1019.42,
+       "blocks": 1,
+       "diff": -30.82,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1019.42,
+       "blocks": 1,
+       "diff": -30.82,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "zockify.com",
+     "url": "https://www.zockify.com/forever/shaman/bis/",
+     "date": "2026-12-26",
+     "variant": "Elemental Shaman",
+     "faction": null,
+     "notes": "Page says Alliance. Partial doubt: the faction tag may mean items differ for Horde. Unusual picks (Shard of the Scale, Bark of the Scale). | page phase label: Raid | id fixes: renamed item: Totem of the Storm 23199 -> 272432",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "trinket",
+        "id": 278476,
+        "name": "Bark of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278668,
+        "name": "The Tangleclaw",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278988,
+        "name": "Legionmaster's Handgrips",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278301,
+        "name": "Phasewalkers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "trinket",
+        "id": 278476,
+        "name": "Bark of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278668,
+        "name": "The Tangleclaw",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1003.25,
+       "blocks": 1,
+       "diff": -46.99,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1003.25,
+       "blocks": 1,
+       "diff": -46.99,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/shamanelemental/",
+     "date": "2027-01-01",
+     "variant": "shamanelemental",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: renamed item: Totem of the Storm 23199 -> 272432",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart"
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279494,
+        "name": "Vambraces of Echoing Stone",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart"
+       },
+       {
+        "slot": "ranged",
+        "id": 272432,
+        "name": "Totem of the Maelstrom"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 977.84,
+       "blocks": 1,
+       "diff": -72.39,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 977.84,
+       "blocks": 1,
+       "diff": -72.39,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/shaman/elemental-raid",
+     "date": null,
+     "variant": "Elemental Shaman PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page phase label: Tier 1 raid | unmatched: trinket: Soulrip Staff (id 278229) [listed under trinket but db type is 13]; trinket: Key to the Kingdom (id 228166) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 228176,
+       "name": "Totem of Thunder"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278229,
+       "name": "Soulrip Staff",
+       "why": "listed under trinket but db type is 13"
+      },
+      {
+       "slot": "trinket",
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 18289,
+        "name": "Barbed Thorn Necklace",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278931,
+        "name": "Breastplate of the Drowned Moon",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278213,
+        "name": "Stormroot Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 18471,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 228176,
+        "name": "Totem of Thunder"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 18289,
+        "name": "Barbed Thorn Necklace",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278931,
+        "name": "Breastplate of the Drowned Moon",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278213,
+        "name": "Stormroot Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1248645
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 18471,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 228176,
+        "name": "Totem of Thunder"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 940.81,
+       "blocks": 1,
+       "diff": -109.43,
+       "se": 0.27,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 940.81,
+       "blocks": 1,
+       "diff": -109.43,
+       "se": 0.27,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278457,
+     "name": "Starsong Circlet",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "ranked",
+     "why": "#2 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 280963,
+     "name": "Spiritcaller Headdress",
+     "status": "ranked",
+     "why": "#3 on our list, loses 13.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1042.77,
+      "blocks": 1,
+      "diff": -7.47,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#3 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278959,
+     "name": "Skyhowl Spaulder",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1052.34,
+      "blocks": 3,
+      "diff": 1.97,
+      "se": 0.07,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278607,
+     "name": "Auroral Epaulets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.97,
+      "blocks": 1,
+      "diff": -5.26,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1046.11,
+      "blocks": 1,
+      "diff": -4.12,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278307,
+     "name": "Starshaper Vestments",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.3,
+      "blocks": 1,
+      "diff": -5.93,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278931,
+     "name": "Breastplate of the Drowned Moon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.23,
+      "blocks": 1,
+      "diff": -9.01,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "ranked",
+     "why": "#7 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 279494,
+     "name": "Vambraces of Echoing Stone",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278943,
+     "name": "Bracers of Elsewhere",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278978,
+     "name": "Bracers of Unending Watch",
+     "status": "ranked",
+     "why": "#23 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278988,
+     "name": "Legionmaster's Handgrips",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278941,
+     "name": "Songwood Grasps",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1045.01,
+      "blocks": 1,
+      "diff": -5.22,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "ranked",
+     "why": "#4 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.49,
+      "blocks": 1,
+      "diff": -8.74,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278510,
+     "name": "Thunderwake Handguards",
+     "status": "ranked",
+     "why": "#3 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 279489,
+     "name": "Starcaller Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1048.79,
+      "blocks": 1,
+      "diff": -1.44,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278392,
+     "name": "Grovemender's Cinch",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278414,
+     "name": "Miststalker Leggings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 252486,
+     "name": "Ironfeather Leggings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278443,
+     "name": "Leggings of Ancient Council",
+     "status": "ranked",
+     "why": "#4 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 252606,
+     "name": "Pristine Scorpid Leggings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278301,
+     "name": "Phasewalkers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 276541,
+     "name": "Spiritcaller Boots",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280959,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278966,
+     "name": "Footpads of Secret Trysts",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.2,
+      "blocks": 1,
+      "diff": -9.03,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       8
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       7
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1048.34,
+      "blocks": 1,
+      "diff": -1.89,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1045.49,
+      "blocks": 1,
+      "diff": -4.75,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       8
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1047.3,
+      "blocks": 1,
+      "diff": -2.93,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 219345,
+     "name": "Infernal Lasso",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#15 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#14 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       7
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278209,
+     "name": "Bandalar's Grasp",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1044.19,
+      "blocks": 1,
+      "diff": -6.05,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 279513,
+     "name": "Dream's Divide",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278668,
+     "name": "The Tangleclaw",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278658,
+     "name": "Crystalline Rampart",
+     "status": "ranked",
+     "why": "#6 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1030.89,
+      "blocks": 1,
+      "diff": -19.34,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#2 on our list, loses 12.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18485,
+     "name": "Observer's Shield",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272432,
+     "name": "Totem of the Maelstrom",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 5 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1045.4,
+      "blocks": 1,
+      "diff": -4.84,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 228176,
+     "name": "Totem of Thunder",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 22395,
+     "name": "Totem of Rage",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 249398,
+     "name": "Polished Driftwood Icon",
+     "status": "never",
+     "why": "no row in the item pool: item level 25, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1045.47,
+      "blocks": 1,
+      "diff": -4.76,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278417,
+     "name": "Helm of the Murkwatch",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.0",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 227002,
+     "name": "Coif of The Five Thunders",
+     "status": "ranked",
+     "why": "#7 on our list, loses 20.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18289,
+     "name": "Barbed Thorn Necklace",
+     "status": "ranked",
+     "why": "#8 on our list, loses 18.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1035.47,
+      "blocks": 1,
+      "diff": -14.76,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 279482,
+     "name": "Mantle of Malignant Ascension",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 227003,
+     "name": "Pauldrons of The Five Thunders",
+     "status": "ranked",
+     "why": "#7 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1041.29,
+      "blocks": 1,
+      "diff": -8.95,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278422,
+     "name": "Gloomhide Chestguard",
+     "status": "ranked",
+     "why": "#21 on our list, loses 19.4",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 13314,
+     "name": "Alanna's Embrace",
+     "status": "ranked",
+     "why": "#15 on our list, loses 18.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278213,
+     "name": "Stormroot Bindings",
+     "status": "ranked",
+     "why": "#5 on our list, loses 8.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.96,
+      "blocks": 1,
+      "diff": -8.27,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 13409,
+     "name": "Tearfall Bracers",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ],
+     "suffix": 383
+    },
+    {
+     "slot": "hands",
+     "id": 278552,
+     "name": "Grips of Influence",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 12632,
+     "name": "Storm Gauntlets",
+     "status": "ranked",
+     "why": "#7 on our list, loses 18.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18721,
+     "name": "Barrage Girdle",
+     "status": "ranked",
+     "why": "#14 on our list, loses 7.0",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278295,
+     "name": "Girdle of Soothing Winds",
+     "status": "ranked",
+     "why": "#13 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278663,
+     "name": "Cabochon-Stitched Leggings",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1029.61,
+      "blocks": 1,
+      "diff": -20.63,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 273935,
+     "name": "Spiritcaller Treads",
+     "status": "ranked",
+     "why": "#22 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280953,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 18322,
+     "name": "Waterspout Boots",
+     "status": "ranked",
+     "why": "#21 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 20682,
+     "name": "Elemental Focus Band",
+     "status": "rule",
+     "why": "phase 3: Classic phase 5 content",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#11 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
+     "status": "ranked",
+     "why": "#13 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "status": "ranked",
+     "why": "#9 on our list, loses 6.0",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "ranked",
+     "why": "#17 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18471,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       7
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1049.55,
+      "blocks": 1,
+      "diff": -0.69,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13964,
+     "name": "Witchblade",
+     "status": "ranked",
+     "why": "#7 on our list, loses 18.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18048,
+     "name": "Mastersmith's Hammer",
+     "status": "ranked",
+     "why": "#15 on our list, loses 28.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22336,
+     "name": "Draconian Aegis of the Legion",
+     "status": "ranked",
+     "why": "#23 on our list, loses 20.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 279262,
+     "name": "Evergreen Shield",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1027.8,
+      "blocks": 1,
+      "diff": -22.43,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278440,
+     "name": "Totem of The Undergrove",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278963,
+     "name": "Totem of Elders",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272433,
+     "name": "Burning Totem",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278204,
+     "name": "Wildkeeper's Cord",
+     "status": "ranked",
+     "why": "#18 on our list, loses 7.3",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1038.06,
+      "blocks": 1,
+      "diff": -12.17,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278274,
+     "name": "Summitrider Footpads",
+     "status": "ranked",
+     "why": "#24 on our list, loses 13.9",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1031.46,
+      "blocks": 1,
+      "diff": -18.77,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#10 on our list, loses 23.2",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       4
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#14 on our list, loses 28.1",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       5
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#8 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "conquestcapped.com",
+       "Elemental Shaman",
+       6
+      ],
+      [
+       "wowforever.be",
+       "Elemental Shaman BiS WoW Forever Phase 1",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1030.07,
+      "blocks": 1,
+      "diff": -20.16,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1036.15,
+      "blocks": 1,
+      "diff": -14.09,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Elemental Shaman",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1036.07,
+      "blocks": 1,
+      "diff": -14.16,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 252604,
+     "name": "Blue Dragonscale Helm",
+     "status": "ranked",
+     "why": "#6 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278431,
+     "name": "Pauldrons of the Hollow God",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "ranked",
+     "why": "#4 on our list, loses 12.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278251,
+     "name": "Blightbark Hauberk",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#4 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279485,
+     "name": "Gloves of Unbound Thought",
+     "status": "ranked",
+     "why": "#10 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278320,
+     "name": "Waistband of Ala'ro",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#24 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1028.59,
+      "blocks": 1,
+      "diff": -21.65,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 280959,
+     "name": "Spiritcaller Boots",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       276541,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280953,
+     "name": "Spiritcaller Treads",
+     "status": "ranked",
+     "why": "#17 on our list, loses 11.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273935,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#19 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "ranked",
+     "why": "#12 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#17 on our list, loses 11.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20069,
+     "name": "Ironbark Staff",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 13937,
+     "name": "Headmaster's Charge",
+     "status": "ranked",
+     "why": "#18 on our list, loses 44.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 280023,
+     "name": "Nanaya's Control Spire",
+     "status": "ranked",
+     "why": "#19 on our list, loses 48.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 249443,
+     "name": "Totem of Ancestral Protection",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1045.4,
+      "blocks": 1,
+      "diff": -4.84,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272431,
+     "name": "Tidal Totem",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 5 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Elemental Shaman BiS Tier 1 (mythicsim)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#9 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1031.74,
+      "blocks": 1,
+      "diff": -18.5,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 23125,
+     "name": "Chains of the Lich",
+     "status": "rule",
+     "why": "Balzaphon \u00b7 Stratholme",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "status": "ranked",
+     "why": "#7 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280962,
+     "name": "Spiritcaller Mantle",
+     "status": "ranked",
+     "why": "#9 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       276540,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18510,
+     "name": "Hide of the Wild",
+     "status": "ranked",
+     "why": "#23 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278317,
+     "name": "Shroud of Vitality",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1032.74,
+      "blocks": 1,
+      "diff": -17.49,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280210,
+     "name": "Ritualforged Breastplate",
+     "status": "ranked",
+     "why": "#8 on our list, loses 16.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#6 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278542,
+     "name": "Dreamsap Wristguards",
+     "status": "ranked",
+     "why": "#8 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280958,
+     "name": "Spiritcaller Gloves",
+     "status": "ranked",
+     "why": "#8 on our list, loses 19.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       276539,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 20133,
+     "name": "Skyfury Gauntlets",
+     "status": "ranked",
+     "why": "#5 on our list, loses 15.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 18676,
+     "name": "Sash of the Windreaver",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#9 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 279516,
+     "name": "Overgrowth Leggings",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 227007,
+     "name": "Slippers of The Five Thunders",
+     "status": "ranked",
+     "why": "#20 on our list, loses 13.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 275977,
+     "name": "Watcher's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#6 on our list, loses 7.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 13205,
+     "name": "Rhombeard Protector",
+     "status": "ranked",
+     "why": "#24 on our list, loses 23.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "elemental-shaman",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 13404,
+     "name": "Mask of the Unforgiven",
+     "status": "ranked",
+     "why": "#8 on our list, loses 22.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#6 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 13386,
+     "name": "Archivist Cape",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ],
+     "suffix": 383
+    },
+    {
+     "slot": "chest",
+     "id": 280961,
+     "name": "Spiritcaller Embrace",
+     "status": "ranked",
+     "why": "#22 on our list, loses 19.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "ranked",
+     "why": "#20 on our list, loses 11.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19596,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#7 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 17721,
+     "name": "Gloves of the Greatfather",
+     "status": "never",
+     "why": "no row in the item pool: item level 38, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1034.69,
+      "blocks": 1,
+      "diff": -15.55,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 11662,
+     "name": "Ban'thok Sash",
+     "status": "ranked",
+     "why": "#25 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 22240,
+     "name": "Greaves of Withering Despair",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 10270,
+     "name": "Masterwork Boots",
+     "status": "ranked",
+     "why": "#6 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#8 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 862,
+     "name": "Runed Ring",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1035.49,
+      "blocks": 1,
+      "diff": -14.74,
+      "se": 0.18,
+      "verdict": "loses"
+     },
+     "suffix": 214
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#10 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1042.92,
+      "blocks": 1,
+      "diff": -7.32,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 2243,
+     "name": "Hand of Edward the Odd",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20070,
+     "name": "Sageclaw",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 11904,
+     "name": "Spirit of Aquementas",
+     "status": "ranked",
+     "why": "#4 on our list, loses 18.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 10271,
+     "name": "Masterwork Shield",
+     "status": "ranked",
+     "why": "#12 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 10367,
+     "name": "Hyperion Shield",
+     "status": "ranked",
+     "why": "#10 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#15 on our list, loses 19.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 263412,
+     "name": "Totem of Charged Flames",
+     "status": "never",
+     "why": "no row in the item pool: item level 10, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1045.54,
+      "blocks": 1,
+      "diff": -4.7,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 23200,
+     "name": "Totem of Sustaining",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 5 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "shamanelemental",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1026.78,
+      "blocks": 1,
+      "diff": -23.46,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 10250,
+     "name": "Master's Hat",
+     "status": "ranked",
+     "why": "#24 on our list, loses 26.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 18727,
+     "name": "Crimson Felt Hat",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12929,
+     "name": "Emberfury Talisman",
+     "status": "ranked",
+     "why": "#14 on our list, loses 22.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22149,
+     "name": "Beads of Ogre Mojo",
+     "status": "ranked",
+     "why": "#12 on our list, loses 21.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "ranked",
+     "why": "#24 on our list, loses 23.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 14558,
+     "name": "Lady Maye's Pendant",
+     "status": "ranked",
+     "why": "#19 on our list, loses 22.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 270126,
+     "name": "Conqueror's Pendant",
+     "status": "ranked",
+     "why": "#20 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#8 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10253,
+     "name": "Master's Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1029.56,
+      "blocks": 1,
+      "diff": -20.68,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "suffix": 990447
+    },
+    {
+     "slot": "back",
+     "id": 10249,
+     "name": "Master's Cloak",
+     "status": "ranked",
+     "why": "#10 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10136,
+     "name": "High Councillor's Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1038.52,
+      "blocks": 1,
+      "diff": -11.71,
+      "se": 0.1,
+      "verdict": "loses"
+     },
+     "suffix": 990410
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#13 on our list, loses 21.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278496,
+     "name": "Starbreaker Gauntlets",
+     "status": "ranked",
+     "why": "#12 on our list, loses 21.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 10247,
+     "name": "Master's Boots",
+     "status": "ranked",
+     "why": "#18 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12543,
+     "name": "Songstone of Ironforge",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "status": "ranked",
+     "why": "#9 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278658,
+     "name": "Crystalline Rampart",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 10158,
+     "name": "Mercurial Guard",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Elemental Shaman PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278453,
+     "name": "Whisperchain Amulet",
+     "status": "ranked",
+     "why": "#11 on our list, loses 20.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "ele",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 276744,
+     "name": "Zarla's Snack Pouch",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272850,
+     "name": "Premier Grand Marshal's Stave",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "ele",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20220,
+     "name": "Ironbark Staff",
+     "status": "ranked",
+     "why": "#17 on our list, loses 33.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "ele",
+       5
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
