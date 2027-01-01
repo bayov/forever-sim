@@ -71,7 +71,8 @@ func (hunterRanged) Knobs() []Knob {
 		// Aimed Shot only above this much mana (Multi-Shot is a third of the cost).
 		{Name: "aimedMana", Default: 0, Min: 0, Max: 40, Step: 10},
 		// Hold Rapid Fire, and the Night Elf's Elune's Light, for the on-use trinket when the wait
-		// costs no use. Only a fight long enough for a third trinket use sees a difference.
+		// costs no use. Only a fight long enough for a third trinket use sees a difference. No preset
+		// uses them since 2027-01-01 (hunter_presets.sh).
 		{Name: "holdRapid", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "holdElune", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Every hunter keeps its own Hunter's Mark up (standards 23, user ruling 2026-10-25: Mark duty
