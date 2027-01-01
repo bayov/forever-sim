@@ -555,6 +555,7 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 
   // Combo filters
   var form = document.getElementById('filters');
+  if (!form) return;  // no combos on this page
   var rows = Array.prototype.slice.call(document.querySelectorAll('#combo-list .row'));
   var fHit = document.getElementById('f-hit'), fRefit = document.getElementById('f-refit');
   var sets = Array.prototype.slice.call(form.querySelectorAll('select[data-set]'));

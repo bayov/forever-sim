@@ -122,9 +122,8 @@ reruns the sim steps by itself, because the binary is part of their inputs.
 Add `specs/<spec>.json` with its list, request, player export and tab objects, and data under
 `data/<spec>/`. The tab code reads everything spec specific from the config. Limits today:
 
-- Swap sims (`rotopt -eval`) score a tank list by its tank score (`bispage/bench.py`, below), and a healer list has no
-  mode there yet. Plan and Raids haven't been tried on a tank and need a matching `min_gain`. The other tabs work
-  for any score.
+- Swap sims (`rotopt -eval`) score a tank or healer list by its own score (`bispage/bench.py`, below). Plan and Raids
+  haven't been tried on either and need a matching `min_gain`. The other tabs work for any score.
 - The Trinkets tab's Auto Swap order assumes damage trinkets with uses and condition ranks.
 - The cap toggles (Hit, and Exp when the stat weights run has an expertise cap) only make sense for melee
   hit and expertise. `hit_toggle: false` turns both off.
@@ -150,4 +149,17 @@ add to the spec's own. Every tab is built once per preset, and a selector shows 
   and, in the slots file, `cur_from_request` (each preset's own request says what the list uses).
 - `tank_weights.py --spec <spec>` measures the stat weights of each preset's BiS set in score points
   (`<list>.weights.json`), which BayovCore's level 60 tank weights read.
-- Without `player` and `plan` the page has no My gear.
+- Without `player` and `plan` the page has no My gear. `--gear-from-snapshot` then only takes the prices.
+
+### A healer's list
+
+Its score is the damage carried on the bosses, times `tools/rotopt/heal_scale.json`, in the list's roles (Holy tank and
+raid, Discipline tank). It moves only when someone dies, so small changes are noisy and get their own ways:
+
+- The consumables and the stat weights are scored by one `rotopt -heal-variants` run, every variant on the base's fights
+  at the base's reference (`bench.heal_scores`). The error of each difference comes with it.
+- `heal_weights.py --spec <spec>` measures the stat weights with big steps into `<list>.weights.json`.
+  `weights_run: "weights"` makes them the Score sort, stats alone: a healer's procs and uses are smaller than the noise
+  the shortlist measures them with. BayovCore's level 60 healer weights read the same file.
+- Holy's raid role sims on its own request (`raidReqFile` in `tools/rotopt/phase0_specs.json`), so a consumable job goes
+  on both, and the tab marks what either one uses.

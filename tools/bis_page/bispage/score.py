@@ -329,6 +329,23 @@ class ShortlistScorer(Scorer):
                 'hit': (self.stats_of(x['id'], x.get('suffix')) or {}).get('Hit', 0), 'exp': 0}
 
 
+class ListWeightsScorer(Scorer):
+    """The scorer of a healer list: its items' stats times the weights measured on the set itself
+    (<list>.weights.json, heal_weights.py), in the list's score points. Procs and uses aren't in it, because a
+    healer's are smaller than the noise they're measured with. Hit does nothing for a heal."""
+    names = {**STATS, 'SpellDamage': 'SpellDamage', 'HealingPower': 'HealingPower'}
+
+    def load_run(self, ctx):
+        d = json.load(open(ctx.list_path.replace('.bis.json', '.weights.json')))
+        return {'weights': {self.names[k]: v for k, v in d['weights'].items() if k in self.names},
+                'hitBelow': 0.0, 'hitAbove': 0.0, 'hitCap': 17.0, 'dpsPer': 1.0, 'dps': d['score']}
+
+    def __init__(self, ctx, set_hit):
+        super().__init__(ctx, set_hit)
+        self.fx = {'items': {}, 'dps': 1}
+
+
 def scorer(ctx, set_hit):
-    """The spec's scorer: by the list's own shortlist ("weights_run": "shortlist"), or a BayovCore run."""
-    return (ShortlistScorer if ctx.spec['weights_run'] == 'shortlist' else Scorer)(ctx, set_hit)
+    """The spec's scorer: by the list's own shortlist ("weights_run": "shortlist"), its measured weights
+    ("weights"), or a BayovCore run."""
+    return {'shortlist': ShortlistScorer, 'weights': ListWeightsScorer}.get(ctx.spec['weights_run'], Scorer)(ctx, set_hit)
