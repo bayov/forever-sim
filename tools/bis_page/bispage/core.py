@@ -26,6 +26,10 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def as_list(x):
+    return x if isinstance(x, list) else [x]
+
+
 def sha(b):
     return hashlib.sha256(b if isinstance(b, bytes) else str(b).encode()).hexdigest()
 
@@ -36,6 +40,18 @@ def load_spec(name):
     s = json.load(open(os.path.join(TOOL, 'specs', name + '.json')))
     out = {**d, **s}
     out['name'] = name
+    if out.get('presets'):
+        out = {**preset_spec(out, out['presets'][0]), 'name': name}
+    return out
+
+
+def preset_spec(spec, p):
+    """The spec's config with one of its presets on top (README.md, Presets). An object of
+    the preset ("loss", "talents", "bis") adds to the spec's own instead of replacing it."""
+    out = dict(spec)
+    for k, v in p.items():
+        out[k] = {**spec[k], **v} if isinstance(v, dict) and isinstance(spec.get(k), dict) else v
+    out['name'] = f'{spec["name"].split("/")[0]}/{p["key"]}'
     return out
 
 
@@ -66,6 +82,21 @@ class Ctx:
         self._db = None
         self._bins = {}
         self._steps = {}
+        self._presets = None
+
+    def presets(self):
+        """[(preset, its build context)] of a spec with presets, else []. Each has its own list and steps, and
+        shares the binaries, the item db and the auction prices."""
+        if self._presets is None:
+            self._presets = []
+            for p in self.spec.get('presets') or []:
+                c = Ctx(preset_spec(self.spec, p), self.cache_root, wow=self.wow, offline=self.offline,
+                        refresh=self.refresh, reuse=self.reuse, jobs=self.jobs, log=self.log)
+                c._db, c._bins, c.prices = self.db, self._bins, self.prices
+                if self.prices is not None:
+                    self.prices.fix_list(c.list)
+                self._presets.append((p, c))
+        return self._presets
 
     # ---------------------------------------------------------------- paths
     def path(self, rel):
@@ -75,7 +106,7 @@ class Ctx:
 
     def data(self, *parts):
         """A committed data file of this spec: tools/bis_page/data/<spec>/..."""
-        return os.path.join(TOOL, 'data', self.name, *parts)
+        return os.path.join(TOOL, 'data', self.name.split('/')[0], *parts)
 
     def wow_path(self, rel):
         """A file of the wow repo (BayovCore and its data), for the tabs that read the addon's data."""
@@ -216,15 +247,16 @@ class Ctx:
 
 
 def run_rotopt(ctx, settings_path, apl_path, iters, extra=(), env=None):
-    """rotopt -eval on one request (the user's or the BiS gear), at the list's fight length and use valuation.
-    Returns (dps, stderr-of-mean) or None, plus the full output."""
+    """rotopt -eval on one request (the user's or the BiS gear), at the list's fight length and use valuation,
+    or by a tank list's score (bench.py). Returns (dps or score, stderr-of-mean) or None, plus the full output."""
     import re
-    o = subprocess.run([ctx.binary('rotopt'), '-apl', apl_path, '-settings', settings_path, '-durs', str(ctx.dur),
-                        '-eval', '-iters', str(iters), '-confirm-iters', str(iters), '-use-dur', str(ctx.use_dur),
-                        '-use-iters', '20000', *extra], capture_output=True, text=True, cwd=REPO,
+    from bispage import bench
+    fight = bench.flags(ctx) or ['-durs', str(ctx.dur), '-use-dur', str(ctx.use_dur)]
+    o = subprocess.run([ctx.binary('rotopt'), '-apl', apl_path, '-settings', settings_path, *fight,
+                        '-eval', '-iters', str(iters), '-confirm-iters', str(iters), '-use-iters', '20000', *extra], capture_output=True, text=True, cwd=REPO,
                        env={**os.environ, **env} if env else None)
     out = o.stdout + o.stderr
-    m = re.search(r'\]s: ([\d.]+)\(([\d.]+)\)', out)
+    m = re.search(r'\]s: (-?[\d.]+)\(([\d.]+)\)', out)
     return (float(m.group(1)), float(m.group(2))) if m else None, out
 
 

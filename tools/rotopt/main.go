@@ -302,8 +302,8 @@ func main() {
 		tankscore.MakeTank(setup.request, firstEnc.HealingModel(healing), &proto.TankScoring{})
 		tankObjective = &tankscore.Objective{Weight: w, ThreatMembers: *tankThreatMembers, DpsSlot: *tankDpsSlot,
 			HealerEach: tankscore.HealerHPS, Threat: tankscore.ThreatNeeds, Death: *tankDeath}
-		fmt.Printf("tank objective: %g x f(SafeDPS's 5th percentile), f(x) = E[min(x, D)] (D's mean %.0f), - %g x %g x healing needed at %g%% deaths / %g, in raid DPS\n",
-			*tankThreatMembers, tankscore.ThreatNeeds.Mean(), w, *tankDpsSlot, 100**tankDeath, tankscore.HealerHPS)
+		fmt.Printf("tank objective: %g x [%g x f(SafeDPS's 5th percentile), f(x) = E[min(x, D)] (D's mean %.0f), - %g x %g x healing needed at %g%% deaths / %g, in raid DPS]\n",
+			tankscore.ScoreScale, *tankThreatMembers, tankscore.ThreatNeeds.Mean(), w, *tankDpsSlot, 100**tankDeath, tankscore.HealerHPS)
 	}
 
 	if *healRoles != "" {

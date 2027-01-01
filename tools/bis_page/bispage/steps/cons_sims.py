@@ -4,14 +4,15 @@ Each job is the spec's request with the list's BiS picks, race and professions, 
 consumables config's "jobs" (set a consume, remove one, turn on a debuff). We sim only the jobs that a
 slot's item names in its "sim" or "zone_sim" pair, plus "base" (the request as it is). Each runs at the
 list's fight length and use valuation, on one core, ctx.jobs at a time (at most 8, since other sims may
-share the machine). The result is {job: {"dps", "se"}}.
+share the machine). The result is {job: {"dps", "se"}}, in the list's score for a tank list (bench.py).
+Jobs that leave the same request (a preset that already has the consumable) run once.
 """
 import copy
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 
-from bispage import core
+from bispage import bench, core
 
 # The request's item slots in the sim's order (proto ItemSlot): the list has one entry for "finger" and
 # "trinket", and we fill both of those slots from its picks in order.
@@ -76,6 +77,11 @@ def apply_job(req, changes):
     return req
 
 
+def in_request(req, changes):
+    """Whether the request has a job's changes already, so the item it stands for is the one the list uses."""
+    return bool(changes) and apply_job(req, changes) == req
+
+
 def sim_jobs(data):
     """The job names the slots refer to, base first."""
     names = ['base']
@@ -91,7 +97,7 @@ def sim_jobs(data):
 def inputs(ctx):
     cfg = cfg_of(ctx)
     return [ctx.list_path, ctx.path(ctx.spec['request']), ctx.path(cfg['slots']), ctx.binary('rotopt'),
-            ctx.spec.get('race'), ctx.spec.get('professions'), ctx.dur, ctx.use_dur, cfg.get('iters', 100000)]
+            ctx.spec.get('race'), ctx.spec.get('professions'), ctx.dur, ctx.use_dur, cfg.get('iters', 100000), *bench.inputs(ctx)]
 
 
 def run(ctx, work):
@@ -105,6 +111,11 @@ def run(ctx, work):
     if missing:
         raise SystemExit(f'consumables: no job for {", ".join(missing)} in {cfg_of(ctx)["slots"]}')
 
+    # Presets share one slots file, so a job can be what another job (often base) sims already.
+    same, first = {}, {}
+    for n in names:
+        same[n] = first.setdefault(json.dumps(apply_job(req, data['jobs'][n]), sort_keys=True), n)
+
     def one(name):
         p = os.path.join(work, name + '.json')
         json.dump(apply_job(req, data['jobs'][name]), open(p, 'w'))
@@ -115,4 +126,5 @@ def run(ctx, work):
         return name, {'dps': r[0], 'se': r[1]}
 
     with ThreadPoolExecutor(min(ctx.jobs, MAX_PARALLEL)) as ex:
-        return dict(ex.map(one, names))
+        got = dict(ex.map(one, [n for n in names if same[n] == n]))
+    return {n: got[same[n]] for n in names}

@@ -1,0 +1,11 @@
+{
+ "_about": "Sources of the consumables the Enhancement research (data/enhancement_shaman/consumables/items.json) doesn't have, from BayovCore's recipe data (ProfessionsData and RecipeSourcesData, 2026-12-31). No prices: the build reads them from the newest auction scan (ah_prices).",
+ "13455": {"avail": "now", "source": "Alchemy 280, drop recipe (also in chests and lockboxes)"},
+ "4623": {"avail": "now", "source": "Alchemy 215, quest recipe"},
+ "5633": {"avail": "now", "source": "Alchemy 175, limited vendor recipe"},
+ "8951": {"avail": "now", "source": "Alchemy, trainer recipe"},
+ "10305": {"avail": "now", "source": "World drop"},
+ "250334": {"avail": "now", "source": "Alchemy 150, rare drop recipe"},
+ "286152": {"avail": "now", "source": "Cooking 225, recipe found in the world"},
+ "21114": {"avail": "now", "source": ""}
+}

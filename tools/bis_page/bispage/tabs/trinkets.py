@@ -90,7 +90,8 @@ def build(ctx, tab_cfg):
     ranks = {}
     picks = ''.join(f'<div class="pn">BiS: <span class="q{R.q(p["id"])}">{esc(p["name"])}</span></div>'
                     for p in bislist.picks_of(SLOT, lst))
-    status = f'{len(lst)} ranked · {n_slots} picks · uses valued on a {bislist.secs(ctx.use_dur)} fight'
+    status = f'{len(lst)} ranked · {n_slots} picks · ' + (
+        ctx.spec.get('fight') or f'uses valued on a {bislist.secs(ctx.use_dur)} fight')
     page = f'''<section id="trinkets" role="tabpanel" aria-labelledby="tab-trinkets" hidden>
   <div class="bw">
     <div class="bw-bar"><span class="bw-title">Trinkets</span><span class="bw-status">{status}</span><div class="seg tseg" role="group" aria-label="View"><button type="button" class="on" data-view="items">Trinkets</button><button type="button" data-view="prio">Priority</button></div></div>

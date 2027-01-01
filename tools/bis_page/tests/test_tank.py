@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Tests for a tank list's scoring (bench.py), its consumables and its stat weights:
+python3 tools/bis_page/tests/test_tank.py"""
+import json
+import os
+import re
+import sys
+import types
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import tank_weights  # noqa: E402
+from bispage import bench, core  # noqa: E402
+from bispage.steps import cons_sims  # noqa: E402
+from bispage.tabs import consumables  # noqa: E402
+
+SLOTS = os.path.join(core.TOOL, 'data', 'protection_warrior', 'consumables', 'slots.json')
+
+
+def ctx(spec, durs=(0, 1, 2, 3)):
+    return types.SimpleNamespace(list={'spec': spec, 'durations': list(durs)}, dur=durs[0])
+
+
+def request(consumes):
+    return {'raid': {'parties': [{'players': [{'consumes': consumes}]}]}}
+
+
+class BenchTest(unittest.TestCase):
+    def test_flags(self):
+        f = bench.flags(ctx('warrior_protection_max_threat'))
+        self.assertEqual(f[f.index('-tank') + 1], 'max-threat')
+        for b in f[f.index('-tank-encounter') + 1].split(','):
+            self.assertTrue(os.path.exists(os.path.join(core.REPO, b)), b)
+        self.assertIsNone(bench.flags(ctx(None, (170,))))
+
+    def test_lengths(self):
+        self.assertEqual(bench.lengths(ctx(None, (170,))), [170])
+        got = bench.lengths(ctx('warrior_protection_balanced'))
+        self.assertEqual(len(got), len(bench.bosses()))
+        self.assertGreater(min(got), 10)
+
+
+class ConsumablesTest(unittest.TestCase):
+    def setUp(self):
+        self.data = json.load(open(SLOTS))
+
+    def test_jobs_and_groups(self):
+        for n in cons_sims.sim_jobs(self.data):
+            self.assertIn(n, self.data['jobs'])
+        keys = [k for _, ks in self.data['groups'] for k in ks]
+        self.assertEqual(sorted(keys), sorted(s['key'] for s in self.data['slots']))
+
+    def test_every_pick_of_the_presets_is_listed(self):
+        """Each consumable of a preset's request is the one its slot marks, so the tab can't miss one."""
+        for p in core.load_spec('protection_warrior')['presets']:
+            req = json.load(open(os.path.join(core.REPO, p['request'])))
+            left = dict(req['raid']['parties'][0]['players'][0]['consumes'])
+            for s in self.data['slots']:
+                for it in s['items']:
+                    job = self.data['jobs'][it['sim'][0]]
+                    if cons_sims.in_request(req, job):
+                        for path in job:
+                            left.pop(path.split('.')[2], None)
+            self.assertEqual(left, {}, p['key'])
+
+    def test_in_request(self):
+        req = request({'flask': 'A'})
+        self.assertTrue(cons_sims.in_request(req, {'player.consumes.flask': 'A'}))
+        self.assertFalse(cons_sims.in_request(req, {'player.consumes.flask': 'B'}))
+        self.assertFalse(cons_sims.in_request(req, {}))
+
+    def test_uses(self):
+        self.assertEqual(consumables.uses_of({'id': 1}, {'uses': {'every': 60, 'src': 'x'}}, {}, [27, 124]), (2.0, 'x'))
+
+    def test_goal(self):
+        self.assertEqual(consumables.goal({}, 'DPS'), '1% DPS')
+        self.assertEqual(consumables.goal({'gold_points': 10}, 'pts'), '10 pts')
+
+    def test_scoped(self):
+        self.assertEqual(consumables.scoped(consumables.JS, 'consumables', None), consumables.JS)
+        js = consumables.scoped(consumables.JS, 'consumables', 'balanced')
+        self.assertFalse(re.search(r"'cs-(gp-data|range|val|live)'", js))
+        self.assertNotIn("'#consumables .es", js)
+        self.assertIn('cs-gold', js)
+
+
+class WeightsTest(unittest.TestCase):
+    def test_indices(self):
+        at = tank_weights.indices()
+        for s in [*tank_weights.STEPS, 'MeleeHit']:
+            self.assertIn(s, at)
+        self.assertEqual(at['MainHandDps'][0], 'pseudoStats')
+        self.assertEqual(at['Dodge'][0], 'stats')  # the pseudo stat of the same name loses
+
+    def test_with_bonus(self):
+        req = tank_weights.with_bonus(request({}), ('stats', 2, 4), 20)
+        again = tank_weights.with_bonus(req, ('stats', 2, 4), 5)
+        row = lambda r: r['raid']['parties'][0]['players'][0]['bonusStats']['stats']  # noqa: E731
+        self.assertEqual((row(req), row(again)), ([0, 0, 20, 0], [0, 0, 25, 0]))
+
+    def test_weigh(self):
+        res = {'base': (100, 0), **{s: (100 + 2 * n, 0) for s, n in tank_weights.STEPS.items()},
+               'hit_under': (90, 3), 'hit_at': (97, 4), 'hit_over': (98, 0)}
+        w, se, caps = tank_weights.weigh(res)
+        self.assertEqual(set(w.values()), {2.0, 7})
+        self.assertEqual((caps['hitBelow'], caps['hitAbove'], se['MeleeHit']), (7, 1, 5))
+
+
+if __name__ == '__main__':
+    unittest.main()

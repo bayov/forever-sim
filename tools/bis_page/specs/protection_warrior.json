@@ -1,0 +1,70 @@
+{
+  "title": "Protection Warrior Phase 1 BiS",
+  "class": "warrior",
+  "spec_label": "Protection",
+  "role": "tank",
+  "race": "RaceUndead",
+  "professions": ["Engineering", "Blacksmithing"],
+  "status": "Tank score: {presets} · Undead · Barrow Deeps, Hyjal Summit, Onyxia · every unlock",
+  "fight": "tank score, mean of 4 Hyjal bosses",
+  "loss": {"unit": "pts", "label": "Score", "what": "behind the BiS pick"},
+  "hit_toggle": true,
+  "weights_run": "shortlist",
+  "presets": [
+    {"key": "balanced", "label": "Balanced", "spec_label": "Protection Balanced",
+     "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_balanced.bis.json",
+     "request": "tools/tankbench/req/warrior_protection_balanced.json"},
+    {"key": "max_threat", "label": "Max threat", "spec_label": "Protection Max threat",
+     "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_max_threat.bis.json",
+     "request": "tools/tankbench/req/warrior_protection_max_threat.json"},
+    {"key": "max_survival", "label": "Max survival", "spec_label": "Protection Max survival",
+     "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_max_survival.bis.json",
+     "request": "tools/tankbench/req/warrior_protection_max_survival.json"}
+  ],
+  "talents": {
+    "trees": "ui/core/talents/trees/warrior.json",
+    "client_trees": "tools/forever_talents/client/warrior.json"
+  },
+  "bis": {
+    "slot_names": {"head": "Head", "neck": "Neck", "shoulder": "Shoulder", "back": "Back", "chest": "Chest", "wrist": "Wrist",
+                   "hands": "Hands", "waist": "Waist", "legs": "Legs", "feet": "Feet", "finger": "Rings", "trinket": "Trinkets",
+                   "mainhand": "Main hand", "offhand": "Shield", "ranged": "Ranged"},
+    "cell_names": {"finger1": "Ring", "finger2": "Ring", "trinket1": "Trinket", "trinket2": "Trinket", "mainhand": "Main hand",
+                   "offhand": "Shield", "ranged": "Ranged"},
+    "doll": {"left": ["head", "neck", "shoulder", "back", "chest", "wrist"],
+             "right": ["hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2"],
+             "weapons": ["mainhand", "offhand", "ranged"]},
+    "set_slots": [],
+    "set_words": ["Glory", "Wrath", "Heroism", "Valor"],
+    "sheet": [["Health", "Health", 0], ["Armor", "Armor", 0], ["Stamina", "Stamina", 0], ["Strength", "Strength", 0],
+              ["Agility", "Agility", 0], ["Defense", "Defense over 300", 0], ["Dodge", "Dodge", 1, "%"], ["Parry", "Parry", 1, "%"],
+              ["Block", "Block", 1, "%"], ["BlockValue", "Block value", 0], ["AttackPower", "Attack power", 0],
+              ["MeleeCrit", "Melee crit", 1, "%"], ["MeleeHit", "Melee hit", 1, "%"], ["Expertise", "Expertise", 1]],
+    "hit_stat": "MeleeHit",
+    "score_unit": "tank score points",
+    "note_fixes": [
+      ["(Skipped for now|Five Thunders \\d+ kept) \\(user, [\\d-]+\\)( · )?", ""],
+      ["\\(item level 65, (set \\d+)\\)", "(\\1)"],
+      ["( · )?open from Phase 0 \\(user, [\\d-]+\\)", ""]
+    ]
+  },
+  "consumables": {
+    "slots": "tools/bis_page/data/protection_warrior/consumables/slots.json",
+    "items": ["tools/bis_page/data/enhancement_shaman/consumables/items.json",
+              "tools/bis_page/data/protection_warrior/consumables/items.json"],
+    "iters": 20000,
+    "zone_label": "Hyjal",
+    "ah_prices": true,
+    "gold_points": 10,
+    "min_gain": 1,
+    "share": {"full_secs": 600, "kept": 0.95, "lost": 0.80},
+    "gold_default": 4
+  },
+  "tabs": [
+    {"id": "bis", "label": "BiS"},
+    {"id": "trinkets", "label": "Trinkets"},
+    {"id": "enchants", "label": "Enchants"},
+    {"id": "talents", "label": "Talents"},
+    {"id": "consumables", "label": "Consumables"}
+  ]
+}

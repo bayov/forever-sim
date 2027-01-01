@@ -1,0 +1,204 @@
+{
+ "_about": "The Consumables tab config of the three Protection presets, as data/enhancement_shaman/consumables/slots.json (its _about has the fields). Everything is simmed in tank score. cur_from_request: the consumables each preset's own request has are the ones the list uses. Protection potions aren't here, since each is for one boss.",
+ "cur_from_request": true,
+ "groups": [["Recovery", ["potion", "conj"]], ["Combat", ["sapper", "explosive", "immolation", "flurry", "crystal", "arthas"]], ["Buffs 1h+", ["flask", "armor", "health", "alcohol"]], ["Buffs <1h", ["crit", "agi", "str", "ap", "zanza", "chili", "food", "mh", "sp", "fire", "force"]]],
+ "extra": {},
+ "slots": [
+  {"key": "flask", "title": "Flask", "items": [
+   {"id": 13510, "what": "+1200 health", "sim": ["flask_FlaskOfTheTitans", "flask_none"]},
+   {"id": 274275, "what": "+30 Stamina · +2% expertise in Hyjal", "sim": ["flask_FlaskOfNaturalPrecision", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"},
+   {"id": 274273, "what": "+30 Stamina · +2% hit in Hyjal", "sim": ["flask_FlaskOfNaturalAccuracy", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"},
+   {"id": 274274, "what": "+30 Stamina · +2% crit in Hyjal", "sim": ["flask_FlaskOfNaturalAggression", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"},
+   {"id": 274276, "what": "+30 Stamina · +2% haste in Hyjal", "sim": ["flask_FlaskOfNaturalSwiftness", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"}
+  ]},
+  {"key": "food", "title": "Food", "items": [
+   {"id": 21023, "what": "+25 Stamina", "sim": ["food_FoodDirgesKickChimaerokChops", "food_none"]},
+   {"id": 250068, "what": "+20 Stamina", "sim": ["food_FoodSavoryTurtleStew", "food_none"]},
+   {"id": 20452, "what": "+20 Strength", "sim": ["food_FoodSmokedDesertDumpling", "food_none"]},
+   {"id": 250065, "what": "+15 Strength", "sim": ["food_FoodSavoryStagSliders", "food_none"]},
+   {"id": 13928, "what": "+1% crit", "sim": ["food_FoodGrilledSquid", "food_none"]},
+   {"id": 250069, "what": "+20 Agility", "sim": ["food_FoodFlankAuPoivre", "food_none"]},
+   {"id": 13934, "what": "+40 attack power", "sim": ["food_FoodMightfishSteak", "food_none"]},
+   {"id": 286152, "what": "+150 armor", "sim": ["food_FoodPlatedArmorfish", "food_none"]}
+  ]},
+  {"key": "crit", "title": "2% crit elixir", "note": "Only one counts · blocks its stat elixir", "items": [
+   {"id": 13452, "what": "+25 Agility · +2% crit", "sim": ["agi_ElixirOfTheMongoose", "agi_none"], "blocks": "agi"},
+   {"id": 250351, "what": "+25 Strength · +2% crit", "sim": ["crit_grizzly", "crit_none"], "blocks": "str"}
+  ]},
+  {"key": "agi", "title": "Agility elixir", "items": [
+   {"id": 9187, "what": "+25 Agility", "sim": ["agi_ElixirOfGreaterAgility", "agi_none"]},
+   {"id": 10309, "what": "+17 Agility", "sim": ["agi_ScrollOfAgility", "agi_none"]},
+   {"id": 8949, "what": "+15 Agility", "sim": ["agi_ElixirOfAgility", "agi_none"]}
+  ]},
+  {"key": "str", "title": "Strength elixir", "items": [
+   {"id": 12451, "what": "+30 Strength", "sim": ["str_JujuPower", "str_none"]},
+   {"id": 9206, "what": "+25 Strength", "sim": ["str_ElixirOfGiants", "str_none"]},
+   {"id": 250350, "what": "+18 Strength · +18 Agility", "sim": ["str_ElixirOfFerocity", "str_none"], "note": "Mongoose already covers its Agility"},
+   {"id": 10310, "what": "+17 Strength", "sim": ["str_ScrollOfStrength", "str_none"]}
+  ]},
+  {"key": "ap", "title": "Attack power", "items": [
+   {"id": 12460, "what": "+40 attack power", "sim": ["ap_JujuMight", "ap_none"]},
+   {"id": 12820, "what": "+35 attack power", "sim": ["ap_WinterfallFirewater", "ap_none"]},
+   {"id": 246948, "what": "+35 attack power", "sim": ["ap_DistilledFirewater", "ap_none"]}
+  ]},
+  {"key": "zanza", "title": "Blasted Lands buff", "note": "Only one counts", "items": [
+   {"id": 8410, "what": "+25 Strength", "sim": ["zanza_ROIDS", "zanza_none"]},
+   {"id": 8412, "what": "+25 Agility", "sim": ["zanza_GroundScorpokAssay", "zanza_none"]},
+   {"id": 8411, "what": "+25 Stamina", "sim": ["zanza_LungJuiceCocktail", "zanza_none"]}
+  ]},
+  {"key": "armor", "title": "Armor elixir", "items": [
+   {"id": 250329, "what": "+500 armor · +400 health", "sim": ["armor_ElixirOfThePhalanx", "armor_none"]},
+   {"id": 13445, "what": "+450 armor", "sim": ["armor_ElixirOfSuperiorDefense", "armor_none"]},
+   {"id": 8951, "what": "+250 armor", "sim": ["armor_ElixirOfGreaterDefense", "armor_none"]},
+   {"id": 10305, "what": "+240 armor", "sim": ["armor_ScrollOfProtection", "armor_none"]}
+  ]},
+  {"key": "health", "title": "Health elixir", "note": "Doesn't add to the Phalanx's 400 health", "items": [
+   {"id": 250335, "what": "+400 health", "sim": ["health_ElixirOfGreaterFortitude", "health_none"]},
+   {"id": 250334, "what": "+200 health", "sim": ["health_ElixirOfFortitudeForever", "health_none"]}
+  ]},
+  {"key": "alcohol", "title": "Drink", "items": [
+   {"id": 21151, "what": "+15 Stamina", "sim": ["alcohol_AlcoholRumseyRumBlackLabel", "alcohol_none"]},
+   {"id": 18269, "what": "+10 Stamina", "sim": ["alcohol_AlcoholGordokGreenGrog", "alcohol_none"]},
+   {"id": 21114, "what": "+10 Stamina", "sim": ["alcohol_AlcoholRumseyRumDark", "alcohol_none"]}
+  ]},
+  {"key": "mh", "title": "Main hand stone or oil", "items": [
+   {"id": 12404, "what": "+8 weapon damage", "sim": ["mh_DenseSharpeningStone", "mh_none"]},
+   {"id": 7964, "what": "+6 weapon damage", "sim": ["mh_SolidSharpeningStone", "mh_none"]},
+   {"id": 18262, "what": "+2% crit", "sim": ["mh_ElementalSharpeningStone", "mh_none"]},
+   {"id": 3824, "what": "15% on hit: Shadow Bolt 63-71", "sim": ["mh_ShadowOil", "mh_none"]},
+   {"id": 3829, "what": "10% on hit: Frostbolt", "sim": ["mh_FrostOil", "mh_none"]},
+   {"id": 20750, "what": "+24 spell power", "sim": ["mh_WizardOil", "mh_none"]}
+  ]},
+  {"key": "chili", "title": "Dragonbreath Chili", "items": [
+   {"id": 12217, "what": "5% on melee hit: 61-69 Fire · 10s cooldown", "sim": ["chili_on", "chili_none"]}
+  ]},
+  {"key": "sp", "title": "Arcane elixir", "items": [
+   {"id": 13454, "what": "+35 spell power", "sim": ["sp_GreaterArcaneElixir", "sp_none"]}
+  ]},
+  {"key": "fire", "title": "Fire power", "items": [
+   {"id": 6373, "what": "+10 Fire spell power", "sim": ["fire_ElixirOfFirepower", "fire_none"]}
+  ]},
+  {"key": "force", "title": "Physical damage +1", "items": [
+   {"id": 247755, "what": "+1 physical damage per hit", "sim": ["force_ElixirOfMinorForce", "force_none"]}
+  ]},
+  {"key": "potion", "title": "Potion", "use": true, "uses": {"every": 120, "src": "2 min cooldown"}, "note": "2 min shared cooldown", "items": [
+   {"id": 13442, "what": "45-75 rage · +60 Strength", "sim": ["pot_MightyRagePotion", "pot_none"]},
+   {"id": 13455, "what": "+2000 armor for 2 min", "sim": ["pot_GreaterStoneshieldPotion", "pot_none"]},
+   {"id": 4623, "what": "+1000 armor for 90 sec", "sim": ["pot_LesserStoneshieldPotion", "pot_none"]},
+   {"id": 13446, "what": "1313-2188 health", "sim": ["pot_MajorHealingPotion", "pot_none"]},
+   {"id": 250943, "what": "+80 attack power", "sim": ["pot_MajorFrenzyPotion", "pot_none"]},
+   {"id": 5633, "what": "30-60 rage", "sim": ["pot_GreatRagePotion", "pot_none"]}
+  ]},
+  {"key": "conj", "title": "Healthstone", "use": true, "uses": {"every": 120, "src": "2 min cooldown"}, "note": "From a warlock", "items": [
+   {"id": 9421, "what": "1800 health", "sim": ["conj_ConjuredMajorHealthstone", "conj_none"]}
+  ]},
+  {"key": "sapper", "title": "Goblin Sapper Charge", "use": true, "items": [
+   {"id": 10646, "what": "450-750 Fire around you · 5 min", "sim": ["sapper_SapperGoblinSapper", "sapper_none"], "uses": {"every": 300, "src": "5 min cooldown"}}
+  ]},
+  {"key": "explosive", "title": "Explosive", "use": true, "uses": {"every": 60, "src": "1 min cooldown"}, "note": "1 min shared cooldown", "items": [
+   {"id": 4395, "what": "394-506 Fire", "sim": ["filler_ExplosiveGoblinLandMine", "filler_none"]},
+   {"id": 18641, "what": "340-460 Fire", "sim": ["filler_ExplosiveDenseDynamite", "filler_none"]},
+   {"id": 15993, "what": "300-500 Fire", "sim": ["filler_ExplosiveThoriumGrenade", "filler_none"]}
+  ]},
+  {"key": "immolation", "title": "Oil of Immolation", "use": true, "uses": {"every": 15, "src": "used again when it ends"}, "items": [
+   {"id": 8956, "what": "250 Fire around you · 15s", "sim": ["oil_on", "oil_none"]}
+  ]},
+  {"key": "flurry", "title": "Juju Flurry", "use": true, "uses": {"every": 60, "src": "1 min cooldown"}, "items": [
+   {"id": 12450, "what": "+3% attack speed 20s · 1 min", "sim": ["flurry_on", "flurry_none"]}
+  ]},
+  {"key": "crystal", "title": "Crystal Yield", "use": true, "uses": {"every": 120, "src": "2 min debuff kept up"}, "items": [
+   {"id": 11565, "what": "Boss armor -200 for 2 min", "sim": ["crystal_on", "crystal_none"]}
+  ]},
+  {"key": "arthas", "title": "Gift of Arthas", "items": [
+   {"id": 9088, "what": "Boss takes +8 physical damage", "sim": ["arthas_on", "arthas_none"]}
+  ]}
+ ],
+ "jobs": {
+  "base": {},
+  "flask_FlaskOfTheTitans": {"player.consumes.flask": "FlaskOfTheTitans"},
+  "flask_none": {"player.consumes.flask": null},
+  "flask_FlaskOfNaturalPrecision": {"player.consumes.flask": "FlaskOfNaturalPrecision"},
+  "flask_FlaskOfNaturalAccuracy": {"player.consumes.flask": "FlaskOfNaturalAccuracy"},
+  "flask_FlaskOfNaturalAggression": {"player.consumes.flask": "FlaskOfNaturalAggression"},
+  "flask_FlaskOfNaturalSwiftness": {"player.consumes.flask": "FlaskOfNaturalSwiftness"},
+  "food_FoodDirgesKickChimaerokChops": {"player.consumes.food": "FoodDirgesKickChimaerokChops"},
+  "food_none": {"player.consumes.food": null},
+  "food_FoodSavoryTurtleStew": {"player.consumes.food": "FoodSavoryTurtleStew"},
+  "food_FoodSmokedDesertDumpling": {"player.consumes.food": "FoodSmokedDesertDumpling"},
+  "food_FoodSavoryStagSliders": {"player.consumes.food": "FoodSavoryStagSliders"},
+  "food_FoodGrilledSquid": {"player.consumes.food": "FoodGrilledSquid"},
+  "food_FoodFlankAuPoivre": {"player.consumes.food": "FoodFlankAuPoivre"},
+  "food_FoodMightfishSteak": {"player.consumes.food": "FoodMightfishSteak"},
+  "food_FoodPlatedArmorfish": {"player.consumes.food": "FoodPlatedArmorfish"},
+  "crit_grizzly": {"player.consumes.strengthBuff": "ElixirOfTheGrizzly", "player.consumes.agilityElixir": null},
+  "crit_none": {"player.consumes.strengthBuff": null, "player.consumes.agilityElixir": null},
+  "agi_ElixirOfTheMongoose": {"player.consumes.agilityElixir": "ElixirOfTheMongoose"},
+  "agi_none": {"player.consumes.agilityElixir": null},
+  "agi_ElixirOfGreaterAgility": {"player.consumes.agilityElixir": "ElixirOfGreaterAgility"},
+  "agi_ScrollOfAgility": {"player.consumes.agilityElixir": "ScrollOfAgility"},
+  "agi_ElixirOfAgility": {"player.consumes.agilityElixir": "ElixirOfAgility"},
+  "str_JujuPower": {"player.consumes.strengthBuff": "JujuPower"},
+  "str_none": {"player.consumes.strengthBuff": null},
+  "str_ElixirOfGiants": {"player.consumes.strengthBuff": "ElixirOfGiants"},
+  "str_ElixirOfFerocity": {"player.consumes.strengthBuff": "ElixirOfFerocity"},
+  "str_ScrollOfStrength": {"player.consumes.strengthBuff": "ScrollOfStrength"},
+  "ap_JujuMight": {"player.consumes.attackPowerBuff": "JujuMight"},
+  "ap_none": {"player.consumes.attackPowerBuff": null},
+  "ap_WinterfallFirewater": {"player.consumes.attackPowerBuff": "WinterfallFirewater"},
+  "ap_DistilledFirewater": {"player.consumes.attackPowerBuff": "DistilledFirewater"},
+  "zanza_ROIDS": {"player.consumes.zanzaBuff": "ROIDS"},
+  "zanza_none": {"player.consumes.zanzaBuff": null},
+  "zanza_GroundScorpokAssay": {"player.consumes.zanzaBuff": "GroundScorpokAssay"},
+  "zanza_LungJuiceCocktail": {"player.consumes.zanzaBuff": "LungJuiceCocktail"},
+  "armor_ElixirOfThePhalanx": {"player.consumes.armorElixir": "ElixirOfThePhalanx"},
+  "armor_none": {"player.consumes.armorElixir": null},
+  "armor_ElixirOfSuperiorDefense": {"player.consumes.armorElixir": "ElixirOfSuperiorDefense"},
+  "armor_ElixirOfGreaterDefense": {"player.consumes.armorElixir": "ElixirOfGreaterDefense"},
+  "armor_ScrollOfProtection": {"player.consumes.armorElixir": "ScrollOfProtection"},
+  "health_ElixirOfGreaterFortitude": {"player.consumes.healthElixir": "ElixirOfGreaterFortitude"},
+  "health_none": {"player.consumes.healthElixir": null},
+  "health_ElixirOfFortitudeForever": {"player.consumes.healthElixir": "ElixirOfFortitudeForever"},
+  "alcohol_AlcoholRumseyRumBlackLabel": {"player.consumes.alcohol": "AlcoholRumseyRumBlackLabel"},
+  "alcohol_none": {"player.consumes.alcohol": null},
+  "alcohol_AlcoholGordokGreenGrog": {"player.consumes.alcohol": "AlcoholGordokGreenGrog"},
+  "alcohol_AlcoholRumseyRumDark": {"player.consumes.alcohol": "AlcoholRumseyRumDark"},
+  "mh_DenseSharpeningStone": {"player.consumes.mainHandImbue": "DenseSharpeningStone"},
+  "mh_none": {"player.consumes.mainHandImbue": null},
+  "mh_SolidSharpeningStone": {"player.consumes.mainHandImbue": "SolidSharpeningStone"},
+  "mh_ElementalSharpeningStone": {"player.consumes.mainHandImbue": "ElementalSharpeningStone"},
+  "mh_ShadowOil": {"player.consumes.mainHandImbue": "ShadowOil"},
+  "mh_FrostOil": {"player.consumes.mainHandImbue": "FrostOil"},
+  "mh_WizardOil": {"player.consumes.mainHandImbue": "WizardOil"},
+  "chili_on": {"player.consumes.dragonBreathChili": true},
+  "chili_none": {"player.consumes.dragonBreathChili": null},
+  "sp_GreaterArcaneElixir": {"player.consumes.spellPowerBuff": "GreaterArcaneElixir"},
+  "sp_none": {"player.consumes.spellPowerBuff": null},
+  "fire_ElixirOfFirepower": {"player.consumes.firePowerBuff": "ElixirOfFirepower"},
+  "fire_none": {"player.consumes.firePowerBuff": null},
+  "force_ElixirOfMinorForce": {"player.consumes.forceElixir": "ElixirOfMinorForce"},
+  "force_none": {"player.consumes.forceElixir": null},
+  "pot_MightyRagePotion": {"player.consumes.defaultPotion": "MightyRagePotion"},
+  "pot_none": {"player.consumes.defaultPotion": null},
+  "pot_GreaterStoneshieldPotion": {"player.consumes.defaultPotion": "GreaterStoneshieldPotion"},
+  "pot_LesserStoneshieldPotion": {"player.consumes.defaultPotion": "LesserStoneshieldPotion"},
+  "pot_MajorHealingPotion": {"player.consumes.defaultPotion": "MajorHealingPotion"},
+  "pot_MajorFrenzyPotion": {"player.consumes.defaultPotion": "MajorFrenzyPotion"},
+  "pot_GreatRagePotion": {"player.consumes.defaultPotion": "GreatRagePotion"},
+  "conj_ConjuredMajorHealthstone": {"player.consumes.defaultConjured": "ConjuredMajorHealthstone"},
+  "conj_none": {"player.consumes.defaultConjured": null},
+  "sapper_SapperGoblinSapper": {"player.consumes.sapperExplosive": "SapperGoblinSapper"},
+  "sapper_none": {"player.consumes.sapperExplosive": null},
+  "filler_ExplosiveGoblinLandMine": {"player.consumes.fillerExplosive": "ExplosiveGoblinLandMine"},
+  "filler_none": {"player.consumes.fillerExplosive": null},
+  "filler_ExplosiveDenseDynamite": {"player.consumes.fillerExplosive": "ExplosiveDenseDynamite"},
+  "filler_ExplosiveThoriumGrenade": {"player.consumes.fillerExplosive": "ExplosiveThoriumGrenade"},
+  "oil_on": {"player.consumes.miscConsumes.oilOfImmolation": true},
+  "oil_none": {"player.consumes.miscConsumes.oilOfImmolation": null},
+  "flurry_on": {"player.consumes.miscConsumes.jujuFlurry": true},
+  "flurry_none": {"player.consumes.miscConsumes.jujuFlurry": null},
+  "crystal_on": {"raid.debuffs.crystalYield": true},
+  "crystal_none": {"raid.debuffs.crystalYield": null},
+  "arthas_on": {"raid.debuffs.giftOfArthas": true},
+  "arthas_none": {"raid.debuffs.giftOfArthas": null}
+ }
+}
