@@ -332,12 +332,14 @@ class ShortlistScorer(Scorer):
 class ListWeightsScorer(Scorer):
     """The scorer of a healer list: its items' stats times the weights measured on the set itself
     (<list>.weights.json, heal_weights.py), in the list's score points. Procs and uses aren't in it, because a
-    healer's are smaller than the noise they're measured with. Hit does nothing for a heal."""
+    healer's are smaller than the noise they're measured with. Hit does nothing for a heal. A weight within twice
+    its error of nothing counts as nothing, as in BayovCore (weights.py, score_weights)."""
     names = {**STATS, 'SpellDamage': 'SpellDamage', 'HealingPower': 'HealingPower'}
 
     def load_run(self, ctx):
         d = json.load(open(ctx.list_path.replace('.bis.json', '.weights.json')))
-        return {'weights': {self.names[k]: v for k, v in d['weights'].items() if k in self.names},
+        return {'weights': {self.names[k]: v for k, v in d['weights'].items()
+                            if k in self.names and v > 2 * d['se'][k]},
                 'hitBelow': 0.0, 'hitAbove': 0.0, 'hitCap': 17.0, 'dpsPer': 1.0, 'dps': d['score']}
 
     def __init__(self, ctx, set_hit):

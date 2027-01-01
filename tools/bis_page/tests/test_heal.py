@@ -92,9 +92,11 @@ class WeightsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             path = os.path.join(work, 'x.bis.json')
             with open(os.path.join(work, 'x.weights.json'), 'w') as f:
-                json.dump({'score': 1000, 'weights': {'HealingPower': 0.05, 'SpellCrit': 2, 'MP5': 0.5}}, f)
+                json.dump({'score': 1000, 'weights': {'HealingPower': 0.05, 'SpellCrit': 2, 'MP5': 0.5},
+                           'se': {'HealingPower': 0.01, 'SpellCrit': 0.5, 'MP5': 0.4}}, f)
             got = score.ListWeightsScorer.load_run(score.ListWeightsScorer, types.SimpleNamespace(list_path=path))
         self.assertEqual(got['weights'][score.ListWeightsScorer.names['HealingPower']], 0.05)
+        self.assertEqual(len(got['weights']), 2)  # MP5 is lost in the noise
         self.assertEqual((got['hitBelow'], got['hitAbove'], got['dps']), (0, 0, 1000))
 
 
