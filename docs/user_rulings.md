@@ -61,7 +61,7 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   ("I consider eranikus to be a 'swap' I can use when conditions are met", user, 2027-01-01). Every list
   still ranks them and marks the conditions they win under, for Auto Swap and the usables. They are
   `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or
-  publish with a build that wears one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
+  publish with a build that wears one or a list that picks one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
   user before another trinket becomes a swap.
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
