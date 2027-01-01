@@ -27,7 +27,7 @@ The scores and their paired errors:
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
-  heal   the damage carried: the scale of all the damage at which the deaths reach their line (a fixed number of deaths
+  heal   HEAL_SCALE x the damage carried, in points (heal_scale.json, score_scale.py): the scale of all the damage at which the deaths reach their line (a fixed number of deaths
          a fight: the tanks' for tank healers, the others' for raid healers, docs/healing_sim.md The score), averaged over
          the four bosses. healbench's vectors hold each fight's failure (its deaths over the line), so the line is a
          mean failure of 1 whatever the role or line (-line fights gives the old 2% / 5% lines the same way). Each fight is
@@ -85,6 +85,9 @@ DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -de
 # (score_scale.SCALE, read from tankscore too), as tankbench's own scores are.
 HEALER_HPS, DPS_SLOT, THREAT_MEMBERS, SAFE_SHARE = go_consts(['HealerHPS', 'DpsSlot', 'ThreatMembers', 'SafeShare'])
 TANK_SCALE = SCALE['tank']
+# A healer's score is its damage carried times heal_scale.json's pointsPerCarry. The lattice, the lines and the stored
+# vectors stay raw; a side's score and resamples are in points, so every gap, error and goal is too.
+HEAL_SCALE = SCALE['heal']
 THREAT_NEED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tankscore", "threat_need.json")
 
 
@@ -341,7 +344,7 @@ def crossing(ks, fs, line, cap=None):
 
 class HealSide:
     """A race or racial of a healing preset on the four bosses: per boss the fights at its two lattice scales around
-    the line, and at the encounter's own damage."""
+    the line, and at the encounter's own damage. Its carry (score) and resamples (boot) are in points (HEAL_SCALE)."""
 
     def __init__(self, role, per_boss, at_one, caps=None):
         self.role, self.b, self.one = role, per_boss, at_one  # b: {boss: {scale: failures}}, one: {boss: (n, 4) array}
@@ -364,7 +367,7 @@ class HealSide:
             cs.append(crossing(ks, [f.mean() for f in fl], self.line, self.caps.get(b)))
         one = list(self.one.values())
         hps, ehps = float(np.mean([a[:, 1].mean() for a in one])), float(np.mean([a[:, 2].mean() for a in one]))
-        return {'carry': float(np.mean(cs)), 'carryBosses': {b: round(c, 5) for b, c in zip(self.b, cs)}, 'capped': {b: c for b, c in sorted(self.caps.items())} or None, 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
+        return {'carry': HEAL_SCALE * float(np.mean(cs)), 'carryBosses': {b: round(HEAL_SCALE * c, 2) for b, c in zip(self.b, cs)}, 'capped': {b: c for b, c in sorted(self.caps.items())} or None, 'hps': hps, 'ehps': ehps, 'overheal': 100 * (1 - ehps / hps) if hps else None,
                 'manaLeft': float(np.mean([a[:, 3].mean() for a in one]))}
 
     def boot(self, n):
@@ -383,7 +386,7 @@ class HealSide:
             if cap:
                 c = np.full_like(c, ks[0] if cap == 'floored' else ks[1])
             out = out + c
-        self._boot = (n, out / len(self.b))
+        self._boot = (n, HEAL_SCALE * out / len(self.b))
         return self._boot[1]
 
 
@@ -572,6 +575,8 @@ def preset(mode, bench, stem, cls, own, races, bosses, w=None, role=None, start=
     gear = getattr(bench, 'gear_set', None)
     sets = {rc: gear(stem, rc) for rc in races} if gear else {}
     for row in rows:
+        if mode == 'heal':
+            row['scoreScale'] = HEAL_SCALE  # the unit of its carries and errors: rows without it are the raw carry (tankheal.race_results)
         row.pop('factionSet', None)  # a row taken from a twin keeps its own race's set
         if sets.get(row['race']):
             row['factionSet'] = sets[row['race']]

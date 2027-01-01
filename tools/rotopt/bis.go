@@ -971,6 +971,14 @@ func enchantBase(enchants []bisEnchantSlot, base result) float64 {
 	return base.dps
 }
 
+// factionName is a race's faction as a list's "faction" field has it.
+func factionName(race proto.Race) string {
+	if core.RaceFaction(race) == proto.Faction_Horde {
+		return "Horde"
+	}
+	return "Alliance"
+}
+
 // writeBis writes the list file. The format is the contract BayovCore's bis.py reads, see
 // docs/bis_lists.md. Each entry goes on a line of its own, so a diff of two runs reads
 // item by item.
@@ -983,10 +991,6 @@ func (s *searcher) writeBis(path string, base result, slots []bisSlot, enchants 
 	if s.setup.talents != "" {
 		talents = s.setup.talents
 	}
-	faction := "Alliance"
-	if core.RaceFaction(player.Race) == proto.Faction_Horde {
-		faction = "Horde"
-	}
 	header := []struct {
 		key   string
 		value any
@@ -995,7 +999,7 @@ func (s *searcher) writeBis(path string, base result, slots []bisSlot, enchants 
 		{"spec", *gearRankSpec},
 		{"class", strings.ToUpper(strings.TrimPrefix(player.Class.String(), "Class"))},
 		{"race", strings.TrimPrefix(player.Race.String(), "Race")},
-		{"faction", faction},
+		{"faction", factionName(player.Race)},
 		{"level", player.Level},
 		{"talents", talents},
 		{"durations", s.durations},
