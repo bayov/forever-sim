@@ -69,7 +69,7 @@ stat_weights_results: {
   weights: 0
   weights: 0.00085
   weights: 5.18913
-  weights: 10.39611
+  weights: 10.38037
   weights: 0
   weights: 0
   weights: 0
@@ -115,24 +115,24 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainGauntlets-16530"
  value: {
-  dps: 1174.09483
-  tps: 826.89395
+  dps: 1174.025
+  tps: 826.8242
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-BloodGuard'sChainVices-22862"
  value: {
-  dps: 1180.806
-  tps: 832.55252
+  dps: 1180.73617
+  tps: 832.48276
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Champion'sPursuance"
  value: {
-  dps: 1148.49267
-  tps: 810.03761
+  dps: 1148.44117
+  tps: 809.98609
   dtps: 1.70567
  }
 }
@@ -195,8 +195,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-GiantstalkerArmor"
  value: {
-  dps: 1135.934
-  tps: 800.83653
+  dps: 1135.86417
+  tps: 800.76677
   dtps: 1.6575
  }
 }
@@ -211,32 +211,32 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1179.15633
-  tps: 828.39808
+  dps: 1179.0865
+  tps: 828.32833
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainGauntlets-16403"
  value: {
-  dps: 1174.09483
-  tps: 826.89395
+  dps: 1174.025
+  tps: 826.8242
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Knight-Lieutenant'sChainVices-23279"
  value: {
-  dps: 1180.806
-  tps: 832.55252
+  dps: 1180.73617
+  tps: 832.48276
   dtps: 1.7695
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-LieutenantCommander'sPursuance"
  value: {
-  dps: 1148.49267
-  tps: 810.03761
+  dps: 1148.44117
+  tps: 809.98609
   dtps: 1.70567
  }
 }
@@ -259,8 +259,8 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-Predator'sArmor"
  value: {
-  dps: 1137.6805
-  tps: 799.46482
+  dps: 1137.61067
+  tps: 799.39507
   dtps: 1.67867
  }
 }
@@ -331,16 +331,16 @@ dps_results: {
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-AllItems-WildstalkerArmor"
  value: {
-  dps: 1212.44883
-  tps: 864.31811
+  dps: 1212.39733
+  tps: 864.26659
   dtps: 1.7965
  }
 }
 dps_results: {
  key: "TestBeastMasteryHawk-Phase1-Average-Default"
  value: {
-  dps: 1209.60993
-  tps: 852.62588
+  dps: 1209.59477
+  tps: 852.61072
   dtps: 1.73571
  }
 }

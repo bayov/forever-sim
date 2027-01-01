@@ -166,8 +166,12 @@ func (paladin *Paladin) registerSealOfRighteousness() {
 			ActionID:    core.ActionID{SpellID: rank.proc.spellID},
 			SpellSchool: core.SpellSchoolHoly,
 			DefenseType: core.DefenseTypeMelee,
-			ProcMask:    core.ProcMaskMeleeMHSpecial,                                                                                                       //changed to ProcMaskMeleeMHSpecial, to allow procs from weapons/oils which do proc from SoR,
-			Flags:       core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem | core.SpellFlagNoDragonbreathChili, // but Wild Strikes does not proc, nor equip procs
+			// To allow procs from weapons and oils, which do proc from Seal of Righteousness.
+			ProcMask: core.ProcMaskMeleeMHSpecial,
+			// But Wild Strikes does not proc, nor equip procs, nor Touch of the Grave (user ruling
+			// 2027-01-01, SpellFlagNoTouchOfTheGrave).
+			Flags: core.SpellFlagMeleeMetrics | core.SpellFlagSuppressEquipProcs | core.SpellFlagNoWindfuryTotem | core.SpellFlagNoDragonbreathChili |
+				core.SpellFlagNoTouchOfTheGrave,
 
 			// Holy Power's list (client 5923) leaves the procs out under Forever.
 			BonusCritRating: core.TernaryFloat64(paladin.Env.IsForever(), 0, paladin.holyPowerCrit()),

@@ -748,3 +748,31 @@ func TestWarlockDemonsFollowOwnerHaste(t *testing.T) {
 		t.Errorf("the Succubus casts at x%.4f, want the warlock's x%.4f", got, want)
 	}
 }
+
+// Improved Sayaad raises only Lash of Pain's base damage, 50 at rank 6, 10% a point, and nothing of
+// what spell power adds (user ruling 2027-01-01, Forever's Warcraft Logs, 21 warlocks).
+func TestWarlockImprovedSayaadRaisesOnlyTheBase(t *testing.T) {
+	// The Demonology build has Improved Sayaad 3/3; the same build with 0 is read off the first.
+	damage := func(points int32, spellPower float64) float64 {
+		sim, lock := newWarlockSim(t, TalentsDemonology, &proto.WarlockOptions{Summon: proto.WarlockOptions_Succubus})
+		lash := lock.ActivePet.GetSpell(core.ActionID{SpellID: 11780})
+		if lash == nil {
+			t.Fatal("no Lash of Pain")
+		}
+		if got := lock.Talents.ImprovedSayaad; got != 3 {
+			t.Fatalf("Improved Sayaad %d in the Demonology build, want 3", got)
+		}
+		if got := lash.BaseDamageMultiplierAdditive; math.Abs(got-1.3) > 1e-9 {
+			t.Errorf("Lash of Pain's base multiplier %.2f at 3/3, want 1.3", got)
+		}
+		lash.BaseDamageMultiplierAdditive = 1 + 0.1*float64(points)
+		lash.Unit.AddStatDynamic(sim, stats.SpellDamage, spellPower)
+		return lash.CalcDamage(sim, lock.CurrentTarget, 50, lash.OutcomeAlwaysHit).Damage
+	}
+	for _, spellPower := range []float64{0, 500} {
+		got := damage(3, spellPower) - damage(0, spellPower)
+		if want := damage(3, 0) - damage(0, 0); math.Abs(got-want) > 1e-6 || got <= 0 {
+			t.Errorf("3 points add %.2f to Lash of Pain at +%.0f spell damage, want %.2f at any", got, spellPower, want)
+		}
+	}
+}

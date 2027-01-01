@@ -53,24 +53,24 @@ stat_weights_results: {
   weights: 0.13866
   weights: 0.059
   weights: 0
-  weights: 0.00503
+  weights: 0.00482
   weights: 0
-  weights: 0.1701
-  weights: 0
-  weights: 0
-  weights: 0
-  weights: 0.1701
+  weights: 0.16969
   weights: 0
   weights: 0
   weights: 0
-  weights: 1.95983
-  weights: 1.33237
+  weights: 0.16969
+  weights: 0
+  weights: 0
+  weights: 0
+  weights: 1.95099
+  weights: 1.3417
   weights: 0
   weights: 0
   weights: 0.06303
-  weights: 1.95983
-  weights: 1.33237
-  weights: 0.94368
+  weights: 1.95099
+  weights: 1.3417
+  weights: 0.94428
   weights: 0
   weights: 0
   weights: 0
@@ -99,301 +99,301 @@ stat_weights_results: {
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Avenger'sBattlegear"
  value: {
-  dps: 215.87367
-  tps: 636.38068
+  dps: 215.19967
+  tps: 634.10731
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-BattlegearofEternalJustice"
  value: {
-  dps: 199.98433
-  tps: 520.44524
+  dps: 199.55067
+  tps: 518.97668
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Champion'sAegis"
  value: {
-  dps: 174.233
-  tps: 525.14907
+  dps: 173.67833
+  tps: 523.26341
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Champion'sVindication"
  value: {
-  dps: 186.0035
-  tps: 548.96992
+  dps: 185.49867
+  tps: 547.26422
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sAegis"
  value: {
-  dps: 178.507
-  tps: 538.25606
+  dps: 177.9405
+  tps: 536.33905
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-FieldMarshal'sVindication"
  value: {
-  dps: 196.46483
-  tps: 578.91094
+  dps: 195.80733
+  tps: 576.67717
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Freethinker'sArmor"
  value: {
-  dps: 174.963
-  tps: 512.89946
+  dps: 174.495
+  tps: 511.31743
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-HolySynthetic(Phase1)"
  value: {
-  dps: 165.65017
-  tps: 495.27501
+  dps: 165.15783
+  tps: 493.6084
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JudgementArmor"
  value: {
-  dps: 212.08317
-  tps: 633.30776
+  dps: 211.40183
+  tps: 630.99542
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeArmor"
  value: {
-  dps: 184.07067
-  tps: 554.19307
+  dps: 183.57117
+  tps: 552.53812
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeBattlegear"
  value: {
-  dps: 208.25867
-  tps: 605.97604
+  dps: 207.5705
+  tps: 603.69612
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-JusticeBattleplate"
  value: {
-  dps: 186.92167
-  tps: 565.12553
+  dps: 186.3855
+  tps: 563.34737
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Knight-Lieutenant'sLamellarGauntlets-16410"
  value: {
-  dps: 166.479
-  tps: 495.93395
+  dps: 165.92983
+  tps: 494.06006
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Knight-Lieutenant'sLamellarGauntlets-23274"
  value: {
-  dps: 167.49017
-  tps: 498.78057
+  dps: 166.95633
+  tps: 496.95703
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LawbringerArmor"
  value: {
-  dps: 176.905
-  tps: 515.68668
+  dps: 176.2995
+  tps: 513.63491
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sAegis"
  value: {
-  dps: 174.233
-  tps: 525.14907
+  dps: 173.67833
+  tps: 523.26341
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sRedoubt"
  value: {
-  dps: 201.854
-  tps: 598.34804
+  dps: 201.32833
+  tps: 596.56482
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-LieutenantCommander'sVindication"
  value: {
-  dps: 186.0035
-  tps: 548.96992
+  dps: 185.49867
+  tps: 547.26422
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Marshal'sLamellarGloves-16471"
  value: {
-  dps: 168.44033
-  tps: 500.57817
+  dps: 167.95333
+  tps: 498.92835
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-ProtectionPaladinSynthetic(Phase1)"
  value: {
-  dps: 169.11683
-  tps: 500.32202
+  dps: 168.56767
+  tps: 498.44813
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-ProtectionPaladinSyntheticStrengthOn-UseTrinket(Phase1)-990716"
  value: {
-  dps: 164.4685
-  tps: 492.31792
+  dps: 163.91933
+  tps: 490.44404
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RedemptionArmor"
  value: {
-  dps: 172.311
-  tps: 511.31086
+  dps: 171.71833
+  tps: 509.31582
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RetributionSynthetic(Phase1)"
  value: {
-  dps: 179.13333
-  tps: 537.11541
+  dps: 178.6375
+  tps: 535.43944
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-RetributionSyntheticSpellPowerOn-UseTrinket(Phase1)-992015"
  value: {
-  dps: 164.4685
-  tps: 492.31792
+  dps: 163.91933
+  tps: 490.44404
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-SanctifiedOrb-20512"
  value: {
-  dps: 167.03333
-  tps: 501.04907
+  dps: 166.477
+  tps: 499.15325
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-SoulforgeArmor"
  value: {
-  dps: 206.12917
-  tps: 603.79431
+  dps: 205.49367
+  tps: 601.64994
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-TenetsoftheSilverHand-249397"
  value: {
-  dps: 164.4685
-  tps: 492.31792
+  dps: 163.91933
+  tps: 490.44404
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sAegis"
  value: {
-  dps: 178.507
-  tps: 538.25606
+  dps: 177.9405
+  tps: 536.33905
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-AllItems-Warlord'sVindication"
  value: {
-  dps: 196.46483
-  tps: 578.91094
+  dps: 195.80733
+  tps: 576.67717
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Average-Default"
  value: {
-  dps: 164.96422
-  tps: 493.13021
+  dps: 164.41329
+  tps: 491.28045
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-LongMultiTarget"
  value: {
-  dps: 188.36417
-  tps: 644.49564
+  dps: 186.6325
+  tps: 638.57315
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-LongSingleTarget"
  value: {
-  dps: 34.51817
-  tps: 118.37572
+  dps: 34.28317
+  tps: 117.57017
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-ShortSingleTarget"
  value: {
-  dps: 62.48
-  tps: 214.05961
+  dps: 62.01417
+  tps: 212.4653
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-LongMultiTarget"
  value: {
-  dps: 59.85517
-  tps: 204.70094
+  dps: 59.32533
+  tps: 202.88929
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-LongSingleTarget"
  value: {
-  dps: 11.97167
-  tps: 40.94599
+  dps: 11.9245
+  tps: 40.78604
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Dwarf-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-ShortSingleTarget"
  value: {
-  dps: 22.4475
-  tps: 76.77763
+  dps: 22.27
+  tps: 76.17781
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-LongMultiTarget"
  value: {
-  dps: 193.26817
-  tps: 661.19335
+  dps: 191.40133
+  tps: 654.80679
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-LongSingleTarget"
  value: {
-  dps: 34.68933
-  tps: 118.93317
+  dps: 34.45317
+  tps: 118.12762
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-FullBuffs-P4-Consumes-ShortSingleTarget"
  value: {
-  dps: 62.87917
-  tps: 215.41939
+  dps: 62.41167
+  tps: 213.82507
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-LongMultiTarget"
  value: {
-  dps: 60.27917
-  tps: 206.14455
+  dps: 59.78067
+  tps: 204.4419
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-LongSingleTarget"
  value: {
-  dps: 12.83517
-  tps: 43.90247
+  dps: 12.7885
+  tps: 43.74252
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-Settings-Human-blank-Basic Prot Rotation-basic_prot-NoBuffs-P4-Consumes-ShortSingleTarget"
  value: {
-  dps: 26.33333
-  tps: 90.06282
+  dps: 26.15917
+  tps: 89.463
  }
 }
 dps_results: {
  key: "TestProtection-Phase4-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 149.2815
-  tps: 451.34607
+  dps: 148.73433
+  tps: 449.49486
  }
 }
