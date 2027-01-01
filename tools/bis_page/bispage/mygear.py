@@ -4,7 +4,9 @@ M.sideScore and M.hitFix, UpgradesPlan.lua P.gain, P.percent, P.delta and P.tota
 
 Each row's gain is over what we wear, by the stat weights: the item's score less the score of the worn
 item it replaces, over what 1% of our DPS is worth in points. A ring or trinket replaces the weaker one we
-wear (by the flat score, as M.compare picks it), and a weapon replaces both hands.
+wear (by the flat score, as M.compare picks it), and a weapon replaces both hands. For trinkets "what we wear"
+means the two best ones we own (swapsim.base, user, 2027-01-01). BayovCore picks its two by
+the stat weights (M.ourTrinkets), and we pick ours with the sim.
 
 The gains follow the hit toggle, not our hit now (user, 2026-12-28). The page is for building gear sets,
 so we want to know what an item is worth when the set is under the hit cap and when it is over it. In
@@ -110,12 +112,12 @@ class MyGear:
         self.player = swapsim.player(ctx)
         self.date = self.player.get('date') or ''
         self.source = self.player.get('export') or ''
-        self.worn = swapsim.padded(swapsim.worn(ctx))
+        self.worn = swapsim.base(ctx)  # the gear we compare with
         plan = ctx.spec.get('plan') or {}
         where = {int(i): w for w, ids in (plan.get('owned_where') or {}).items() for i in ids}
         self.owned_date = plan.get('owned_date') or ''
         self.have = {int(i): where.get(int(i), 'owned') for i in plan.get('owned') or []}
-        for x in self.worn:
+        for x in swapsim.worn(ctx):
             if x.get('id'):
                 self.have[x['id']] = 'worn'
         self.run = {'cap': SC.cap, 'below': SC.below, 'above': SC.above, 'flat': SC.w.get('Hit', SC.below)}
@@ -207,7 +209,7 @@ class MyGear:
 
     def baseline(self, slot, x):
         """(points without the capped stats, {stat: value}, the item id it replaces) of what a list entry
-        replaces, or None when we wear it. Rings and trinkets: the weaker one we wear by the flat score, as M.compare picks it
+        replaces, or None when it is in the gear we compare with. Rings and trinkets: the weaker one we wear by the flat score, as M.compare picks it
         (an empty slot scores 0). Main hand: both hands."""
         if x['id'] in {w.get('id') for w in self.worn}:
             return None
@@ -229,13 +231,14 @@ class MyGear:
         return best[1:] if best else None
 
     def entry(self, slot, x):
-        """{'have', 'vs' (id it replaces), 'gain', 'score', 'sim'} of a list entry. gain (DPS by
+        """{'have', 'base' (it is in the gear we compare with, so it has no gain), 'vs' (id it replaces),
+        'gain', 'score', 'sim'} of a list entry. gain (DPS by
         score), score (the item's score) and sim (DPS in our gear) are {view: value}, or None when we
         can't tell (no score, or past the bulk step's ranks)."""
-        out = {'have': self.have.get(x['id']), 'gain': None, 'score': None, 'sim': None, 'vs': None}
+        out = {'have': self.have.get(x['id']), 'base': False, 'gain': None, 'score': None, 'sim': None, 'vs': None}
         base = self.baseline(slot, x)
         if base is None:
-            out['have'] = 'worn'
+            out['base'] = True
             return out
         p = self.parts(x['id'], x.get('suffix'), slot)
         old, old_vals, vs = base

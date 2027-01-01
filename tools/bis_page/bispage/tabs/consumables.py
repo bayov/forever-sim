@@ -185,7 +185,7 @@ def slot_rows(ctx, cfg, data):
     """Every slot with its rows valued and sorted, the picks made, and each row's gold line."""
     sims = ctx.step('cons_sims')
     casts = ctx.step('casts') if casts_step.cast_jobs(data) else {}
-    by_weights = any(k in it for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
+    by_weights = any(it.get(k) for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
     w, dps_per = weights_of(ctx, cfg) if by_weights else ({}, 0)
     info = research(ctx, cfg, [it['id'] for s in data['slots'] for it in s['items']])
     reqs = [r for r in (cons_sims.bis_request(ctx), bench.raid_request(ctx)) if r] if data.get('cur_from_request') else []
@@ -219,7 +219,7 @@ def slot_rows(ctx, cfg, data):
                 price_exact=(inf.get('price_exact') or pg or 0.01) if pg is not None else None,
                 price_date=inf.get('price_date'), price_kind=inf.get('price_kind') or 'ah',
                 price_how=inf.get('price_how', ''), note=it.get('note', ''),
-                cur=any(cons_sims.in_request(r, data['jobs'][it['sim'][0]]) for r in reqs) if reqs else bool(it.get('cur')),
+                cur=any(cons_sims.in_request(r, data['jobs'][it['sim'][0]]) for r in reqs) if reqs and it.get('sim') else bool(it.get('cur')),
                 blocks=it.get('blocks'), _it=it))
         rows.sort(key=lambda r: (-round(r['dps'], 1), AV_RANK[r['avail']]))
         now = sorted([r for r in rows if r['avail'] == 'now'], key=lambda r: (-round(r['dps'], 1), not r['cur'], r['price'] or 0))

@@ -109,29 +109,29 @@ class RowTest(unittest.TestCase):
     SC = {'under': 107.14, 'over': 100.0, 'hit': 1}
 
     def test_worn_row_has_no_gain_but_its_score(self):
-        html = bis.mine_right({'have': 'worn', 'gain': None, 'sim': None}, self.SC, ('under', 'over'), 'DPS')
+        html = bis.mine_right({'have': 'worn', 'base': True, 'gain': None, 'sim': None}, self.SC, ('under', 'over'), 'DPS')
         self.assertIn('<b class="gain"></b>', html)
         self.assertIn('Score <span class="vu">107.1</span><span class="vo">100.0</span>', html)
 
     def test_sim_big_in_sim_sort_and_score_gain_big_in_score_sort(self):
-        html = bis.mine_right({'have': None, 'gain': {'under': 0.84}, 'sim': {'under': 6.3}}, self.SC, ('under',), 'DPS')
+        html = bis.mine_right({'have': None, 'base': False, 'gain': {'under': 0.84}, 'sim': {'under': 6.3}}, self.SC, ('under',), 'DPS')
         sim, score = html.split('<span class="byc">')
         self.assertIn('+6.3 DPS', sim)
         self.assertIn('<b class="gain good">+0.8 DPS</b>', score)
 
     def test_rows_past_the_bulk_ranks_are_not_simmed(self):
-        html = bis.mine_right({'have': None, 'gain': {'under': -0.4}, 'sim': None}, self.SC, ('under',), 'DPS')
+        html = bis.mine_right({'have': None, 'base': False, 'gain': {'under': -0.4}, 'sim': None}, self.SC, ('under',), 'DPS')
         self.assertIn('Not simmed', html)
         self.assertIn('<b class="gain bad">−0.4 DPS</b>', html)
 
     def test_gains_in_both_hit_views(self):
-        g = {'have': None, 'gain': {'under': 0.66, 'over': 0.54}, 'sim': {'under': 7.7, 'over': 6.3}}
+        g = {'have': None, 'base': False, 'gain': {'under': 0.66, 'over': 0.54}, 'sim': {'under': 7.7, 'over': 6.3}}
         sim, sc = bis.mine_right(g, self.SC, ('under', 'over'), 'DPS').split('<span class="byc">')
         self.assertIn('<span class="vu"><b class="gain good">+7.7 DPS</b></span><span class="vo"><b class="gain good">+6.3 DPS</b></span>', sim)
         self.assertIn('<span class="vu"><b class="gain good">+0.7 DPS</b></span><span class="vo"><b class="gain good">+0.5 DPS</b></span>', sc)
 
     def test_one_gain_when_both_views_agree(self):
-        g = {'have': None, 'gain': {'under': 0.37, 'over': 0.37}, 'sim': {'under': 3.2, 'over': 3.2}}
+        g = {'have': None, 'base': False, 'gain': {'under': 0.37, 'over': 0.37}, 'sim': {'under': 3.2, 'over': 3.2}}
         html = bis.mine_right(g, self.SC, ('under', 'over'), 'DPS')
         self.assertNotIn('class="vu"><b', html)
         self.assertIn('<b class="gain good">+3.2 DPS</b>', html)

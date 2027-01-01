@@ -294,7 +294,7 @@ class Plan:
         self.unit = ctx.spec['loss']['unit']
         bulk = ctx.step('bulk')
         self.player = swapsim.player(ctx)
-        self.worn = self.player['player']['equipment']['items']
+        self.worn = swapsim.base(ctx)
         self.cur, self.cur_se = bulk['current']
         self.bis = bulk['bis'][0]
         self.entry = {e['id']: (slot, n, e) for slot, v in ctx.list['slots'].items() for n, e in enumerate(v, 1)}
@@ -306,7 +306,10 @@ class Plan:
         self.slot_names = {**TAB_SLOTS, **(self.cfg.get('slot_names') or {})}
         self.src = Sources(ctx, self.entry)
         pieces = gain_pieces(bulk['rows'], self.cur, self.cfg.get('min_gain', 0.5), self.entry)
-        pieces = add_situational(pieces, bulk['rows'], self.cur, self.sit, self.entry)
+        # The gear we compare with has the two best trinkets owned, so another owned one that gains is noise.
+        pieces = {i: p for i, p in pieces.items() if not (p['owned'] and p['slot'] == 'trinket')}
+        have = swapsim.owned(ctx)
+        pieces = add_situational(pieces, bulk['rows'], self.cur, {i: w for i, w in self.sit.items() if i not in have}, self.entry)
         self.pieces = sorted(pieces.values(), key=lambda p: -p['gain'])
         self.tips = {}
 
@@ -529,7 +532,7 @@ class Plan:
                                  'No source names the raid or boss yet.').replace('<br> ', '<br>')
         date = self.player['date']
         t['pl:status'] = (f'<b>Your gear vs BiS</b><br>Each row swaps one piece into your gear and sims it at {ctx.dur}s, '
-                          f'uses at {ctx.use_dur}s.<br><span class="dim">±{self.cur_se:.1f} {u} · gear from the {esc(date[:16])} export</span>')
+                          f'uses at {ctx.use_dur}s. {swapsim.TRINKET_NOTE}<br><span class="dim">±{self.cur_se:.1f} {u} · gear from the {esc(date[:16])} export</span>')
         for k, label, tip, _, _ in views:
             t[f'pl:v:{k}'] = f'<b>{label}</b><br>{esc(tip)}'
         segs = ''.join(f'<button type="button" data-view="{k}" data-tip="pl:v:{k}" class="{"on" if i == 0 else ""}" '

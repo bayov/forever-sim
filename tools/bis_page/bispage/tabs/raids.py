@@ -66,13 +66,13 @@ class Raids:
         self.cands, self.sim = rs['cands'], rs['sims']
         self.cur, self.cur_se = ctx.step('bulk')['current']
         self.player = swapsim.player(ctx)
-        self.worn = self.player['player']['equipment']['items']
+        self.worn = swapsim.base(ctx)
+        self.on = {x.get('id') for x in swapsim.worn(ctx)}  # really worn: a best trinket may be in the bags
         self.entry = {e['id']: e for v in ctx.list['slots'].values() for e in v}
         self.bis_ids = sitbis.bis_ids(ctx.list, ctx.list_path)
         self.sit = {iid: sitbis.wins(e) for iid, e in self.entry.items() if iid not in self.bis_ids and sitbis.wins(e)}
         self.slot_names = {**TAB_SLOTS, **(ctx.spec['plan'].get('slot_names') or {})}
-        padded = swapsim.padded(self.worn)
-        self.off_hand_empty = not padded[swapsim.INDEXES['offhand'][0]].get('id')
+        self.off_hand_empty = not self.worn[swapsim.INDEXES['offhand'][0]].get('id')
         self.tips = {}
 
     def icon(self, iid, size=28):
@@ -83,6 +83,9 @@ class Raids:
         if c['slot'] == 'mainhand':
             return HAND.get((self.ctx.db.get(c['id']) or {}).get('handType'), 'Weapon')
         return self.slot_names[c['slot']]
+
+    def have_word(self, iid):
+        return 'Worn' if iid in self.on else 'Owned'
 
     def worn_name(self, idx):
         w = self.worn[idx] if idx < len(self.worn) else {}
@@ -110,7 +113,7 @@ class Raids:
         elif sit:
             chips += sitbis.chip()
         if c['state'] == 'worn':
-            chips += '<span class="ch ch-set">Worn</span>'
+            chips += f'<span class="ch ch-set">{self.have_word(iid)}</span>'
         bits = [self.slot_name(c), esc(c['bosses'][0])]
         if c.get('way'):
             bits.append(esc(c['way']))
@@ -125,7 +128,7 @@ class Raids:
             g = abs(c['gain'])
             right = f'<b class="gain {"bad" if low else "good"}">{sign}{g:.1f} {self.unit}</b>'
         elif c['state'] == 'worn':
-            right = '<span class="sub2">Worn</span>'
+            right = f'<span class="sub2">{self.have_word(iid)}</span>'
         else:
             right = '<span class="sub2 rd-ns">Not in sim</span>'
         if key not in self.tips:
@@ -144,7 +147,7 @@ class Raids:
             if c['slot'] == 'mainhand' and self.off_hand_empty and (self.ctx.db.get(iid) or {}).get('handType') in (1, 2):
                 t += '<br><span class="dim">Simmed with an empty off hand.</span>'
         elif c['state'] == 'worn':
-            t += 'You wear it now.'
+            t += 'You wear it now.' if iid in self.on else 'One of your two best trinkets.'
         else:
             t += 'The sim has no data for this item yet.'
         # A pick's winning conditions are left out: "over BiS" means over itself there.
@@ -184,7 +187,7 @@ class Raids:
         dt = datetime.datetime.strptime(date, '%Y-%m-%d %H:%M:%S')
         self.tips['rd:best'] = '<b>Best gain</b><br>The best single swap from this raid.'
         self.tips['rd:status'] = (f'<b>Your gear</b><br>Each row swaps one piece into your gear and sims it at {ctx.dur}s, '
-                                  f'uses at {ctx.use_dur}s.<br><span class="dim">±{self.cur_se:.1f} {u} per row · '
+                                  f'uses at {ctx.use_dur}s. {swapsim.TRINKET_NOTE}<br><span class="dim">±{self.cur_se:.1f} {u} per row · '
                                   f'gear from the {esc(date[:16])} export</span>')
         status = (f'<span class="pl-st" data-tip="rd:status" tabindex="0">{self.cur:.1f} {u} · gear {dt.strftime("%b")} {dt.day}, '
                   f'{dt.strftime("%H:%M")} · {ctx.dur}s</span>')

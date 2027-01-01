@@ -1113,9 +1113,10 @@ build at all three weights and compares classes. Rejected (-1e6) isn't scaled. S
 2026-12-31, here and in the notes, are the old raid DPS: halve them to compare.
 The committed tank lists and shortlists were halved with it, not ranked again.
 
-The DPS Report doesn't follow yet: `tank_score` in `tools/dps_report/bench_races.py` (the race scores) works out the
-score itself, without `ScoreScale`, and `adaptive.py`'s tank goals are in the old points. Both need the 0.5 before the
-report's tank builds are made again, or a build and its races come out in different units.
+The DPS Report reads it from `tools/tankscore` too (`tools/dps_report/score_scale.py`, one scale per role): the race
+and racial scores `bench_races.py` works out from the fights, and `adaptive.py`'s tank luck goals, whose floors are
+scaled with the score so every fight count stays the same. Its pages say points. Tank numbers in a report simmed
+before 2026-12-31 are the old raid DPS until its Tanking mode is simmed again.
 
 ## Against the logs on the re-tuned presets (2026-12-22)
 

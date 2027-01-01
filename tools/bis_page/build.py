@@ -47,15 +47,14 @@ def main():
         refresh = [f[:-3] for f in os.listdir(os.path.join(TOOL, 'bispage', 'steps')) if f.endswith('.py') and f != '__init__.py']
     t0 = time.time()
     ctx = core.Ctx(spec, a.cache, wow=a.wow, offline=a.offline, refresh=refresh, reuse=a.reuse, jobs=a.jobs)
-    # A page without My gear (no `player` in its config) only takes the snapshot's prices.
-    want = a.gear_from_snapshot is not None
-    snap = gamegear.snapshot_path(ctx, a.gear_from_snapshot or None) if want and spec.get('player') else None
-    snap_dir = (os.path.dirname(snap) if snap else os.path.join(ctx.wow, gamegear.SNAPSHOT)) if want else None
+    snap = None if a.gear_from_snapshot is None else gamegear.snapshot_path(ctx, a.gear_from_snapshot or None)
+    if 'player' not in spec and a.gear_from_game:
+        raise SystemExit(f'{a.spec} has no "player", so no gear to read: use --gear-from-snapshot for its prices')
     # The newest auction scan's prices go into the list's notes (and the Plan's auction house prices): the
     # game folder's scans, or the snapshot's ah_prices.json in a session without the game folder. Without
     # either, or for an item without a scan, the notes keep their own.
-    if snap_dir and not a.gear_from_game:
-        ctx.prices = ahprice.Prices.from_snapshot(os.path.join(snap_dir, 'ah_prices.json'), core.REPO)
+    if snap and not a.gear_from_game:
+        ctx.prices = ahprice.Prices.from_snapshot(os.path.join(os.path.dirname(snap), 'ah_prices.json'), core.REPO)
     else:
         ctx.prices = ahprice.Prices.load(a.gear_from_game or gamegear.DEFAULT_GAME, core.REPO)
     ctx.prices.fix_list(ctx.list)
@@ -66,7 +65,7 @@ def main():
         ctx.log('no auction scans, notes keep their prices')
     if a.gear_from_game:
         gamegear.apply(ctx, gamegear.load(ctx, a.gear_from_game))
-    elif snap:
+    elif snap and 'player' in spec:
         gamegear.apply(ctx, gamegear.load_snapshot(ctx, snap))
     tabs = page.build_tabs(ctx, only=set(a.tabs.split(',')) if a.tabs else None)
     html, tips = page.assemble(ctx, tabs)

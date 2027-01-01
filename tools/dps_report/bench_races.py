@@ -21,7 +21,8 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: THREAT_MEMBERS x f(SafeDPS) - w x DPS_SLOT x healing needed / HEALER_HPS,
+  tank   a preset's score at its own weight w: TANK_SCALE x (THREAT_MEMBERS x f(SafeDPS) - w x DPS_SLOT x healing needed /
+         HEALER_HPS), in points as tankbench's (tankscore.ScoreScale, score_scale.py),
          f(x) = E[min(x, D)], D the threat the hungriest DPS members need (tools/tankscore/threat_need.json, threat_curve),
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
          healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
@@ -55,6 +56,7 @@ import adaptive  # noqa: E402
 import build_bins  # noqa: E402
 from dashpaths import D, RNG  # noqa: E402
 from race_gear import FACTION  # noqa: E402
+from score_scale import SCALE, go_consts  # noqa: E402
 
 SPECS = 'tools/rotopt/phase0_specs.json'  # the Phase 0 specs: a bench spec's requests (reqFile, raidReqFile) and gearOut
 
@@ -76,25 +78,13 @@ LINE = 1.0  # heal: the mean of the fights' failures (healbench -vectors 'failur
 DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -death)
 
 
-def go_consts(names, src=os.path.join(HERE, '..', 'tankscore')):
-    """tools/tankscore's numeric constants (`const Name [float64] = 1_030`), read from its Go source so the objective has
-    one source: a constant gone or no longer a plain number stops the import."""
-    found = {}
-    for path in sorted(glob.glob(os.path.join(src, '*.go'))):
-        if not path.endswith('_test.go'):
-            for k, v in re.findall(r'^const (\w+)(?: float64)? = ([0-9_.]+)\s*(?://.*)?$', open(path).read(), re.M):
-                found[k] = float(v.replace('_', ''))
-    miss = [n for n in names if n not in found]
-    if miss:
-        raise SystemExit(f'bench_races.py: tools/tankscore has no plain numeric constant {", ".join(miss)}')
-    return [found[n] for n in names]
-
-
 # tools/tankscore's objective, read from its source: one healer's HPS on the tank (HealerHPS), a raid DPS member's DPS
 # that a healer slot costs (DpsSlot), the raid members close to the tank's threat (ThreatMembers), and the share of
 # fights SafeDPS is the bad case of (SafeShare). The threat curve's D, the threat the hungriest DPS members need, is
-# read from tankscore's own file (ThreatNeeds), its one source.
+# read from tankscore's own file (ThreatNeeds), its one source. The score's raid DPS is in points times ScoreScale
+# (score_scale.SCALE, read from tankscore too), as tankbench's own scores are.
 HEALER_HPS, DPS_SLOT, THREAT_MEMBERS, SAFE_SHARE = go_consts(['HealerHPS', 'DpsSlot', 'ThreatMembers', 'SafeShare'])
+TANK_SCALE = SCALE['tank']
 THREAT_NEED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tankscore", "threat_need.json")
 
 
@@ -283,8 +273,8 @@ def threat_curve(x):
 
 def tank_score(safe, need, w):
     """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): SafeDPS counts
-    as f(x) = E[min(x, D)] (threat_curve)."""
-    return THREAT_MEMBERS * threat_curve(safe) - w * DPS_SLOT / HEALER_HPS * need
+    as f(x) = E[min(x, D)] (threat_curve), and the raid DPS is in points times ScoreScale (TANK_SCALE)."""
+    return TANK_SCALE * (THREAT_MEMBERS * threat_curve(safe) - w * DPS_SLOT / HEALER_HPS * need)
 
 
 @functools.lru_cache(maxsize=4)
