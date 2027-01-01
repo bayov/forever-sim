@@ -238,6 +238,10 @@ class Planner(unittest.TestCase):
     builds), whatever $DASH_DIR another test file set."""
 
     def setUp(self):
+        # The split doesn't depend on what today's builds and lists hold (test_no_pick.py checks that rule).
+        p = mock.patch('no_pick.check')
+        self.no_pick = p.start()
+        self.addCleanup(p.stop)
         self.saved = tankheal.TREE, parallel.D
         tankheal.TREE, parallel.D = os.path.dirname(os.path.dirname(TOOLS)), TOOLS
 
@@ -288,6 +292,7 @@ class Planner(unittest.TestCase):
 
     def test_plan_commands(self):
         pl = parallel.plan('r1', 'abc', heal_groups=5)
+        self.no_pick.assert_called_once()
         names = [s['session'] for s in pl['sessions']]
         n = sum(x.startswith('dps-') for x in names)  # as many DPS shards as keep each within the longest other session
         self.assertGreater(n, 1)

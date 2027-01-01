@@ -358,14 +358,17 @@ bench_flags() {
 	esac
 }
 # The settings a spec starts from: its report build with the table's talents and starting gear.
+# "professions" in the table ("Enchanting,Tailoring") replaces the report build's two, for a list made
+# for the user's own character. They open its bind on pickup crafts and close the other ones.
 # A "req" slot keeps the report's item, and startEnchants keeps the report's enchant on every
 # filled slot but the off hand. TALENTS wins over the table.
 settings() {
 	t="${TALENTS:-$(field "$1" talents)}"
-	jq --arg talents "$t" --arg race "${RACE:-}" --arg mhi "${MH_IMBUE:-}" --arg ohi "${OH_IMBUE:-}" --argjson start "$(jq -c --arg spec "$1" '.specs[$spec].start // [range(17) | null]' "$specs")" \
+	jq --arg talents "$t" --arg race "${RACE:-}" --arg profs "$(field "$1" professions)" --arg mhi "${MH_IMBUE:-}" --arg ohi "${OH_IMBUE:-}" --argjson start "$(jq -c --arg spec "$1" '.specs[$spec].start // [range(17) | null]' "$specs")" \
 		--argjson ench "$(jq --arg spec "$1" '.specs[$spec].startEnchants // false' "$specs")" \
 		'(if $talents != "" then .raid.parties[0].players[0].talentsString = $talents else . end)
 	| (if $race != "" then .raid.parties[0].players[0].race = $race else . end)
+	| (if $profs != "" then ($profs | split(",")) as $p | .raid.parties[0].players[0] |= (.profession1 = $p[0] | .profession2 = $p[1]) else . end)
 	| (if $mhi != "" then .raid.parties[0].players[0].consumes.mainHandImbue = $mhi else . end)
 	| (if $ohi != "" then .raid.parties[0].players[0].consumes.offHandImbue = $ohi else . end)
 	| .raid.parties[0].players[0].equipment.items as $old

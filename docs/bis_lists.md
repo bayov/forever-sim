@@ -180,7 +180,7 @@ of the picks (user, 2027-01-01; docs/user_rulings.md names them). Every list, th
 passes it as `-gear-swap-only`. The item keeps its rank and loss but the next best one is picked, and
 GEAR_ONLY gives its place to that one too. Its conditional ranks ("vs 4 mobs") still say `bis` when it
 beats the picks there, unlike a `-gear-no-pick` item's. `tools/dps_report/no_pick.py` checks the
-report's builds and the gear sets.
+report's builds, the gear sets and the lists' picks.
 
 The hand check's "pin" items are the user's own picks (Brain Hacker and Five Thunders 7, user
 2026-12-06). bis_phase0.sh passes them as `-gear-pin`. A pinned item stays on its slot, and every
