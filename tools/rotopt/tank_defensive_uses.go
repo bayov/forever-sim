@@ -41,12 +41,10 @@ var tankDefensiveUses = []struct {
 }
 
 // defensiveUseTiming is when a spec presses them: with at seconds or less of the fight left, 0 as
-// soon as they're ready, so at the pull. The atPull items go off at the pull whatever at is. A spec
-// with only has lines for those items alone.
+// soon as they're ready, so at the pull. The atPull items go off at the pull whatever at is.
 type defensiveUseTiming struct {
 	at     float64
 	atPull []int32
-	only   []int32
 }
 
 // Each spec's best timing on the tank score (docs/tank_sim.md, Defensive trinkets, has the
@@ -56,22 +54,13 @@ var (
 	bearDefensiveUses    = defensiveUseTiming{at: 60}
 	paladinDefensiveUses = defensiveUseTiming{at: 60, atPull: []int32{common.DefendersGripStabilizer}}
 	wardenDefensiveUses  = defensiveUseTiming{at: 0}
-	// The warrior's rotations have Vigilance Charm's line alone: the other uses' best timing isn't
-	// measured on them yet.
-	warriorDefensiveUseAt = defensiveUseTiming{at: 60, only: []int32{common.VigilanceCharm}}
+	warriorDefensiveUses = defensiveUseTiming{at: 60}
 )
-
-func (t defensiveUseTiming) has(id int32) bool {
-	return len(t.only) == 0 || slices.Contains(t.only, id)
-}
 
 // tankDefensiveUseLines go right above the autocast line.
 func tankDefensiveUseLines(timing defensiveUseTiming) []*proto.APLListItem {
 	var items []*proto.APLListItem
 	for _, use := range tankDefensiveUses {
-		if !timing.has(use.id) {
-			continue
-		}
 		var when value
 		then := "as soon as it's ready"
 		if timing.at > 0 && !slices.Contains(timing.atPull, use.id) {
