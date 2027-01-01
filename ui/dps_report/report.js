@@ -3643,7 +3643,7 @@ export function startReport(dash, events) {
       gaps: true,
       metrics: [['score', 'Score'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken', 'low'], ['healingNeeded', 'Healing needed', 'low'], ['death', 'Died', 'low', '%'], ['deathElasticity', 'Deaths per healing', 'low']],
       meanName: 'Average of four bosses', unit: '', what: 'tank',
-      note: 'The score is each tank\'s gap to the best of its setup, in raid DPS: the threat it lets the raid\'s top damage dealers use, less the healers its damage taken costs. Only the gaps mean anything. Tanks within the sim\'s luck of the best are marked ≈.',
+      note: 'The score is each tank\'s gap to the best of its setup, in points (raid DPS times one fixed scale, so they read like DPS): the threat it lets the raid\'s top damage dealers use, less the healers its damage taken costs. Only the gaps mean anything. Tanks within the sim\'s luck of the best are marked ≈.',
       help: {
         safeDps: 'Safe DPS: how much DPS a player can do behind this tank without pulling aggro, in all but 1 fight out of 20.',
         tps: 'TPS: the threat per second the tank makes.',
@@ -3656,20 +3656,20 @@ export function startReport(dash, events) {
     heal: {
       pickLabel: 'Role', picks: [['tank', 'Tank healer'], ['raid', 'Raid healer']], def: 'tank', ownPick: (b) => b.role,
       scoreKey: () => 'carry',
-      metrics: [['score', 'Score'], ['carry', 'Damage carried', '', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd'], ['carrySlope', 'Slope at the score'], ['carryScares', 'Scares at the score', '', 'd'], ['safeCarry', 'Safe damage', '', '×'], ['manaAtCarry', 'Mana left at the score', '', '%'], ['activeAtCarry', 'Casting at the score', '', '%']],
-      meanName: 'Average of four bosses', unit: '×', what: 'healer',
-      // what 1.00× means, for the role picked and the boss (none: the average)
+      metrics: [['score', 'Score'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal', 'low', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['deaths', 'Deaths a fight', 'low', 'd'], ['carrySlope', 'Slope at the score'], ['carryScares', 'Scares at the score', '', 'd'], ['safeCarry', 'Safe score', '', 'pts'], ['manaAtCarry', 'Mana left at the score', '', '%'], ['activeAtCarry', 'Casting at the score', '', '%']],
+      meanName: 'Average of four bosses', unit: 'pts', what: 'healer',
+      // what the score means, for the role picked and the boss (none: the average)
       noteFor: (pick, e) => {
         const tank = pick === 'tank';
-        const who = tank ? 'a team of healers on both tanks, this healer one of them,' : 'a team of healers on a raid of 18, this healer one of them,';
+        const who = tank ? 'one healer alone on both tanks' : 'a team of three healers on a raid of 18, this healer one of them,';
         const lost = tank ? 'tanks' : 'players';
-        if (!e) return `Each boss's score is how many times real raids' damage on that boss ${who} can take while losing no more than a fixed number of ${lost} a fight; 1.20× is 20% more damage than real raids took. The line is set so the score ranks healers well, not as a count of deaths that are fine. The average puts each boss's score over the middle healer's there, so 1.00× is the middle healer and a boss where every score is high weighs no more than the others.`;
+        const k = healPoints() || 1, at = (x) => fmtV(k * x, 'pts');
+        if (!e) return `The score is how much damage ${who} can take while losing no more than a fixed number of ${lost} a fight, averaged over the bosses: ${at(1)} is the damage real raids took, ${at(1.2)} is 20% more. The scale is the same for every healer and never changes, so scores grow with gear. The line is set so the score ranks healers well, not as a count of deaths that are fine.`;
         const line = tank ? e.tankLine : e.raidLine;
         const ref = tank ? `real raids lost ${f2(e.deathsTanksPerKill ?? 0)} tanks a kill here` : `real raids lost ${f2(e.deathsOthersPerKill ?? 0)} players other than the tanks a kill here, not counting deaths to damage no healer can survive`;
-        return `1.00× on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage. 1.20× holds that line at 20% more damage. The line is the same on every boss and is set so the score ranks healers well; it doesn't say how many deaths are fine (for comparison, ${ref}).`;
+        return `${at(1)} on ${e.name}: ${who} loses ${f2(line ?? 0)} ${lost} a fight at the boss's real damage. ${at(1.2)} holds that line at 20% more damage. The line is the same on every boss and is set so the score ranks healers well; it doesn't say how many deaths are fine (for comparison, ${ref}).`;
       },
       help: {
-        carry: 'Damage carried: the score before it is put over the middle healer\'s: how many times real raids\' damage the team takes while holding the deaths line, averaged over the bosses.',
         hps: 'HPS: all the healing done per second, overhealing included. These figures are at the boss\'s normal damage.',
         ehps: 'Useful HPS: the healing per second that wasn\'t overhealing.',
         overheal: 'Overheal: the share of the healing that landed on someone already full. Lower is better.',
@@ -3678,7 +3678,7 @@ export function startReport(dash, events) {
         deaths: 'Deaths a fight: how many tanks (tank healer) or other players (raid healer) die in a fight at the boss\'s normal damage, with this healer in the team. Lower is better.',
         carrySlope: 'Slope at the score: how fast deaths climb with the damage where the score is set, in percent more deaths for each percent more damage. Steep means a cliff: the team holds, then runs out of mana and loses many at once. Gentle means spikes: a few die at any damage, to hits no heal arrives in time for. Not part of the score.',
         carryScares: 'Scares at the score: how often a fight someone the healer looks after drops under 20% health and lives, at the damage where the score is set. Many scares at the same score means the team catches spikes late but in time. Not part of the score.',
-        safeCarry: 'Safe damage: how many times real raids\' damage the team takes with a death in only 2% of fights (a tank\'s for tank healers, anyone\'s for raid healers): how far the team is from deathless. Information, not part of the score.',
+        safeCarry: 'Safe score: the damage the team takes with a death in only 2% of fights (a tank\'s for tank healers, anyone\'s for raid healers), on the score\'s scale: how far the team is from deathless. Information, not part of the score.',
         manaAtCarry: 'Mana left at the score: the healer\'s mana at the end of the fight as a share of its mana at the start, at the damage where the score is set. High means mana isn\'t what limits this healer there: spikes or cast time are. Not part of the score.',
         activeAtCarry: 'Casting at the score: the share of the fight the healer spends casting, at the damage where the score is set. A heal cancelled before it lands counts its whole cast, so a healer that cancels often reads a little high. Not part of the score.',
       },
@@ -3697,19 +3697,22 @@ export function startReport(dash, events) {
   };
   const mval = (r, m, pick) => (!r ? null : m === 'score' ? r[curRole().scoreKey(pick)] : m === 'deaths' ? (pick === 'raid' ? r.otherDeaths : r.tankDeaths) : r[m]);
   const mse = (r, m, pick) => (!r ? null : m === 'score' ? r[curRole().scoreKey(pick) + 'Se'] : r[m + 'Se']);
-  const fmtV = (v, unit = '') => (v == null || Number.isNaN(+v) ? '—' : unit === '×' ? f2(v) + '×' : unit === '%' ? f1(v) + '%' : unit === 'd' ? f2(v) : Math.abs(v) >= 100 ? f0(v) : f1(v));
+  // Points for each time real raids' damage a healer carries (the builds' pointsPerCarry). Healing data simmed before the
+  // scores were points has none: it shows the damage carried as it was, 1.20×.
+  const healPoints = () => (st.mode === 'heal' && roleBuilds()[0]?.pointsPerCarry) || 0;
+  const inPoints = () => st.mode === 'tank' || healPoints() > 0;
+  const fmtV = (v, unit = '') => (unit === 'pts' ? fmtV(v, inPoints() ? '' : '×') : v == null || Number.isNaN(+v) ? '—' : unit === '×' ? f2(v) + '×' : unit === '%' ? f1(v) + '%' : unit === 'd' ? f2(v) : Math.abs(v) >= 100 ? f0(v) : f1(v));
   const roleBuilds = () => rowsOf(curDs().builds) || [];
   const roleBossRow = (bid, boss) => (rowsOf(curDs().bosses) || []).find((r) => r.build === bid && r.boss === boss);
   const roleEncs = () => [...(rowsOf(curDs().encounters) || [])].sort((a, b) => a.order - b.order);
-  // A race row's score: a healer's normalized as its preset's (carryNorm; data from before it, the plain carry)
-  const raceScore = (r, pick) => (st.mode === 'heal' && r.carryNorm != null ? [r.carryNorm, r.carryNormSe] : [mval(r, 'score', pick), mse(r, 'score', pick)]);
-  // A preset's own score: its weight's, or its role's (a healer's: its average over the bosses, each over the middle healer's).
-  const ownScore = (b) => (st.mode === 'heal' ? [b.carryNorm, b.carryNormSe] : [mval(b, 'score', curRole().ownPick(b)), mse(b, 'score', curRole().ownPick(b))]);
+  const raceScore = (r, pick) => [mval(r, 'score', pick), mse(r, 'score', pick)];
+  // A preset's own score: its weight's, or its role's.
+  const ownScore = (b) => raceScore(b, curRole().ownPick(b));
   // A tank's gap to the best preset of its setup (0 for the best), on a boss row or over the four (the build row).
   // Data built before the gaps (no gap field) shows the score as it was.
   const hasGaps = (rows) => curRole().gaps && (rows || []).some((r) => r && 'gap' in r);
   const gapText = (v) => (v == null ? '—' : v === 0 ? '0' : `${v > 0 ? '+' : '−'}${fmtV(Math.abs(v))}`);
-  const evenText = (r, bestLabel) => (r && r.even ? `About even with ${bestLabel}: ${fmtV(Math.abs(r.gap))} raid DPS behind, within the sim's luck (±${fmtV(2 * r.gapSe)}).` : null);
+  const evenText = (r, bestLabel) => (r && r.even ? `About even with ${bestLabel}: ${fmtV(Math.abs(r.gap))} points behind, within the sim's luck (±${fmtV(2 * r.gapSe)}).` : null);
   // The mark for a tank that needs more healing than real raids gave their tank, beyond the sim's error (its scale k of
   // the logs' healing, k - 2 SE > 1): the score has no limit on it. Older data marked deaths at that healing.
   const moreHealingText = (k, se) => `needs ${fmtV(100 * (k - 1))}% more healing than real raids gave${se != null ? ` (± ${fmtV(100 * se)}%)` : ''}`;
@@ -3730,7 +3733,7 @@ export function startReport(dash, events) {
   };
   // A tank's worst boss: the one it is furthest behind its setup's best on, with that gap's error.
   const worstGapNote = (b) => (b.worstGapBoss && b.worstGap
-    ? el('span', { class: 'fv-muted', title: 'The boss this tank is furthest behind the best of its setup on, in raid DPS.', text: `worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` })
+    ? el('span', { class: 'fv-muted', title: 'The boss this tank is furthest behind the best of its setup on, in points.', text: `worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` })
     : null);
   const facIco = (f) => (iconMap() ? iconImg(f === 'Horde' ? 'ui_hordeicon' : 'ui_allianceicon', 'fv-ico') : null);
 
@@ -3831,16 +3834,14 @@ export function startReport(dash, events) {
     const rows = builds.map((b) => {
       const r = o.boss === 'mean' ? b : roleBossRow(b.id, o.boss);
       const best = r && r.gapBest ? builds.find((x) => x.id === r.gapBest) : null;
-      // a healer's average is over the middle healer's on each boss (carryNorm); a boss's score is its own carry
-      const norm = st.mode === 'heal' && o.metric === 'score' && o.boss === 'mean';
-      const sc = st.mode === 'heal' && (o.metric === 'score' || o.metric === 'carry');
-      return { id: b.id, label: `${b.label} (${roleName(b)})`, v: gaps ? r?.gap ?? null : norm ? b.carryNorm : mval(r, o.metric, o.pick),
-        se: gaps ? (r?.gap ? r.gapSe : null) : norm ? b.carryNormSe : mse(r, o.metric === 'carry' ? 'score' : o.metric, o.pick),
-        pse: sc && r ? (norm ? r.carryNormPse : r.carryPse) : null, color: ccol(b.class),
+      const sc = st.mode === 'heal' && o.metric === 'score';
+      return { id: b.id, label: `${b.label} (${roleName(b)})`, v: gaps ? r?.gap ?? null : mval(r, o.metric, o.pick),
+        se: gaps ? (r?.gap ? r.gapSe : null) : mse(r, o.metric, o.pick),
+        pse: sc && r ? r.carryPse : null, color: ccol(b.class),
         icon: specIco(b), name: [el('b', { text: b.label }), el('span', { text: '· ' + roleName(b) }), diesBadge(r, o.boss === 'mean' ? bossName(b.logsScaleMaxBoss ?? b.deathMaxBoss) : null),
           st.mode === 'tank' ? floorBadge(r, (x) => bossName(x) || x) : null].filter(Boolean),
         sub: [tt(raceIco(b.raceIcon), `r:${b.race}:${b.class}`, false, b.id), el('em', { text: b.race }), facIco(b.faction),
-          norm && b.worstBoss ? el('span', { class: 'fv-muted', text: `worst: ${roleEncs().find((e) => e.boss === b.worstBoss)?.name || b.worstBoss} ${f2(b.worstBossNorm)}×` }) : null,
+          sc && o.boss === 'mean' && b.worstBossScore != null ? el('span', { class: 'fv-muted', text: `lowest: ${bossName(b.worstBoss) || b.worstBoss} ${fmtV(b.worstBossScore, 'pts')}` }) : null,
           gaps && o.boss === 'mean' ? worstGapNote(b) : null,
           st.mode === 'heal' && b.utility ? el('span', { class: 'fv-muted', text: `· ${b.utility}` }) : null,
           sc ? cappedNote(r?.carryCapped) : null],
@@ -3912,7 +3913,7 @@ export function startReport(dash, events) {
     const [sv, sse] = ownScore(b), peers = builds.filter((x) => R.ownPick(x) === R.ownPick(b));
     const se = (v) => (v != null ? `± ${fmtV(v)}` : null);
     $('#rs-tiles').replaceChildren(...(st.mode === 'tank' ? [
-      !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `raid DPS behind the best at ${roleName(b)}`,
+      !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `points behind the best at ${roleName(b)}`,
         b.gapSe ? ` · ± ${fmtV(b.gapSe)}` : '', b.even ? ' · about even' : '',
         b.worstGapBoss && b.worstGap ? ` · worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` : '',
         b.needsMoreThanLogs ? ` · ${moreHealingText(b.logsScaleMax, b.logsScaleMaxSe)}` : b.diesAtRaidHealing ? ` · dies in ${fmtV(b.deathMax, '%')} of fights at real raid healing` : ''), D.builds, 'gap', W),
@@ -3921,7 +3922,7 @@ export function startReport(dash, events) {
       tile('Healing needed', fmtV(b.healingNeeded), b.healingNone ? `HPS · no healing is enough on ${b.healingNone} boss${b.healingNone > 1 ? 'es' : ''}` : 'healing per second to stay alive', D.builds, 'healingNeeded', W),
       tile('Damage taken', fmtV(b.dtps), 'per second', D.builds, 'dtps', W),
     ] : [
-      tile('Score', fmtV(sv, '×'), `as ${roleName(b).toLowerCase()}, over the middle healer's${sse != null ? ` · ± ${f2(sse)}` : ''} · damage carried ${fmtV(b.carry, '×')} · worst ${roleEncs().find((e) => e.boss === b.worstBoss)?.name || '—'}`, D.builds, 'carryNorm', W),
+      tile('Score', fmtV(sv, R.unit), `as ${roleName(b).toLowerCase()}${sse != null ? ` · ± ${fmtV(sse, R.unit)}` : ''}${b.worstBossScore != null ? ` · lowest: ${roleEncs().find((e) => e.boss === b.worstBoss)?.name || b.worstBoss} ${fmtV(b.worstBossScore, R.unit)}` : ''}`, D.builds, 'carry', W),
       tile('Rank', b.rank != null ? String(b.rank) : '—', `of ${peers.length} ${roleName(b).toLowerCase()}s`, D.builds, 'rank', W),
       tile('HPS', fmtV(b.hps), 'overhealing included', D.builds, 'hps', W),
       tile('Useful HPS', fmtV(b.ehps), 'overhealing left out', D.builds, 'ehps', W),
@@ -3957,18 +3958,17 @@ export function startReport(dash, events) {
   // the preset on each boss, the average last; a header's tip says what it is (ROLE help)
   const ROLE_COLS = {
     tank: [['score', 'Gap to the best'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken'], ['healingNeeded', 'Healing needed'], ['death', 'Died %', '%'], ['deathElasticity', 'Deaths per healing'], ['biggestHit', 'Biggest hit']],
-    heal: [['score', 'Score', '×'], ['carryNorm', 'Over the middle', '×'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd'], ['carrySlope', 'Slope', 'd'], ['carryScares', 'Scares', 'd'], ['safeCarry', 'Safe', '×'], ['manaAtCarry', 'Mana at score', '%'], ['activeAtCarry', 'Casting at score', '%']],
+    heal: [['score', 'Score', 'pts'], ['hps', 'HPS'], ['ehps', 'Useful HPS'], ['overheal', 'Overheal %', '%'], ['ehPerMana', 'Healing per mana'], ['manaLeft', 'Mana left'], ['tankDeaths', 'Tank deaths', 'd'], ['otherDeaths', 'Other deaths', 'd'], ['carrySlope', 'Slope', 'd'], ['carryScares', 'Scares', 'd'], ['safeCarry', 'Safe', 'pts'], ['manaAtCarry', 'Mana at score', '%'], ['activeAtCarry', 'Casting at score', '%']],
   };
   const COL_HELP = {
     score: 'The score on this boss.', biggestHit: 'The biggest single hit the tank took.',
     tankDied: 'How often the tank dies at the boss\'s normal damage.', otherDied: 'How often someone other than the tank dies at the boss\'s normal damage.',
-    carryNorm: 'The score over the middle healer\'s score on the boss: what the average ranks by.',
     tankDeaths: 'The tanks\' deaths a fight at the boss\'s normal damage, with this healer in the team.', otherDeaths: 'The deaths of players other than the tanks a fight at the boss\'s normal damage, with this healer in the team.',
   };
   const drawRoleBosses = (b) => {
     const D = curDs(), table = $('#rs-bosstab'), pick = curRole().ownPick(b);
     const cols = ROLE_COLS[st.mode];
-    $('#rs-boss-note').textContent = st.mode === 'tank' ? `Gap to the best tank at ${roleName(b)} on each boss, in raid DPS (≈: within the sim's luck of it). Healing needed is in healing per second; "none" means no amount of healing keeps the tank alive. Hover a boss or a heading for more.` : `As ${roleName(b).toLowerCase()}. The score turns the boss's damage up; everything else is at its normal damage. Hover a boss or a heading for more.`;
+    $('#rs-boss-note').textContent = st.mode === 'tank' ? `Gap to the best tank at ${roleName(b)} on each boss, in points (≈: within the sim's luck of it). Healing needed is in healing per second; "none" means no amount of healing keeps the tank alive. Hover a boss or a heading for more.` : `As ${roleName(b).toLowerCase()}. The score turns the boss's damage up; everything else is at its normal damage. Hover a boss or a heading for more.`;
     if (!specWait(table.querySelector('tbody'), [D.bosses, D.encounters].filter(Boolean), b)) return;
     table.querySelector('thead tr').replaceChildren(el('th', { class: 'first', text: 'Boss' }), ...cols.map(([k, l]) => el('th', { class: 'n', text: k === 'score' && curRole().gaps && !hasGaps([b]) ? 'Score' : l, title: COL_HELP[k] || curRole().help[k] || '' })));
     const cell = (r, [k, , unit]) => {
@@ -3996,7 +3996,7 @@ export function startReport(dash, events) {
     const R = curRole(), D = curDs(), host = $('#rs-races'), axis = $('#rr-axis'), card = host.closest('.fv-card');
     $('#rs-races-card').hidden = !D.raceRows;
     if (!D.raceRows || !specWait(host, [D.raceRows, D.raceParts].filter(Boolean), b)) return;
-    const sc = fixedScope('rr', b), pick = R.ownPick(b), tank = st.mode === 'tank';
+    const sc = fixedScope('rr', b), pick = R.ownPick(b), tank = st.mode === 'tank', pts = inPoints();
     $('#rr-note').textContent = `${tank ? `The score at ${roleName(b)}` : `The score as ${roleName(b).toLowerCase()}`}, ${R.meanName.replace(/^Average of/, 'averaged over')}.`;
     $('#rs-races-link').onclick = (e) => { e.stopPropagation(); mst().build = b.id; persist(); hideTip(); showTab('races'); $('.sim-ui').scrollTo({ top: 0 }); };
     const bd = d3.group((D.raceParts ? rowsOf(D.raceParts) : []).filter((q) => q.build === b.id), (q) => q.race);
@@ -4008,13 +4008,14 @@ export function startReport(dash, events) {
       return;
     }
     const fv = (v) => fmtV(v, R.unit);
-    // A part's worth: score points for a tank, for a healer the share of the encounter's damage it carries more.
-    const fd = (v) => (tank ? sgn(v, f1) : `${sgn(100 * v, f1)}%`);
-    const fdLong = (v) => (tank ? `${sgn(v, f1)} score` : `${sgn(100 * v, f1)}% damage carried`);
+    // A part's worth in score points (healing data from before the points: the share of real raids' damage it carries more).
+    const fd = (v) => (pts ? sgn(v, f1) : `${sgn(100 * v, f1)}%`);
+    const fdLong = (v) => (pts ? `${sgn(v, f1)} score` : `${sgn(100 * v, f1)}% damage carried`);
+    const fdSe = (se) => (pts ? f1(se) : `${f2(100 * se)}%`);
     const best = rows[0].v;
-    // the gap to the best race: a share of its score for a healer (always above 0), points for a tank (can be below 0)
-    const gap = (v) => (tank ? `−${fmtV(best - v)}` : `−${f2(100 * (1 - v / best))}%`);
-    const unitName = tank ? 'points' : '× damage';
+    // the gap to the best race, in points too
+    const gap = (v) => (pts ? `−${fmtV(best - v)}` : `−${f2(100 * (1 - v / best))}%`);
+    const unitName = pts ? 'points' : '× damage';
     // A race's pieces: base stats, then each racial that does something here, in the race's order, so the pieces end
     // at the race's score. One that changes nothing gets its reason after the race's name instead, like the DPS card;
     // one within its error of nothing keeps its piece, so the bar still adds up, but no caption or sign: its reason
@@ -4032,7 +4033,7 @@ export function startReport(dash, events) {
       r.tie = p && isTie(r.v, raceSe(r, p), p.v, 0) ? tieText(p.race, r.v, raceSe(r, p), p.v, 0, unitName) : null;
     }
     const ends = rows.flatMap((r) => r.segs.flatMap((sg) => [sg.from || sg.to, sg.to]).concat(r.se != null ? [r.v - r.se, r.v + r.se] : [r.v]));
-    const hi = d3.max(ends), lo0 = d3.min(ends), span = Math.max(hi - lo0, tank ? 4 : 0.02);
+    const hi = d3.max(ends), lo0 = d3.min(ends), span = Math.max(hi - lo0, pts ? 4 : 0.02);
     const lo = lo0 >= 0 ? Math.max(0, lo0 - 0.35 * span) : lo0 - 0.35 * span;
     const x = (v) => (100 * (Math.max(lo, v) - lo)) / (hi - lo || 1);
     const kinds = new Set();
@@ -4054,7 +4055,7 @@ export function startReport(dash, events) {
         el('span', { class: 'nm' }, nm, r.isPreset ? el('i', { 'data-zone': '', text: 'preset race' }) : null, ...idle),
         el('span', { class: 'end', 'data-zone': '' }, el('small', {}, r.tie ? tieMark(r.tie, false) : null, r.tie ? ' ' : null, i === 0 ? '★ best' : gap(r.v)),
           el('b', { text: fv(r.v) })),
-        track, partCaps(r.segs.filter((sg) => !sg.noise), x, fd, tank ? 0.05 : 0.0005, icon), el('div', { class: 'fv-rsub' }, el('span', { text: sub(r) })));
+        track, partCaps(r.segs.filter((sg) => !sg.noise), x, fd, pts ? 0.05 : 0.0005, icon), el('div', { class: 'fv-rsub' }, el('span', { text: sub(r) })));
       hoverZones(row, (zone, node, pinned) => {
         const cr = card.getBoundingClientRect(), rw = row.getBoundingClientRect();
         const title = tipTitle(r.race, b.label, raceIco(r.raceIcon));
@@ -4073,14 +4074,14 @@ export function startReport(dash, events) {
             if (low && rows.length > 1) {
               const d = sg.v - baseOf(low);
               sub2.push(el('span', { class: 'fv-tip-m', text: low.race === r.race ? 'The weakest base stats here.'
-                : Math.abs(d) < (tank ? 0.05 : 0.0005) ? `Same as ${low.race}, the weakest here.` : `${fd(d).slice(1)}${tank ? ' points' : ''} above ${low.race}, the weakest here.` }));
+                : Math.abs(d) < (pts ? 0.05 : 0.0005) ? `Same as ${low.race}, the weakest here.` : `${fd(d).slice(1)}${pts ? ' points' : ''} above ${low.race}, the weakest here.` }));
             }
           } else if (sg && sg.r && sg.noise) {
             name = shortLabel(sg.label);
-            sub2.push(el('span', { class: 'fv-tip-m', text: `${NOISE[0].toUpperCase() + NOISE.slice(1)}: ${fd(sg.v)}, within its error of ±${tank ? f1(sg.r.se) : f2(100 * sg.r.se) + '%'}.` }));
+            sub2.push(el('span', { class: 'fv-tip-m', text: `${NOISE[0].toUpperCase() + NOISE.slice(1)}: ${fd(sg.v)}, within its error of ±${fdSe(sg.r.se)}.` }));
           } else if (sg && sg.r) {
             name = `${sg.label} ${fdLong(sg.v)}`;
-            if (sg.r.se) sub2.push(el('span', { class: 'fv-tip-m', text: `Error ±${tank ? f1(sg.r.se) : f2(100 * sg.r.se) + '%'}.` }));
+            if (sg.r.se) sub2.push(el('span', { class: 'fv-tip-m', text: `Error ±${fdSe(sg.r.se)}.` }));
           }
           if (!name) return;
           const text = info?.text;
@@ -4096,7 +4097,7 @@ export function startReport(dash, events) {
         const lines = tank
           ? [tipKey(fv(r.v), 'Score', r.se != null ? `± ${fmtV(r.se)}` : null), `Safe DPS ${fmtV(r.safeDps)}, ${fmtV(r.tps)} threat per second.`,
             `Takes ${fmtV(r.dtps)} damage per second and ${r.healingNeeded == null ? 'no amount of healing keeps it alive on every boss' : `needs ${fmtV(r.healingNeeded)} healing per second`}.`]
-          : [tipKey(fv(r.v), 'Score', r.se != null ? `± ${f2(r.se)}` : null), `Useful HPS ${fmtV(r.ehps)}, HPS ${fmtV(r.hps)}, ${fmtV(r.overheal, '%')} overheal.`,
+          : [tipKey(fv(r.v), 'Score', r.se != null ? `± ${fv(r.se)}` : null), `Useful HPS ${fmtV(r.ehps)}, HPS ${fmtV(r.hps)}, ${fmtV(r.overheal, '%')} overheal.`,
             `${fmtV(r.manaLeft)} mana left at the end.`];
         showTip(card, end ? at.right - cr.left : Math.max(8, at.left - cr.left), at.bottom - cr.top + 4, title,
           [...lines, r.isPreset ? el('span', { class: 'fv-tip-m', text: 'The race the preset plays.' }) : null, r.tie ? tipNote('≈ ', r.tie) : null, null], { below: true, pinned, end, hl: row });

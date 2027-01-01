@@ -1,5 +1,5 @@
 {
- "_about": "The Consumables tab config of the three Protection presets, as data/enhancement_shaman/consumables/slots.json (its _about has the fields). Everything is simmed in tank score. cur_from_request: the consumables each preset's own request has are the ones the list uses. Protection potions aren't here, since each is for one boss.",
+ "_about": "The Consumables tab config of the three Protection presets, as data/enhancement_shaman/consumables/slots.json (its _about has the fields). Everything is simmed in tank score. cur_from_request: the consumables each preset's own request has are the ones the list uses. \"cast\" in a job: the rotation only uses what it lists, so the job adds the use (steps/cons_sims.py, add_cast). Explosives and Oil of Immolation go right after a swing, since using one restarts it. Protection potions aren't here, since each is for one boss.",
  "cur_from_request": true,
  "groups": [["Recovery", ["potion", "conj"]], ["Combat", ["sapper", "explosive", "immolation", "flurry", "crystal", "arthas"]], ["Buffs 1h+", ["flask", "armor", "health", "alcohol"]], ["Buffs <1h", ["crit", "agi", "str", "ap", "zanza", "chili", "food", "mh", "sp", "fire", "force"]]],
  "extra": {},
@@ -85,12 +85,12 @@
    {"id": 13442, "what": "45-75 rage · +60 Strength", "sim": ["pot_MightyRagePotion", "pot_none"]},
    {"id": 13455, "what": "+2000 armor for 2 min", "sim": ["pot_GreaterStoneshieldPotion", "pot_none"]},
    {"id": 4623, "what": "+1000 armor for 90 sec", "sim": ["pot_LesserStoneshieldPotion", "pot_none"]},
-   {"id": 13446, "what": "1313-2188 health", "sim": ["pot_MajorHealingPotion", "pot_none"]},
+   {"id": 13446, "what": "1313-2188 health", "stats": {}, "note": "An emergency heal, which the score can't value"},
    {"id": 250943, "what": "+80 attack power", "sim": ["pot_MajorFrenzyPotion", "pot_none"]},
    {"id": 5633, "what": "30-60 rage", "sim": ["pot_GreatRagePotion", "pot_none"]}
   ]},
   {"key": "conj", "title": "Healthstone", "use": true, "uses": {"every": 120, "src": "2 min cooldown"}, "note": "From a warlock", "items": [
-   {"id": 9421, "what": "1800 health", "sim": ["conj_ConjuredMajorHealthstone", "conj_none"]}
+   {"id": 9421, "what": "1800 health", "stats": {}, "note": "An emergency heal, which the score can't value"}
   ]},
   {"key": "sapper", "title": "Goblin Sapper Charge", "use": true, "items": [
    {"id": 10646, "what": "450-750 Fire around you · 5 min", "sim": ["sapper_SapperGoblinSapper", "sapper_none"], "uses": {"every": 300, "src": "5 min cooldown"}}
@@ -181,20 +181,17 @@
   "pot_none": {"player.consumes.defaultPotion": null},
   "pot_GreaterStoneshieldPotion": {"player.consumes.defaultPotion": "GreaterStoneshieldPotion"},
   "pot_LesserStoneshieldPotion": {"player.consumes.defaultPotion": "LesserStoneshieldPotion"},
-  "pot_MajorHealingPotion": {"player.consumes.defaultPotion": "MajorHealingPotion"},
   "pot_MajorFrenzyPotion": {"player.consumes.defaultPotion": "MajorFrenzyPotion"},
   "pot_GreatRagePotion": {"player.consumes.defaultPotion": "GreatRagePotion"},
-  "conj_ConjuredMajorHealthstone": {"player.consumes.defaultConjured": "ConjuredMajorHealthstone"},
-  "conj_none": {"player.consumes.defaultConjured": null},
   "sapper_SapperGoblinSapper": {"player.consumes.sapperExplosive": "SapperGoblinSapper"},
   "sapper_none": {"player.consumes.sapperExplosive": null},
-  "filler_ExplosiveGoblinLandMine": {"player.consumes.fillerExplosive": "ExplosiveGoblinLandMine"},
+  "filler_ExplosiveGoblinLandMine": {"player.consumes.fillerExplosive": "ExplosiveGoblinLandMine", "cast": {"spellId": {"itemId": 4395}, "condition": {"cmp": {"op": "OpGe", "lhs": {"autoTimeToNext": {"autoType": "MainHand"}}, "rhs": {"math": {"op": "OpSub", "lhs": {"autoSwingTime": {"autoType": "MainHand"}}, "rhs": {"const": {"val": "0.4s"}}}}}}}},
   "filler_none": {"player.consumes.fillerExplosive": null},
-  "filler_ExplosiveDenseDynamite": {"player.consumes.fillerExplosive": "ExplosiveDenseDynamite"},
-  "filler_ExplosiveThoriumGrenade": {"player.consumes.fillerExplosive": "ExplosiveThoriumGrenade"},
-  "oil_on": {"player.consumes.miscConsumes.oilOfImmolation": true},
+  "filler_ExplosiveDenseDynamite": {"player.consumes.fillerExplosive": "ExplosiveDenseDynamite", "cast": {"spellId": {"itemId": 18641}, "condition": {"cmp": {"op": "OpGe", "lhs": {"autoTimeToNext": {"autoType": "MainHand"}}, "rhs": {"math": {"op": "OpSub", "lhs": {"autoSwingTime": {"autoType": "MainHand"}}, "rhs": {"const": {"val": "0.4s"}}}}}}}},
+  "filler_ExplosiveThoriumGrenade": {"player.consumes.fillerExplosive": "ExplosiveThoriumGrenade", "cast": {"spellId": {"itemId": 15993}, "condition": {"cmp": {"op": "OpGe", "lhs": {"autoTimeToNext": {"autoType": "MainHand"}}, "rhs": {"math": {"op": "OpSub", "lhs": {"autoSwingTime": {"autoType": "MainHand"}}, "rhs": {"const": {"val": "0.4s"}}}}}}}},
+  "oil_on": {"player.consumes.miscConsumes.oilOfImmolation": true, "cast": {"spellId": {"itemId": 8956}, "condition": {"cmp": {"op": "OpGe", "lhs": {"autoTimeToNext": {"autoType": "MainHand"}}, "rhs": {"math": {"op": "OpSub", "lhs": {"autoSwingTime": {"autoType": "MainHand"}}, "rhs": {"const": {"val": "0.4s"}}}}}}}},
   "oil_none": {"player.consumes.miscConsumes.oilOfImmolation": null},
-  "flurry_on": {"player.consumes.miscConsumes.jujuFlurry": true},
+  "flurry_on": {"player.consumes.miscConsumes.jujuFlurry": true, "cast": {"spellId": {"spellId": 16322}}},
   "flurry_none": {"player.consumes.miscConsumes.jujuFlurry": null},
   "crystal_on": {"raid.debuffs.crystalYield": true},
   "crystal_none": {"raid.debuffs.crystalYield": null},

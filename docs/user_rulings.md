@@ -48,7 +48,23 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - A list scores everything but the uses on a 170s fight, because there's little or no time to regen
   mana between fights (user, 2026-11-20, 170s since 2026-12-21). See [How uses count](bis_lists.md#how-uses-count).
 - The dungeon ranking values each use on a 90s fight, for the short pulls and the 30s equip cooldown
-  of a swapped in usable item (user, 2026-11-20).
+  of a swapped in usable item (user, 2026-11-20). Changed on 2027-01-01 (below) for every spec with
+  no dungeon list of its own. Enhancement's dungeon list still follows it.
+- The one list of each DPS spec values each use on the DPS Report's own fight length (170s, the
+  request's `encounter.duration`), the fight it is the report's gear for. We don't double the sims
+  with a second trinket ranking or trinket swaps in the report: BayovCore's Auto Swap values each
+  use for the next fight's length in game ("use same fight length we sim ... No need for trinket
+  swaps in report", user, 2027-01-01).
+- The two picked trinkets of a list are the mainstays: what you wear all the time. They may have a use.
+  Some trinkets are only swaps for when their conditions hold: Chained Essence of Eranikus (10455),
+  Cannonball Runner (13382), Smokey's Lighter (13171), Barov Peasant Caller (14022) and Everlook
+  Pathcarver (274759). They do almost nothing until pressed. No list picks one, the user's own lists
+  included, and no DPS Report build of either faction wears one. The next best trinket takes its place
+  ("I consider eranikus to be a 'swap' I can use when conditions are met", user, 2027-01-01). Every list
+  still ranks them and marks the conditions they win under, for Auto Swap and the usables. They are
+  `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or
+  publish with a build that wears one or a list that picks one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
+  user before another trinket becomes a swap.
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
 - A use counts in the main rank, so a trinket with a strong use can be the overall BiS. Items with a
@@ -67,6 +83,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   toggles with a tooltip per option, not one combined toggle (user, 2026-12-30).
 - The old "over hit cap" tooltip row is gone. BiS ranks and scores follow the Hit and Exp cap toggles, and the
   item tooltip's BiS section shows the other cap side in a dim line ("Hit 8%+", "Exp 4.6%+") (user, 2026-12-31).
+- On the BiS page and in BayovCore, a trinket's gain over the user's own gear is over the two best trinkets they own,
+  worn or in bags or bank, not the ones they have on (user, 2027-01-01). Every other slot compares with what they wear.
+  The page picks the two with the sim (`swapsim.base`), BayovCore by the stat weights (`M.ourTrinkets`).
 - BiS and upgrade gains and losses show as DPS everywhere, on the page and in BayovCore: "+6.8 DPS", "-4.4 DPS",
   "4.4 DPS behind". Never as a percent (user, 2026-12-31).
 - Only a feature that judges equipping a bag item right now (BayovCore Upgrades) may use current hit (user, 2026-12-28).

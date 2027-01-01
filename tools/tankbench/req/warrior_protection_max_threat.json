@@ -30,7 +30,7 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278322,
+                  "id": 278685,
                   "enchant": 1885
                 },
                 {
@@ -55,18 +55,18 @@
                   "id": 284716
                 },
                 {
-                  "id": 10455
-                },
-                {
                   "id": 18466
                 },
                 {
-                  "id": 14555,
+                  "id": 278939
+                },
+                {
+                  "id": 280207,
                   "enchant": 8721
                 },
                 {
                   "id": 19321,
-                  "enchant": 1704
+                  "enchant": 1886
                 },
                 {
                   "id": 278666
@@ -185,6 +185,35 @@
                     }
                   },
                   "notes": "Eureka! on cooldown. Other races can ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 18370
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                          "const": {
+                            "val": "60s"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "When Vigilance Charm is worn, it's pressed in the last 60 sec. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Any other on-use trinket on cooldown from the pull, off the global cooldown."
                 },
                 {
                   "action": {

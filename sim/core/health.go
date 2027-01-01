@@ -125,6 +125,36 @@ func (hb *healthBar) CurrentHealthPercent() float64 {
 	return hb.currentHealth / hb.unit.stats[stats.Health]
 }
 
+// GainMaxHealth raises the max health for a while, and current health by as much.
+func (unit *Unit) GainMaxHealth(sim *Simulation, amount float64, metrics *ResourceMetrics) {
+	old := unit.MaxHealth()
+	unit.AddStatDynamic(sim, stats.Health, amount)
+	unit.GainHealth(sim, unit.MaxHealth()-old, metrics)
+}
+
+// LoseMaxHealth takes a raise of the max health off again, and as much off current health, down to 1
+// at the least. Last Stand's fade does that in Forever's logs (wowsims/forever's EV-0235: 74 of 77
+// fades). It's no damage taken, so DTPS and TMI don't count it.
+func (unit *Unit) LoseMaxHealth(sim *Simulation, amount float64) {
+	hb := &unit.healthBar
+	oldMax, oldHealth := unit.MaxHealth(), hb.currentHealth
+	unit.AddStatDynamic(sim, stats.Health, -amount)
+	lost := oldMax - unit.MaxHealth()
+	newHealth := afterMaxHealthLoss(oldHealth, lost)
+	if ts := unit.tankScore; ts != nil {
+		ts.maxHealthLost(sim, unit, lost)
+	}
+	if newHealth != oldHealth {
+		hb.record(sim, oldHealth)
+	}
+	hb.currentHealth = newHealth
+	sim.sightEpoch++
+}
+
+func afterMaxHealthLoss(health, lost float64) float64 {
+	return min(health, max(1, health-lost))
+}
+
 // effectiveHealing is the part of a heal of amount that the unit is missing, the rest being
 // overhealing. A unit without a health bar (a target dummy) takes all of it.
 func (unit *Unit) effectiveHealing(amount float64) float64 {

@@ -65,7 +65,7 @@
     "notes": "Life Tap when the mana runs low or the filler costs more than is left."
    },
    {
-    "notes": "Bane of Doom when it lands before the fight ends, its tick at least 1 sec after the trinket comes back, so the 2 min cooldowns fired beside the trinket are up for it.",
+    "notes": "Bane of Doom when it lands before the fight ends.",
     "action": {
      "castSpell": {
       "spellId": {
@@ -95,50 +95,6 @@
           "rhs": {
            "const": {
             "val": "60s"
-           }
-          }
-         }
-        },
-        {
-         "not": {
-          "val": {
-           "and": {
-            "vals": [
-             {
-              "cmp": {
-               "lhs": {
-                "spellTimeToReady": {
-                 "spellId": {
-                  "itemId": 10455
-                 }
-                }
-               },
-               "op": "OpGt",
-               "rhs": {
-                "const": {
-                 "val": "59s"
-                }
-               }
-              }
-             },
-             {
-              "cmp": {
-               "lhs": {
-                "spellTimeToReady": {
-                 "spellId": {
-                  "itemId": 10455
-                 }
-                }
-               },
-               "op": "OpLt",
-               "rhs": {
-                "const": {
-                 "val": "60s"
-                }
-               }
-              }
-             }
-            ]
            }
           }
          }
@@ -529,7 +485,7 @@
     "id": 272438
    },
    {
-    "id": 13382
+    "id": 18467
    },
    {
     "id": 278221,

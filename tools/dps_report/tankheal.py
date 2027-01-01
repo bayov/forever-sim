@@ -66,9 +66,9 @@ Healing: every request in tools/healbench/req, `healbench -carry -role tank|raid
 (files ending _raid are raid healers), at the logs' median kill, the bench's seed (101) on labeled random streams, each
 preset one healer of the split team (docs/healing_sim.md, The score: split teams, 2026-12-21: a 20-player raid's 4
 healers, 1 on the tanks and 3 on the raid, the stand-ins healscore.DefaultStandIns): the score is the
-damage carried at the role's fixed deaths line (healscore.TankLineDeaths, RaidLineDeaths), with its error and the paired errors of the gaps between presets (the same
-fights), and the presets rank by the normalized mean (each boss's carry over the role's median carry there, averaged
-over the four boss files); the plain mean carry and the worst boss ride along, and so do the mana left and the share of
+damage carried at the role's fixed deaths line (healscore.TankLineDeaths, RaidLineDeaths) in points (times heal_scale.json's
+pointsPerCarry, score_scale.py; healbench's outputs and its carry cache stay raw), with its error and the paired errors of the gaps between presets (the same
+fights), and the presets rank by its mean over the four boss files; the lowest boss rides along, and so do the mana left and the share of
 the fight spent casting at the carry (manaAtCarry, activeAtCarry), which say when mana is not what decides.
 Races (bench_races.py, into <mode>/races.jsonl): each preset at every race its class can be (run_build.CLASS_RACES),
 with every racial left out (off) and each racial part left out (off:<part>), per-fight values from seed 1 with labeled
@@ -212,9 +212,9 @@ def bins():
 
 
 def main_carries(out, stem):
-    """A healing preset's damage carried on each boss in the main run (the race sims' starting scales)."""
+    """A healing preset's damage carried on each boss in the main run, raw (the race sims' starting scales)."""
     role = heal_role(stem)
-    return {b: heal_rows(open(os.path.join(out, f'{role}_{b}.txt')).read())[stem]['carry'] for b in BOSSES}
+    return {b: heal_rows(open(os.path.join(out, f'{role}_{b}.txt')).read(), 1)[stem]['carry'] for b in BOSSES}
 
 
 def race_sims(mode, stems, out):
@@ -642,7 +642,7 @@ PROBE_P = int(os.environ.get('TANKHEAL_PROBE_P', 2))  # presets at a time, each 
 CHECK_DIR = os.path.join(D, 'probe_check', 'bench')  # a check's probes and audit.json, by mode (hydrate empties it)
 # the report switches sim/core/report_switches.go reads: each one set in the caller's environment changes the sims
 SWITCH_VARS = ('DASH_NAMES', 'DASH_SPLITS', 'DASH_RACIALS_OFF', 'DASH_RACIALS_OFF_CLASS', 'DASH_ASSUME')
-PROBE_SCRIPTS = ('tankheal.py', 'bench_races.py', 'adaptive.py', 'dashpaths.py', 'run_build.py', 'probe_cli.py')
+PROBE_SCRIPTS = ('tankheal.py', 'bench_races.py', 'adaptive.py', 'score_scale.py', 'dashpaths.py', 'run_build.py', 'probe_cli.py')
 # healbench -tank, -filler and the stand-in healers (healscore.DefaultStandIns: every preset's team holds them)
 HEAL_RAID = ('tools/tankbench/req/warrior_protection.json', 'tools/dps_report/req/mage__frost.json') + tuple(
     f'tools/healbench/req/{s}{r}.json' for r in ('', '_raid') for s in ('priest_holy', 'shaman_restoration', 'paladin_holy', 'druid_restoration'))
@@ -678,6 +678,7 @@ def probe_key(mode, stem, settings):
          'switches': {v: os.environ[v] for v in SWITCH_VARS if v in os.environ}}
     if mode == 'heal':
         k['raid'] = {p: file_hash(os.path.join(TREE, p)) for p in HEAL_RAID}
+        k['scoreScale'] = bench_races.HEAL_SCALE
     return hashlib.sha256(json.dumps(k, sort_keys=True).encode()).hexdigest()[:20]
 
 
@@ -1168,13 +1169,15 @@ def tank_header(text):
     return h
 
 
-def heal_rows(text):
-    out, pse = {}, heal_pse(text)
+def heal_rows(text, scale=bench_races.HEAL_SCALE):
+    """healbench's table: {stem: row}, its carries and their errors in points (scale 1: the raw carry)."""
+    out, pse = {}, heal_pse(text, scale)
+    pts = lambda v: None if v is None else round(scale * v, 4)
     for r in table(text):
         fl = re.match(r'([\d.]+)% tank, ([\d.]+)% other', r.get('Death floor', ''))
         oom = r['OOM at']
         out[r['Healer']] = {
-            'carry': _num(r['Carry']), 'carrySe': _num(r.get('Carry SE', '')), 'carryPse': pse.get(r['Healer'], {}),
+            'carry': pts(_num(r['Carry'])), 'carrySe': pts(_num(r.get('Carry SE', ''))), 'carryPse': pse.get(r['Healer'], {}),
             # 'saturated' (the carry is at least this) or 'floored' (at most this) when the search never crossed the line
             'carryCapped': r.get('Capped') if r.get('Capped') in ('saturated', 'floored') else None,
             'tankDeaths': _num(r.get('Tank deaths', '')), 'otherDeaths': _num(r.get('Other deaths', '')),
@@ -1189,7 +1192,7 @@ def heal_rows(text):
             'carryScares': _num(r.get('Scares at carry', '')),
             # the damage at which 2% of fights have a death in the role (healbench -safe): how far from deathless the team
             # is, shown, not scored; '>=1.8' / '<=0.5' when its search never crossed (capped, the bound kept)
-            'safeCarry': _num(r.get('Safe carry', '').lstrip('<>=')), 'safeCarrySe': _num(r.get('Safe carry SE', '')),
+            'safeCarry': pts(_num(r.get('Safe carry', '').lstrip('<>='))), 'safeCarrySe': pts(_num(r.get('Safe carry SE', ''))),
             'safeCarryCapped': {'>': 'saturated', '<': 'floored'}.get(r.get('Safe carry', '')[:1]),
             # at the carry, between the lattice's two bracketing sims: the healer's mana left at the end over its mana at the
             # start, and the share of the fight it spent casting (%): a high mana share says mana is not what decides there
@@ -1197,14 +1200,14 @@ def heal_rows(text):
     return out
 
 
-def heal_pse(text):
-    """The paired errors of the carry gaps below healbench's table: {stem: {other stem: error}} (the same fights)."""
+def heal_pse(text, scale=bench_races.HEAL_SCALE):
+    """The paired errors of the carry gaps below healbench's table, in points: {stem: {other stem: error}} (the same fights)."""
     part = text.split('Paired SE of the carry gap', 1)
     if len(part) < 2:
         return {}
     out = {}
     for r in table(part[1]):
-        out[r['Healer']] = {k: float(v) for k, v in r.items() if k != 'Healer' and re.match(r'^[\d.]+$', v)}
+        out[r['Healer']] = {k: round(scale * float(v), 4) for k, v in r.items() if k != 'Healer' and re.match(r'^[\d.]+$', v)}
     return out
 
 
@@ -1420,14 +1423,16 @@ def secs(n):
 def objective_text():
     """The Method text's numbers of the tank score ({name} in tankheal_text/tank.md), from tools/tankscore's constants
     and its threat need file (bench_races.go_consts and threat_curve), so the page can't show other numbers than the
-    score uses: the threat need D's 5th, 95th and 50th percentiles and its mean, the SafeDPS it counts in full up to
-    (its 1st percentile), and what a few SafeDPS count for."""
+    score uses: the score scale (tankscore.ScoreScale) and the raid DPS a point is, the threat need D's 5th, 95th and
+    50th percentiles and its mean, the SafeDPS it counts in full up to (its 1st percentile), and what a few SafeDPS
+    count for."""
     q = bench_races.threat_need_quantiles()
     mean = float(((q[:-1] + q[1:]) / 2).mean())  # E[D], tankscore.ThreatCurve.Mean
     r = lambda x, k: f'{round(x / k) * k:,.0f}'  # noqa: E731
     ex = [f'{x:,} Safe DPS counts as about {float(bench_races.threat_curve(x)):,.0f}' if i == 0 else
           f'{x:,} as {float(bench_races.threat_curve(x)):,.0f}' for i, x in enumerate((1200, 1500, 2000, 3000))]
-    return {'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
+    return {'score_scale': f'{bench_races.TANK_SCALE:g}', 'score_point_dps': f'{1 / bench_races.TANK_SCALE:g}',
+            'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
             'healer_hps': f'{bench_races.HEALER_HPS:,.0f}', 'threat_need_low': r(q[5], 10), 'threat_need_high': r(q[95], 100),
             'threat_need_median': r(q[50], 10), 'threat_need_mean': r(mean, 50), 'threat_full': r(q[1], 100),
             'threat_examples': ', '.join(ex[:-1]) + ' and ' + ex[-1]}
@@ -1447,12 +1452,19 @@ def heal_line_text(src=os.path.join(HERE, '..', 'healscore', 'healscore.go')):
     return out
 
 
+def heal_scale_text():
+    """The Method text's numbers of the healing scale: the points of the damage real raids took ({heal_points}), of 20%
+    more and less of it, and of 1% of it, so the page can't show another scale than the score uses."""
+    k = bench_races.HEAL_SCALE
+    return {'heal_points': f'{k:,.0f}', 'heal_points_120': f'{1.2 * k:,.0f}', 'heal_points_80': f'{0.8 * k:,.0f}', 'heal_points_1pct': f'{k / 100:g}'}
+
+
 def method_rows(md2html, mode, T, encs):
     if mode == 'tank':
         lst = '\n'.join(f"- **{e['name']}** ({secs(e['duration'])}): {T['Bosses'][e['boss']]}" for e in encs)
     else:
         lst = '\n'.join(f"- **{e['name']}** (tank {secs(e['tankDuration'])}, raid {secs(e['raidDuration'])}): {T['Bosses'][e['boss']]}" for e in encs)
-    fill = dict(objective_text(), **heal_line_text(), bosses=lst)
+    fill = dict(objective_text(), **heal_line_text(), **heal_scale_text(), bosses=lst)
     rows = []
     for i, (t, body) in enumerate(T['Method']):
         body = re.sub(r'\{(\w+)\}', lambda m: fill[m[1]] if m[1] in fill else m[0], body)
@@ -1497,64 +1509,18 @@ def leak_check(mode, sets):
 
 # ---------------------------------------------------------------- build
 
-def heal_norm(per, stems):
-    """Each healing preset's carry on a boss over the median carry of its role's presets there (carryNorm, its paired errors
-    carryNormPse by preset id), in place in per ({stem: {boss: row}}): the normalized mean averages these, so a boss whose
-    carries all run high or low weighs the same as the others."""
-    for role in ('tank', 'raid'):
-        mine = [s for s in stems if heal_role(s) == role]
-        for b in BOSSES:
-            ks = sorted(per[s][b]['carry'] for s in mine if b in per.get(s, {}) and per[s][b].get('carry') is not None)
-            if not ks:
-                continue
-            med = ks[len(ks) // 2] if len(ks) % 2 else (ks[len(ks) // 2 - 1] + ks[len(ks) // 2]) / 2
-            # the median's own presets (one, or the two it averages): it is a carry with its own luck
-            have = sorted((per[s][b]['carry'], s) for s in mine if b in per.get(s, {}) and per[s][b].get('carry') is not None)
-            mids = [have[len(have) // 2][1]] if len(have) % 2 else [have[len(have) // 2 - 1][1], have[len(have) // 2][1]]
-            for s in mine:
-                r = per.get(s, {}).get(b)
-                if r is None or r.get('carry') is None:
-                    continue
-                r['median'] = round(med, 4)
-                r['carryNorm'] = round(r['carry'] / med, 4)
-                r['carryNormSe'] = heal_norm_se(per, s, b, mids, med)
-                r['carryNormPse'] = {o: round(x / med, 5) for o, x in (r.get('carryPse') or {}).items()}
-
-
-def heal_norm_se(per, s, boss, mids, med):
-    """The error of a preset's carry over the median on a boss, the median's own luck included: the error of the carry less
-    the median, (c - m) / m, from the bench's paired errors on the same fights (heal_norm's mids: the median's preset, or
-    the two it averages: Var(c - (a + b) / 2) = Var(c - a) / 2 + Var(c - b) / 2 - Var(a - b) / 4). The median's own
-    preset is 1 by construction, so its error is 0 with one middle preset. Without paired errors, the carry's error over
-    the median, as if the median were exact."""
-    r = per[s][boss]
-
-    def pse(x, y):
-        if x == y:
-            return 0.0
-        return (per[x][boss].get('carryPse') or {}).get(bid_of(y))
-
-    ps = [pse(s, m) for m in mids] + ([pse(mids[0], mids[1])] if len(mids) == 2 else [])
-    if any(p is None for p in ps):
-        return round(r['carrySe'] / med, 5) if r.get('carrySe') is not None else None
-    var = ps[0] ** 2 if len(mids) == 1 else ps[0] ** 2 / 2 + ps[1] ** 2 / 2 - ps[2] ** 2 / 4
-    return round(math.sqrt(max(var, 0)) / med, 5)
-
-
 def heal_agg(sc):
-    """A healing preset's mean over the bosses (sc: its rows, every boss): the mean carry and its error, the normalized mean
-    (heal_norm) and its paired errors to the other presets, and its worst boss by the normalized carry. The bosses' errors
-    add as independent: each boss runs on its own iterations (healscore.Fight.SeedOffset)."""
+    """A healing preset's mean over the bosses (sc: its rows, every boss): the mean score in points with its error and its
+    paired errors to the other presets, and the boss it scores lowest on. The bosses' errors add as independent: each boss
+    runs on its own iterations (healscore.Fight.SeedOffset)."""
     if len(sc) != len(BOSSES) or any(r.get('carry') is None for r in sc):
-        return {'carry': None, 'carrySe': None, 'carryNorm': None, 'carryNormSe': None, 'carryPse': {}, 'carryNormPse': {}, 'worstBoss': None}
+        return {'carry': None, 'carrySe': None, 'carryPse': {}, 'worstBoss': None, 'worstBossScore': None}
     n = len(sc)
-    se = lambda xs: round(math.sqrt(sum(x * x for x in xs)) / n, 5) if all(x is not None for x in xs) else None
-    pse = lambda key: {o: round(math.sqrt(sum(r[key][o] ** 2 for r in sc)) / n, 5)
-                       for o in sc[0].get(key, {}) if all(o in r.get(key, {}) for r in sc)}
-    worst = min(zip(BOSSES, sc), key=lambda br: br[1]['carryNorm'])
-    return {'carry': round(sum(r['carry'] for r in sc) / n, 4), 'carrySe': se([r.get('carrySe') for r in sc]),
-            'carryNorm': round(sum(r['carryNorm'] for r in sc) / n, 4), 'carryNormSe': se([r.get('carryNormSe') for r in sc]),
-            'carryPse': pse('carryPse'), 'carryNormPse': pse('carryNormPse'), 'worstBoss': worst[0], 'worstBossNorm': worst[1]['carryNorm'],
+    se = lambda xs: round(math.sqrt(sum(x * x for x in xs)) / n, 3) if all(x is not None for x in xs) else None
+    worst = min(zip(BOSSES, sc), key=lambda br: br[1]['carry'])
+    return {'carry': round(sum(r['carry'] for r in sc) / n, 2), 'carrySe': se([r.get('carrySe') for r in sc]),
+            'carryPse': {o: se([r['carryPse'][o] for r in sc]) for o in sc[0].get('carryPse', {}) if all(o in r.get('carryPse', {}) for r in sc)},
+            'worstBoss': worst[0], 'worstBossScore': worst[1]['carry'],
             # the bosses whose carry is only a bound ({boss: 'saturated' | 'floored'}), None when every one was bracketed
             'carryCapped': {b: r['carryCapped'] for b, r in zip(BOSSES, sc) if r.get('carryCapped')} or None}
 
@@ -1641,6 +1607,22 @@ def race_results(src):
     return out
 
 
+def heal_points(rs):
+    """race_results' healing rows in points, in place: a row simmed before the scores were points (no scoreScale) holds the
+    raw carry, and a pack can hold both (a --stale run keeps rows), so each is scaled from its own unit."""
+    for r in (r for races in rs.values() for vs in races.values() for r in vs.values()):
+        f = bench_races.HEAL_SCALE / r.get('scoreScale', 1)
+        if f == 1:
+            continue
+        for k in ('carry', 'diff', 'pseBase'):
+            if r.get(k) is not None:
+                r[k] *= f
+        for k in ('carryBosses', 'pse'):
+            r[k] = {o: None if x is None else x * f for o, x in (r.get(k) or {}).items()}
+        r['scoreScale'] = bench_races.HEAL_SCALE
+    return rs
+
+
 def split_parts(cls, race, v, key):
     """Each racial part's share of the race's gap over its base stats, from its race sims (v: variant -> row), and its
     error: a part alone is the race less "off"; two parts are split by their average contribution (Shapley), so they
@@ -1673,7 +1655,7 @@ def split_parts(cls, race, v, key):
     return out
 
 
-def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
+def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
     """The preset's race rows and their racial parts. Every race comes from the race sims (one set of fights), moved by
     the preset race's gap to its main-run numbers, so the preset race's row is the main run's and the gaps between
     races are the paired ones. Each row's pse holds the paired error of its gap to every other race."""
@@ -1716,10 +1698,7 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
             row['role'] = heal_role(s)
             # the preset race's error is its main run's; another race's adds the paired error of its gap to the preset race
             row['carrySe'] = main.get('carrySe') if rc == own else (math.hypot(main.get('carrySe') or 0, po) if po is not None else main.get('carrySe'))
-            row.update(race_norm(rc == own, r, ref, main, per_boss, po))
-        # a healer's paired errors are on the normalized score, as its rank (race_norm's factor)
-        f = heal_norm_factor(main) if mode == 'heal' else 1.0
-        row['pse'] = {rname(o): round(e * f, 5) for o, e in ((r or {}).get('pse') or {}).items() if e is not None}
+        row['pse'] = {rname(o): round(e, 5) for o, e in ((r or {}).get('pse') or {}).items() if e is not None}
         row['iters'] = (r or {}).get('iters')
         races.append(row)
         if not r or 'off' not in v:
@@ -1735,33 +1714,6 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs, per_boss=None):
             parts.append({'build': bid, 'race': nm, 'part': p, 'label': title, 'v': round(d, 4), 'se': round(e, 4), 'active': live,
                           'note': '' if live else 'no effect on this preset', 'text': text, 'icon': icon})
     return races, parts
-
-
-def heal_norm_factor(main):
-    """The normalized score's change for a change of the plain mean carry, near the preset's: its normalized over its
-    plain mean (each boss's carry is over a median near the mean's scale)."""
-    return main['carryNorm'] / main['carry'] if main.get('carryNorm') is not None and main.get('carry') else 1.0
-
-
-def race_norm(own, r, ref, main, per_boss, po):
-    """A healing race row's normalized score (the coordinator's call, 2026-12-14: races rank as the presets do): each
-    boss's carry, the main run's moved by the race's gap to the preset race in the race sims (bench_races' carryBosses),
-    over the role's median carry there, averaged. Its error adds the paired error of its gap, scaled to the normalized
-    score. Race data from before carryBosses moves the main run's normalized score by the mean carry's gap."""
-    if own or not r:
-        return {'carryNorm': main.get('carryNorm'), 'carryNormSe': main.get('carryNormSe')}
-    cb, rb = r.get('carryBosses') or {}, (ref or {}).get('carryBosses') or {}
-    pb = per_boss or {}
-    if cb and rb and pb and all(b in cb and b in rb and pb.get(b, {}).get('median') and pb[b].get('carry') is not None for b in BOSSES):
-        norm = sum((pb[b]['carry'] + cb[b] - rb[b]) / pb[b]['median'] for b in BOSSES) / len(BOSSES)
-    elif main.get('carryNorm') is not None and r.get('carry') is not None and (ref or {}).get('carry') is not None:
-        norm = main['carryNorm'] + (r['carry'] - ref['carry']) * heal_norm_factor(main)
-    else:
-        return {'carryNorm': None, 'carryNormSe': None}
-    se = main.get('carryNormSe')
-    if po is not None and se is not None:
-        se = math.hypot(se, po * heal_norm_factor(main))
-    return {'carryNorm': round(norm, 4), 'carryNormSe': round(se, 5) if se is not None else None}
 
 
 def build():
@@ -1799,7 +1751,7 @@ def build():
         need(mode, 'Bosses', T['Bosses'], BOSSES)
         builds, bosses, encs, races, rparts, gear, setup, rot = [], [], [], [], [], [], [], []
         outs_tt = []
-        RS = race_results(src)
+        RS = race_results(src) if mode == 'tank' else heal_points(race_results(src))
         per = {}  # stem -> boss -> row
         gaps = {}  # boss -> the bench's -gaps lines (tank)
         for bi, boss in enumerate(BOSSES):
@@ -1834,8 +1786,6 @@ def build():
                            'tankHealers': (e.get('healing') or {}).get('healers'), 'deathsOthersPerKill': rh.get('deathsOthersPerKill'),
                            'deathsTanksPerKill': rh.get('deathsTanksPerKill'), 'kills': rh.get('killsWithoutDeath')})
                 encs.append(er)
-        if mode == 'heal':
-            heal_norm(per, stems)
 
         gp = gap_rows(stems, per, gaps) if mode == 'tank' else {}
         for s in stems:
@@ -1893,12 +1843,12 @@ def build():
                 agg['oomInFight'] = sum(1 for r in sc if r['oomInFight'])
                 agg['utility'] = ' '.join(T.get('Utility', {}).get(cls, '').split())
                 builds.append({'id': bid, 'class': cls, 'spec': spec, 'role': role, 'roleName': ROLE_NAME[role], 'label': f'{spec} {cls}',
-                               **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg, 'bosses': len(sc), 'iterations': info['iterations'], 'seed': HEAL_SEED})
+                               **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg, 'pointsPerCarry': bench_races.HEAL_SCALE, 'bosses': len(sc), 'iterations': info['iterations'], 'seed': HEAL_SEED})
                 for b in BOSSES:
                     if b in rows:
                         bosses.append({'build': bid, 'boss': b, 'role': role, **rows[b]})
             # races: every race from the race sims, put on the main run's numbers (race_rows)
-            rr_, rp_ = race_rows(mode, H, bid, s, cls, req, cr, agg, RS.get(s, {}), rows if mode == 'heal' else None)
+            rr_, rp_ = race_rows(mode, H, bid, s, cls, req, cr, agg, RS.get(s, {}))
             races += rr_
             rparts += rp_
             g, st = gear_setup(H, bid, req)
@@ -1918,12 +1868,12 @@ def build():
                 b['rank'] = 1 + sum(1 for x in peers if x[key] > (b[key] if b[key] is not None else -1e18)) if b[key] is not None else None
             builds.sort(key=lambda b: (CLASS_ORDER.index(b['class']), list(WEIGHT).index(b['preset'])))
         else:
-            # ranked by the normalized mean (heal_norm); "about even" are the peers within 2 paired errors of the gap
+            # ranked by the mean score; "about even" are the peers within 2 paired errors of the gap
             for b in builds:
-                peers = [x for x in builds if x['role'] == b['role'] and x['carryNorm'] is not None]
-                b['rank'] = 1 + sum(1 for x in peers if x['carryNorm'] > b['carryNorm']) if b['carryNorm'] is not None else None
-                b['evenWith'] = sorted(x['id'] for x in peers if x is not b and b['carryNorm'] is not None and (b.get('carryNormPse') or {}).get(x['id']) is not None
-                                       and abs(x['carryNorm'] - b['carryNorm']) < 2 * b['carryNormPse'][x['id']])
+                peers = [x for x in builds if x['role'] == b['role'] and x['carry'] is not None]
+                b['rank'] = 1 + sum(1 for x in peers if x['carry'] > b['carry']) if b['carry'] is not None else None
+                b['evenWith'] = sorted(x['id'] for x in peers if x is not b and b['carry'] is not None and (b.get('carryPse') or {}).get(x['id']) is not None
+                                       and abs(x['carry'] - b['carry']) < 2 * b['carryPse'][x['id']])
             builds.sort(key=lambda b: (b['role'] != 'tank', CLASS_ORDER.index(b['class']), b['spec']))
 
         # tooltips the common dataset lacks

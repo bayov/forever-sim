@@ -62,6 +62,10 @@
 # With RANK_ONLY, SLOTS, FROM and OUT it ranks the build's faction slots for that faction, and
 # GEAR_ONLY with that list and GEAR_OUT writes the set's faction copy, <gearOut minus .gear.json>_<horde|alliance>.gear.json,
 # which tools/dps_report/race_gear.py gives the other faction's races (2026-11-24).
+# A run stops when its race is of another faction than the list it starts from (FROM) or the one it
+# would write over (OUT): a forgotten RACE once ranked an Alliance list again as Horde. A faction
+# copy, with RACE set and an OUT of its own, may start from the other faction's FROM. MIX_FACTIONS=1
+# goes on anyway, to move a list to the other faction.
 #
 # MH_IMBUE and OH_IMBUE (a proto weapon imbue, DenseWeightstone) put another imbue on a hand. The
 # whole pool is ranked with the request's imbue, and a stone only fits its weapon type (a
@@ -86,10 +90,14 @@
 # A set is scored in two parts (user, 2026-11-20, -use-dur in use_values.go). Everything but
 # the uses counts on a DUR second fight (170 by default) with every use off, because between
 # fights there's little or no time to regen mana. Each use counts for what it adds on a USE_DUR
-# second fight (90 by default), pressed at the pull. The user's level 60 dungeon fights are short
-# (the logs of 2026-11-20: trash fights over 20s had a median of 32 to 38s, bosses 42s), an addon
-# swaps trinkets between fights, and swapping a usable item in puts it on a 30s equip cooldown,
-# so sometimes its use never gets pressed. 90s takes that into account roughly.
+# second fight, pressed at the pull. A DPS list's USE_DUR is the DPS Report's own fight, the
+# spec's request's encounter.duration (170s), since the list's picks are the report's gear and
+# BayovCore's Auto Swap values each use for the next fight's length in game (user, 2027-01-01).
+# A dungeon list (OUT is <list>.dungeon.bis.json, Enhancement's) takes 90s: the user's level 60
+# dungeon fights are short (the logs of 2026-11-20: trash fights over 20s had a median of 32 to
+# 38s, bosses 42s), and swapping a usable item in puts it on a 30s equip cooldown, so sometimes
+# its use never gets pressed. 90s takes that into account roughly (user, 2026-11-20). Every DPS
+# list ranked before 2027-01-01 took 90s, and says so in its use_dur. USE_DUR overrides both.
 #
 # DUR is 170 since 2026-12-21 (user), about how long a Hyjal boss lasts after the nerf of
 # 2026-12-16. The median kill on Warcraft Logs is 2:47. Every list ranked before that used 180,
@@ -106,7 +114,7 @@
 # mobs. AOE_TARGETS=0 leaves it out.
 #
 # USE_BOSS_DUR adds a "vs boss" conditional rank (user, 2026-12-11, -use-boss-dur in bis_aoe.go).
-# A use counts on USE_DUR for short pulls and swaps, but on a boss we wear the item from the pull
+# A dungeon list's use counts on 90s for short pulls and swaps, but on a boss we wear the item from the pull
 # and the fight is long. So with USE_BOSS_DUR=170 each use is also valued on a 170s fight against
 # the one boss, while the DUR part stays as it is. An item gets the line, and its effect value with
 # it, only when its use is worth more than 1 DPS more on that fight. A long cooldown use can be
@@ -245,7 +253,7 @@
 # iteration screen is several DPS off, so the better gloves never got past it.
 #
 # On 2026-11-13 the whole script took 16 min on 16 cores (two rounds, then the ranking of 25 a slot).
-# The use values at 90s (2026-11-20) add their runs to it, so expect about 20 to 25 min. A
+# The use values (2026-11-20) add their runs to it, so expect about 20 to 25 min. A
 # RANK_ONLY SLOTS=trinket run took 2 min, and EFFECTS_ONLY 1.5 min. The uses against 4 mobs
 # (2026-11-20) made a RANK_ONLY SLOTS=trinket,mainhand run 3 min, and EFFECTS_ONLY 2.5 min.
 #
@@ -279,11 +287,10 @@ for s in $(echo "$spec" | tr , ' '); do
 		exit 1
 	fi
 done
-# The two fight lengths (user, 2026-11-20 and 2026-12-21, see above). Everything but the uses
-# counts on 170s, because there's little or no time to regen mana between fights. The uses count
-# on 90s, for the short fights and the 30s equip cooldown a swapped in usable item gets.
+# The fight length of everything but the uses (user, 2026-11-20 and 2026-12-21, see above): 170s,
+# because there's little or no time to regen mana between fights. The uses' length (use_dur) is
+# set once the list's request and path are known, below.
 dur="${DUR:-170}"
-use_dur="${USE_DUR:-90}"
 # A tank or healer spec (bench in the table, 2026-11-25, see Tanks and healers below) scores its
 # sets on the report's bosses, each at its own length, so the bosses' index takes the fight
 # length's place (0), and the uses count inside those fights (USE_DUR 0, no mobs).
@@ -419,6 +426,28 @@ content=tools/rotopt/phase0_content.json
 enchants=tools/rotopt/phase0_enchants.json
 out="${OUT:-$def_out}"
 from="$(from_path "$spec")"
+# The faction guard (RACE above). DRY_RUN and GEAR_ONLY rank nothing, so they skip it.
+if [ -z "$DRY_RUN$GEAR_ONLY$MIX_FACTIONS" ]; then
+	race="${RACE:-$(jq -r '.raid.parties[0].players[0].race' "$req")}"
+	faction="$(go run --tags=with_db ./tools/rotopt -race-faction "$race")"
+	guard="$from $out"
+	if [ -n "$USABLES_ONLY" ]; then
+		guard="$def_out"
+	elif [ -n "$RACE" ] && [ "$out" != "$from" ]; then
+		guard="$out"
+	fi
+	for f in $guard; do
+		if [ ! -f "$f" ]; then
+			continue
+		fi
+		list_faction="$(jq -r '.faction // empty' "$f")"
+		if [ -n "$list_faction" ] && [ "$list_faction" != "$faction" ]; then
+			echo "$f is a $list_faction list ($(jq -r .race "$f")), but this run's race is $race ($faction)." >&2
+			echo "Set RACE to a $list_faction race, or MIX_FACTIONS=1 to run it anyway." >&2
+			exit 1
+		fi
+	done
+fi
 # The item pool (see above). Every run writes it again first, so it follows db.json and the hand
 # check. exclude is what the phase doesn't have: the later phases' items and the excluded ones.
 # rotopt leaves them out of the search and takes them off the starting set (-gear-pool), and the
@@ -448,7 +477,13 @@ skipped=""
 if [ "$(field "$spec" character)" = true ] && [ "$choices" = 1 ]; then
 	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 fi
-not_picks="$exclude${skipped:+,$skipped}"
+# swap_only is the items the user only swaps in when a condition holds ("noPick" in the hand check,
+# with the reason), like Chained Essence of Eranikus (user, 2027-01-01). No list picks one, the user's own
+# character lists included, and no DPS Report build wears one (tools/dps_report/no_pick.py). The
+# lists still rank it with its real loss, and its conditional ranks ("vs 4 mobs") still say bis
+# when it beats the picks (-gear-swap-only), so Auto Swap and the usables keep it.
+swap_only="$(jq -r '[to_entries[] | select(.value.noPick) | .key] | join(",")' "$content")"
+not_picks="$exclude${skipped:+,$skipped}${swap_only:+,$swap_only}"
 # The pool's unique-equip categories by item, for the picks' limits (ARTISAN_TIER_CAP above).
 cats="$(jq -c '[.items[] | select(.uniqueCategory) | {key: (.id | tostring), value: .uniqueCategory}] | from_entries' "$pool")"
 # pinned is what the user has settled on ("pin" in the hand check, Brain Hacker and Five Thunders
@@ -548,6 +583,8 @@ if [ -n "$GEAR_ONLY" ]; then
 	exit 0
 fi
 
+# From here on there's one spec.
+
 jq '.raid.parties[0].players[0].rotation' "$req" >"$tmp/enh.apl.json"
 settings "$spec" >"$tmp/enh.json"
 
@@ -555,6 +592,20 @@ settings "$spec" >"$tmp/enh.json"
 # USABLES_ONLY=1 runs only this. It covers the trinkets of the list and of its dungeon list.
 usables_out="${USABLES_OUT:-${def_out%.bis.json}.usables.json}"
 dungeon_list="${def_out%.bis.json}.dungeon.bis.json"
+# The uses' fight length (USE_DUR, see above). A tank or healer list counts them inside its boss
+# fights (0, set above). A dungeon list values each on 90s (user, 2026-11-20), and every other DPS
+# list on the report's own fight, its request's encounter.duration (user, 2027-01-01).
+if [ -z "$bench" ]; then
+	if [ "$out" = "$dungeon_list" ]; then
+		use_dur="${USE_DUR:-90}"
+	else
+		use_dur="${USE_DUR:-$(jq -r '.encounter.duration // empty' "$req")}"
+	fi
+	if [ -z "$use_dur" ]; then
+		echo "$req has no encounter.duration for USE_DUR, so set USE_DUR." >&2
+		exit 1
+	fi
+fi
 measure_usables() {
 	lists="$def_out"
 	if [ -f "$dungeon_list" ]; then
@@ -605,7 +656,10 @@ if [ -n "$RANK_ONLY" ]; then
 	# run writes values that go next to them, so FROM must have been ranked on the same fight
 	# lengths. A 180s list with 170s ranks in a few slots reads as one list but isn't. MIX_DURS=1
 	# goes on anyway. A run that ranks every slot takes only FROM's picks as its start and no
-	# numbers, so it can move a list to a new length.
+	# numbers, so it can move a list to a new length. A list whose use_dur alone moves (the DPS
+	# lists of 2027-01-01, 90 to 170) can take MIX_DURS=1 with SLOTS naming every slot that has an
+	# item with a use (an entry with a cooldown line): a slot without one shares the base's use
+	# values with every item it ranks (prepareUses in use_values.go), so its losses don't move.
 	from_durs="$(jq -r '"\(.durations[0] // "none")/\(.use_dur // "none")"' "$from")"
 	# Tank and healer lists rank on encounters, not fight lengths, so the check skips them.
 	if [ -n "$SLOTS$EFFECTS_ONLY" ] && [ "$from_durs" != "$dur/$use_dur" ] && [ -z "$MIX_DURS" ] && [ -z "$bench" ]; then
@@ -770,7 +824,7 @@ fi
 # shellcheck disable=SC2046,SC2086
 go run --tags=with_db ./tools/rotopt -apl "$tmp/enh.apl.json" -settings "$tmp/enh.json" -durs "$dur" $iters \
 	-gear-search $pool_flags \
-	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
+	-gear-exclude "$exclude" -gear-no-pick "$skipped" -gear-swap-only "$swap_only" -gear-pin "$(pinned_for "$spec")" -gear-content "$content" \
 	-gear-rank-name "Phase $phase" -gear-rank-keep 25 $(weapon_flags "$spec") $(bench_flags "$spec") \
 	-gear-rank-spec "$(rank_spec "$spec")" -gear-rank-sim "$sim" \
 	-gear-rank-enchants tools/rotopt/phase0_enchants.json $confirm \
@@ -803,11 +857,11 @@ fi
 jq --arg gone "$exclude" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| .slots |= map_values(map(select(.bis or (.id as $i | $np | index($i) | not))))' "$out" >"$tmp/list.json"
 mv "$tmp/list.json" "$out"
-out_picks="$(jq -r --arg gone "$exclude" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
+out_picks="$(jq -r --arg gone "$exclude,$swap_only" '($gone | split(",") | map(select(. != "") | tonumber)) as $np
 	| .slots | to_entries[] | .key as $slot | .value[]
 	| select(.bis and (.id as $i | $np | index($i))) | "\(.id) \(.name) (\($slot))"' "$out")"
 if [ -n "$out_picks" ]; then
-	echo "Picks phase $phase doesn't have now, so rank their slots again (SLOTS):" >&2
+	echo "Picks phase $phase doesn't have now, or that is only a swap, so rank their slots again (SLOTS):" >&2
 	echo "$out_picks" >&2
 fi
 # A list that honours no character choices (CHOICES above) drops the "skipped" tag too.

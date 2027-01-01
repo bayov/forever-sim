@@ -136,7 +136,10 @@ export const DefaultGear = GearPresets[Phase.Phase1][0];
 //   / 300 sec for a Troll (2026-10-23). The other races only warn on its lines.
 // - The on-use trinket and the Major Spellblasting Potion go at -0.1 sec so the pre-cast Mind
 //   Blast landing at 0 gets them (rotation auditor, 2026-10-13): +1.0 / +0.7 / +0.4 at 120 / 180
-//   / 300 sec, the same for Shadow + Holy.
+//   / 300 sec, the same for Shadow + Holy. The trinket the line names is Chained Essence of
+//   Eranikus, whose cloud doesn't reach the boss from range since 2027-01-01. The line still
+//   holds the other trinket back 20 sec, and without it both builds lose 0.2 to 0.9, so it stays
+//   until the sets drop that trinket.
 //
 // Client 70425 (2026-10-16): Devouring Plague's cooldown is 24 sec, as long as its damage over
 // time, so it stays up all fight. The knob search on the new talents, with the raid hits,
@@ -162,8 +165,7 @@ export const APLLevel60 = PresetUtils.makePresetAPLRotation('Shadow', Level60APL
 
 // The tools/rotopt priest_smite template after a knob search on the Smite talents (3000
 // iterations a candidate, 20000 to confirm, at 120, 180 and 300 sec, 2026-10-12): Power
-// Infusion on cooldown after a Smite 2 sec before the pull that lands at 0 (+6.0; the on-use
-// trinket at -0.1 sec so it lands with the trinket up, +1.0 / +0.7 / +0.4), Holy Fire
+// Infusion on cooldown after a Smite 2 sec before the pull that lands at 0 (+6.0), Holy Fire
 // whenever its damage over time is down (Power in Light gives
 // Smite 10% while it is up), Shadow Word: Pain, Devouring Plague above 60% mana, Chastise for a
 // Dwarf, Inner Focus on cooldown for the next Smite, then rank 8 Smite while the mana lasts the fight

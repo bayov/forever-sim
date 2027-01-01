@@ -37,6 +37,12 @@ def build_tabs(ctx, only=None):
     return out
 
 
+def search_tag(ctx):
+    """The artifact's search description, for a spec that has one ("search": what the page is, for its viewers)."""
+    t = ctx.spec.get('search')
+    return f'\n<meta name="claude:search" content="{core.esc(t)}">' if t else ''
+
+
 def assemble(ctx, tabs):
     """The page HTML and tips.json for the tabs, icons still as icons/<name>.jpg."""
     tpl = open(os.path.join(core.TOOL, 'template', 'page.html')).read()
@@ -47,7 +53,7 @@ def assemble(ctx, tabs):
         css += presets.CSS
         sections = presets.selector(ctx) + sections + presets.SCRIPT
     buttons = '\n'.join(tab_button(t, i == 0) for i, (t, _) in enumerate(tabs))
-    page = (tpl.replace('{{TITLE}}', core.esc(title)).replace('{{H1}}', core.esc(title))
+    page = (tpl.replace('{{TITLE}}</title>', core.esc(title) + '</title>' + search_tag(ctx)).replace('{{H1}}', core.esc(title))
             .replace('{{STATUS}}', core.esc(status_line(ctx))).replace('{{TABS}}', buttons)
             .replace('{{TAB_CSS}}', css).replace('{{SECTIONS}}', sections))
     # the first tab is the open one

@@ -222,9 +222,9 @@ func (paladin *Paladin) newHealSpellConfig(r healRank, rank int, spellCode int32
 	}
 	if spellCode == SpellCode_PaladinHolyLight {
 		// Infusion of Light takes its 0.5 sec a rank off the next Holy Light (talents in
-		// holy_talents.go).
+		// holy_talents.go), and Libram of Holy Alacrity its 0.2 sec.
 		config.Cast.CastTime = func(spell *core.Spell) time.Duration {
-			return paladin.ApplyCastSpeedForSpell(spell.DefaultCast.CastTime-paladin.infusionOfLightReduction(), spell)
+			return paladin.ApplyCastSpeedForSpell(spell.DefaultCast.CastTime-paladin.infusionOfLightReduction()-paladin.alacrityReduction, spell)
 		}
 	}
 	return config
@@ -239,6 +239,40 @@ func (paladin *Paladin) healCostFactor(spellCode int32) float64 {
 		return 0.95
 	}
 	return 1
+}
+
+// applyLibramOfHolyAlacrity registers the libram's buff (449982): 0.2 sec off Holy Light's cast (aura
+// 107 misc 10 on its class mask) for 10 sec, one charge that the next Holy Light spends. Its trigger
+// 449980 has 100% ProcChance and names no spell; the tooltip says Holy Shock, and a Shock at an enemy
+// counts as one on an ally does (wowsims/forever has both too).
+func (paladin *Paladin) applyLibramOfHolyAlacrity() {
+	if !paladin.Env.IsForever() {
+		return
+	}
+	buff := paladin.RegisterAura(core.Aura{
+		Label:    "Holy Alacrity",
+		ActionID: core.ActionID{SpellID: 449982},
+		Duration: time.Second * 10,
+		OnGain: func(_ *core.Aura, _ *core.Simulation) {
+			paladin.alacrityReduction = 200 * time.Millisecond
+		},
+		OnExpire: func(_ *core.Aura, _ *core.Simulation) {
+			paladin.alacrityReduction = 0
+		},
+		OnCastComplete: func(aura *core.Aura, sim *core.Simulation, spell *core.Spell) {
+			if spell.SpellCode == SpellCode_PaladinHolyLight {
+				aura.Deactivate(sim)
+			}
+		},
+	})
+	core.MakePermanent(paladin.RegisterAura(core.Aura{
+		Label: "Libram of Holy Alacrity",
+		OnCastComplete: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell) {
+			if spell.SpellCode == SpellCode_PaladinHolyShock || spell.SpellCode == SpellCode_PaladinHolyShockHeal {
+				buff.Activate(sim)
+			}
+		},
+	}))
 }
 
 // TopHealRankID is the spell ID of a heal's top rank once a paladin of this level knows any rank

@@ -318,6 +318,7 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .sub2 { font-size: 11px; color: var(--w-dim); font-variant-numeric: tabular-nums; }
 .ch { font-size: 10px; line-height: 15px; height: 15px; padding: 0 5px; border-radius: 2px; white-space: nowrap; }
 .ch-bis { color: var(--w-gold); background: rgba(255,209,51,.18); }
+.ch-swap { color: var(--w-sub); background: rgba(255,255,255,.07); }
 .ch-doubt { color: #ff9a4d; background: rgba(255,153,77,.08); }
 .ch-out { color: var(--w-bad); background: rgba(255,107,102,.08); }
 .ch-skip { color: #99b3d9; background: rgba(153,179,217,.10); }
@@ -555,6 +556,7 @@ table.trink { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 
   // Combo filters
   var form = document.getElementById('filters');
+  if (!form) return;  // a spec without the near sets has no filters, and nothing follows them
   var rows = Array.prototype.slice.call(document.querySelectorAll('#combo-list .row'));
   var fHit = document.getElementById('f-hit'), fRefit = document.getElementById('f-refit');
   var sets = Array.prototype.slice.call(form.querySelectorAll('select[data-set]'));

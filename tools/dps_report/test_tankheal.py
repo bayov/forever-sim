@@ -406,26 +406,6 @@ class ShortVectors(unittest.TestCase):
             adaptive.D = old
 
 
-class RaceNorm(unittest.TestCase):
-    """tankheal.race_norm: a healing race ranks on the normalized score, each boss's carry moved by its race gap."""
-
-    def test_moves_each_boss(self):
-        old = tankheal.BOSSES
-        tankheal.BOSSES = ['a', 'b']
-        try:
-            main = {'carry': 1.5, 'carryNorm': 1.0, 'carryNormSe': 0.004}
-            pb = {'a': {'carry': 1.2, 'median': 1.2}, 'b': {'carry': 1.8, 'median': 1.8}}
-            ref = {'carry': 1.5, 'carryBosses': {'a': 1.19, 'b': 1.79}}
-            r = {'carry': 1.53, 'carryBosses': {'a': 1.22, 'b': 1.84}}
-            got = tankheal.race_norm(False, r, ref, main, pb, 0.006)
-            self.assertAlmostEqual(got['carryNorm'], (1.23 / 1.2 + 1.85 / 1.8) / 2, places=4)
-            self.assertAlmostEqual(got['carryNormSe'], math.hypot(0.004, 0.006 / 1.5), places=5)
-            self.assertEqual(tankheal.race_norm(True, r, ref, main, pb, None), {'carryNorm': 1.0, 'carryNormSe': 0.004})
-            self.assertAlmostEqual(tankheal.race_norm(False, {'carry': 1.53}, {'carry': 1.5}, main, None, None)['carryNorm'], 1.02, places=4)
-        finally:
-            tankheal.BOSSES = old
-
-
 class HealLatticeEnds(unittest.TestCase):
     """bench_races.heal_side: a walk that reaches the lattice's end without crossing the line is flagged, and its
     carry is that end, never extrapolated past it."""
@@ -447,8 +427,8 @@ class HealLatticeEnds(unittest.TestCase):
             s = self.side(f)
             self.assertEqual(s.caps.get('b'), cap)
             self.assertEqual(s.score()['capped'], {'b': cap} if cap else None)
-            self.assertAlmostEqual(s.score()['carry'], k, places=4)
-            self.assertTrue(all(abs(c - k) < 1e-4 for c in s.boot(8)))
+            self.assertAlmostEqual(s.score()['carry'] / br.HEAL_SCALE, k, places=4)  # the score is the carry in points
+            self.assertTrue(all(abs(c / br.HEAL_SCALE - k) < 1e-4 for c in s.boot(8)))
 
 
 class FactionSet(unittest.TestCase):
@@ -547,8 +527,17 @@ class TankGaps(unittest.TestCase):
         self.assertEqual(tankheal.presets('tank'), sorted(tankheal.TANK_PRESETS))  # the checkout's own folder
 
 
+def txt_cols(text):
+    """healbench's output with the columns heal_rows needs and HealScore.TXT leaves out, all 1."""
+    cols = ('EHPS', 'Overheal', 'EH per mana', 'Mana left', 'Tank DTPS', 'Raid DTPS', 'Tank died', 'Other died', 'First death', 'Tank scares', 'Raid scares')
+    main, pse = text.split('Paired SE', 1)
+    lines = [ln + ' ' + ' | '.join(cols) + ' |' if ln.startswith('| Healer') else ln + '---|' * len(cols) if ln.startswith('|---') else
+             ln + ' 1 |' * len(cols) if ln.startswith('|') else ln for ln in main.split('\n')]
+    return '\n'.join(lines) + 'Paired SE' + pse
+
+
 class HealScore(unittest.TestCase):
-    """healbench's carry table, its paired errors below it, and the normalized mean over the bosses."""
+    """healbench's carry table and its paired errors below it, in points, and the mean over the bosses."""
     TXT = ('Anara Chillwind, role raid ×1.00, 167 s, 400 iterations a sim. Healers react in 0.30 s ± 25% and cancel heals over 50% '
            'overheal. Team: 5 healers (the healer and priest_holy_raid), 0 tanks, 13 idle fillers. Line: 4.670 deaths a fight.\nThe boss.\n\n'
            '| Healer | HPS | Tank deaths | Other deaths | OOM at | Carry | Carry SE | Death floor |\n|---|---|---|---|---|---|---|---|\n'
@@ -560,26 +549,51 @@ class HealScore(unittest.TestCase):
     def test_rows_and_pse(self):
         rows = tankheal.table(self.TXT)
         self.assertEqual([r['Healer'] for r in rows], ['a_raid', 'b_raid'])  # not the paired table's rows
-        pse = tankheal.heal_pse(self.TXT)
+        pse = tankheal.heal_pse(self.TXT, 1)
         self.assertEqual(pse['a_raid'], {'b_raid': 0.0065})
         self.assertEqual(tankheal.heal_header(self.TXT)['line'], 4.67)
 
-    def test_norm_and_agg(self):
+    def test_rows_in_points(self):
+        k = tankheal.bench_races.HEAL_SCALE
+        txt = self.TXT.replace('| Death floor |\n|---|', '| Safe carry | Death floor |\n|---|---|', 1).replace('| 0.0% tank', '| >=1.8 | 0.0% tank')
+        r, raw = tankheal.heal_rows(txt_cols(txt))['a_raid'], tankheal.heal_rows(txt_cols(txt), 1)['a_raid']
+        self.assertEqual((raw['carry'], raw['carrySe'], raw['safeCarry'], raw['carryPse']), (1.2, 0.01, 1.8, {'b_raid': 0.0065}))
+        for f in ('carry', 'carrySe', 'safeCarry'):
+            self.assertAlmostEqual(r[f], k * raw[f], places=3)
+        self.assertAlmostEqual(r['carryPse']['b_raid'], k * 0.0065, places=3)
+        self.assertEqual((r['hps'], r['otherDeaths'], r['safeCarryCapped']), (500, 1.97, 'saturated'))  # only the carries are scaled
+
+    def test_main_carries_raw(self):
+        # the race sims' lattice starts from the raw carry, whatever the points
+        with tempfile.TemporaryDirectory() as d:
+            for b in tankheal.BOSSES:
+                open(os.path.join(d, f'raid_{b}.txt'), 'w').write(txt_cols(self.TXT))
+            self.assertEqual(tankheal.main_carries(d, 'b_raid'), {b: 1.1 for b in tankheal.BOSSES})
+
+    def test_agg(self):
         bosses, tankheal.BOSSES = tankheal.BOSSES, ['x', 'y']
         try:
-            per = {'a_raid': {'x': {'carry': 1.0, 'carrySe': 0.01, 'carryPse': {'b': 0.02}}, 'y': {'carry': 2.0, 'carrySe': 0.02, 'carryPse': {'b': 0.02}}},
-                   'b_raid': {'x': {'carry': 0.8, 'carrySe': 0.01, 'carryPse': {'a': 0.02}}, 'y': {'carry': 2.4, 'carrySe': 0.02, 'carryPse': {'a': 0.02}}},
-                   'c_raid': {'x': {'carry': 1.2, 'carrySe': 0.01, 'carryPse': {}}, 'y': {'carry': 1.6, 'carrySe': 0.02, 'carryPse': {}}}}
-            tankheal.heal_norm(per, list(per))
-            a = tankheal.heal_agg([per['a_raid']['x'], per['a_raid']['y']])
-            self.assertAlmostEqual(a['carry'], 1.5)
-            self.assertAlmostEqual(a['carryNorm'], 1.0)  # the median on both bosses
-            b = tankheal.heal_agg([per['b_raid']['x'], per['b_raid']['y']])
-            self.assertAlmostEqual(b['carryNorm'], (0.8 + 1.2) / 2)
-            self.assertEqual(b['worstBoss'], 'x')
-            self.assertAlmostEqual(b['carryNormPse']['a'], math.hypot(0.02 / 1.0, 0.02 / 2.0) / 2, places=5)
+            a = tankheal.heal_agg([{'carry': 850.0, 'carrySe': 6.0, 'carryPse': {'b': 3.0}}, {'carry': 1700.0, 'carrySe': 8.0, 'carryPse': {'b': 4.0, 'c': 1.0}}])
+            self.assertEqual((a['carry'], a['carrySe'], a['carryPse']), (1275.0, 5.0, {'b': 2.5}))  # the plain mean, never over other healers
+            self.assertEqual((a['worstBoss'], a['worstBossScore']), ('x', 850.0))
+            self.assertIsNone(tankheal.heal_agg([{'carry': None}, {'carry': 1.0}])['carry'])
         finally:
             tankheal.BOSSES = bosses
+
+    def test_old_race_rows(self):
+        # a pack can hold rows from before the points (the raw carry) next to new ones: both come out in points
+        k = tankheal.bench_races.HEAL_SCALE
+        old = {'carry': 1.2, 'diff': -0.01, 'pseBase': 0.002, 'pse': {'Orc': 0.004, 'Troll': None}, 'carryBosses': {'x': 1.2}, 'hps': 500.0}
+        new = {'carry': 1.2 * k, 'pse': {'Orc': 0.004 * k}, 'hps': 500.0, 'scoreScale': k}
+        rs = tankheal.heal_points({'s': {'Orc': {'race': dict(old)}, 'Troll': {'race': dict(new)}}})['s']
+        got = rs['Orc']['race']
+        self.assertAlmostEqual(got['carry'], 1.2 * k)
+        self.assertAlmostEqual(got['diff'], -0.01 * k)
+        self.assertAlmostEqual(got['pseBase'], 0.002 * k)
+        self.assertAlmostEqual(got['pse']['Orc'], 0.004 * k)
+        self.assertIsNone(got['pse']['Troll'])
+        self.assertEqual(got['hps'], 500.0)
+        self.assertEqual(rs['Troll']['race'], new)
 
 
 class TankDiagnostics(unittest.TestCase):
@@ -651,6 +665,105 @@ class MethodNumbers(unittest.TestCase):
             open(bad, 'w').write(text.replace('RaidLineDeaths =', 'RaidLineDeathz ='))
             with self.assertRaises(SystemExit):
                 tankheal.heal_line_text(bad)
+
+
+class ScoreScale(unittest.TestCase):
+    """The report's own scores and its luck goals are in each role's points: tankscore.ScoreScale for a tank, as
+    tankbench's are, and heal_scale.json's pointsPerCarry for a healer."""
+
+    def test_scale_from_tankscore(self):
+        import score_scale
+        self.assertEqual(tankheal.bench_races.TANK_SCALE, score_scale.SCALE['tank'])
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'x.go'), 'w').write('package tankscore\n\nconst ScoreScale float64 = 0.25 // a note\n')
+            self.assertEqual(score_scale.go_consts(['ScoreScale'], d), [0.25])
+            with self.assertRaises(SystemExit):
+                score_scale.go_consts(['ScoreScale', 'Gone'], d)
+        self.assertEqual(set(score_scale.SCALE), set(tankheal.MODES))  # one scale per role the report scores
+
+    def test_tank_score_scaled(self):
+        br = tankheal.bench_races
+        safe, need, w = 1500.0, 700.0, 3.0
+        raw = br.THREAT_MEMBERS * float(br.threat_curve(safe)) - w * br.DPS_SLOT / br.HEALER_HPS * need
+        self.assertAlmostEqual(float(br.tank_score(safe, need, w)), br.TANK_SCALE * raw, places=9)
+
+    def test_goals_keep_fight_counts(self):
+        # the floors scale with the score, so a spread in points asks for the fights the same spread in raid DPS did
+        import adaptive
+        k = tankheal.bench_races.TANK_SCALE
+        for kind in ('race', 'racial'):
+            floor, share = adaptive.BENCH_GOALS['tank'][kind]
+            raw = adaptive.GOALS[kind][0] * adaptive.BENCH_LOOSE
+            self.assertAlmostEqual(floor, raw * k)
+            self.assertEqual(share, adaptive.GOALS[kind][1])
+            for sd in (16.0, 130.0, 300.0):
+                self.assertEqual(adaptive.fights(sd * k, floor, adaptive.RACE_PILOT), adaptive.fights(sd, raw, adaptive.RACE_PILOT))
+        k = tankheal.bench_races.HEAL_SCALE
+        for kind in ('race', 'racial'):
+            floor, share = adaptive.BENCH_GOALS['heal'][kind]
+            raw = adaptive.GOALS[kind][0] * adaptive.BENCH_LOOSE * adaptive.TYPICAL_CARRY / adaptive.TYPICAL_DPS
+            self.assertAlmostEqual(floor, raw * k)
+            self.assertEqual(share, adaptive.GOALS[kind][1])
+            for sd in (0.01, 0.04, 0.2):
+                for ceil in (adaptive.HEAL_CEIL, 10 ** 9):
+                    self.assertEqual(adaptive.fights(sd * k, floor, adaptive.RACE_PILOT, ceil), adaptive.fights(sd, raw, adaptive.RACE_PILOT, ceil))
+
+    def test_heal_scale_from_its_file(self):
+        import score_scale
+        src = os.path.join(HERE, '..', 'rotopt', 'heal_scale.json')
+        self.assertEqual(score_scale.SCALE['heal'], json.load(open(src))['pointsPerCarry'])
+        self.assertEqual(tankheal.bench_races.HEAL_SCALE, score_scale.SCALE['heal'])
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'x.json')
+            open(p, 'w').write('{}')
+            with self.assertRaises(SystemExit):
+                score_scale.heal_points(p)
+
+    def test_heal_races_keep_fight_counts(self):
+        # a healing preset's whole race step on the same fights, in the raw carry and in points: the same number of
+        # fights a row, and every score, gap and error the raw one times the scale
+        import numpy as np
+        br, k = tankheal.bench_races, tankheal.bench_races.HEAL_SCALE
+
+        class Bench:
+            def heal(self, stem, race, off, boss, role, scale, n):
+                # shared luck a fight, more deaths with more damage; a race and its racials shift it a little, with luck of their own
+                seed = sum(map(ord, boss))
+                luck = np.random.default_rng(seed).normal(0, 0.3, 6000)
+                own = np.random.default_rng(seed + sum(map(ord, race + (off or '')))).normal(0, {'Orc': 0.02, 'Troll': 0.05}.get(race, 0.2), 6000)
+                edge = (len(race) % 5) * 0.004 - (0.01 if off else 0)
+                f = np.maximum(0, 1 + 4 * (scale - 1.2 - edge) + luck + own)
+                return np.stack([f, f * 0 + 500, f * 0 + 400, f * 0 + 1000], axis=1)[:n]
+
+        def rows(scale, goals):
+            saved = br.HEAL_SCALE, br.GOALS
+            br.HEAL_SCALE, br.GOALS = scale, goals
+            try:
+                return br.preset('heal', Bench(), 's', 'Shaman', 'Orc', ['Orc', 'Troll', 'Tauren'], ['a', 'b'], role='tank', start={'a': 6, 'b': 6}, log=lambda *_: None)
+            finally:
+                br.HEAL_SCALE, br.GOALS = saved
+        raw_goals = {'heal': {g: (v[0] / k, v[1]) if isinstance(v, tuple) else v for g, v in br.GOALS['heal'].items()}}
+        raw, pts = rows(1.0, raw_goals), rows(k, br.GOALS)
+        self.assertEqual([(r['race'], r['variant'], r['iters']) for r in raw], [(r['race'], r['variant'], r['iters']) for r in pts])
+        self.assertGreater(len({r['iters'] for r in pts}), 1)  # not every row at the pilot or the ceiling
+        for a, b in zip(raw, pts):
+            self.assertAlmostEqual(b['carry'], k * a['carry'], places=6)
+            for f in ('diff', 'pseBase'):
+                if a.get(f) is not None:
+                    self.assertAlmostEqual(b[f], k * a[f], places=6)
+            for o, x in (a.get('pse') or {}).items():
+                self.assertAlmostEqual(b['pse'][o], k * x, places=6)
+            self.assertEqual(b['scoreScale'], k)
+
+    def test_method_says_the_scale(self):
+        fill = tankheal.objective_text()
+        self.assertEqual(float(fill['score_scale']), tankheal.bench_races.TANK_SCALE)
+        self.assertAlmostEqual(float(fill['score_point_dps']) * tankheal.bench_races.TANK_SCALE, 1.0)
+        text = open(os.path.join(HERE, 'tankheal_text', 'tank.md')).read()
+        self.assertIn('Score = {score_scale} × (', text)
+        self.assertEqual(float(tankheal.heal_scale_text()['heal_points'].replace(',', '')), tankheal.bench_races.HEAL_SCALE)
+        text = open(os.path.join(HERE, 'tankheal_text', 'heal.md')).read()
+        self.assertIn('Score = {heal_points} × damage carried', text)
 
 
 if __name__ == '__main__':

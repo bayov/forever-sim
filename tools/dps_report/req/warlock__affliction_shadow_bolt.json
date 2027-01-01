@@ -55,7 +55,7 @@
                   "id": 272438
                 },
                 {
-                  "id": 13382
+                  "id": 18467
                 },
                 {
                   "id": 278221,
@@ -158,7 +158,7 @@
                   }
                 },
                 {
-                  "notes": "Bane of Doom when it lands before the fight ends, its tick at least 1 sec after the trinket comes back, so the 2 min cooldowns fired beside the trinket are up for it.",
+                  "notes": "Bane of Doom when it lands before the fight ends.",
                   "action": {
                     "condition": {
                       "and": {
@@ -183,50 +183,6 @@
                               "rhs": {
                                 "const": {
                                   "val": "60s"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "not": {
-                              "val": {
-                                "and": {
-                                  "vals": [
-                                    {
-                                      "cmp": {
-                                        "op": "OpGt",
-                                        "lhs": {
-                                          "spellTimeToReady": {
-                                            "spellId": {
-                                              "itemId": 10455
-                                            }
-                                          }
-                                        },
-                                        "rhs": {
-                                          "const": {
-                                            "val": "59s"
-                                          }
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "cmp": {
-                                        "op": "OpLt",
-                                        "lhs": {
-                                          "spellTimeToReady": {
-                                            "spellId": {
-                                              "itemId": 10455
-                                            }
-                                          }
-                                        },
-                                        "rhs": {
-                                          "const": {
-                                            "val": "60s"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
                                 }
                               }
                             }

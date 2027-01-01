@@ -195,7 +195,7 @@ func (s *searcher) writeUseReady(path string, pool [][]gearOption, best []*proto
 	for i := range entries {
 		for _, options := range pool {
 			for _, o := range options {
-				if o.spec.Id == entries[i].ID && o.noPick {
+				if o.spec.Id == entries[i].ID && conditionEntry(o).noPick {
 					entries[i].noPick = true
 				}
 			}

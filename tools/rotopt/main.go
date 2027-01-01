@@ -67,6 +67,7 @@ func main() {
 	gearWeapons := flag.String("gear-weapons", "any", "gear search: the weapon setup, two-hand, dual-wield, one-hand (and a shield or off hand item) or any (applyWeaponRules in gear.go)")
 	gearMainHandTypes := flag.String("gear-mh-types", "", "gear search: the weapon types the main hand may hold, comma separated (Dagger for Mutilate), empty for all")
 	gearOffHandTypes := flag.String("gear-oh-types", "", "gear search: the weapon types the off hand may hold, comma separated, empty for all")
+	gearSwapOnly := flag.String("gear-swap-only", "", "item IDs that are only swapped in when a condition holds, comma separated: like -gear-no-pick, but a conditional rank that beats the picks still says bis (bis_phase0.sh passes the hand check's noPick items)")
 	gearPin := flag.String("gear-pin", "", "item IDs the gear search keeps on their slots, comma separated: every other item of the slot is -gear-no-pick, and the pinned item goes on the starting set (bis_phase0.sh passes the hand check's \"pin\" items, the user's picks)")
 	gearNoPick := flag.String("gear-no-pick", "", "item IDs the gear search never picks, comma separated, but the -gear-rank-out list still ranks with their real loss (the Phase 0 list's Exalted reputation items)")
 	minHealth := flag.Float64("min-health", 0, "gear search: the least health the set must have without buffs or consumes, for a PvP set")
@@ -108,7 +109,17 @@ func main() {
 	tankDpsSlot := flag.Float64("tank-dps-slot", tankscore.DpsSlot, "tank: a raid DPS member's DPS, what a healer slot costs (tankscore.DpsSlot)")
 	tankDeath := flag.Float64("tank-death", 0.05, "tank: the chance of death healing needed aims at (the user's ruling: 5%)")
 	freeze := flag.String("freeze", "", "knobs the search keeps at their starting values, comma separated (a player's reaction times, say)")
+	raceFactionFlag := flag.String("race-faction", "", "print the faction this race (a proto race, RaceOrc) plays for, Alliance or Horde, then stop (bis_phase0.sh's faction guard)")
 	flag.Parse()
+	if *raceFactionFlag != "" {
+		race, ok := proto.Race_value[*raceFactionFlag]
+		if !ok || core.RaceFaction(proto.Race(race)) == proto.Faction_Unknown {
+			fmt.Fprintf(os.Stderr, "-race-faction: no faction for %q\n", *raceFactionFlag)
+			os.Exit(2)
+		}
+		fmt.Println(factionName(proto.Race(race)))
+		return
+	}
 	simSeed = *seed
 	for _, name := range strings.Split(*freeze, ",") {
 		if name = strings.TrimSpace(name); name != "" {
@@ -386,14 +397,15 @@ func main() {
 	}
 
 	if *gearEvalSets != "" {
-		if len(durations) != 1 {
+		// A tank's or healer's bosses take the fight lengths' place, and its score is their mean.
+		if len(durations) != 1 && tankSlots == nil && healSlots == nil {
 			fmt.Fprintln(os.Stderr, "-gear-eval-sets needs one fight length in -durs")
 			os.Exit(2)
 		}
 		s := &searcher{
 			setup: setup, template: template, durations: durations,
 			iterations: int32(*confirmIterations), cache: map[string]result{}, useScores: *useDur > 0,
-			labeledRands: *gearEvalLabeled,
+			labeledRands: *gearEvalLabeled, saveValues: *gearEvalPaired,
 		}
 		if err := evalGearSets(s, start, *gearEvalSets, *gearEvalOut); err != nil {
 			fmt.Fprintf(os.Stderr, "-gear-eval-sets: %v\n", err)
@@ -416,7 +428,7 @@ func main() {
 			}
 			return out
 		}
-		exclude, include, noPick := ids(*gearExclude), ids(*gearInclude), ids(*gearNoPick)
+		exclude, include, noPick, swapOnly := ids(*gearExclude), ids(*gearInclude), ids(*gearNoPick), ids(*gearSwapOnly)
 		// With an item pool, an item of a later phase or one the pool leaves out comes off the
 		// starting set like an excluded one.
 		if *gearPoolPath != "" {
@@ -438,7 +450,7 @@ func main() {
 		// search may not pick, like a pick of the list a RANK_ONLY run starts from.
 		if equipment := setup.player().Equipment; equipment != nil {
 			for _, item := range equipment.Items {
-				if item != nil && (slices.Contains(exclude, item.Id) || slices.Contains(noPick, item.Id)) {
+				if item != nil && (slices.Contains(exclude, item.Id) || slices.Contains(noPick, item.Id) || slices.Contains(swapOnly, item.Id)) {
 					item.Reset()
 				}
 			}
@@ -468,6 +480,7 @@ func main() {
 				}
 			}
 		}
+		markSwapOnly(pool, swapOnly)
 		markNoPick(pool, noPick)
 		pinGear(pool, setup.player().Equipment, ids(*gearPin))
 		mhTypes, err := parseWeaponTypes(*gearMainHandTypes)
@@ -480,6 +493,13 @@ func main() {
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "-gear-weapons: %v\n", err)
 			os.Exit(2)
+		}
+		if *gearPoolWhyOut != "" {
+			if err := writePoolWhy(*gearPoolWhyOut, ids(*gearPoolWhy), pool, factions, setup.player(), strings.TrimSpace(strings.Join([]string{*gearWeapons, *gearMainHandTypes, *gearOffHandTypes}, " "))); err != nil {
+				fmt.Fprintf(os.Stderr, "-gear-pool-why-out: %v\n", err)
+				os.Exit(2)
+			}
+			return
 		}
 		if *gearPoolReport != "" {
 			if err := writePoolReport(*gearPoolReport, *gearPoolSpec, pool, factions); err != nil {
