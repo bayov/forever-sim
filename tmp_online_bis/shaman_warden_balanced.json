@@ -1,0 +1,16 @@
+{
+ "spec": "shaman_warden_balanced",
+ "phase": 1,
+ "made": "2027-01-01",
+ "commit": "0ca5c624be3c",
+ "sim": "8e82272f9b483091",
+ "inputs": "ff9b0c60b711fb5b",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "1 old, partial or pre-raid sets were left out",
+  "no online set to compare with"
+ ],
+ "flaggedOut": 1,
+ "lists": []
+}
