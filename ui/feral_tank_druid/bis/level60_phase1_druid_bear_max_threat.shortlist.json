@@ -1,7 +1,7 @@
 {
  "spec": "druid_bear_max_threat",
  "made": "2027-01-01",
- "cacheKey": "bd071388038c3cbd4aa4",
+ "cacheKey": "9b80384f5412d6778a5f",
  "n": 20,
  "regimes": [
   "current",
@@ -16,7 +16,7 @@
  ],
  "finalSet": [
   "hit 6.4% (below 8% hit)",
-  "Defense 419.0 (below 440 Defense)"
+  "Defense 429.0 (below 440 Defense)"
  ],
  "weights": {
   "above 440 Defense": [
@@ -124,7 +124,7 @@
    "Spirit -0.0002"
   ]
  },
- "seconds": 206.010067352,
+ "seconds": 225.047299328,
  "slots": {
   "back": [
    {
@@ -208,8 +208,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "back",
@@ -920,8 +919,7 @@
      "top",
      "current"
     ],
-    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled",
-    "picked": true
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    },
    {
     "slot": "chest",
@@ -3803,8 +3801,7 @@
      "top",
      "current"
     ],
-    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled",
-    "picked": true
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    },
    {
     "slot": "hands",
@@ -4721,8 +4718,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "head",
@@ -6810,8 +6806,7 @@
      "top",
      "top two-hand",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "mainhand",
@@ -10326,8 +10321,7 @@
      "top",
      "current"
     ],
-    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled",
-    "picked": true
+    "unvalued": "Grovekeeper Rage: 3 piece bonus not modelled"
    },
    {
     "slot": "shoulder",
@@ -11328,7 +11322,8 @@
     "needN": 2,
     "reasons": [
      "top"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -11444,6 +11439,61 @@
    },
    {
     "slot": "trinket1",
+    "id": 744,
+    "name": "Thunderbrew's Boot Flask",
+    "stats": [
+     -0.0013576850668323458,
+     -0.016127699725111598,
+     -0.002555057436111383,
+     -0.0013576850668323458,
+     -0.0017002177544054576
+    ],
+    "effects": 4.4338843434468345,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     4.432526658380002,
+     4.417756643721723,
+     4.431329286010723,
+     4.432526658380002,
+     4.432184125692429
+    ],
+    "rank": 7,
+    "needN": 4,
+    "reasons": [
+     "top"
+    ],
+    "picked": true
+   },
+   {
+    "slot": "trinket1",
+    "id": 19024,
+    "name": "Arena Grand Master",
+    "stats": [
+     1.5112035381738451,
+     1.8681703096110596,
+     1.7258564540023826,
+     1.6865421925371038,
+     0.7539310444841476
+    ],
+    "effects": 2.432385669578707,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     3.9435892077525523,
+     4.300555979189767,
+     4.15824212358109,
+     4.118927862115811,
+     3.1863167140628548
+    ],
+    "rank": 8,
+    "needN": 6,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
     "id": 274759,
     "name": "Everlook Pathcarver",
     "stats": [
@@ -11463,8 +11513,8 @@
      3.753226255404949,
      3.801960962530226
     ],
-    "rank": 7,
-    "needN": 4,
+    "rank": 9,
+    "needN": 5,
     "reasons": [
      "top"
     ]
@@ -11490,8 +11540,8 @@
      3.3730843850742076,
      1.5078620889682952
     ],
-    "rank": 8,
-    "needN": 8,
+    "rank": 10,
+    "needN": 10,
     "reasons": [
      "top",
      "unvalued"
@@ -11519,8 +11569,8 @@
      3.009940933507187,
      2.832213667514452
     ],
-    "rank": 9,
-    "needN": 9,
+    "rank": 11,
+    "needN": 11,
     "reasons": [
      "top"
     ]
@@ -11546,8 +11596,8 @@
      3.4897395041300796,
      3.148516522141881
     ],
-    "rank": 10,
-    "needN": 8,
+    "rank": 12,
+    "needN": 10,
     "reasons": [
      "top"
     ]
@@ -11573,8 +11623,8 @@
      3.2541615830465163,
      3.2682773020677813
     ],
-    "rank": 11,
-    "needN": 8,
+    "rank": 13,
+    "needN": 9,
     "reasons": [
      "top",
      "guide"
@@ -11601,8 +11651,8 @@
      3.346148172388886,
      1.7125547598191286
     ],
-    "rank": 12,
-    "needN": 10,
+    "rank": 14,
+    "needN": 12,
     "reasons": [
      "top"
     ]
@@ -11628,8 +11678,8 @@
      3.3049205778738724,
      3.3049205778738724
     ],
-    "rank": 13,
-    "needN": 6,
+    "rank": 15,
+    "needN": 7,
     "reasons": [
      "top"
     ]
@@ -11655,7 +11705,34 @@
      2.759112522381588,
      2.5961958618882477
     ],
-    "rank": 14,
+    "rank": 16,
+    "needN": 15,
+    "reasons": [
+     "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 20071,
+    "name": "Talisman of Arathor",
+    "stats": [
+     1.8022931380667067,
+     1.841842469982839,
+     1.7886285240114377,
+     1.969736014821392,
+     1.6380705916445732
+    ],
+    "effects": 1.2115707681746244,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     3.013863906241331,
+     3.0534132381574635,
+     3.0001992921860623,
+     3.1813067829960167,
+     2.8496413598191976
+    ],
+    "rank": 17,
     "needN": 12,
     "reasons": [
      "top"
@@ -11682,8 +11759,8 @@
      2.578349107164892,
      2.4424267289522654
     ],
-    "rank": 15,
-    "needN": 14,
+    "rank": 18,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -11709,8 +11786,8 @@
      2.939326243927144,
      2.2285857601521912
     ],
-    "rank": 16,
-    "needN": 14,
+    "rank": 19,
+    "needN": 17,
     "reasons": [
      "top"
     ]
@@ -11736,11 +11813,38 @@
      2.28394355757066,
      2.187073597975643
     ],
-    "rank": 17,
-    "needN": 16,
+    "rank": 20,
+    "needN": 19,
     "reasons": [
      "top",
      "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 21117,
+    "name": "Talisman of Arathor",
+    "stats": [
+     1.5019109483889224,
+     1.5348687249856994,
+     1.4905237700095313,
+     1.6414466790178266,
+     1.3650588263704777
+    ],
+    "effects": 0.9777761803661633,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     2.479687128755086,
+     2.5126449053518627,
+     2.4682999503756946,
+     2.61922285938399,
+     2.342835006736641
+    ],
+    "rank": 21,
+    "needN": 17,
+    "reasons": [
+     "top"
     ]
    },
    {
@@ -11764,8 +11868,8 @@
      2.3487650611300297,
      1.437480669783372
     ],
-    "rank": 18,
-    "needN": 13,
+    "rank": 22,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -11791,8 +11895,8 @@
      2.370343696570444,
      2.4938433576299985
     ],
-    "rank": 19,
-    "needN": 13,
+    "rank": 23,
+    "needN": 16,
     "reasons": [
      "top"
     ]
@@ -11818,8 +11922,8 @@
      2.448316253034955,
      1.2005132564929228
     ],
-    "rank": 20,
-    "needN": 16,
+    "rank": 24,
+    "needN": 20,
     "reasons": [
      "top"
     ]
@@ -11845,8 +11949,8 @@
      2.4189096663121745,
      2.4189096663121745
     ],
-    "rank": 21,
-    "needN": 14,
+    "rank": 25,
+    "needN": 18,
     "reasons": [
      "top",
      "current"
@@ -11873,8 +11977,8 @@
      2.2930758906850315,
      2.2930758906850315
     ],
-    "rank": 22,
-    "needN": 15,
+    "rank": 26,
+    "needN": 19,
     "reasons": [
      "top"
     ]
@@ -11900,93 +12004,37 @@
      2.1995147473398373,
      2.215189583739372
     ],
-    "rank": 23,
-    "needN": 17,
+    "rank": 27,
+    "needN": 21,
     "reasons": [
-     "top",
      "guide"
     ]
    },
    {
     "slot": "trinket1",
-    "id": 13171,
-    "name": "Smokey's Lighter",
+    "id": 13966,
+    "name": "Mark of Tyranny",
     "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
+     1.5112035381738451,
+     1.8681703096110596,
+     1.7258564540023826,
+     1.6865421925371038,
+     0.7539310444841476
     ],
-    "effects": 2.0774904900083584,
+    "effects": 0.1124711150660005,
     "weapon": 0,
     "set": 0,
     "total": [
-     2.0774904900083584,
-     2.0774904900083584,
-     2.0774904900083584,
-     2.0774904900083584,
-     2.0774904900083584
+     1.6236746532398456,
+     1.98064142467706,
+     1.8383275690683831,
+     1.7990133076031043,
+     0.8664021595501481
     ],
-    "rank": 24,
-    "needN": 19,
+    "rank": 30,
+    "needN": 25,
     "reasons": [
-     "top"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 20071,
-    "name": "Talisman of Arathor",
-    "stats": [
-     1.8022931380667067,
-     1.841842469982839,
-     1.7886285240114377,
-     1.969736014821392,
-     1.6380705916445732
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     1.8022931380667067,
-     1.841842469982839,
-     1.7886285240114377,
-     1.969736014821392,
-     1.6380705916445732
-    ],
-    "rank": 25,
-    "needN": 21,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 271906,
-    "name": "Volunteer's Lucky Seal",
-    "stats": [
-     1.772562109395858,
-     1.8021380642230118,
-     1.867532610502652,
-     1.9459870241748831,
-     1.6308844468584236
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     1.772562109395858,
-     1.8021380642230118,
-     1.867532610502652,
-     1.9459870241748831,
-     1.6308844468584236
-    ],
-    "rank": 26,
-    "needN": 20,
-    "reasons": [
-     "top"
+     "guide"
     ]
    },
    {
@@ -12010,35 +12058,8 @@
      1.875459125278303,
      1.0435904609169484
     ],
-    "rank": 27,
-    "needN": 22,
-    "reasons": [
-     "guide"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 13966,
-    "name": "Mark of Tyranny",
-    "stats": [
-     1.5112035381738451,
-     1.8681703096110596,
-     1.7258564540023826,
-     1.6865421925371038,
-     0.7539310444841476
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     1.5112035381738451,
-     1.8681703096110596,
-     1.7258564540023826,
-     1.6865421925371038,
-     0.7539310444841476
-    ],
-    "rank": 29,
-    "needN": 24,
+    "rank": 32,
+    "needN": 27,
     "reasons": [
      "guide"
     ]
@@ -12064,8 +12085,8 @@
      1.6865421925371038,
      0.7539310444841476
     ],
-    "rank": 30,
-    "needN": 26,
+    "rank": 34,
+    "needN": 29,
     "reasons": [
      "unvalued"
     ],
@@ -12092,8 +12113,8 @@
      1.6865421925371038,
      0.7539310444841476
     ],
-    "rank": 31,
-    "needN": 27,
+    "rank": 35,
+    "needN": 30,
     "reasons": [
      "unvalued"
     ],
@@ -12120,64 +12141,8 @@
      1.6865421925371038,
      0.7539310444841476
     ],
-    "rank": 32,
-    "needN": 28,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 19024,
-    "name": "Arena Grand Master",
-    "stats": [
-     1.5112035381738451,
-     1.8681703096110596,
-     1.7258564540023826,
-     1.6865421925371038,
-     0.7539310444841476
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     1.5112035381738451,
-     1.8681703096110596,
-     1.7258564540023826,
-     1.6865421925371038,
-     0.7539310444841476
-    ],
-    "rank": 33,
-    "needN": 23,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 21117,
-    "name": "Talisman of Arathor",
-    "stats": [
-     1.5019109483889224,
-     1.5348687249856994,
-     1.4905237700095313,
-     1.6414466790178266,
-     1.3650588263704777
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     1.5019109483889224,
-     1.5348687249856994,
-     1.4905237700095313,
-     1.6414466790178266,
-     1.3650588263704777
-    ],
-    "rank": 35,
-    "needN": 29,
+    "rank": 36,
+    "needN": 31,
     "reasons": [
      "unvalued"
     ],
@@ -12204,8 +12169,8 @@
      1.5700048029949811,
      1.5758370420527625
     ],
-    "rank": 37,
-    "needN": 24,
+    "rank": 39,
+    "needN": 28,
     "reasons": [
      "guide"
     ]
@@ -12231,8 +12196,8 @@
      1.4725653086077273,
      1.4725653086077273
     ],
-    "rank": 39,
-    "needN": 26,
+    "rank": 41,
+    "needN": 30,
     "reasons": [
      "guide"
     ]
@@ -12258,12 +12223,39 @@
      0.9554056343645243,
      0.8495179983841201
     ],
-    "rank": 42,
-    "needN": 38,
+    "rank": 44,
+    "needN": 41,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 11811,
+    "name": "Smoking Heart of the Mountain",
+    "stats": [
+     0.46799276905943166,
+     0.4527716769528145,
+     0.6289308454757399,
+     0.45536638676921937,
+     0.4438031581927513
+    ],
+    "effects": 0.512456956289725,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.9804497253491566,
+     0.9652286332425395,
+     1.1413878017654648,
+     0.9678233430589444,
+     0.9562601144824763
+    ],
+    "rank": 53,
+    "needN": 45,
+    "reasons": [
+     "guide"
+    ]
    },
    {
     "slot": "trinket1",
@@ -12286,8 +12278,35 @@
      0.8715382968475751,
      0.8715382968475751
     ],
-    "rank": 53,
-    "needN": 43,
+    "rank": 59,
+    "needN": 50,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 13164,
+    "name": "Heart of the Scale",
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "effects": 0.7660390392984482,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.7660390392984482,
+     0.7660390392984482,
+     0.7660390392984482,
+     0.7660390392984482,
+     0.7660390392984482
+    ],
+    "rank": 62,
+    "needN": 57,
     "reasons": [
      "guide"
     ]
@@ -12313,35 +12332,8 @@
      0.7208965716190505,
      0.7208965716190505
     ],
-    "rank": 56,
-    "needN": 52,
-    "reasons": [
-     "guide"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 11811,
-    "name": "Smoking Heart of the Mountain",
-    "stats": [
-     0.46799276905943166,
-     0.4527716769528145,
-     0.6289308454757399,
-     0.45536638676921937,
-     0.4438031581927513
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0.46799276905943166,
-     0.4527716769528145,
-     0.6289308454757399,
-     0.45536638676921937,
-     0.4438031581927513
-    ],
-    "rank": 58,
-    "needN": 54,
+    "rank": 64,
+    "needN": 60,
     "reasons": [
      "guide"
     ]
@@ -12367,8 +12359,8 @@
      0.1681559901813671,
      0.19739681445653331
     ],
-    "rank": 69,
-    "needN": 66,
+    "rank": 78,
+    "needN": 75,
     "reasons": [
      "unvalued"
     ],
@@ -12395,36 +12387,8 @@
      0.05884308120644164,
      0.08054670083656673
     ],
-    "rank": 72,
-    "needN": 70,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 833,
-    "name": "Lifestone",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 75,
-    "needN": 93,
+    "rank": 82,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -12451,8 +12415,8 @@
      0,
      0
     ],
-    "rank": 76,
-    "needN": 98,
+    "rank": 85,
+    "needN": 103,
     "reasons": [
      "unvalued"
     ],
@@ -12479,8 +12443,8 @@
      0,
      0
     ],
-    "rank": 77,
-    "needN": 97,
+    "rank": 86,
+    "needN": 102,
     "reasons": [
      "unvalued"
     ],
@@ -12507,38 +12471,10 @@
      0,
      0
     ],
-    "rank": 78,
-    "needN": 108,
+    "rank": 87,
+    "needN": 112,
     "reasons": [
      "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 13164,
-    "name": "Heart of the Scale",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 82,
-    "needN": 88,
-    "reasons": [
-     "guide"
     ],
     "unvalued": "unmodelled use"
    },
@@ -12563,8 +12499,8 @@
      0,
      0
     ],
-    "rank": 83,
-    "needN": 107,
+    "rank": 90,
+    "needN": 111,
     "reasons": [
      "guide"
     ]
@@ -12590,8 +12526,8 @@
      0,
      0
     ],
-    "rank": 84,
-    "needN": 99,
+    "rank": 91,
+    "needN": 104,
     "reasons": [
      "unvalued"
     ],
@@ -12618,36 +12554,8 @@
      0,
      0
     ],
-    "rank": 85,
-    "needN": 102,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 15867,
-    "name": "Prismcharm",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 87,
-    "needN": 100,
+    "rank": 92,
+    "needN": 106,
     "reasons": [
      "unvalued"
     ],
@@ -12674,8 +12582,8 @@
      0,
      0
     ],
-    "rank": 88,
-    "needN": 101,
+    "rank": 94,
+    "needN": 105,
     "reasons": [
      "unvalued"
     ],
@@ -12702,8 +12610,8 @@
      0,
      0
     ],
-    "rank": 89,
-    "needN": 72,
+    "rank": 95,
+    "needN": 82,
     "reasons": [
      "unvalued"
     ],
@@ -12730,36 +12638,8 @@
      0,
      0
     ],
-    "rank": 90,
-    "needN": 111,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 17759,
-    "name": "Mark of Resolution",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 91,
-    "needN": 96,
+    "rank": 96,
+    "needN": 115,
     "reasons": [
      "unvalued"
     ],
@@ -12786,8 +12666,8 @@
      0,
      0
     ],
-    "rank": 92,
-    "needN": 112,
+    "rank": 97,
+    "needN": 116,
     "reasons": [
      "unvalued"
     ],
@@ -12814,35 +12694,7 @@
      0,
      0
     ],
-    "rank": 93,
-    "needN": 86,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 18637,
-    "name": "Major Recombobulator",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 94,
+    "rank": 98,
     "needN": 95,
     "reasons": [
      "unvalued"
@@ -12870,8 +12722,8 @@
      0,
      0
     ],
-    "rank": 95,
-    "needN": 79,
+    "rank": 99,
+    "needN": 89,
     "reasons": [
      "unvalued"
     ],
@@ -12898,8 +12750,8 @@
      0,
      0
     ],
-    "rank": 96,
-    "needN": 114,
+    "rank": 100,
+    "needN": 117,
     "reasons": [
      "unvalued"
     ],
@@ -12926,8 +12778,8 @@
      0,
      0
     ],
-    "rank": 97,
-    "needN": 94,
+    "rank": 101,
+    "needN": 101,
     "reasons": [
      "unvalued"
     ],
@@ -12954,8 +12806,8 @@
      0,
      0
     ],
-    "rank": 101,
-    "needN": 90,
+    "rank": 105,
+    "needN": 98,
     "reasons": [
      "unvalued"
     ],
@@ -12982,36 +12834,8 @@
      0,
      0
     ],
-    "rank": 102,
-    "needN": 91,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 20525,
-    "name": "Earthen Sigil",
-    "stats": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 103,
-    "needN": 83,
+    "rank": 106,
+    "needN": 99,
     "reasons": [
      "unvalued"
     ],
@@ -13038,8 +12862,8 @@
      0,
      0
     ],
-    "rank": 104,
-    "needN": 78,
+    "rank": 107,
+    "needN": 88,
     "reasons": [
      "unvalued"
     ],
@@ -13066,8 +12890,8 @@
      0,
      0
     ],
-    "rank": 106,
-    "needN": 89,
+    "rank": 109,
+    "needN": 97,
     "reasons": [
      "guide"
     ]
@@ -13093,68 +12917,12 @@
      0,
      0
     ],
-    "rank": 111,
-    "needN": 77,
+    "rank": 114,
+    "needN": 87,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "set not in the sim"
-   },
-   {
-    "slot": "trinket1",
-    "id": 744,
-    "name": "Thunderbrew's Boot Flask",
-    "stats": [
-     -0.0013576850668323458,
-     -0.016127699725111598,
-     -0.002555057436111383,
-     -0.0013576850668323458,
-     -0.0017002177544054576
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     -0.0013576850668323458,
-     -0.016127699725111598,
-     -0.002555057436111383,
-     -0.0013576850668323458,
-     -0.0017002177544054576
-    ],
-    "rank": 117,
-    "needN": 117,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 1713,
-    "name": "Ankh of Life",
-    "stats": [
-     -0.0020365276002485186,
-     -0.024191549587667397,
-     -0.0038325861541670747,
-     -0.0020365276002485186,
-     -0.0025503266316081862
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     -0.0020365276002485186,
-     -0.024191549587667397,
-     -0.0038325861541670747,
-     -0.0020365276002485186,
-     -0.0025503266316081862
-    ],
-    "rank": 118,
-    "needN": 118,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
    }
   ],
   "waist": [
@@ -13184,8 +12952,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "waist",
@@ -14037,8 +13804,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "wrist",
