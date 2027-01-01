@@ -61,7 +61,7 @@ gen() {
 # a use (powerStacks=3, user ruling 2027-01-01, the rotations played against Forever's Warcraft Logs): +6.5 / +6.3 /
 # +6.8 at 120 / 170 / 300 sec (10,000 iterations, paired). Before, both waited for an on-use trinket no set wears any
 # more, and Presence of Mind went on an Arcane Wrath. The Skyborne High Order's own rotation
-# (tools/dps_report/req/races) loses 1.3 at 170 sec with it, so it keeps both on cooldown.
+# (tools/dps_report/req/races) is this one plus prepullAt=1.47: remake it whenever these knobs change.
 gen mage_arcane level60_arcane "blastFiller=25,blastClearcast=1,blastBuff=4,blastRefresh=6,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=30,evocationMinTime=60,prepull=1,powerStacks=3,pomWrath=1,finisher=1,finishPad=0.85,wand=1,pyroStacks=3,fireBlastMana=10"
 # Scorch to 5 Fire Vulnerability stacks and again with under 9 sec left on them (5 sec until the
 # 2026-11-03 knob search, round 70753: +1.4 / +0.6 / +1.5 at 120 / 180 / 300 sec on two seed sets),
