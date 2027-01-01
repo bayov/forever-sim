@@ -372,16 +372,30 @@ func (value *APLValueCompare) String() string {
 	return fmt.Sprintf("%s %s %s", value.lhs, value.op, value.rhs)
 }
 
+// APLValueMath is one sum, difference, product or quotient. Adding and subtracting turn both sides
+// into the same type first. Multiplying and dividing keep each side's own type, and the result is:
+//   - a duration for a duration times a number (in either order) or divided by one. The number may
+//     be a fraction and needn't be a constant: 10s * 0.2 is 2s, and 10s / 0.5 is 20s.
+//   - a number for a duration divided by a duration: how many times the second fits in the first.
+//   - an int for two ints (so 7 / 2 is 3), and a float when either is one.
+//
+// A duration times a duration, or a number divided by one, means nothing: we warn and drop it.
+// Anything divided by 0 is 0, so a divisor that is 0 for a while, like an aura's stacks, neither
+// stops the sim nor gives an infinite value.
 type APLValueMath struct {
 	DefaultAPLValueImpl
-	op  proto.APLValueMath_MathOperator
-	lhs APLValue
-	rhs APLValue
+	op      proto.APLValueMath_MathOperator
+	lhs     APLValue
+	rhs     APLValue
+	valType proto.APLValueType
 }
 
 func (rot *APLRotation) newValueMath(config *proto.APLValueMath) APLValue {
-	lhs, rhs := rot.newAPLValue(config.Lhs), rot.newAPLValue(config.Rhs)
-	if config.Op == proto.APLValueMath_OpAdd || config.Op == proto.APLValueMath_OpSub {
+	return rot.newMath(config.Op, rot.newAPLValue(config.Lhs), rot.newAPLValue(config.Rhs))
+}
+
+func (rot *APLRotation) newMath(op proto.APLValueMath_MathOperator, lhs APLValue, rhs APLValue) APLValue {
+	if op == proto.APLValueMath_OpAdd || op == proto.APLValueMath_OpSub {
 		lhs, rhs = rot.coerceToSameType(lhs, rhs)
 	}
 	if lhs == nil || rhs == nil {
@@ -398,41 +412,97 @@ func (rot *APLRotation) newValueMath(config *proto.APLValueMath) APLValue {
 		return nil
 	}
 
+	valType := lhs.Type()
+	if op == proto.APLValueMath_OpMul || op == proto.APLValueMath_OpDiv {
+		const (
+			intType      = proto.APLValueType_ValueTypeInt
+			floatType    = proto.APLValueType_ValueTypeFloat
+			durationType = proto.APLValueType_ValueTypeDuration
+		)
+		// A plain 0 is a duration to newValueConst, since ParseDuration takes it without a unit.
+		unitless := func(value APLValue) APLValue {
+			if c, ok := value.(*APLValueConst); ok && c.stringVal == "0" {
+				return rot.coerceTo(value, intType)
+			}
+			return value
+		}
+		lhs, rhs = unitless(lhs), unitless(rhs)
+		lhsDuration, rhsDuration := lhs.Type() == durationType, rhs.Type() == durationType
+		switch {
+		case op == proto.APLValueMath_OpMul && lhsDuration && rhsDuration:
+			rot.ValidationWarning("A duration can't be multiplied by a duration!")
+			return nil
+		case op == proto.APLValueMath_OpDiv && rhsDuration && !lhsDuration:
+			rot.ValidationWarning("A number can't be divided by a duration!")
+			return nil
+		case lhsDuration && rhsDuration:
+			valType = floatType
+		case lhsDuration:
+			valType = durationType
+			rhs = rot.coerceTo(rhs, floatType)
+		case rhsDuration:
+			valType = durationType
+			lhs = rot.coerceTo(lhs, floatType)
+		case lhs.Type() == intType && rhs.Type() == intType:
+			valType = intType
+		default:
+			valType = floatType
+			lhs, rhs = rot.coerceTo(lhs, floatType), rot.coerceTo(rhs, floatType)
+		}
+	}
+
 	return &APLValueMath{
-		op:  config.Op,
-		lhs: lhs,
-		rhs: rhs,
+		op:      op,
+		lhs:     lhs,
+		rhs:     rhs,
+		valType: valType,
 	}
 }
 func (value *APLValueMath) GetInnerValues() []APLValue {
 	return []APLValue{value.lhs, value.rhs}
 }
 func (value *APLValueMath) Type() proto.APLValueType {
-	return value.lhs.Type()
+	return value.valType
 }
 func (value *APLValueMath) GetInt(sim *Simulation) int32 {
+	lhs, rhs := value.lhs.GetInt(sim), value.rhs.GetInt(sim)
 	switch value.op {
 	case proto.APLValueMath_OpAdd:
-		return value.lhs.GetInt(sim) + value.rhs.GetInt(sim)
+		return lhs + rhs
 	case proto.APLValueMath_OpSub:
-		return value.lhs.GetInt(sim) - value.rhs.GetInt(sim)
+		return lhs - rhs
 	case proto.APLValueMath_OpMul:
-		return value.lhs.GetInt(sim) * value.rhs.GetInt(sim)
+		return lhs * rhs
 	case proto.APLValueMath_OpDiv:
-		return value.lhs.GetInt(sim) / value.rhs.GetInt(sim)
+		if rhs == 0 {
+			return 0
+		}
+		return lhs / rhs
 	}
 	return 0
 }
 func (value *APLValueMath) GetFloat(sim *Simulation) float64 {
+	if value.lhs.Type() == proto.APLValueType_ValueTypeDuration {
+		// Only a duration divided by a duration is a float (newValueMath).
+		lhs, rhs := value.lhs.GetDuration(sim), value.rhs.GetDuration(sim)
+		if rhs == 0 {
+			return 0
+		}
+		return float64(lhs) / float64(rhs)
+	}
+	lhs, rhs := value.lhs.GetFloat(sim), value.rhs.GetFloat(sim)
 	switch value.op {
 	case proto.APLValueMath_OpAdd:
-		return value.lhs.GetFloat(sim) + value.rhs.GetFloat(sim)
+		return lhs + rhs
 	case proto.APLValueMath_OpSub:
-		return value.lhs.GetFloat(sim) - value.rhs.GetFloat(sim)
+		return lhs - rhs
 	case proto.APLValueMath_OpMul:
-		return value.lhs.GetFloat(sim) * value.rhs.GetFloat(sim)
+		return lhs * rhs
 	case proto.APLValueMath_OpDiv:
-		return value.lhs.GetFloat(sim) / value.rhs.GetFloat(sim)
+		if rhs == 0 {
+			return 0
+		}
+		return lhs / rhs
 	}
 	return 0
 }
@@ -443,31 +513,16 @@ func (value *APLValueMath) GetDuration(sim *Simulation) time.Duration {
 	case proto.APLValueMath_OpSub:
 		return value.lhs.GetDuration(sim) - value.rhs.GetDuration(sim)
 	case proto.APLValueMath_OpMul:
-		left := value.lhs.GetDuration(sim)
-		right := value.rhs.GetDuration(sim)
-
-		switch value.lhs.Type() {
-		case proto.APLValueType_ValueTypeInt:
-			left = time.Duration(value.lhs.GetInt(sim))
-		case proto.APLValueType_ValueTypeFloat:
-			left = time.Duration(value.lhs.GetFloat(sim))
+		if value.lhs.Type() == proto.APLValueType_ValueTypeDuration {
+			return time.Duration(float64(value.lhs.GetDuration(sim)) * value.rhs.GetFloat(sim))
 		}
-
-		switch value.rhs.Type() {
-		case proto.APLValueType_ValueTypeInt:
-			right = time.Duration(value.rhs.GetInt(sim))
-		case proto.APLValueType_ValueTypeFloat:
-			right = time.Duration(value.rhs.GetFloat(sim))
-		}
-		return left * right
+		return time.Duration(value.lhs.GetFloat(sim) * float64(value.rhs.GetDuration(sim)))
 	case proto.APLValueMath_OpDiv:
-		divider := value.rhs.GetDuration(sim)
-		if value.rhs.Type() == proto.APLValueType_ValueTypeFloat {
-			divider = time.Duration(value.rhs.GetFloat(sim))
-		} else if value.rhs.Type() == proto.APLValueType_ValueTypeInt {
-			divider = time.Duration(value.rhs.GetInt(sim))
+		divisor := value.rhs.GetFloat(sim)
+		if divisor == 0 {
+			return 0
 		}
-		return value.lhs.GetDuration(sim) / divider
+		return time.Duration(float64(value.lhs.GetDuration(sim)) / divisor)
 	}
 	return 0
 }

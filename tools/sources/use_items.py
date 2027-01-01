@@ -12,8 +12,8 @@ the sim has none, and checks its own cooldowns and cast times against the rest. 
     cd      its own cooldown in seconds
     category, categoryCd   the shared cooldown's category, and how long the use locks it
     cast    cast time in seconds
-    radius  yards around its center that it reaches, the largest of its effects and of the spells
-            they trigger. Absent when no effect has one.
+    radius  yards around its center that it reaches, the largest of its effects, of the area
+            triggers they create and of the spells they trigger. Absent when none has one.
 
 A use whose spell drops an object or runs a script names no other spell, so SCRIPTED says by hand
 which spell deals its damage, and the radius comes from that one.
@@ -73,6 +73,10 @@ def main():
     names = {int(r['ID']): r['Name_lang'] for r in wago.rows('SpellName', build)}
     cast_of = {int(r['SpellID']): casts.get(int(r['CastingTimeIndex']), 0) for r in wago.rows('SpellMisc', build)}
     cooldowns = {int(r['SpellID']): r for r in wago.rows('SpellCooldowns', build)}
+    # A cloud on the ground: effect 179 creates an area trigger, whose sphere (shape 0) has the radius.
+    spheres = {int(r['ID']): float(r['MaxRadius']) for r in wago.rows('AreaTriggerSphere', build)}
+    areas = {int(r['ID']): spheres.get(int(r['StartShapeID']), 0)
+             for r in wago.rows('AreaTriggerCreateProperties', build) if int(r['ShapeType']) == 0}
     spells = {}
     for r in wago.rows('SpellEffect', build):
         spells.setdefault(int(r['SpellID']), []).append(r)
@@ -86,6 +90,8 @@ def main():
         for e in spells.get(spell, []):
             for k in ('EffectRadiusIndex_0', 'EffectRadiusIndex_1'):
                 best = max(best, radii.get(int(e[k] or 0), 0))
+            if int(e['Effect'] or 0) == 179:
+                best = max(best, areas.get(int(e['EffectMiscValue_0'] or 0), 0))
             if int(e['EffectTriggerSpell'] or 0):
                 best = max(best, radius(int(e['EffectTriggerSpell']), seen))
         return best
@@ -109,7 +115,7 @@ def main():
         items[item] = row
     missing = sorted(set(CONSUMABLES) - set(items))
     with open(OUT, 'w', encoding='utf-8') as f:
-        f.write('{\n' + meta.line(meta.meta('client %s (wago.tools ItemEffect, SpellEffect, SpellRadius, SpellMisc)' % build,
+        f.write('{\n' + meta.line(meta.meta('client %s (wago.tools ItemEffect, SpellEffect, SpellRadius, SpellMisc, AreaTriggerSphere)' % build,
                                             'tools/sources/use_items.py', build=build)))
         f.write('"items": {\n')
         f.write(',\n'.join('"%d": %s' % (i, json.dumps(r)) for i, r in items.items()))
