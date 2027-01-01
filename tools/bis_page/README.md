@@ -83,6 +83,9 @@ reads the game folder. It finds the character by the GUID in `player.json`:
 - Bags and bank: `BayovCoreDB.modules.inventory.chars[<name>]` in `BayovCore.lua`, with the name looked up
   by GUID in `BayovLedgerData.lua`'s register.
 
+Trinket gains are over the two best trinkets the user owns, not the worn ones (docs/user_rulings.md). The
+`trinkets` step picks the pair and `swapsim.base()` puts it on, so Plan, Raids and the BiS tab all follow it.
+
 WoW writes these files only on /reload, logout or exit. The gear changes the swap sims' inputs, so
 `bulk` and `raids_sim` rerun (about 15 minutes). To keep the gear, copy
 `tmp/bis_page/<spec>/game/player.json` over `data/<spec>/player.json` and the owned lists into the config.
@@ -105,6 +108,7 @@ work:
 | Step | What it runs | Fresh |
 |---|---|---|
 | `struct` | the BiS set's character sheet (`rotopt -print-stats`) | under 1s |
+| `trinkets` | every pair of the ranked trinkets the user owns, in their gear (n(n-1)/2 runs at 4x iterations) | about 12 min on 4 cores |
 | `bulk` | one swap sim of the user's gear per list entry (137 runs) | about 5 min |
 | `raids_sim` | one swap sim per raid drop candidate (about 220 runs) | about 8 min |
 | `cons_sims` | one sim per consumable change (49 runs at 100k iterations) | 5 to 15 min |

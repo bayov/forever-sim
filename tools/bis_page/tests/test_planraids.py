@@ -8,7 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from bispage import raidcands, swapsim  # noqa: E402
-from bispage.steps import bulk, raids_sim  # noqa: E402
+from bispage.steps import bulk, raids_sim, trinkets  # noqa: E402
 from bispage.tabs import plan, raids  # noqa: E402
 
 
@@ -42,6 +42,26 @@ class SwapSim(unittest.TestCase):
         self.assertEqual(swapsim.INDEXES['finger'], [10, 11])
         self.assertEqual(swapsim.INDEXES['trinket'], [12, 13])
         self.assertEqual(swapsim.INDEXES['ranged'], [16])
+
+
+class BestTrinkets(unittest.TestCase):
+    def on(self, pair, worn=(1, 2)):
+        items = swapsim.with_trinkets([{}] * 12 + [{'id': w} for w in worn], pair)
+        return [items[i].get('id') for i in swapsim.INDEXES['trinket']]
+
+    def test_pair_replaces_the_worn_trinkets(self):
+        self.assertEqual(self.on([3, 4]), [3, 4])
+        self.assertEqual(self.on([3, 2]), [3, 2])  # a worn one keeps its slot
+        self.assertEqual(self.on([1, 3]), [1, 3])
+        self.assertEqual(self.on([2, 1]), [1, 2])
+
+    def test_a_slot_the_pair_does_not_fill_keeps_its_trinket(self):
+        self.assertEqual(self.on([3]), [3, 2])
+        self.assertEqual(self.on([]), [1, 2])
+
+    def test_only_owned_ranked_trinkets_count(self):
+        lst = {'slots': {'trinket': [{'id': 5}, {'id': 6}, {'id': 7, 'avail': 'out'}, {'id': 8}]}}
+        self.assertEqual(trinkets.owned_ranked(lst, {8, 7, 5, 99}), [5, 8])
 
 
 class Bulk(unittest.TestCase):

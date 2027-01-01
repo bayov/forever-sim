@@ -8,14 +8,14 @@ whose bulk swaps gain most. A weapon goes in the main hand with the rest of the 
 Unlike the old script, nothing is reused from an earlier run: the step's cache key (the candidates,
 the bulk result, the request and the binary) decides when it reruns.
 
-Result: {'cands': [...], 'sims': {id: [dps, se, slot index] or "worn" or None}}.
+Result: {'cands': [...], 'sims': {id: [dps, se, slot index] or "worn" (already in the gear we compare with) or None}}.
 """
 from bispage import raidcands, swapsim
 
 
 def inputs(ctx):
     cands, _ = raidcands.candidates(ctx)
-    return [*swapsim.inputs(ctx), cands, ctx.step('bulk')]
+    return [*swapsim.inputs(ctx), swapsim.base(ctx), cands, ctx.step('bulk')]
 
 
 def slot_indexes(slot, bulk_rows):
@@ -41,7 +41,7 @@ def run(ctx, work):
     cands, _ = raidcands.candidates(ctx)
     bulk = ctx.step('bulk')
     res = from_bulk(bulk['rows'])
-    worn = swapsim.worn(ctx)
+    worn = swapsim.base(ctx)
     worn_ids = {x.get('id') for x in worn}
     jobs, tried = [], {}
     for c in cands:
