@@ -21,11 +21,11 @@ import (
 var defensiveUseSpecs = []struct {
 	req, apl string
 	template Template
-	at       float64
+	timing   defensiveUseTiming
 }{
-	{"../tankbench/req/druid_bear_%s.json", "../../ui/feral_tank_druid/apls/%s.apl.json", druidTank{}, bearDefensiveUseAt},
-	{"../tankbench/req/paladin_protection_%s.json", "../../ui/protection_paladin/apls/level60_%s.apl.json", paladinTank{}, paladinDefensiveUseAt},
-	{"../tankbench/req/shaman_warden_%s.json", "../../ui/warden_shaman/apls/level60_%s.apl.json", shamanTank{}, wardenDefensiveUseAt},
+	{"../tankbench/req/druid_bear_%s.json", "../../ui/feral_tank_druid/apls/%s.apl.json", druidTank{}, bearDefensiveUses},
+	{"../tankbench/req/paladin_protection_%s.json", "../../ui/protection_paladin/apls/level60_%s.apl.json", paladinTank{}, paladinDefensiveUses},
+	{"../tankbench/req/shaman_warden_%s.json", "../../ui/warden_shaman/apls/level60_%s.apl.json", shamanTank{}, wardenDefensiveUses},
 	{"../tankbench/req/warrior_protection_%s.json", "../../ui/tank_warrior/apls/level60_%s.apl.json", warriorTank{}, warriorDefensiveUseAt},
 }
 
@@ -118,10 +118,10 @@ func TestTankDefensiveUses(t *testing.T) {
 		}
 	}
 
-	check := func(name string, rot *proto.APLRotation, at float64) {
+	check := func(name string, rot *proto.APLRotation, timing defensiveUseTiming) {
 		list := rot.GetPriorityList()
 		autocast := slices.IndexFunc(list, func(l *proto.APLListItem) bool { return l.GetAction().GetAutocastOtherCooldowns() != nil })
-		for _, want := range tankDefensiveUseLines(at) {
+		for _, want := range tankDefensiveUseLines(timing) {
 			line := slices.IndexFunc(list, func(l *proto.APLListItem) bool { return goproto.Equal(l, want) })
 			if line < 0 || line > autocast {
 				t.Errorf("%s: above its autocast line it needs\n%s", name, compactJSON(want))
@@ -129,24 +129,28 @@ func TestTankDefensiveUses(t *testing.T) {
 		}
 	}
 	for _, spec := range defensiveUseSpecs {
-		check(fmt.Sprintf("%T", spec.template), spec.template.Build(defaultKnobs(spec.template)), spec.at)
+		check(fmt.Sprintf("%T", spec.template), spec.template.Build(defaultKnobs(spec.template)), spec.timing)
 		for _, preset := range []string{"balanced", "max_survival", "max_threat"} {
 			req, apl := &proto.RaidSimRequest{}, &proto.APLRotation{}
 			readProto(t, fmt.Sprintf(spec.req, preset), req)
-			check(fmt.Sprintf(spec.req, preset), req.Raid.Parties[0].Players[0].Rotation, spec.at)
+			check(fmt.Sprintf(spec.req, preset), req.Raid.Parties[0].Players[0].Rotation, spec.timing)
 			readProto(t, fmt.Sprintf(spec.apl, preset), apl)
-			check(fmt.Sprintf(spec.apl, preset), apl, spec.at)
+			check(fmt.Sprintf(spec.apl, preset), apl, spec.timing)
 		}
 	}
 }
 
-// A shipped rotation presses each worn defensive use once in a tank score.
+// A shipped rotation presses each worn defensive use once in a tank score, or more often when it goes
+// off as soon as it's ready and comes back in time.
 func TestTankDefensiveUsesPressed(t *testing.T) {
 	sim.RegisterAll()
 	for _, spec := range defensiveUseSpecs {
 		base := &proto.RaidSimRequest{}
 		readProto(t, fmt.Sprintf(spec.req, "balanced"), base)
 		for _, use := range tankDefensiveUses {
+			if !spec.timing.has(use.id) {
+				continue
+			}
 			r := wearing(base, proto.ItemSlot_ItemSlotTrinket1, &proto.UIItem{Id: use.id})
 			r.SimOptions.Iterations = 10
 			tankscore.MakeTank(r, &proto.HealingModel{Hps: 2000, CadenceSeconds: 2, CadenceVariation: 1}, r.Raid.Parties[0].Players[0].TankScoring)
@@ -163,7 +167,8 @@ func TestTankDefensiveUsesPressed(t *testing.T) {
 					}
 				}
 			}
-			if casts != r.SimOptions.Iterations {
+			timed := spec.timing.at > 0 && !slices.Contains(spec.timing.atPull, use.id)
+			if casts < r.SimOptions.Iterations || timed && casts > r.SimOptions.Iterations {
 				t.Errorf("%s: %s pressed %d times in %d fights, want once a fight", fmt.Sprintf(spec.req, "balanced"), use.name, casts, r.SimOptions.Iterations)
 			}
 		}
