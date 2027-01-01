@@ -297,7 +297,7 @@
    ],
    "trinket": [
     {
-     "id": 18473,
+     "id": 18467,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 4,
      "sets": 11,
@@ -483,7 +483,7 @@
      "clusters": 3,
      "sets": 3,
      "ourPick": false,
-     "ourLoss": 23.76,
+     "ourLoss": 26.67,
      "why": null
     },
     {
@@ -626,7 +626,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 6.3,
+     "ourLoss": 9.28,
      "why": null
     },
     {
@@ -692,10 +692,10 @@
     {
      "id": 273947,
      "name": "Greaves of Glory",
-     "clusters": 7,
-     "sets": 7,
+     "clusters": 4,
+     "sets": 4,
      "ourPick": false,
-     "ourLoss": 0.63,
+     "ourLoss": 2.53,
      "why": null
     },
     {
@@ -705,6 +705,15 @@
      "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 280900,
+     "name": "Greaves of Glory",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 0.63,
      "why": null
     },
     {
@@ -848,7 +857,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
@@ -1193,8 +1202,8 @@
     {
      "id": 272438,
      "name": "Weakness Analyzer",
-     "clusters": 6,
-     "sets": 8,
+     "clusters": 7,
+     "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -1211,8 +1220,8 @@
     {
      "id": 270276,
      "name": "Cleansed Vilebranch Icon",
-     "clusters": 2,
-     "sets": 2,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": false,
      "ourLoss": 5.23,
      "why": null
@@ -1244,7 +1253,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 278209,
@@ -1665,7 +1674,7 @@
      "why": null
     },
     {
-     "id": 18473,
+     "id": 18467,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 3,
      "sets": 4,
@@ -2128,7 +2137,7 @@
    ],
    "trinket": [
     {
-     "id": 18473,
+     "id": 18467,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 4,
      "sets": 7,
@@ -2352,8 +2361,17 @@
     {
      "id": 273898,
      "name": "Grovekeeper Spaulders",
-     "clusters": 4,
-     "sets": 5,
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.51,
+     "why": null
+    },
+    {
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -2364,7 +2382,7 @@
      "clusters": 1,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 15.8,
+     "ourLoss": 21.54,
      "why": null
     },
     {
@@ -2375,15 +2393,6 @@
      "ourPick": false,
      "ourLoss": null,
      "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
-    },
-    {
-     "id": 278212,
-     "name": "Mantle of the Greatstag",
-     "clusters": 1,
-     "sets": 1,
-     "ourPick": false,
-     "ourLoss": 10.35,
-     "why": null
     }
    ],
    "back": [
@@ -2486,8 +2495,17 @@
     {
      "id": 273897,
      "name": "Grovekeeper Gauntlets",
-     "clusters": 4,
-     "sets": 5,
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 6.62,
+     "why": null
+    },
+    {
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -2542,21 +2560,30 @@
    ],
    "legs": [
     {
-     "id": 273896,
-     "name": "Grovekeeper Leggings",
-     "clusters": 5,
-     "sets": 6,
-     "ourPick": false,
-     "ourLoss": 3.07,
-     "why": null
-    },
-    {
      "id": 278958,
      "name": "Greatbear Legguards",
      "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 2.58,
+     "why": null
+    },
+    {
+     "id": 280989,
+     "name": "Grovekeeper Leggings",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 3.07,
+     "why": null
+    },
+    {
+     "id": 273896,
+     "name": "Grovekeeper Leggings",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 11.29,
      "why": null
     },
     {
@@ -2591,8 +2618,17 @@
     {
      "id": 273899,
      "name": "Grovekeeper Treads",
-     "clusters": 4,
-     "sets": 5,
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.53,
+     "why": null
+    },
+    {
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -2612,7 +2648,7 @@
      "clusters": 1,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 10.15,
+     "ourLoss": 17.56,
      "why": null
     }
    ],
@@ -2754,7 +2790,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ],
    "ranged": [
@@ -2972,14 +3008,9 @@
  },
  "druid_restoration": {
   "onlineSets": 10,
-  "independent": 9,
+  "independent": 10,
   "flaggedSets": 3,
-  "copyClusters": [
-   [
-    "wowforever.be",
-    "wowhead.com/forever"
-   ]
-  ]
+  "copyClusters": []
  },
  "ele": {
   "onlineSets": 10,
@@ -3311,7 +3342,7 @@
      "why": null
     },
     {
-     "id": 18465,
+     "id": 18471,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 2,
      "sets": 2,
@@ -3389,13 +3420,13 @@
    ],
    "ranged": [
     {
-     "id": 23199,
-     "name": "Totem of the Storm",
+     "id": 272432,
+     "name": "Totem of the Maelstrom",
      "clusters": 4,
      "sets": 9,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 5 content)"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
@@ -3480,8 +3511,17 @@
     {
      "id": 273934,
      "name": "Spiritcaller Spaulders",
-     "clusters": 8,
-     "sets": 8,
+     "clusters": 4,
+     "sets": 4,
+     "ourPick": false,
+     "ourLoss": 4.07,
+     "why": null
+    },
+    {
+     "id": 280956,
+     "name": "Spiritcaller Spaulders",
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -3576,15 +3616,6 @@
    ],
    "hands": [
     {
-     "id": 273933,
-     "name": "Spiritcaller Grips",
-     "clusters": 4,
-     "sets": 4,
-     "ourPick": true,
-     "ourLoss": 0,
-     "why": null
-    },
-    {
      "id": 279503,
      "name": "Talons of the Iron Raven",
      "clusters": 2,
@@ -3592,6 +3623,24 @@
      "ourPick": false,
      "ourLoss": null,
      "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+    },
+    {
+     "id": 273933,
+     "name": "Spiritcaller Grips",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 4.55,
+     "why": null
+    },
+    {
+     "id": 280952,
+     "name": "Spiritcaller Grips",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
     },
     {
      "id": 278941,
@@ -3643,12 +3692,21 @@
    ],
    "legs": [
     {
-     "id": 273932,
+     "id": 280954,
      "name": "Spiritcaller Leggings",
-     "clusters": 7,
-     "sets": 7,
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273932,
+     "name": "Spiritcaller Leggings",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.13,
      "why": null
     },
     {
@@ -3665,8 +3723,17 @@
     {
      "id": 273935,
      "name": "Spiritcaller Treads",
-     "clusters": 8,
-     "sets": 8,
+     "clusters": 4,
+     "sets": 4,
+     "ourPick": false,
+     "ourLoss": 3.32,
+     "why": null
+    },
+    {
+     "id": 280953,
+     "name": "Spiritcaller Treads",
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -3799,20 +3866,11 @@
     {
      "id": 272432,
      "name": "Totem of the Maelstrom",
-     "clusters": 4,
-     "sets": 4,
+     "clusters": 6,
+     "sets": 6,
      "ourPick": false,
      "ourLoss": 0.98,
      "why": null
-    },
-    {
-     "id": 23199,
-     "name": "Totem of the Storm",
-     "clusters": 2,
-     "sets": 2,
-     "ourPick": false,
-     "ourLoss": null,
-     "why": "phase 3 (Classic phase 5 content)"
     },
     {
      "id": 22395,
@@ -3879,15 +3937,6 @@
    ],
    "shoulder": [
     {
-     "id": 271955,
-     "name": "Theramore Pauldrons",
-     "clusters": 3,
-     "sets": 3,
-     "ourPick": true,
-     "ourLoss": 0,
-     "why": null
-    },
-    {
      "id": 278660,
      "name": "Twin Fang Mantle",
      "clusters": 3,
@@ -3899,7 +3948,16 @@
     {
      "id": 272105,
      "name": "Darkspear Pauldrons",
-     "clusters": 1,
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 271955,
+     "name": "Theramore Pauldrons",
+     "clusters": 2,
      "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
@@ -4204,7 +4262,7 @@
      "sets": 2,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 60, reqLevel 55, db phase 1): below the pool floor or not a level 60 item"
+     "why": "profession: Enchanting to make (binds on pickup)"
     }
    ]
   }
@@ -4578,7 +4636,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
@@ -4670,8 +4728,8 @@
      "name": "Shoulders of Glory",
      "clusters": 3,
      "sets": 4,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 3.18,
      "why": null
     },
     {
@@ -4805,7 +4863,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 17.39,
+     "ourLoss": 20.26,
      "why": null
     },
     {
@@ -4890,7 +4948,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 11.75,
+     "ourLoss": 16.92,
      "why": null
     }
    ],
@@ -4898,10 +4956,10 @@
     {
      "id": 273947,
      "name": "Greaves of Glory",
-     "clusters": 8,
-     "sets": 9,
-     "ourPick": true,
-     "ourLoss": 0,
+     "clusters": 6,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 2.05,
      "why": null
     },
     {
@@ -4911,6 +4969,15 @@
      "sets": 3,
      "ourPick": false,
      "ourLoss": 9.63,
+     "why": null
+    },
+    {
+     "id": 280900,
+     "name": "Greaves of Glory",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": true,
+     "ourLoss": 0,
      "why": null
     },
     {
@@ -5128,22 +5195,16 @@
      "sets": 2,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
  },
  "hunter_bm": {
   "onlineSets": 9,
-  "independent": 7,
+  "independent": 8,
   "flaggedSets": 2,
-  "copyClusters": [
-   [
-    "mythicsim.com",
-    "mythicsim.com",
-    "wowtbc.gg"
-   ]
-  ],
+  "copyClusters": [],
   "ours": [
    "level60_phase1_hunter_bm.bis.json"
   ],
@@ -5152,7 +5213,7 @@
     {
      "id": 280898,
      "name": "Wildstalker's Helm",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -5181,7 +5242,7 @@
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -5210,8 +5271,17 @@
     {
      "id": 273902,
      "name": "Wildstalker's Spaulders",
-     "clusters": 7,
-     "sets": 9,
+     "clusters": 4,
+     "sets": 5,
+     "ourPick": false,
+     "ourLoss": 4.17,
+     "why": null
+    },
+    {
+     "id": 280897,
+     "name": "Wildstalker's Spaulders",
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -5221,7 +5291,7 @@
     {
      "id": 278962,
      "name": "Omenfur Pelt",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": false,
      "ourLoss": -2.1,
@@ -5250,7 +5320,7 @@
     {
      "id": 280896,
      "name": "Wildstalker's Breastplate",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -5279,7 +5349,7 @@
     {
      "id": 278499,
      "name": "Kindred Bands",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 5,
      "ourPick": false,
      "ourLoss": 0,
@@ -5326,8 +5396,17 @@
     {
      "id": 273901,
      "name": "Wildstalker's Gauntlets",
-     "clusters": 4,
-     "sets": 5,
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 3.27,
+     "why": null
+    },
+    {
+     "id": 280893,
+     "name": "Wildstalker's Gauntlets",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -5337,7 +5416,7 @@
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -5366,7 +5445,7 @@
     {
      "id": 278436,
      "name": "Leggings of Borrowed Flesh",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -5378,7 +5457,7 @@
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 12.15,
+     "ourLoss": 16.09,
      "why": null
     },
     {
@@ -5395,8 +5474,17 @@
     {
      "id": 273903,
      "name": "Wildstalker's Greaves",
-     "clusters": 7,
-     "sets": 9,
+     "clusters": 4,
+     "sets": 5,
+     "ourPick": false,
+     "ourLoss": 14.47,
+     "why": null
+    },
+    {
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -5406,7 +5494,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": false,
      "ourLoss": 0,
@@ -5415,7 +5503,7 @@
     {
      "id": 278433,
      "name": "Loop of Lingering Echoes",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": false,
      "ourLoss": 0.73,
@@ -5444,7 +5532,7 @@
     {
      "id": 13965,
      "name": "Blackhand's Breadth",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -5453,7 +5541,7 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 1.33,
@@ -5491,7 +5579,7 @@
     {
      "id": 278669,
      "name": "Blackmaw Chopper",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -5511,7 +5599,7 @@
     {
      "id": 278957,
      "name": "Buriza-Do Kyanon",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
@@ -5575,8 +5663,8 @@
      "name": "Wildstalker's Spaulders",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4.28,
      "why": null
     }
    ],
@@ -5619,8 +5707,8 @@
      "name": "Wildstalker's Gauntlets",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 3.33,
      "why": null
     }
    ],
@@ -5652,8 +5740,8 @@
      "name": "Wildstalker's Greaves",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 14.04,
      "why": null
     }
    ],
@@ -5788,8 +5876,17 @@
     {
      "id": 273902,
      "name": "Wildstalker's Spaulders",
-     "clusters": 6,
-     "sets": 7,
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 3.51,
+     "why": null
+    },
+    {
+     "id": 280897,
+     "name": "Wildstalker's Spaulders",
+     "clusters": 3,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -5919,8 +6016,17 @@
     {
      "id": 273903,
      "name": "Wildstalker's Greaves",
-     "clusters": 6,
-     "sets": 7,
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 12.07,
+     "why": null
+    },
+    {
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "clusters": 3,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -6169,12 +6275,21 @@
    ],
    "shoulder": [
     {
-     "id": 273902,
+     "id": 280897,
      "name": "Wildstalker's Spaulders",
-     "clusters": 7,
-     "sets": 8,
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273902,
+     "name": "Wildstalker's Spaulders",
+     "clusters": 3,
+     "sets": 4,
+     "ourPick": false,
+     "ourLoss": 3.87,
      "why": null
     }
    ],
@@ -6272,7 +6387,7 @@
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 0,
+     "ourLoss": 2.92,
      "why": null
     }
    ],
@@ -6318,12 +6433,21 @@
    ],
    "feet": [
     {
-     "id": 273903,
+     "id": 280894,
      "name": "Wildstalker's Greaves",
-     "clusters": 7,
-     "sets": 8,
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273903,
+     "name": "Wildstalker's Greaves",
+     "clusters": 3,
+     "sets": 4,
+     "ourPick": false,
+     "ourLoss": 11.6,
      "why": null
     }
    ],
@@ -6474,7 +6598,7 @@
  },
  "mage_arcane": {
   "onlineSets": 14,
-  "independent": 5,
+  "independent": 7,
   "flaggedSets": 1,
   "copyClusters": [
    [
@@ -6482,9 +6606,6 @@
     "warcrafttavern.com",
     "skycoach.gg",
     "talentsforever.com",
-    "cfnboost.com",
-    "wowforeverbislist.com",
-    "wowforeverbislist.com",
     "wowtbc.gg",
     "wowsims/forever",
     "wowhead.com/forever"
@@ -6498,7 +6619,7 @@
     {
      "id": 280455,
      "name": "Manaflare Crown",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 12,
      "ourPick": false,
      "ourLoss": 3.75,
@@ -6518,7 +6639,7 @@
     {
      "id": 278495,
      "name": "King's Covenant",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -6554,10 +6675,19 @@
      "why": null
     },
     {
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.26,
+     "why": null
+    },
+    {
      "id": 280454,
      "name": "Manaflare Mantle",
      "clusters": 1,
-     "sets": 10,
+     "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -6583,21 +6713,21 @@
    ],
    "back": [
     {
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "clusters": 3,
+     "sets": 10,
+     "ourPick": false,
+     "ourLoss": 0,
+     "why": null
+    },
+    {
      "id": 278539,
      "name": "Astral Veil",
      "clusters": 3,
      "sets": 3,
      "ourPick": true,
      "ourLoss": -0.51,
-     "why": null
-    },
-    {
-     "id": 278270,
-     "name": "Decayer's Drape",
-     "clusters": 1,
-     "sets": 10,
-     "ourPick": false,
-     "ourLoss": 0,
      "why": null
     },
     {
@@ -6614,7 +6744,7 @@
     {
      "id": 280450,
      "name": "Manaflare Robes",
-     "clusters": 2,
+     "clusters": 4,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -6641,21 +6771,21 @@
    ],
    "wrist": [
     {
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "clusters": 3,
+     "sets": 10,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
+    },
+    {
      "id": 278210,
      "name": "Moonwake Bands",
      "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 7.79,
-     "why": null
-    },
-    {
-     "id": 280208,
-     "name": "Bracers of the Unmade King",
-     "clusters": 1,
-     "sets": 10,
-     "ourPick": true,
-     "ourLoss": 0,
      "why": null
     },
     {
@@ -6682,9 +6812,18 @@
      "id": 280451,
      "name": "Manaflare Gloves",
      "clusters": 2,
-     "sets": 10,
+     "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273905,
+     "name": "Manaflare Gloves",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 5.32,
      "why": null
     },
     {
@@ -6701,7 +6840,7 @@
     {
      "id": 18405,
      "name": "Belt of the Archmage",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 12,
      "ourPick": false,
      "ourLoss": 10.4,
@@ -6730,7 +6869,7 @@
     {
      "id": 278520,
      "name": "Moonscribe Trousers",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 11,
      "ourPick": false,
      "ourLoss": 20.59,
@@ -6739,8 +6878,8 @@
     {
      "id": 280453,
      "name": "Manaflare Pants",
-     "clusters": 2,
-     "sets": 2,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -6753,6 +6892,15 @@
      "ourPick": false,
      "ourLoss": 26.6,
      "why": null
+    },
+    {
+     "id": 273904,
+     "name": "Manaflare Pants",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 4.49,
+     "why": null
     }
    ],
    "feet": [
@@ -6760,9 +6908,18 @@
      "id": 280452,
      "name": "Manaflare Boots",
      "clusters": 2,
-     "sets": 11,
+     "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273907,
+     "name": "Manaflare Boots",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 2.96,
      "why": null
     },
     {
@@ -6784,20 +6941,20 @@
      "why": null
     },
     {
-     "id": 22860,
+     "id": 227110,
      "name": "Blood Guard's Silk Walkers",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 66, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "finger": [
     {
      "id": 278981,
      "name": "Signet of Darkhallow",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -6806,7 +6963,7 @@
     {
      "id": 272406,
      "name": "Channeler's Ring",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -6815,7 +6972,7 @@
     {
      "id": 278395,
      "name": "Band of the Bound Wyrm",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 7,
      "ourPick": false,
      "ourLoss": 1.47,
@@ -6844,7 +7001,7 @@
     {
      "id": 278304,
      "name": "Prism of Duality",
-     "clusters": 3,
+     "clusters": 5,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -6853,14 +7010,14 @@
     {
      "id": 272438,
      "name": "Weakness Analyzer",
-     "clusters": 2,
+     "clusters": 4,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
     },
     {
-     "id": 18465,
+     "id": 18468,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 2,
      "sets": 2,
@@ -6898,22 +7055,22 @@
      "why": null
     },
     {
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "clusters": 2,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 15.04,
+     "why": null
+    },
+    {
      "id": 228166,
      "name": "Key to the Kingdom",
      "clusters": 2,
      "sets": 3,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
-    },
-    {
-     "id": 278229,
-     "name": "Soulrip Staff",
-     "clusters": 1,
-     "sets": 7,
-     "ourPick": false,
-     "ourLoss": 15.04,
-     "why": null
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 22383,
@@ -6940,7 +7097,7 @@
     {
      "id": 278226,
      "name": "Wand of Forgotten Wails",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 14,
      "ourPick": false,
      "ourLoss": 13.25,
@@ -7025,15 +7182,6 @@
    ],
    "shoulder": [
     {
-     "id": 280454,
-     "name": "Manaflare Mantle",
-     "clusters": 5,
-     "sets": 5,
-     "ourPick": true,
-     "ourLoss": 0,
-     "why": null
-    },
-    {
      "id": 278946,
      "name": "Deepburn Mantle",
      "clusters": 4,
@@ -7043,12 +7191,30 @@
      "why": null
     },
     {
+     "id": 280454,
+     "name": "Manaflare Mantle",
+     "clusters": 4,
+     "sets": 4,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
+    },
+    {
      "id": 278441,
      "name": "Dreamless Sky Epaulets",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": 10.79,
+     "why": null
+    },
+    {
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 3.78,
      "why": null
     },
     {
@@ -7152,8 +7318,8 @@
     {
      "id": 280451,
      "name": "Manaflare Gloves",
-     "clusters": 6,
-     "sets": 6,
+     "clusters": 5,
+     "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7174,6 +7340,15 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": 25.77,
+     "why": null
+    },
+    {
+     "id": 273905,
+     "name": "Manaflare Gloves",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 4.64,
      "why": null
     }
    ],
@@ -7219,10 +7394,19 @@
     {
      "id": 280453,
      "name": "Manaflare Pants",
-     "clusters": 2,
-     "sets": 2,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273904,
+     "name": "Manaflare Pants",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 3.88,
      "why": null
     },
     {
@@ -7239,8 +7423,8 @@
     {
      "id": 280452,
      "name": "Manaflare Boots",
-     "clusters": 8,
-     "sets": 12,
+     "clusters": 7,
+     "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7255,13 +7439,22 @@
      "why": null
     },
     {
-     "id": 22860,
+     "id": 273907,
+     "name": "Manaflare Boots",
+     "clusters": 1,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 3.1,
+     "why": null
+    },
+    {
+     "id": 227110,
      "name": "Blood Guard's Silk Walkers",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 66, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "finger": [
@@ -7384,7 +7577,7 @@
      "sets": 3,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 22383,
@@ -7507,8 +7700,8 @@
     {
      "id": 280454,
      "name": "Manaflare Mantle",
-     "clusters": 6,
-     "sets": 9,
+     "clusters": 5,
+     "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7529,6 +7722,15 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": 22.56,
+     "why": null
+    },
+    {
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 2.18,
      "why": null
     },
     {
@@ -7708,8 +7910,8 @@
     {
      "id": 280453,
      "name": "Manaflare Pants",
-     "clusters": 3,
-     "sets": 6,
+     "clusters": 2,
+     "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7733,12 +7935,12 @@
      "why": null
     },
     {
-     "id": 10141,
-     "name": "High Councillor's Pants",
+     "id": 273904,
+     "name": "Manaflare Pants",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 22.96,
+     "ourLoss": 2.13,
      "why": null
     }
    ],
@@ -7746,8 +7948,8 @@
     {
      "id": 280452,
      "name": "Manaflare Boots",
-     "clusters": 8,
-     "sets": 11,
+     "clusters": 7,
+     "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7762,13 +7964,22 @@
      "why": null
     },
     {
-     "id": 22860,
+     "id": 273907,
+     "name": "Manaflare Boots",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 2.06,
+     "why": null
+    },
+    {
+     "id": 227110,
      "name": "Blood Guard's Silk Walkers",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 66, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "finger": [
@@ -7873,7 +8084,7 @@
      "sets": 7,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 278221,
@@ -7969,10 +8180,19 @@
    ],
    "shoulder": [
     {
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 2.66,
+     "why": null
+    },
+    {
      "id": 280454,
      "name": "Manaflare Mantle",
-     "clusters": 4,
-     "sets": 4,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -7994,7 +8214,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 5.51,
+     "ourLoss": 4.37,
      "why": null
     }
    ],
@@ -8033,10 +8253,19 @@
     {
      "id": 280451,
      "name": "Manaflare Gloves",
-     "clusters": 2,
-     "sets": 2,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273905,
+     "name": "Manaflare Gloves",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 5.34,
      "why": null
     },
     {
@@ -8076,7 +8305,7 @@
      "clusters": 3,
      "sets": 3,
      "ourPick": false,
-     "ourLoss": 13.76,
+     "ourLoss": 15.5,
      "why": null
     },
     {
@@ -8093,8 +8322,8 @@
     {
      "id": 280452,
      "name": "Manaflare Boots",
-     "clusters": 2,
-     "sets": 2,
+     "clusters": 1,
+     "sets": 1,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -8107,6 +8336,15 @@
      "ourPick": false,
      "ourLoss": null,
      "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+    },
+    {
+     "id": 273907,
+     "name": "Manaflare Boots",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 2.66,
+     "why": null
     }
    ],
    "finger": [
@@ -8145,7 +8383,7 @@
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 11.98,
+     "ourLoss": 5.35,
      "why": null
     },
     {
@@ -8154,7 +8392,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 6.59,
+     "ourLoss": 3.7,
      "why": null
     },
     {
@@ -8163,8 +8401,8 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": null,
-     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+     "ourLoss": 10.09,
+     "why": null
     },
     {
      "id": 16022,
@@ -8191,8 +8429,8 @@
      "name": "Eventide Blade",
      "clusters": 2,
      "sets": 2,
-     "ourPick": false,
-     "ourLoss": 6.66,
+     "ourPick": true,
+     "ourLoss": 0,
      "why": null
     },
     {
@@ -8202,7 +8440,7 @@
      "sets": 2,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ],
    "offhand": [
@@ -8211,8 +8449,8 @@
      "name": "Ancient Cornerstone Grimoire",
      "clusters": 2,
      "sets": 2,
-     "ourPick": false,
-     "ourLoss": 12.68,
+     "ourPick": true,
+     "ourLoss": 0,
      "why": null
     }
    ],
@@ -8560,7 +8798,7 @@
      "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
-     "id": 273915,
+     "id": 280932,
      "name": "Justice Treads",
      "clusters": 2,
      "sets": 2,
@@ -8654,13 +8892,13 @@
      "why": null
     },
     {
-     "id": 18465,
+     "id": 18472,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 2,
      "sets": 3,
      "ourPick": false,
      "ourLoss": null,
-     "why": "class-locked: Rogue"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ],
    "mainhand": [
@@ -9103,13 +9341,13 @@
      "why": null
     },
     {
-     "id": 22753,
+     "id": 237814,
      "name": "Sentinel's Lamellar Legguards",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "faction: Alliance only"
+     "why": "in db, no pool row (ilvl 78, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "feet": [
@@ -9592,7 +9830,7 @@
      "why": null
     },
     {
-     "id": 22080,
+     "id": 226947,
      "name": "Virtuous Crown",
      "clusters": 3,
      "sets": 4,
@@ -9686,7 +9924,7 @@
      "why": null
     },
     {
-     "id": 22082,
+     "id": 226951,
      "name": "Virtuous Mantle",
      "clusters": 1,
      "sets": 1,
@@ -9780,13 +10018,13 @@
      "why": null
     },
     {
-     "id": 22083,
+     "id": 226945,
      "name": "Virtuous Robe",
      "clusters": 2,
      "sets": 3,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in db, no pool row (ilvl 60, reqLevel None, db phase 1): below the pool floor or not a level 60 item"
     },
     {
      "id": 278420,
@@ -9809,13 +10047,13 @@
      "why": null
     },
     {
-     "id": 22079,
+     "id": 226949,
      "name": "Virtuous Bracers",
      "clusters": 4,
      "sets": 5,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 278434,
@@ -9842,8 +10080,8 @@
      "name": "Handguards of Conviction",
      "clusters": 3,
      "sets": 4,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 0.17,
      "why": null
     },
     {
@@ -9934,13 +10172,13 @@
    ],
    "feet": [
     {
-     "id": 22084,
+     "id": 226952,
      "name": "Virtuous Sandals",
      "clusters": 4,
      "sets": 5,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 273927,
@@ -10182,13 +10420,12 @@
  },
  "priest_holy": {
   "onlineSets": 14,
-  "independent": 12,
+  "independent": 13,
   "flaggedSets": 0,
   "copyClusters": [
    [
     "wowforever.be",
-    "classicwowforever.com",
-    "wowhead.com/forever"
+    "classicwowforever.com"
    ]
   ],
   "ours": [
@@ -10215,21 +10452,21 @@
      "why": null
     },
     {
-     "id": 22080,
+     "id": 278318,
+     "name": "Headdress of Enduring Faith",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.57,
+     "why": null
+    },
+    {
+     "id": 226947,
      "name": "Virtuous Crown",
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
      "ourLoss": 1.49,
-     "why": null
-    },
-    {
-     "id": 278318,
-     "name": "Headdress of Enduring Faith",
-     "clusters": 1,
-     "sets": 3,
-     "ourPick": false,
-     "ourLoss": 4.57,
      "why": null
     },
     {
@@ -10255,7 +10492,7 @@
     {
      "id": 1443,
      "name": "Jeweled Amulet of Cainwyn",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 4,
      "ourPick": false,
      "ourLoss": null,
@@ -10285,9 +10522,9 @@
      "id": 273926,
      "name": "Pauldrons of Conviction",
      "clusters": 5,
-     "sets": 7,
-     "ourPick": true,
-     "ourLoss": 0,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 2.35,
      "why": null
     },
     {
@@ -10309,7 +10546,7 @@
      "why": null
     },
     {
-     "id": 22082,
+     "id": 226951,
      "name": "Virtuous Mantle",
      "clusters": 1,
      "sets": 1,
@@ -10331,7 +10568,7 @@
     {
      "id": 278317,
      "name": "Shroud of Vitality",
-     "clusters": 9,
+     "clusters": 10,
      "sets": 11,
      "ourPick": true,
      "ourLoss": -0.51,
@@ -10378,7 +10615,7 @@
     {
      "id": 14154,
      "name": "Truefaith Vestments",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 4,
      "ourPick": false,
      "ourLoss": null,
@@ -10403,33 +10640,33 @@
      "why": null
     },
     {
-     "id": 22083,
+     "id": 226945,
      "name": "Virtuous Robe",
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in db, no pool row (ilvl 60, reqLevel None, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "wrist": [
     {
      "id": 278505,
      "name": "Shackles of Lost Sisters",
-     "clusters": 6,
+     "clusters": 7,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
     },
     {
-     "id": 22079,
+     "id": 226949,
      "name": "Virtuous Bracers",
      "clusters": 4,
      "sets": 4,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 278434,
@@ -10445,10 +10682,10 @@
     {
      "id": 273925,
      "name": "Handguards of Conviction",
-     "clusters": 6,
-     "sets": 8,
+     "clusters": 5,
+     "sets": 6,
      "ourPick": false,
-     "ourLoss": 0,
+     "ourLoss": 2.84,
      "why": null
     },
     {
@@ -10468,13 +10705,22 @@
      "ourPick": false,
      "ourLoss": 1.62,
      "why": null
+    },
+    {
+     "id": 280913,
+     "name": "Handguards of Conviction",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 0,
+     "why": null
     }
    ],
    "waist": [
     {
      "id": 278272,
      "name": "Belt of Restorative Gales",
-     "clusters": 9,
+     "clusters": 10,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -10501,21 +10747,21 @@
    ],
    "legs": [
     {
-     "id": 273924,
-     "name": "Leggings of Conviction",
-     "clusters": 4,
-     "sets": 4,
-     "ourPick": false,
-     "ourLoss": 0,
-     "why": null
-    },
-    {
      "id": 278448,
      "name": "Lucid Slumber Leggings",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": -3.72,
+     "why": null
+    },
+    {
+     "id": 273924,
+     "name": "Leggings of Conviction",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 2.05,
      "why": null
     },
     {
@@ -10535,11 +10781,20 @@
      "ourPick": false,
      "ourLoss": 2.55,
      "why": null
+    },
+    {
+     "id": 280915,
+     "name": "Leggings of Conviction",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 0,
+     "why": null
     }
    ],
    "feet": [
     {
-     "id": 22084,
+     "id": 226952,
      "name": "Virtuous Sandals",
      "clusters": 4,
      "sets": 4,
@@ -10557,6 +10812,15 @@
      "why": null
     },
     {
+     "id": 278455,
+     "name": "Footwraps of Serenity",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
+    },
+    {
      "id": 278306,
      "name": "Moonstep Slippers",
      "clusters": 2,
@@ -10571,16 +10835,7 @@
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 0.43,
-     "why": null
-    },
-    {
-     "id": 278501,
-     "name": "Blackthorne Boots",
-     "clusters": 1,
-     "sets": 1,
-     "ourPick": false,
-     "ourLoss": 2.63,
+     "ourLoss": 1.53,
      "why": null
     }
    ],
@@ -10588,7 +10843,7 @@
     {
      "id": 278498,
      "name": "Astraea's Promise",
-     "clusters": 10,
+     "clusters": 11,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -10606,7 +10861,7 @@
     {
      "id": 275983,
      "name": "Warden's Signet of Resolve",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -10633,6 +10888,15 @@
    ],
    "trinket": [
     {
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "clusters": 6,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": null,
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+    },
+    {
      "id": 11819,
      "name": "Second Wind",
      "clusters": 5,
@@ -10642,18 +10906,9 @@
      "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
-     "id": 11832,
-     "name": "Burst of Knowledge",
-     "clusters": 5,
-     "sets": 7,
-     "ourPick": false,
-     "ourLoss": null,
-     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
-    },
-    {
      "id": 19288,
      "name": "Darkmoon Card: Blue Dragon",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -10727,6 +10982,15 @@
      "why": null
     },
     {
+     "id": 15805,
+     "name": "Penelope's Rose",
+     "clusters": 2,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": null,
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+    },
+    {
      "id": 278405,
      "name": "Despair's End",
      "clusters": 2,
@@ -10734,15 +10998,6 @@
      "ourPick": false,
      "ourLoss": 2.21,
      "why": null
-    },
-    {
-     "id": 15805,
-     "name": "Penelope's Rose",
-     "clusters": 1,
-     "sets": 3,
-     "ourPick": false,
-     "ourLoss": null,
-     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 278157,
@@ -10758,7 +11013,7 @@
     {
      "id": 279246,
      "name": "Torch of Light",
-     "clusters": 6,
+     "clusters": 7,
      "sets": 8,
      "ourPick": false,
      "ourLoss": 3.06,
@@ -10796,17 +11051,13 @@
  },
  "ret": {
   "onlineSets": 10,
-  "independent": 7,
+  "independent": 8,
   "flaggedSets": 4,
   "copyClusters": [
    [
     "wowforeverbislist.com",
     "forever.bisbeard.com",
     "wowtbc.gg"
-   ],
-   [
-    "classicwowforever.com",
-    "wowhead.com/forever"
    ]
   ],
   "ours": [
@@ -10817,7 +11068,7 @@
     {
      "id": 278488,
      "name": "Thaloruun, Crown of the Wild King",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 8,
      "ourPick": false,
      "ourLoss": 23.97,
@@ -10846,7 +11097,7 @@
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 6,
+     "clusters": 7,
      "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
@@ -10885,9 +11136,9 @@
      "id": 273910,
      "name": "Justice Spaulders",
      "clusters": 1,
-     "sets": 2,
+     "sets": 1,
      "ourPick": false,
-     "ourLoss": 8.82,
+     "ourLoss": 11.81,
      "why": null
     },
     {
@@ -10898,13 +11149,22 @@
      "ourPick": true,
      "ourLoss": 0,
      "why": null
+    },
+    {
+     "id": 280929,
+     "name": "Justice Spaulders",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 8.82,
+     "why": null
     }
    ],
    "back": [
     {
      "id": 278446,
      "name": "Cloak of the Verdant Conclave",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 6,
      "ourPick": false,
      "ourLoss": null,
@@ -10969,7 +11229,7 @@
     {
      "id": 280928,
      "name": "Justice Breastplate",
-     "clusters": 1,
+     "clusters": 2,
      "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
@@ -10998,7 +11258,7 @@
     {
      "id": 279494,
      "name": "Vambraces of Echoing Stone",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
@@ -11016,12 +11276,21 @@
      "why": null
     },
     {
-     "id": 273909,
+     "id": 280925,
      "name": "Justice Gauntlets",
      "clusters": 2,
-     "sets": 3,
+     "sets": 2,
      "ourPick": false,
      "ourLoss": 2.89,
+     "why": null
+    },
+    {
+     "id": 273909,
+     "name": "Justice Gauntlets",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 6.31,
      "why": null
     },
     {
@@ -11038,7 +11307,7 @@
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 5,
      "ourPick": false,
      "ourLoss": 4.21,
@@ -11095,9 +11364,9 @@
      "id": 273908,
      "name": "Justice Leggings",
      "clusters": 1,
-     "sets": 2,
+     "sets": 1,
      "ourPick": false,
-     "ourLoss": 9.95,
+     "ourLoss": 14.1,
      "why": null
     },
     {
@@ -11107,6 +11376,15 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": 8.2,
+     "why": null
+    },
+    {
+     "id": 280927,
+     "name": "Justice Leggings",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 9.95,
      "why": null
     }
    ],
@@ -11121,12 +11399,21 @@
      "why": null
     },
     {
-     "id": 273911,
+     "id": 280926,
      "name": "Justice Greaves",
      "clusters": 2,
-     "sets": 3,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 273911,
+     "name": "Justice Greaves",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": false,
+     "ourLoss": 3.77,
      "why": null
     },
     {
@@ -11143,7 +11430,7 @@
     {
      "id": 278921,
      "name": "Ring of Violet Diamonds",
-     "clusters": 7,
+     "clusters": 8,
      "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
@@ -11152,7 +11439,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -11181,7 +11468,7 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -11228,7 +11515,7 @@
     {
      "id": 278217,
      "name": "Wyr'raendor, the Rotcleaver",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 5.89,
@@ -11257,7 +11544,7 @@
     {
      "id": 23203,
      "name": "Libram of Fervor",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 6,
      "ourPick": false,
      "ourLoss": null,
@@ -11277,17 +11564,12 @@
  },
  "rogue_assassination": {
   "onlineSets": 14,
-  "independent": 11,
+  "independent": 13,
   "flaggedSets": 1,
   "copyClusters": [
    [
-    "krazplayswow.com",
-    "wowsims/forever"
-   ],
-   [
     "kovarel.com",
-    "mythicsim.com",
-    "wowtbc.gg"
+    "mythicsim.com"
    ]
   ],
   "ours": [
@@ -11298,27 +11580,27 @@
     {
      "id": 278488,
      "name": "Thaloruun, Crown of the Wild King",
-     "clusters": 9,
+     "clusters": 11,
      "sets": 12,
      "ourPick": false,
      "ourLoss": 9.7,
      "why": null
     },
     {
-     "id": 22005,
+     "id": 226829,
      "name": "Darkmantle Cap",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "phase 3 (Classic phase 4 content)"
+     "why": "in db, no pool row (ilvl 60, reqLevel 58, db phase 1): below the pool floor or not a level 60 item"
     }
    ],
    "neck": [
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 8,
+     "clusters": 10,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -11347,8 +11629,17 @@
     {
      "id": 273930,
      "name": "Grimstitch Spaulders",
-     "clusters": 9,
-     "sets": 12,
+     "clusters": 7,
+     "sets": 8,
+     "ourPick": false,
+     "ourLoss": 3.45,
+     "why": null
+    },
+    {
+     "id": 280876,
+     "name": "Grimstitch Spaulders",
+     "clusters": 4,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -11376,7 +11667,7 @@
     {
      "id": 18204,
      "name": "Eskhandar's Pelt",
-     "clusters": 8,
+     "clusters": 10,
      "sets": 11,
      "ourPick": true,
      "ourLoss": -0.51,
@@ -11405,7 +11696,7 @@
     {
      "id": 280879,
      "name": "Grimstitch Chestpiece",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
@@ -11434,7 +11725,7 @@
     {
      "id": 278977,
      "name": "Nightwarden Bindings",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -11443,7 +11734,7 @@
     {
      "id": 278948,
      "name": "Destructive Bindings",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": false,
      "ourLoss": null,
@@ -11472,8 +11763,17 @@
     {
      "id": 273929,
      "name": "Grimstitch Gloves",
-     "clusters": 7,
-     "sets": 10,
+     "clusters": 6,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 3.45,
+     "why": null
+    },
+    {
+     "id": 280875,
+     "name": "Grimstitch Gloves",
+     "clusters": 3,
+     "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -11501,7 +11801,7 @@
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 9,
+     "clusters": 11,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -11521,8 +11821,17 @@
     {
      "id": 273928,
      "name": "Grimstitch Pants",
-     "clusters": 8,
-     "sets": 11,
+     "clusters": 7,
+     "sets": 8,
+     "ourPick": false,
+     "ourLoss": 3.81,
+     "why": null
+    },
+    {
+     "id": 280872,
+     "name": "Grimstitch Pants",
+     "clusters": 3,
+     "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -11550,8 +11859,17 @@
     {
      "id": 273931,
      "name": "Grimstitch Boots",
-     "clusters": 7,
-     "sets": 10,
+     "clusters": 6,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 4.25,
+     "why": null
+    },
+    {
+     "id": 280878,
+     "name": "Grimstitch Boots",
+     "clusters": 3,
+     "sets": 3,
      "ourPick": false,
      "ourLoss": 1.43,
      "why": null
@@ -11579,7 +11897,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 8,
+     "clusters": 10,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -11588,7 +11906,7 @@
     {
      "id": 278433,
      "name": "Loop of Lingering Echoes",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -11597,7 +11915,7 @@
     {
      "id": 278945,
      "name": "The Uncertain Circle",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 2.38,
@@ -11626,7 +11944,7 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 6,
+     "clusters": 8,
      "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
@@ -11635,7 +11953,7 @@
     {
      "id": 19289,
      "name": "Darkmoon Card: Maelstrom",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -11653,7 +11971,7 @@
     {
      "id": 19120,
      "name": "Rune of the Guard Captain",
-     "clusters": 1,
+     "clusters": 2,
      "sets": 2,
      "ourPick": false,
      "ourLoss": 8.95,
@@ -11673,7 +11991,7 @@
     {
      "id": 278461,
      "name": "Secare'alas, Edge of Shattering Skies",
-     "clusters": 8,
+     "clusters": 10,
      "sets": 11,
      "ourPick": false,
      "ourLoss": 0.31,
@@ -11702,7 +12020,7 @@
     {
      "id": 12590,
      "name": "Felstriker",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 7,
      "ourPick": false,
      "ourLoss": 3.49,
@@ -11749,7 +12067,7 @@
     {
      "id": 278666,
      "name": "Crystalstring Hornbow",
-     "clusters": 6,
+     "clusters": 7,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -11758,7 +12076,7 @@
     {
      "id": 278260,
      "name": "Wraithfang Knives",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 1.19,
@@ -11771,7 +12089,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
      "id": 2100,
@@ -11787,14 +12105,9 @@
  },
  "rogue_combat_daggers": {
   "onlineSets": 6,
-  "independent": 5,
+  "independent": 6,
   "flaggedSets": 0,
-  "copyClusters": [
-   [
-    "krazplayswow.com",
-    "wowsims/forever"
-   ]
-  ],
+  "copyClusters": [],
   "ours": [
    "level60_phase1_rogue_combat_daggers.bis.json"
   ],
@@ -11803,7 +12116,7 @@
     {
      "id": 278488,
      "name": "Thaloruun, Crown of the Wild King",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -11814,7 +12127,7 @@
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -11826,19 +12139,28 @@
      "id": 273930,
      "name": "Grimstitch Spaulders",
      "clusters": 2,
-     "sets": 3,
-     "ourPick": true,
-     "ourLoss": 0,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 3.88,
      "why": null
     },
     {
-     "id": 23313,
+     "id": 227054,
      "name": "Lieutenant Commander's Leather Shoulders",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 71, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+    },
+    {
+     "id": 280876,
+     "name": "Grimstitch Spaulders",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
     },
     {
      "id": 272105,
@@ -11854,7 +12176,7 @@
     {
      "id": 18204,
      "name": "Eskhandar's Pelt",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
@@ -11874,7 +12196,7 @@
     {
      "id": 280879,
      "name": "Grimstitch Chestpiece",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
@@ -11894,7 +12216,7 @@
     {
      "id": 278977,
      "name": "Nightwarden Bindings",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
@@ -11915,9 +12237,9 @@
      "id": 273929,
      "name": "Grimstitch Gloves",
      "clusters": 2,
-     "sets": 3,
-     "ourPick": true,
-     "ourLoss": 0,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 3.88,
      "why": null
     },
     {
@@ -11928,13 +12250,22 @@
      "ourPick": false,
      "ourLoss": 8.28,
      "why": null
+    },
+    {
+     "id": 280875,
+     "name": "Grimstitch Gloves",
+     "clusters": 1,
+     "sets": 1,
+     "ourPick": true,
+     "ourLoss": 0,
+     "why": null
     }
    ],
    "waist": [
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
@@ -11954,8 +12285,17 @@
     {
      "id": 273928,
      "name": "Grimstitch Pants",
-     "clusters": 4,
-     "sets": 5,
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 4.43,
+     "why": null
+    },
+    {
+     "id": 280872,
+     "name": "Grimstitch Pants",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -11974,8 +12314,17 @@
     {
      "id": 273931,
      "name": "Grimstitch Boots",
-     "clusters": 3,
-     "sets": 4,
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 3.32,
+     "why": null
+    },
+    {
+     "id": 280878,
+     "name": "Grimstitch Boots",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -11994,7 +12343,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -12003,7 +12352,7 @@
     {
      "id": 278945,
      "name": "The Uncertain Circle",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 1.13,
@@ -12032,10 +12381,19 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
+     "why": null
+    },
+    {
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": 9.5,
      "why": null
     },
     {
@@ -12043,17 +12401,8 @@
      "name": "Darkmoon Card: Maelstrom",
      "clusters": 2,
      "sets": 2,
-     "ourPick": false,
-     "ourLoss": 1.21,
-     "why": null
-    },
-    {
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "clusters": 1,
-     "sets": 2,
-     "ourPick": false,
-     "ourLoss": 11.69,
+     "ourPick": true,
+     "ourLoss": 0,
      "why": null
     },
     {
@@ -12062,8 +12411,8 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": null,
-     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
+     "ourLoss": 10.18,
+     "why": null
     },
     {
      "id": 11815,
@@ -12071,11 +12420,20 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 8.85,
+     "ourLoss": 7.49,
      "why": null
     }
    ],
    "mainhand": [
+    {
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "clusters": 2,
+     "sets": 2,
+     "ourPick": false,
+     "ourLoss": null,
+     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+    },
     {
      "id": 278670,
      "name": "Edge of Obsession",
@@ -12084,15 +12442,6 @@
      "ourPick": true,
      "ourLoss": 0,
      "why": null
-    },
-    {
-     "id": 272596,
-     "name": "Premier High Warlord's Razor",
-     "clusters": 1,
-     "sets": 2,
-     "ourPick": false,
-     "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
     },
     {
      "id": 278461,
@@ -12117,7 +12466,7 @@
     {
      "id": 278218,
      "name": "Rumination",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 16.47,
@@ -12155,7 +12504,7 @@
     {
      "id": 278260,
      "name": "Wraithfang Knives",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 1.36,
@@ -12175,18 +12524,12 @@
  },
  "rogue_combat_swords": {
   "onlineSets": 14,
-  "independent": 10,
+  "independent": 12,
   "flaggedSets": 1,
   "copyClusters": [
    [
-    "krazplayswow.com",
-    "wowsims/forever",
-    "wowsims/forever"
-   ],
-   [
     "forever.bisbeard.com",
-    "kovarel.com",
-    "wowtbc.gg"
+    "kovarel.com"
    ]
   ],
   "ours": [
@@ -12197,7 +12540,7 @@
     {
      "id": 278488,
      "name": "Thaloruun, Crown of the Wild King",
-     "clusters": 9,
+     "clusters": 11,
      "sets": 13,
      "ourPick": true,
      "ourLoss": 0,
@@ -12217,7 +12560,7 @@
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": false,
      "ourLoss": 1.58,
@@ -12246,8 +12589,17 @@
     {
      "id": 273930,
      "name": "Grimstitch Spaulders",
-     "clusters": 6,
-     "sets": 10,
+     "clusters": 5,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 4.25,
+     "why": null
+    },
+    {
+     "id": 280876,
+     "name": "Grimstitch Spaulders",
+     "clusters": 3,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -12262,13 +12614,13 @@
      "why": null
     },
     {
-     "id": 23313,
+     "id": 227054,
      "name": "Lieutenant Commander's Leather Shoulders",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 71, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     },
     {
      "id": 272105,
@@ -12284,7 +12636,7 @@
     {
      "id": 18204,
      "name": "Eskhandar's Pelt",
-     "clusters": 6,
+     "clusters": 8,
      "sets": 10,
      "ourPick": false,
      "ourLoss": 1.12,
@@ -12313,7 +12665,7 @@
     {
      "id": 280879,
      "name": "Grimstitch Chestpiece",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
@@ -12342,7 +12694,7 @@
     {
      "id": 278977,
      "name": "Nightwarden Bindings",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -12351,7 +12703,7 @@
     {
      "id": 278948,
      "name": "Destructive Bindings",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 5,
      "ourPick": false,
      "ourLoss": null,
@@ -12380,8 +12732,17 @@
     {
      "id": 273929,
      "name": "Grimstitch Gloves",
-     "clusters": 6,
-     "sets": 10,
+     "clusters": 5,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 4.25,
+     "why": null
+    },
+    {
+     "id": 280875,
+     "name": "Grimstitch Gloves",
+     "clusters": 3,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -12409,7 +12770,7 @@
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 8,
+     "clusters": 10,
      "sets": 12,
      "ourPick": true,
      "ourLoss": 0,
@@ -12429,8 +12790,17 @@
     {
      "id": 273928,
      "name": "Grimstitch Pants",
-     "clusters": 8,
-     "sets": 12,
+     "clusters": 6,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 5.31,
+     "why": null
+    },
+    {
+     "id": 280872,
+     "name": "Grimstitch Pants",
+     "clusters": 4,
+     "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -12458,8 +12828,17 @@
     {
      "id": 273931,
      "name": "Grimstitch Boots",
-     "clusters": 6,
-     "sets": 10,
+     "clusters": 5,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 4.07,
+     "why": null
+    },
+    {
+     "id": 280878,
+     "name": "Grimstitch Boots",
+     "clusters": 3,
+     "sets": 4,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -12487,7 +12866,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -12496,7 +12875,7 @@
     {
      "id": 278433,
      "name": "Loop of Lingering Echoes",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -12505,7 +12884,7 @@
     {
      "id": 278945,
      "name": "The Uncertain Circle",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 8.34,
@@ -12534,7 +12913,7 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 11,
      "ourPick": true,
      "ourLoss": 0,
@@ -12543,7 +12922,7 @@
     {
      "id": 19289,
      "name": "Darkmoon Card: Maelstrom",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -12581,7 +12960,7 @@
     {
      "id": 17068,
      "name": "Deathbringer",
-     "clusters": 6,
+     "clusters": 8,
      "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
@@ -12628,7 +13007,7 @@
     {
      "id": 278218,
      "name": "Rumination",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": false,
      "ourLoss": 7.92,
@@ -12666,7 +13045,7 @@
     {
      "id": 278666,
      "name": "Crystalstring Hornbow",
-     "clusters": 6,
+     "clusters": 7,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -12675,7 +13054,7 @@
     {
      "id": 278260,
      "name": "Wraithfang Knives",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 1.48,
@@ -12688,7 +13067,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
@@ -12730,8 +13109,8 @@
      "name": "Grimstitch Spaulders",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4,
      "why": null
     }
    ],
@@ -12774,8 +13153,8 @@
      "name": "Grimstitch Gloves",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4,
      "why": null
     }
    ],
@@ -12796,8 +13175,8 @@
      "name": "Grimstitch Pants",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 5.45,
      "why": null
     }
    ],
@@ -12807,8 +13186,8 @@
      "name": "Grimstitch Boots",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4.39,
      "why": null
     }
    ],
@@ -12924,8 +13303,8 @@
      "name": "Grimstitch Spaulders",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4.29,
      "why": null
     }
    ],
@@ -12968,8 +13347,8 @@
      "name": "Grimstitch Gloves",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4.29,
      "why": null
     }
    ],
@@ -12990,8 +13369,8 @@
      "name": "Grimstitch Pants",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 5.82,
      "why": null
     }
    ],
@@ -13001,8 +13380,8 @@
      "name": "Grimstitch Boots",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
+     "ourPick": false,
+     "ourLoss": 4.61,
      "why": null
     }
    ],
@@ -13083,20 +13462,12 @@
  },
  "rogue_subtlety": {
   "onlineSets": 11,
-  "independent": 8,
+  "independent": 10,
   "flaggedSets": 1,
   "copyClusters": [
    [
-    "krazplayswow.com",
-    "wowsims/forever"
-   ],
-   [
     "forever.bisbeard.com",
     "kovarel.com"
-   ],
-   [
-    "sixtysim.com",
-    "wowtbc.gg"
    ]
   ],
   "ours": [
@@ -13107,7 +13478,7 @@
     {
      "id": 278488,
      "name": "Thaloruun, Crown of the Wild King",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
@@ -13118,7 +13489,7 @@
     {
      "id": 279498,
      "name": "Locket of Forbidden Love",
-     "clusters": 5,
+     "clusters": 6,
      "sets": 7,
      "ourPick": true,
      "ourLoss": 0,
@@ -13127,7 +13498,7 @@
     {
      "id": 18205,
      "name": "Eskhandar's Collar",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 10.58,
@@ -13139,19 +13510,28 @@
      "id": 273930,
      "name": "Grimstitch Spaulders",
      "clusters": 6,
-     "sets": 9,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 3.86,
+     "why": null
+    },
+    {
+     "id": 280876,
+     "name": "Grimstitch Spaulders",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
     },
     {
-     "id": 23313,
+     "id": 227054,
      "name": "Lieutenant Commander's Leather Shoulders",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "excluded: PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"
+     "why": "in db, no pool row (ilvl 71, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
     },
     {
      "id": 272105,
@@ -13167,7 +13547,7 @@
     {
      "id": 18204,
      "name": "Eskhandar's Pelt",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 0.19,
@@ -13176,7 +13556,7 @@
     {
      "id": 278259,
      "name": "Phantom Commander Cloak",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 5,
      "ourPick": true,
      "ourLoss": -0.26,
@@ -13196,7 +13576,7 @@
     {
      "id": 280879,
      "name": "Grimstitch Chestpiece",
-     "clusters": 6,
+     "clusters": 8,
      "sets": 9,
      "ourPick": true,
      "ourLoss": 0,
@@ -13216,7 +13596,7 @@
     {
      "id": 278977,
      "name": "Nightwarden Bindings",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -13237,7 +13617,16 @@
      "id": 273929,
      "name": "Grimstitch Gloves",
      "clusters": 5,
-     "sets": 8,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 3.86,
+     "why": null
+    },
+    {
+     "id": 280875,
+     "name": "Grimstitch Gloves",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -13265,7 +13654,7 @@
     {
      "id": 278308,
      "name": "Moonsplitter Cord",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
@@ -13277,7 +13666,16 @@
      "id": 273928,
      "name": "Grimstitch Pants",
      "clusters": 6,
-     "sets": 9,
+     "sets": 7,
+     "ourPick": false,
+     "ourLoss": 4.74,
+     "why": null
+    },
+    {
+     "id": 280872,
+     "name": "Grimstitch Pants",
+     "clusters": 2,
+     "sets": 2,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -13296,8 +13694,17 @@
     {
      "id": 273931,
      "name": "Grimstitch Boots",
-     "clusters": 6,
-     "sets": 9,
+     "clusters": 5,
+     "sets": 6,
+     "ourPick": false,
+     "ourLoss": 3.4,
+     "why": null
+    },
+    {
+     "id": 280878,
+     "name": "Grimstitch Boots",
+     "clusters": 3,
+     "sets": 3,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -13316,7 +13723,7 @@
     {
      "id": 280212,
      "name": "Band of Fallen Ambition",
-     "clusters": 7,
+     "clusters": 9,
      "sets": 10,
      "ourPick": true,
      "ourLoss": 0,
@@ -13325,7 +13732,7 @@
     {
      "id": 278945,
      "name": "The Uncertain Circle",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 4,
      "ourPick": false,
      "ourLoss": 4.03,
@@ -13334,7 +13741,7 @@
     {
      "id": 278433,
      "name": "Loop of Lingering Echoes",
-     "clusters": 3,
+     "clusters": 4,
      "sets": 5,
      "ourPick": true,
      "ourLoss": 0,
@@ -13354,8 +13761,8 @@
     {
      "id": 22321,
      "name": "Heart of Wyrmthalak",
-     "clusters": 5,
-     "sets": 7,
+     "clusters": 8,
+     "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
      "why": null
@@ -13363,7 +13770,7 @@
     {
      "id": 19289,
      "name": "Darkmoon Card: Maelstrom",
-     "clusters": 4,
+     "clusters": 5,
      "sets": 6,
      "ourPick": true,
      "ourLoss": 0,
@@ -13372,7 +13779,7 @@
     {
      "id": 19120,
      "name": "Rune of the Guard Captain",
-     "clusters": 1,
+     "clusters": 2,
      "sets": 2,
      "ourPick": false,
      "ourLoss": 7.79,
@@ -13382,7 +13789,7 @@
      "id": 270275,
      "name": "Cleansed Vilebranch Medallion",
      "clusters": 1,
-     "sets": 2,
+     "sets": 1,
      "ourPick": false,
      "ourLoss": null,
      "why": "faction: Alliance only"
@@ -13401,7 +13808,7 @@
     {
      "id": 17068,
      "name": "Deathbringer",
-     "clusters": 5,
+     "clusters": 7,
      "sets": 8,
      "ourPick": false,
      "ourLoss": null,
@@ -13439,7 +13846,7 @@
     {
      "id": 18202,
      "name": "Eskhandar's Left Claw",
-     "clusters": 6,
+     "clusters": 8,
      "sets": 8,
      "ourPick": true,
      "ourLoss": 0,
@@ -13477,7 +13884,7 @@
     {
      "id": 278260,
      "name": "Wraithfang Knives",
-     "clusters": 2,
+     "clusters": 3,
      "sets": 3,
      "ourPick": false,
      "ourLoss": 1.62,
@@ -13490,7 +13897,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ]
   }
@@ -13885,7 +14292,16 @@
      "clusters": 3,
      "sets": 8,
      "ourPick": false,
-     "ourLoss": 12.03,
+     "ourLoss": 4.33,
+     "why": null
+    },
+    {
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "clusters": 3,
+     "sets": 3,
+     "ourPick": false,
+     "ourLoss": 1.05,
      "why": null
     },
     {
@@ -13907,15 +14323,6 @@
      "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     },
     {
-     "id": 12930,
-     "name": "Briarwood Reed",
-     "clusters": 2,
-     "sets": 2,
-     "ourPick": false,
-     "ourLoss": 6.04,
-     "why": null
-    },
-    {
      "id": 278476,
      "name": "Bark of the Scale",
      "clusters": 1,
@@ -13932,7 +14339,7 @@
      "clusters": 2,
      "sets": 2,
      "ourPick": false,
-     "ourLoss": 8.04,
+     "ourLoss": 7.94,
      "why": null
     },
     {
@@ -13941,7 +14348,7 @@
      "clusters": 2,
      "sets": 7,
      "ourPick": false,
-     "ourLoss": 1.79,
+     "ourLoss": 13.35,
      "why": null
     },
     {
@@ -14288,8 +14695,8 @@
      "name": "Spiritcaller Pants",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": -2.81,
+     "ourPick": false,
+     "ourLoss": -2.46,
      "why": null
     }
    ],
@@ -14407,13 +14814,13 @@
      "why": null
     },
     {
-     "id": 270276,
-     "name": "Cleansed Vilebranch Icon",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "faction: Alliance only"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ],
    "mainhand": [
@@ -14622,9 +15029,9 @@
      "name": "Dryad's Wrist Bindings",
      "clusters": 1,
      "sets": 1,
-     "ourPick": true,
-     "ourLoss": 0,
-     "why": null
+     "ourPick": false,
+     "ourLoss": null,
+     "why": "in db, no pool row (ilvl 45, reqLevel 40, db phase 2): below the pool floor or not a level 60 item"
     }
    ],
    "hands": [
@@ -14697,8 +15104,8 @@
      "name": "Prism of Duality",
      "clusters": 1,
      "sets": 1,
-     "ourPick": false,
-     "ourLoss": 6.58,
+     "ourPick": true,
+     "ourLoss": 0,
      "why": null
     },
     {
@@ -14707,7 +15114,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 2.77,
+     "ourLoss": 0.19,
      "why": null
     }
    ],
@@ -14718,7 +15125,7 @@
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": 8.1,
+     "ourLoss": 21.17,
      "why": null
     }
    ],
@@ -15083,7 +15490,7 @@
    ],
    "trinket": [
     {
-     "id": 18473,
+     "id": 18466,
      "name": "Royal Seal of Eldre'Thalas",
      "clusters": 5,
      "sets": 7,
@@ -15172,7 +15579,7 @@
      "sets": 1,
      "ourPick": false,
      "ourLoss": null,
-     "why": "in db, no pool row (ilvl 70, reqLevel 60, db phase 1): below the pool floor or not a level 60 item"
+     "why": "in pool and eligible but ranked nowhere in our list (we keep about 25 per slot)"
     }
    ],
    "offhand": [
@@ -15458,13 +15865,13 @@
      "why": null
     },
     {
-     "id": 17904,
-     "name": "Stormpike Insignia Rank 6",
+     "id": 17909,
+     "name": "Frostwolf Insignia Rank 6",
      "clusters": 1,
      "sets": 1,
      "ourPick": false,
-     "ourLoss": null,
-     "why": "faction: Alliance only"
+     "ourLoss": 5.33,
+     "why": null
     },
     {
      "id": 18466,

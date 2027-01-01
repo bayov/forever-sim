@@ -59,7 +59,11 @@ GEAR_SLOTS = ["head", "neck", "shoulder", "back", "chest", "wrist", "hands", "wa
 PAIRS = {10: 11, 11: 10, 12: 13, 13: 12}
 FIXED = {"trinket"}  # list slots every set keeps the picks in (user, 2026-12-31)
 ARTISAN_TIER = 708
-TWO_HAND = 4
+TWO_HAND = 4  # HandType
+WEAPON = 13  # ItemType
+HELD, SHIELD, STAFF = 5, 7, 8  # WeaponType: an item held in the off hand, a shield, a staff
+TWO_HAND_ENCHANT = 1  # EnchantType
+HELD_ENCHANTS = {2: SHIELD, 4: STAFF, 5: HELD}  # EnchantType -> the one WeaponType it goes on
 
 
 def log(*a):
@@ -70,18 +74,55 @@ class Ctx:
     pass
 
 
+def load_db(c):
+    """The item database on c: items and enchants by ID."""
+    db = json.load(open(os.path.join(ROOT, "assets/database/db.json")))
+    c.items = {i["id"]: i for i in db["items"]}
+    c.enchants = {e["effectId"]: e for e in db["enchants"]}
+
+
+def specs_table():
+    return json.load(open(os.path.join(ROOT, "tools/rotopt/phase0_specs.json")))["specs"]
+
+
+def req_path_of(spec):
+    """The request a spec's fight comes from (bis_phase0.sh req_file)."""
+    return os.path.join(ROOT, spec.get("reqFile") or f"tools/dps_report/req/{spec['req']}.json")
+
+
+def player_of(req):
+    return req["raid"]["parties"][0]["players"][0]
+
+
+def picks_of(bis):
+    """A list's picks, in gear slot order, 0 for an empty slot."""
+    out, taken = [], {}
+    for name in GEAR_SLOTS:
+        picks = [e for e in bis["slots"].get(name, []) if e.get("bis")]
+        k = taken.get(name, 0)
+        taken[name] = k + 1
+        out.append(picks[k]["id"] if k < len(picks) else 0)
+    return out
+
+
+def pick_enchants(bis, picks):
+    """Each gear slot's enchant: the pick's."""
+    out = {}
+    for g, name in enumerate(GEAR_SLOTS):
+        e = next((e for e in bis["slots"].get(name, []) if e.get("bis") and e["id"] == picks[g]), None)
+        if e and e.get("enchant"):
+            out[g] = e["enchant"]
+    return out
+
+
 def load(args):
     c = Ctx()
     c.args = args
     c.bis = json.load(open(args.bis))
-    db = json.load(open(os.path.join(ROOT, "assets/database/db.json")))
-    c.items = {i["id"]: i for i in db["items"]}
-    c.enchants = {e["effectId"]: e for e in db["enchants"]}
-    specs = json.load(open(os.path.join(ROOT, "tools/rotopt/phase0_specs.json")))["specs"]
-    spec = specs[c.bis["spec"]]
-    req_path = spec.get("reqFile") or os.path.join(ROOT, "tools/dps_report/req", spec["req"] + ".json")
+    load_db(c)
+    req_path = req_path_of(specs_table()[c.bis["spec"]])
     c.req = json.load(open(req_path))
-    player = c.req["raid"]["parties"][0]["players"][0]
+    player = player_of(c.req)
     player["talentsString"] = c.bis["talents"]
     if player["race"] != "Race" + c.bis["race"]:
         sys.exit(f"the list is for {c.bis['race']}, the request {req_path} for {player['race']}")
@@ -92,13 +133,7 @@ def load(args):
 
     # The picks, in gear slot order, and each slot's list.
     slots = c.bis["slots"]
-    c.picks = []
-    taken = {}
-    for g, name in enumerate(GEAR_SLOTS):
-        picks = [e for e in slots.get(name, []) if e.get("bis")]
-        k = taken.get(name, 0)
-        taken[name] = k + 1
-        c.picks.append(picks[k]["id"] if k < len(picks) else 0)
+    c.picks = picks_of(c.bis)
     c.entry = {}  # id -> list entry
     c.cands = {}  # list slot -> ids we may swap in
     for name, entries in slots.items():
@@ -111,27 +146,28 @@ def load(args):
                 continue
             ids.append(e["id"])
         c.cands[name] = ids
-    # Each slot's enchant: the pick's, or the slot's best on the list that fits the item.
-    c.slot_enchant = {}
-    for g, name in enumerate(GEAR_SLOTS):
-        pid = c.picks[g]
-        e = next((e for e in slots.get(name, []) if e.get("bis") and e["id"] == pid), None)
-        if e and e.get("enchant"):
-            c.slot_enchant[g] = e["enchant"]
+    c.slot_enchant = pick_enchants(c.bis, c.picks)
     c.suffix = {e["id"]: e["suffix"] for e in c.entry.values() if e.get("suffix")}
     c.threshold = None
     return c
 
 
 def fits(c, ench, item_id):
+    """Whether the enchant goes on the item: the item rules of rotopt's enchantFitsItem
+    (tools/rotopt/bis_enchants.go). Armor kits' item level floor is under every item we rank."""
     e, it = c.enchants.get(ench), c.items[item_id]
     if not e:
         return True
     types = [e.get("type")] + e.get("extraTypes", [])
     if it.get("type") not in types:
         return False
-    if e.get("enchantType") == 1 and it.get("handType") != TWO_HAND:
-        return False
+    kind, weapon = e.get("enchantType"), it.get("weaponType")
+    if it.get("type") == WEAPON:
+        if kind in HELD_ENCHANTS:
+            return weapon == HELD_ENCHANTS[kind]
+        if kind == TWO_HAND_ENCHANT:
+            return it.get("handType") == TWO_HAND
+        return weapon not in (SHIELD, HELD)
     return True
 
 
@@ -147,7 +183,8 @@ def enchant_for(c, g, item_id):
     return None
 
 
-def item_specs(c, gear):
+def item_specs(c, gear, enchant=enchant_for):
+    """The set as the sim's ItemSpecs, each with its suffix and the enchant enchant(c, slot, item)."""
     out = []
     for g, iid in enumerate(gear):
         if not iid:
@@ -156,7 +193,7 @@ def item_specs(c, gear):
         spec = {"id": iid}
         if iid in c.suffix:
             spec["randomSuffix"] = c.suffix[iid]
-        ench = enchant_for(c, g, iid)
+        ench = enchant(c, g, iid)
         if ench:
             spec["enchant"] = ench
         out.append(spec)
@@ -173,6 +210,11 @@ def key(gear):
 def valid(c, gear):
     if gear[10] == gear[11] or gear[12] == gear[13]:
         return False
+    return unique_ok(c, gear)
+
+
+def unique_ok(c, gear):
+    """Whether gear keeps the limit of each unique-equip category."""
     counts = {}
     for iid in gear:
         cat = c.items[iid].get("uniqueCategory") if iid else None
@@ -228,13 +270,18 @@ def set_counts(c, gear):
 
 def run_eval(c, sets, iters, seed, labeled, extra=()):
     """Scores the sets (a list of gear tuples, the picks first), in one rotopt run."""
+    return eval_entries(c, [{"name": str(i), "items": item_specs(c, g)} for i, g in enumerate(sets)], iters, seed, labeled, extra)
+
+
+def eval_entries(c, entries, iters, seed, labeled, extra=()):
+    """Scores the sets of entries (evalSet in bis_sets.go), the picks first, in one rotopt run."""
     with tempfile.TemporaryDirectory() as tmp:
         settings = os.path.join(tmp, "settings.json")
         apl = os.path.join(tmp, "apl.json")
         json.dump(c.req, open(settings, "w"))
         json.dump(c.req["raid"]["parties"][0]["players"][0]["rotation"], open(apl, "w"))
         inp, out = os.path.join(tmp, "sets.json"), os.path.join(tmp, "out.json")
-        json.dump({"sets": [{"name": str(i), "items": item_specs(c, g)} for i, g in enumerate(sets)]}, open(inp, "w"))
+        json.dump({"sets": entries}, open(inp, "w"))
         cmd = [c.rotopt, "-apl", apl, "-settings", settings, "-durs", str(c.dur), "-confirm-iters", str(iters),
                "-seed", str(seed), "-gear-eval-sets", inp, "-gear-eval-out", out,
                f"-gear-eval-labeled-rands={'true' if labeled else 'false'}"]
@@ -244,6 +291,9 @@ def run_eval(c, sets, iters, seed, labeled, extra=()):
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f"rotopt failed: {r.stdout[-2000:]}{r.stderr[-2000:]}")
+        for line in r.stderr.splitlines():
+            if line.startswith("warning"):
+                log(line)
         return json.load(open(out))
 
 
@@ -418,6 +468,15 @@ def search(c):
     return sc
 
 
+def mean_se(values):
+    """The mean of the seed blocks' values, and its standard error from their spread (0 for one)."""
+    n = len(values)
+    mean = sum(values) / n
+    if n < 2:
+        return mean, 0.0
+    return mean, math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1)) / math.sqrt(n)
+
+
 def confirm(c, sets):
     a = c.args
     picks = tuple(c.picks)
@@ -440,12 +499,7 @@ def confirm(c, sets):
         n = len(blocks)
         mean = sum(dps) / n
         se = math.sqrt(sum(blk[i]["se"] ** 2 for blk in blocks)) / n
-        loss = sum(diffs) / n
-        if n > 1 and i > 0:
-            sd = math.sqrt(sum((d - loss) ** 2 for d in diffs) / (n - 1))
-            loss_se = sd / math.sqrt(n)
-        else:
-            loss_se = 0.0
+        loss, loss_se = mean_se(diffs)
         out[s] = {"dps": mean, "se": se, "loss": loss, "loss_se": loss_se, "hit": blocks[0][i]["hit"], "diffs": diffs}
     return out
 
