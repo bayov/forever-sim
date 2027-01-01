@@ -185,7 +185,7 @@ def slot_rows(ctx, cfg, data):
     """Every slot with its rows valued and sorted, the picks made, and each row's gold line."""
     sims = ctx.step('cons_sims')
     casts = ctx.step('casts') if casts_step.cast_jobs(data) else {}
-    by_weights = any(k in it for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
+    by_weights = any(it.get(k) for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
     w, dps_per = weights_of(ctx, cfg) if by_weights else ({}, 0)
     info = research(ctx, cfg, [it['id'] for s in data['slots'] for it in s['items']])
     req = cons_sims.bis_request(ctx) if data.get('cur_from_request') else None

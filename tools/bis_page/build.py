@@ -48,6 +48,8 @@ def main():
     t0 = time.time()
     ctx = core.Ctx(spec, a.cache, wow=a.wow, offline=a.offline, refresh=refresh, reuse=a.reuse, jobs=a.jobs)
     snap = None if a.gear_from_snapshot is None else gamegear.snapshot_path(ctx, a.gear_from_snapshot or None)
+    if 'player' not in spec and a.gear_from_game:
+        raise SystemExit(f'{a.spec} has no "player", so no gear to read: use --gear-from-snapshot for its prices')
     # The newest auction scan's prices go into the list's notes (and the Plan's auction house prices): the
     # game folder's scans, or the snapshot's ah_prices.json in a session without the game folder. Without
     # either, or for an item without a scan, the notes keep their own.
@@ -63,7 +65,7 @@ def main():
         ctx.log('no auction scans, notes keep their prices')
     if a.gear_from_game:
         gamegear.apply(ctx, gamegear.load(ctx, a.gear_from_game))
-    elif snap:
+    elif snap and 'player' in spec:
         gamegear.apply(ctx, gamegear.load_snapshot(ctx, snap))
     tabs = page.build_tabs(ctx, only=set(a.tabs.split(',')) if a.tabs else None)
     html, tips = page.assemble(ctx, tabs)
