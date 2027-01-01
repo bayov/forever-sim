@@ -71,8 +71,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   toggles with a tooltip per option, not one combined toggle (user, 2026-12-30).
 - The old "over hit cap" tooltip row is gone. BiS ranks and scores follow the Hit and Exp cap toggles, and the
   item tooltip's BiS section shows the other cap side in a dim line ("Hit 8%+", "Exp 4.6%+") (user, 2026-12-31).
-- On the BiS page, a trinket's gain over the user's own gear is over the two best trinkets they own, worn or in bags
-  or bank, not the ones they have on (user, 2027-01-01). Every other slot compares with what they wear.
+- On the BiS page and in BayovCore, a trinket's gain over the user's own gear is over the two best trinkets they own,
+  worn or in bags or bank, not the ones they have on (user, 2027-01-01). Every other slot compares with what they wear.
+  The page picks the two with the sim (`swapsim.base`), BayovCore by the stat weights (`M.ourTrinkets`).
 - BiS and upgrade gains and losses show as DPS everywhere, on the page and in BayovCore: "+6.8 DPS", "-4.4 DPS",
   "4.4 DPS behind". Never as a percent (user, 2026-12-31).
 - Only a feature that judges equipping a bag item right now (BayovCore Upgrades) may use current hit (user, 2026-12-28).

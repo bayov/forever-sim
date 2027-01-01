@@ -5,7 +5,8 @@ M.sideScore and M.hitFix, UpgradesPlan.lua P.gain, P.percent, P.delta and P.tota
 Each row's gain is over what we wear, by the stat weights: the item's score less the score of the worn
 item it replaces, over what 1% of our DPS is worth in points. A ring or trinket replaces the weaker one we
 wear (by the flat score, as M.compare picks it), and a weapon replaces both hands. For trinkets "what we wear"
-means the two best ones we own (swapsim.base, user, 2027-01-01), which BayovCore doesn't do.
+means the two best ones we own (swapsim.base, user, 2027-01-01). BayovCore picks its two by
+the stat weights (M.ourTrinkets), and we pick ours with the sim.
 
 The gains follow the hit toggle, not our hit now (user, 2026-12-28). The page is for building gear sets,
 so we want to know what an item is worth when the set is under the hit cap and when it is over it. In
