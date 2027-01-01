@@ -363,6 +363,58 @@ func TestForeverSoulripStaffRate(t *testing.T) {
 	}
 }
 
+// Highborne Research Tablet (EV-0131, user ruling 2027-01-01): 2.95 procs a minute, a weapon hit on its
+// weapon's speed and a spell on its cast time, 1.5 sec at least. A hit without damage and Thunder Clap
+// roll nothing. Each proc deals 69 to 81 before crits.
+func TestForeverHighborneResearchTablet(t *testing.T) {
+	const n, ppm, procID = 40000, 2.95, 1265634
+	specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
+	for i := range specs {
+		specs[i] = &proto.ItemSpec{}
+	}
+	specs[proto.ItemSlot_ItemSlotMainHand].Id = common.LightcrestHammer
+	specs[proto.ItemSlot_ItemSlotTrinket1].Id = common.HighborneResearchTablet
+	s, c := newWarriorWearing(t, proto.Ruleset_RulesetForever, specs, proto.MobFamily_MobFamilyUnknown)
+	var proc *core.Spell
+	for _, spell := range c.Spellbook {
+		if spell.ActionID.SpellID == procID {
+			proc = spell
+		}
+	}
+	if proc == nil {
+		t.Fatal("the tablet registers no proc")
+	}
+	target := s.GetTargetUnit(0)
+	share := func(hit *core.Spell, damage float64) float64 {
+		casts := func() int32 { return proc.SpellMetrics()[target.UnitIndex].Casts }
+		before := casts()
+		for range n {
+			c.OnSpellHitDealt(s, hit, &core.SpellResult{Target: target, Outcome: core.OutcomeHit, Damage: damage})
+		}
+		return float64(casts()-before) / n
+	}
+	spell := func(school core.SpellSchool, castTime time.Duration) *core.Spell {
+		return &core.Spell{ProcMask: core.ProcMaskSpellDamage, SpellSchool: school, Unit: &c.Unit, CurCast: core.Cast{CastTime: castTime}}
+	}
+	for _, hit := range []struct {
+		name   string
+		spell  *core.Spell
+		damage float64
+		want   float64
+	}{
+		{"a white swing", c.AutoAttacks.MHAuto(), 1, ppm * c.AutoAttacks.MH().SwingSpeed / 60},
+		{"a white swing for no damage", c.AutoAttacks.MHAuto(), 0, 0},
+		{"an instant spell", spell(core.SpellSchoolFire, 0), 1, ppm * 1.5 / 60},
+		{"a 3 sec spell", spell(core.SpellSchoolFire, 3*time.Second), 1, ppm * 3 / 60},
+		{"a spell for no damage", spell(core.SpellSchoolFire, 0), 0, 0},
+		{"Thunder Clap", spell(core.SpellSchoolPhysical, 0), 1, 0},
+	} {
+		if got := share(hit.spell, hit.damage); math.Abs(got-hit.want) > 4*math.Sqrt(hit.want*(1-hit.want)/n) {
+			t.Errorf("%s procs it %.4f of the time, want %.4f", hit.name, got, hit.want)
+		}
+	}
+}
+
 // A Forever mage on three targets, wearing item in slot.
 func newForeverMageOnThree(t *testing.T, slot proto.ItemSlot, item int32) (*core.Simulation, *mage.Mage) {
 	t.Helper()
