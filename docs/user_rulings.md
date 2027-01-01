@@ -9,8 +9,10 @@ When the user rules on something new, add a line here with the date.
 - Every BiS answer is a Horde one. Alliance-only items are out of every gear search (user, 2026-09-22).
 - The shaman is an Orc, the paladin and the rogue are Undead, and the priest is Undead too (user,
   2026-09-22, rogue 2026-09-23, priest 2026-12-31).
-- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, and the
-  rogue Leatherworking with the second profession open (user, 2026-09-29, shaman 2026-10-06).
+- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, the
+  priest Enchanting and Tailoring, and the rogue Leatherworking with the second profession open
+  (user, 2026-09-29, shaman 2026-10-06, priest 2027-01-01). The priest's lists are made with them
+  (`professions` in `tools/rotopt/phase0_specs.json`), so Truefaith Vestments are open.
 - Crafted gear from a profession the character doesn't have is allowed only when it binds on equip,
   because then we can buy it (user, 2026-09-29).
 - Any Orc race comparison for rogue or Enhancement also gets an "Orc (axe)" row with the best axe of
