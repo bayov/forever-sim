@@ -5,7 +5,7 @@
     ],
     "priorityList": [
         {"action":{"castSpell":{"spellId":{"spellId":2687}},"condition":{"cmp":{"lhs":{"currentRage":{}},"op":"OpLt","rhs":{"const":{"val":"30"}}}}},"notes":"Bloodrage for Rage (20% of base health)."},
-        {"action":{"castSpell":{"spellId":{"otherId":"OtherActionPotion"}}},"notes":"Greater Stoneshield Potion at the pull."},
+        {"action":{"castSpell":{"spellId":{"otherId":"OtherActionPotion"}}},"notes":"Mighty Rage Potion at the pull."},
         {"action":{"castSpell":{"spellId":{"itemId":990617}}},"notes":"The on-use trinket. Ignore the warning on the trinket that isn't worn."},
         {"action":{"castSpell":{"spellId":{"itemId":991018}}},"notes":"The on-use trinket. Ignore the warning on the trinket that isn't worn."},
         {"action":{"castSpell":{"spellId":{"spellId":20572}}},"notes":"Blood Fury on cooldown. Other races can ignore the warning on this line."},

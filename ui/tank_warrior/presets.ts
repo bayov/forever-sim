@@ -165,9 +165,10 @@ export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
 	armorElixir: ArmorElixir.ElixirOfThePhalanx,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
-	// Balanced drinks Greater Stoneshield and the Titans and eats Flank au Poivre since 2027-01-01 (the user's choice:
-	// the best of each slot in the BiS page's consumable sims). Max threat keeps the threat picks below.
-	defaultPotion: Potions.GreaterStoneshieldPotion,
+	// Balanced drinks the Titans and eats Flank au Poivre since 2027-01-01 (the user's choice): with the Mighty Rage
+	// Potion the best of the eight sets of its old and new flask, food and potion, without Chained Essence of Eranikus
+	// (+7 over Natural Precision and the Dumpling; the Greater Stoneshield Potion is 5 behind).
+	defaultPotion: Potions.MightyRagePotion,
 	dragonBreathChili: true,
 	food: Food.FoodFlankAuPoivre,
 	flask: Flask.FlaskOfTheTitans,
@@ -185,10 +186,9 @@ export const DefaultConsumes = Consumes.create({
 });
 
 // Max threat takes R.O.I.D.S. in the Zanza slot (+19 to +23 over Ground Scorpok Assay), the Flask of Natural Precision
-// (expertise in the Natural flasks' zones, the encounter's naturalFlaskZone), the Dumpling and the Mighty Rage Potion.
+// (expertise in the Natural flasks' zones, the encounter's naturalFlaskZone) and the Dumpling.
 export const MaxThreatConsumes = Consumes.create({
 	...DefaultConsumes,
-	defaultPotion: Potions.MightyRagePotion,
 	food: Food.FoodSmokedDesertDumpling,
 	flask: Flask.FlaskOfNaturalPrecision,
 	zanzaBuff: ZanzaBuff.ROIDS,
@@ -201,6 +201,7 @@ export const MaxThreatConsumes = Consumes.create({
 export const MaxSurvivalConsumes = Consumes.create({
 	...DefaultConsumes,
 	food: Food.FoodDirgesKickChimaerokChops,
+	defaultPotion: Potions.GreaterStoneshieldPotion,
 });
 
 // The raid's buffs and the boss's debuffs are the tank bench's (tools/tankbench/req/warrior_protection_*.json), so the
