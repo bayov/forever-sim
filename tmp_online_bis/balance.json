@@ -1,0 +1,9506 @@
+{
+ "spec": "balance",
+ "phase": 1,
+ "made": "2027-01-01",
+ "commit": "0ca5c624be3c",
+ "sim": "8e82272f9b483091",
+ "inputs": "f5e02d859a7e7695",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "1 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 1,
+ "lists": [
+  {
+   "list": "ui/balance_druid/bis/level60_phase1_balance.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1006.19,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.15,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1005.26,
+    "ours": 1006.19,
+    "se": 0.15,
+    "diff": 0.93,
+    "listSim": "a9a445adcd84",
+    "simCommitsSince": 56
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 81,
+   "seconds": 118.0,
+   "sets": [
+    {
+     "source": "wowforeverbislist.com",
+     "url": "https://wowforeverbislist.com/raidp1/druid/balance/",
+     "date": "2026-12-30",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Alliance list | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 975.38,
+       "blocks": 3,
+       "diff": -30.82,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 975.38,
+       "blocks": 3,
+       "diff": -30.82,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowforever.be",
+     "url": "https://wowforever.be/bis/forever/p1/druid-balance/",
+     "date": "2026-12-24 (page header date)",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "FLAG: two agent reads disagreed on mainhand, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 raid",
+     "also": [
+      {
+       "source": "method.gg",
+       "url": "https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats",
+       "date": "2026-12-23",
+       "variant": "Balance Druid",
+       "faction": null,
+       "notes": "Main loadout is raid BiS, not labelled Phase 1. Enchant column on page looks like effect text, left null. | page phase label: Phase 1 raid",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [],
+       "replaced": [],
+       "unwearable": []
+      },
+      {
+       "source": "expcarry.com",
+       "url": "https://expcarry.com/wow-forever-raid-bis",
+       "date": "2026-12-28",
+       "variant": "Balance Druid",
+       "faction": null,
+       "notes": "Item names only, carry-service site | page phase label: Phase 1 raid",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [],
+       "replaced": [],
+       "unwearable": []
+      }
+     ],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 18316,
+       "name": "Obsidian Bauble",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 11904,
+       "name": "Spirit of Aquementas",
+       "why": "no off hand next to a two-hander"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 974.1,
+       "blocks": 1,
+       "diff": -31.68,
+       "se": 0.28,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 974.1,
+       "blocks": 1,
+       "diff": -31.68,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "forever.bisbeard.com",
+       "url": "https://forever.bisbeard.com/guides/druid-phase-1-bis",
+       "date": "2026-12-31",
+       "variant": "Balance Druid",
+       "faction": null,
+       "notes": "page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Feralheart Vest 22113 -> 226776",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278941,
+          "name": "Songwood Grasps",
+          "enchant": 1213626
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278274,
+          "name": "Summitrider Footpads",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 270276,
+          "name": "Cleansed Vilebranch Icon"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 272430,
+          "name": "Swarming Idol"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278457,
+          "name": "Starsong Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278307,
+          "name": "Starshaper Vestments",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278941,
+          "name": "Songwood Grasps",
+          "enchant": 1213626
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 278414,
+          "name": "Miststalker Leggings",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278274,
+          "name": "Summitrider Footpads",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 270276,
+          "name": "Cleansed Vilebranch Icon"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 272430,
+          "name": "Swarming Idol"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 968.71,
+         "blocks": 1,
+         "diff": -37.08,
+         "se": 0.27,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 968.71,
+         "blocks": 1,
+         "diff": -37.08,
+         "se": 0.27,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/balance-druid",
+     "date": "2026-12-30",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Marked Provisional, 8 drops not yet confirmed in Forever level 60 loot. Page lists no enchants. | page phase label: Phase 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 972.8,
+       "blocks": 1,
+       "diff": -32.98,
+       "se": 0.27,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 972.8,
+       "blocks": 1,
+       "diff": -32.98,
+       "se": 0.27,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowtbc.gg",
+     "url": "https://wowtbc.gg/warcraftforever/bis-list/balance-druid/",
+     "date": null,
+     "variant": "balance-druid",
+     "faction": null,
+     "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Silk Leggings 22747 -> 237820; faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 972.22,
+       "blocks": 1,
+       "diff": -33.56,
+       "se": 0.28,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 972.22,
+       "blocks": 1,
+       "diff": -33.56,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "kovarel.com",
+     "url": "https://kovarel.com/wow-forever/bis/druid/balance",
+     "date": "2026-12-31",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Trinket 1 is faction split (Alliance Cleansed Vilebranch Icon, Horde Jewel of the Guard Captain) | page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Feralheart Vest 22113 -> 226776; faction twin: Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 970.46,
+       "blocks": 1,
+       "diff": -35.33,
+       "se": 0.28,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 970.46,
+       "blocks": 1,
+       "diff": -35.33,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "skycoach.gg",
+     "url": "https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide",
+     "date": "2026-12-30",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Item names only, no enchants; author Wayne Halkett | page phase label: Phase 1",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278542,
+        "name": "Dreamsap Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278542,
+        "name": "Dreamsap Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 963.0,
+       "blocks": 1,
+       "diff": -42.79,
+       "se": 0.28,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 963.0,
+       "blocks": 1,
+       "diff": -42.79,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowhead.com/forever",
+     "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear",
+     "date": "2026-12-28",
+     "variant": "balance",
+     "faction": null,
+     "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever)",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 19315,
+       "name": "Therazane's Touch",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 18316,
+       "name": "Obsidian Bauble",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 11904,
+       "name": "Spirit of Aquementas",
+       "why": "no off hand next to a two-hander"
+      },
+      {
+       "slot": "offhand",
+       "id": 22253,
+       "name": "Tome of the Lost",
+       "why": "no off hand next to a two-hander"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275977,
+        "name": "Watcher's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275977,
+        "name": "Watcher's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 962.59,
+       "blocks": 1,
+       "diff": -43.2,
+       "se": 0.29,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 962.59,
+       "blocks": 1,
+       "diff": -43.2,
+       "se": 0.29,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "zockify.com",
+     "url": "https://www.zockify.com/forever/druid/balance/",
+     "date": "2026-12-26",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Odd trinket pick (Shard of the Scale, Bark of the Scale) not seen elsewhere, doubtful. Two-handed build. | page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Feralheart Vest 22113 -> 226776",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "trinket",
+        "id": 278476,
+        "name": "Bark of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "trinket",
+        "id": 278476,
+        "name": "Bark of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 937.53,
+       "blocks": 1,
+       "diff": -68.26,
+       "se": 0.27,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 937.53,
+       "blocks": 1,
+       "diff": -68.26,
+       "se": 0.27,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/druidbalance/",
+     "date": "2027-01-01",
+     "variant": "druidbalance",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Outrider's Silk Leggings 22747 -> 237820, Sentinel's Silk Leggings 22752 -> 237815; faction twin: Highlander's Cloth Girdle 20047 -> 20163, Cleansed Vilebranch Icon 270276 -> 270225 | unmatched: ranged: Starsong Circlet (id 278457) [listed under ranged but db type is head]; ranged: King's Covenant (id 278495) [listed under ranged but db type is neck]; ranged: Deepburn Mantle (id 278946) [listed under ranged but db type is shoulder]",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "ranged",
+       "id": 278457,
+       "name": "Starsong Circlet",
+       "why": "listed under ranged but db type is head"
+      },
+      {
+       "slot": "ranged",
+       "id": 278495,
+       "name": "King's Covenant",
+       "why": "listed under ranged but db type is neck"
+      },
+      {
+       "slot": "ranged",
+       "id": 278946,
+       "name": "Deepburn Mantle",
+       "why": "listed under ranged but db type is shoulder"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 19315,
+        "name": "Therazane's Touch",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278457,
+        "name": "Starsong Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278941,
+        "name": "Songwood Grasps",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278204,
+        "name": "Wildkeeper's Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278209,
+        "name": "Bandalar's Grasp",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 19315,
+        "name": "Therazane's Touch",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 272430,
+        "name": "Swarming Idol"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 935.97,
+       "blocks": 1,
+       "diff": -69.82,
+       "se": 0.28,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 935.97,
+       "blocks": 1,
+       "diff": -69.82,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/druid/balance-raid",
+     "date": null,
+     "variant": "Balance Druid PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page phase label: Tier 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225 | unmatched: trinket: Parallax (id 278671) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278460,
+       "name": "Idol of the Wild Court"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278671,
+       "name": "Parallax",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 22267,
+        "name": "Spellweaver's Turban",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 10136,
+        "name": "High Councillor's Bracers",
+        "suffix": 990410,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 279499,
+        "name": "Paradox Band"
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278668,
+        "name": "The Tangleclaw",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 22267,
+        "name": "Spellweaver's Turban",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 10136,
+        "name": "High Councillor's Bracers",
+        "suffix": 990410,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278966,
+        "name": "Footpads of Secret Trysts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 279499,
+        "name": "Paradox Band"
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278668,
+        "name": "The Tangleclaw",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 906.57,
+       "blocks": 1,
+       "diff": -99.22,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 906.57,
+       "blocks": 1,
+       "diff": -99.22,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "lootguard.de",
+     "url": "https://www.lootguard.de/en/forever/bis/druid/balance",
+     "date": "2026-12-16",
+     "variant": "Balance Druid",
+     "faction": null,
+     "notes": "Wave 1 raid BiS. Picks differ strongly from all others and look like Classic-era items (Libram of Focus enchants): likely wrong data, doubtful. | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "ranged",
+       "id": 278460,
+       "name": "Idol of the Wild Court"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278542,
+        "name": "Dreamsap Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278264,
+        "name": "Vaelorian's Clutches",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278607,
+        "name": "Auroral Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278307,
+        "name": "Starshaper Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278542,
+        "name": "Dreamsap Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278264,
+        "name": "Vaelorian's Clutches",
+        "enchant": 1213626
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 278414,
+        "name": "Miststalker Leggings",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278274,
+        "name": "Summitrider Footpads",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278460,
+        "name": "Idol of the Wild Court"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 866.61,
+       "blocks": 1,
+       "diff": -139.17,
+       "se": 0.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 866.61,
+       "blocks": 1,
+       "diff": -139.17,
+       "se": 0.26,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278457,
+     "name": "Starsong Circlet",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "ranked",
+     "why": "#2 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#3 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 992.19,
+      "blocks": 1,
+      "diff": -13.59,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 997.4,
+      "blocks": 1,
+      "diff": -8.38,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278607,
+     "name": "Auroral Epaulets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1005.01,
+      "blocks": 1,
+      "diff": -0.78,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 279482,
+     "name": "Mantle of Malignant Ascension",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1002.84,
+      "blocks": 1,
+      "diff": -2.94,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 996.05,
+      "blocks": 1,
+      "diff": -9.74,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278307,
+     "name": "Starshaper Vestments",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1000.93,
+      "blocks": 1,
+      "diff": -4.86,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 13409,
+     "name": "Tearfall Bracers",
+     "status": "ranked",
+     "why": "#24 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#10 on our list, loses 7.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1004.62,
+      "blocks": 1,
+      "diff": -1.17,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278941,
+     "name": "Songwood Grasps",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 991.79,
+      "blocks": 1,
+      "diff": -14.0,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278552,
+     "name": "Grips of Influence",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278204,
+     "name": "Wildkeeper's Cord",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1001.88,
+      "blocks": 1,
+      "diff": -3.91,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278414,
+     "name": "Miststalker Leggings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 980.69,
+      "blocks": 1,
+      "diff": -25.09,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278663,
+     "name": "Cabochon-Stitched Leggings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278274,
+     "name": "Summitrider Footpads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278966,
+     "name": "Footpads of Secret Trysts",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 999.94,
+      "blocks": 1,
+      "diff": -5.84,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 273887,
+     "name": "Grovekeeper Stompers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       281002,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1004.78,
+      "blocks": 1,
+      "diff": -1.01,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 275977,
+     "name": "Watcher's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1002.19,
+      "blocks": 1,
+      "diff": -3.59,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1002.59,
+      "blocks": 1,
+      "diff": -3.2,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       6
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#8 on our list, loses 25.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 981.78,
+      "blocks": 1,
+      "diff": -24.01,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#11 on our list, loses 27.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 977.87,
+      "blocks": 1,
+      "diff": -27.92,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13937,
+     "name": "Headmaster's Charge",
+     "status": "ranked",
+     "why": "#17 on our list, loses 49.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278209,
+     "name": "Bandalar's Grasp",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278668,
+     "name": "The Tangleclaw",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1002.48,
+      "blocks": 1,
+      "diff": -3.3,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#4 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 11904,
+     "name": "Spirit of Aquementas",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272430,
+     "name": "Swarming Idol",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "expcarry.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1003.6,
+      "blocks": 1,
+      "diff": -2.18,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278460,
+     "name": "Idol of the Wild Court",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 23197,
+     "name": "Idol of the Moon",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Balance Druid",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#4 on our list, loses 17.5",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 987.2,
+      "blocks": 1,
+      "diff": -18.59,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#3 on our list, loses 14.6",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.9",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "ranked",
+     "why": "#12 on our list, loses 11.9",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 999.47,
+      "blocks": 1,
+      "diff": -6.32,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 226776,
+     "name": "Feralheart Vest",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278542,
+     "name": "Dreamsap Wristguards",
+     "status": "ranked",
+     "why": "#15 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1003.69,
+      "blocks": 1,
+      "diff": -2.1,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.7",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279485,
+     "name": "Gloves of Unbound Thought",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1000.12,
+      "blocks": 1,
+      "diff": -5.66,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 252486,
+     "name": "Ironfeather Leggings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       2
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#10 on our list, loses 18.6",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 986.64,
+      "blocks": 1,
+      "diff": -19.15,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 279499,
+     "name": "Paradox Band",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1002.26,
+      "blocks": 1,
+      "diff": -3.52,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 21565,
+     "name": "Rune of Perfection",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       21566,
+       25
+      ]
+     ],
+     "swap": {
+      "score": 994.35,
+      "blocks": 1,
+      "diff": -11.43,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#11 on our list, loses 7.6",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 998.36,
+      "blocks": 1,
+      "diff": -7.43,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#16 on our list, loses 40.1",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272850,
+     "name": "Premier Grand Marshal's Stave",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Balance Druid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 23125,
+     "name": "Chains of the Lich",
+     "status": "rule",
+     "why": "Balzaphon \u00b7 Stratholme",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 20163,
+     "name": "Defiler's Cloth Girdle",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20164,
+       33
+      ],
+      [
+       20165,
+       53
+      ],
+      [
+       20166,
+       43
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1000.43,
+      "blocks": 1,
+      "diff": -5.36,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278505,
+     "name": "Shackles of Lost Sisters",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Balance Druid",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       5
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#8 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ],
+      [
+       "zockify.com",
+       "Balance Druid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20069,
+     "name": "Ironbark Staff",
+     "status": "ranked",
+     "why": "#15 on our list, loses 37.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "method.gg",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 249396,
+     "name": "Mystic Mushroom",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 22397,
+     "name": "Idol of Ferocity",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 4 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Balance Druid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "ranked",
+     "why": "#11 on our list, loses 18.7",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Balance Druid",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Balance Druid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 989.66,
+      "blocks": 1,
+      "diff": -16.12,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 989.62,
+      "blocks": 1,
+      "diff": -16.17,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Balance Druid",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "head",
+     "id": 11808,
+     "name": "Circle of Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 905.61,
+      "blocks": 1,
+      "diff": -100.18,
+      "se": 0.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18397,
+     "name": "Elder Magus Pendant",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 979.87,
+      "blocks": 1,
+      "diff": -25.92,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 13374,
+     "name": "Soulstealer Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 974.8,
+      "blocks": 1,
+      "diff": -30.98,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18389,
+     "name": "Cloak of the Cosmos",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 13314,
+     "name": "Alanna's Embrace",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 14629,
+     "name": "Necropile Cuffs",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 990.45,
+      "blocks": 1,
+      "diff": -15.33,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278264,
+     "name": "Vaelorian's Clutches",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 970.24,
+      "blocks": 1,
+      "diff": -35.55,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 18693,
+     "name": "Shivery Handwraps",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 972.22,
+      "blocks": 1,
+      "diff": -33.56,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 13956,
+     "name": "Clutch of Andros",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 989.38,
+      "blocks": 1,
+      "diff": -16.4,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 18390,
+     "name": "Tanglemoss Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 973.86,
+      "blocks": 1,
+      "diff": -31.93,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 18507,
+     "name": "Boots of the Full Moon",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 984.09,
+      "blocks": 1,
+      "diff": -21.7,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280213,
+     "name": "Darkened Apotheosis Signet",
+     "status": "ranked",
+     "why": "#23 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 994.27,
+      "blocks": 1,
+      "diff": -11.51,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 18395,
+     "name": "Emerald Flame Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 987.96,
+      "blocks": 1,
+      "diff": -17.83,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 13143,
+     "name": "Mark of the Dragon Lord",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       4
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 18371,
+     "name": "Mindtap Talisman",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 983.11,
+      "blocks": 1,
+      "diff": -22.67,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13360,
+     "name": "Gift of the Elven Magi",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Balance Druid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 952.48,
+      "blocks": 1,
+      "diff": -53.31,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 226773,
+     "name": "Feralheart Cowl",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 280998,
+     "name": "Grovekeeper Cowl",
+     "status": "ranked",
+     "why": "#7 on our list, loses 22.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 13404,
+     "name": "Mask of the Unforgiven",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#19 on our list, loses 23.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#19 on our list, loses 22.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "status": "ranked",
+     "why": "#14 on our list, loses 21.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 226778,
+     "name": "Feralheart Spaulders",
+     "status": "ranked",
+     "why": "#5 on our list, loses 15.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280999,
+     "name": "Grovekeeper Shoulderpads",
+     "status": "ranked",
+     "why": "#6 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273886,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#7 on our list, loses 18.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 273886,
+     "name": "Grovekeeper Shoulderpads",
+     "status": "ranked",
+     "why": "#13 on our list, loses 21.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280999,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 981.58,
+      "blocks": 1,
+      "diff": -24.2,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 986.59,
+      "blocks": 1,
+      "diff": -19.2,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18350,
+     "name": "Amplifying Cloak",
+     "status": "ranked",
+     "why": "#20 on our list, loses 17.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 281000,
+     "name": "Grovekeeper Vest",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 987.88,
+      "blocks": 1,
+      "diff": -17.9,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 18497,
+     "name": "Sublime Wristguards",
+     "status": "ranked",
+     "why": "#25 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#5 on our list, loses 11.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 17721,
+     "name": "Gloves of the Greatfather",
+     "status": "never",
+     "why": "no row in the item pool: item level 38, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 993.64,
+      "blocks": 1,
+      "diff": -12.14,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 281003,
+     "name": "Grovekeeper Grips",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273885,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 11662,
+     "name": "Ban'thok Sash",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "ranked",
+     "why": "#19 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278986,
+     "name": "Defiance Waistcord",
+     "status": "ranked",
+     "why": "#14 on our list, loses 8.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 20047,
+     "name": "Highlander's Cloth Girdle",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20097,
+       53
+      ],
+      [
+       20098,
+       43
+      ],
+      [
+       20099,
+       33
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#13 on our list, loses 19.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 12756,
+     "name": "Leggings of Arcana",
+     "status": "ranked",
+     "why": "#18 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237820,
+     "name": "Outrider's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22747,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1002.04,
+      "blocks": 1,
+      "diff": -3.75,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 281002,
+     "name": "Grovekeeper Stompers",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273887,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226774,
+     "name": "Feralheart Galoshes",
+     "status": "ranked",
+     "why": "#6 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#8 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 18322,
+     "name": "Waterspout Boots",
+     "status": "ranked",
+     "why": "#9 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#9 on our list, loses 6.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#15 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "ranked",
+     "why": "#16 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 279513,
+     "name": "Dream's Divide",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "balance-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278940,
+     "name": "Circlet of Preserved Moments",
+     "status": "ranked",
+     "why": "#6 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278263,
+     "name": "Spritewing Mantle",
+     "status": "ranked",
+     "why": "#14 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19059,
+     "name": "Argent Shoulders",
+     "status": "ranked",
+     "why": "#8 on our list, loses 21.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 13386,
+     "name": "Archivist Cape",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "suffix": 1813
+    },
+    {
+     "slot": "chest",
+     "id": 10246,
+     "name": "Master's Vest",
+     "status": "ranked",
+     "why": "#10 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 10254,
+     "name": "Master's Robe",
+     "status": "ranked",
+     "why": "#9 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 273395,
+     "name": "Premier Field Marshal's Lunarhide Breastplate",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19596,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19597,
+     "name": "Dryad's Wrist Bindings",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19596,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 998.25,
+      "blocks": 1,
+      "diff": -7.53,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 13258,
+     "name": "Slaghide Gauntlets",
+     "status": "ranked",
+     "why": "#24 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#11 on our list, loses 13.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237815,
+     "name": "Sentinel's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22752,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1002.04,
+      "blocks": 1,
+      "diff": -3.75,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 10247,
+     "name": "Master's Boots",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 15435,
+     "name": "Supreme Shoes",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#12 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 2243,
+     "name": "Hand of Edward the Odd",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20070,
+     "name": "Sageclaw",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#2 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 993.83,
+      "blocks": 1,
+      "diff": -11.95,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#7 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19308,
+     "name": "Tome of Arcane Domination",
+     "status": "ranked",
+     "why": "#6 on our list, loses 19.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278158,
+     "name": "Premier Grand Marshal's Tome of Power",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 249441,
+     "name": "Talons of Wrath",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidbalance",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 10250,
+     "name": "Master's Hat",
+     "status": "ranked",
+     "why": "#10 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 18727,
+     "name": "Crimson Felt Hat",
+     "status": "ranked",
+     "why": "#12 on our list, loses 23.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22149,
+     "name": "Beads of Ogre Mojo",
+     "status": "ranked",
+     "why": "#7 on our list, loses 20.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 985.27,
+      "blocks": 1,
+      "diff": -20.51,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 270126,
+     "name": "Conqueror's Pendant",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 274384,
+     "name": "Illegible Dogtags",
+     "status": "ranked",
+     "why": "#12 on our list, loses 21.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 15856,
+     "name": "Archlight Talisman",
+     "status": "ranked",
+     "why": "#13 on our list, loses 21.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 14558,
+     "name": "Lady Maye's Pendant",
+     "status": "ranked",
+     "why": "#11 on our list, loses 21.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 287035,
+     "name": "Demon Worshipper's Necklace",
+     "status": "ranked",
+     "why": "#15 on our list, loses 22.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10253,
+     "name": "Master's Mantle",
+     "status": "ranked",
+     "why": "#11 on our list, loses 21.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 18681,
+     "name": "Burial Shawl",
+     "status": "ranked",
+     "why": "#20 on our list, loses 22.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 10249,
+     "name": "Master's Cloak",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 18385,
+     "name": "Robe of Everlasting Night",
+     "status": "ranked",
+     "why": "#25 on our list, loses 15.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10136,
+     "name": "High Councillor's Bracers",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 998.93,
+      "blocks": 1,
+      "diff": -6.86,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 254123,
+     "name": "Runecloth Cuffs",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 284104,
+     "name": "Cultist's Cuffs",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 993.8,
+      "blocks": 1,
+      "diff": -11.98,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 10144,
+     "name": "High Councillor's Sash",
+     "status": "ranked",
+     "why": "#9 on our list, loses 7.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 226772,
+     "name": "Feralheart Sash",
+     "status": "ranked",
+     "why": "#13 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 272401,
+     "name": "Elunite Cord",
+     "status": "ranked",
+     "why": "#24 on our list, loses 9.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 10141,
+     "name": "High Councillor's Pants",
+     "status": "ranked",
+     "why": "#6 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 13170,
+     "name": "Skyshroud Leggings",
+     "status": "ranked",
+     "why": "#12 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 275606,
+     "name": "Venomspew Footpads",
+     "status": "ranked",
+     "why": "#22 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 275612,
+     "name": "Bileblister Boots",
+     "status": "ranked",
+     "why": "#21 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 862,
+     "name": "Runed Ring",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 989.94,
+      "blocks": 1,
+      "diff": -15.85,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "suffix": 214
+    },
+    {
+     "slot": "trinket",
+     "id": 18470,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "ranked",
+     "why": "#12 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 29 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "status": "ranked",
+     "why": "#10 on our list, loses 26.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 13964,
+     "name": "Witchblade",
+     "status": "ranked",
+     "why": "#7 on our list, loses 23.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 11904,
+     "name": "Spirit of Aquementas",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Balance Druid PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10248,
+     "name": "Master's Bracers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 226775,
+     "name": "Feralheart Wraps",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 10251,
+     "name": "Master's Gloves",
+     "status": "ranked",
+     "why": "#9 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 273885,
+     "name": "Grovekeeper Grips",
+     "status": "ranked",
+     "why": "#16 on our list, loses 14.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       8
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       281003,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#12 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 10255,
+     "name": "Master's Belt",
+     "status": "ranked",
+     "why": "#10 on our list, loses 7.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10252,
+     "name": "Master's Leggings",
+     "status": "ranked",
+     "why": "#7 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
+     "status": "ranked",
+     "why": "#10 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12543,
+     "name": "Songstone of Ironforge",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 249469,
+     "name": "Frozen Heart of the Mountain",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 280023,
+     "name": "Nanaya's Control Spire",
+     "status": "ranked",
+     "why": "#18 on our list, loses 56.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 873,
+     "name": "Staff of Jordan",
+     "status": "never",
+     "why": "no row in the item pool: item level 40, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "balance",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 941.92,
+      "blocks": 1,
+      "diff": -63.87,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}

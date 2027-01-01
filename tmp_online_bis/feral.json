@@ -1,0 +1,7360 @@
+{
+ "spec": "feral",
+ "phase": 1,
+ "made": "2027-01-01",
+ "commit": "0ca5c624be3c",
+ "sim": "8e82272f9b483091",
+ "inputs": "4bbe65134ba59e48",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "1 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 1,
+ "lists": [
+  {
+   "list": "ui/feral_druid/bis/level60_phase1_feral.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1201.85,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.14,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1201.57,
+    "ours": 1201.85,
+    "se": 0.14,
+    "diff": 0.28,
+    "listSim": "41c6f24735cf",
+    "simCommitsSince": 54
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 53,
+   "seconds": 362.8,
+   "sets": [
+    {
+     "source": "kovarel.com",
+     "url": "https://kovarel.com/wow-forever/bis/druid/feral-cat",
+     "date": "2026-12-31",
+     "variant": "Feral Druid (Cat)",
+     "faction": null,
+     "notes": "Patch 1.60.1. Alliance/Horde split on shoulders (Theramore/Darkspear) and trinket 1 (Cleansed Vilebranch Medallion/Rune of the Guard Captain); Horde options listed here. | FLAG: two agent reads disagreed on shoulder,trinket, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 raid | id fixes: faction twin: Theramore Pauldrons 271955 -> 272105, Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "shoulder",
+       "id": 272105,
+       "name": "Darkspear Pauldrons",
+       "why": "only the other faction gets it (content)",
+       "by": 271955,
+       "byName": "Theramore Pauldrons"
+      },
+      {
+       "slot": "trinket",
+       "id": 19120,
+       "name": "Rune of the Guard Captain",
+       "why": "only the other faction gets it (item)",
+       "by": 280065,
+       "byName": "Behemoth Bones"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272105,
+        "name": "Darkspear Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 19120,
+        "name": "Rune of the Guard Captain"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1193.96,
+       "blocks": 1,
+       "diff": -7.83,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1200.44,
+       "blocks": 3,
+       "diff": -1.41,
+       "se": 0.09,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "forever.bisbeard.com",
+       "url": "https://forever.bisbeard.com/guides/feral-druid-phase-1-bis",
+       "date": "2026-12-31",
+       "variant": "Feral Cat Druid Phase 1 BiS",
+       "faction": null,
+       "notes": "Guide site (Alliance list, Horde shoulder shown as Darkspear Pauldrons). No Reddit/YouTube/forum list found. | page phase label: Phase 1 raid",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [
+        {
+         "slot": "shoulder",
+         "id": 272105,
+         "name": "Darkspear Pauldrons",
+         "why": "only the other faction gets it (content)",
+         "by": 271955,
+         "byName": "Theramore Pauldrons"
+        }
+       ],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "enchant": 1508
+         },
+         {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "enchant": 1249059
+         },
+         {
+          "slot": "shoulder",
+          "id": 272105,
+          "name": "Darkspear Pauldrons"
+         },
+         {
+          "slot": "back",
+          "id": 278259,
+          "name": "Phantom Commander Cloak",
+          "enchant": 1219587
+         },
+         {
+          "slot": "chest",
+          "id": 278509,
+          "name": "Vest of the Lightless Sky",
+          "enchant": 1891
+         },
+         {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "enchant": 1248599
+         },
+         {
+          "slot": "hands",
+          "id": 280209,
+          "name": "Gloves of Stolen Divinity",
+          "enchant": 1248640
+         },
+         {
+          "slot": "waist",
+          "id": 278308,
+          "name": "Moonsplitter Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278294,
+          "name": "Dusksong Dungarees",
+          "enchant": 1508
+         },
+         {
+          "slot": "feet",
+          "id": 278930,
+          "name": "Stillwater Striders",
+          "enchant": 1887
+         },
+         {
+          "slot": "finger",
+          "id": 278945,
+          "name": "The Uncertain Circle"
+         },
+         {
+          "slot": "finger",
+          "id": 280212,
+          "name": "Band of Fallen Ambition"
+         },
+         {
+          "slot": "trinket",
+          "id": 270275,
+          "name": "Cleansed Vilebranch Medallion"
+         },
+         {
+          "slot": "trinket",
+          "id": 13965,
+          "name": "Blackhand's Breadth"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278477,
+          "name": "Sorlandris, Branch of a Thousand Shapes",
+          "enchant": 1896
+         },
+         {
+          "slot": "ranged",
+          "id": 278969,
+          "name": "Idol of Primal Attraction"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "enchant": 1508
+         },
+         {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "enchant": 1249059
+         },
+         {
+          "slot": "shoulder",
+          "id": 271955,
+          "name": "Theramore Pauldrons"
+         },
+         {
+          "slot": "back",
+          "id": 278259,
+          "name": "Phantom Commander Cloak",
+          "enchant": 1219587
+         },
+         {
+          "slot": "chest",
+          "id": 278509,
+          "name": "Vest of the Lightless Sky",
+          "enchant": 1891
+         },
+         {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "enchant": 1248599
+         },
+         {
+          "slot": "hands",
+          "id": 280209,
+          "name": "Gloves of Stolen Divinity",
+          "enchant": 1248640
+         },
+         {
+          "slot": "waist",
+          "id": 278308,
+          "name": "Moonsplitter Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278294,
+          "name": "Dusksong Dungarees",
+          "enchant": 1508
+         },
+         {
+          "slot": "feet",
+          "id": 278930,
+          "name": "Stillwater Striders",
+          "enchant": 1887
+         },
+         {
+          "slot": "finger",
+          "id": 278945,
+          "name": "The Uncertain Circle"
+         },
+         {
+          "slot": "finger",
+          "id": 280212,
+          "name": "Band of Fallen Ambition"
+         },
+         {
+          "slot": "trinket",
+          "id": 270275,
+          "name": "Cleansed Vilebranch Medallion"
+         },
+         {
+          "slot": "trinket",
+          "id": 13965,
+          "name": "Blackhand's Breadth"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278477,
+          "name": "Sorlandris, Branch of a Thousand Shapes",
+          "enchant": 1896
+         },
+         {
+          "slot": "ranged",
+          "id": 278969,
+          "name": "Idol of Primal Attraction"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1193.96,
+         "blocks": 1,
+         "diff": -7.83,
+         "se": 0.15,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1193.96,
+         "blocks": 1,
+         "diff": -7.83,
+         "se": 0.15,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "wowforeverbislist.com",
+     "url": "https://wowforeverbislist.com/raidp1/druid/feral-dps/",
+     "date": "2026-12-30",
+     "variant": "Feral Cat Druid Phase 1 BiS",
+     "faction": null,
+     "notes": "Alliance list. | page phase label: Phase 1 raid",
+     "also": [
+      {
+       "source": "wow forever bis list",
+       "url": "https://wowforeverbislist.com/raidp1/druid/feral-dps/",
+       "date": "2026-12-30",
+       "variant": "Feral Druid (Cat)",
+       "faction": null,
+       "notes": "Labelled Alliance. | page phase label: Phase 1 raid",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [],
+       "replaced": [],
+       "unwearable": []
+      },
+      {
+       "source": "wowtbc.gg",
+       "url": "https://wowtbc.gg/warcraftforever/bis-list/feral-dps-druid/",
+       "date": null,
+       "variant": "feral-dps-druid",
+       "faction": null,
+       "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Leather Pants 22740 -> 237822; faction twin: Cleansed Vilebranch Medallion 270275 -> 19120",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [],
+       "replaced": [],
+       "unwearable": []
+      }
+     ],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1191.23,
+       "blocks": 1,
+       "diff": -10.56,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1191.23,
+       "blocks": 1,
+       "diff": -10.56,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/feral-druid",
+     "date": "2026-12-30",
+     "variant": "Feral Cat Druid Phase 1 BiS",
+     "faction": null,
+     "notes": "Partial: page summary gave no enchants, no wrist/chest/shoulder/trinket alternatives. Chest and wrist and shoulder and trinkets taken from the page's 'other picks' line. | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 19587,
+        "name": "Forest Stalker's Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 279503,
+        "name": "Talons of the Iron Raven",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 19587,
+        "name": "Forest Stalker's Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 279503,
+        "name": "Talons of the Iron Raven",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1188.18,
+       "blocks": 1,
+       "diff": -13.61,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1188.18,
+       "blocks": 1,
+       "diff": -13.61,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "sixtysim.com",
+     "url": "https://sixtysim.com/guides/druid/feral/gear/",
+     "date": "2026-12-25",
+     "variant": "Feral Druid (Cat)",
+     "faction": null,
+     "notes": "Labelled Alliance. Sim-based guide (about 1155 DPS cat on a 3 min fight per search summary). Page only partly read (first 100k of 147k chars). | page phase label: Phase 1 raid | unmatched: trinket: Gnomish Battle Chicken [not in db]",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 10725,
+       "name": "Gnomish Battle Chicken",
+       "why": "unavailable, not in our database: the sim doesn't model its summon"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 19587,
+        "name": "Forest Stalker's Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272396,
+        "name": "Shifter's Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 19587,
+        "name": "Forest Stalker's Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272396,
+        "name": "Shifter's Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1185.41,
+       "blocks": 1,
+       "diff": -16.39,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1185.41,
+       "blocks": 1,
+       "diff": -16.39,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Arcanite Dragonling (trinket): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/druidferalcat/",
+     "date": "2027-01-01",
+     "variant": "druidferalcat",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Outrider's Leather Pants 22740 -> 237822, Sentinel's Leather Pants 22749 -> 237818; faction twin: Theramore Gloves 271948 -> 272099, Theramore Gloves 271949 -> 272100, Theramore Pauldrons 271955 -> 272105, Highlander's Leather Shoulders 20059 -> 20194, Cleansed Vilebranch Medallion 270275 -> 19120 | unmatched: ranged: Thaloruun, Crown of the Wild King (id 278488) [listed under ranged but db type is head]; ranged: Locket of Forbidden Love (id 279498) [listed under ranged but db type is neck]; ranged: Theramore Pauldrons (id 271955) [listed under ranged but db type is shoulder]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278477,
+       "name": "Sorlandris, Branch of a Thousand Shapes"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "shoulder",
+       "id": 272105,
+       "name": "Darkspear Pauldrons",
+       "why": "only the other faction gets it (content)",
+       "by": 271955,
+       "byName": "Theramore Pauldrons"
+      },
+      {
+       "slot": "ranged",
+       "id": 220606,
+       "name": "Idol of the Dream",
+       "why": "needs Enchanting to make, and it binds on pickup",
+       "by": 278969,
+       "byName": "Idol of Primal Attraction"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "ranged",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King",
+       "why": "listed under ranged but db type is head"
+      },
+      {
+       "slot": "ranged",
+       "id": 279498,
+       "name": "Locket of Forbidden Love",
+       "why": "listed under ranged but db type is neck"
+      },
+      {
+       "slot": "ranged",
+       "id": 271955,
+       "name": "Theramore Pauldrons",
+       "why": "listed under ranged but db type is shoulder"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272105,
+        "name": "Darkspear Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278211,
+        "name": "Grovewalker Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 220606,
+        "name": "Idol of the Dream"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 271955,
+        "name": "Theramore Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278294,
+        "name": "Dusksong Dungarees",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278211,
+        "name": "Grovewalker Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1171.73,
+       "blocks": 1,
+       "diff": -30.06,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1180.55,
+       "blocks": 1,
+       "diff": -21.25,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "classicwowforever.com",
+     "url": "https://classicwowforever.com/bis-list/feral-druid/p1/",
+     "date": "2026-12-28",
+     "variant": "Feral Druid (Cat)",
+     "faction": null,
+     "notes": "Differs from the others: Timbermaw Tunic chest, Bands of the Abyss wrists, Warbear Woolies legs, Crusader enchant, Idol of the Dream. Gloves enchant Greater Agility. | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "ranged",
+       "id": 220606,
+       "name": "Idol of the Dream",
+       "why": "needs Enchanting to make, and it binds on pickup",
+       "by": 278969,
+       "byName": "Idol of Primal Attraction"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 220606,
+        "name": "Idol of the Dream"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252484,
+        "name": "Timbermaw Tunic",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280209,
+        "name": "Gloves of Stolen Divinity",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278930,
+        "name": "Stillwater Striders",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278477,
+        "name": "Sorlandris, Branch of a Thousand Shapes",
+        "enchant": 1896
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1167.72,
+       "blocks": 1,
+       "diff": -34.08,
+       "se": 0.23,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1176.9,
+       "blocks": 1,
+       "diff": -24.9,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/druid/feral-raid",
+     "date": null,
+     "variant": "Feral Druid PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page phase label: Tier 1 raid | id fixes: faction twin: Cleansed Vilebranch Medallion 270275 -> 19120 | unmatched: trinket: Sorlandris, Branch of a Thousand Shapes (id 278477) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 15989,
+       "name": "Eternal Rod"
+      },
+      {
+       "slot": "ranged",
+       "id": 278969,
+       "name": "Idol of Primal Attraction"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278477,
+       "name": "Sorlandris, Branch of a Thousand Shapes",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278237,
+        "name": "Mask of Festering Madness",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278390,
+        "name": "Godhunter Grips",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 19044,
+        "name": "Might of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278480,
+        "name": "Foreststalker Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278555,
+        "name": "Deepscar Knucklebreaker",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 15989,
+        "name": "Eternal Rod",
+        "suffix": 699
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278237,
+        "name": "Mask of Festering Madness",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278660,
+        "name": "Twin Fang Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278390,
+        "name": "Godhunter Grips",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 19044,
+        "name": "Might of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 15065,
+        "name": "Warbear Woolies",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 278480,
+        "name": "Foreststalker Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278555,
+        "name": "Deepscar Knucklebreaker",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 15989,
+        "name": "Eternal Rod",
+        "suffix": 699
+       },
+       {
+        "slot": "ranged",
+        "id": 278969,
+        "name": "Idol of Primal Attraction"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1083.73,
+       "blocks": 1,
+       "diff": -118.07,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1083.73,
+       "blocks": 1,
+       "diff": -118.07,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278972,
+     "name": "Hood of Fractured Halls",
+     "status": "ranked",
+     "why": "#2 on our list, loses 22.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 226792,
+     "name": "Feralheart Cap",
+     "status": "ranked",
+     "why": "#3 on our list, loses 23.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278237,
+     "name": "Mask of Festering Madness",
+     "status": "ranked",
+     "why": "#4 on our list, loses 27.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1175.17,
+      "blocks": 1,
+      "diff": -26.63,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19491,
+     "name": "Amulet of the Darkmoon",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278475,
+     "name": "Gorget of Remorse",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278933,
+     "name": "Riptide Pendant",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 272105,
+     "name": "Darkspear Pauldrons",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1201.85,
+      "blocks": 3,
+      "diff": 0.0,
+      "se": 0.0,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278660,
+     "name": "Twin Fang Mantle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.99,
+      "blocks": 1,
+      "diff": -3.81,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 20194,
+     "name": "Defiler's Leather Shoulders",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 22241,
+     "name": "Dark Warder's Pauldrons",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278259,
+     "name": "Phantom Commander Cloak",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1198.97,
+      "blocks": 1,
+      "diff": -2.83,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278514,
+     "name": "Shroud of Bygone Thrones",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278509,
+     "name": "Vest of the Lightless Sky",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1200.26,
+      "blocks": 1,
+      "diff": -1.54,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 252484,
+     "name": "Timbermaw Tunic",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278935,
+     "name": "Scarletfang Vest",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19587,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19589,
+       55
+      ],
+      [
+       19590,
+       45
+      ]
+     ],
+     "swap": {
+      "score": 1195.31,
+      "blocks": 1,
+      "diff": -6.49,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 279503,
+     "name": "Talons of the Iron Raven",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1191.17,
+      "blocks": 1,
+      "diff": -10.62,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278390,
+     "name": "Godhunter Grips",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1195.53,
+      "blocks": 1,
+      "diff": -6.26,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272099,
+     "name": "Raider Gloves",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       272100,
+       55
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278965,
+     "name": "Lover's Guile",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272396,
+     "name": "Shifter's Belt",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1196.95,
+      "blocks": 1,
+      "diff": -4.85,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 19044,
+     "name": "Might of the Timbermaw",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1193.66,
+      "blocks": 1,
+      "diff": -8.13,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278294,
+     "name": "Dusksong Dungarees",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 15065,
+     "name": "Warbear Woolies",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1199.62,
+      "blocks": 1,
+      "diff": -2.18,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278958,
+     "name": "Greatbear Legguards",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278319,
+     "name": "Leggings of the White Summit",
+     "status": "ranked",
+     "why": "#12 on our list, loses 11.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278930,
+     "name": "Stillwater Striders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 273891,
+     "name": "Grovekeeper Sandals",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280996,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278211,
+     "name": "Grovewalker Treads",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.11,
+      "blocks": 1,
+      "diff": -4.69,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278480,
+     "name": "Foreststalker Treads",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.24,
+      "blocks": 1,
+      "diff": -4.56,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 284716,
+     "name": "Band of the Better Half",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278433,
+     "name": "Loop of Lingering Echoes",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       5
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       8
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1199.74,
+      "blocks": 1,
+      "diff": -2.06,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       6
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1192.22,
+      "blocks": 1,
+      "diff": -9.57,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 270275,
+     "name": "Cleansed Vilebranch Medallion",
+     "status": "ranked",
+     "why": "#12 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.31,
+      "blocks": 1,
+      "diff": -4.48,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18537,
+     "name": "Counterattack Lodestone",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278939,
+     "name": "The Hanging Thread",
+     "status": "ranked",
+     "why": "#5 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       5
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1200.56,
+      "blocks": 1,
+      "diff": -1.23,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278477,
+     "name": "Sorlandris, Branch of a Thousand Shapes",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278427,
+     "name": "Worldspine Maul",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 280206,
+     "name": "Abysswalker Greathammer",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278614,
+     "name": "Strataspike",
+     "status": "ranked",
+     "why": "#4 on our list, loses 27.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278969,
+     "name": "Idol of Primal Attraction",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 220606,
+     "name": "Idol of the Dream",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1193.54,
+      "blocks": 1,
+      "diff": -8.25,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272427,
+     "name": "Howling Idol",
+     "status": "ranked",
+     "why": "#2 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 22397,
+     "name": "Idol of Ferocity",
+     "status": "ranked",
+     "why": "#3 on our list, loses 21.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Feral Cat Druid Phase 1 BiS",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 20059,
+     "name": "Highlander's Leather Shoulders",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.0",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 280989,
+     "name": "Grovekeeper Leggings",
+     "status": "ranked",
+     "why": "#5 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273896,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280996,
+     "name": "Grovekeeper Sandals",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273891,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1197.31,
+      "blocks": 1,
+      "diff": -4.48,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 279253,
+     "name": "Outlaw's Collar",
+     "status": "ranked",
+     "why": "#5 on our list, loses 27.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 280992,
+     "name": "Grovekeeper Antlers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 29.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278271,
+     "name": "Seed of Unreason",
+     "status": "ranked",
+     "why": "#5 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "status": "ranked",
+     "why": "#7 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 271955,
+     "name": "Theramore Pauldrons",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Feral Cat Druid Phase 1 BiS",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 226790,
+     "name": "Feralheart Epaulets",
+     "status": "ranked",
+     "why": "#13 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280993,
+     "name": "Grovekeeper Mantle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273890,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "ranked",
+     "why": "#12 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#12 on our list, loses 7.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278215,
+     "name": "Drape of the Black Thorn",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278429,
+     "name": "Dreambound Husk",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 226795,
+     "name": "Feralheart Tunic",
+     "status": "ranked",
+     "why": "#8 on our list, loses 16.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278435,
+     "name": "Bands of the Abyss",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "wow forever bis list",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1190.15,
+      "blocks": 1,
+      "diff": -11.64,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 18375,
+     "name": "Bracers of the Eclipse",
+     "status": "ranked",
+     "why": "#11 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 270124,
+     "name": "Warpwood Bracers",
+     "status": "ranked",
+     "why": "#10 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 13120,
+     "name": "Deepfury Bracers",
+     "status": "ranked",
+     "why": "#13 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 19049,
+     "name": "Timbermaw Brawlers",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 271948,
+     "name": "Theramore Gloves",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       271949,
+       55
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280997,
+     "name": "Grovekeeper Mitts",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273889,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237818,
+     "name": "Sentinel's Leather Pants",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22749,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1203.83,
+      "blocks": 3,
+      "diff": 1.98,
+      "se": 0.08,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 280995,
+     "name": "Grovekeeper Kilt",
+     "status": "ranked",
+     "why": "#9 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273888,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226794,
+     "name": "Feralheart Walkers",
+     "status": "ranked",
+     "why": "#20 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278503,
+     "name": "Boots of Hidden Tracks",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 12553,
+     "name": "Swiftwalker Boots",
+     "status": "ranked",
+     "why": "#10 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "status": "ranked",
+     "why": "#23 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#9 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 19514,
+     "name": "Protector's Band",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       8
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       19515,
+       43
+      ],
+      [
+       19516,
+       53
+      ],
+      [
+       19517,
+       33
+      ],
+      [
+       20439,
+       23
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 28 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use",
+     "swap": {
+      "score": 1191.03,
+      "blocks": 1,
+      "diff": -10.76,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 280032,
+     "name": "Bolt's Charged Eyeball",
+     "status": "ranked",
+     "why": "#10 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272848,
+     "name": "Premier Grand Marshal's Battle Hammer",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272858,
+     "name": "Premier Grand Marshal's Demolisher",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 19323,
+     "name": "The Unstoppable Force",
+     "status": "ranked",
+     "why": "#5 on our list, loses 32.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ]
+     ],
+     "effect": "not modelled: Chance on hit"
+    },
+    {
+     "slot": "ranged",
+     "id": 22398,
+     "name": "Idol of Rejuvenation",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 4 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 23197,
+     "name": "Idol of the Moon",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 4 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 23198,
+     "name": "Idol of Brutality",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 4 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 273890,
+     "name": "Grovekeeper Mantle",
+     "status": "ranked",
+     "why": "#20 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Feral Cat Druid Phase 1 BiS",
+       3
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280993,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 16708,
+     "name": "Shadowcraft Spaulders",
+     "status": "ranked",
+     "why": "#18 on our list, loses 12.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 14503,
+     "name": "Death's Clutch",
+     "status": "ranked",
+     "why": "#22 on our list, loses 14.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 226788,
+     "name": "Feralheart Bands",
+     "status": "ranked",
+     "why": "#14 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278264,
+     "name": "Vaelorian's Clutches",
+     "status": "ranked",
+     "why": "#12 on our list, loses 16.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
+     "status": "ranked",
+     "why": "#22 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 15435,
+     "name": "Supreme Shoes",
+     "status": "ranked",
+     "why": "#9 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 19052,
+     "name": "Dawn Treaders",
+     "status": "ranked",
+     "why": "#21 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12548,
+     "name": "Magni's Will",
+     "status": "ranked",
+     "why": "#22 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 18500,
+     "name": "Tarnished Elven Ring",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1194.06,
+      "blocks": 1,
+      "diff": -7.74,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 280060,
+     "name": "Lucky Shovelnose Tuft",
+     "status": "ranked",
+     "why": "#8 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18370,
+     "name": "Vigilance Charm",
+     "status": "ranked",
+     "why": "#9 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280071,
+     "name": "Flamebreak Talisman",
+     "status": "ranked",
+     "why": "#19 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "status": "ranked",
+     "why": "#15 on our list, loses 5.6",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278228,
+     "name": "Halberd of Regret",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1187.93,
+      "blocks": 1,
+      "diff": -13.87,
+      "se": 0.06,
+      "verdict": "loses",
+      "stones": {
+       "mainhand": "DenseSharpeningStone"
+      }
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 18420,
+     "name": "Bonecrusher",
+     "status": "ranked",
+     "why": "#7 on our list, loses 42.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278991,
+     "name": "Ancient Verdict",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1159.05,
+      "blocks": 1,
+      "diff": -42.75,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278460,
+     "name": "Idol of the Wild Court",
+     "status": "ranked",
+     "why": "#4 on our list, loses 28.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Feral Druid (Cat)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 12587,
+     "name": "Eye of Rend",
+     "status": "ranked",
+     "why": "#12 on our list, loses 31.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 284086,
+     "name": "Scarlet Executioner's Guise",
+     "status": "ranked",
+     "why": "#25 on our list, loses 37.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#22 on our list, loses 16.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278421,
+     "name": "Spaulders of Lost Paths",
+     "status": "ranked",
+     "why": "#24 on our list, loses 15.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 11626,
+     "name": "Blackveil Cape",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 12757,
+     "name": "Breastplate of Bloodthirst",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278449,
+     "name": "Tunic of the Restless",
+     "status": "ranked",
+     "why": "#19 on our list, loses 22.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280994,
+     "name": "Grovekeeper Leathers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 16.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278502,
+     "name": "Stillwind's Bindings",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278464,
+     "name": "Gloves of Bitter Service",
+     "status": "ranked",
+     "why": "#19 on our list, loses 18.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 13252,
+     "name": "Cloudrunner Girdle",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 252474,
+     "name": "Skulker's Leather Waistguard",
+     "status": "rule",
+     "why": "needs Leatherworking to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237822,
+     "name": "Outrider's Leather Pants",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22740,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1203.83,
+      "blocks": 3,
+      "diff": 1.98,
+      "se": 0.08,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 18736,
+     "name": "Plaguehound Leggings",
+     "status": "ranked",
+     "why": "#16 on our list, loses 12.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279488,
+     "name": "Nightsaber Leggings",
+     "status": "ranked",
+     "why": "#20 on our list, loses 13.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 16711,
+     "name": "Shadowcraft Boots",
+     "status": "ranked",
+     "why": "#19 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 19510,
+     "name": "Legionnaire's Band",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       19511,
+       53
+      ],
+      [
+       19512,
+       43
+      ],
+      [
+       19513,
+       33
+      ],
+      [
+       20429,
+       23
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "status": "ranked",
+     "why": "#6 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1200.23,
+      "blocks": 1,
+      "diff": -1.56,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278678,
+     "name": "Drazhuul, Harvester of Empires",
+     "status": "ranked",
+     "why": "#6 on our list, loses 36.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278202,
+     "name": "Dreampiercer",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "feral-dps-druid",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1183.93,
+      "blocks": 1,
+      "diff": -17.86,
+      "se": 0.08,
+      "verdict": "loses",
+      "stones": {
+       "mainhand": "DenseSharpeningStone"
+      }
+     }
+    },
+    {
+     "slot": "head",
+     "id": 15439,
+     "name": "Supreme Crown",
+     "status": "ranked",
+     "why": "#6 on our list, loses 28.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 10261,
+     "name": "Adventurer's Bandana",
+     "status": "ranked",
+     "why": "#8 on our list, loses 30.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "ranked",
+     "why": "#25 on our list, loses 12.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19589,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       4
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19587,
+       65
+      ],
+      [
+       19590,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 22668,
+     "name": "Bracers of Subterfuge",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19590,
+     "name": "Forest Stalker's Bracers",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       8
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19587,
+       65
+      ],
+      [
+       19589,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 1189.14,
+      "blocks": 1,
+      "diff": -12.66,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272100,
+     "name": "Raider Gloves",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       6
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       272099,
+       65
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 263411,
+     "name": "Idol of Shifting Tides",
+     "status": "never",
+     "why": "no row in the item pool: item level 16, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalcat",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1174.3,
+      "blocks": 1,
+      "diff": -27.5,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18205,
+     "name": "Eskhandar's Collar",
+     "status": "ranked",
+     "why": "#11 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10263,
+     "name": "Adventurer's Shoulders",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10147,
+     "name": "Mighty Armsplints",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13258,
+     "name": "Slaghide Gauntlets",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 260196,
+     "name": "Belt of Shadows",
+     "status": "rule",
+     "why": "only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 10152,
+     "name": "Mighty Leggings",
+     "status": "ranked",
+     "why": "#7 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 11980,
+     "name": "Opal Ring",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 260219,
+     "name": "Engraved Band",
+     "status": "ranked",
+     "why": "#14 on our list, loses 7.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 22255,
+     "name": "Magma Forged Band",
+     "status": "ranked",
+     "why": "#17 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#17 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 28 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278555,
+     "name": "Deepscar Knucklebreaker",
+     "status": "ranked",
+     "why": "#10 on our list, loses 50.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1142.72,
+      "blocks": 1,
+      "diff": -59.08,
+      "se": 0.08,
+      "verdict": "loses"
+     },
+     "swapNote": "with Eternal Rod in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278670,
+     "name": "Edge of Obsession",
+     "status": "ranked",
+     "why": "#24 on our list, loses 70.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278220,
+     "name": "Stormwraith's Talon",
+     "status": "ranked",
+     "why": "#9 on our list, loses 47.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278222,
+     "name": "Beastbreaker",
+     "status": "ranked",
+     "why": "#11 on our list, loses 54.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18203,
+     "name": "Eskhandar's Right Claw",
+     "status": "ranked",
+     "why": "#14 on our list, loses 56.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 228162,
+     "name": "Deceit",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1132.15,
+      "blocks": 1,
+      "diff": -69.64,
+      "se": 0.09,
+      "verdict": "loses",
+      "stones": {
+       "mainhand": "DenseSharpeningStone"
+      }
+     },
+     "swapNote": "with Eternal Rod in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 15941,
+     "name": "High Councillor's Scepter",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 13385,
+     "name": "Tome of Knowledge",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Feral Druid PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
