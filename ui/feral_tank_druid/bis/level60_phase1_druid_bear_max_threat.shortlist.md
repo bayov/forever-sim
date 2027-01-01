@@ -1,12 +1,12 @@
 # Shortlist: druid_bear_max_threat
 
-Made 2027-01-01 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `bd071388038c3cbd4aa4`, in 3m26s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2027-01-01 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `9b80384f5412d6778a5f`, in 3m45s. Each slot keeps the top 20 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Current set: hit 6.4% (below 8% hit), Defense 419.0 (below 440 Defense).
 
-Final set: hit 6.4% (below 8% hit), Defense 419.0 (below 440 Defense).
+Final set: hit 6.4% (below 8% hit), Defense 429.0 (below 440 Defense).
 
 Weights per point (the six largest):
 
@@ -20,7 +20,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Roostkeeper's Visage (278273) | 19.6 |  |  |  | 19.6 | 19.7 | 18.4 | 20.7 | 16.1 | top, current | yes |
+| 1 | Roostkeeper's Visage (278273) | 19.6 |  |  |  | 19.6 | 19.7 | 18.4 | 20.7 | 16.1 | top, current |  |
 | 2 | Hood of Fractured Halls (278972) | 18.0 |  |  |  | 18.0 | 20.7 | 13.5 | 19.4 | 16.4 | top |  |
 | 3 | Grovekeeper Headdress (280986) | 17.8 |  |  | 1.3 | 19.2 | 20.3 | 19.1 | 20.1 | 15.2 | top, guide: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 4 | Mask of the Dreadmother (278936) | 18.2 |  |  |  | 18.2 | 19.6 | 17.5 | 19.4 | 14.6 | top |  |
@@ -97,7 +97,7 @@ Weights per point (the six largest):
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Doomwarden Spaulders (278987) | 17.3 |  |  |  | 17.3 | 17.1 | 16.0 | 18.5 | 14.3 | top |  |
-| 2 | Grovekeeper Spaulders (280987) | 15.9 |  |  | 1.3 | 17.3 | 18.4 | 16.7 | 18.2 | 14.2 | top, current: Grovekeeper Rage: 3 piece bonus not modelled | yes |
+| 2 | Grovekeeper Spaulders (280987) | 15.9 |  |  | 1.3 | 17.3 | 18.4 | 16.7 | 18.2 | 14.2 | top, current: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 3 | Mantle of the Greatstag (278212) | 16.2 |  |  |  | 16.2 | 17.3 | 15.6 | 17.2 | 12.6 | top |  |
 | 4 | Grovekeeper Spaulders (273898) | 13.7 |  |  | 1.3 | 15.0 | 16.0 | 14.6 | 15.8 | 12.5 | top, guide: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 5 | Highlander's Leather Shoulders (20059) | 13.2 |  |  | 0.6 | 13.8 | 15.1 | 13.2 | 14.8 | 12.0 | top |  |
@@ -139,7 +139,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Cloak of the Verdant Conclave (278446) | 10.8 |  |  |  | 10.8 | 9.9 | 9.2 | 11.7 | 8.6 | top |  |
 | 2 | Omenfur Pelt (278962) | 9.2 |  |  |  | 9.2 | 11.1 | 5.8 | 10.2 | 8.2 | top, guide |  |
-| 3 | Regent's Veil (278550) | 9.5 |  |  |  | 9.5 | 10.5 | 7.2 | 10.2 | 8.3 | top, current | yes |
+| 3 | Regent's Veil (278550) | 9.5 |  |  |  | 9.5 | 10.5 | 7.2 | 10.2 | 8.3 | top, current |  |
 | 4 | Cloak of the Unerring (278412) | 8.5 |  |  |  | 8.5 | 9.9 | 6.0 | 9.2 | 8.0 | top |  |
 | 5 | Shifting Cloak (18511) | 7.3 |  |  |  | 7.3 | 8.5 | 7.0 | 8.1 | 5.5 | top |  |
 | 6 | Eskhandar's Pelt (18204) | 6.9 |  |  | 0.4 | 7.3 | 8.4 | 4.9 | 7.8 | 7.2 | top |  |
@@ -170,7 +170,7 @@ Weights per point (the six largest):
 | 1 | Scarletfang Vest (278935) | 20.9 |  |  |  | 20.9 | 23.4 | 14.4 | 23.1 | 18.2 | top |  |
 | 2 | Dreambound Husk (278429) | 20.8 |  |  |  | 20.8 | 22.4 | 19.9 | 21.9 | 16.7 | top |  |
 | 3 | Tunic of the Restless (278449) | 19.3 |  |  |  | 19.3 | 22.0 | 15.7 | 21.0 | 16.8 | top |  |
-| 4 | Grovekeeper Armor (280988) | 19.3 |  |  | 1.3 | 20.6 | 22.0 | 20.0 | 21.8 | 17.2 | top, current: Grovekeeper Rage: 3 piece bonus not modelled | yes |
+| 4 | Grovekeeper Armor (280988) | 19.3 |  |  | 1.3 | 20.6 | 22.0 | 20.0 | 21.8 | 17.2 | top, current: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 5 | Breastplate of Bloodthirst (12757) | 18.5 |  |  |  | 18.5 | 21.0 | 15.3 | 20.0 | 16.3 | top |  |
 | 6 | Vest of the Lightless Sky (278509) | 17.8 |  |  |  | 17.8 | 20.2 | 14.7 | 19.1 | 16.4 | top |  |
 | 7 | Feralheart Armor (226804) | 17.9 |  |  | 0.3 | 18.2 | 19.5 | 17.6 | 19.3 | 15.3 | top, guide |  |
@@ -206,7 +206,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Nightwarden Bindings (278977) | 11.5 |  |  |  | 11.5 | 13.6 | 7.6 | 12.6 | 10.3 | top, current | yes |
+| 1 | Nightwarden Bindings (278977) | 11.5 |  |  |  | 11.5 | 13.6 | 7.6 | 12.6 | 10.3 | top, current |  |
 | 2 | Destructive Bindings (278948) | 11.3 |  |  |  | 11.3 | 12.6 | 8.2 | 12.1 | 10.5 | top |  |
 | 3 | Astral Bindings (278300) | 11.2 |  |  |  | 11.2 | 10.9 | 10.2 | 12.0 | 9.2 | top |  |
 | 4 | Stillwind's Bindings (278502) | 10.0 |  |  |  | 10.0 | 11.5 | 7.3 | 10.9 | 8.8 | top |  |
@@ -245,7 +245,7 @@ Weights per point (the six largest):
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Talons of the Iron Raven (279503) | 17.7 |  |  |  | 17.7 | 17.1 | 15.3 | 19.1 | 14.6 | top |  |
 | 2 | Gloves of Bitter Service (278464) | 17.1 |  |  |  | 17.1 | 17.9 | 13.7 | 18.2 | 14.3 | top |  |
-| 3 | Grovekeeper Gauntlets (280991) | 15.7 |  |  | 1.3 | 17.0 | 16.8 | 15.8 | 18.0 | 14.1 | top, current: Grovekeeper Rage: 3 piece bonus not modelled | yes |
+| 3 | Grovekeeper Gauntlets (280991) | 15.7 |  |  | 1.3 | 17.0 | 16.8 | 15.8 | 18.0 | 14.1 | top, current: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 4 | Mooncrusher Handguards (278924) | 16.0 |  |  |  | 16.0 | 15.8 | 14.8 | 17.1 | 13.2 | top |  |
 | 5 | Grovekeeper Gauntlets (273897) | 13.2 |  |  | 1.3 | 14.5 | 14.4 | 13.5 | 15.4 | 12.2 | top, guide: Grovekeeper Rage: 3 piece bonus not modelled |  |
 | 6 | Godhunter Grips (278390) | 12.9 |  |  |  | 12.9 | 14.5 | 11.0 | 13.9 | 11.3 | top |  |
@@ -283,7 +283,7 @@ Weights per point (the six largest):
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1 | Cord of Ancient Burden (278497) | 16.4 |  |  |  | 16.4 | 18.2 | 15.5 | 17.7 | 12.3 | top, current | yes |
+| 1 | Cord of Ancient Burden (278497) | 16.4 |  |  |  | 16.4 | 18.2 | 15.5 | 17.7 | 12.3 | top, current |  |
 | 2 | Lover's Guile (278965) | 13.9 |  |  |  | 13.9 | 16.1 | 10.6 | 15.2 | 12.4 | top |  |
 | 3 | Moonsplitter Cord (278308) | 11.0 |  |  |  | 11.0 | 13.1 | 8.0 | 12.1 | 9.8 | top |  |
 | 4 | Feralheart Waistguard (226797) | 11.6 |  |  | 0.3 | 11.9 | 12.8 | 11.4 | 12.6 | 9.5 | top, guide |  |
@@ -438,85 +438,77 @@ Weights per point (the six largest):
 | 125 | The Postmaster's Seal (13392) | 0.9 |  |  | 0.6 | 1.5 | 1.5 | 1.5 | 1.6 | 1.4 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
 | 154 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
 
-## trinket (68 of 123 options)
+## trinket (60 of 123 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Chained Essence of Eranikus (10455) | 0.0 | 6.4 |  |  | 6.4 | 6.4 | 6.4 | 6.4 | 6.4 | top, guide |  |
-| 2 | Seed of Eternity (278208) | 5.4 |  |  |  | 5.4 | 5.7 | 5.3 | 5.7 | 3.4 | top |  |
+| 2 | Seed of Eternity (278208) | 5.4 |  |  |  | 5.4 | 5.7 | 5.3 | 5.7 | 3.4 | top | yes |
 | 3 | Cannonball Runner (13382) | 1.1 | 4.1 |  |  | 5.2 | 5.6 | 4.1 | 5.4 | 5.3 | top, current |  |
 | 4 | Defender's Grip Stabilizer (272440) | 5.1 |  |  |  | 5.1 | 5.4 | 4.9 | 5.3 | 2.6 | top, guide |  |
 | 5 | Adaptive Combat Assistant (272437) | 2.5 | 2.4 |  |  | 4.9 | 4.0 | 3.9 | 5.3 | 4.6 | top, current |  |
 | 6 | The Lion Horn of Stormwind (14557) | 3.1 | 1.7 |  |  | 4.8 | 5.0 | 4.7 | 4.9 | 3.3 | top, guide |  |
-| 7 | Everlook Pathcarver (274759) | 0.3 | 3.5 |  |  | 3.8 | 3.8 | 3.9 | 3.8 | 3.8 | top |  |
-| 8 | Stormpike Insignia Rank 6 (17904) | 3.0 |  |  |  | 3.0 | 3.7 | 3.5 | 3.4 | 1.5 | top, unvalued: unmodelled use |  |
-| 9 | Prism of Duality (278304) | 2.7 |  |  |  | 2.7 | 3.6 | 0.1 | 3.0 | 2.8 | top |  |
-| 10 | The Hanging Thread (278939) | 3.4 |  |  |  | 3.4 | 3.6 | 3.5 | 3.5 | 3.1 | top |  |
-| 11 | Vigilance Charm (18370) | 0.8 | 2.4 |  |  | 3.3 | 3.4 | 3.2 | 3.3 | 3.3 | top, guide |  |
-| 12 | Onyxia Blood Talisman (18406) | 3.2 |  |  |  | 3.2 | 3.3 | 3.2 | 3.3 | 1.7 | top |  |
-| 13 | Infernal Lasso (219345) | 0.0 | 3.3 |  |  | 3.3 | 3.3 | 3.3 | 3.3 | 3.3 | top |  |
-| 14 | Left Tusk of Umbrinoth (278990) | 2.4 |  |  |  | 2.4 | 3.3 | 0.1 | 2.8 | 2.6 | top |  |
-| 15 | Smolderweb's Eye (13213) | 2.3 |  |  |  | 2.3 | 3.1 | 0.2 | 2.6 | 2.4 | top |  |
-| 16 | Right Tusk of Umbrinoth (280573) | 2.5 |  |  |  | 2.5 | 1.7 | 1.6 | 2.9 | 2.2 | top |  |
-| 17 | Cleansed Vilebranch Medallion (270275) | 2.1 |  |  |  | 2.1 | 2.7 | 0.5 | 2.3 | 2.2 | top, guide |  |
-| 18 | Demon's Blood (10779) | 2.3 |  |  |  | 2.3 | 2.4 | 2.5 | 2.3 | 1.4 | top |  |
-| 19 | Blackhand's Breadth (13965) | 0.7 | 1.6 |  |  | 2.3 | 2.5 | 2.2 | 2.4 | 2.5 | top |  |
-| 20 | Fingerbreaker Stamp (276743) | 2.3 |  |  |  | 2.3 | 2.5 | 2.3 | 2.4 | 1.2 | top |  |
-| 21 | Darkmoon Card: Heroism (19287) | 0.0 | 2.4 |  |  | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | top, current |  |
-| 22 | Everlook Delivery Bot (274760) | 0.0 | 2.3 |  |  | 2.3 | 2.3 | 2.3 | 2.3 | 2.3 | top |  |
-| 23 | Heart of Wyrmthalak (22321) | 0.0 | 2.2 |  |  | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | top, guide |  |
-| 24 | Smokey's Lighter (13171) | 0.0 | 2.1 |  |  | 2.1 | 2.1 | 2.1 | 2.1 | 2.1 | top |  |
-| 25 | Talisman of Arathor (20071) | 1.8 |  |  |  | 1.8 | 1.8 | 1.8 | 2.0 | 1.6 | unvalued: unmodelled use |  |
-| 26 | Volunteer's Lucky Seal (271906) | 1.8 |  |  |  | 1.8 | 1.8 | 1.9 | 1.9 | 1.6 | top |  |
-| 27 | Force of Will (11810) | 1.6 | 0.2 |  |  | 1.8 | 1.9 | 1.8 | 1.9 | 1.0 | guide |  |
-| 29 | Mark of Tyranny (13966) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | guide |  |
-| 30 | Stormpike Insignia Rank 3 (17901) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
-| 31 | Stormpike Insignia Rank 4 (17902) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
-| 32 | Stormpike Insignia Rank 5 (17903) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
-| 33 | Arena Grand Master (19024) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
-| 35 | Talisman of Arathor (21117) | 1.5 |  |  |  | 1.5 | 1.5 | 1.5 | 1.6 | 1.4 | unvalued: unmodelled use |  |
-| 37 | Hand of Justice (11815) | 0.5 | 1.1 |  |  | 1.6 | 1.6 | 1.5 | 1.6 | 1.6 | guide |  |
-| 39 | Darkmoon Card: Maelstrom (19289) | 0.0 | 1.5 |  |  | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | guide |  |
-| 42 | Ultra-Flash Shadow Reflector (18639) | 1.0 |  |  |  | 1.0 | 1.0 | 1.3 | 1.0 | 0.8 | unvalued: unmodelled use |  |
-| 53 | Bolt's Charged Eyeball (280032) | 0.0 | 0.9 |  |  | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | guide |  |
-| 56 | Mark of the Chosen (17774) | 0.0 | 0.7 |  |  | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | guide |  |
-| 58 | Smoking Heart of the Mountain (11811) | 0.5 |  |  |  | 0.5 | 0.5 | 0.6 | 0.5 | 0.4 | guide |  |
-| 69 | Heart of Noxxion (17744) | 0.2 |  |  |  | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | unvalued: unmodelled use |  |
-| 72 | Hyper-Radiant Flame Reflector (18638) | 0.1 |  |  |  | 0.1 | 0.0 | 0.1 | 0.1 | 0.1 | unvalued: unmodelled use |  |
-| 75 | Lifestone (833) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 76 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 77 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 78 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 82 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide: unmodelled use |  |
-| 83 | Seal of the Dawn (13209) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
-| 84 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 85 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 87 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 88 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 89 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 90 | Stormpike Insignia Rank 1 (17691) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 91 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 92 | Stormpike Insignia Rank 2 (17900) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 93 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 94 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 95 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 96 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 97 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 101 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 102 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 103 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 104 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
-| 106 | Highborne Research Tablet (260205) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
-| 111 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
-| 117 | Thunderbrew's Boot Flask (744) | -0.0 |  |  |  | -0.0 | -0.0 | -0.0 | -0.0 | -0.0 | unvalued: unmodelled use |  |
-| 118 | Ankh of Life (1713) | -0.0 |  |  |  | -0.0 | -0.0 | -0.0 | -0.0 | -0.0 | unvalued: unmodelled use |  |
+| 7 | Thunderbrew's Boot Flask (744) | -0.0 | 4.4 |  |  | 4.4 | 4.4 | 4.4 | 4.4 | 4.4 | top | yes |
+| 8 | Arena Grand Master (19024) | 1.5 | 2.4 |  |  | 3.9 | 4.3 | 4.2 | 4.1 | 3.2 | top |  |
+| 9 | Everlook Pathcarver (274759) | 0.3 | 3.5 |  |  | 3.8 | 3.8 | 3.9 | 3.8 | 3.8 | top |  |
+| 10 | Stormpike Insignia Rank 6 (17904) | 3.0 |  |  |  | 3.0 | 3.7 | 3.5 | 3.4 | 1.5 | top, unvalued: unmodelled use |  |
+| 11 | Prism of Duality (278304) | 2.7 |  |  |  | 2.7 | 3.6 | 0.1 | 3.0 | 2.8 | top |  |
+| 12 | The Hanging Thread (278939) | 3.4 |  |  |  | 3.4 | 3.6 | 3.5 | 3.5 | 3.1 | top |  |
+| 13 | Vigilance Charm (18370) | 0.8 | 2.4 |  |  | 3.3 | 3.4 | 3.2 | 3.3 | 3.3 | top, guide |  |
+| 14 | Onyxia Blood Talisman (18406) | 3.2 |  |  |  | 3.2 | 3.3 | 3.2 | 3.3 | 1.7 | top |  |
+| 15 | Infernal Lasso (219345) | 0.0 | 3.3 |  |  | 3.3 | 3.3 | 3.3 | 3.3 | 3.3 | top |  |
+| 16 | Left Tusk of Umbrinoth (278990) | 2.4 |  |  |  | 2.4 | 3.3 | 0.1 | 2.8 | 2.6 | top |  |
+| 17 | Talisman of Arathor (20071) | 1.8 | 1.2 |  |  | 3.0 | 3.1 | 3.0 | 3.2 | 2.8 | top |  |
+| 18 | Smolderweb's Eye (13213) | 2.3 |  |  |  | 2.3 | 3.1 | 0.2 | 2.6 | 2.4 | top |  |
+| 19 | Right Tusk of Umbrinoth (280573) | 2.5 |  |  |  | 2.5 | 1.7 | 1.6 | 2.9 | 2.2 | top |  |
+| 20 | Cleansed Vilebranch Medallion (270275) | 2.1 |  |  |  | 2.1 | 2.7 | 0.5 | 2.3 | 2.2 | top, guide |  |
+| 21 | Talisman of Arathor (21117) | 1.5 | 1.0 |  |  | 2.5 | 2.5 | 2.5 | 2.6 | 2.3 | top |  |
+| 22 | Demon's Blood (10779) | 2.3 |  |  |  | 2.3 | 2.4 | 2.5 | 2.3 | 1.4 | top |  |
+| 23 | Blackhand's Breadth (13965) | 0.7 | 1.6 |  |  | 2.3 | 2.5 | 2.2 | 2.4 | 2.5 | top |  |
+| 24 | Fingerbreaker Stamp (276743) | 2.3 |  |  |  | 2.3 | 2.5 | 2.3 | 2.4 | 1.2 | top |  |
+| 25 | Darkmoon Card: Heroism (19287) | 0.0 | 2.4 |  |  | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 | top, current |  |
+| 26 | Everlook Delivery Bot (274760) | 0.0 | 2.3 |  |  | 2.3 | 2.3 | 2.3 | 2.3 | 2.3 | top |  |
+| 27 | Heart of Wyrmthalak (22321) | 0.0 | 2.2 |  |  | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | guide |  |
+| 30 | Mark of Tyranny (13966) | 1.5 | 0.1 |  |  | 1.6 | 2.0 | 1.8 | 1.8 | 0.9 | guide |  |
+| 32 | Force of Will (11810) | 1.6 | 0.2 |  |  | 1.8 | 1.9 | 1.8 | 1.9 | 1.0 | guide |  |
+| 34 | Stormpike Insignia Rank 3 (17901) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
+| 35 | Stormpike Insignia Rank 4 (17902) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
+| 36 | Stormpike Insignia Rank 5 (17903) | 1.5 |  |  |  | 1.5 | 1.9 | 1.7 | 1.7 | 0.8 | unvalued: unmodelled use |  |
+| 39 | Hand of Justice (11815) | 0.5 | 1.1 |  |  | 1.6 | 1.6 | 1.5 | 1.6 | 1.6 | guide |  |
+| 41 | Darkmoon Card: Maelstrom (19289) | 0.0 | 1.5 |  |  | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | guide |  |
+| 44 | Ultra-Flash Shadow Reflector (18639) | 1.0 |  |  |  | 1.0 | 1.0 | 1.3 | 1.0 | 0.8 | unvalued: unmodelled use |  |
+| 53 | Smoking Heart of the Mountain (11811) | 0.5 | 0.5 |  |  | 1.0 | 1.0 | 1.1 | 1.0 | 1.0 | guide |  |
+| 59 | Bolt's Charged Eyeball (280032) | 0.0 | 0.9 |  |  | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | guide |  |
+| 62 | Heart of the Scale (13164) | 0.0 | 0.8 |  |  | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | guide |  |
+| 64 | Mark of the Chosen (17774) | 0.0 | 0.7 |  |  | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | guide |  |
+| 78 | Heart of Noxxion (17744) | 0.2 |  |  |  | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | unvalued: unmodelled use |  |
+| 82 | Hyper-Radiant Flame Reflector (18638) | 0.1 |  |  |  | 0.1 | 0.0 | 0.1 | 0.1 | 0.1 | unvalued: unmodelled use |  |
+| 85 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 86 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 87 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 90 | Seal of the Dawn (13209) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
+| 91 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 92 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 94 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 95 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 96 | Stormpike Insignia Rank 1 (17691) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 97 | Stormpike Insignia Rank 2 (17900) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 98 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 99 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 100 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 101 | Luffa (19141) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 105 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 106 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 107 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: unmodelled use |  |
+| 109 | Highborne Research Tablet (260205) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | guide |  |
+| 114 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | unvalued: set not in the sim |  |
 
 ## mainhand (60 of 915 options)
 
 | rank | item | stats | effects | weapon | set | total current | total below 8% hit | total above 8% hit | total below 440 Defense | total above 440 Defense | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1 | Manual Crowd Pummeler (9449) | 2.2 | 20.3 |  |  | 22.5 | 22.9 | 22.2 | 22.6 | 22.3 | top, top two-hand, guide |  |
-| 2 | Halberd of Regret (278228) | 12.6 |  |  |  | 12.6 | 13.6 | 12.2 | 13.5 | 9.6 | top, top two-hand, current | yes |
+| 2 | Halberd of Regret (278228) | 12.6 |  |  |  | 12.6 | 13.6 | 12.2 | 13.5 | 9.6 | top, top two-hand, current |  |
 | 3 | Tuskblade Halberd (280059) | 9.6 |  |  |  | 9.6 | 8.7 | 7.4 | 10.9 | 8.2 | top, top two-hand, guide |  |
 | 4 | Beastslayer's Trident (279910) | 7.8 |  |  |  | 7.8 | 10.1 | 3.6 | 8.9 | 6.9 | top, top two-hand |  |
 | 5 | Sorlandris, Branch of a Thousand Shapes (278477) | 8.4 |  |  |  | 8.4 | 9.7 | 7.4 | 9.3 | 7.0 | top, top two-hand |  |

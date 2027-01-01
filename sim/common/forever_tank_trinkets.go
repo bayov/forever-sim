@@ -29,7 +29,6 @@ import (
 //   - Arcanite Dragonling (16022), Defender of the Timbermaw (21326) and of the Barkskin (268873),
 //     Zarla's Snack Pouch (276744), Parachute-Priest Pager (274761): each summons a creature, and a
 //     creature's damage and heals aren't in the client.
-//   - Highborne Research Tablet (260205): 69 to 81 Arcane on hit, whose row states no rate.
 //   - Failsafe Phylactery (191312): it saves us from one death, then it's gone.
 const (
 	BootFlask                 = 744

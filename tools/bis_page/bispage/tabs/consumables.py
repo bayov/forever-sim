@@ -453,7 +453,8 @@ def build(ctx, tab_cfg):
 
 JS = '''(function () {
   var D = JSON.parse(document.getElementById('cs-gp-data').textContent);
-  var KEY = 'consGoldPer1Dps2', LO = 0.05, HI = 50, range = document.getElementById('cs-range'), box = document.getElementById('cs-val');
+  // The reader's value is kept by the start value, so a new start reaches a page they had open before.
+  var KEY = 'consGoldPer1Dps:__GOLD__', LO = 0.05, HI = 50, range = document.getElementById('cs-range'), box = document.getElementById('cs-val');
   var live = document.getElementById('cs-live');
   function toT(v) { return Math.round(1000 * Math.log(v / LO) / Math.log(HI / LO)); }
   function nice(v) { return Number(v.toPrecision(2)); }
