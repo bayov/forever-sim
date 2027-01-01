@@ -544,9 +544,92 @@
                       "spellId": {
                         "spellId": 1259799
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "auraIsActive": {
+                              "auraId": {
+                                "spellId": 12328
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesRemaining": {
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "30s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 12328
+                                  }
+                                }
+                              },
+                              "op": "OpEq",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "max": {
+                                      "vals": [
+                                        {
+                                          "spellTimeToReady": {
+                                            "spellId": {
+                                              "spellId": 12328
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "math": {
+                                            "lhs": {
+                                              "remainingTime": {}
+                                            },
+                                            "op": "OpSub",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "33s"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 1259799
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
-                  "notes": "Elune's Light on cooldown. Other races can ignore the warning on this line."
+                  "notes": "Night Elf. Elune's Light with Death Wish, or now if waiting would cost a use. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -682,19 +765,54 @@
                       }
                     },
                     "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentRage": {}
-                        },
-                        "op": "OpLt",
-                        "rhs": {
-                          "const": {
-                            "val": "20"
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentRage": {}
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "20"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "isExecutePhase": {
+                                    "threshold": "E20"
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "spellUsesRemaining": {
+                                        "spellId": {
+                                          "spellId": 2687
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "1"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           }
-                        }
+                        ]
                       }
                     }
-                  }
+                  },
+                  "notes": "The fight's last Bloodrage waits for the execute phase."
                 },
                 {
                   "action": {

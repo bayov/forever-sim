@@ -649,20 +649,43 @@
                       }
                     },
                     "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentEnergy": {}
-                        },
-                        "op": "OpLe",
-                        "rhs": {
-                          "const": {
-                            "val": "0"
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentEnergy": {}
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "10"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellTimeToReady": {
+                                  "spellId": {
+                                    "spellId": 1325758
+                                  }
+                                }
+                              },
+                              "op": "OpLe",
+                              "rhs": {
+                                "const": {
+                                  "val": "6s"
+                                }
+                              }
+                            }
                           }
-                        }
+                        ]
                       }
                     }
                   },
-                  "notes": "Thistle Tea when there is room for the 100 energy."
+                  "notes": "Thistle Tea at 10 energy or less with Death Mark ready within 6 sec, so its Energy goes into the next mark."
                 },
                 {
                   "action": {
