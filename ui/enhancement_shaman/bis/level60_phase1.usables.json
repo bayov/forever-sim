@@ -29,7 +29,7 @@
   "8348": {"name":"Helm of Fire","kind":"gear","passive":0,"use":{"cd":300,"group":"burst","groupCd":10,"secs":8,"damage":568,"hits":1},"se":{"damage":2,"passive":0}},
   "8956": {"name":"Oil of Immolation","kind":"consumable","passive":0,"use":{"cd":16,"secs":15,"damage":299,"hits":"all","cap":10,"radius":5,"cost":68,"note":"press right after a main-hand swing"},"se":{"damage":1,"cost":3,"passive":0}},
   "9449": {"name":"Manual Crowd Pummeler","kind":"gear","passive":0,"use":{"cd":180,"secs":30,"damage":8847,"hits":1},"se":{"damage":22,"passive":0}},
-  "10455": {"name":"Chained Essence of Eranikus","kind":"trinket","passive":0,"use":{"cd":600,"group":"burst","groupCd":20,"secs":18,"damage":1405,"hits":"all"},"conditional":[{"label":"vs Trolls","passive":0,"damage":2807}],"se":{"damage":4,"cost":3,"passive":0}},
+  "10455": {"name":"Chained Essence of Eranikus","kind":"trinket","passive":0,"use":{"cd":600,"group":"burst","groupCd":20,"secs":18,"damage":1405,"hits":"all","radius":6},"conditional":[{"label":"vs Trolls","passive":0,"damage":2807}],"se":{"damage":4,"cost":3,"passive":0}},
   "10507": {"name":"Solid Dynamite","kind":"consumable","passive":0,"use":{"cd":60,"group":"explosive","groupCd":60,"secs":1,"damage":307,"first":226,"hits":"all","cap":10,"radius":5,"cost":117},"se":{"damage":1,"first":10,"cost":9,"passive":0}},
   "10646": {"name":"Goblin Sapper Charge","kind":"consumable","passive":0,"use":{"cd":300,"group":"explosive","groupCd":60,"secs":0,"damage":743,"hits":"all","cap":10,"radius":10,"health":490},"se":{"damage":2,"cost":21,"passive":0}},
   "11808": {"name":"Circle of Flame","kind":"gear","passive":0,"use":{"cd":300,"secs":9.9,"damage":-577,"first":-5150,"hits":1},"se":{"damage":103,"first":27,"passive":0}},
