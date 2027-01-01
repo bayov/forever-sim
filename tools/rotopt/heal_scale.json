@@ -1,0 +1,4 @@
+{
+  "_doc": "The one healing multiplier: a healer's score is pointsPerCarry x the mean damage carried (tools/healscore), for every healing spec. Picked on 2026-12-31 from the Undead Phase 1 priest lists (Holy carries 1.3455, Discipline 1.2049) so BiS is about 1000 to 1200 and reads like DPS, then frozen (docs/user_rulings.md, docs/healing_sim.md). Don't change it when the sim or the gear changes, or old and new scores stop comparing. tools/rotopt/heal.go and tools/audit/gear/phase0_check.py read it here. It isn't in tools/healscore because stale.mjs would then call every healing sim stale.",
+  "pointsPerCarry": 850
+}
