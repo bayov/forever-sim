@@ -125,6 +125,8 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - An enchant whose materials cost far more for a tiny gain is ranked with its real loss but never
   picked. Spellblasting is 1.1 DPS ahead of Crusader on the Enhancement Phase 1 main hand, but it
   costs about 139g against about 25g, so Crusader is the pick (user, 2026-12-20). See [Enchants](bis_lists.md#enchants).
+- An enchant's row on the BiS page shows what its reagents cost at the newest auction prices, not its formula's
+  price or where the formula comes from, which stay in its tooltip (user, 2027-01-01).
 - Consumables are Phase 1 only: nothing whose only source is an unopened vanilla raid (Molten Core,
   Zul'Gurub, Blackwing Lair, Ahn'Qiraj, Naxxramas), and no holiday soulbound items. So Brilliant oils
   are out and Enhancement uses Elemental Sharpening Stone (2026-12-28). See
