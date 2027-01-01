@@ -9,18 +9,22 @@ it picks N = SAFETY x (sd / goal)^2 fights, rounded up to a whole number of pilo
 fights PILOT+1..N are a run with seed 1+PILOT, so the topped-up values are exactly a seed-1 run of N fights.
 
 The Tanking and Healing modes (bench_races.py) size their race and racial sims the same way, on their own scores, with
-BENCH_GOALS: the DPS goals' floors made BENCH_LOOSE (2.5) times looser, put in each score's unit (user ruling,
-2026-11-04: these modes may be 2 to 3 times less precise than DPS). The racial goal keeps the DPS one's 10% of the
-difference, so a racial that does something real still reads as above or below the noise (its error is at most a tenth
-of it) however loose the floor; only racials smaller than the floor can read as noise.
-  tank   the score is raid DPS already (2 x SafeDPS less the DPS of the healer slots the tank's healing needs), so the
-         floors are the DPS ones times BENCH_LOOSE, in score points: a race 0.875, a racial max(0.625, 10%). The score's
-         paired spread between two races is about 130 to 300 points a fight (healing needed is a 95th percentile), so a
-         race comparison still mostly stops at CEIL fights (an error of 0.7 to 1.5 points); a racial's spread is far
-         smaller (about 16 points), so most racials need only the pilot.
-  heal   the score is the damage carried, a scale of the encounter's damage (about TYPICAL_CARRY for the typical
+BENCH_GOALS: the DPS goals' floors made BENCH_LOOSE (2.5) times looser, put in each score's raw unit (user ruling,
+2026-11-04: these modes may be 2 to 3 times less precise than DPS), then in points by the role's score scale
+(score_scale.SCALE: a fixed multiplier, so the goals scale with the score and every fight count stays what it was). The
+racial goal keeps the DPS one's 10% of the difference, so a racial that does something real still reads as above or
+below the noise (its error is at most a tenth of it) however loose the floor; only racials smaller than the floor can
+read as noise.
+  tank   the raw score is raid DPS (2 x SafeDPS less the DPS of the healer slots the tank's healing needs), so the
+         floors are the DPS ones times BENCH_LOOSE, in raid DPS: a race 0.875, a racial max(0.625, 10%), times
+         tankscore.ScoreScale in points. The raw score's paired spread between two races is about 130 to 300 raid DPS a
+         fight (healing needed is a 95th percentile), so a race comparison still mostly stops at CEIL fights (an error
+         of 0.7 to 1.5 raid DPS); a racial's spread is far smaller (about 16 raid DPS), so most racials need only the
+         pilot.
+  heal   the raw score is the damage carried, a scale of the encounter's damage (about TYPICAL_CARRY for the typical
          preset), so the floors keep the loosened DPS floors' relative precision at the report's typical DPS: a race
-         0.875 / TYPICAL_DPS of TYPICAL_CARRY, a racial max(0.625 / TYPICAL_DPS of TYPICAL_CARRY, 10%). The carry's
+         0.875 / TYPICAL_DPS of TYPICAL_CARRY, a racial max(0.625 / TYPICAL_DPS of TYPICAL_CARRY, 10%), times the
+         healing scale (1 while the report's healing scores are the carry itself). The carry's
          paired spread is about 0.2 a fight (whether a fight dies at a given scale), so even those goals would need some
          50k fights; healing sims stop at HEAL_CEIL instead (an error of about 0.0025, a quarter of a percent of the
          damage), the most the full run's time allows (about 1.3 ms a fight over seven bosses and two lattice scales).
@@ -42,6 +46,7 @@ tops them up. run_build.py clears a build's vectors when it sims the build again
 import array, fcntl, hashlib, json, math, os
 
 from dashpaths import D, RNG
+from score_scale import SCALE
 
 PILOT = int(os.environ.get('ADAPT_PILOT', 1000))
 RACE_PILOT = int(os.environ.get('ADAPT_RACE_PILOT', 2000))
@@ -52,10 +57,12 @@ TYPICAL_DPS = 1047  # the median DPS of the report's generic-boss presets (2026-
 TYPICAL_CARRY = 1.26  # the median damage carried of the healing presets (2026-11-04 run; that run's sizes used 1.15, a goal 9% tighter)
 HEAL_CEIL = int(os.environ.get('ADAPT_HEAL_MAX', 6000))
 BENCH_LOOSE = 2.5  # the Tanking and Healing goals' floors against the DPS ones (user ruling, 2026-11-04)
+# each role's floors in its raw unit (raid DPS, damage carried), then in points by its score scale
+BENCH_RAW = {'tank': 1.0, 'heal': TYPICAL_CARRY / TYPICAL_DPS}
 BENCH_GOALS = {
-    'tank': {'race': (GOALS['race'][0] * BENCH_LOOSE, 0.0), 'racial': (GOALS['racial'][0] * BENCH_LOOSE, GOALS['racial'][1])},
-    'heal': {'race': (GOALS['race'][0] * BENCH_LOOSE * TYPICAL_CARRY / TYPICAL_DPS, 0.0),
-             'racial': (GOALS['racial'][0] * BENCH_LOOSE * TYPICAL_CARRY / TYPICAL_DPS, GOALS['racial'][1]), 'ceil': HEAL_CEIL},
+    role: {'race': (GOALS['race'][0] * BENCH_LOOSE * raw * SCALE[role], 0.0),
+           'racial': (GOALS['racial'][0] * BENCH_LOOSE * raw * SCALE[role], GOALS['racial'][1]), **({'ceil': HEAL_CEIL} if role == 'heal' else {})}
+    for role, raw in BENCH_RAW.items()
 }
 
 

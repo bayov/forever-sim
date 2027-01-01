@@ -3643,7 +3643,7 @@ export function startReport(dash, events) {
       gaps: true,
       metrics: [['score', 'Score'], ['safeDps', 'Safe DPS'], ['tps', 'TPS'], ['dtps', 'Damage taken', 'low'], ['healingNeeded', 'Healing needed', 'low'], ['death', 'Died', 'low', '%'], ['deathElasticity', 'Deaths per healing', 'low']],
       meanName: 'Average of four bosses', unit: '', what: 'tank',
-      note: 'The score is each tank\'s gap to the best of its setup, in raid DPS: the threat it lets the raid\'s top damage dealers use, less the healers its damage taken costs. Only the gaps mean anything. Tanks within the sim\'s luck of the best are marked ≈.',
+      note: 'The score is each tank\'s gap to the best of its setup, in points (raid DPS times one fixed scale, so they read like DPS): the threat it lets the raid\'s top damage dealers use, less the healers its damage taken costs. Only the gaps mean anything. Tanks within the sim\'s luck of the best are marked ≈.',
       help: {
         safeDps: 'Safe DPS: how much DPS a player can do behind this tank without pulling aggro, in all but 1 fight out of 20.',
         tps: 'TPS: the threat per second the tank makes.',
@@ -3709,7 +3709,7 @@ export function startReport(dash, events) {
   // Data built before the gaps (no gap field) shows the score as it was.
   const hasGaps = (rows) => curRole().gaps && (rows || []).some((r) => r && 'gap' in r);
   const gapText = (v) => (v == null ? '—' : v === 0 ? '0' : `${v > 0 ? '+' : '−'}${fmtV(Math.abs(v))}`);
-  const evenText = (r, bestLabel) => (r && r.even ? `About even with ${bestLabel}: ${fmtV(Math.abs(r.gap))} raid DPS behind, within the sim's luck (±${fmtV(2 * r.gapSe)}).` : null);
+  const evenText = (r, bestLabel) => (r && r.even ? `About even with ${bestLabel}: ${fmtV(Math.abs(r.gap))} points behind, within the sim's luck (±${fmtV(2 * r.gapSe)}).` : null);
   // The mark for a tank that needs more healing than real raids gave their tank, beyond the sim's error (its scale k of
   // the logs' healing, k - 2 SE > 1): the score has no limit on it. Older data marked deaths at that healing.
   const moreHealingText = (k, se) => `needs ${fmtV(100 * (k - 1))}% more healing than real raids gave${se != null ? ` (± ${fmtV(100 * se)}%)` : ''}`;
@@ -3730,7 +3730,7 @@ export function startReport(dash, events) {
   };
   // A tank's worst boss: the one it is furthest behind its setup's best on, with that gap's error.
   const worstGapNote = (b) => (b.worstGapBoss && b.worstGap
-    ? el('span', { class: 'fv-muted', title: 'The boss this tank is furthest behind the best of its setup on, in raid DPS.', text: `worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` })
+    ? el('span', { class: 'fv-muted', title: 'The boss this tank is furthest behind the best of its setup on, in points.', text: `worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` })
     : null);
   const facIco = (f) => (iconMap() ? iconImg(f === 'Horde' ? 'ui_hordeicon' : 'ui_allianceicon', 'fv-ico') : null);
 
@@ -3912,7 +3912,7 @@ export function startReport(dash, events) {
     const [sv, sse] = ownScore(b), peers = builds.filter((x) => R.ownPick(x) === R.ownPick(b));
     const se = (v) => (v != null ? `± ${fmtV(v)}` : null);
     $('#rs-tiles').replaceChildren(...(st.mode === 'tank' ? [
-      !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `raid DPS behind the best at ${roleName(b)}`,
+      !hasGaps([b]) ? tile('Score', fmtV(sv), el('span', {}, `at ${roleName(b)}`, sse != null ? ` · ± ${fmtV(sse)}` : ''), D.builds, R.scoreKey(b.preset), W) : tile('Gap to the best', b.gap == null ? '—' : b.gap === 0 ? 'Best' : gapText(b.gap), el('span', {}, b.gap === 0 ? `at ${roleName(b)}` : `points behind the best at ${roleName(b)}`,
         b.gapSe ? ` · ± ${fmtV(b.gapSe)}` : '', b.even ? ' · about even' : '',
         b.worstGapBoss && b.worstGap ? ` · worst: ${roleEncs().find((e) => e.boss === b.worstGapBoss)?.name || b.worstGapBoss} ${gapText(b.worstGap)}${b.worstGapSe != null ? ` ±${fmtV(b.worstGapSe)}` : ''}` : '',
         b.needsMoreThanLogs ? ` · ${moreHealingText(b.logsScaleMax, b.logsScaleMaxSe)}` : b.diesAtRaidHealing ? ` · dies in ${fmtV(b.deathMax, '%')} of fights at real raid healing` : ''), D.builds, 'gap', W),
@@ -3968,7 +3968,7 @@ export function startReport(dash, events) {
   const drawRoleBosses = (b) => {
     const D = curDs(), table = $('#rs-bosstab'), pick = curRole().ownPick(b);
     const cols = ROLE_COLS[st.mode];
-    $('#rs-boss-note').textContent = st.mode === 'tank' ? `Gap to the best tank at ${roleName(b)} on each boss, in raid DPS (≈: within the sim's luck of it). Healing needed is in healing per second; "none" means no amount of healing keeps the tank alive. Hover a boss or a heading for more.` : `As ${roleName(b).toLowerCase()}. The score turns the boss's damage up; everything else is at its normal damage. Hover a boss or a heading for more.`;
+    $('#rs-boss-note').textContent = st.mode === 'tank' ? `Gap to the best tank at ${roleName(b)} on each boss, in points (≈: within the sim's luck of it). Healing needed is in healing per second; "none" means no amount of healing keeps the tank alive. Hover a boss or a heading for more.` : `As ${roleName(b).toLowerCase()}. The score turns the boss's damage up; everything else is at its normal damage. Hover a boss or a heading for more.`;
     if (!specWait(table.querySelector('tbody'), [D.bosses, D.encounters].filter(Boolean), b)) return;
     table.querySelector('thead tr').replaceChildren(el('th', { class: 'first', text: 'Boss' }), ...cols.map(([k, l]) => el('th', { class: 'n', text: k === 'score' && curRole().gaps && !hasGaps([b]) ? 'Score' : l, title: COL_HELP[k] || curRole().help[k] || '' })));
     const cell = (r, [k, , unit]) => {

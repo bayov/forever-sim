@@ -9,7 +9,7 @@ Sections (# level), each a list of ## entries:
             Specs page of every preset it names (a class: all of its presets)
   Bosses    ## <boss file name>: a line or two on what the fight has and what it leaves out
   Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section
-            and {threat_members}, {dps_slot}, {healer_hps} and the threat curve's {threat_need_low}, {threat_need_high},
+            and {threat_members}, {dps_slot}, {healer_hps}, {score_scale}, {score_point_dps} and the threat curve's {threat_need_low}, {threat_need_high},
             {threat_need_median}, {threat_need_mean}, {threat_full}, {threat_examples} the score's numbers
             (tools/tankscore's constants and threat_need.json; tankheal.py objective_text)
   Rotation  from: <regex> / to: <replacement> pairs, applied in order to the rotation's notes (the requests' own)
@@ -156,12 +156,13 @@ bosses and measure both:
 - **Safe DPS**: how much DPS a damage dealer can do behind this tank without pulling aggro.
 - **Healing needed**: how much healing per second the tank needs to stay alive.
 
-The score turns both into one number, in raid DPS. More threat lets the raid's top damage dealers go faster, up to
+The score turns both into one number: the raid DPS they're worth, times {score_scale} so it reads like a DPS spec's
+numbers. More threat lets the raid's top damage dealers go faster, up to
 what they can actually do. Needing more healing costs the raid: each extra healer on the tank takes a slot that could
 hold a DPS player.
 
 **Only the gaps count.** The score has no natural zero, so the Ranking shows each tank's gap to the best tank of its
-setup: how much raid DPS you'd lose taking it instead. The ± is how far that gap could move by luck, and tanks within
+setup: how many points you'd lose taking it instead, a point being {score_point_dps} raid DPS. The ± is how far that gap could move by luck, and tanks within
 twice that of the best are marked about even (≈): the sim can't tell them apart.
 
 The three setups weigh these differently. **Max threat** cares most about aggro, **Max survival** most about needing
@@ -239,7 +240,7 @@ one's threat, as a taunt does.
 ## The exact math
 On each boss:
 
-**Score = {threat_members} × counted Safe DPS − weight × {dps_slot} × healing needed ÷ {healer_hps}**
+**Score = {score_scale} × ({threat_members} × counted Safe DPS − weight × {dps_slot} × healing needed ÷ {healer_hps})**
 
 - **{threat_members} × counted Safe DPS**: the {threat_members} DPS players closest to the tank's threat can all go that fast. Safe DPS
   counts as the average of min(Safe DPS, need) over the hungriest DPS players' fights, so each point more is worth
@@ -248,6 +249,8 @@ On each boss:
   our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
 - **{dps_slot}**: the DPS a player would add in that healer's slot, the middle of the DPS Report's specs.
 - **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
+- **{score_scale}**: turns the raid DPS into points, so a good tank scores near a DPS spec's numbers. It is the same for
+  every tank and setup and never changes, so a score grows with gear.
 
 The score is the average over the four bosses, and what the pages show is each tank's gap to the best of its setup.
 Every tank fights the same fights on a boss, so the luck in a gap is far smaller than the luck in either score. Each
