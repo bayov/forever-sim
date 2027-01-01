@@ -121,7 +121,9 @@ class Ctx:
 
     @property
     def use_dur(self):
-        return self.list.get('use_dur', 90)
+        """The fight the list valued its uses on (bis_phase0.sh picks it). A tank or healer list has none: its
+        uses count inside its boss fights, -use-dur 0."""
+        return self.list.get('use_dur', 0)
 
     # ---------------------------------------------------------------- item data
     @property

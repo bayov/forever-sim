@@ -46,7 +46,13 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - A list scores everything but the uses on a 170s fight, because there's little or no time to regen
   mana between fights (user, 2026-11-20, 170s since 2026-12-21). See [How uses count](bis_lists.md#how-uses-count).
 - The dungeon ranking values each use on a 90s fight, for the short pulls and the 30s equip cooldown
-  of a swapped in usable item (user, 2026-11-20).
+  of a swapped in usable item (user, 2026-11-20). Changed on 2027-01-01 (below) for every spec with
+  no dungeon list of its own. Enhancement's dungeon list still follows it.
+- The one list of each DPS spec values each use on the DPS Report's own fight length (170s, the
+  request's `encounter.duration`), the fight it is the report's gear for. We don't double the sims
+  with a second trinket ranking or trinket swaps in the report: BayovCore's Auto Swap values each
+  use for the next fight's length in game ("use same fight length we sim ... No need for trinket
+  swaps in report", user, 2027-01-01).
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
 - A use counts in the main rank, so a trinket with a strong use can be the overall BiS. Items with a

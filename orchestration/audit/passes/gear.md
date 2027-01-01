@@ -69,7 +69,7 @@ F='phase0|/bis/level60|gear_sets/level60|faction.go|forever_enchants|forever_ite
 
 - **A later phase's item above the pick** on a list made before the item's phase tag changed: `phase0_check.py` reads today's pool, not the list's copy. (Exalted rewards and costly items above a pick are findings since 2026-12-06: there is no budget any more.)
 - **Doubtful picks** with a note (standards 42): Darkmoon cards, Alterac Valley and Arathi Basin rewards, Dungeon Set 2 steps after the Valthalak summons, items whose quest or vendor we haven't found.
-- **The search's fight:** 180s with uses off, plus each use on a 90s fight pressed at the pull (`USE_DUR`). The report sims 180s, so an on-use trinket's worth there differs from the list's. That isn't a finding.
+- **The search's fight:** 170s with uses off, plus each use pressed at the pull on the report's own fight (`USE_DUR`, the request's `encounter.duration`, since 2027-01-01). A list whose `use_dur` is still 90 (ranked before then) can order on-use trinkets differently from the report: that's a stale list to rank again, not a new finding.
 - **Hit over the cap** on a set where the search found nothing better for that slot, as Fury two-hand with Precision (step 3 warrior notes).
 
 ## Gotchas

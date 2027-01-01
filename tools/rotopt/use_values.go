@@ -19,8 +19,9 @@ import (
 //	score(S) = DPS at -durs of S with every use off + the sum of useValue(i, S) over S's uses
 //	useValue(i, S) = DPS at -use-dur of S - the same with only i's use off
 //
-// The short fight is 90s. Swapping a usable item in also puts it on a 30s equip cooldown, so
-// sometimes its use never gets pressed in the fight, and 90s takes that into account roughly.
+// bis_phase0.sh picks -use-dur: a DPS list's is the DPS Report's fight, its request's
+// encounter.duration (user, 2027-01-01), and a dungeon list's 90s, since swapping a usable item in
+// also puts it on a 30s equip cooldown, so sometimes its use never gets pressed in the fight.
 //
 // With -use-dur every gear search score works this way (prepare): the search, the BiS list's
 // ranks and picks, its losses, the conditional ranks and the enchants.
