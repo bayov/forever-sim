@@ -705,69 +705,6 @@
     "action": {
      "castSpell": {
       "spellId": {
-       "spellId": 11668
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "or": {
-          "vals": [
-           {
-            "not": {
-             "val": {
-              "dotIsActive": {
-               "spellId": {
-                "spellId": 11668
-               }
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "lhs": {
-              "dotRemainingTime": {
-               "spellId": {
-                "spellId": 11668
-               }
-              }
-             },
-             "op": "OpLt",
-             "rhs": {
-              "const": {
-               "val": "1.5s"
-              }
-             }
-            }
-           }
-          ]
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "remainingTime": {}
-          },
-          "op": "OpGt",
-          "rhs": {
-           "const": {
-            "val": "15s"
-           }
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Immolate when it is down."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
        "spellId": 17926
       }
      },
@@ -896,11 +833,11 @@
  },
  "note": "Eureka! held for the filler: its 8 sec go on Shadow Bolts, not the bane, Corruption and Life Tap",
  "gain": {
-  "dps": 6.26,
-  "se": 0.25,
+  "dps": 3.93,
+  "se": 0.49,
   "iterations": 20000,
   "seed": 1,
-  "duration": 180
+  "duration": 170
  },
- "how": "The base build's Gnome change (eureka=1) on this variant's knobs (rotopt -template warlock -race Gnome -durs 180 -eval, bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,curse=1), keeping its Curse of the Elements duty. The base's file did not reach this variant, whose rotation differs from the base's (race_override.py). Paired over 20000 iterations against the duty preset at Gnome. 2027-01-01: the preset's new Blood Fury and Weakness Analyzer lines for Bane of Doom added (user ruling 2027-01-01)."
+ "how": "The base build's Gnome change (eureka=1) on this variant's knobs (rotopt -template warlock -race Gnome -durs 180 -eval, bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0,curse=1), keeping its Curse of the Elements duty. The base's file did not reach this variant, whose rotation differs from the base's (race_override.py). Paired over 20000 iterations against the duty preset at Gnome. 2027-01-01: the preset's new Blood Fury and Weakness Analyzer lines for Bane of Doom added (user ruling 2027-01-01). Remade 2027-01-01 (user ruling) without Immolate, which the preset dropped with the Phase 0 gear (immolate=0): +10.2 / +9.9 / +10.3 / +10.6 at 120 / 170 / 300 / 600 sec over the file before (10,000 iterations). Gain over the preset's rotation at Gnome: +3.93 (seed 1) and +4.20 (seed 1000003), 20,000 iterations, 170 sec, the standard error unpaired."
 }
