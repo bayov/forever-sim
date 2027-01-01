@@ -680,6 +680,34 @@ keeps its `loss` but gets its `dps` again from that measure (the set's DPS less 
 figure is left from the old set (2026-11-24). The output prints how far the set moved from the old
 list's `dps`. A `SLOTS` run writes the effect values only when `EFFECTS_OUT` is set.
 
+## Against online lists
+
+`tools/rotopt/online_bis.py` scores the full sets of online BiS pages against our lists (user,
+2027-01-01). The pages are in `docs/online_bis/phase<N>.json`. A set that beats ours, or an item our
+search never looked at, means our list needs a fix.
+
+```
+tools/rotopt/online_bis.py run --specs mage_frost,arms --work tmp/online_bis
+tools/rotopt/online_bis.py merge --work tmp/online_bis
+```
+
+`run` writes one file per spec into the work folder and skips the specs that are done, so several
+machines can share the specs, and `merge` takes several `--work` folders. It writes
+`docs/online_bis/phase<N>_result.md` and `.json`. Without `--specs` it runs every spec of the input but
+the ones whose own sessions do it (`--routed` adds them).
+
+Both sets run through `rotopt -gear-eval-sets` on the same seeds, on our list's race, talents, fight
+length and `use_dur`, with our enchants. Tanks and healers get the score their lists use. A set is
+scored as listed, and again with our pick in place of what a player can't get in the phase. Then each
+online item goes alone into our set, trinkets and rings too. A difference counts as a win only past 3
+standard errors and 0.5 DPS or points.
+
+For each online item the report says what our list did with it: ranked it, simmed it but left it off,
+cut it before the full sims (the shortlist), left it out by a rule, or never had it in the pool. The
+reasons come from the search's own rules (`rotopt -gear-pool-why`, `pool_why.go`). The report also
+names the slots we filled, the items we replaced or passed over, and the items whose effect the sim
+doesn't model. `--self-check` adds our own list as an online set, whose difference must be exactly 0.
+
 ## Before release
 
 Level 30 was the beta's level cap, so the first lists (Enhancement and Elemental) used it as

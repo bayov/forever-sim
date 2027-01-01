@@ -396,14 +396,15 @@ func main() {
 	}
 
 	if *gearEvalSets != "" {
-		if len(durations) != 1 {
+		// A tank's or healer's bosses take the fight lengths' place, and its score is their mean.
+		if len(durations) != 1 && tankSlots == nil && healSlots == nil {
 			fmt.Fprintln(os.Stderr, "-gear-eval-sets needs one fight length in -durs")
 			os.Exit(2)
 		}
 		s := &searcher{
 			setup: setup, template: template, durations: durations,
 			iterations: int32(*confirmIterations), cache: map[string]result{}, useScores: *useDur > 0,
-			labeledRands: *gearEvalLabeled,
+			labeledRands: *gearEvalLabeled, saveValues: *gearEvalPaired,
 		}
 		if err := evalGearSets(s, start, *gearEvalSets, *gearEvalOut); err != nil {
 			fmt.Fprintf(os.Stderr, "-gear-eval-sets: %v\n", err)
@@ -490,6 +491,13 @@ func main() {
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "-gear-weapons: %v\n", err)
 			os.Exit(2)
+		}
+		if *gearPoolWhyOut != "" {
+			if err := writePoolWhy(*gearPoolWhyOut, ids(*gearPoolWhy), pool, factions, setup.player(), strings.TrimSpace(strings.Join([]string{*gearWeapons, *gearMainHandTypes, *gearOffHandTypes}, " "))); err != nil {
+				fmt.Fprintf(os.Stderr, "-gear-pool-why-out: %v\n", err)
+				os.Exit(2)
+			}
+			return
 		}
 		if *gearPoolReport != "" {
 			if err := writePoolReport(*gearPoolReport, *gearPoolSpec, pool, factions); err != nil {
