@@ -1,6 +1,8 @@
 package main
 
 import (
+	_ "embed"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"math"
@@ -16,10 +18,28 @@ import (
 	goproto "google.golang.org/protobuf/proto"
 )
 
+//go:embed heal_scale.json
+var healScaleJSON []byte
+
+// healPoints is a healer's score per 1.0 of damage carried, the same for every healing spec
+// (heal_scale.json says how it was picked).
+var healPoints = func() float64 {
+	var scale struct {
+		PointsPerCarry float64 `json:"pointsPerCarry"`
+	}
+	if err := json.Unmarshal(healScaleJSON, &scale); err != nil {
+		panic(fmt.Sprintf("heal_scale.json: %s", err))
+	}
+	if !(scale.PointsPerCarry > 0) {
+		panic("heal_scale.json has no pointsPerCarry")
+	}
+	return scale.PointsPerCarry
+}()
+
 // The healer objective (-heal-roles, docs/healing_sim.md, The rotopt objective). A set is scored by
 // the damage it carries in tools/healscore's bench, the score the Tanking and Healing report
-// publishes, on one slot per role and boss. The score is 100 times the mean carry over the slots,
-// in percent of the boss's damage.
+// publishes, on one slot per role and boss. The score is healPoints times the mean carry over the
+// slots, so it reads like DPS (heal_scale.json).
 //
 // A full carry is about 10 sims, too slow for a gear search. So the first set scored (the starting
 // set) gets the full carry k on each slot and the failure's slope s there (healscore.Carry.Slope),
@@ -29,7 +49,7 @@ import (
 // team (the logs' healer count, the rest stand-ins), on the bench's deaths-a-fight line.
 
 var (
-	healRoles        = flag.String("heal-roles", "", "score the player as a healer by the damage carried (docs/healing_sim.md): tank, raid or tank,raid, one slot per role and boss, the score 100 x their mean carry")
+	healRoles        = flag.String("heal-roles", "", "score the player as a healer by the damage carried (docs/healing_sim.md): tank, raid or tank,raid, one slot per role and boss, the score their mean carry x heal_scale.json's pointsPerCarry")
 	healEncounter    = flag.String("heal-encounter", "tools/encounters/gharalis.json,tools/encounters/kathris.json,tools/encounters/dusksong.json,tools/encounters/anara.json", "with -heal-roles: the boss files, comma separated (default: the report's, tankheal.py BOSSES)")
 	healTank         = flag.String("heal-tank", healscore.DefaultTank, "with -heal-roles: the tank's request (healbench -tank)")
 	healFiller       = flag.String("heal-filler", healscore.DefaultFiller, "with -heal-roles: the request whose first player fills the raid (healbench -filler)")
@@ -119,7 +139,7 @@ func setupHeal(durs *string, combined *bool) error {
 	}
 	*durs = strings.Join(labels, ",")
 	*combined = true
-	fmt.Printf("healer objective: 100 x the mean damage carried over %d slots (their index takes the fight length's place), roles %s\n", len(healSlots), *healRoles)
+	fmt.Printf("healer objective: %g x the mean damage carried over %d slots (their index takes the fight length's place), roles %s\n", healPoints, len(healSlots), *healRoles)
 	return nil
 }
 
@@ -273,7 +293,7 @@ func failureErr(fails []float64, unit, slope float64) float64 {
 }
 
 // simulateHeal scores one slot: the linear estimate at the reference carry, or the fallback
-// bracket around it. The score is in percent of the boss's damage.
+// bracket around it. The score is healPoints x the carry.
 func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 	k := slot.ref.K
 	run, err := slot.runAt(req, k)
@@ -284,7 +304,7 @@ func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 	carry, ok := estimate(k, slot.slope, run.fail)
 	var part healPart
 	if ok {
-		part = healPart{slot: slot, fails: run.fails, stderr: 100 * failureErr(run.fails, unit, slot.slope)}
+		part = healPart{slot: slot, fails: run.fails, stderr: healPoints * failureErr(run.fails, unit, slot.slope)}
 	} else {
 		var c healscore.Carry
 		var near []float64
@@ -299,9 +319,9 @@ func simulateHeal(req *proto.RaidSimRequest, slot *healSlot) (result, error) {
 		if !(slope > 0) || math.IsInf(slope, 0) {
 			slope = slot.slope
 		}
-		part = healPart{slot: slot, stderr: 100 * failureErr(near, unit, slope)}
+		part = healPart{slot: slot, stderr: healPoints * failureErr(near, unit, slope)}
 	}
-	r := result{dps: 100 * carry, stderr: part.stderr, healParts: []healPart{part}}
+	r := result{dps: healPoints * carry, stderr: part.stderr, healParts: []healPart{part}}
 	if h := run.healer; h != nil {
 		n := math.Sqrt(float64(len(run.fails)))
 		r.mana, r.manaStderr, r.tto = h.ManaEnd.GetAvg(), h.ManaEnd.GetStdev()/n, h.Tto.GetAvg()
@@ -378,7 +398,7 @@ func healGainNoise(a, b result) (float64, bool) {
 			continue
 		}
 		se := healscore.PairedSE(pb.fails, pa.fails) / pa.slot.slope
-		variance += 100 * 100 * se * se
+		variance += healPoints * healPoints * se * se
 	}
 	return math.Sqrt(variance) / float64(n), true
 }

@@ -1378,8 +1378,11 @@ head, Voracity on the legs, Greater Stats on the chest and a kit on the bare han
 
 The gear search (`tools/rotopt -gear-search`) can score a healer by the score the Tanking and Healing report
 publishes, the damage carried. `-heal-roles tank`, `raid` or `tank,raid` turns it on, with one slot per role and
-boss (`-heal-encounter`, the 4 Hyjal boss files by default since 2026-12-13) in place of the fight lengths. A set's score is 100 times
-the mean carry over the slots, so in percent of the boss's damage, and with both roles each role weighs half.
+boss (`-heal-encounter`, the 4 Hyjal boss files by default since 2026-12-13) in place of the fight lengths. A set's score is
+the mean carry over the slots times one multiplier, the same for every healing spec, and with both roles each role
+weighs half. The multiplier is `pointsPerCarry` in `tools/rotopt/heal_scale.json`, frozen on 2026-12-31 so a priest in
+Phase 1 BiS scores about 1000 to 1200 and a gain reads like DPS: +1 is tiny, +50 is about 4%. Scores written down
+before that day (lists, notes, commits) were 100 times the carry. healbench and the report's data keep the raw carry.
 The bench is healbench's, moved into `tools/healscore`: the same raid (`-heal-tank`, `-heal-filler`, their
 defaults), healers, fight lengths and seed (`-heal-seed 101`). The tank slots sim the setup's player with its
 rotation. The raid slots sim the raid preset's player (`-heal-raid-settings`, the `_raid` request: its talents,

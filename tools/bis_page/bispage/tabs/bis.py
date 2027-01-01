@@ -386,6 +386,10 @@ class Tab:
         return json.dumps(d, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')
 
     # ------------------------------------------------------------ the section
+    def sets_within(self):
+        """How far a near set may be behind the top one, in DPS: the file's threshold is a percent of the top set."""
+        return f'{self.R.dps * self.ctx.sets.get("threshold_pct", 0.5) / 100:.1f} {self.R.unit}'
+
     def status(self):
         ctx, R = self.ctx, self.R
         n = sum(1 for c in self.cells.values() if c.get('id'))
@@ -394,7 +398,7 @@ class Tab:
         if self.SC.hit_views:
             bits.insert(0, self.caps_now(self.set_hit, self.SC.E))
         if ctx.sets:
-            bits.append(f'{len(ctx.sets["sets"])} BiS sets within {ctx.sets.get("threshold_pct", 0.5):g}%')
+            bits.append(f'{len(ctx.sets["sets"])} BiS sets within {self.sets_within()}')
         out = ' · '.join(b for b in bits if b)
         if not self.G:
             return out
@@ -465,7 +469,7 @@ class Tab:
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
                   f"and the items you have. Score is the stat weight gain. Both follow the {'Hit and Exp toggles' if len(self.SC.caps) > 1 else 'Hit toggle'}.")
         if ctx.sets:
-            t += (f"<br>BiS marks every item of a set within {ctx.sets.get('threshold_pct', 0.5):g}% of the top set. "
+            t += (f"<br>BiS marks every item of a set within {self.sets_within()} of the top set. "
                   "Click the tag for the best set with that item.")
         return t
 
