@@ -2255,29 +2255,29 @@
   "excess": 0.7,
   "bonusStats": {
    "MeleeHit": -0.7,
-   "MeleeCrit": 0.165,
-   "Strength": 3.196,
-   "Agility": 0.7,
-   "AttackPower": 0.713,
-   "RangedAttackPower": 0.713,
-   "Intellect": 0.224,
-   "HolyPower": 0.304
+   "MeleeCrit": 0.147,
+   "Strength": 2.883,
+   "Agility": 1.429,
+   "AttackPower": 0.366,
+   "RangedAttackPower": 0.366,
+   "Intellect": 0.256,
+   "HolyPower": 0.281
   },
   "shares": {
-   "Strength": 45.7,
-   "CritRating": 33.0,
-   "Agility": 10.0,
-   "AttackPowerBoth": 5.1,
-   "Intellect": 3.2,
-   "HolyPower": 3.0
+   "Strength": 41.2,
+   "CritRating": 29.3,
+   "Agility": 20.4,
+   "Intellect": 3.7,
+   "HolyPower": 2.8,
+   "AttackPowerBoth": 2.6
   },
-  "dpsPreset": 1176.56,
-  "dpsSwap": 1181.3,
-  "gain": 4.74,
+  "dpsPreset": 1197.25,
+  "dpsSwap": 1201.31,
+  "gain": 4.05,
   "se": 0.06,
-  "seUnpaired": 0.74,
+  "seUnpaired": 0.69,
   "keep": true,
-  "note": "0.7% hit over the cap re-spent as 3.2 Strength, 0.17% crit, 0.7 attack power and 0.7 Agility"
+  "note": "0.7% hit over the cap re-spent as 2.9 Strength, 0.15% crit and 1.4 Agility"
  },
  "warrior__arms.NightElf": {
   "build": "warrior__arms",
