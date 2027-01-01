@@ -392,7 +392,7 @@
                                     "op": "OpGe",
                                     "rhs": {
                                       "const": {
-                                        "val": "5"
+                                        "val": "4"
                                       }
                                     }
                                   }
@@ -546,7 +546,7 @@
                       }
                     }
                   },
-                  "notes": "Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate."
+                  "notes": "Cold Blood is spent by the next hit, so only ever right before an Eviscerate, from 4 combo points."
                 },
                 {
                   "action": {

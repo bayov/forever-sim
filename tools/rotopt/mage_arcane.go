@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
@@ -40,6 +42,10 @@ func (mageArcane) Knobs() []Knob {
 		Knob{Name: "powerWithTrinket", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Presence of Mind on Arcane Wrath, the longest cast.
 		Knob{Name: "pomWrath", Default: 0, Min: 0, Max: 1, Step: 1},
+		// Arcane Power once Arcane Blast is at this many stacks, and Presence of Mind in Arcane Power,
+		// each at once when the wait would cost a use (in place of powerWithTrinket's lines and of
+		// pomWrath's Presence of Mind line; its Arcane Wrath line stays). 0 off.
+		Knob{Name: "powerStacks", Default: 0, Min: 0, Max: 4, Step: 1},
 		// Pyroblast at this many Heating Up stacks (3 is a 1.5 sec cast), 0 never, for builds
 		// with Fire's Pyroblast and Heating Up.
 		Knob{Name: "pyroStacks", Default: 0, Min: 0, Max: 3, Step: 1},
@@ -55,9 +61,12 @@ func (mageArcane) Build(k Knobs) *proto.APLRotation {
 	if k["pomWrath"] == 1 {
 		items = append(items,
 			cast(s.arcaneWrath, known(presenceOfMind, auraIsActive(presenceOfMind)), "Arcane Wrath while Presence of Mind is up. Without the talents ignore the warning on this line."),
-			cast(presenceOfMind, spellIsReady(s.arcaneWrath), "Presence of Mind for an instant Arcane Wrath. Without the talents ignore the warning on this line."),
 		)
+		if k["powerStacks"] == 0 {
+			items = append(items, cast(presenceOfMind, spellIsReady(s.arcaneWrath), "Presence of Mind for an instant Arcane Wrath. Without the talents ignore the warning on this line."))
+		}
 	}
+	items = append(items, arcanePowerLines(k, s)...)
 	items = append(items, mageCooldowns(k, s)...)
 	filler := s.arcaneMissiles
 	switch k["filler"] {
@@ -109,4 +118,23 @@ func (mageArcane) Build(k Knobs) *proto.APLRotation {
 		rot.PrepullActions = append(rot.PrepullActions, prepull(s.arcaneBlast, k["prepullAt"]))
 	}
 	return rot
+}
+
+// arcanePowerLines hold Arcane Power for Arcane Blast's stacks and Presence of Mind for Arcane Power
+// (powerStacks). A wait for the stacks is counted as 6 Arcane Blasts, twice what 3 stacks take, so a
+// use that would only just fit still goes out in time.
+func arcanePowerLines(k Knobs, s mageSpells) []*proto.APLListItem {
+	if k["powerStacks"] == 0 {
+		return nil
+	}
+	ramp := mul(spellCastTime(s.arcaneBlast), num(6))
+	costsUse := func(spell *proto.ActionID, delay value) value {
+		return gt(spellUsesLostByDelay(spell, delay, seconds(0)), num(0))
+	}
+	return []*proto.APLListItem{
+		cast(arcanePower, or(ge(auraNumStacks(arcaneBlastAura), num(k["powerStacks"])), costsUse(arcanePower, ramp)),
+			fmt.Sprintf("Arcane Power once Arcane Blast is at %g stacks, sooner if waiting for them would cost a use. Without the talent ignore the warning on this line.", k["powerStacks"])),
+		cast(presenceOfMind, or(auraIsActive(arcanePower), costsUse(presenceOfMind, add(spellTimeToReady(arcanePower), ramp))),
+			"Presence of Mind in Arcane Power, or now if holding it for Arcane Power would cost a use. Without the talent ignore the warning on this line."),
+	}
 }

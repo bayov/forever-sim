@@ -41,7 +41,7 @@
   "rotation": [
     "Garrote first when stealthed (after Vanish) and it's not ticking, else Ambush",
     "Slice and Dice at any combo points when it's down. Refresh it at 4+ when it has under 1 s left",
-    "Thistle Tea when energy is empty",
+    "Thistle Tea at 10 energy or less, when Death Mark is ready within 6 s",
     "Death Mark at 4+ combo points on cooldown, when its 6 s store can still go off",
     "Hemorrhage right before a Rupture when its debuff is missing",
     "Rupture at 4+ combo points when it's not up (Blood Splatter, and Death Mark stores it twice)",

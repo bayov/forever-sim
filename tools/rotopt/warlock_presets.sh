@@ -35,6 +35,12 @@ gen() {
 	echo "wrote ui/warlock/apls/$name.apl.json ($knobs)"
 }
 base="bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1"
+# Blood Fury goes in Bane of Doom's last 14.5 sec and the Weakness Analyzer in its last 2, or sooner when that wait
+# would cost a use (user ruling 2027-01-01, the rotations played against Forever's Warcraft Logs): the bane's one tick
+# reads spell power and crit when it lands. 10,000 iterations at 120 / 170 / 300 sec, paired: Demonology +6.2 / +2.1 /
+# +1.7, Destruction +7.7 / +3.2 / +2.8, Affliction Shadow Bolt +7.3 / +3.1 / +2.6, Fire Destruction +0.9 / +0.6 / +0.4
+# (an Orc +3.6 / +1.3 / +1.6).
+doom="doomBloodFury=1,doomAnalyzer=1"
 # From 2026-11-02 to 2027-01-01 every build held the second Bane of Doom 1 sec past its cooldown
 # (doomAlign=1), so that its one tick came after the 2 min synthetic trinket and Blood Fury were back,
 # +0.3 to +2.2 then. The trinkets the lines named since (Chained Essence of Eranikus, Eye of the Beast)
@@ -52,10 +58,10 @@ base="bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endIn
 # Since the Phase 0 gear (2026-11-24, step 4, orchestration/round_notes_2026-11-11/phase0_step4_warlock.md) Demonology and
 # Affliction cast no Immolate (immolate=0): the knob search at 180 sec (3000 iterations) on the Phase 0 sets moved only
 # that. 20000 iterations at 120 / 180 / 300 sec: Demonology +10.6 / +9.6 / +10.0, Affliction +13.2 / +14.0 / +32.7.
-gen level60_demonology "$base,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0"
+gen level60_demonology "$base,$doom,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0"
 # Destruction (Shadow Bolt): Conflagrate on cooldown while Immolate is up.
 # Destruction and Affliction recast Immolate once it has less left than its cast time.
-gen level60_destruction "$base,filler=1,conflagrate=1,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
+gen level60_destruction "$base,$doom,filler=1,conflagrate=1,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
 # Affliction (since round 70753, the 2026-11-02 notes doubled Wrack): deep Affliction with Siphon Life
 # and Wrack, the Imp sacrificed for 15% Shadow damage; Wrack channelled while Corruption and the bane
 # are up, Shadow Bolt between. Knob searches at 120, 180 and 300 sec from these moved nothing (300
@@ -69,18 +75,18 @@ gen level60_destruction "$base,filler=1,conflagrate=1,siphonLife=0,soulLink=0,do
 # talent search at 180 moved nothing.
 gen level60_affliction "$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0,trance=1,wrackCut=1"
 # Shadow Bolt Affliction (the Affliction preset before round 70753), the Succubus out.
-gen level60_affliction_shadow_bolt "$base,filler=1,conflagrate=0,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
+gen level60_affliction_shadow_bolt "$base,$doom,filler=1,conflagrate=0,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
 # Destruction fire: Incinerate while Immolate is up, Conflagrate on cooldown, Immolate and
 # Corruption recast 1.5 sec early.
-gen level60_destruction_fire "$base,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4"
+gen level60_destruction_fire "$base,$doom,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4"
 
 # The raid curse duty presets (standards 23): the same rotations with the warlock keeping Curse of
 # the Elements (curse=1) or Curse of Recklessness (curse=2) up for the raid itself. A warlock holds one curse duty, so there is one
 # preset per build. Under Forever the curse has its own slot, so the bane stays.
-K_demonology="$base,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0"
-K_destruction="$base,filler=1,conflagrate=1,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
+K_demonology="$base,$doom,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0"
+K_destruction="$base,$doom,filler=1,conflagrate=1,siphonLife=0,soulLink=0,dotLead=0,immolateLead=1,prepullAt=2.5,immolateMinTime=15"
 K_affliction="$base,filler=1,conflagrate=0,siphonLife=1,wrack=4,soulLink=0,dotLead=2.5,immolateLead=1,prepullAt=2.5,immolateMinTime=15,bane=1,corruptionMinTime=3,immolate=0,trance=1,wrackCut=1"
-K_destruction_fire="$base,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4"
+K_destruction_fire="$base,$doom,filler=2,conflagrate=1,siphonLife=0,soulLink=0,dotLead=1.5,prepullAt=1.5,corruptionMinTime=15,immolateMinTime=4"
 for spec in demonology destruction affliction destruction_fire; do
 	eval dutyKnobs=\$K_$spec
 	gen "level60_${spec}_duty_curse" "$dutyKnobs,curse=1"

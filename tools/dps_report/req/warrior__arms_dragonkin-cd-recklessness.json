@@ -314,9 +314,90 @@
                       "spellId": {
                         "spellId": 20572
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "auraIsActive": {
+                              "auraId": {
+                                "spellId": 1719
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesRemaining": {
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 1719
+                                  }
+                                }
+                              },
+                              "op": "OpEq",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "max": {
+                                      "vals": [
+                                        {
+                                          "const": {
+                                            "val": "0s"
+                                          }
+                                        },
+                                        {
+                                          "math": {
+                                            "lhs": {
+                                              "remainingTime": {}
+                                            },
+                                            "op": "OpSub",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "25s"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 20572
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
-                  "notes": "Other races can ignore the warning on this line."
+                  "notes": "Orc. Blood Fury with Recklessness, or now if waiting would cost a use. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {

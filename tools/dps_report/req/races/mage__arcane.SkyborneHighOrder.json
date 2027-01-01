@@ -71,47 +71,9 @@
             "spellId": {
               "spellId": 12042
             }
-          },
-          "condition": {
-            "or": {
-              "vals": [
-                {
-                  "auraIsActive": {
-                    "auraId": {
-                      "itemId": 10455
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "spellTimeToReady": {
-                        "spellId": {
-                          "itemId": 10455
-                        }
-                      }
-                    },
-                    "op": "OpGt",
-                    "rhs": {
-                      "math": {
-                        "lhs": {
-                          "remainingTime": {}
-                        },
-                        "op": "OpSub",
-                        "rhs": {
-                          "const": {
-                            "val": "15s"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              ]
-            }
           }
         },
-        "notes": "Arcane Power with the on-use trinket, unless the trinket won't be back in time. Without the talent ignore the warning on this line."
+        "notes": "Arcane Power on cooldown. Without the talent ignore the warning on this line."
       },
       {
         "action": {
@@ -119,47 +81,9 @@
             "spellId": {
               "spellId": 12043
             }
-          },
-          "condition": {
-            "or": {
-              "vals": [
-                {
-                  "auraIsActive": {
-                    "auraId": {
-                      "itemId": 10455
-                    }
-                  }
-                },
-                {
-                  "cmp": {
-                    "lhs": {
-                      "spellTimeToReady": {
-                        "spellId": {
-                          "itemId": 10455
-                        }
-                      }
-                    },
-                    "op": "OpGt",
-                    "rhs": {
-                      "math": {
-                        "lhs": {
-                          "remainingTime": {}
-                        },
-                        "op": "OpSub",
-                        "rhs": {
-                          "const": {
-                            "val": "15s"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              ]
-            }
           }
         },
-        "notes": "Presence of Mind with Arcane Power and the trinket. Without the talent ignore the warning on this line."
+        "notes": "Presence of Mind on cooldown, with Arcane Power. Without the talent ignore the warning on this line."
       },
       {
         "action": {
@@ -492,5 +416,5 @@
     "seed": 1,
     "duration": 180
   },
-  "how": "Regenerated 2026-11-03 when the preset took Fireball as the filler and Arcane Blast on Clearcasting (talents 050205203100311531-5551-003). rotopt -template mage_arcane -race SkyborneHighOrder -durs 180 -eval, the preset's knobs (blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=0,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1) plus prepullAt=1.47 (tools/rotopt/mage_arcane.go). The preset starts the opener at -1.5 sec; Arcane Blast hits as its cast ends and has no flight time, so with 2% haste it would land 30 ms before the pull. Gain over the preset's rotation at High Order: +4.91 (seed 1) and +5.21 (seed 1000003), 20,000 iterations, 180 sec. Re-simmed on the Phase 0 set 2026-11-24 (+8.13 +- 0.09, 20,000 iterations, seed 1, 180 sec). Regenerated 2026-12-10 on the Phase 1 set with the preset's Phase 1 knobs (evocationMana=10,evocationMinTime=60): +4.82 against the preset's rotation at High Order (20,000 iterations, seed 1, 180 sec)."
+  "how": "Regenerated 2026-11-03 when the preset took Fireball as the filler and Arcane Blast on Clearcasting (talents 050205203100311531-5551-003). rotopt -template mage_arcane -race SkyborneHighOrder -durs 180 -eval, the preset's knobs (blastFiller=75,blastClearcast=1,blastBuff=4,blastRefresh=0,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=0,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1) plus prepullAt=1.47 (tools/rotopt/mage_arcane.go). The preset starts the opener at -1.5 sec; Arcane Blast hits as its cast ends and has no flight time, so with 2% haste it would land 30 ms before the pull. Gain over the preset's rotation at High Order: +4.91 (seed 1) and +5.21 (seed 1000003), 20,000 iterations, 180 sec. Re-simmed on the Phase 0 set 2026-11-24 (+8.13 +- 0.09, 20,000 iterations, seed 1, 180 sec). Regenerated 2026-12-10 on the Phase 1 set with the preset's Phase 1 knobs (evocationMana=10,evocationMinTime=60): +4.82 against the preset's rotation at High Order (20,000 iterations, seed 1, 180 sec). 2027-01-01: Arcane Power and Presence of Mind no longer name Chained Essence of Eranikus, which no set wears (the same DPS to the last digit at 120 to 600 sec). The preset's hold for 3 Arcane Blast stacks loses 1.3 at 170 sec here."
 }

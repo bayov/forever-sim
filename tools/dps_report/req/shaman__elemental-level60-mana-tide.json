@@ -154,37 +154,41 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Racials, trinkets, potions, Demonic Rune and Nature's Swiftness on cooldown.",
                   "action": {
                     "autocastOtherCooldowns": {}
-                  }
+                  },
+                  "notes": "Racials, trinkets, potions, Demonic Rune and Nature's Swiftness on cooldown."
                 },
                 {
-                  "notes": "Mana Tide Totem once the mana runs low. Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1325256
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLe",
                         "lhs": {
                           "currentManaPercent": {}
                         },
+                        "op": "OpLe",
                         "rhs": {
                           "const": {
                             "val": "0.1"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1325256
-                      }
                     }
-                  }
+                  },
+                  "notes": "Mana Tide Totem once the mana runs low. Without the talent ignore the warning on this line."
                 },
                 {
-                  "notes": "Mana Spring Totem whenever it is down, with 20 sec or more of the fight left.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10497
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -212,10 +216,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "20s"
@@ -225,17 +229,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10497
-                      }
                     }
-                  }
+                  },
+                  "notes": "Mana Spring Totem whenever it is down, with 20 sec or more of the fight left."
                 },
                 {
-                  "notes": "Searing Totem whenever it is down, unless the fight is about to end. It reaches 20 yards.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10438
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -252,10 +256,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "20s"
@@ -265,17 +269,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10438
-                      }
                     }
-                  }
+                  },
+                  "notes": "Searing Totem whenever it is down, unless the fight is about to end. It reaches 20 yards."
                 },
                 {
-                  "notes": "Flame Shock when its DoT is down, with 9 sec or more of the fight left.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 29228
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -292,10 +296,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "9s"
@@ -305,26 +309,25 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 29228
-                      }
                     }
-                  }
+                  },
+                  "notes": "Flame Shock when its DoT is down, with 9 sec or more of the fight left."
                 },
                 {
-                  "notes": "Earth Shock when a Lightning Bolt would not land before the end.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10414
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLt",
                         "lhs": {
                           "remainingTime": {}
                         },
+                        "op": "OpLt",
                         "rhs": {
                           "math": {
-                            "op": "OpAdd",
                             "lhs": {
                               "spellCastTime": {
                                 "spellId": {
@@ -332,6 +335,7 @@
                                 }
                               }
                             },
+                            "op": "OpAdd",
                             "rhs": {
                               "const": {
                                 "val": "1s"
@@ -340,17 +344,17 @@
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10414
-                      }
                     }
-                  }
+                  },
+                  "notes": "Earth Shock when a Lightning Bolt would not land before the end."
                 },
                 {
-                  "notes": "Lightning Shield again with 50% of the mana or more and 60 sec of the fight to go. Raid damage that hits the shaman fires its orbs at the target, three to a cast, at most one every 3.5 sec.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10432
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -367,10 +371,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "currentManaPercent": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "0.5"
@@ -380,10 +384,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "60s"
@@ -393,23 +397,40 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 10432
-                      }
                     }
-                  }
+                  },
+                  "notes": "Lightning Shield again with 50% of the mana or more and 60 sec of the fight to go. Raid damage that hits the shaman fires its orbs at the target, three to a cast, at most one every 3.5 sec."
                 },
                 {
-                  "notes": "Lightning Bolt.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 10605
+                      }
+                    },
+                    "condition": {
+                      "not": {
+                        "val": {
+                          "auraIsActive": {
+                            "auraId": {
+                              "spellId": 16166
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Chain Lightning on cooldown ahead of Lightning Bolt: it hits harder even on one target. Not while Lightning Mastery shortens the bolts."
+                },
+                {
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 15208
                       }
                     }
-                  }
+                  },
+                  "notes": "Lightning Bolt."
                 }
               ]
             },
