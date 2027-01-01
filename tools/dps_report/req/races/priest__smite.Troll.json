@@ -15,20 +15,6 @@
             "val": "-2s"
           }
         }
-      },
-      {
-        "action": {
-          "castSpell": {
-            "spellId": {
-              "itemId": 10455
-            }
-          }
-        },
-        "doAtValue": {
-          "const": {
-            "val": "-0.1s"
-          }
-        }
       }
     ],
     "priorityList": [

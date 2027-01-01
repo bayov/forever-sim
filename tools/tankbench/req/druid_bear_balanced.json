@@ -120,6 +120,29 @@
               "priorityList": [
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 18370
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                          "const": {
+                            "val": "60s"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "When Vigilance Charm is worn, it's pressed in the last 60 sec. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
                     "autocastOtherCooldowns": {}
                   },
                   "notes": "Racials, trinkets and potions."
