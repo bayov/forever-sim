@@ -898,7 +898,7 @@ cooldown). [Defensive trinkets](#defensive-trinkets-2027-01-01) has the lines th
 ### Defensive trinkets (2027-01-01)
 
 The cooldown autocast never presses a survival use in a tank score, so a gear search scored such an item at its
-stats alone. The bear, paladin and Warden rotations now have a cast line for each of them above the autocast, in the
+stats alone. The bear, paladin, Warden and warrior rotations now have a cast line for each of them above the autocast, in the
 requests, the UI's APL files and the templates (`tools/rotopt/tank_defensive_uses.go` has the list and the timing, and
 its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing. At pool
 phase 1 the list is Vigilance Charm alone.
@@ -918,7 +918,11 @@ of the four Hyjal bosses, `tankbench -labeled -gaps`, 5,000 fights a boss. 0 is 
 | Warden Max survival | 5 | **+45.9 (3.8)** | +29.9 (2.8) | +21.2 (2.7) | +28.8 (2.8) | +23.3 (2.3) |
 | Warden Max threat | 6 | **+6.5 (0.8)** | | | +2.8 (0.4) | |
 
-So the bear and the paladin press it with 60 sec or less left, and the Warden at the pull (bold). A low-health
+The warrior, over never pressing it, with 60 sec or less left: +9.3 (0.8) Balanced, +21.6 (2.3) Max survival, +3.3 (0.3)
+Max threat. Its rotation had no autocast line, so the gear search also scored every on-use trinket but 10455 and 272437
+without its use. It has one since 2027-01-01 (Blackhand's Breadth on Balanced: +9.3 (2.8)).
+
+So the bear, the paladin and the warrior press it with 60 sec or less left, and the Warden at the pull (bold). A low-health
 condition can't be scored: an APL reads a scored tank as at full health, so that line never fires.
 
 Several open trinkets have a defensive use the sim doesn't model, so no line can help them yet: Seed of Eternity
