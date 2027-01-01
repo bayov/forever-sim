@@ -347,7 +347,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1307.06067
+  dps: 1307.04467
   tps: 967.22025
   dtps: 1.85333
  }
@@ -355,7 +355,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1238.85283
+  dps: 1238.83683
   tps: 898.99054
   dtps: 1.69117
  }
@@ -371,15 +371,15 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 834.08333
-  tps: 573.68189
+  dps: 834.0755
+  tps: 573.66455
   dtps: 2.03267
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 780.26617
+  dps: 780.277
   tps: 520.25462
   dtps: 1.85467
  }

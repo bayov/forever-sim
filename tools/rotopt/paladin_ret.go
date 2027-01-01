@@ -89,9 +89,9 @@ func (paladinRet) Knobs() []Knob {
 		// cooldown since the hotfix) on cooldown, on the same seals as Judgement. Off the global
 		// cooldown, so it costs no other cast.
 		{Name: "swiftJudgement", Default: 1, Min: 0, Max: 1, Step: 1},
-		// The synthetic spell power on-use trinket and the Goblin Sapper Charge on cooldown at
-		// the top of the list. On the autocast line at the bottom they wait for a free GCD,
-		// which a GCD line above it nearly always takes, so they go out seconds late.
+		// The Goblin Sapper Charge on cooldown at the top of the list, and the on-use trinket with
+		// trinketExecute. On the autocast line at the bottom they wait for a free GCD, which a GCD
+		// line above it nearly always takes, so they go out seconds late.
 		{Name: "cooldownsFirst", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Against Undead and Demons: Exorcism ahead of Holy Strike instead of last, and only
 		// above exorcismMana percent of mana.
@@ -101,7 +101,8 @@ func (paladinRet) Knobs() []Knob {
 		// after Exorcism above holyWrathMana percent of mana. 100 never.
 		{Name: "holyWrathMana", Default: 100, Min: 0, Max: 100, Step: 20},
 		// With cooldownsFirst, the on-use trinket at the pull and then held for the 20% execute
-		// phase whenever holding it there loses no use of it in the fight.
+		// phase whenever holding it there loses no use of it in the fight. 0 leaves it to the
+		// autocast line.
 		{Name: "trinketExecute", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Without twisting: put the seal back up ahead of Consecration and Holy Strike, so a
 		// seal that drops (after the Judgement of the Crusader opener, or after 30 sec) is
@@ -163,10 +164,10 @@ func (paladinRet) Build(k Knobs) *proto.APLRotation {
 		items = append(items, hammerOfWrathLine)
 	}
 	if k["cooldownsFirst"] == 1 {
-		items = append(items,
-			trinketLine(k["trinketExecute"] == 1),
-			cast(itemID(goblinSapperCharge), nil, "Goblin Sapper Charge on cooldown."),
-		)
+		if k["trinketExecute"] == 1 {
+			items = append(items, trinketLine())
+		}
+		items = append(items, cast(itemID(goblinSapperCharge), nil, "Goblin Sapper Charge on cooldown."))
 	}
 	var jotcUp value
 	dutySeal, dutyName, dutyJudgement := sealOfTheCrusader, "Seal of the Crusader", judgementOfTheCrusader
@@ -353,15 +354,10 @@ func copies(n float64) string {
 	return fmt.Sprintf("%d copies", int(n))
 }
 
-// trinketLine is the spell power on-use trinket on cooldown, or with holdForExecute at the pull
-// and then held for the 20% execute phase when that loses no use. The time until execute is
-// (4 x remaining - now) / 5: APL math truncates a duration times a fractional constant to 0, so
-// it multiplies by 4 and divides by 5 instead of taking 0.8.
-func trinketLine(holdForExecute bool) *proto.APLListItem {
+// trinketLine is the on-use trinket at the pull and then held for the 20% execute phase when that
+// loses no use. The time until execute is (4 x remaining - now) / 5.
+func trinketLine() *proto.APLListItem {
 	trinket := itemID(syntheticSpellPowerOnUseTrinket)
-	if !holdForExecute {
-		return cast(trinket, nil, "The spell power on-use trinket on cooldown.")
-	}
 	now := &proto.APLValue{Value: &proto.APLValue_CurrentTime{CurrentTime: &proto.APLValueCurrentTime{}}}
 	math := func(op proto.APLValueMath_MathOperator, lhs, rhs value) value {
 		return &proto.APLValue{Value: &proto.APLValue_Math{Math: &proto.APLValueMath{Op: op, Lhs: lhs, Rhs: rhs}}}
@@ -369,5 +365,5 @@ func trinketLine(holdForExecute bool) *proto.APLListItem {
 	untilExecute := math(proto.APLValueMath_OpDiv, sub(math(proto.APLValueMath_OpMul, remainingTime(), num(4)), now), num(5))
 	execute := &proto.APLValue{Value: &proto.APLValue_IsExecutePhase{IsExecutePhase: &proto.APLValueIsExecutePhase{Threshold: proto.APLValueIsExecutePhase_E20}}}
 	return cast(trinket, or(lt(now, seconds(1)), execute, gt(spellUsesLostByDelay(trinket, untilExecute, seconds(20)), num(0))),
-		"The spell power on-use trinket at the pull, then held for the execute phase when that loses no use.")
+		"The on-use trinket at the pull, then held for the execute phase when that loses no use.")
 }
