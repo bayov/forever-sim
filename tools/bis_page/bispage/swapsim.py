@@ -1,6 +1,6 @@
 """Single-swap sims of the user's own gear, shared by the Plan and Raids tabs (steps bulk and raids_sim).
 
-Each sim is the user's gear export (the spec's "player") with one slot changed, in the spec's Level 60
+Each sim is the user's gear (base(): the spec's "player" export with their two best trinkets) with one slot changed, in the spec's Level 60
 request with the user's race and professions. It runs rotopt -eval at the list's fight length, with uses
 valued the list's way (core.run_rotopt), so a row's DPS is comparable with the list's own numbers.
 
@@ -19,6 +19,9 @@ INDEXES = {}
 for _i, _c in enumerate(EQUIP_SLOTS):
     INDEXES.setdefault(bislist.list_slot(_c), []).append(_i)
 
+# For the status tooltips of the tabs that show gains over the user's gear.
+TRINKET_NOTE = 'For trinkets, your gear has the two best you own, worn or not.'
+
 
 # ---------------------------------------------------------------- pure helpers
 def owned_ids(worn_items, extra=()):
@@ -30,6 +33,17 @@ def padded(items):
     """A copy of the worn items with one entry per equipment slot."""
     out = [dict(x) for x in items]
     return out + [{} for _ in range(len(EQUIP_SLOTS) - len(out))]
+
+
+def with_trinkets(items, pair):
+    """The gear with these trinkets on. One that is worn already keeps its slot, and a slot the pair doesn't
+    fill keeps its worn trinket."""
+    out, idxs = padded(items), INDEXES['trinket']
+    new = [t for t in pair if t not in {out[i].get('id') for i in idxs}]
+    for i in idxs:
+        if new and out[i].get('id') not in pair:
+            out[i] = {'id': new.pop(0)}
+    return out
 
 
 def group_gain(pieces):
@@ -70,7 +84,18 @@ def player(ctx):
 
 
 def worn(ctx):
+    """The gear the export has on."""
     return player(ctx)['player']['equipment']['items']
+
+
+def owned(ctx):
+    return owned_ids(worn(ctx), ctx.spec['plan'].get('owned') or [])
+
+
+def base(ctx):
+    """The gear every gain is over: the worn gear, with the user's two best trinkets (step trinkets) instead
+    of the worn ones (user, 2027-01-01)."""
+    return with_trinkets(worn(ctx), ctx.step('trinkets')['pair'])
 
 
 def inputs(ctx):

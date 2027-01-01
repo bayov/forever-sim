@@ -107,7 +107,7 @@ class Tab:
         out = ''
         if g['have']:
             out += f'<div class="tt-have {"good" if g["have"] == "worn" else "hv"}">{mygear.HAVE_WORDS[g["have"]]}</div>'
-        if g['have'] != 'worn' and (g['gain'] is not None or g['sim'] is not None):
+        if not g['base'] and (g['gain'] is not None or g['sim'] is not None):
             bits = ([f'Score {mygear.delta_text(g["gain"][view], self.R.unit)}'] if g['gain'] is not None else []) + (
                 [f'Sim {bislist.dps_text(-g["sim"][view], self.R.unit)}'] if g['sim'] is not None else ['not simmed'])
             out += (f'<div class="tt-rk"><table><tr><td class="q">Over {esc(self.G.worn_name(g["vs"]))}</td>'
@@ -176,7 +176,7 @@ class Tab:
             sim = vw[v]['rank']
             out[v] = {'sim': sim, 'bis': bislist.sort_places([sc[v] if sc else None for sc in scs], sim)}
             if self.G:
-                keys = [0.0 if g and g['have'] == 'worn' else g['gain'][v] if g and g['gain'] is not None else None
+                keys = [0.0 if g and g['base'] else g['gain'][v] if g and g['gain'] is not None else None
                         for g in gs]
                 out[v]['mine'] = bislist.sort_places(keys, sim)
         return out
@@ -223,12 +223,13 @@ class Tab:
         return tip
 
     def wearing_lines(self, slot, lst):
-        """BayovCore's wearingLines: "Wearing: <item> · #17 · 2.0% behind" for each worn item of the slot,
-        "not listed" for one the list doesn't have, and "Nothing worn"."""
+        """BayovCore's wearingLines: "Wearing: <item> · #17 · 2.0% behind" for each worn item of the slot
+        ("Your best:" for the two best trinkets we own), "not listed" for one the list doesn't have, and "Nothing worn"."""
         if not self.G:
             return []
         vw, pl, pk, out = self.vws[slot], self.places[slot], bislist.picks_of(slot, lst), []
         idx = {x['id']: i for i, x in enumerate(lst)}
+        label = 'Your best' if slot == 'trinket' else 'Wearing'
         for iid in self.G.worn_ids(slot):
             i = idx.get(iid)
             if i is None:
@@ -238,7 +239,7 @@ class Tab:
                     pl[v][kind][i], vw[v]['loss'][i] - vw[v]['ref'], lst[i] in pk, self.R.unit))), same=True)
                 if lst[i] in pk:
                     where = f'<span class="gold">{where}</span>'
-            out.append(f'<div class="pn">Wearing: <span class="q{self.R.q(iid)}">{esc(self.G.worn_name(iid))}</span> · {where}</div>')
+            out.append(f'<div class="pn">{label}: <span class="q{self.R.q(iid)}">{esc(self.G.worn_name(iid))}</span> · {where}</div>')
         return out or ['<div class="pn">Nothing worn</div>']
 
     def pane(self, slot, lst):
@@ -289,7 +290,7 @@ class Tab:
     # ------------------------------------------------------------ paper doll
     def cell_notes(self, slot):
         """BayovCore's cellNotes for a slot's doll cells, one per pick: a tick and "Worn" when we wear
-        the pick, "Equip #N" for the best upgrade in our bags or bank, or else where the item we wear
+        the pick ("Owned" for a best trinket that is in the bags), "Equip #N" for the best upgrade in our bags or bank, or else where the item we wear
         ranks ("#17", "Not listed", "Empty") and the best gain we could still get. Each note is in both
         hit views (per_view), since the ranks and gains follow the toggle."""
         by_view = [self.cell_notes_in(slot, v) for v in self.views]
@@ -314,7 +315,7 @@ class Tab:
         gain = lambda g: (g.get('gain') or {}).get(view)
         gains = [(self.mine.get((slot, x['id'])) or {}, i) for i, x in enumerate(lst)]
         own = [(g, i) for g, i in gains if g.get('have') in ('bags', 'bank', 'owned') and (gain(g) or 0) >= mygear.MIN_GAIN
-               and lst[i].get('avail') not in ('out', 'skipped')]
+               and lst[i].get('avail') not in ('out', 'skipped') and slot != 'trinket']
         own.sort(key=lambda t: -gain(t[0]))
         equip = own[0] if own else None
         best = sorted((gain(g) for g, i in gains if not g.get('have') and (gain(g) or 0) >= mygear.MIN_GAIN
@@ -322,7 +323,8 @@ class Tab:
         notes, oi = [], 0
         for p in pk:
             if p['id'] in worn:
-                notes.append(('worn', '<span class="good">\u2713 Worn</span>'))
+                word = 'Worn' if self.G.have.get(p['id']) == 'worn' else 'Owned'
+                notes.append(('worn', f'<span class="good">\u2713 {word}</span>'))
             elif equip:
                 notes.append(('', f'<span class="hv">Equip {rank_at(equip[1])}</span>'))
                 equip = None
@@ -427,7 +429,7 @@ class Tab:
                     if g.get('gain') is None or x.get('avail') in ('out', 'skipped'):
                         continue
                     if g.get('have') in ('bags', 'bank', 'owned'):
-                        n_own += g['gain'][view] >= mygear.MIN_GAIN
+                        n_own += slot != 'trinket' and g['gain'][view] >= mygear.MIN_GAIN
                     elif not g.get('have'):
                         pieces[view].append({'slot': slot, 'gain': g['gain'][view], 'score': g['score'][view]})
                 equip[view] += min(n_own, bislist.slot_count(slot))
@@ -448,7 +450,7 @@ class Tab:
         else:
             how = (f'Score by the stat weights at your {G.H:.1f}% hit, Sim swaps the item into your gear '
                    f'({bislist.secs(d.dur)}, uses at {bislist.secs(d.use_dur)}).')
-        tip = (f'<b>Your gear</b><br>Gains are over what you wear. {how}'
+        tip = (f'<b>Your gear</b><br>Gains are over what you wear. {swapsim.TRINKET_NOTE} {how}'
                + (f'<br>Your gear sims {G.cur:.1f} {esc(u)}.' if G.cur else '')
                + f'<br><span class="dim">Gear: {esc(G.source_text())}'
                + (f'<br>Bags and bank: {esc(G.owned_date)}' if G.owned_date else '') + '</span>')
@@ -465,7 +467,7 @@ class Tab:
              f"({bislist.secs(ctx.dur)}, uses valued on a {bislist.secs(ctx.use_dur)} fight). Hover a row for its tooltip and condition ranks."
              f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, with its procs and use.")
         if self.G:
-            t += ("<br>My gear shows each row's gain over what you wear, as BayovCore does. "
+            t += ("<br>My gear shows each row's gain over what you wear, or for trinkets over the two best you own. "
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "
                   f"and the items you have. Score is the stat weight gain. Both follow the {'Hit and Exp toggles' if len(self.SC.caps) > 1 else 'Hit toggle'}.")
         if ctx.sets:
@@ -525,11 +527,11 @@ def have_chip(g):
 def mine_right(g, sc, views, unit):
     """A row's right column over our gear, once for each sort and in each hit view. Sim: the swap sim's
     DPS gain in our gear big ("Not simmed" past the bulk step's ranks), the Score under it. Score:
-    BayovCore's gain by the stat weights big ("+6.8 DPS"), the Score under it. A worn item has no gain, as in
-    game."""
+    BayovCore's gain by the stat weights big ("+6.8 DPS"), the Score under it. An item in
+    the gear we compare with has no gain, as a worn one in game."""
     sc_txt = f'Score {per_view(views, lambda v: f"{sc[v]:.1f}", same=True)}' if sc else 'no score'
     small = f'<span class="sub2 sc">{sc_txt}</span>'
-    if g['have'] == 'worn':
+    if g['base']:
         return f'<span class="bys"><b class="gain"></b>{small}</span><span class="byc"><b class="gain"></b>{small}</span>'
     if g['sim'] is None:
         sim = '<b class="gain dim">Not simmed</b>'

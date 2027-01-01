@@ -1,9 +1,9 @@
 """Swap sims of the user's gear for the BiS list: the upgrades the Plan tab ranks (the old g/bulk.py).
 
-We sim the user's gear as it is, the list's BiS picks, and then the user's gear with one list entry
+We sim the user's gear (swapsim.base: as worn, with their two best trinkets), the list's BiS picks, and then the user's gear with one list entry
 swapped in, for every entry of the top ranks (plan.bulk_ranks) and every entry the user owns. A ring or
 trinket goes into each of its two slots in turn. The swapped piece keeps the worn enchant of its slot,
-or else the list's enchant for it. Entries the user already wears are skipped.
+or else the list's enchant for it. Entries already in that gear are skipped.
 
 Result: {'current': [dps, se], 'bis': [dps, se], 'rows': [{slot, idx, rank, id, name, dps, se, unsourced,
 avail, owned}]}, rank counted from 0 and dps None when a sim failed.
@@ -11,13 +11,9 @@ avail, owned}]}, rank counted from 0 and dps None when a sim failed.
 from bispage import bislist, swapsim
 
 
-def owned(ctx):
-    return swapsim.owned_ids(swapsim.worn(ctx), ctx.spec['plan'].get('owned') or [])
-
-
 def inputs(ctx):
     cfg = ctx.spec['plan']
-    return [ctx.list_path, *swapsim.inputs(ctx), sorted(owned(ctx)), cfg.get('bulk_ranks', 8)]
+    return [ctx.list_path, *swapsim.inputs(ctx), swapsim.base(ctx), sorted(swapsim.owned(ctx)), cfg.get('bulk_ranks', 8)]
 
 
 def bis_items(lst):
@@ -57,9 +53,9 @@ def swaps(lst, worn, own, max_rank):
 
 def run(ctx, work):
     sims = swapsim.Sims(ctx, work)
-    worn = swapsim.worn(ctx)
-    jobs = swaps(ctx.list, worn, owned(ctx), ctx.spec['plan'].get('bulk_ranks', 8))
-    res = sims.many([('current', swapsim.padded(worn)), ('bis', bis_items(ctx.list))] + [(n, c) for n, c, _ in jobs])
+    worn = swapsim.base(ctx)
+    jobs = swaps(ctx.list, worn, swapsim.owned(ctx), ctx.spec['plan'].get('bulk_ranks', 8))
+    res = sims.many([('current', worn), ('bis', bis_items(ctx.list))] + [(n, c) for n, c, _ in jobs])
     rows = []
     for n, _, row in jobs:
         d = res[n]
