@@ -335,7 +335,7 @@ func TestPairedDiff(t *testing.T) {
 		a.SurviveHps[i] = 300
 		b.SurviveHps[i] = 300
 	}
-	diff, stdErr, ok := o.PairedDiff(a, b)
+	diff, stdErr, ok := o.PairedDiff(a, b, nil, nil)
 	if !ok || math.Abs(diff-ScoreScale*300) > 1e-9 || stdErr > 1e-9 {
 		t.Errorf("a 30 SafeDPS shift: diff %.3f ± %.3f (ok %v), want %.0f ± 0", diff, stdErr, ok, ScoreScale*300)
 	}
@@ -350,19 +350,19 @@ func TestPairedDiff(t *testing.T) {
 	for i := range n {
 		b.SurviveHps[i] = 300 + float64(i)
 	}
-	diff, stdErr, ok = o.PairedDiff(a, b)
+	diff, stdErr, ok = o.PairedDiff(a, b, nil, nil)
 	if !ok || stdErr <= 0 {
 		t.Errorf("diff %.3f ± %.3f (ok %v), want an error above 0", diff, stdErr, ok)
 	}
 
-	if _, _, ok := o.PairedDiff(a, &proto.TankScore{SafeDpsEach: b.SafeDpsEach[:n-1], SurviveHps: b.SurviveHps[:n-1]}); ok {
+	if _, _, ok := o.PairedDiff(a, &proto.TankScore{SafeDpsEach: b.SafeDpsEach[:n-1], SurviveHps: b.SurviveHps[:n-1]}, nil, nil); ok {
 		t.Error("runs of other iteration counts paired")
 	}
 	dead := &proto.TankScore{SafeDpsEach: b.SafeDpsEach, SurviveHps: make([]float64, n)}
 	for i := range n {
 		dead.SurviveHps[i] = math.Inf(1)
 	}
-	if _, _, ok := o.PairedDiff(a, dead); ok {
+	if _, _, ok := o.PairedDiff(a, dead, nil, nil); ok {
 		t.Error("a rejected run paired")
 	}
 }
@@ -563,7 +563,69 @@ func TestNeededOnTheReactiveShape(t *testing.T) {
 		t.Errorf("k %.3f ± %.3f isn't over 1 beyond its noise", s.Scale, s.ScaleErr)
 	}
 	// Paired runs pair on k.
-	if _, _, ok := o.PairedDiff(ts, ts); !ok {
+	if _, _, ok := o.PairedDiff(ts, ts, nil, nil); !ok {
 		t.Error("two reactive runs should pair")
+	}
+}
+
+// Every list keeps all three goals: none weighs one at zero, each counts its own three times the others, and
+// the floors outweigh any damage (the user's ruling, 2027-01-01).
+func TestAllGoals(t *testing.T) {
+	ratio := map[string][3]float64{"balanced+dps": {1, 1, 1}, "max-threat+dps": {3, 1, 1}, "max-dps": {1, 3, 1}, "max-survival+dps": {1, 1, 3}}
+	if len(ratio) != len(AllGoals) {
+		t.Fatalf("%d presets, want %d", len(AllGoals), len(ratio))
+	}
+	for name, want := range ratio {
+		w := AllGoals[name]
+		least := min(1, w.OwnDps, w.Survival)
+		got := [3]float64{1 / least, w.OwnDps / least, w.Survival / least}
+		for i := range got {
+			if math.Abs(got[i]-want[i]) > 1e-9 {
+				t.Errorf("%s weighs threat, damage, survival %v, want %v", name, got, want)
+				break
+			}
+		}
+		if !w.Floors {
+			t.Errorf("%s has no floors", name)
+		}
+	}
+}
+
+func TestOwnDpsAndFloors(t *testing.T) {
+	const n = 400
+	tank := func(safe, hps, dps float64) (*proto.UnitMetrics, []float64) {
+		m := &proto.UnitMetrics{Dps: &proto.DistributionMetrics{Avg: dps}, TankScore: &proto.TankScore{SafeDps: &proto.DistributionMetrics{Avg: safe}}}
+		each := make([]float64, n)
+		for i := range each {
+			each[i] = dps
+			m.TankScore.SafeDpsEach = append(m.TankScore.SafeDpsEach, safe)
+			m.TankScore.SurviveHps = append(m.TankScore.SurviveHps, hps)
+		}
+		return m, each
+	}
+	o := Default(1)
+	o.OwnDps, o.Floors = 3, true
+	value := func(safe, hps, dps float64) float64 {
+		m, _ := tank(safe, hps, dps)
+		return o.Score(m, n).Value
+	}
+	if got, want := value(1500, 300, 600)-value(1500, 300, 500), ScoreScale*3*100; math.Abs(got-want) > 1e-6 {
+		t.Errorf("100 DPS more is worth %.2f, want %.2f", got, want)
+	}
+	// 100 DPS doesn't buy 50 healing past one healer, nor 50 SafeDPS under an average DPS member's.
+	if value(1500, HealerHPS+50, 600) >= value(1500, HealerHPS, 500) {
+		t.Error("damage bought healing past one healer")
+	}
+	if value(DpsSlot-50, 300, 600) >= value(DpsSlot, 300, 500) {
+		t.Error("damage bought threat under an average DPS member's")
+	}
+	a, da := tank(1500, 300, 500)
+	b, db := tank(1500, 300, 600)
+	diff, _, ok := o.PairedDiff(a.TankScore, b.TankScore, da, db)
+	if want := o.Score(b, n).Value - o.Score(a, n).Value; !ok || math.Abs(diff-want) > 1e-6 {
+		t.Errorf("paired %.2f (%t), want the scores' difference %.2f", diff, ok, want)
+	}
+	if _, _, ok := o.PairedDiff(a.TankScore, b.TankScore, nil, nil); ok {
+		t.Error("paired without each fight's own DPS")
 	}
 }

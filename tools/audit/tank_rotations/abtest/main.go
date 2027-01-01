@@ -80,7 +80,7 @@ func main() {
 		ma := runOne(pathA, enc, *iters, *seed)
 		mb := runOne(pathB, enc, *iters, *seed)
 		sa, sb := obj.Score(ma, int32(*iters)), obj.Score(mb, int32(*iters))
-		diff, se, paired := obj.PairedDiff(ma.TankScore, mb.TankScore)
+		diff, se, paired := obj.PairedDiff(ma.TankScore, mb.TankScore, nil, nil)
 		note := ""
 		if !paired {
 			diff, se = sb.Value-sa.Value, math.Hypot(sa.StdErr, sb.StdErr)

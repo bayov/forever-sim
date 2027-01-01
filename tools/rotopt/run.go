@@ -136,6 +136,7 @@ type result struct {
 type tankPart struct {
 	raw *proto.TankScore
 	obj *tankscore.Objective
+	dps []float64 // each iteration's own DPS, when the objective counts it
 }
 
 // gainNoise is the standard error of b's score less a's, which a search's gain is tested against. Two
@@ -159,7 +160,7 @@ func gainNoise(a, b result) float64 {
 				ok = false
 				break
 			}
-			_, se, paired := pa.obj.PairedDiff(pa.raw, pb.raw)
+			_, se, paired := pa.obj.PairedDiff(pa.raw, pb.raw, pa.dps, pb.dps)
 			if !paired {
 				ok = false
 				break
@@ -305,7 +306,7 @@ func simulate(request *proto.RaidSimRequest, objective *tankscore.Objective) (re
 		// The tank objective takes DPS's place, so every search maximizes it.
 		score := objective.Score(player, iterations)
 		return result{dps: score.Value, stderr: score.StdErr, tank: &score,
-			tankParts: []tankPart{{raw: player.TankScore, obj: objective}},
+			tankParts: []tankPart{{raw: player.TankScore, obj: objective, dps: player.Dps.GetAllValues()}},
 			mana:      player.ManaEnd.GetAvg(), manaStderr: player.ManaEnd.GetStdev() / n, tto: player.Tto.GetAvg()}, nil
 	}
 	return result{

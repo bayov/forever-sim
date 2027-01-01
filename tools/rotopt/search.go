@@ -118,7 +118,7 @@ func (s *searcher) prepare(knobs Knobs) *pendingScore {
 		var request *proto.RaidSimRequest
 		if !ok {
 			request = s.setup.runRequest(rot, d, s.iterations)
-			request.SimOptions.SaveAllValues = s.saveValues
+			request.SimOptions.SaveAllValues = s.saveValues || (tankObjective != nil && tankObjective.OwnDps != 0)
 			request.SimOptions.UseLabeledRands = s.labeledRands
 		}
 		p.keys = append(p.keys, key)

@@ -10,6 +10,10 @@
 // is its 5th percentile over the fights, a bad case like healing needed's 95th. The presets weigh
 // survival by w: Max threat 1/3, Balanced 1, Max survival 3 (the user's ruling, 2026-11-02). Only
 // gaps between two scores mean anything: the zero point is arbitrary.
+//
+// The "+dps" presets and max-dps also count the tank's own damage, and keep every set a tank (the floors
+// of Objective.Floors), so each values survival, threat and damage and only the emphasis moves (the user's
+// ruling, 2027-01-01).
 package tankscore
 
 import (
@@ -19,6 +23,7 @@ import (
 	"math/rand/v2"
 	"os"
 	"sort"
+	"strconv"
 
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -28,6 +33,42 @@ import (
 
 // Presets are the survival weights of the three tank presets.
 var Presets = map[string]float64{"max-threat": 1.0 / 3, "balanced": 1, "max-survival": 3}
+
+// Weights are what a preset weighs next to threat, which counts once in all of them.
+type Weights struct {
+	Survival float64 // w, the survival weight
+	OwnDps   float64 // the tank's own DPS, 1 is at its full value in raid DPS
+	Floors   bool    // Objective.Floors
+}
+
+// AllGoals are the presets that value survival, threat and the tank's own DPS: balanced counts the three at
+// their value in raid DPS, and each other one counts its own goal three times the other two. The Protection
+// Warrior's lists use them, the other tanks still Presets.
+var AllGoals = map[string]Weights{
+	"balanced+dps":     {Survival: 1, OwnDps: 1, Floors: true},
+	"max-threat+dps":   {Survival: 1.0 / 3, OwnDps: 1.0 / 3, Floors: true},
+	"max-survival+dps": {Survival: 3, OwnDps: 1, Floors: true},
+	"max-dps":          {Survival: 1, OwnDps: 3, Floors: true},
+}
+
+// PresetWeights are the weights of a preset of either table by its name, or of a bare survival weight.
+func PresetWeights(name string) (Weights, error) {
+	if w, ok := AllGoals[name]; ok {
+		return w, nil
+	}
+	if w, ok := Presets[name]; ok {
+		return Weights{Survival: w}, nil
+	}
+	w, err := strconv.ParseFloat(name, 64)
+	if err != nil {
+		return Weights{}, fmt.Errorf("no tank preset or survival weight %q", name)
+	}
+	return Weights{Survival: w}, nil
+}
+
+// floorPrice is how many times its usual price each point past a floor costs (Objective.Floors): steep enough
+// that no set goes past one for damage, and finite so a search starting past it climbs back.
+const floorPrice = 10
 
 // HealerHPS is one healer's effective healing per second on a tank: what a point of healing needed
 // costs, one DPS slot for every HealerHPS (Objective.HealerEach). One number for every boss: the
@@ -376,6 +417,11 @@ type Objective struct {
 	HealerEach    float64      // one healer's HPS on the tank (HealerHPS)
 	Threat        *ThreatCurve // f, what a SafeDPS counts for (ThreatNeeds); nil counts it all
 	Death         float64      // the chance of death healing needed aims at (5% for tanks)
+	OwnDps        float64      // the weight of the tank's own DPS, 0 leaves it out
+	// Floors keeps a set a tank's whatever the weights: on each boss one healer keeps it alive (healing
+	// needed up to HealerEach), and an average DPS member (DpsSlot) never has to hold back (SafeDPS). Each
+	// point past either costs floorPrice times as much.
+	Floors bool
 }
 
 // Default is the objective at survival weight w with the ruled numbers: ThreatMembers, DpsSlot,
@@ -440,9 +486,21 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	}
 	threat, threatErr := o.threat(s.SafeDps, s.SafeDpsErr)
 	perHps := o.Weight * o.DpsSlot / o.HealerEach
-	s.Value = ScoreScale * (o.ThreatMembers*threat - perHps*s.Needed)
+	s.Value = ScoreScale * (o.ThreatMembers*threat - perHps*s.Needed - o.pastFloors(s.SafeDps, s.Needed))
 	s.StdErr = ScoreScale * math.Hypot(o.ThreatMembers*threatErr, perHps*s.NeededErr)
+	if o.OwnDps != 0 {
+		s.Value += ScoreScale * o.OwnDps * m.Dps.GetAvg()
+		s.StdErr = math.Hypot(s.StdErr, ScoreScale*o.OwnDps*m.Dps.GetStdev()/math.Sqrt(float64(iterations)))
+	}
 	return s
+}
+
+// pastFloors is what a set past a floor pays in raid DPS, 0 without Floors or within both.
+func (o Objective) pastFloors(safe, needed float64) float64 {
+	if !o.Floors {
+		return 0
+	}
+	return floorPrice * (o.ThreatMembers*max(0, o.DpsSlot-safe) + o.DpsSlot/o.HealerEach*max(0, needed-o.HealerEach))
 }
 
 // threat is the SafeDPS the score counts and its error: f(SafeDPS) and SafeDPS's error times f's
@@ -504,19 +562,25 @@ const pairedResamples = 400
 // same resampled iterations for both. ok is false when the runs don't pair (other iteration
 // counts, no per-iteration SafeDPS) or either one is rejected, and the caller falls back to the
 // two errors added up.
-func (o Objective) PairedDiff(a, b *proto.TankScore) (diff, stdErr float64, ok bool) {
+//
+// An objective that counts the tank's own DPS needs each iteration's too (SimOptions.SaveAllValues), or the
+// runs don't pair.
+func (o Objective) PairedDiff(a, b *proto.TankScore, dpsA, dpsB []float64) (diff, stdErr float64, ok bool) {
 	n := len(a.GetSafeDpsEach())
 	sa, _ := Survival(a)
 	sb, _ := Survival(b)
 	if n < 2 || len(b.GetSafeDpsEach()) != n || len(sa) != len(sb) || (len(sa) != 0 && len(sa) != n) {
 		return 0, 0, false
 	}
+	if o.OwnDps != 0 && (len(dpsA) != n || len(dpsB) != n) {
+		return 0, 0, false
+	}
 	idx := make([]int, n)
 	for i := range idx {
 		idx[i] = i
 	}
-	va, okA := o.resampled(a, idx)
-	vb, okB := o.resampled(b, idx)
+	va, okA := o.resampled(a, dpsA, idx)
+	vb, okB := o.resampled(b, dpsB, idx)
 	if !okA || !okB {
 		return 0, 0, false
 	}
@@ -529,8 +593,8 @@ func (o Objective) PairedDiff(a, b *proto.TankScore) (diff, stdErr float64, ok b
 		for i := range idx {
 			idx[i] = rng.IntN(n)
 		}
-		ra, okA := o.resampled(a, idx)
-		rb, okB := o.resampled(b, idx)
+		ra, okA := o.resampled(a, dpsA, idx)
+		rb, okB := o.resampled(b, dpsB, idx)
 		if !okA || !okB {
 			continue
 		}
@@ -548,7 +612,7 @@ func (o Objective) PairedDiff(a, b *proto.TankScore) (diff, stdErr float64, ok b
 
 // resampled is the score over the iterations idx (repeats allowed), false when no healing saves the
 // tank at the death share.
-func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
+func (o Objective) resampled(ts *proto.TankScore, dps []float64, idx []int) (float64, bool) {
 	safe := make([]float64, len(idx))
 	for k, i := range idx {
 		safe[k] = ts.SafeDpsEach[i]
@@ -567,5 +631,12 @@ func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
 		}
 		needed *= perUnit
 	}
-	return ScoreScale * (o.ThreatMembers*threat - o.Weight*o.DpsSlot/o.HealerEach*needed), true
+	own := 0.0
+	if o.OwnDps != 0 {
+		for _, i := range idx {
+			own += dps[i]
+		}
+		own *= o.OwnDps / float64(len(idx))
+	}
+	return ScoreScale * (o.ThreatMembers*threat + own - o.Weight*o.DpsSlot/o.HealerEach*needed - o.pastFloors(low, needed)), true
 }

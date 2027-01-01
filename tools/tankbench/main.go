@@ -336,7 +336,7 @@ func main() {
 						fmt.Printf("gap %s %s %s none\n", suffix, a.name, b.name)
 						continue
 					}
-					diff, se, ok := objective.PairedDiff(a.ts, b.ts)
+					diff, se, ok := objective.PairedDiff(a.ts, b.ts, nil, nil)
 					kind := "paired"
 					if !ok {
 						diff, se, kind = sb.Value-sa.Value, math.Hypot(sa.StdErr, sb.StdErr), "unpaired"
