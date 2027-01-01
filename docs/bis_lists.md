@@ -705,7 +705,7 @@ standard errors and 0.5 DPS or points.
 For each online item the report says what our list did with it: ranked it, simmed it but left it off,
 cut it before the full sims (the shortlist), left it out by a rule, or never had it in the pool. The
 reasons come from the search's own rules (`rotopt -gear-pool-why`, `pool_why.go`). The report also
-names the slots we filled, the items we replaced or passed over, and the items whose effect the sim
+names the slots we filled, the items we replaced, passed over or don't have in our database, and the items whose effect the sim
 doesn't model. `--self-check` adds our own list as an online set, whose difference must be exactly 0.
 
 ## Before release

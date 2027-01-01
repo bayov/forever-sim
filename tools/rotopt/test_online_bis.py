@@ -245,6 +245,30 @@ def test_pages_with_the_same_set_are_scored_once(monkeypatch, tmp_path):
     assert "one, two |" in ob.markdown([{"spec": "test", "notes": [], "lists": [l]}], 1)
 
 
+def test_a_spec_with_nothing_to_compare_is_reported(tmp_path):
+    """Without a list of ours, or with flagged sets only: no crash, no sims, and a row that says so."""
+    class A(Args):
+        flagged = force = self_check = False
+        iters, seeds, seed_gap, use_iters, sure, floor = None, 3, 1000, 10, 3, 0.5
+    specs = bs.specs_table()
+    for phase, flag, why in ((99, False, "we have no Phase 99 list"), (1, True, "1 old, partial or pre-raid sets were left out")):
+        A.phase = phase
+        ob.run_spec("arms", specs["arms"], [{"spec": "arms", "slots": {}, "excludedFromStats": flag}], A, str(tmp_path), None, None, "sim")
+        doc = ob.json.load(open(tmp_path / "arms.json"))
+        assert not doc["lists"] and why in "; ".join(doc["notes"])
+        assert why in ob.markdown([doc], phase).split("| arms |")[1]
+
+
+def test_items_missing_from_the_database_are_reported():
+    got = ob.unmatched("page phase label: Phase 1 | unmatched: waist:  (id 16482) [not in db]; trinket: Gnomish Battle Chicken [not in db]; "
+                       "trinket: Parallax (id 278671) [listed under trinket but db type is 13]; back: Howler's Fur [added last as Howler's "
+                       "Furs 272414, its rank on the page unknown]; hands: Justice Gloves [2 db items named Justice Gloves: 273913,280931]; mainhand: Wyr...")
+    assert [(x["slot"], x["id"]) for x in got] == [("waist", 16482), ("trinket", 10725), ("trinket", 278671), ("hands", None), ("mainhand", None)]
+    assert "never released" in got[0]["why"] and "unavailable" in got[1]["why"] and "type is 13" in got[2]["why"]
+    assert "2 db items" in got[3]["why"] and "cut off" in got[4]["why"]
+    assert ob.unmatched("unmatched: t...")[0]["why"].endswith("cut off here") and not ob.unmatched(None)
+
+
 def test_enchants_fit_the_item():
     c, _ = context(i216={"weaponType": bs.SHIELD})
     c.enchants = {1: {"type": bs.WEAPON}, 2: {"type": bs.WEAPON, "enchantType": 2}, 5: {"type": bs.WEAPON, "enchantType": 5}}

@@ -43,7 +43,7 @@ is the larger of the blocks' spread and the paired error over the iterations. A 
 of more than --sure errors and more than --floor points. We ask for 3 errors, not 2, because a run
 over every spec makes hundreds of comparisons, and at 2 a few would win by luck.
 """
-import argparse, collections, hashlib, json, math, os, subprocess, sys, tempfile, time
+import argparse, collections, hashlib, json, math, os, re, subprocess, sys, tempfile, time
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -57,11 +57,15 @@ SLOT_NAMES = list(dict.fromkeys(GEAR_SLOTS))
 # The specs whose own sessions run this (docs/spec_sessions.md), so a run without --specs skips them.
 ROUTED = ["enh", "enh_report", "priest_holy", "priest_discipline", "warrior_protection_balanced",
           "warrior_protection_max_threat", "warrior_protection_max_survival"]
-# What a score depends on besides the lists: a result is stale when one of these trees changed.
-SIM_PATHS = ["sim", "proto", "assets/database", "tools/rotopt", "tools/tankscore", "tools/healscore", "tools/encounters",
-             "tools/healbench", "tools/dps_report/req", "tools/tankbench/req"]
+# What a score depends on besides the lists and the pool: a result is stale when one of these changed.
+SIM_PATHS = ["sim", "proto", "assets/database", "tools/rotopt/*.go", "tools/rotopt/heal_scale.json", "tools/tankscore",
+             "tools/healscore", "tools/encounters", "tools/healbench/req", "tools/dps_report/req", "tools/tankbench/req"]
+# Items pages list that our database leaves out on purpose (coordinator of the 2027-01-01 comparison).
+NOT_IN_DB = {16481: "a PvP bracer the game never released", 16482: "a PvP belt the game never released",
+             10725: "the sim doesn't model its summon", 254679: "a bow with no known source"}
+NOTED_IDS = {"Gnomish Battle Chicken": 10725, "Gnomish Battle...": 10725}  # the notes name it without its ID
 OWN = "our own list"  # the source of --self-check's set
-ITERS = {"dps": 20000, "tank": 5000, "heal": 5000}
+ITERS = {"dps": 20000, "tank": 5000, "heal": 2000}
 SCREEN_ITERS = {"dps": 2000, "tank": 300, "heal": 300}
 
 
@@ -354,9 +358,8 @@ def git(*args):
 
 
 def sim_key():
-    """What the scores depend on: the trees of SIM_PATHS, and the uncommitted changes to them."""
-    dirty = git("status", "--porcelain", "--", *SIM_PATHS) and git("diff", "HEAD", "--", *SIM_PATHS)
-    return digest([git("rev-parse", f"HEAD:{p}") for p in SIM_PATHS], dirty)
+    """What the scores depend on: the files of SIM_PATHS, with the uncommitted changes to them."""
+    return digest(git("ls-files", "-s", "--", *SIM_PATHS), git("diff", "HEAD", "--", *SIM_PATHS))
 
 
 def digest(*values):
@@ -445,6 +448,30 @@ def stored_score(c, ours, iters):
             "listSim": c.bis.get("sim"), "simCommitsSince": int(commits) if commits.isdigit() else None}
 
 
+def unmatched(notes):
+    """The items a page lists that its "slots" lack, from the input's "unmatched: <slot>: <name> (id N)
+    [why]; ..." note. An item the input "added last" is in the slots. A note may be cut off ("...")."""
+    out = []
+    for part in (notes or "").split(" | "):
+        if not part.startswith("unmatched: "):
+            continue
+        for text in re.split(r"; (?=[a-z]+: |[^;]*\.\.\.$)", part[len("unmatched: "):]):
+            m = re.match(r"([a-z]+): (.*?)(?: \(id (\d+)\))?(?: \[(.*?)\]?)?$", text)
+            if not m or m[1] not in SLOT_NAMES:
+                out.append({"slot": "unknown slot", "id": None, "name": text, "why": "the input's note is cut off here"})
+                continue
+            slot, name, iid, why = m.groups()
+            if (why or "").startswith("added last"):
+                continue
+            iid = int(iid) if iid else NOTED_IDS.get(name)
+            if iid in NOT_IN_DB:
+                why = f"unavailable, not in our database: {NOT_IN_DB[iid]}"
+            elif (why or "").startswith("no"):
+                why = "not in our database"
+            out.append({"slot": slot, "id": iid, "name": name or f"item {iid}", "why": why or "the input's note is cut off here"})
+    return out
+
+
 def score_list(c, sets, pool, folder):
     """Everything about the online sets of one of our lists."""
     a = c.args
@@ -472,6 +499,7 @@ def score_list(c, sets, pool, folder):
         built = build_set(c, facts, s["slots"])
         r = {k: s.get(k) for k in ("source", "url", "date", "variant", "faction", "notes")}
         r.update({k: built[k] for k in ("skipped", "filled", "replaced")})
+        r["skipped"] = r["skipped"] + unmatched(s.get("notes"))
         r["gear"] = {k: gear_rows(c, built[k]) for k in ("listed", "obtainable")}
         same = None if s["source"] == OWN else (bs.key(built["listed"]), bs.key(built["obtainable"]))
         if same in distinct:
@@ -565,13 +593,16 @@ def run_spec(key, spec, sets, args, folder, rotopt, pool, sim):
     lists, notes = lists_for(key, spec, sets, args.phase)
     if flagged:
         notes.append(f"{flagged} old, partial or pre-raid sets were left out")
-    inputs = digest(sim, sets, [open(os.path.join(ROOT, p)).read() for p, _ in lists], args.iters, args.seeds, args.seed_gap,
+    inputs = digest(sim, sets, [open(os.path.join(ROOT, p)).read() for p, _ in lists], pool and open(pool).read(), args.iters, args.seeds, args.seed_gap,
                     args.use_iters, args.sure, args.floor, args.self_check)
     if os.path.exists(out) and not args.force and json.load(open(out)).get("inputs") == inputs:
         log(f"{key}: done already ({out})")
         return
     doc = {"spec": key, "phase": args.phase, "made": date.today().isoformat(), "commit": bs.sim_commit(), "sim": sim,
            "inputs": inputs, "sure": args.sure, "floor": args.floor, "notes": notes, "flaggedOut": flagged, "lists": []}
+    if not sets:
+        notes.append("no online set to compare with")
+        lists = []
     for path, listed in lists:
         c = load_list(key, spec, path, args)
         c.rotopt, c.sim = rotopt, sim
@@ -702,7 +733,7 @@ def spec_lines(doc, l):
     section("Replaced by our item, because a player can't get it", [(s, r) for s in pages(l) for r in s["replaced"]],
             lambda x: f"{source(x[0])}: {x[1]['name']} ({x[1]['slot']}) by {x[1]['byName']}; {x[1]['why']}")
     section("Listed items we passed over", [(s, r) for s in pages(l) for r in s["skipped"]],
-            lambda x: f"{source(x[0])}: {x[1]['name']} ({x[1]['id']}, {x[1]['slot']}): {x[1]['why']}")
+            lambda x: f"{source(x[0])}: {x[1]['name']} ({', '.join(str(v) for v in (x[1]['id'], x[1]['slot']) if v)}): {x[1]['why']}")
     section("Online sets with items the sim may sell short", [s for s in l["sets"] if s["doubts"]],
             lambda s: f"{sources(s)}: {'; '.join(s['doubts'])}")
     return out
