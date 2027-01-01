@@ -10,7 +10,7 @@ import (
 // The defensive on-use gear a tank can wear in the open phases (item_pool.json). Its use is a
 // CooldownTypeSurvival, which the cooldown autocast never presses in a tank score (the score may
 // not read the tank's health, core/major_cooldown.go), so a gear search would value the item at
-// its stats alone. Each of the bear, paladin and Warden rotations has a line for each of them, in
+// its stats alone. Each of the bear, paladin, Warden and warrior rotations has a line for each of them, in
 // case the set wears it: a line for an item that isn't worn does nothing.
 // TestTankDefensiveUses finds the items by their cooldown's type and fails when this list or a
 // shipped rotation lacks one.
@@ -27,6 +27,7 @@ const (
 	bearDefensiveUseAt    = 60
 	paladinDefensiveUseAt = 60
 	wardenDefensiveUseAt  = 0
+	warriorDefensiveUseAt = 60
 )
 
 // tankDefensiveUseLines go right above the autocast line.
