@@ -10,11 +10,11 @@
  },
  "note": "1% hit over the cap re-spent as 4.2 Agility, 0.19% crit, 1.8 Strength and 1.7 attack power",
  "gain": {
-  "dps": 0.68,
+  "dps": 0.64,
   "se": 0.09,
   "iterations": 20000,
   "seed": 1,
-  "duration": 180
+  "duration": 170
  },
- "how": "race_gear.py: Dwarf hit 17.8% against the 8% yellow cap, the set's own hit 10.8%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Agility 42.3%, CritRating 26.7%, Strength 18.0%, AttackPowerBoth 8.6%, Intellect 4.4%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1074.8 with the preset's gear, 1075.5 with the swap; gain.se is the paired error (the same seeded fights), 0.35 unpaired."
+ "how": "race_gear.py: Dwarf hit 17.8% against the 8% yellow cap, the set's own hit 10.8%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Agility 42.3%, CritRating 26.7%, Strength 18.0%, AttackPowerBoth 8.6%, Intellect 4.4%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1099.0 with the preset's gear, 1099.6 with the swap; gain.se is the paired error (the same seeded fights), 0.36 unpaired."
 }
