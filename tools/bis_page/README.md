@@ -93,6 +93,8 @@ same gear, bags and bank from the wow repo's game snapshot, `<wow>/bayovui/data/
 makes the snapshot on the user's PC with the wow repo's `bayovui/build/gamesnapshot.py` and pushes it, and
 refreshes it when a session asks (docs/spec_sessions.md).
 - `consumables/slots.json` is the consumables config: slots, items, how each is valued, sim jobs and rules.
+  A rotation without `autocastOtherCooldowns` only uses what it lists, so a job for such a use needs `"cast"`, or it
+  sims as worth 0.
   It is long, so it has its own file.
 - `consumables/items.json` holds the consumables' sources and prices. The research and auction house scans
   behind them were lost on 2026-12-12 and read back from the published tab. Update the prices by hand.
