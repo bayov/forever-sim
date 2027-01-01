@@ -12,7 +12,7 @@
   "use_dur": 170,
   "dps": 1042.98,
   "made": "2027-01-01",
-  "sim": "f5d341da1e35",
+  "sim": "a9a445adcd84",
   "slots": {
     "head": [
       {
@@ -2616,9 +2616,9 @@
             "bis": true
           }
         ],
-        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Hyjal Summit - Anara Chillwind",
-        "detail": "revealed by 2026-12-10"
+        "detail": "revealed by 2026-12-10",
+        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 272438,
@@ -2630,14 +2630,14 @@
           "rank": 3,
           "loss": 0.68
         },
-        "note": "Pix Xizzix · 125 Reals · unique with ACA",
         "source": "Pix Xizzix",
-        "caveat": "125 Reals · unique with ACA"
+        "caveat": "125 Reals · unique with ACA",
+        "note": "Pix Xizzix · 125 Reals · unique with ACA"
       },
       {
         "id": 18471,
         "name": "Royal Seal of Eldre'Thalas",
-        "dps": 1042.31,
+        "dps": 1042.3,
         "loss": 0.68,
         "conditional": [
           {
@@ -2647,14 +2647,14 @@
             "bis": true
           }
         ],
-        "note": "Quest: Frost Shock and You (Shaman), Dire Maul",
         "source": "Quest: Frost Shock and You, Dire Maul",
-        "detail": "Shaman"
+        "detail": "Shaman",
+        "note": "Quest: Frost Shock and You (Shaman), Dire Maul"
       },
       {
         "id": 12930,
         "name": "Briarwood Reed",
-        "dps": 1040.04,
+        "dps": 1040.03,
         "loss": 2.95,
         "conditional": [
           {
@@ -2664,8 +2664,8 @@
             "bis": true
           }
         ],
-        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Jed Runewatcher"
+        "source": "Lower Blackrock Spire - Jed Runewatcher",
+        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire"
       },
       {
         "id": 219345,
@@ -2676,8 +2676,8 @@
           "rank": 11,
           "loss": 8.25
         },
-        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item",
-        "source": "Quest: Brought to Heel"
+        "source": "Quest: Brought to Heel",
+        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item"
       },
       {
         "id": 270225,
@@ -2692,9 +2692,9 @@
             "bis": true
           }
         ],
-        "note": "Quest: Job Opening: Guard Captain of Revantusk Village (Horde), Hinterlands",
         "source": "Quest: Job Opening: Guard Captain of Revantusk Village",
-        "detail": "Horde · Hinterlands"
+        "detail": "Horde · Hinterlands",
+        "note": "Quest: Job Opening: Guard Captain of Revantusk Village (Horde), Hinterlands"
       },
       {
         "id": 22268,
@@ -2709,16 +2709,16 @@
             "bis": true
           }
         ],
-        "note": "Drop: General Drakkisath, Upper Blackrock Spire",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
       },
       {
         "id": 276744,
         "name": "Zarla's Snack Pouch",
-        "dps": 1037.01,
+        "dps": 1037,
         "loss": 5.98,
-        "note": "Drop: Blazeroar (Forever rare, zone not in our data)",
-        "source": "Blazeroar"
+        "source": "Blazeroar",
+        "note": "Drop: Blazeroar (Forever rare, zone not in our data)"
       },
       {
         "id": 10455,
@@ -2742,26 +2742,26 @@
         "cooldown": {
           "loss": 14.31
         },
-        "note": "Quest: The Essence of Eranikus, Sunken Temple",
         "source": "Quest: The Essence of Eranikus",
-        "detail": "Sunken Temple"
+        "detail": "Sunken Temple",
+        "note": "Quest: The Essence of Eranikus, Sunken Temple"
       },
       {
         "id": 13968,
         "name": "Eye of the Beast",
-        "dps": 1035.48,
+        "dps": 1035.47,
         "loss": 7.51,
         "cooldown": {
           "rank": 10,
           "loss": 7.51
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
         "id": 13382,
         "name": "Cannonball Runner",
-        "dps": 1035.05,
+        "dps": 1035.04,
         "loss": 7.94,
         "conditional": [
           {
@@ -2779,26 +2779,26 @@
         "cooldown": {
           "loss": 14.31
         },
-        "note": "Drop: Cannon Master Willey, Stratholme",
-        "source": "Stratholme - Cannon Master Willey"
+        "source": "Stratholme - Cannon Master Willey",
+        "note": "Drop: Cannon Master Willey, Stratholme"
       },
       {
         "id": 272439,
         "name": "Serenity Field",
-        "dps": 1033.98,
+        "dps": 1033.97,
         "loss": 9.01,
         "cooldown": {
           "rank": 12,
           "loss": 9.01
         },
-        "note": "Pix Xizzix · 125 Reals",
         "source": "Pix Xizzix",
-        "caveat": "125 Reals"
+        "caveat": "125 Reals",
+        "note": "Pix Xizzix · 125 Reals"
       },
       {
         "id": 280032,
         "name": "Bolt's Charged Eyeball",
-        "dps": 1033.63,
+        "dps": 1033.62,
         "loss": 9.36,
         "conditional": [
           {
@@ -2807,17 +2807,17 @@
             "loss": 0.82
           }
         ],
-        "note": "Drop: Bolt · owned",
-        "source": "Bolt"
+        "source": "Bolt",
+        "note": "Drop: Bolt · owned"
       },
       {
         "id": 278975,
         "name": "Inverted Stopwatch",
         "dps": 1033.61,
         "loss": 9.37,
-        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)",
         "source": "Barrow Deeps - Del'lynar Songwood",
-        "detail": "revealed 2026-12-15 · stats from client build 71427"
+        "detail": "revealed 2026-12-15 · stats from client build 71427",
+        "note": "The Barrow Deeps, boss not known yet (foreverchanges.pro) · revealed 2026-12-15, stats from the client (build 71427)"
       },
       {
         "id": 278990,
@@ -2840,9 +2840,9 @@
         "name": "Uther's Strength",
         "dps": 1033.22,
         "loss": 9.76,
+        "source": "No known source",
         "avail": "doubtful",
-        "note": "No known source",
-        "source": "No known source"
+        "note": "No known source"
       },
       {
         "id": 13965,
@@ -2859,8 +2859,8 @@
         "cooldown": {
           "loss": 14.3
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
         "id": 14022,
@@ -2870,9 +2870,9 @@
         "cooldown": {
           "loss": 14.3
         },
-        "note": "Quest: The Last Barov (Horde), Western Plaguelands",
         "source": "Quest: The Last Barov",
-        "detail": "Horde · Western Plaguelands"
+        "detail": "Horde · Western Plaguelands",
+        "note": "Quest: The Last Barov (Horde), Western Plaguelands"
       },
       {
         "id": 13171,
@@ -2894,9 +2894,9 @@
         "cooldown": {
           "loss": 14.31
         },
-        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick",
         "source": "Quest: The Great Ezra Grimm",
-        "detail": "Strat"
+        "detail": "Strat",
+        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick"
       },
       {
         "id": 11819,
@@ -2914,19 +2914,19 @@
           "rank": 20,
           "loss": 10.52
         },
-        "note": "Drop: Golem Lord Argelmach, Blackrock Depths",
-        "source": "Blackrock Depths - Golem Lord Argelmach"
+        "source": "Blackrock Depths - Golem Lord Argelmach",
+        "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
       },
       {
         "id": 274760,
         "name": "Everlook Delivery Bot",
-        "dps": 1032.2,
+        "dps": 1032.19,
         "loss": 10.79,
         "cooldown": {
           "loss": 14.32
         },
-        "note": "Zippie Fizzbolt, Everlook",
-        "source": "Zippie Fizzbolt, Everlook"
+        "source": "Zippie Fizzbolt, Everlook",
+        "note": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 19120,
@@ -2941,9 +2941,9 @@
           }
         ],
         "zero": true,
-        "note": "Quest: Job Opening: Guard Captain of Revantusk Village, Hinterlands",
         "source": "Quest: Job Opening: Guard Captain of Revantusk Village",
-        "detail": "Hinterlands"
+        "detail": "Hinterlands",
+        "note": "Quest: Job Opening: Guard Captain of Revantusk Village, Hinterlands"
       },
       {
         "id": 270226,
@@ -2960,14 +2960,14 @@
         "cooldown": {
           "loss": 14.3
         },
-        "note": "Quest: Message in a Bottle, Stranglethorn Vale",
         "source": "Quest: Message in a Bottle",
-        "detail": "Stranglethorn Vale"
+        "detail": "Stranglethorn Vale",
+        "note": "Quest: Message in a Bottle, Stranglethorn Vale"
       },
       {
         "id": 18537,
         "name": "Counterattack Lodestone",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -2977,13 +2977,13 @@
           }
         ],
         "zero": true,
-        "note": "Drop: Gordok Tribute, Dire Maul",
-        "source": "Dire Maul - Gordok Tribute"
+        "source": "Dire Maul - Gordok Tribute",
+        "note": "Drop: Gordok Tribute, Dire Maul"
       },
       {
         "id": 11815,
         "name": "Hand of Justice",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -2993,13 +2993,13 @@
           }
         ],
         "zero": true,
-        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan",
+        "note": "Drop: Emperor Dagran Thaurissan, Blackrock Depths"
       },
       {
         "id": 22321,
         "name": "Heart of Wyrmthalak",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -3009,13 +3009,13 @@
           }
         ],
         "zero": true,
-        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Overlord Wyrmthalak"
+        "source": "Lower Blackrock Spire - Overlord Wyrmthalak",
+        "note": "Drop: Overlord Wyrmthalak, Lower Blackrock Spire"
       },
       {
         "id": 278419,
         "name": "Old Gloomlurker Eye",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -3026,13 +3026,13 @@
           }
         ],
         "zero": true,
-        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5)",
-        "source": "Hyjal Summit - Old Gloomlurker"
+        "source": "Hyjal Summit - Old Gloomlurker",
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5)"
       },
       {
         "id": 19812,
         "name": "Rune of the Dawn",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -3043,13 +3043,13 @@
           }
         ],
         "zero": true,
-        "note": "Quest: The Active Agent, Stratholme",
-        "source": "Quest: The Active Agent, Stratholme"
+        "source": "Quest: The Active Agent, Stratholme",
+        "note": "Quest: The Active Agent, Stratholme"
       },
       {
         "id": 13209,
         "name": "Seal of the Dawn",
-        "dps": 1028.68,
+        "dps": 1028.67,
         "loss": 14.31,
         "conditional": [
           {
@@ -3059,8 +3059,8 @@
           }
         ],
         "zero": true,
-        "note": "Quest: The Active Agent, Stratholme",
-        "source": "Quest: The Active Agent, Stratholme"
+        "source": "Quest: The Active Agent, Stratholme",
+        "note": "Quest: The Active Agent, Stratholme"
       }
     ],
     "mainhand": [
@@ -3076,7 +3076,7 @@
           {
             "label": "vs Beasts",
             "rank": 1,
-            "loss": -14.4,
+            "loss": 0,
             "bis": true
           }
         ],
@@ -3178,6 +3178,15 @@
         "source": "No known source"
       },
       {
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "dps": 1019.79,
+        "loss": 23.19,
+        "note": "Onyxia's Lair, Onyxia (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro",
+        "source": "Onyxia's Lair - Onyxia",
+        "detail": "revealed by 2026-12-10"
+      },
+      {
         "id": 272083,
         "name": "Darkspear Insurgent's Spellblade",
         "dps": 1018.94,
@@ -3252,12 +3261,12 @@
         "conditional": [
           {
             "label": "use ready",
-            "rank": 17,
+            "rank": 18,
             "loss": 44.1
           }
         ],
         "cooldown": {
-          "rank": 17,
+          "rank": 18,
           "loss": 46.74
         },
         "note": "Darkmaster Gandling · Scholomance",
@@ -3319,13 +3328,6 @@
         "source": "Lord Valthalak",
         "caveat": "summon unconfirmed",
         "detail": "Dungeon Set 2 chain (patch 1.10)"
-      },
-      {
-        "id": 13161,
-        "name": "Trindlehaven Staff",
-        "dps": 984.4,
-        "loss": 58.59,
-        "source": "Blackrock Spire - Overlord Wyrmthalak"
       }
     ],
     "offhand": [
@@ -3341,8 +3343,8 @@
           "rank": 3,
           "loss": 16.37
         },
-        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)",
-        "source": "Onyxia's Lair - Onyxia"
+        "source": "Onyxia's Lair - Onyxia",
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
       },
       {
         "id": 19315,
@@ -3350,8 +3352,8 @@
         "dps": 1030.7,
         "loss": 12.28,
         "with": 278668,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions",
-        "source": "Frostwolf Exalted"
+        "source": "Frostwolf Exalted",
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 13353,
@@ -3363,8 +3365,8 @@
           "rank": 25,
           "loss": 32.18
         },
-        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme",
-        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar"
+        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar",
+        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme"
       },
       {
         "id": 11904,
@@ -3372,8 +3374,8 @@
         "dps": 1024.65,
         "loss": 18.33,
         "with": 278668,
-        "note": "Quest: It's Dangerous to Go Alone",
-        "source": "Quest: It's Dangerous to Go Alone"
+        "source": "Quest: It's Dangerous to Go Alone",
+        "note": "Quest: It's Dangerous to Go Alone"
       },
       {
         "id": 18316,
@@ -3381,8 +3383,8 @@
         "dps": 1024.62,
         "loss": 18.36,
         "with": 278668,
-        "note": "Pusillin · Dire Maul",
-        "source": "Dire Maul - Pusillin"
+        "source": "Dire Maul - Pusillin",
+        "note": "Pusillin · Dire Maul"
       },
       {
         "id": 278658,
@@ -3390,9 +3392,9 @@
         "dps": 1024.51,
         "loss": 18.47,
         "with": 278668,
-        "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Barrow Deeps - Amethrax",
-        "detail": "revealed by 2026-12-10"
+        "detail": "revealed by 2026-12-10",
+        "note": "Barrow Deeps (Barrow raid icon on foreverchanges.pro) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 15989,
@@ -3401,8 +3403,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 14982,
@@ -3411,8 +3413,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15941,
@@ -3421,8 +3423,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Gyth · Blackrock Spire",
-        "source": "Blackrock Spire - Gyth"
+        "source": "Blackrock Spire - Gyth",
+        "note": "Gyth · Blackrock Spire"
       },
       {
         "id": 10367,
@@ -3431,8 +3433,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15942,
@@ -3441,8 +3443,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10271,
@@ -3451,8 +3453,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10158,
@@ -3461,8 +3463,8 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15687,
@@ -3471,10 +3473,10 @@
         "dps": 1024.45,
         "loss": 18.53,
         "with": 278668,
-        "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7",
         "source": "World drop",
         "caveat": "source unknown",
-        "detail": "of the Monkey · revealed in game Nov 7"
+        "detail": "of the Monkey · revealed in game Nov 7",
+        "note": "World drop (of the Monkey), no source in our data · revealed in game Nov 7"
       },
       {
         "id": 22253,
@@ -3482,8 +3484,8 @@
         "dps": 1023.28,
         "loss": 19.7,
         "with": 278668,
-        "note": "General Drakkisath · Blackrock Spire",
-        "source": "Blackrock Spire - General Drakkisath"
+        "source": "Blackrock Spire - General Drakkisath",
+        "note": "General Drakkisath · Blackrock Spire"
       },
       {
         "id": 15987,
@@ -3492,8 +3494,8 @@
         "dps": 1023.09,
         "loss": 19.89,
         "with": 278668,
-        "note": "Tar Lurker",
-        "source": "Tar Lurker"
+        "source": "Tar Lurker",
+        "note": "Tar Lurker"
       },
       {
         "id": 15986,
@@ -3502,8 +3504,8 @@
         "dps": 1023.09,
         "loss": 19.89,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10366,
@@ -3521,8 +3523,8 @@
         "dps": 1023.09,
         "loss": 19.89,
         "with": 278668,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10363,
@@ -3564,15 +3566,15 @@
             "loss": 13.81
           }
         ],
-        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Lord Valthalak",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Lord Valthalak · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 13205,
         "name": "Rhombeard Protector",
-        "dps": 1019.76,
+        "dps": 1019.75,
         "loss": 23.23,
         "with": 278668,
         "source": "Blackrock Spire - Gizrul the Slavener"
