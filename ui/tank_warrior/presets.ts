@@ -167,7 +167,7 @@ export const DefaultConsumes = Consumes.create({
 	attackPowerBuff: AttackPowerBuff.JujuMight,
 	// Balanced drinks the Titans and eats Flank au Poivre since 2027-01-01 (the user's choice): with the Mighty Rage
 	// Potion the best of the eight sets of its old and new flask, food and potion, without Chained Essence of Eranikus
-	// (+7 over Natural Precision and the Dumpling; the Greater Stoneshield Potion is 5 behind).
+	// (+7 over Natural Precision and the Dumpling; the Greater Stoneshield Potion is 1 behind on the final gear).
 	defaultPotion: Potions.MightyRagePotion,
 	dragonBreathChili: true,
 	food: Food.FoodFlankAuPoivre,

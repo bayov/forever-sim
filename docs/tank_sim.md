@@ -900,8 +900,7 @@ cooldown). [Defensive trinkets](#defensive-trinkets-2027-01-01) has the lines th
 The cooldown autocast never presses a survival use in a tank score, so a gear search scored such an item at its
 stats alone. The bear, paladin, Warden and warrior rotations now have a cast line for each of them above the autocast, in the
 requests, the UI's APL files and the templates (`tools/rotopt/tank_defensive_uses.go` has the list and the timing, and
-its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing. The
-warrior's rotations have Vigilance Charm's line alone so far: the other uses' timing isn't measured on them.
+its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing.
 
 Vigilance Charm, when it was the only one on the list:
 
@@ -958,6 +957,23 @@ in the second slot, measured as above (Balanced, seed 5):
 | Warden | Mark of Tyranny | **+4.3 (0.7)** | +1.1 (0.3) | +0.8 (0.4) | +0.9 (0.4) |
 | Warden | Ankh of Life | **+8.9 (0.9)** | +4.3 (0.5) | +4.8 (0.6) | +5.3 (0.5) |
 | Warden | Prismcharm | **+3.4 (0.7)** | +0.6 (0.4) | +1.1 (0.3) | +0.8 (0.3) |
+
+The warrior, in place of its second trinket (4,000 fights, seeds 1 and 1000001, ± about 1.1; Max survival 5,000, ± about 2):
+
+| Warrior preset | Trinket | As soon as ready | 90 sec left | 60 sec | 30 sec |
+|---|---|---|---|---|---|
+| Balanced | Lucky Shovelnose Tuft | +0.9 | +2.0 | **+2.6** | +1.8 |
+| Balanced | Defender's Grip Stabilizer | +0.2 | +0.3 | **+0.4** | +0.1 |
+| Balanced | Arena Grand Master | +0.9 | +3.8 | **+6.4** | +4.0 |
+| Balanced | Defiler's Talisman | +1.0 | +2.1 | **+3.9** | +2.4 |
+| Balanced | Smoking Heart of the Mountain | +1.0 | +1.9 | **+2.1** | +1.4 |
+| Balanced | Mark of Tyranny | +1.3 | +0.6 | **+1.2** | +0.9 |
+| Balanced | Ankh of Life | +8.2 | +5.4 | **+6.5** | +5.0 |
+| Balanced | Prismcharm | +1.3 | +1.1 | **+1.1** | +0.6 |
+| Max survival | Lucky Shovelnose Tuft | +2.4 | | **+5.7** | +4.5 |
+| Max survival | Defender's Grip Stabilizer | +2.2 | | **−0.1** | −0.1 |
+| Max survival | Arena Grand Master | +9.8 | | **+20.8** | +13.8 |
+| Max survival | Defiler's Talisman | +4.6 | | **+12.1** | +8.2 |
 
 Bold is what the rotations do. On Max survival (seed 6) the pull against 60 sec: bear −3.0 (2.0) and **+7.2 (1.5)** for
 Lucky Shovelnose Tuft, +2.4 (1.9) and **+24.0 (1.6)** for Arena Grand Master; paladin +11.3 (1.4) and **+18.7 (1.4)** for
