@@ -1,0 +1,2345 @@
+{
+ "spec": "paladin_protection_max_threat",
+ "phase": 1,
+ "made": "2027-01-01",
+ "commit": "0ca5c624be3c",
+ "sim": "8e82272f9b483091",
+ "inputs": "e3fa138d659596fa",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/protection_paladin/bis/level60_phase1_paladin_protection_max_threat.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1413.88,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.23,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1414.67,
+    "ours": 1413.88,
+    "se": 0.23,
+    "diff": -0.79,
+    "listSim": "18e8fc67992c",
+    "simCommitsSince": 17
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 24,
+   "seconds": 228.4,
+   "sets": [
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/paladinprotection-threat/",
+     "date": "2027-01-01",
+     "variant": "paladinprotection-threat",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Lieutenant Commander's Lamellar Shoulders 23277 -> 227145, Sentinel's Lamellar Legguards 22753 -> 237814; faction twin: Stormpike Insignia Rank 6 17904 -> 17909 | unmatched: ranged: Vanguard Greathelm (id 279490) [listed under ranged but db type is head]; ranged: Oath of Elune (id 278538) [listed under ranged but db type is neck]",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 22383,
+       "name": "Sageblade",
+       "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+       "by": 871,
+       "byName": "Flurry Axe"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "ranged",
+       "id": 279490,
+       "name": "Vanguard Greathelm",
+       "why": "listed under ranged but db type is head"
+      },
+      {
+       "slot": "ranged",
+       "id": 278538,
+       "name": "Oath of Elune",
+       "why": "listed under ranged but db type is neck"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279490,
+        "name": "Vanguard Greathelm",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278538,
+        "name": "Oath of Elune",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278500,
+        "name": "Convergence Plate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278507,
+        "name": "Dream Prison Shackles",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280938,
+        "name": "Justice Handguards",
+        "enchant": 1213622
+       },
+       {
+        "slot": "waist",
+        "id": 278393,
+        "name": "Primeval Beast Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278267,
+        "name": "Legguards of the Last Stand",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 278974,
+        "name": "Dreadbound Sabatons",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278927,
+        "name": "Purified Loop"
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18370,
+        "name": "Vigilance Charm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18406,
+        "name": "Onyxia Blood Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 22383,
+        "name": "Sageblade",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 7603
+       },
+       {
+        "slot": "ranged",
+        "id": 272435,
+        "name": "Libram of Law"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279490,
+        "name": "Vanguard Greathelm",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278538,
+        "name": "Oath of Elune",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278500,
+        "name": "Convergence Plate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278507,
+        "name": "Dream Prison Shackles",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280938,
+        "name": "Justice Handguards",
+        "enchant": 1213622
+       },
+       {
+        "slot": "waist",
+        "id": 278393,
+        "name": "Primeval Beast Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278267,
+        "name": "Legguards of the Last Stand",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 278974,
+        "name": "Dreadbound Sabatons",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278927,
+        "name": "Purified Loop"
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18370,
+        "name": "Vigilance Charm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18406,
+        "name": "Onyxia Blood Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 871,
+        "name": "Flurry Axe",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 7603
+       },
+       {
+        "slot": "ranged",
+        "id": 272435,
+        "name": "Libram of Law"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1394.62,
+       "blocks": 1,
+       "diff": -19.37,
+       "se": 0.48,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1396.14,
+       "blocks": 3,
+       "diff": -17.74,
+       "se": 0.31,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 279490,
+     "name": "Vanguard Greathelm",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1412.89,
+      "blocks": 1,
+      "diff": -1.11,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 280937,
+     "name": "Justice Greathelm",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278432,
+     "name": "Helm of the Empty Vessel",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278315,
+     "name": "Helm of the Unbreakable",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 272783,
+     "name": "Premier Field Marshal's Chevalier Faceguard",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 274239,
+     "name": "Premier Warlord's Scaled Faceguard",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 250599,
+     "name": "Stalwart Helm",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 280930,
+     "name": "Justice Crown",
+     "status": "ranked",
+     "why": "#8 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278538,
+     "name": "Oath of Elune",
+     "status": "ranked",
+     "why": "#9 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1411.09,
+      "blocks": 1,
+      "diff": -2.91,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278323,
+     "name": "Great Bear's Mark",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278475,
+     "name": "Gorget of Remorse",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#13 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#7 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 22657,
+     "name": "Amulet of the Dawn",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278297,
+     "name": "Thundercrest Pauldrons",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278613,
+     "name": "Pit Lord Pauldrons",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278526,
+     "name": "Pauldrons of Zin-Azshari",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280942,
+     "name": "Justice Pauldrons",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273918,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 272785,
+     "name": "Premier Marshal's Chevalier Pauldrons",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 274241,
+     "name": "Premier General's Scaled Pauldrons",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280929,
+     "name": "Justice Spaulders",
+     "status": "ranked",
+     "why": "#11 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273910,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 227145,
+     "name": "Lieutenant Commander's Lamellar Shoulders",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "ilvl": 71,
+     "sameName": [
+      [
+       16436,
+       63
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1411.22,
+      "blocks": 1,
+      "diff": -2.78,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "ranked",
+     "why": "#5 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1412.96,
+      "blocks": 3,
+      "diff": -0.92,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278550,
+     "name": "Regent's Veil",
+     "status": "ranked",
+     "why": "#4 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#11 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "ranked",
+     "why": "#6 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18511,
+     "name": "Shifting Cloak",
+     "status": "ranked",
+     "why": "#12 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278500,
+     "name": "Convergence Plate",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280928,
+     "name": "Justice Breastplate",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280941,
+     "name": "Justice Chestguard",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278979,
+     "name": "Warden's Resolve",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 226992,
+     "name": "Soulforge Chestguards",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 273331,
+     "name": "Premier Field Marshal's Luminous Chestplate",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 274252,
+     "name": "Premier Warlord's Lamellar Chestplate",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278207,
+     "name": "Ironoak Breastplate",
+     "status": "ranked",
+     "why": "#13 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278507,
+     "name": "Dream Prison Shackles",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 280211,
+     "name": "Bracers of Borrowed Power",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278445,
+     "name": "Vambraces of Bound Spirit",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278685,
+     "name": "Armplates of Dominion",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 279494,
+     "name": "Vambraces of Echoing Stone",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 273327,
+     "name": "Premier Knight-Captain's Luminous Armguards",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 274248,
+     "name": "Premier Legionnaire's Lamellar Armguards",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 272778,
+     "name": "Premier Knight-Captain's Chevalier Armguards",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280938,
+     "name": "Justice Handguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273917,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278277,
+     "name": "Huntmaster's Gauntlets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280925,
+     "name": "Justice Gauntlets",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273909,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278418,
+     "name": "Suffocating Gauntlets",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 272780,
+     "name": "Premier Lieutenant Commander's Chevalier Gloves",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 274236,
+     "name": "Premier Champion's Scaled Gloves",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273917,
+     "name": "Justice Handguards",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280938,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 226990,
+     "name": "Soulforge Handguards",
+     "status": "ranked",
+     "why": "#14 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278393,
+     "name": "Primeval Beast Girdle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278240,
+     "name": "Rootbound Girdle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278926,
+     "name": "Fallen World Girdle",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278513,
+     "name": "Belt of Fallen Kingdoms",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278424,
+     "name": "Girdle of the Drowned",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278989,
+     "name": "Worldbreaker Belt",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 279497,
+     "name": "Warbelt of the Wildlord",
+     "status": "ranked",
+     "why": "#16 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278320,
+     "name": "Waistband of Ala'ro",
+     "status": "ranked",
+     "why": "#17 on our list, loses 5.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278267,
+     "name": "Legguards of the Last Stand",
+     "status": "ranked",
+     "why": "#10 on our list, loses 7.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1410.53,
+      "blocks": 1,
+      "diff": -3.47,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 280940,
+     "name": "Justice Legguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273916,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237814,
+     "name": "Sentinel's Lamellar Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22753,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1413.18,
+      "blocks": 3,
+      "diff": -0.7,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278411,
+     "name": "Legplates of Predatory Instinct",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278486,
+     "name": "Mortal King Legguards",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 272784,
+     "name": "Premier Marshal's Chevalier Legplates",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 274240,
+     "name": "Premier General's Scaled Legplates",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 226988,
+     "name": "Soulforge Legguards",
+     "status": "ranked",
+     "why": "#20 on our list, loses 9.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278974,
+     "name": "Dreadbound Sabatons",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1412.91,
+      "blocks": 1,
+      "diff": -1.08,
+      "se": 0.29,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 280939,
+     "name": "Justice Sabatons",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273919,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 272781,
+     "name": "Premier Knight-Champion's Chevalier Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 274237,
+     "name": "Premier Centurion's Scaled Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 279263,
+     "name": "Depleted Thorium Sabatons",
+     "status": "ranked",
+     "why": "#6 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278459,
+     "name": "Direclaw Greaves",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280926,
+     "name": "Justice Greaves",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273911,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278439,
+     "name": "Monolith Sabatons",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278927,
+     "name": "Purified Loop",
+     "status": "ranked",
+     "why": "#9 on our list, loses 0.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1414.83,
+      "blocks": 3,
+      "diff": 0.95,
+      "se": 0.15,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275984,
+     "name": "Warden's Signet of Vigilance",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278269,
+     "name": "Basaltus' Seal",
+     "status": "ranked",
+     "why": "#23 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278547,
+     "name": "Nighthunt Signet",
+     "status": "ranked",
+     "why": "#18 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "ranked",
+     "why": "#13 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 279518,
+     "name": "Nordrassil's Ward",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275980,
+     "name": "Watcher's Signet of Vigilance",
+     "status": "ranked",
+     "why": "#8 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 18370,
+     "name": "Vigilance Charm",
+     "status": "ranked",
+     "why": "#13 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1413.65,
+      "blocks": 3,
+      "diff": -0.23,
+      "se": 0.17,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 18406,
+     "name": "Onyxia Blood Talisman",
+     "status": "ranked",
+     "why": "#15 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1412.63,
+      "blocks": 1,
+      "diff": -1.37,
+      "se": 0.36,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278208,
+     "name": "Seed of Eternity",
+     "status": "ranked",
+     "why": "#5 on our list, loses 0.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 17909,
+     "name": "Frostwolf Insignia Rank 6",
+     "status": "ranked",
+     "why": "#24 on our list, loses 1.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "ranked",
+     "why": "#10 on our list, loses 0.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 20512,
+     "name": "Sanctified Orb",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content; only the other faction gets it (item)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18371,
+     "name": "Mindtap Talisman",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1410.14,
+      "blocks": 1,
+      "diff": -3.86,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 22383,
+     "name": "Sageblade",
+     "status": "rule",
+     "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1408.8,
+      "blocks": 1,
+      "diff": -5.2,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278221,
+     "name": "Eventide Blade",
+     "status": "ranked",
+     "why": "#17 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 2243,
+     "name": "Hand of Edward the Odd",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18048,
+     "name": "Mastersmith's Hammer",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272857,
+     "name": "Premier Grand Marshal's Warhammer",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278551,
+     "name": "Matron's Call",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1386.23,
+      "blocks": 1,
+      "diff": -27.77,
+      "se": 0.36,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278985,
+     "name": "Felbrand",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1384.36,
+      "blocks": 1,
+      "diff": -29.64,
+      "se": 0.4,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 278658,
+     "name": "Crystalline Rampart",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272838,
+     "name": "Premier Grand Marshal's Aegis",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278468,
+     "name": "Premier Grand Marshal's Barricade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278992,
+     "name": "Barrow Bastion",
+     "status": "ranked",
+     "why": "#4 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278216,
+     "name": "Bulwark of Lost Seasons",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 279262,
+     "name": "Evergreen Shield",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272435,
+     "name": "Libram of Law",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1412.05,
+      "blocks": 1,
+      "diff": -1.95,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 279247,
+     "name": "Steadfast Libram",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 249397,
+     "name": "Tenets of the Silver Hand",
+     "status": "never",
+     "why": "no row in the item pool: item level 25, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1410.5,
+      "blocks": 1,
+      "diff": -3.5,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 249442,
+     "name": "Libram of Invocation",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1410.49,
+      "blocks": 1,
+      "diff": -3.51,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 23201,
+     "name": "Libram of Divinity",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 3 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272434,
+     "name": "Sentinel's Libram",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "paladinprotection-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    }
+   ]
+  }
+ ]
+}
