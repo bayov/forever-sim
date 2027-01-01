@@ -130,6 +130,7 @@ type Character struct {
 
 	defensiveTrinketCD  *Timer
 	offensiveTrinketCD  *Timer
+	arathiTrinketCD     *Timer
 	conjuredCD          *Timer
 	replenishCategoryCD *Timer
 	// Used by Automatic Crowd Pummeler and Druid's Catnip
@@ -884,6 +885,12 @@ func (character *Character) GetDefensiveTrinketCD() *Timer {
 }
 func (character *Character) GetOffensiveTrinketCD() *Timer {
 	return character.GetOrInitTimer(&character.offensiveTrinketCD)
+}
+
+// GetArathiTrinketCD is spell category 1155's timer ("Arathi Basin Trinket"), which the Talismans of
+// Arathor and the Defiler's Talismans share.
+func (character *Character) GetArathiTrinketCD() *Timer {
+	return character.GetOrInitTimer(&character.arathiTrinketCD)
 }
 func (character *Character) GetConjuredCD() *Timer {
 	return character.GetOrInitTimer(&character.conjuredCD)

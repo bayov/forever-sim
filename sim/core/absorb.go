@@ -22,6 +22,8 @@ type Absorb struct {
 	Spell *Spell
 	// The shield's aura on the target.
 	Aura *Aura
+	// The schools it absorbs, 0 for all of them. A hit of another school passes it by.
+	Schools SpellSchool
 
 	remaining float64
 }
@@ -116,13 +118,22 @@ func (absorb *Absorb) end(sim *Simulation) {
 	absorb.remaining = 0
 }
 
+// absorbs is whether the shield takes damage of the spell's school.
+func (absorb *Absorb) absorbs(spell *Spell) bool {
+	return absorb.Schools == SpellSchoolNone || spell.SpellSchool.Matches(absorb.Schools)
+}
+
 // absorbDamage runs a hit an opponent dealt through the unit's shields, oldest first.
 func (unit *Unit) absorbDamage(sim *Simulation, spell *Spell, result *SpellResult) {
 	if len(unit.absorbs) == 0 || result.Damage <= 0 || !spell.Unit.IsOpponent(unit) {
 		return
 	}
-	for len(unit.absorbs) > 0 && result.Damage > 0 {
-		absorb := unit.absorbs[0]
+	for i := 0; i < len(unit.absorbs) && result.Damage > 0; {
+		absorb := unit.absorbs[i]
+		if !absorb.absorbs(spell) {
+			i++
+			continue
+		}
 		taken := min(absorb.remaining, result.Damage)
 		absorb.remaining -= taken
 		result.Damage -= taken
@@ -131,7 +142,7 @@ func (unit *Unit) absorbDamage(sim *Simulation, spell *Spell, result *SpellResul
 			absorb.Spell.Unit.Log(sim, "%s %s absorbs %0.3f of %s, %0.3f left.", unit.LogLabel(), absorb.Spell.ActionID, taken, spell.ActionID, absorb.remaining)
 		}
 		if absorb.remaining <= 0 {
-			// Its aura's expiry takes it off the list.
+			// Its aura's expiry takes it off the list, and the next one takes its place.
 			absorb.Aura.Deactivate(sim)
 		}
 	}

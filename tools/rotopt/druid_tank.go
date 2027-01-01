@@ -91,7 +91,7 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 	if k["potion"] == 1 {
 		items = append(items, cast(potion, nil, "Greater Stoneshield Potion on cooldown."))
 	}
-	items = append(items, tankDefensiveUseLines(bearDefensiveUseAt)...)
+	items = append(items, tankDefensiveUseLines(bearDefensiveUses)...)
 	items = append(items, autocastOtherCooldowns(nil, "Racials, trinkets and potions."))
 	if k["armorTrinket"] == 1 {
 		items = append(items, cast(itemID(druid.FeralTankSyntheticArmorTrinket), nil,

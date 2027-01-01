@@ -900,8 +900,10 @@ cooldown). [Defensive trinkets](#defensive-trinkets-2027-01-01) has the lines th
 The cooldown autocast never presses a survival use in a tank score, so a gear search scored such an item at its
 stats alone. The bear, paladin, Warden and warrior rotations now have a cast line for each of them above the autocast, in the
 requests, the UI's APL files and the templates (`tools/rotopt/tank_defensive_uses.go` has the list and the timing, and
-its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing. At pool
-phase 1 the list is Vigilance Charm alone.
+its test fails when the pool opens one without a line). A line for an item that isn't worn does nothing. The
+warrior's rotations have Vigilance Charm's line alone so far: the other uses' timing isn't measured on them.
+
+Vigilance Charm, when it was the only one on the list:
 
 What pressing it adds to a set that wears it in the second trinket slot, in points (± one standard error): the mean
 of the four Hyjal bosses, `tankbench -labeled -gaps`, 5,000 fights a boss. 0 is never pressed.
@@ -925,8 +927,149 @@ without its use. It has one since 2027-01-01 (Blackhand's Breadth on Balanced: +
 So the bear, the paladin and the warrior press it with 60 sec or less left, and the Warden at the pull (bold). A low-health
 condition can't be scored: an APL reads a scored tank as at full health, so that line never fires.
 
-Several open trinkets have a defensive use the sim doesn't model, so no line can help them yet: Seed of Eternity
-(healing received), Defender's Grip Stabilizer and Lucky Shovelnose Tuft (5% dodge) among them.
+### The other tank trinkets (2027-01-01)
+
+`sim/common/forever_tank_trinkets.go` has the uses and procs of the other open trinkets a tank could pick, with what
+the client gives for each. Their defensive uses are on the list above. What pressing one adds to a set that wears it
+in the second slot, measured as above (Balanced, seed 5):
+
+| Spec | Trinket | As soon as ready | 90 sec left | 60 sec | 30 sec |
+|---|---|---|---|---|---|
+| Bear | Lucky Shovelnose Tuft | +1.6 (0.6) | +1.5 (0.5) | **+2.7 (0.5)** | +2.3 (0.4) |
+| Bear | Arena Grand Master | +4.6 (0.6) | +4.2 (0.5) | **+5.6 (0.5)** | +6.2 (0.5) |
+| Bear | Talisman of Arathor | +3.6 (0.6) | +2.8 (0.4) | **+3.6 (0.4)** | +3.0 (0.3) |
+| Bear | Smoking Heart of the Mountain | +1.9 (0.4) | +1.7 (0.3) | **+1.9 (0.3)** | +1.2 (0.2) |
+| Bear | Mark of Tyranny | +0.8 (0.3) | +0.9 (0.3) | **+0.6 (0.2)** | +0.6 (0.3) |
+| Bear | Ankh of Life | +9.2 (0.6) | +4.2 (0.4) | **+4.6 (0.4)** | +4.3 (0.4) |
+| Bear | Prismcharm | +2.1 (0.4) | +1.0 (0.3) | **+1.1 (0.2)** | +0.7 (0.1) |
+| Paladin | Lucky Shovelnose Tuft | +1.7 (0.6) | +2.2 (0.5) | **+3.0 (0.5)** | +2.4 (0.4) |
+| Paladin | Defender's Grip Stabilizer | **+3.2 (0.5)** | +2.4 (0.4) | +2.1 (0.4) | +1.6 (0.3) |
+| Paladin | Arena Grand Master | +4.5 (0.6) | +5.5 (0.5) | **+6.5 (0.5)** | +5.2 (0.5) |
+| Paladin | Defiler's Talisman | +2.9 (0.5) | +3.3 (0.4) | **+4.1 (0.4)** | +3.5 (0.4) |
+| Paladin | Smoking Heart of the Mountain | +1.1 (0.3) | +1.6 (0.3) | **+1.9 (0.3)** | +1.7 (0.3) |
+| Paladin | Mark of Tyranny | +1.1 (0.3) | +0.9 (0.3) | **+0.9 (0.3)** | +0.7 (0.2) |
+| Paladin | Ankh of Life | +7.0 (0.5) | +5.6 (0.5) | **+6.6 (0.5)** | +6.1 (0.4) |
+| Paladin | Prismcharm | +0.9 (0.4) | +0.8 (0.3) | **+1.0 (0.3)** | +0.9 (0.2) |
+| Warden | Lucky Shovelnose Tuft | **+4.7 (1.1)** | +1.4 (0.7) | +2.4 (0.7) | +1.9 (0.7) |
+| Warden | Defender's Grip Stabilizer | **−0.2 (1.1)** | +0.5 (0.5) | +0.7 (0.6) | +0.5 (0.5) |
+| Warden | Arena Grand Master | **+12.2 (1.0)** | +3.6 (0.6) | +5.5 (0.7) | +6.8 (0.6) |
+| Warden | Defiler's Talisman | **+6.8 (0.8)** | +2.5 (0.5) | +3.8 (0.6) | +4.1 (0.5) |
+| Warden | Smoking Heart of the Mountain | **+3.9 (0.5)** | +1.8 (0.4) | +3.1 (0.4) | +2.8 (0.4) |
+| Warden | Mark of Tyranny | **+4.3 (0.7)** | +1.1 (0.3) | +0.8 (0.4) | +0.9 (0.4) |
+| Warden | Ankh of Life | **+8.9 (0.9)** | +4.3 (0.5) | +4.8 (0.6) | +5.3 (0.5) |
+| Warden | Prismcharm | **+3.4 (0.7)** | +0.6 (0.4) | +1.1 (0.3) | +0.8 (0.3) |
+
+Bold is what the rotations do. On Max survival (seed 6) the pull against 60 sec: bear −3.0 (2.0) and **+7.2 (1.5)** for
+Lucky Shovelnose Tuft, +2.4 (1.9) and **+24.0 (1.6)** for Arena Grand Master; paladin +11.3 (1.4) and **+18.7 (1.4)** for
+Arena Grand Master; Warden **+12.2 (3.1)** and +4.2 (1.8) for the Tuft, **+27.2 (2.7)** and +20.8 (1.9) for Arena Grand
+Master.
+
+So Vigilance Charm's timing holds for the others, but for the paladin's block, which goes off at the pull: +3.0 (0.3)
+there against +1.7 (0.2) on seeds 6 and 7. **A heal at the pull is worth less than it looks**: the bear's Ankh of Life
+needs as much healing as without it (312 against 311 HPS on Anara), and its whole gain is the threat of a heal on a
+tank at full health, which a score counts (`healingThreat`) and the game doesn't. So the bear keeps heals for the last
+60 sec too. The Warden's at the pull are worth it on Kathris, where it needs 459 HPS instead of 486.
+
+Each trinket in each slot of the presets, for the trinket worn there, in points (± one standard error): the mean of
+the four Hyjal bosses, 2,000 fights a boss on seed 11, the sets of 2027-01-01. Defender's Grip Stabilizer and Adaptive
+Combat Assistant can't be worn together, so those pairs are empty. The level 48 Talismans are the same with a smaller shield.
+
+| Bear | Balanced: for Seed of Eternity | Balanced: for Defender's Grip Stabilizer | Max survival: for Darkmoon Card: Heroism | Max survival: for Defender's Grip Stabilizer | Max threat: for Darkmoon Card: Heroism | Max threat: for Adaptive Combat Assistant |
+|---|---|---|---|---|---|---|
+| Thunderbrew's Boot Flask | −5.6 (1.4) | −4.0 (1.4) | +12.3 (3.9) | +13.7 (4.7) | +1.9 (0.5) | +1.1 (0.5) |
+| Arena Grand Master | −2.6 (1.2) | −2.2 (1.0) | +6.4 (3.4) | +2.6 (2.9) | −0.1 (0.5) | −3.3 (0.8) |
+| Seed of Eternity | worn | worn | −1.0 (3.6) | +1.4 (2.6) | +1.6 (0.5) | −1.9 (0.7) |
+| Talisman of Arathor | −4.6 (1.1) | −3.8 (1.3) | −5.8 (2.2) | −1.8 (3.5) | −0.4 (0.3) | −3.6 (0.7) |
+| Behemoth Bones | −8.5 (1.2) | −6.7 (1.3) | −12.6 (2.2) | −8.0 (3.6) | −0.7 (0.3) | −3.8 (0.6) |
+| Lucky Shovelnose Tuft | −9.2 (1.2) | −7.8 (1.3) | −19.2 (2.5) | −17.1 (3.5) | −1.0 (0.3) | −3.9 (0.7) |
+| Ankh of Life | −8.4 (1.2) | −7.1 (1.3) | −11.3 (2.4) | −8.7 (3.6) | −1.4 (0.3) | −4.8 (0.7) |
+| Mark of Tyranny | −7.6 (1.0) | −7.0 (0.9) | −13.3 (3.4) | −17.0 (2.5) | −1.5 (0.5) | −5.1 (0.7) |
+| Lifestone | −8.8 (1.2) | −7.3 (1.3) | −13.1 (2.3) | −10.0 (3.6) | −1.5 (0.3) | −5.0 (0.7) |
+| Major Recombobulator | −8.5 (1.2) | −7.2 (1.3) | −12.6 (2.3) | −9.4 (3.6) | −1.5 (0.3) | −4.9 (0.7) |
+| Smoking Heart of the Mountain | −10.1 (1.2) | −9.3 (1.3) | −24.2 (2.3) | −19.2 (3.7) | −1.7 (0.3) | −5.3 (0.7) |
+| Mark of Resolution | −9.2 (1.2) | −7.9 (1.3) | −16.4 (2.3) | −14.7 (3.5) | −1.8 (0.3) | −5.2 (0.7) |
+| Toy Soldier | −11.9 (1.2) | −10.6 (1.3) | −23.9 (2.4) | −22.6 (3.4) | −1.9 (0.3) | −5.2 (0.7) |
+| Heart of the Scale | −12.9 (1.3) | −11.4 (1.4) | −27.6 (2.9) | −21.7 (4.2) | −2.2 (0.3) | −5.4 (0.6) |
+| Defender's Grip Stabilizer | worn | worn | worn | worn |  | −2.2 (0.7) |
+| Prismcharm | −12.6 (1.2) | −11.1 (1.3) | −26.1 (2.1) | −22.8 (3.6) | −2.5 (0.3) | −5.8 (0.7) |
+| Uther's Strength | −12.8 (1.2) | −10.9 (1.3) | −28.7 (2.0) | −24.2 (3.7) | −2.6 (0.3) | −5.8 (0.7) |
+
+| Paladin | Balanced: for Onyxia Blood Talisman | Balanced: for Frostwolf Insignia Rank 6 | Max survival: for Onyxia Blood Talisman | Max survival: for Frostwolf Insignia Rank 6 | Max threat: for Blackhand's Breadth | Max threat: for Rune of the Guard Captain |
+|---|---|---|---|---|---|---|
+| Arena Grand Master | +1.7 (1.0) | +2.9 (1.0) | +5.7 (2.8) | +9.7 (2.7) | −3.1 (0.5) | −0.8 (0.5) |
+| Defender's Grip Stabilizer | +2.2 (0.8) | +3.9 (0.9) | +0.1 (1.9) | +3.0 (1.9) | −1.7 (0.6) | −1.2 (0.6) |
+| Seed of Eternity | +1.0 (0.9) | +2.5 (0.9) | −0.1 (2.4) | +2.1 (2.2) | −2.8 (0.5) | −1.0 (0.6) |
+| Defiler's Talisman | +0.1 (1.2) | +1.4 (1.2) | −7.1 (3.1) | −2.7 (3.0) | −2.6 (0.4) | −0.5 (0.4) |
+| Ankh of Life | −0.4 (1.2) | +0.4 (1.2) | −12.5 (3.0) | −8.7 (3.0) | −2.8 (0.4) | −0.7 (0.4) |
+| Major Recombobulator | −0.9 (1.2) | −0.1 (1.2) | −14.8 (3.0) | −9.6 (3.0) | −3.1 (0.4) | −1.2 (0.4) |
+| Behemoth Bones | −1.8 (1.2) | −0.5 (1.2) | −16.4 (3.0) | −11.6 (2.8) | −2.6 (0.4) | −0.4 (0.4) |
+| Lifestone | −1.8 (1.3) | −0.8 (1.2) | −14.8 (3.0) | −10.3 (2.9) | −3.2 (0.4) | −1.4 (0.4) |
+| Lucky Shovelnose Tuft | −3.8 (1.3) | −1.4 (1.2) | −16.6 (2.9) | −14.6 (2.9) | −4.1 (0.4) | −2.0 (0.4) |
+| Mark of Resolution | −3.3 (1.2) | −2.1 (1.1) | −17.1 (3.0) | −13.4 (2.8) | −4.1 (0.3) | −2.0 (0.4) |
+| Uther's Strength | −5.2 (1.2) | −3.3 (1.2) | −24.9 (2.9) | −21.0 (2.7) | −4.1 (0.3) | −2.1 (0.4) |
+| Smoking Heart of the Mountain | −4.5 (1.2) | −3.0 (1.1) | −23.0 (3.0) | −17.5 (2.8) | −4.5 (0.4) | −2.3 (0.4) |
+| Glimmering Mithril Insignia | −4.8 (1.3) | −2.9 (1.2) | −22.8 (3.0) | −19.2 (2.9) | −4.5 (0.3) | −2.3 (0.4) |
+| Heart of the Scale | −7.2 (1.3) | −5.0 (1.2) | −27.0 (3.0) | −22.2 (2.9) | −4.7 (0.4) | −2.4 (0.5) |
+| Mark of Tyranny | −3.9 (1.0) | −3.0 (0.9) | −12.2 (2.7) | −10.5 (2.6) | −5.0 (0.5) | −2.8 (0.5) |
+| Prismcharm | −7.1 (1.2) | −4.9 (1.2) | −27.4 (2.9) | −21.9 (2.8) | −5.2 (0.3) | −3.0 (0.4) |
+| Earthen Sigil | −6.4 (1.3) | −4.3 (1.2) | −28.2 (2.9) | −23.7 (2.8) | −5.0 (0.3) | −3.0 (0.4) |
+| Toy Soldier | −5.3 (1.2) | −3.7 (1.1) | −21.7 (2.9) | −19.4 (2.8) | −5.0 (0.4) | −3.1 (0.4) |
+
+| Warden | Balanced: for Onyxia Blood Talisman | Balanced: for Seed of Eternity | Max survival: for Onyxia Blood Talisman | Max survival: for Seed of Eternity | Max threat: for Eye of the Beast | Max threat: for Adaptive Combat Assistant |
+|---|---|---|---|---|---|---|
+| Arena Grand Master | +5.2 (2.1) | +1.8 (1.8) | +7.5 (5.6) | −1.7 (4.5) | +4.8 (1.0) | −2.5 (1.0) |
+| Seed of Eternity | worn | worn | worn | worn | +6.8 (0.9) | −1.9 (0.9) |
+| Defiler's Talisman | −2.6 (2.4) | +0.8 (2.0) | −1.8 (5.4) | −7.1 (5.0) | +5.4 (0.8) | −1.6 (0.8) |
+| Behemoth Bones | −7.3 (2.3) | −6.0 (2.1) | −27.2 (5.7) | −28.5 (5.0) | +5.3 (0.8) | −2.2 (0.7) |
+| Lifestone | −6.7 (2.5) | −5.5 (2.0) | −26.5 (5.6) | −26.8 (5.0) | +4.3 (0.8) | −2.2 (0.8) |
+| Major Recombobulator | −5.3 (2.5) | −4.1 (2.1) | −19.6 (5.6) | −25.0 (5.2) | +4.3 (1.0) | −3.5 (0.8) |
+| Ankh of Life | −6.0 (2.5) | −4.3 (2.0) | −18.8 (5.7) | −25.9 (5.4) | +3.7 (1.0) | −4.6 (0.9) |
+| Lucky Shovelnose Tuft | −9.9 (2.3) | −9.4 (2.4) | −29.8 (5.4) | −37.1 (5.8) | +3.0 (0.8) | −4.9 (0.8) |
+| Mark of Tyranny | −2.2 (2.0) | −5.8 (1.5) | −13.5 (4.7) | −20.2 (3.5) | +2.9 (0.9) | −4.7 (0.9) |
+| Smoking Heart of the Mountain | −11.2 (2.4) | −9.6 (2.0) | −24.9 (5.3) | −28.8 (4.7) | +2.6 (0.8) | −4.5 (0.7) |
+| Mark of Resolution | −9.0 (2.3) | −6.5 (2.0) | −22.6 (5.3) | −25.7 (5.2) | +2.3 (0.8) | −4.7 (0.8) |
+| Heart of the Scale | −15.2 (2.3) | −13.7 (2.1) | −36.8 (5.3) | −40.0 (4.7) | +1.8 (0.7) | −5.8 (0.7) |
+| Prismcharm | −14.1 (2.3) | −12.3 (2.2) | −33.1 (5.2) | −35.9 (5.0) | +1.6 (0.7) | −5.8 (0.7) |
+| Uther's Strength | −14.8 (2.3) | −13.1 (2.2) | −34.4 (5.2) | −37.9 (4.7) | +1.5 (0.7) | −6.0 (0.7) |
+| Toy Soldier | −11.6 (2.1) | −10.6 (2.3) | −30.4 (5.0) | −40.5 (5.8) | +1.4 (0.9) | −6.8 (0.8) |
+| Earthen Sigil | −15.3 (2.3) | −14.3 (2.1) | −31.6 (5.4) | −37.1 (4.9) | +1.0 (0.8) | −6.5 (0.8) |
+| Defender's Grip Stabilizer | −1.0 (1.8) | −1.9 (1.9) | −4.1 (4.4) | −8.3 (4.6) |  | −2.6 (1.1) |
+
+The best of them again, 5,000 fights a boss on seed 12 (Bear Max survival and Warden Max survival on 12 and 13):
+
+| Preset | Trinket | For the first | For the second |
+|---|---|---|---|
+| Bear Max survival | Thunderbrew's Boot Flask | +11.2 (1.6) | +13.2 (1.9) |
+| Bear Max survival | Arena Grand Master | +9.6 (1.5) | +6.7 (1.3) |
+| Bear Max survival | Seed of Eternity | −0.8 (1.3) | +3.5 (1.0) |
+| Bear Max threat | Thunderbrew's Boot Flask | +1.7 (0.3) | +0.7 (0.3) |
+| Bear Max threat | Seed of Eternity | +2.1 (0.3) | −1.1 (0.5) |
+| Paladin Balanced | Defender's Grip Stabilizer | +1.4 (0.6) | +2.7 (0.6) |
+| Paladin Balanced | Arena Grand Master | +0.7 (0.7) | +2.4 (0.7) |
+| Paladin Balanced | Seed of Eternity | −0.0 (0.6) | +1.7 (0.6) |
+| Paladin Balanced | Defiler's Talisman | −0.2 (0.8) | +1.1 (0.8) |
+| Paladin Max survival | Defender's Grip Stabilizer | −0.7 (1.2) | +1.1 (1.1) |
+| Paladin Max survival | Arena Grand Master | +4.2 (1.6) | +6.3 (1.5) |
+| Paladin Max survival | Seed of Eternity | −2.6 (1.5) | +1.6 (1.5) |
+| Warden Balanced | Arena Grand Master | −0.3 (1.4) | −2.7 (1.3) |
+| Warden Balanced | Defiler's Talisman | −3.0 (1.5) | −3.6 (1.4) |
+| Warden Max survival | Arena Grand Master | +1.8 (2.3) | −4.5 (2.1) |
+| Warden Max threat | Seed of Eternity | +5.9 (0.5) | −1.7 (0.6) |
+| Warden Max threat | Defiler's Talisman | +5.7 (0.5) | −1.9 (0.5) |
+| Warden Max threat | Behemoth Bones | +5.4 (0.4) | −2.1 (0.4) |
+| Warden Max threat | Arena Grand Master | +5.3 (0.6) | −2.1 (0.6) |
+
+- **Seed of Eternity's use adds nothing here.** Its 252 healing goes on each heal by the heal's coefficient, and a
+  score's stand-in healer heals in a stream without spells. So its ranks are its stats alone, too low by what the
+  healers' spells would get from it. wowsims/forever's tank score leaves it out the same way.
+- Thunderbrew's Boot Flask (Alliance only) is worth its 375 Fire damage in the first 5 seconds: it raises the bear's
+  SafeDPS by about 100, and nothing else moves.
+- Every one of them beats the Warden's Eye of the Beast on Max threat, Heart of the Scale and Uther's Strength too, so
+  that slot is due a new pick.
+- Left out, since the client doesn't say enough: Ragged John's Cup (what the extra magic damage taken comes to on a
+  boss), the summons (no creature stats), Six Demon Bag (its effect is a script) and
+  the reflectors (which boss spells reflect). Highborne Research Tablet takes wowsims/forever's measured rate (EV-0131,
+  user ruling 2027-01-01).
 
 ### The threat curve
 

@@ -9,8 +9,10 @@ When the user rules on something new, add a line here with the date.
 - Every BiS answer is a Horde one. Alliance-only items are out of every gear search (user, 2026-09-22).
 - The shaman is an Orc, the paladin and the rogue are Undead, and the priest is Undead too (user,
   2026-09-22, rogue 2026-09-23, priest 2026-12-31).
-- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, and the
-  rogue Leatherworking with the second profession open (user, 2026-09-29, shaman 2026-10-06).
+- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, the
+  priest Enchanting and Tailoring, and the rogue Leatherworking with the second profession open
+  (user, 2026-09-29, shaman 2026-10-06, priest 2027-01-01). The priest's lists are made with them
+  (`professions` in `tools/rotopt/phase0_specs.json`), so Truefaith Vestments are open.
 - Crafted gear from a profession the character doesn't have is allowed only when it binds on equip,
   because then we can buy it (user, 2026-09-29).
 - Any Orc race comparison for rogue or Enhancement also gets an "Orc (axe)" row with the best axe of
@@ -54,12 +56,15 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   use for the next fight's length in game ("use same fight length we sim ... No need for trinket
   swaps in report", user, 2027-01-01).
 - The two picked trinkets of a list are the mainstays: what you wear all the time. They may have a use.
-  Chained Essence of Eranikus (10455) is a swap for when its conditions hold, so no list picks it, the
-  user's own lists included, and no DPS Report build of either faction wears it. The next best trinket
-  takes its place ("I consider eranikus to be a 'swap' I can use when conditions are met", user,
-  2027-01-01). Every list still ranks it and marks the conditions it wins under, for Auto Swap and the
-  usables. It's `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops
-  a report run or publish with a build that wears it. Ask the user before another trinket gets it.
+  Some trinkets are only swaps for when their conditions hold: Chained Essence of Eranikus (10455),
+  Cannonball Runner (13382), Smokey's Lighter (13171), Barov Peasant Caller (14022) and Everlook
+  Pathcarver (274759). They do almost nothing until pressed. No list picks one, the user's own lists
+  included, and no DPS Report build of either faction wears one. The next best trinket takes its place
+  ("I consider eranikus to be a 'swap' I can use when conditions are met", user, 2027-01-01). Every list
+  still ranks them and marks the conditions they win under, for Auto Swap and the usables. They are
+  `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or
+  publish with a build that wears one or a list that picks one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
+  user before another trinket becomes a swap.
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
 - A use counts in the main rank, so a trinket with a strong use can be the overall BiS. Items with a
