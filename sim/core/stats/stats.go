@@ -410,11 +410,11 @@ type PseudoStats struct {
 	FiveSecondRuleRefreshTime time.Duration // last time a spell was cast
 	SpiritRegenRateCasting    float64       // percentage of spirit regen allowed during casting. Spell effect MOD_MANA_REGEN_INTERRUPT (134)
 
-	// Both of these are currently only used for innervate.
+	// Innervate and Evocation set both.
 	ForceFullSpiritRegen  bool    // If set, automatically uses full spirit regen regardless of FSR refresh time.
 	SpiritRegenMultiplier float64 // Multiplier on spirit portion of mana regen. For spell effect MOD_POWER_REGEN_PERCENT (110)
 
-	// Under Forever, aura 110 (Innervate, Read Leyline's Energized) multiplies the MP5 too, except
+	// Under Forever, aura 110 (Innervate, Evocation, Read Leyline's Energized) multiplies the MP5 too, except
 	// the share a periodic energize aura ticks (Blessing of Wisdom, Mana Spring), which keeps its
 	// own amount (EV-0114 of wowsims/forever). MP5RegenMultiplier is that multiplier on the MP5,
 	// and EnergizeMP5 the share it leaves alone.

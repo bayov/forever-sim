@@ -719,19 +719,54 @@
                       }
                     },
                     "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentRage": {}
-                        },
-                        "op": "OpLt",
-                        "rhs": {
-                          "const": {
-                            "val": "50"
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentRage": {}
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "50"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "isExecutePhase": {
+                                    "threshold": "E20"
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "spellUsesRemaining": {
+                                        "spellId": {
+                                          "spellId": 2687
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "1"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           }
-                        }
+                        ]
                       }
                     }
-                  }
+                  },
+                  "notes": "The fight's last Bloodrage waits for the execute phase."
                 },
                 {
                   "action": {
@@ -1247,7 +1282,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

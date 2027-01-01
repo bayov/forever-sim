@@ -14,17 +14,28 @@ func (mage *Mage) registerEvocationCD() {
 	tickLength := time.Millisecond * 250
 	maxTicks := int32(channelTime / tickLength)
 
+	// Evocation is aura 110 (MOD_POWER_REGEN_PERCENT), like Innervate. Under Forever it multiplies the
+	// mana per 5 sec of gear and flat auras as well as the Spirit regen, and the periodic energizes
+	// (Blessing of Wisdom, Mana Spring) tick the same as outside it (user ruling 2027-01-01, Forever's
+	// Warcraft Logs: 15.99 [15.98, 16.02] times the regen over 65 channels of 32 mages, the gear's MP5
+	// at 0.99 [0.96, 1.02] of its full share; 544 energize ticks unchanged). wowsims/forever scales the
+	// Spirit regen only, and so did ours before.
+	const regenBonus = 15
+	mp5Bonus := core.TernaryFloat64(mage.Env.IsForever(), regenBonus, 0)
+
 	manaRegenAura := mage.RegisterAura(core.Aura{
 		Label:    core.EvocationRegenLabel,
 		ActionID: actionID,
 		Duration: core.NeverExpires,
 		OnGain: func(aura *core.Aura, sim *core.Simulation) {
-			mage.PseudoStats.SpiritRegenMultiplier += 15
+			mage.PseudoStats.SpiritRegenMultiplier += regenBonus
+			mage.PseudoStats.MP5RegenMultiplier += mp5Bonus
 			mage.PseudoStats.ForceFullSpiritRegen = true
 			mage.UpdateManaRegenRates()
 		},
 		OnExpire: func(aura *core.Aura, sim *core.Simulation) {
-			mage.PseudoStats.SpiritRegenMultiplier -= 15
+			mage.PseudoStats.SpiritRegenMultiplier -= regenBonus
+			mage.PseudoStats.MP5RegenMultiplier -= mp5Bonus
 			// An Innervate still running keeps its full regen.
 			mage.PseudoStats.ForceFullSpiritRegen = mage.GetActiveAuraWithTag(core.InnervateAuraTag) != nil
 			mage.UpdateManaRegenRates()

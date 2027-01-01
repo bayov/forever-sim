@@ -723,11 +723,11 @@ func DropJudgementOfWisdom(sim *Simulation, target *Unit, caster *Unit) {
 // DropJudgementOfTheCrusader is the same for caster's Judgement of the Crusader.
 func DropJudgementOfTheCrusader(sim *Simulation, target *Unit, caster *Unit) {
 	jotc := target.Env.judgementsOfTheCrusader[target]
-	if jotc == nil || jotc.caster != caster {
-		return
+	if jotc != nil && jotc.caster == nil {
+		jotc = jotc.stronger
 	}
-	if aura := target.GetAura("Judgement of the Crusader"); aura != nil {
-		aura.Deactivate(sim)
+	if jotc != nil && jotc.caster == caster {
+		jotc.aura.Deactivate(sim)
 	}
 }
 
@@ -748,12 +748,18 @@ func JudgementOfLightAura(target *Unit) *Aura {
 }
 
 // judgementOfTheCrusader is one target's Judgement of the Crusader. It is one debuff per
-// target: the last paladin to judge sets its bonus, and that paladin's melee hits refresh it.
+// target, the strongest paladin's (JudgeTheCrusader), and that paladin's melee hits refresh it.
 type judgementOfTheCrusader struct {
-	caster  *Unit   // who judged last; nil while the settings' permanent one is up
+	aura    *Aura
+	caster  *Unit   // whose judgement it is; nil for the settings' permanent one
 	bonus   float64 // the bonus the next activation adds
 	applied float64 // the bonus it added when it went up
 	judges  []*Unit // every paladin that can judge it
+
+	// On the settings' permanent one: a stronger paladin's, up over it while that paladin keeps it
+	// up. It adds only what it has over the settings' bonus, its under. nil when none is stronger.
+	stronger *judgementOfTheCrusader
+	under    float64
 }
 
 // bonus is the Holy damage taken the judgement adds, duration how long it lasts before
@@ -762,12 +768,15 @@ type judgementOfTheCrusader struct {
 // JudgeTheCrusader, so the bonus and the refreshes are that paladin's.
 func JudgementOfTheCrusaderAura(caster *Unit, target *Unit, bonus float64, duration time.Duration) *Aura {
 	env := target.Env
-	if aura := target.GetAura("Judgement of the Crusader"); aura != nil {
+	if jotc := env.judgementsOfTheCrusader[target]; jotc != nil {
 		if caster != nil {
-			jotc := env.judgementsOfTheCrusader[target]
 			jotc.judges = append(jotc.judges, caster)
+			if jotc.caster == nil && jotc.stronger == nil && weakerJudgement(jotc.bonus, bonus) {
+				jotc.stronger = &judgementOfTheCrusader{caster: caster, bonus: bonus, under: jotc.bonus}
+				jotc.stronger.register(target, "Judgement of the Crusader (stronger)", ActionID{SpellID: 20303, Tag: 1}, duration)
+			}
 		}
-		return aura
+		return jotc.aura
 	}
 
 	jotc := &judgementOfTheCrusader{caster: caster, bonus: bonus}
@@ -778,15 +787,18 @@ func JudgementOfTheCrusaderAura(caster *Unit, target *Unit, bonus float64, durat
 		env.judgementsOfTheCrusader = make(map[*Unit]*judgementOfTheCrusader)
 	}
 	env.judgementsOfTheCrusader[target] = jotc
+	return jotc.register(target, "Judgement of the Crusader", ActionID{SpellID: 20303}, duration)
+}
 
-	return target.RegisterAura(Aura{
-		Label:    "Judgement of the Crusader",
-		ActionID: ActionID{SpellID: 20303},
+func (jotc *judgementOfTheCrusader) register(target *Unit, label string, actionID ActionID, duration time.Duration) *Aura {
+	jotc.aura = target.RegisterAura(Aura{
+		Label:    label,
+		ActionID: actionID,
 		Tag:      JudgementAuraTag,
 		Duration: duration,
 
 		OnGain: func(aura *Aura, sim *Simulation) {
-			jotc.applied = jotc.bonus
+			jotc.applied = jotc.bonus - jotc.under
 			aura.Unit.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly] += jotc.applied
 		},
 		OnExpire: func(aura *Aura, sim *Simulation) {
@@ -806,6 +818,7 @@ func JudgementOfTheCrusaderAura(caster *Unit, target *Unit, bonus float64, durat
 			}
 		},
 	})
+	return jotc.aura
 }
 
 // refreshesJudgement says whether the judging paladin's hit refreshes its Judgement of the
@@ -824,19 +837,39 @@ func refreshesJudgement(spell *Spell, result *SpellResult) bool {
 	return spell.ProcMask.Matches(ProcMaskMelee)
 }
 
-// JudgeTheCrusader puts caster's Judgement of the Crusader on aura's target. Another
-// paladin's is replaced. The settings' permanent one stays.
+// JudgeTheCrusader puts caster's Judgement of the Crusader on aura's target. The strongest
+// counts (user ruling 2027-01-01, Forever's Warcraft Logs): a weaker judgement does nothing while
+// another paladin's stronger one is up (0 of 8 went on in one fight, 161 over 194, and all 11
+// takeovers between unequal ones went up), and an equal or stronger one replaces it (equal pairs
+// swapped 626 times). wowsims/forever lets the strongest win too. Before, the last one won.
+//
+// The settings' permanent one always stays. A stronger paladin's (Libram of Fervor, the PvP gloves)
+// goes up over it, and it counts again when that one runs out.
 func JudgeTheCrusader(sim *Simulation, aura *Aura, caster *Unit, bonus float64) {
 	jotc := aura.Unit.Env.judgementsOfTheCrusader[aura.Unit]
-	if aura.IsActive() && jotc.caster == nil {
+	if jotc.caster == nil && aura.IsActive() {
 		aura.Activate(sim)
-		return
+		if jotc.stronger == nil || !weakerJudgement(jotc.bonus, bonus) {
+			return
+		}
+		jotc = jotc.stronger
 	}
-	if aura.IsActive() && (jotc.caster != caster || jotc.bonus != bonus) {
-		aura.Deactivate(sim)
+	if jotc.aura.IsActive() {
+		if jotc.caster != caster && weakerJudgement(bonus, jotc.bonus) {
+			return
+		}
+		if jotc.caster != caster || jotc.bonus != bonus {
+			jotc.aura.Deactivate(sim)
+		}
 	}
 	jotc.caster, jotc.bonus = caster, bonus
-	aura.Activate(sim)
+	jotc.aura.Activate(sim)
+}
+
+// weakerJudgement says whether a judgement with bonus a is weaker than one with bonus b, by more
+// than rounding (a paladin's 161 is 140 x 1.15).
+func weakerJudgement(a, b float64) bool {
+	return a < b-0.01
 }
 
 func CurseOfElementsAura(target *Unit) *Aura {

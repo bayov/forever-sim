@@ -115,8 +115,13 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Slice and Dice up at any combo points, refresh at 5 when it is about to drop or when Adrenaline Rush is waiting on a longer one.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "rank": 2,
+                        "spellId": 6774
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
@@ -125,10 +130,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "1"
@@ -141,8 +146,8 @@
                                     "val": {
                                       "auraIsActive": {
                                         "auraId": {
-                                          "spellId": 6774,
-                                          "rank": 2
+                                          "rank": 2,
+                                          "spellId": 6774
                                         }
                                       }
                                     }
@@ -150,10 +155,10 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "6s"
@@ -169,10 +174,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -182,15 +187,15 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "auraRemainingTime": {
                                         "auraId": {
-                                          "spellId": 6774,
-                                          "rank": 2
+                                          "rank": 2,
+                                          "spellId": 6774
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "1s"
@@ -200,10 +205,10 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "9s"
@@ -219,10 +224,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -245,19 +250,19 @@
                                             },
                                             {
                                               "cmp": {
-                                                "op": "OpGt",
                                                 "lhs": {
                                                   "spellUsesRemaining": {
-                                                    "spellId": {
-                                                      "spellId": 13750
-                                                    },
                                                     "minTimeLeft": {
                                                       "const": {
                                                         "val": "15s"
                                                       }
+                                                    },
+                                                    "spellId": {
+                                                      "spellId": 13750
                                                     }
                                                   }
                                                 },
+                                                "op": "OpGt",
                                                 "rhs": {
                                                   "const": {
                                                     "val": "0"
@@ -267,18 +272,17 @@
                                             },
                                             {
                                               "cmp": {
-                                                "op": "OpLt",
                                                 "lhs": {
                                                   "math": {
-                                                    "op": "OpAdd",
                                                     "lhs": {
                                                       "auraRemainingTime": {
                                                         "auraId": {
-                                                          "spellId": 6774,
-                                                          "rank": 2
+                                                          "rank": 2,
+                                                          "spellId": 6774
                                                         }
                                                       }
                                                     },
+                                                    "op": "OpAdd",
                                                     "rhs": {
                                                       "spellTimeToReady": {
                                                         "spellId": {
@@ -288,6 +292,7 @@
                                                     }
                                                   }
                                                 },
+                                                "op": "OpLt",
                                                 "rhs": {
                                                   "const": {
                                                     "val": "1s"
@@ -300,12 +305,12 @@
                                       },
                                       {
                                         "cmp": {
-                                          "op": "OpLt",
                                           "lhs": {
                                             "const": {
                                               "val": "1"
                                             }
                                           },
+                                          "op": "OpLt",
                                           "rhs": {
                                             "const": {
                                               "val": "0"
@@ -321,27 +326,26 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 6774,
-                        "rank": 2
-                      }
                     }
-                  }
+                  },
+                  "notes": "Slice and Dice up at any combo points, refresh at 5 when it is about to drop or when Adrenaline Rush is waiting on a longer one."
                 },
                 {
-                  "notes": "Adrenaline Rush anchors the big window. Cast it low on energy so none of the extra regen is wasted.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 13750
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "currentEnergy": {}
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "const": {
                                   "val": "49"
@@ -351,15 +355,15 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "auraRemainingTime": {
                                   "auraId": {
-                                    "spellId": 6774,
-                                    "rank": 2
+                                    "rank": 2,
+                                    "spellId": 6774
                                   }
                                 }
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "1s"
@@ -369,27 +373,27 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 13750
-                      }
                     }
-                  }
+                  },
+                  "notes": "Adrenaline Rush anchors the big window. Cast it low on energy so none of the extra regen is wasted."
                 },
                 {
-                  "notes": "Blade Flurry is auto attack speed and does not feed the energy window, so it goes on cooldown.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 13877
                       }
                     }
-                  }
+                  },
+                  "notes": "Blade Flurry is auto attack speed and does not feed the energy window, so it goes on cooldown."
                 },
                 {
-                  "notes": "Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 14177
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -398,10 +402,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "5"
@@ -411,10 +415,10 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentEnergy": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "spellCurrentCost": {
                                         "spellId": {
@@ -429,15 +433,15 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "auraRemainingTime": {
                                   "auraId": {
-                                    "spellId": 6774,
-                                    "rank": 2
+                                    "rank": 2,
+                                    "spellId": 6774
                                   }
                                 }
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "6s"
@@ -452,10 +456,10 @@
                                   "vals": [
                                     {
                                       "cmp": {
-                                        "op": "OpGe",
                                         "lhs": {
                                           "currentComboPoints": {}
                                         },
+                                        "op": "OpGe",
                                         "rhs": {
                                           "const": {
                                             "val": "5"
@@ -478,19 +482,19 @@
                                                 },
                                                 {
                                                   "cmp": {
-                                                    "op": "OpGt",
                                                     "lhs": {
                                                       "spellUsesRemaining": {
-                                                        "spellId": {
-                                                          "spellId": 13750
-                                                        },
                                                         "minTimeLeft": {
                                                           "const": {
                                                             "val": "15s"
                                                           }
+                                                        },
+                                                        "spellId": {
+                                                          "spellId": 13750
                                                         }
                                                       }
                                                     },
+                                                    "op": "OpGt",
                                                     "rhs": {
                                                       "const": {
                                                         "val": "0"
@@ -500,18 +504,17 @@
                                                 },
                                                 {
                                                   "cmp": {
-                                                    "op": "OpLt",
                                                     "lhs": {
                                                       "math": {
-                                                        "op": "OpAdd",
                                                         "lhs": {
                                                           "auraRemainingTime": {
                                                             "auraId": {
-                                                              "spellId": 6774,
-                                                              "rank": 2
+                                                              "rank": 2,
+                                                              "spellId": 6774
                                                             }
                                                           }
                                                         },
+                                                        "op": "OpAdd",
                                                         "rhs": {
                                                           "spellTimeToReady": {
                                                             "spellId": {
@@ -521,6 +524,7 @@
                                                         }
                                                       }
                                                     },
+                                                    "op": "OpLt",
                                                     "rhs": {
                                                       "const": {
                                                         "val": "1s"
@@ -533,12 +537,12 @@
                                           },
                                           {
                                             "cmp": {
-                                              "op": "OpLt",
                                               "lhs": {
                                                 "const": {
                                                   "val": "1"
                                                 }
                                               },
+                                              "op": "OpLt",
                                               "rhs": {
                                                 "const": {
                                                   "val": "0"
@@ -556,45 +560,45 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 14177
-                      }
                     }
-                  }
+                  },
+                  "notes": "Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate."
                 },
                 {
-                  "notes": "Gnome. Eureka! on cooldown: for 8 sec, abilities cost 10% less and hit 10% harder. Other races can ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1259812
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpGe",
                         "lhs": {
                           "auraRemainingTime": {
                             "auraId": {
-                              "spellId": 6774,
-                              "rank": 2
+                              "rank": 2,
+                              "spellId": 6774
                             }
                           }
                         },
+                        "op": "OpGe",
                         "rhs": {
                           "const": {
                             "val": "8s"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1259812
-                      }
                     }
-                  }
+                  },
+                  "notes": "Gnome. Eureka! on cooldown: for 8 sec, abilities cost 10% less and hit 10% harder. Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Orc. Blood Fury waits for Adrenaline Rush when the wait costs no use. Other races can ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20572
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -604,25 +608,25 @@
                                 {
                                   "auraIsActive": {
                                     "auraId": {
-                                      "spellId": 13750
+                                      "spellId": 13877
                                     }
                                   }
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpEq",
                                     "lhs": {
                                       "spellUsesRemaining": {
-                                        "spellId": {
-                                          "spellId": 13750
-                                        },
                                         "minTimeLeft": {
                                           "const": {
                                             "val": "15s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 13877
                                         }
                                       }
                                     },
+                                    "op": "OpEq",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -632,16 +636,12 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "spellUsesLostByDelay": {
-                                        "spellId": {
-                                          "spellId": 20572
-                                        },
                                         "delay": {
                                           "spellTimeToReady": {
                                             "spellId": {
-                                              "spellId": 13750
+                                              "spellId": 13877
                                             }
                                           }
                                         },
@@ -649,9 +649,13 @@
                                           "const": {
                                             "val": "15s"
                                           }
+                                        },
+                                        "spellId": {
+                                          "spellId": 20572
                                         }
                                       }
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "0"
@@ -664,17 +668,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20572
-                      }
                     }
-                  }
+                  },
+                  "notes": "Orc. Blood Fury waits for Blade Flurry when the wait costs no use. Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Night Elf. Elune's Light waits for Adrenaline Rush when the wait costs no use. Other races can ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1259799
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
@@ -687,19 +691,19 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpEq",
                               "lhs": {
                                 "spellUsesRemaining": {
-                                  "spellId": {
-                                    "spellId": 13750
-                                  },
                                   "minTimeLeft": {
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "spellId": 13750
                                   }
                                 }
                               },
+                              "op": "OpEq",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -709,12 +713,8 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "spellId": 1259799
-                                  },
                                   "delay": {
                                     "spellTimeToReady": {
                                       "spellId": {
@@ -726,9 +726,13 @@
                                     "const": {
                                       "val": "15s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "spellId": 1259799
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -738,16 +742,11 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1259799
-                      }
                     }
-                  }
+                  },
+                  "notes": "Night Elf. Elune's Light waits for Adrenaline Rush when the wait costs no use. Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Troll. Berserking is auto attack speed, so it goes on cooldown. Other races can ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
@@ -755,99 +754,104 @@
                         "tag": 2
                       }
                     }
-                  }
+                  },
+                  "notes": "Troll. Berserking is auto attack speed, so it goes on cooldown. Other races can ignore the warning on this line."
                 },
                 {
-                  "notes": "Earthstrike on cooldown. Without the trinket ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "itemId": 21180
                       }
                     }
-                  }
+                  },
+                  "notes": "Earthstrike on cooldown. Without the trinket ignore the warning on this line."
                 },
                 {
-                  "notes": "The on-use trinket on cooldown. Without the trinket ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "itemId": 10455
                       }
                     }
-                  }
+                  },
+                  "notes": "The on-use trinket on cooldown. Without the trinket ignore the warning on this line."
                 },
                 {
-                  "notes": "Thistle Tea when there is room for the 100 energy.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 7676
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLe",
                         "lhs": {
                           "currentEnergy": {}
                         },
+                        "op": "OpLe",
                         "rhs": {
                           "const": {
                             "val": "10"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "itemId": 7676
-                      }
                     }
-                  }
+                  },
+                  "notes": "Thistle Tea when there is room for the 100 energy."
                 },
                 {
-                  "notes": "Goblin Sapper Charge on cooldown once Slice and Dice is up.",
                   "action": {
-                    "condition": {
-                      "auraIsActive": {
-                        "auraId": {
-                          "spellId": 6774,
-                          "rank": 2
-                        }
-                      }
-                    },
                     "castSpell": {
                       "spellId": {
                         "itemId": 10646
                       }
+                    },
+                    "condition": {
+                      "auraIsActive": {
+                        "auraId": {
+                          "rank": 2,
+                          "spellId": 6774
+                        }
+                      }
                     }
-                  }
+                  },
+                  "notes": "Goblin Sapper Charge on cooldown once Slice and Dice is up."
                 },
                 {
-                  "notes": "Goblin Land Mine right after a main hand swing, so its 1 sec cast loses no swing time.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 4395
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "auraIsActive": {
                               "auraId": {
-                                "spellId": 6774,
-                                "rank": 2
+                                "rank": 2,
+                                "spellId": 6774
                               }
                             }
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "autoTimeToNext": {
                                   "autoType": "MainHand"
                                 }
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "math": {
-                                  "op": "OpSub",
                                   "lhs": {
                                     "autoSwingTime": {
                                       "autoType": "MainHand"
                                     }
                                   },
+                                  "op": "OpSub",
                                   "rhs": {
                                     "const": {
                                       "val": "0.4s"
@@ -859,30 +863,31 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "itemId": 4395
-                      }
                     }
-                  }
+                  },
+                  "notes": "Goblin Land Mine right after a main hand swing, so its 1 sec cast loses no swing time."
                 },
                 {
-                  "notes": "Anything not listed above (trinkets).",
                   "action": {
+                    "autocastOtherCooldowns": {},
                     "condition": {
                       "auraIsActive": {
                         "auraId": {
-                          "spellId": 6774,
-                          "rank": 2
+                          "rank": 2,
+                          "spellId": 6774
                         }
                       }
-                    },
-                    "autocastOtherCooldowns": {}
-                  }
+                    }
+                  },
+                  "notes": "Anything not listed above (trinkets)."
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 31016
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
@@ -891,10 +896,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "4"
@@ -908,17 +913,17 @@
                                       {
                                         "auraIsActive": {
                                           "auraId": {
-                                            "spellId": 6774,
-                                            "rank": 2
+                                            "rank": 2,
+                                            "spellId": 6774
                                           }
                                         }
                                       },
                                       {
                                         "cmp": {
-                                          "op": "OpGe",
                                           "lhs": {
                                             "currentEnergy": {}
                                           },
+                                          "op": "OpGe",
                                           "rhs": {
                                             "const": {
                                               "val": "79"
@@ -928,10 +933,10 @@
                                       },
                                       {
                                         "cmp": {
-                                          "op": "OpLt",
                                           "lhs": {
                                             "remainingTime": {}
                                           },
+                                          "op": "OpLt",
                                           "rhs": {
                                             "const": {
                                               "val": "6s"
@@ -950,10 +955,10 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGe",
                                     "lhs": {
                                       "currentComboPoints": {}
                                     },
+                                    "op": "OpGe",
                                     "rhs": {
                                       "const": {
                                         "val": "1"
@@ -963,10 +968,10 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "const": {
                                         "val": "3s"
@@ -979,46 +984,41 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 31016
-                      }
                     }
                   }
                 },
                 {
-                  "notes": "Shank on cooldown at 65 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 1329549
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLe",
                         "lhs": {
                           "currentEnergy": {}
                         },
+                        "op": "OpLe",
                         "rhs": {
                           "const": {
                             "val": "65"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 1329549
-                      }
                     }
-                  }
+                  },
+                  "notes": "Shank on cooldown at 65 energy or less, so the Energy it gives back fits; with Venom it also keeps the poisons' buff up."
                 },
                 {
-                  "notes": "Backstab whenever it is affordable.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 25300
                       }
                     }
-                  }
+                  },
+                  "notes": "Backstab whenever it is affordable."
                 }
               ]
             },
@@ -1139,7 +1139,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {
