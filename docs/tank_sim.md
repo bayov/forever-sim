@@ -1083,8 +1083,9 @@ The best of them again, 5,000 fights a boss on seed 12 (Bear Max survival and Wa
 - Every one of them beats the Warden's Eye of the Beast on Max threat, Heart of the Scale and Uther's Strength too, so
   that slot is due a new pick.
 - Left out, since the client doesn't say enough: Ragged John's Cup (what the extra magic damage taken comes to on a
-  boss), the summons (no creature stats), Six Demon Bag (its effect is a script), the reflectors (which boss spells reflect) and
-  Highborne Research Tablet (no proc rate; wowsims/forever measured 2.95 a minute, EV-0131).
+  boss), the summons (no creature stats), Six Demon Bag (its effect is a script) and
+  the reflectors (which boss spells reflect). Highborne Research Tablet takes wowsims/forever's measured rate (EV-0131,
+  user ruling 2027-01-01).
 
 ### The threat curve
 
