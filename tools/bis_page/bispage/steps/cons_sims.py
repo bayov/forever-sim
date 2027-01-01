@@ -61,9 +61,12 @@ def bis_request(ctx):
 def apply_job(req, changes):
     """A copy of the request with a job's changes: {"player.consumes.flask": "X"} sets a value (making the
     objects on the way), a null value removes the key. Paths start at the request, and "player." is the
-    first player."""
+    first player. "cast" has the rotation use something, see add_cast."""
     req = copy.deepcopy(req)
     for path, val in changes.items():
+        if path == 'cast':
+            add_cast(req['raid']['parties'][0]['players'][0]['rotation'], val)
+            continue
         parts = path.split('.')
         node = req['raid']['parties'][0]['players'][0] if parts[0] == 'player' else req
         if parts[0] == 'player':
@@ -75,6 +78,25 @@ def apply_job(req, changes):
         else:
             node[parts[-1]] = val
     return req
+
+
+def add_cast(rotation, cast):
+    """Has the rotation cast {"spellId": ..., "condition": ...} (an APL castSpell, the condition optional). A rotation
+    without autocastOtherCooldowns, like the tanks', only uses what it lists, so a consumable it doesn't list would
+    sim as worth nothing. A rotation that casts it already gets the condition, and otherwise it goes after the last
+    item the rotation uses, so its trinkets and potion still come first."""
+    def spell(row):
+        return row['action'].get('castSpell', {}).get('spellId', {})
+    rows, at = rotation['priorityList'], 0
+    for i, row in enumerate(rows):
+        if spell(row) == cast['spellId']:
+            if cast.get('condition'):
+                row['action']['condition'] = copy.deepcopy(cast['condition'])
+            return
+        if 'itemId' in spell(row) or 'otherId' in spell(row):
+            at = i + 1
+    rows.insert(at, {'action': {**({'condition': copy.deepcopy(cast['condition'])} if cast.get('condition') else {}),
+                                'castSpell': {'spellId': dict(cast['spellId'])}}})
 
 
 def in_request(req, changes):
@@ -104,8 +126,6 @@ def run(ctx, work):
     data = slots_data(ctx)
     iters = cfg_of(ctx).get('iters', 100000)
     req = bis_request(ctx)
-    apl = os.path.join(work, 'apl.json')
-    json.dump(req['raid']['parties'][0]['players'][0]['rotation'], open(apl, 'w'))
     names = sim_jobs(data)
     missing = [n for n in names if n not in data['jobs']]
     if missing:
@@ -118,7 +138,10 @@ def run(ctx, work):
 
     def one(name):
         p = os.path.join(work, name + '.json')
-        json.dump(apply_job(req, data['jobs'][name]), open(p, 'w'))
+        job = apply_job(req, data['jobs'][name])
+        json.dump(job, open(p, 'w'))
+        apl = os.path.join(work, name + '.apl.json')
+        json.dump(job['raid']['parties'][0]['players'][0]['rotation'], open(apl, 'w'))
         r, out = core.run_rotopt(ctx, p, apl, iters, env={'GOMAXPROCS': '1'})
         open(os.path.join(work, name + '.out'), 'w').write(out)
         if not r:

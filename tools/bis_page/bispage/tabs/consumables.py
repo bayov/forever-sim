@@ -219,7 +219,7 @@ def slot_rows(ctx, cfg, data):
                 price_exact=(inf.get('price_exact') or pg or 0.01) if pg is not None else None,
                 price_date=inf.get('price_date'), price_kind=inf.get('price_kind') or 'ah',
                 price_how=inf.get('price_how', ''), note=it.get('note', ''),
-                cur=cons_sims.in_request(req, data['jobs'][it['sim'][0]]) if req else bool(it.get('cur')),
+                cur=cons_sims.in_request(req, data['jobs'][it['sim'][0]]) if req and it.get('sim') else bool(it.get('cur')),
                 blocks=it.get('blocks'), _it=it))
         rows.sort(key=lambda r: (-round(r['dps'], 1), AV_RANK[r['avail']]))
         now = sorted([r for r in rows if r['avail'] == 'now'], key=lambda r: (-round(r['dps'], 1), not r['cur'], r['price'] or 0))

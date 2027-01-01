@@ -57,7 +57,7 @@ class ConsumablesTest(unittest.TestCase):
             left = dict(req['raid']['parties'][0]['players'][0]['consumes'])
             for s in self.data['slots']:
                 for it in s['items']:
-                    job = self.data['jobs'][it['sim'][0]]
+                    job = self.data['jobs'][it['sim'][0]] if it.get('sim') else None
                     if cons_sims.in_request(req, job):
                         for path in job:
                             left.pop(path.split('.')[2], None)
@@ -68,6 +68,21 @@ class ConsumablesTest(unittest.TestCase):
         self.assertTrue(cons_sims.in_request(req, {'player.consumes.flask': 'A'}))
         self.assertFalse(cons_sims.in_request(req, {'player.consumes.flask': 'B'}))
         self.assertFalse(cons_sims.in_request(req, {}))
+
+    def test_cast(self):
+        mine, sapper = {'itemId': 4395}, {'itemId': 10646}
+        rows = lambda *ids: [{'action': {'castSpell': {'spellId': i}}} for i in ids]
+        rot = {'priorityList': rows({'spellId': 2687}, sapper, {'spellId': 23925})}
+        req = {'raid': {'parties': [{'players': [{'rotation': rot}]}]}}
+        got = lambda r: r['raid']['parties'][0]['players'][0]['rotation']['priorityList']
+        added = cons_sims.apply_job(req, {'cast': {'spellId': mine, 'condition': {'not': 1}}})
+        self.assertEqual([r['action']['castSpell']['spellId'] for r in got(added)],
+                         [{'spellId': 2687}, sapper, mine, {'spellId': 23925}])
+        self.assertEqual(got(added)[2]['action']['condition'], {'not': 1})
+        # One the rotation has already isn't added twice: only its condition changes.
+        timed = cons_sims.apply_job(req, {'cast': {'spellId': sapper, 'condition': {'not': 1}}})
+        self.assertEqual((len(got(timed)), got(timed)[1]['action']['condition']), (3, {'not': 1}))
+        self.assertEqual(len(got(req)), 3)
 
     def test_uses(self):
         self.assertEqual(consumables.uses_of({'id': 1}, {'uses': {'every': 60, 'src': 'x'}}, {}, [27, 124]), (2.0, 'x'))
