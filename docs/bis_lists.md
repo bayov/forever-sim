@@ -702,6 +702,11 @@ scored as listed, and again with our pick in place of what a player can't get in
 online item goes alone into our set, trinkets and rings too. A difference counts as a win only past 3
 standard errors and 0.5 DPS or points.
 
+A page may link a crafted tier piece and mean the raid one of the same name, so such a set is scored both
+ways and compared by the better one, and the report says which. An item the class can't wear leaves its
+slot to our pick. Sites that copy each other (`copyClusters` in `diff.json`) count as one set, the best of
+them.
+
 For each online item the report says what our list did with it: ranked it, simmed it but left it off,
 cut it before the full sims (the shortlist), left it out by a rule, or never had it in the pool. The
 reasons come from the search's own rules (`rotopt -gear-pool-why`, `pool_why.go`). It also

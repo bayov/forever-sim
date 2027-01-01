@@ -98,9 +98,14 @@ def test_class_and_slot_rules():
     c, facts = context()
     facts[201]["reasons"] = [{"rule": "class", "why": "the class can't wear plate"}]
     facts[203]["slots"] = ["chest"]
-    b = ob.build_set(c, facts, PAGE)
-    assert b["listed"][0] == 1 and b["listed"][2] == 3
-    assert [s["why"] for s in b["skipped"]] == ["the class can't wear plate", "goes in chest, not here"]
+    facts[204]["slots"] = []
+    # An item the class can't wear gives the slot to our pick, whatever the page ranks under it.
+    b = ob.build_set(c, facts, page(head=[201, 101]))
+    assert b["listed"][0] == 1 and b["listed"][2] == 3 and b["listed"][3] == 4
+    assert [(s["id"], s["by"], s["why"]) for s in b["unwearable"]] == [
+        (201, 1, "the class can't wear plate"), (204, 4, "the class can't wear it")]
+    assert [s["why"] for s in b["skipped"]] == ["goes in chest, not here"]
+    assert [s["slot"] for s in b["filled"]] == ["shoulder"]
 
 
 def test_third_artisans_tier_piece_is_passed_over():
@@ -257,6 +262,36 @@ def test_pages_with_the_same_set_are_scored_once(monkeypatch, tmp_path):
     assert l["sets"][0]["scores"]["obtainable"]["diff"] == 200 * 17
     assert l["sets"][-1]["scores"]["listed"]["diff"] == 0
     assert "one, two |" in ob.markdown([{"spec": "test", "notes": [], "lists": [l]}], 1)
+
+
+def test_crafted_tier_pieces_are_scored_both_ways(monkeypatch, tmp_path):
+    tier = {"name": "Spaulders", "setId": 7}
+    crafted = {**tier, "ilvl": 60, "sources": [{"crafted": {}}]}
+    c, facts = context(i203=crafted)
+    c.items[903] = {"id": 903, **tier, "ilvl": 70, "sources": [{"drop": {}}]}
+    c.items[904] = {"id": 904, **tier, "ilvl": 75, "setId": 8}  # another set's piece of that name
+    facts[903] = dict(facts[203])
+    assert ob.raid_twin(c, 203) == 903 and not ob.raid_twin(c, 903) and not ob.raid_twin(c, 201)
+    sets = [{"source": "one", "slots": PAGE}, {"source": "two", "slots": page(shoulder=[903])}, {"source": "three", "slots": page(head=[101])}]
+    l = score_without_sims(monkeypatch, tmp_path, c, facts, sets)
+    one = next(s for s in l["sets"] if s["source"] == "one")
+    assert one["version"] == "with the raid versions" and one["scores"]["obtainable"]["diff"] == 200 * 17 + 700
+    assert [(o["version"], o["scores"]["obtainable"]["diff"]) for o in one["other"]] == [("as linked", 200 * 17)]
+    assert not next(s for s in l["sets"] if s["source"] == "two")["other"]
+    text = ob.markdown([{"spec": "test", "notes": [], "lists": [l]}], 1)
+    assert "one: better with the raid versions (+4100.0" in text and "as linked +3400.0" in text
+
+
+def test_sites_that_copy_each_other_count_once(monkeypatch, tmp_path):
+    c, facts = context()
+    monkeypatch.setattr(ob, "item_facts", lambda *_: facts)
+    sets = [{"source": "one", "slots": page(head=[101])}, {"source": "two", "slots": PAGE}, {"source": "three", "slots": page(head=[1])}]
+    l = score_without_sims(monkeypatch, tmp_path, c, facts, sets)
+    assert len(l["sets"]) == 3
+    l["sets"] = ob.merge_copies(l["sets"], [["one", "two"]])
+    assert [(s["source"], [x["source"] for x in s["copies"]]) for s in l["sets"]] == [("two", ["one"]), ("three", [])]
+    text = ob.markdown([{"spec": "test", "notes": [], "lists": [l]}], 1)
+    assert "two; near copies: one |" in text and "3 online sets, 2 of them different" in text
 
 
 def test_a_spec_with_nothing_to_compare_is_reported(tmp_path):

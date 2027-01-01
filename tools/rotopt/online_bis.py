@@ -181,6 +181,30 @@ def same_name(c, iid):
     return [[i, c.items[i].get("ilvl", 0)] for i in sorted(c.by_name[item["name"]]) if c.items[i].get("ilvl", 0) != ilvl]
 
 
+def raid_twin(c, iid):
+    """The raid version of a crafted tier piece: same name and set, a higher item level, not crafted. 0 without one."""
+    def crafted(i):
+        return any("crafted" in s for s in i.get("sources", []))
+    item = c.items.get(iid, {})
+    if not item.get("setId") or not crafted(item):
+        return 0
+    return max((i for i, v in same_name(c, iid) if v > item.get("ilvl", 0) and c.items[i].get("setId") == item["setId"]
+                and not crafted(c.items[i])), key=lambda i: c.items[i].get("ilvl", 0), default=0)
+
+
+def versions_of(c, slots):
+    """A page's lists as [(version, slots)]: as linked, and with each crafted tier piece as its raid version,
+    since a page may link the one and mean the other."""
+    raid = {n: list(dict.fromkeys(raid_twin(c, i) or i for i in l or [])) for n, l in slots.items()}
+    linked = {n: list(l or []) for n, l in slots.items()}
+    return [("as linked", linked)] + ([("with the raid versions", raid)] if raid != linked else [])
+
+
+def class_cant(f):
+    """Whether the class can't wear the item in any slot."""
+    return f["inDB"] and (not f["slots"] or any(r["rule"] == "class" for r in f["reasons"]))
+
+
 def cant_wear(f, name):
     """Why the character can't wear the item in the list slot at all, or ""."""
     if not f["inDB"]:
@@ -188,8 +212,10 @@ def cant_wear(f, name):
     for r in f["reasons"]:
         if r["rule"] == "class":
             return r["why"]
+    if not f["slots"]:
+        return "the class can't wear it"
     if not any(s.rstrip("12") == name for s in f["slots"]):
-        return "goes in " + (" or ".join(dict.fromkeys(s.rstrip("12") for s in f["slots"])) or "no slot") + ", not here"
+        return "goes in " + " or ".join(dict.fromkeys(s.rstrip("12") for s in f["slots"])) + ", not here"
     return ""
 
 
@@ -287,13 +313,17 @@ def fill_empty(c, facts, gear):
 
 def build_set(c, facts, slots):
     """An online page's lists as a set: the "listed" gear, the "obtainable" one (the same when a
-    player can get all of it), and what we passed over, filled and replaced."""
-    gear, skipped = [0] * len(GEAR_SLOTS), []
+    player can get all of it), and what we passed over, filled and replaced. A slot whose listed item
+    the class can't wear takes our pick (the coordinator's rule, 2027-01-01)."""
+    gear, skipped, bad = [0] * len(GEAR_SLOTS), [], []
     for name in SLOT_NAMES:
         places = [g for g, n in enumerate(GEAR_SLOTS) if n == name]
         for iid in slots.get(name) or []:
             if not places:
                 break
+            if class_cant(facts[iid]):
+                bad.append((places.pop(0), iid))
+                continue
             why = cant_wear(facts[iid], name) or clash(c, facts, gear, places[0], iid)
             if why:
                 skipped.append({"slot": name, "id": iid, "name": name_of(c, iid), "why": why})
@@ -313,7 +343,11 @@ def build_set(c, facts, slots):
     skipped += rows(off, why=lambda g, i: "the page has no main hand for it, and our pick is a two-hander")
     replaced = rows(gone, why=lambda g, i: cant_get(facts[i]), **by)
     replaced += rows([x for x in off_fair if x not in off], why=lambda g, i: "its main hand isn't obtainable, and our pick is a two-hander", **by)
-    return {"listed": tuple(listed), "obtainable": tuple(fair), "skipped": skipped, "filled": rows(filled), "replaced": replaced}
+    unwearable = rows(bad, why=lambda g, i: cant_wear(facts[i], GEAR_SLOTS[g]), by=lambda g, i: listed[g],
+                      byName=lambda g, i: name_of(c, listed[g]) if listed[g] else "nothing")
+    filled = [x for x in filled if x[0] not in dict(bad)]
+    return {"listed": tuple(listed), "obtainable": tuple(fair), "skipped": skipped, "filled": rows(filled), "replaced": replaced,
+            "unwearable": unwearable}
 
 
 def swap_in(c, facts, iid, name, partner=0):
@@ -489,11 +523,28 @@ def unmatched(notes):
     return out
 
 
-def score_list(c, sets, pool, folder):
+def merge_copies(results, clusters):
+    """The results with the sites of a cluster (the input's marks of who copies whom) as one: the best of
+    them, with the others under "copies"."""
+    out, heads = [], {}
+    for r in sorted(results, key=lambda r: -r["scores"]["obtainable"]["diff"]):
+        at = next((n for n, l in enumerate(clusters) if r["source"] in l), None)
+        if at is not None and at in heads:
+            heads[at]["copies"].append(r)
+            continue
+        r["copies"] = []
+        out.append(r)
+        if at is not None:
+            heads[at] = r
+    return out
+
+
+def score_list(c, sets, pool, folder, clusters=()):
     """Everything about the online sets of one of our lists."""
     a = c.args
     c.folder = folder
     ids = {i for s in sets for l in s["slots"].values() for i in l or []} | {i for i in c.picks if i}
+    ids |= {raid_twin(c, i) for i in ids} - {0}
     facts = item_facts(c, ids | {e["id"] for es in c.bis["slots"].values() for e in es}, pool)
     shortlist = read_shortlist(c.path)
     suffixes = pick_suffixes(c, sorted(ids), facts)
@@ -513,55 +564,74 @@ def score_list(c, sets, pool, folder):
 
     items, distinct = {}, {}  # distinct: a set's gear -> its result
     for s in sets:
-        built = build_set(c, facts, s["slots"])
         r = {k: s.get(k) for k in ("source", "url", "date", "variant", "faction", "notes")}
-        r.update({k: built[k] for k in ("skipped", "filled", "replaced")})
-        r["skipped"] = r["skipped"] + unmatched(s.get("notes"))
-        r["gear"] = {k: gear_rows(c, built[k]) for k in ("listed", "obtainable")}
-        same = None if s["source"] == OWN else (bs.key(built["listed"]), bs.key(built["obtainable"]))
+        every = [("as linked", s["slots"])] if s["source"] == OWN else versions_of(c, s["slots"])
+        built = [(v, slots, build_set(c, facts, slots)) for v, slots in every]
+        # A crafted piece that no slot takes changes nothing.
+        built = [b for n, b in enumerate(built) if not n or b[2]["listed"] != built[0][2]["listed"]]
+        r["versions"] = []
+        for v, slots, b in built:
+            r["versions"].append({"version": v, **{k: b[k] for k in ("filled", "replaced", "unwearable")},
+                                  "skipped": b["skipped"] + unmatched(s.get("notes")),
+                                  "gear": {k: gear_rows(c, b[k]) for k in ("listed", "obtainable")},
+                                  "at": {k: b[k] for k in ("listed", "obtainable")}})
+        same = None if s["source"] == OWN else tuple(bs.key(v["at"][k]) for v in r["versions"] for k in ("listed", "obtainable"))
         if same in distinct:
-            distinct[same]["also"].append({k: v for k, v in r.items() if k != "gear"})
+            distinct[same]["also"].append(r)
         else:
-            r.update(also=[], at={"listed": built["listed"], "obtainable": built["obtainable"]})
+            r["also"] = []
             distinct[same] = r
             results.append(r)
-        page = {(n, i) for n, l in s["slots"].items() for i in l or []}
-        for g, iid in enumerate(built["listed"]):
-            if iid and (GEAR_SLOTS[g], iid) in page:
-                add_swap(iid, GEAR_SLOTS[g], built["listed"][OFFHAND] if g == MAINHAND else 0)
-        for name, l in s["slots"].items():
-            for n, iid in enumerate(l or []):
-                if (name, iid) not in items:
-                    status, text = explain(c, iid, name, facts[iid], shortlist)
-                    items[(name, iid)] = {"slot": name, "id": iid, "name": name_of(c, iid), "status": status, "why": text,
-                                          "obtainable": not cant_get(facts[iid]) and facts[iid]["inDB"], "on": []}
-                    others = same_name(c, iid)
-                    if others:
-                        items[(name, iid)].update(ilvl=c.items[iid].get("ilvl", 0), sameName=others)
-                    for k in ("effect", "hidden"):
-                        if facts[iid].get(k):
-                            items[(name, iid)][k] = facts[iid][k]
-                items[(name, iid)]["on"].append([s.get("source"), s.get("variant"), n + 1])
-                if items[(name, iid)]["status"] in ("never", "cut") and not cant_wear(facts[iid], name):
-                    add_swap(iid, name)
+        for v, slots, b in built:
+            page = {(n, i) for n, l in slots.items() for i in l or []}
+            for g, iid in enumerate(b["listed"]):
+                if iid and (GEAR_SLOTS[g], iid) in page:
+                    add_swap(iid, GEAR_SLOTS[g], b["listed"][OFFHAND] if g == MAINHAND else 0)
+            for name, l in slots.items():
+                for n, iid in enumerate(l or []):
+                    if v != "as linked" and iid in (s["slots"].get(name) or []):
+                        continue  # the page links it itself
+                    if (name, iid) not in items:
+                        status, text = explain(c, iid, name, facts[iid], shortlist)
+                        items[(name, iid)] = {"slot": name, "id": iid, "name": name_of(c, iid), "status": status, "why": text,
+                                              "obtainable": not cant_get(facts[iid]) and facts[iid]["inDB"], "on": []}
+                        others = same_name(c, iid)
+                        if others:
+                            items[(name, iid)].update(ilvl=c.items[iid].get("ilvl", 0), sameName=others)
+                        for k in ("effect", "hidden"):
+                            if facts[iid].get(k):
+                                items[(name, iid)][k] = facts[iid][k]
+                    where = s.get("variant") if v == "as linked" else " ".join(filter(None, (s.get("variant"), "raid version")))
+                    items[(name, iid)]["on"].append([s.get("source"), where, n + 1])
+                    if items[(name, iid)]["status"] in ("never", "cut") and not cant_wear(facts[iid], name):
+                        add_swap(iid, name)
     shared = [i for i in items.values() if i.get("sameName")]
     if shared:
         log(f"{c.key}: {len(shared)} online items share their name with an item of another item level, the report names both IDs")
     # The full sets come after the swaps, which take our use values.
     full = {}  # a full set's gear -> its entry
     for r in results:
-        r["index"] = {}
-        for k, gear in r.pop("at").items():
-            if bs.key(gear) not in full:
-                full[bs.key(gear)] = len(entries)
-                entries.append(entry(c, f"set {len(entries)} {k}", gear, True))
-            r["index"][k] = full[bs.key(gear)]
-    online = [r["index"]["obtainable"] for r in results if r["source"] != OWN]
+        for v in r["versions"]:
+            v["index"] = {}
+            for k, gear in v.pop("at").items():
+                if bs.key(gear) not in full:
+                    full[bs.key(gear)] = len(entries)
+                    entries.append(entry(c, f"set {len(entries)} {k}", gear, True))
+                v["index"][k] = full[bs.key(gear)]
+    online = [v["index"]["obtainable"] for r in results if r["source"] != OWN for v in r["versions"]]
     blocks, seconds, iters = run_blocks(c, entries, online, folder)
     ours = compare(blocks, 0, a.sure, a.floor)
     ours["se"] = round(math.sqrt(sum(b[0]["se"] ** 2 for b in blocks)) / len(blocks), 2)
     for r in results:
-        r["scores"] = {k: compare(blocks, i, a.sure, a.floor) for k, i in r.pop("index").items()}
+        versions = r.pop("versions")
+        for v in versions:
+            v["scores"] = {k: compare(blocks, i, a.sure, a.floor) for k, i in v.pop("index").items()}
+        # The page is judged by its better version, and a page with the same sets by the same one.
+        best = max(range(len(versions)), key=lambda n: versions[n]["scores"]["obtainable"]["diff"])
+        r.update(versions[best], other=[{k: v[k] for k in ("version", "scores")} for n, v in enumerate(versions) if n != best])
+        for p in r["also"]:
+            mine = p.pop("versions")[best]
+            p.update({k: mine[k] for k in ("version", "skipped", "filled", "replaced", "unwearable")})
         # The items the sim may sell short, so a loss is no proof.
         r["doubts"] = [f"{e['name']} ({e['slot']}): {doubt(facts[e['id']])}" for e in r["gear"]["listed"] if doubt(facts[e["id"]])]
     for key, item in items.items():
@@ -575,7 +645,7 @@ def score_list(c, sets, pool, folder):
     return {"list": c.path, "race": c.bis["race"], "faction": c.bis.get("faction"), "kind": c.kind, "durations": c.bis["durations"],
             "use_dur": c.use_dur, "notes": c.notes, "ours": ours, "stored": stored_score(c, ours, iters),
             "iters": iters, "seeds": a.seeds, "entries": len(entries), "seconds": round(seconds, 1),
-            "sets": results, "items": list(items.values())}
+            "sets": merge_copies(results, clusters), "items": list(items.values())}
 
 
 def doubt(f):
@@ -609,7 +679,7 @@ def lists_for(key, spec, sets, phase):
     return out, notes
 
 
-def run_spec(key, spec, sets, args, folder, rotopt, pool, sim):
+def run_spec(key, spec, sets, args, folder, rotopt, pool, sim, clusters=()):
     out = os.path.join(folder, key + ".json")
     flagged = 0 if args.flagged else sum(bool(s.get("excludedFromStats")) for s in sets)
     sets = [s for s in sets if args.flagged or not s.get("excludedFromStats")]
@@ -617,7 +687,7 @@ def run_spec(key, spec, sets, args, folder, rotopt, pool, sim):
     if flagged:
         notes.append(f"{flagged} old, partial or pre-raid sets were left out")
     inputs = digest(sim, sets, [open(os.path.join(ROOT, p)).read() for p, _ in lists], pool and open(pool).read(), args.iters, args.seeds, args.seed_gap,
-                    args.use_iters, args.sure, args.floor, args.self_check)
+                    args.use_iters, args.sure, args.floor, args.self_check, clusters)
     if os.path.exists(out) and not args.force and json.load(open(out)).get("inputs") == inputs:
         log(f"{key}: done already ({out})")
         return
@@ -631,7 +701,7 @@ def run_spec(key, spec, sets, args, folder, rotopt, pool, sim):
         c.rotopt, c.sim = rotopt, sim
         if args.self_check:
             listed = listed + [own_set(c)]
-        doc["lists"].append(score_list(c, listed, pool, folder))
+        doc["lists"].append(score_list(c, listed, pool, folder, clusters))
     write(out, doc)
     log(f"{key}: wrote {out}")
 
@@ -655,7 +725,7 @@ def write(path, doc):
 
 def best_set(l):
     """The online set with the best obtainable score, None without one."""
-    return max((s for s in l["sets"] if s["source"] != OWN), key=lambda s: s["scores"]["obtainable"]["score"], default=None)
+    return max((s for s in l["sets"] if s["source"] != OWN), key=lambda s: s["scores"]["obtainable"]["diff"], default=None)
 
 
 def title(doc, l):
@@ -668,12 +738,14 @@ def pm(x):
 
 def pages(l):
     """Every online page of a list's results, with the ones that share a set."""
-    return [p for s in l["sets"] for p in [s, *s.get("also", [])]]
+    return [p for s in l["sets"] for r in [s, *s.get("copies", [])] for p in [r, *r.get("also", [])]]
 
 
 def sources(s):
-    """The pages with this set."""
-    return ", ".join(source(p) for p in [s, *s.get("also", [])])
+    """The pages with this set, and the sites with a near copy of it."""
+    out = ", ".join(source(p) for p in [s, *s.get("also", [])])
+    near = [source(p) for r in s.get("copies", []) for p in [r, *r.get("also", [])]]
+    return out + (f"; near copies: {', '.join(near)}" if near else "")
 
 
 def dates(s):
@@ -721,10 +793,15 @@ def spec_lines(doc, l):
     out += [line + ".", ""]
     for n in doc["notes"] + l["notes"]:
         out += [f"Note: {n}.", ""]
+    online = [s for s in l["sets"] if s["source"] != OWN]
+    total = len([p for p in pages(l) if p["source"] != OWN])
+    if total > len(online):
+        out += [f"{total} online sets, {len(online)} of them different: a set that several pages share and sites that copy each other count once.", ""]
     out += ["| Online set | Date | As listed | With items you can get |", "|---|---|---:|---:|"]
     for s in l["sets"]:
         a, b = s["scores"]["listed"], s["scores"]["obtainable"]
         out.append(f"| {sources(s)} | {dates(s)} | {pm(a)} {a['verdict']} | {pm(b)} {b['verdict']} |")
+    both = [(r, o) for s in l["sets"] for r in [s, *s.get("copies", [])] for o in r.get("other", [])]
     items = l["items"]
 
     def swap(i):
@@ -749,6 +826,11 @@ def spec_lines(doc, l):
     section("In our pool, but never simmed", [i for i in items if i["status"] == "cut"], lambda i: f"{label(i)}: {swap(i)}{extra(i)}" + (f"; {i['why']}" if i["why"].startswith("our search") else ""))
     section("Left out by a rule", [i for i in items if i["status"] == "rule"],
             lambda i: f"{label(i)}: {i['why']}" + (f"; {swap(i)}" if i.get("swap") else "") + extra(i))
+    section("Scored twice, as linked and with the raid versions of its crafted tier pieces", both,
+            lambda x: f"{', '.join(source(p) for p in [x[0], *x[0].get('also', [])])}: better {x[0]['version']} "
+                      f"({pm(x[0]['scores']['obtainable'])} {unit}), {x[1]['version']} {pm(x[1]['scores']['obtainable'])}")
+    section("Filled with our item, because the class can't wear the listed one", [(s, r) for s in pages(l) for r in s.get("unwearable", [])],
+            lambda x: f"{source(x[0])}: {x[1]['name']} ({x[1]['id']}, {x[1]['slot']}) by {x[1]['byName']}; {x[1]['why']}")
     by = collections.defaultdict(list)
     for s, r in ((s, r) for s in pages(l) for r in s["filled"]):
         by[source(s)].append(f"{r['slot']} ({r['name']})")
@@ -853,8 +935,12 @@ def main():
         subprocess.run([rotopt, "-item-pool-write", pool, "-gear-content", "tools/rotopt/phase0_content.json"],
                        cwd=ROOT, check=True, capture_output=True)
         sim = sim_key()
+        # Which sites copy each other, by spec, is next to the input.
+        marks = os.path.join(os.path.dirname(os.path.abspath(args.input)), "diff.json")
+        marks = json.load(open(marks)) if os.path.exists(marks) else {}
         for key in todo:
-            run_spec(key, specs[key], [s for s in every if s["spec"] == key], args, folder, rotopt, pool, sim)
+            run_spec(key, specs[key], [s for s in every if s["spec"] == key], args, folder, rotopt, pool, sim,
+                     marks.get(key, {}).get("copyClusters", []))
 
 
 if __name__ == "__main__":
