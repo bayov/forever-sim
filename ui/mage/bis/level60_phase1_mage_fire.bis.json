@@ -12,7 +12,7 @@
   "use_dur": 170,
   "dps": 1073.34,
   "made": "2027-01-01",
-  "sim": "0150533a3d61",
+  "sim": "e4e8a7ec05b5",
   "slots": {
     "head": [
       {
@@ -960,9 +960,9 @@
           "rank": 1,
           "loss": 3.88
         },
-        "note": "Tailoring 295 · pattern from Firebrand Pyromancer (Blackrock Spire) 19% drop · BoP · mage only · 40 elemental essences",
         "source": "Tailoring 295",
-        "detail": "pattern from Firebrand Pyromancer (Blackrock Spire) 19% drop · BoP · mage only · 40 elemental essences"
+        "detail": "pattern from Firebrand Pyromancer (Blackrock Spire) 19% drop · BoP · mage only · 40 elemental essences",
+        "note": "Tailoring 295 · pattern from Firebrand Pyromancer (Blackrock Spire) 19% drop · BoP · mage only · 40 elemental essences"
       },
       {
         "id": 278541,
@@ -977,9 +977,9 @@
             "bis": true
           }
         ],
-        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Hyjal Summit - Elder Minderel",
-        "detail": "revealed by 2026-12-10"
+        "detail": "revealed by 2026-12-10",
+        "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 13314,
@@ -993,37 +993,37 @@
         "name": "Darlissa's Embrace",
         "dps": 1058.91,
         "loss": 14.43,
-        "note": "The Barrow Deeps, Ravus and Darlissa (Wowhead Forever (7 of 62 kills); worn in logs, 2026-12-18)",
-        "source": "Barrow Deeps - Ravus and Darlissa"
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "note": "The Barrow Deeps, Ravus and Darlissa (Wowhead Forever (7 of 62 kills); worn in logs, 2026-12-18)"
       },
       {
         "id": 226932,
         "name": "Sorcerer's Robes",
         "dps": 1058.89,
         "loss": 14.45,
-        "avail": "doubtful",
-        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after",
         "source": "Dungeon Set 2 quest",
-        "detail": "Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after"
+        "detail": "Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after",
+        "avail": "doubtful",
+        "note": "Sorcerer's Regalia 1671, Forever Dungeon Set 2 copy · Quest at Mokvar · Magister's Crown + Robes (Drakkisath, UBRS) · end of the Valthalak chain, step gold unknown · or bought at Mokvar after"
       },
       {
         "id": 280450,
         "name": "Manaflare Robes",
         "dps": 1057.89,
         "loss": 15.45,
-        "note": "Hyjal Summit tier set (item level 65, set 2098) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced",
         "source": "Hyjal Summit - The Wild King",
         "caveat": "token",
-        "detail": "Hyjal Summit tier set · Corrupted Chestguard token"
+        "detail": "Hyjal Summit tier set · Corrupted Chestguard token",
+        "note": "Hyjal Summit tier set (item level 65, set 2098) · token for this slot not known yet · Tier 1 chest, gloves and legs: no confirmed Phase 1 source (tokens 279024-26, 279034-39 have no known drop, 2026-12-10), in at phase 1 by the user ruling of 2026-12-10 (Phase 1 BiS premise). Switch: t1Unsourced"
       },
       {
         "id": 278236,
         "name": "Robe of Withered Boughs",
         "dps": 1054.87,
         "loss": 18.47,
-        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Hyjal Summit - Ancient of Decay",
-        "detail": "revealed by 2026-12-10"
+        "detail": "revealed by 2026-12-10",
+        "note": "Hyjal Summit, Ancient of Decay (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 14328,
@@ -1031,9 +1031,9 @@
         "name": "Eternal Chestguard of Fiery Wrath",
         "dps": 1054.63,
         "loss": 18.71,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 14336,
@@ -1041,9 +1041,9 @@
         "name": "Eternal Wraps of Fiery Wrath",
         "dps": 1054.63,
         "loss": 18.71,
-        "note": "Random world drop · BoE · also Azuregos",
         "source": "World drop",
-        "detail": "BoE · also Azuregos"
+        "detail": "BoE · also Azuregos",
+        "note": "Random world drop · BoE · also Azuregos"
       },
       {
         "id": 10254,
@@ -1051,9 +1051,9 @@
         "name": "Master's Robe of Fiery Wrath",
         "dps": 1054.63,
         "loss": 18.71,
-        "note": "Random world drop · BoE · also Eternium Lockbox",
         "source": "World drop",
-        "detail": "BoE · also Eternium Lockbox"
+        "detail": "BoE · also Eternium Lockbox",
+        "note": "Random world drop · BoE · also Eternium Lockbox"
       },
       {
         "id": 10246,
@@ -1061,19 +1061,19 @@
         "name": "Master's Vest of Fiery Wrath",
         "dps": 1054.63,
         "loss": 18.71,
-        "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)",
         "source": "World drop",
-        "detail": "BoE · also General Drakkisath (Upper Blackrock Spire)"
+        "detail": "BoE · also General Drakkisath (Upper Blackrock Spire)",
+        "note": "Random world drop · BoE · also General Drakkisath (Upper Blackrock Spire)"
       },
       {
         "id": 279266,
         "name": "Robes of Fiery Devastation",
         "dps": 1054,
         "loss": 19.34,
-        "avail": "doubtful",
-        "note": "Tailoring 300 · needs Malleable Essence of Nature, disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · pattern has no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279315 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)",
         "source": "Tailoring 300",
-        "caveat": "needs raid essence · recipe source unknown"
+        "caveat": "needs raid essence · recipe source unknown",
+        "avail": "doubtful",
+        "note": "Tailoring 300 · needs Malleable Essence of Nature, disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · pattern has no known source · needs Malleable Essence of Nature (client SpellReagents, build 71346), disenchanted from Hyjal Summit and Barrow Deeps raid items, so the raids (Dec 9) · recipe 279315 has no known source (none on Wowhead, 2026-12-10): in, doubtful (standards 42)"
       },
       {
         "id": 10143,
@@ -1081,9 +1081,9 @@
         "name": "High Councillor's Robe of Fiery Wrath",
         "dps": 1053.95,
         "loss": 19.39,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10135,
@@ -1091,9 +1091,9 @@
         "name": "High Councillor's Tunic of Fiery Wrath",
         "dps": 1053.95,
         "loss": 19.39,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 14326,
@@ -1101,9 +1101,9 @@
         "name": "Resplendent Robes of Fiery Wrath",
         "dps": 1053.95,
         "loss": 19.39,
-        "note": "Random world drop · BoE · also Dire Maul",
         "source": "World drop",
-        "detail": "BoE · also Dire Maul"
+        "detail": "BoE · also Dire Maul",
+        "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 14318,
@@ -1111,9 +1111,9 @@
         "name": "Resplendent Tunic of Fiery Wrath",
         "dps": 1053.95,
         "loss": 19.39,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 14317,
@@ -1121,9 +1121,9 @@
         "name": "Celestial Silk Robes of Fiery Wrath",
         "dps": 1053.27,
         "loss": 20.07,
-        "note": "Random world drop · BoE · also Dire Maul",
         "source": "World drop",
-        "detail": "BoE · also Dire Maul"
+        "detail": "BoE · also Dire Maul",
+        "note": "Random world drop · BoE · also Dire Maul"
       },
       {
         "id": 14308,
@@ -1131,9 +1131,9 @@
         "name": "Celestial Tunic of Fiery Wrath",
         "dps": 1053.27,
         "loss": 20.07,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 10215,
@@ -1149,49 +1149,49 @@
         "name": "Elegant Tunic of Fiery Wrath",
         "dps": 1053.27,
         "loss": 20.07,
-        "note": "Random world drop · BoE",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE"
       },
       {
         "id": 18385,
         "name": "Robe of Everlasting Night",
         "dps": 1052.02,
         "loss": 21.32,
-        "note": "Immol'thar (Dire Maul West)",
-        "source": "Dire Maul West - Immol'thar"
+        "source": "Dire Maul West - Immol'thar",
+        "note": "Immol'thar (Dire Maul West)"
       },
       {
         "id": 13388,
         "name": "The Postmaster's Tunic",
         "dps": 1050.2,
         "loss": 23.14,
-        "note": "Postmaster Malown (Stratholme)",
-        "source": "Stratholme - Postmaster Malown"
+        "source": "Stratholme - Postmaster Malown",
+        "note": "Postmaster Malown (Stratholme)"
       },
       {
         "id": 11924,
         "name": "Robes of the Royal Crown",
         "dps": 1049.41,
         "loss": 23.93,
-        "note": "Emperor Dagran Thaurissan · Blackrock Depths",
-        "source": "Blackrock Depths - Emperor Dagran Thaurissan"
+        "source": "Blackrock Depths - Emperor Dagran Thaurissan",
+        "note": "Emperor Dagran Thaurissan · Blackrock Depths"
       },
       {
         "id": 16688,
         "name": "Magister's Robes",
         "dps": 1047.72,
         "loss": 25.62,
-        "note": "General Drakkisath (Upper Blackrock Spire)",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "General Drakkisath (Upper Blackrock Spire)"
       },
       {
         "id": 16690,
         "name": "Devout Robe",
         "dps": 1044.08,
         "loss": 29.26,
-        "note": "General Drakkisath · Upper Blackrock Spire",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "General Drakkisath · Upper Blackrock Spire"
       }
     ],
     "wrist": [
@@ -2600,9 +2600,9 @@
           "rank": 2,
           "loss": 0.63
         },
-        "note": "Pix Xizzix · 125 Reals · unique with ACA",
         "source": "Pix Xizzix",
-        "caveat": "125 Reals · unique with ACA"
+        "caveat": "125 Reals · unique with ACA",
+        "note": "Pix Xizzix · 125 Reals · unique with ACA"
       },
       {
         "id": 278304,
@@ -2618,9 +2618,9 @@
             "bis": true
           }
         ],
-        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Hyjal Summit - Anara Chillwind",
-        "detail": "revealed by 2026-12-10"
+        "detail": "revealed by 2026-12-10",
+        "note": "Hyjal Summit, Anara Chillwind (AtlasLoot 1.6.5) · revealed by 2026-12-10, stats from foreverchanges.pro"
       },
       {
         "id": 12930,
@@ -2635,8 +2635,8 @@
             "bis": true
           }
         ],
-        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Jed Runewatcher"
+        "source": "Lower Blackrock Spire - Jed Runewatcher",
+        "note": "Drop: Jed Runewatcher, Lower Blackrock Spire"
       },
       {
         "id": 280032,
@@ -2651,8 +2651,8 @@
             "bis": true
           }
         ],
-        "note": "Drop: Bolt · owned",
-        "source": "Bolt"
+        "source": "Bolt",
+        "note": "Drop: Bolt · owned"
       },
       {
         "id": 219345,
@@ -2663,8 +2663,8 @@
           "rank": 12,
           "loss": 8.27
         },
-        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item",
-        "source": "Quest: Brought to Heel"
+        "source": "Quest: Brought to Heel",
+        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item"
       },
       {
         "id": 270276,
@@ -2679,9 +2679,9 @@
             "bis": true
           }
         ],
-        "note": "Quest: Saving Sharpbeak · Alliance only",
         "source": "Quest: Saving Sharpbeak",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
         "id": 22268,
@@ -2696,8 +2696,8 @@
             "bis": true
           }
         ],
-        "note": "Drop: General Drakkisath, Upper Blackrock Spire",
-        "source": "Upper Blackrock Spire - General Drakkisath"
+        "source": "Upper Blackrock Spire - General Drakkisath",
+        "note": "Drop: General Drakkisath, Upper Blackrock Spire"
       },
       {
         "id": 10455,
@@ -2721,17 +2721,17 @@
         "cooldown": {
           "loss": 14.13
         },
-        "note": "Quest: The Essence of Eranikus, Sunken Temple",
         "source": "Quest: The Essence of Eranikus",
-        "detail": "Sunken Temple"
+        "detail": "Sunken Temple",
+        "note": "Quest: The Essence of Eranikus, Sunken Temple"
       },
       {
         "id": 276744,
         "name": "Zarla's Snack Pouch",
         "dps": 1067.2,
         "loss": 6.14,
-        "note": "Drop: Blazeroar (Forever rare, zone not in our data)",
-        "source": "Blazeroar"
+        "source": "Blazeroar",
+        "note": "Drop: Blazeroar (Forever rare, zone not in our data)"
       },
       {
         "id": 13968,
@@ -2742,8 +2742,8 @@
           "rank": 11,
           "loss": 7.42
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
         "id": 13382,
@@ -2767,8 +2767,8 @@
           "rank": 22,
           "loss": 13.19
         },
-        "note": "Drop: Cannon Master Willey, Stratholme",
-        "source": "Stratholme - Cannon Master Willey"
+        "source": "Stratholme - Cannon Master Willey",
+        "note": "Drop: Cannon Master Willey, Stratholme"
       },
       {
         "id": 11819,
@@ -2786,8 +2786,8 @@
           "rank": 19,
           "loss": 10.9
         },
-        "note": "Drop: Golem Lord Argelmach, Blackrock Depths",
-        "source": "Blackrock Depths - Golem Lord Argelmach"
+        "source": "Blackrock Depths - Golem Lord Argelmach",
+        "note": "Drop: Golem Lord Argelmach, Blackrock Depths"
       },
       {
         "id": 11832,
@@ -2798,8 +2798,8 @@
           "rank": 20,
           "loss": 11.46
         },
-        "note": "Drop: Ambassador Flamelash, Blackrock Depths",
-        "source": "Blackrock Depths - Ambassador Flamelash"
+        "source": "Blackrock Depths - Ambassador Flamelash",
+        "note": "Drop: Ambassador Flamelash, Blackrock Depths"
       },
       {
         "id": 272439,
@@ -2810,17 +2810,17 @@
           "rank": 14,
           "loss": 9.06
         },
-        "note": "Pix Xizzix · 125 Reals",
         "source": "Pix Xizzix",
-        "caveat": "125 Reals"
+        "caveat": "125 Reals",
+        "note": "Pix Xizzix · 125 Reals"
       },
       {
         "id": 19288,
         "name": "Darkmoon Card: Blue Dragon",
         "dps": 1063.99,
         "loss": 9.35,
-        "note": "Darkmoon Faire deck · open from Phase 0 (user, 2026-12-11)",
-        "source": "Darkmoon Faire deck"
+        "source": "Darkmoon Faire deck",
+        "note": "Darkmoon Faire deck · open from Phase 0 (user, 2026-12-11)"
       },
       {
         "id": 13171,
@@ -2842,18 +2842,18 @@
         "cooldown": {
           "loss": 14.15
         },
-        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick",
         "source": "Quest: The Great Ezra Grimm",
-        "detail": "Strat"
+        "detail": "Strat",
+        "note": "Quest: The Great Ezra Grimm (Strat) · AoE pick"
       },
       {
         "id": 11302,
         "name": "Uther's Strength",
         "dps": 1063.47,
         "loss": 9.87,
+        "source": "No known source",
         "avail": "doubtful",
-        "note": "No known source",
-        "source": "No known source"
+        "note": "No known source"
       },
       {
         "id": 14023,
@@ -2863,9 +2863,9 @@
         "cooldown": {
           "loss": 14.13
         },
-        "note": "Quest: The Last Barov · Alliance only",
         "source": "Quest: The Last Barov",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: The Last Barov · Alliance only"
       },
       {
         "id": 274760,
@@ -2875,16 +2875,16 @@
         "cooldown": {
           "loss": 14.12
         },
-        "note": "Zippie Fizzbolt, Everlook",
-        "source": "Zippie Fizzbolt, Everlook"
+        "source": "Zippie Fizzbolt, Everlook",
+        "note": "Zippie Fizzbolt, Everlook"
       },
       {
         "id": 17064,
         "name": "Shard of the Scale",
         "dps": 1062.19,
         "loss": 11.15,
-        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)",
-        "source": "Onyxia's Lair - Onyxia"
+        "source": "Onyxia's Lair - Onyxia",
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
       },
       {
         "id": 13965,
@@ -2901,8 +2901,8 @@
         "cooldown": {
           "loss": 14.79
         },
-        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it",
-        "source": "Quest reward, Blackrock Spire"
+        "source": "Quest reward, Blackrock Spire",
+        "note": "Quest reward, Blackrock Spire (Wowhead Forever source), quest not named in our data · the step 3 notes call it a Horde reward, but our data has no side for it, so both factions keep it"
       },
       {
         "id": 278990,
@@ -2924,25 +2924,25 @@
         "name": "Ankh of Life",
         "dps": 1060.14,
         "loss": 13.2,
-        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)",
-        "source": "No known source"
+        "source": "No known source",
+        "note": "under the ilvl 50 floor, in for its use effect: a Restoration druid guide alt (method.gg, 2026-12-06)"
       },
       {
         "id": 270275,
         "name": "Cleansed Vilebranch Medallion",
         "dps": 1060.12,
         "loss": 13.22,
-        "note": "Quest: Saving Sharpbeak · Alliance only",
         "source": "Quest: Saving Sharpbeak",
-        "caveat": "Alliance only"
+        "caveat": "Alliance only",
+        "note": "Quest: Saving Sharpbeak · Alliance only"
       },
       {
         "id": 13213,
         "name": "Smolderweb's Eye",
         "dps": 1060.12,
         "loss": 13.22,
-        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire",
-        "source": "Lower Blackrock Spire - Mother Smolderweb"
+        "source": "Lower Blackrock Spire - Mother Smolderweb",
+        "note": "Drop: Mother Smolderweb, Lower Blackrock Spire"
       },
       {
         "id": 278419,
@@ -2958,8 +2958,8 @@
           }
         ],
         "zero": true,
-        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5)",
-        "source": "Hyjal Summit - Old Gloomlurker"
+        "source": "Hyjal Summit - Old Gloomlurker",
+        "note": "Hyjal Summit, Old Gloomlurker (AtlasLoot 1.6.5)"
       },
       {
         "id": 19812,
@@ -2975,8 +2975,8 @@
           }
         ],
         "zero": true,
-        "note": "Quest: The Active Agent, Stratholme",
-        "source": "Quest: The Active Agent, Stratholme"
+        "source": "Quest: The Active Agent, Stratholme",
+        "note": "Quest: The Active Agent, Stratholme"
       },
       {
         "id": 270226,
@@ -2993,9 +2993,9 @@
         "cooldown": {
           "loss": 14.83
         },
-        "note": "Quest: Message in a Bottle, Stranglethorn Vale",
         "source": "Quest: Message in a Bottle",
-        "detail": "Stranglethorn Vale"
+        "detail": "Stranglethorn Vale",
+        "note": "Quest: Message in a Bottle, Stranglethorn Vale"
       }
     ],
     "mainhand": [
@@ -3011,7 +3011,7 @@
           {
             "label": "vs Undead",
             "rank": 1,
-            "loss": -19.4,
+            "loss": 0,
             "bis": true
           }
         ],
@@ -3048,12 +3048,21 @@
         "conditional": [
           {
             "label": "vs Undead",
-            "rank": 8,
+            "rank": 9,
             "loss": 18.27
           }
         ],
         "note": "Hyjal Summit, Kathris the Haunted (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro",
         "source": "Hyjal Summit - Kathris the Haunted",
+        "detail": "revealed by 2026-12-10"
+      },
+      {
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "dps": 1065.02,
+        "loss": 8.32,
+        "note": "Onyxia's Lair, Onyxia (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro",
+        "source": "Onyxia's Lair - Onyxia",
         "detail": "revealed by 2026-12-10"
       },
       {
@@ -3160,12 +3169,12 @@
         "conditional": [
           {
             "label": "use ready",
-            "rank": 15,
+            "rank": 16,
             "loss": 33.49
           }
         ],
         "cooldown": {
-          "rank": 18,
+          "rank": 19,
           "loss": 39.05
         },
         "note": "Darkmaster Gandling · Scholomance",
@@ -3245,14 +3254,6 @@
         "loss": 49.69,
         "note": "Quest: Dawn's Gambit (Scholomance, Wowhead Forever)",
         "source": "Quest: Dawn's Gambit"
-      },
-      {
-        "id": 280082,
-        "name": "Staff of Sorrow",
-        "dps": 1023.53,
-        "loss": 49.81,
-        "note": "Mopes · Blackmaw Hold",
-        "source": "Blackmaw Hold - Mopes"
       }
     ],
     "offhand": [
@@ -3268,8 +3269,8 @@
           "rank": 3,
           "loss": 16.32
         },
-        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)",
-        "source": "Onyxia's Lair - Onyxia"
+        "source": "Onyxia's Lair - Onyxia",
+        "note": "Onyxia's Lair, Onyxia (AtlasLoot 1.6.5)"
       },
       {
         "id": 19311,
@@ -3277,8 +3278,8 @@
         "dps": 1058.52,
         "loss": 14.82,
         "with": 278221,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions",
-        "source": "Frostwolf Exalted"
+        "source": "Frostwolf Exalted",
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 13353,
@@ -3290,8 +3291,8 @@
           "rank": 22,
           "loss": 31.56
         },
-        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme",
-        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar"
+        "source": "Stratholme - Grand Crusader Dathrohan and Balnazzar",
+        "note": "Grand Crusader Dathrohan and Balnazzar · Stratholme"
       },
       {
         "id": 19315,
@@ -3299,17 +3300,17 @@
         "dps": 1054.72,
         "loss": 18.62,
         "with": 278221,
-        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions",
-        "source": "Frostwolf Exalted"
+        "source": "Frostwolf Exalted",
+        "note": "Frostwolf Exalted (Horde) or Stormpike Exalted (Alliance), open to both factions"
       },
       {
         "id": 18316,
         "name": "Obsidian Bauble",
-        "dps": 1051.92,
+        "dps": 1051.93,
         "loss": 21.41,
         "with": 278221,
-        "note": "Pusillin · Dire Maul",
-        "source": "Dire Maul - Pusillin"
+        "source": "Dire Maul - Pusillin",
+        "note": "Pusillin · Dire Maul"
       },
       {
         "id": 22253,
@@ -3317,8 +3318,8 @@
         "dps": 1050.67,
         "loss": 22.67,
         "with": 278221,
-        "note": "General Drakkisath · Blackrock Spire",
-        "source": "Blackrock Spire - General Drakkisath"
+        "source": "Blackrock Spire - General Drakkisath",
+        "note": "General Drakkisath · Blackrock Spire"
       },
       {
         "id": 15989,
@@ -3327,8 +3328,8 @@
         "dps": 1048.96,
         "loss": 24.38,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15941,
@@ -3337,8 +3338,8 @@
         "dps": 1048.96,
         "loss": 24.38,
         "with": 278221,
-        "note": "Gyth · Blackrock Spire",
-        "source": "Blackrock Spire - Gyth"
+        "source": "Blackrock Spire - Gyth",
+        "note": "Gyth · Blackrock Spire"
       },
       {
         "id": 15942,
@@ -3347,8 +3348,8 @@
         "dps": 1048.96,
         "loss": 24.38,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 11904,
@@ -3356,8 +3357,8 @@
         "dps": 1048.8,
         "loss": 24.54,
         "with": 278221,
-        "note": "Quest: It's Dangerous to Go Alone",
-        "source": "Quest: It's Dangerous to Go Alone"
+        "source": "Quest: It's Dangerous to Go Alone",
+        "note": "Quest: It's Dangerous to Go Alone"
       },
       {
         "id": 15987,
@@ -3366,8 +3367,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Tar Lurker",
-        "source": "Tar Lurker"
+        "source": "Tar Lurker",
+        "note": "Tar Lurker"
       },
       {
         "id": 15986,
@@ -3376,8 +3377,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15939,
@@ -3386,8 +3387,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 10796,
@@ -3396,8 +3397,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple",
-        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas, Morphaz"
+        "source": "Sunken Temple - Dreamscythe, Weaver, Hazzas, Morphaz",
+        "note": "Dreamscythe, Weaver, Hazzas, Morphaz · Sunken Temple"
       },
       {
         "id": 15940,
@@ -3406,8 +3407,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15938,
@@ -3425,8 +3426,8 @@
         "dps": 1047.6,
         "loss": 25.74,
         "with": 278221,
-        "note": "Gordok Warlock · Dire Maul",
-        "source": "Dire Maul - Gordok Warlock"
+        "source": "Dire Maul - Gordok Warlock",
+        "note": "Gordok Warlock · Dire Maul"
       },
       {
         "id": 15985,
@@ -3435,8 +3436,8 @@
         "dps": 1046.92,
         "loss": 26.42,
         "with": 278221,
-        "note": "Random world drop",
-        "source": "World drop"
+        "source": "World drop",
+        "note": "Random world drop"
       },
       {
         "id": 15936,
@@ -3445,9 +3446,9 @@
         "dps": 1046.92,
         "loss": 26.42,
         "with": 278221,
-        "note": "World drop (BoE, random suffix)",
         "source": "World drop",
-        "detail": "BoE, random suffix"
+        "detail": "BoE, random suffix",
+        "note": "World drop (BoE, random suffix)"
       },
       {
         "id": 15984,
@@ -3456,9 +3457,9 @@
         "dps": 1046.92,
         "loss": 26.42,
         "with": 278221,
-        "note": "Random world drop · BoE (2026-12-31)",
         "source": "World drop",
-        "detail": "BoE"
+        "detail": "BoE",
+        "note": "Random world drop · BoE (2026-12-31)"
       },
       {
         "id": 22329,
@@ -3466,10 +3467,10 @@
         "dps": 1046.64,
         "loss": 26.7,
         "with": 278221,
-        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)",
         "source": "Sothos and Jarien",
         "caveat": "summon unconfirmed",
-        "detail": "Dungeon Set 2 chain (patch 1.10)"
+        "detail": "Dungeon Set 2 chain (patch 1.10)",
+        "note": "Sothos and Jarien · Dungeon Set 2 chain (patch 1.10), summon unconfirmed in Forever · the Forever class sets from the same chain are in (standards 42)"
       },
       {
         "id": 15805,
@@ -3477,8 +3478,8 @@
         "dps": 1045.74,
         "loss": 27.6,
         "with": 278221,
-        "note": "Quest: Kirtonos the Herald",
-        "source": "Quest: Kirtonos the Herald"
+        "source": "Quest: Kirtonos the Herald",
+        "note": "Quest: Kirtonos the Herald"
       },
       {
         "id": 13315,
@@ -3502,8 +3503,8 @@
         "dps": 1038.65,
         "loss": 34.69,
         "with": 278221,
-        "note": "Landslide · Maraudon",
-        "source": "Maraudon - Landslide"
+        "source": "Maraudon - Landslide",
+        "note": "Landslide · Maraudon"
       }
     ],
     "ranged": [
@@ -3798,7 +3799,7 @@
         "spell": 13917,
         "name": "Enchant Chest - Superior Mana",
         "effect": "+8 Intellect",
-        "dps": 1073.14,
+        "dps": 1073.15,
         "loss": 1.34
       },
       {
@@ -3807,7 +3808,7 @@
         "spell": 1255096,
         "name": "Mystic Heavy Armor Kit",
         "effect": "+4 spell power, +24 armor",
-        "dps": 1072.99,
+        "dps": 1073,
         "loss": 1.49
       },
       {
@@ -3823,7 +3824,7 @@
         "spell": 20025,
         "name": "Enchant Chest - Greater Stats",
         "effect": "+4 all stats",
-        "dps": 1072.08,
+        "dps": 1072.09,
         "loss": 2.4,
         "note": "Formula on AH ~351g"
       },
