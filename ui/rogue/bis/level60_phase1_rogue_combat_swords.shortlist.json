@@ -1,7 +1,7 @@
 {
  "spec": "rogue_combat_swords",
- "made": "2026-12-31",
- "cacheKey": "9d92370f96e438f47976",
+ "made": "2027-01-01",
+ "cacheKey": "2a891bc9c74939fd6bde",
  "n": 20,
  "regimes": [
   "current",
@@ -46,7 +46,7 @@
    "Stamina 0.0369"
   ]
  },
- "seconds": 325.574918823,
+ "seconds": 245.373398605,
  "slots": {
   "back": [
    {
@@ -3568,7 +3568,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "head",
@@ -4936,8 +4937,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "mainhand",
@@ -7095,8 +7095,7 @@
     "reasons": [
      "top",
      "current"
-    ],
-    "picked": true
+    ]
    },
    {
     "slot": "offhand",
@@ -9315,7 +9314,8 @@
     "reasons": [
      "top",
      "current"
-    ]
+    ],
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -9339,55 +9339,8 @@
     "reasons": [
      "top",
      "current"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 13965,
-    "name": "Blackhand's Breadth",
-    "stats": [
-     8.884373408790907,
-     5.184539217302358,
-     8.731991890737731
     ],
-    "effects": 11.810512226039464,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     20.69488563483037,
-     16.995051443341822,
-     20.542504116777195
-    ],
-    "rank": 3,
-    "needN": 3,
-    "reasons": [
-     "top",
-     "guide"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 10455,
-    "name": "Chained Essence of Eranikus",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": 16.098655685457743,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     16.098655685457743,
-     16.098655685457743,
-     16.098655685457743
-    ],
-    "rank": 4,
-    "needN": 4,
-    "reasons": [
-     "top",
-     "conditional"
-    ]
+    "picked": true
    },
    {
     "slot": "trinket1",
@@ -9406,8 +9359,8 @@
      15.763473659881484,
      15.895261709574415
     ],
-    "rank": 5,
-    "needN": 5,
+    "rank": 3,
+    "needN": 3,
     "reasons": [
      "top",
      "guide"
@@ -9415,23 +9368,23 @@
    },
    {
     "slot": "trinket1",
-    "id": 13382,
-    "name": "Cannonball Runner",
+    "id": 13965,
+    "name": "Blackhand's Breadth",
     "stats": [
-     3.6389406238736797,
-     4.797186112146051,
-     3.264204127943401
+     8.884373408790907,
+     5.184539217302358,
+     8.731991890737731
     ],
-    "effects": 8.831727782336202,
+    "effects": 6.183896969775105,
     "weapon": 0,
     "set": 0,
     "total": [
-     12.470668406209882,
-     13.628913894482253,
-     12.095931910279603
+     15.068270378566012,
+     11.368436187077464,
+     14.915888860512837
     ],
-    "rank": 6,
-    "needN": 6,
+    "rank": 4,
+    "needN": 4,
     "reasons": [
      "top",
      "guide"
@@ -9454,8 +9407,8 @@
      12.62897180417506,
      13.002371278305036
     ],
-    "rank": 7,
-    "needN": 6,
+    "rank": 5,
+    "needN": 4,
     "reasons": [
      "top",
      "guide"
@@ -9478,8 +9431,8 @@
      11.470659594364088,
      11.817498516761953
     ],
-    "rank": 8,
-    "needN": 8,
+    "rank": 6,
+    "needN": 6,
     "reasons": [
      "top"
     ]
@@ -9501,8 +9454,8 @@
      11.916225417547142,
      9.923803364305186
     ],
-    "rank": 9,
-    "needN": 8,
+    "rank": 7,
+    "needN": 5,
     "reasons": [
      "top",
      "conditional"
@@ -9525,8 +9478,8 @@
      11.143210415448584,
      11.472680539680914
     ],
-    "rank": 10,
-    "needN": 9,
+    "rank": 8,
+    "needN": 7,
     "reasons": [
      "top",
      "guide"
@@ -9549,32 +9502,8 @@
      11.51324666915052,
      7.834089907064162
     ],
-    "rank": 11,
-    "needN": 9,
-    "reasons": [
-     "top",
-     "conditional"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 280071,
-    "name": "Flamebreak Talisman",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": 10.748167716900525,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     10.748167716900525,
-     10.748167716900525,
-     10.748167716900525
-    ],
-    "rank": 12,
-    "needN": 10,
+    "rank": 9,
+    "needN": 6,
     "reasons": [
      "top",
      "conditional"
@@ -9597,34 +9526,11 @@
      10.553809446721312,
      7.181249081475483
     ],
-    "rank": 13,
-    "needN": 13,
+    "rank": 10,
+    "needN": 10,
     "reasons": [
      "top",
      "conditional"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 14022,
-    "name": "Barov Peasant Caller",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": 10.24045039950488,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     10.24045039950488,
-     10.24045039950488,
-     10.24045039950488
-    ],
-    "rank": 14,
-    "needN": 11,
-    "reasons": [
-     "top"
     ]
    },
    {
@@ -9644,8 +9550,8 @@
      9.594372224292101,
      6.528408255886802
     ],
-    "rank": 15,
-    "needN": 16,
+    "rank": 11,
+    "needN": 12,
     "reasons": [
      "top",
      "guide"
@@ -9668,10 +9574,34 @@
      9.594372224292101,
      6.528408255886802
     ],
-    "rank": 16,
-    "needN": 15,
+    "rank": 12,
+    "needN": 11,
     "reasons": [
      "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 13382,
+    "name": "Cannonball Runner",
+    "stats": [
+     3.6389406238736797,
+     4.797186112146051,
+     3.264204127943401
+    ],
+    "effects": 4.664700191904558,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.303640815778238,
+     9.461886304050608,
+     7.928904319847959
+    ],
+    "rank": 13,
+    "needN": 11,
+    "reasons": [
+     "top",
+     "guide"
     ]
    },
    {
@@ -9691,10 +9621,34 @@
      7.409948332062186,
      8.005856615669586
     ],
-    "rank": 17,
-    "needN": 13,
+    "rank": 14,
+    "needN": 9,
     "reasons": [
      "top"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 10455,
+    "name": "Chained Essence of Eranikus",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 8.335621805151504,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     8.335621805151504,
+     8.335621805151504,
+     8.335621805151504
+    ],
+    "rank": 15,
+    "needN": 9,
+    "reasons": [
+     "top",
+     "conditional"
     ]
    },
    {
@@ -9714,8 +9668,8 @@
      6.68592624926915,
      6.883608323808549
     ],
-    "rank": 18,
-    "needN": 16,
+    "rank": 16,
+    "needN": 14,
     "reasons": [
      "top",
      "guide"
@@ -9723,23 +9677,23 @@
    },
    {
     "slot": "trinket1",
-    "id": 219345,
-    "name": "Infernal Lasso",
+    "id": 14022,
+    "name": "Barov Peasant Caller",
     "stats": [
      0,
      0,
      0
     ],
-    "effects": 6.877210068602835,
+    "effects": 6.634641969240647,
     "weapon": 0,
     "set": 0,
     "total": [
-     6.877210068602835,
-     6.877210068602835,
-     6.877210068602835
+     6.634641969240647,
+     6.634641969240647,
+     6.634641969240647
     ],
-    "rank": 19,
-    "needN": 17,
+    "rank": 17,
+    "needN": 15,
     "reasons": [
      "top"
     ]
@@ -9761,8 +9715,8 @@
      5.943045554905911,
      6.118762954496487
     ],
-    "rank": 20,
-    "needN": 20,
+    "rank": 18,
+    "needN": 18,
     "reasons": [
      "top"
     ]
@@ -9784,9 +9738,34 @@
      5.6880208919160395,
      5.6880208919160395
     ],
-    "rank": 22,
-    "needN": 22,
+    "rank": 19,
+    "needN": 19,
     "reasons": [
+     "top",
+     "conditional"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 280071,
+    "name": "Flamebreak Talisman",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 5.608607428109281,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     5.608607428109281,
+     5.608607428109281,
+     5.608607428109281
+    ],
+    "rank": 20,
+    "needN": 20,
+    "reasons": [
+     "top",
      "conditional"
     ]
    },
@@ -9807,31 +9786,8 @@
      2.592269608651179,
      4.365995945368866
     ],
-    "rank": 26,
-    "needN": 26,
-    "reasons": [
-     "conditional"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 270226,
-    "name": "Golden Banana",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": 4.141052038452926,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     4.141052038452926,
-     4.141052038452926,
-     4.141052038452926
-    ],
-    "rank": 28,
-    "needN": 27,
+    "rank": 23,
+    "needN": 23,
     "reasons": [
      "conditional"
     ]
@@ -9845,41 +9801,41 @@
      0,
      0
     ],
-    "effects": 3.7374308832847873,
+    "effects": 3.1496384562187814,
     "weapon": 0,
     "set": 0,
     "total": [
-     3.7374308832847873,
-     3.7374308832847873,
-     3.7374308832847873
+     3.1496384562187814,
+     3.1496384562187814,
+     3.1496384562187814
     ],
-    "rank": 29,
-    "needN": 28,
+    "rank": 26,
+    "needN": 25,
     "reasons": [
      "conditional"
     ]
    },
    {
     "slot": "trinket1",
-    "id": 272437,
-    "name": "Adaptive Combat Assistant",
+    "id": 270226,
+    "name": "Golden Banana",
     "stats": [
      0,
      0,
      0
     ],
-    "effects": 0.4719158061723192,
+    "effects": 2.1564568308140224,
     "weapon": 0,
     "set": 0,
     "total": [
-     0.4719158061723192,
-     0.4719158061723192,
-     0.4719158061723192
+     2.1564568308140224,
+     2.1564568308140224,
+     2.1564568308140224
     ],
-    "rank": 32,
-    "needN": 32,
+    "rank": 29,
+    "needN": 29,
     "reasons": [
-     "guide"
+     "conditional"
     ]
    },
    {
@@ -9899,8 +9855,8 @@
      0.3929390146986043,
      0.4137815724972461
     ],
-    "rank": 33,
-    "needN": 33,
+    "rank": 31,
+    "needN": 31,
     "reasons": [
      "unvalued"
     ],
@@ -9923,12 +9879,58 @@
      0.3274491789155036,
      0.3448179770810384
     ],
-    "rank": 34,
-    "needN": 35,
+    "rank": 32,
+    "needN": 33,
     "reasons": [
      "unvalued"
     ],
     "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
+    "id": 272437,
+    "name": "Adaptive Combat Assistant",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0.19761315228811327,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.19761315228811327,
+     0.19761315228811327,
+     0.19761315228811327
+    ],
+    "rank": 39,
+    "needN": 39,
+    "reasons": [
+     "guide"
+    ]
+   },
+   {
+    "slot": "trinket1",
+    "id": 11819,
+    "name": "Second Wind",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0.020280497760040817,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0.020280497760040817,
+     0.020280497760040817,
+     0.020280497760040817
+    ],
+    "rank": 40,
+    "needN": 40,
+    "reasons": [
+     "conditional"
+    ]
    },
    {
     "slot": "trinket1",
@@ -9947,8 +9949,8 @@
      0,
      0
     ],
-    "rank": 41,
-    "needN": 79,
+    "rank": 42,
+    "needN": 80,
     "reasons": [
      "unvalued"
     ],
@@ -9971,8 +9973,8 @@
      0,
      0
     ],
-    "rank": 42,
-    "needN": 42,
+    "rank": 43,
+    "needN": 43,
     "reasons": [
      "unvalued"
     ],
@@ -9995,8 +9997,8 @@
      0,
      0
     ],
-    "rank": 43,
-    "needN": 90,
+    "rank": 44,
+    "needN": 91,
     "reasons": [
      "unvalued"
     ],
@@ -10019,8 +10021,8 @@
      0,
      0
     ],
-    "rank": 44,
-    "needN": 87,
+    "rank": 45,
+    "needN": 88,
     "reasons": [
      "unvalued"
     ],
@@ -10043,8 +10045,8 @@
      0,
      0
     ],
-    "rank": 46,
-    "needN": 107,
+    "rank": 47,
+    "needN": 108,
     "reasons": [
      "unvalued"
     ],
@@ -10067,8 +10069,8 @@
      0,
      0
     ],
-    "rank": 54,
-    "needN": 46,
+    "rank": 55,
+    "needN": 47,
     "reasons": [
      "conditional"
     ]
@@ -10090,8 +10092,8 @@
      0,
      0
     ],
-    "rank": 55,
-    "needN": 73,
+    "rank": 56,
+    "needN": 74,
     "reasons": [
      "unvalued"
     ],
@@ -10114,8 +10116,8 @@
      0,
      0
     ],
-    "rank": 56,
-    "needN": 103,
+    "rank": 57,
+    "needN": 104,
     "reasons": [
      "conditional"
     ]
@@ -10137,8 +10139,8 @@
      0,
      0
     ],
-    "rank": 57,
-    "needN": 92,
+    "rank": 58,
+    "needN": 93,
     "reasons": [
      "unvalued"
     ],
@@ -10161,8 +10163,8 @@
      0,
      0
     ],
-    "rank": 59,
-    "needN": 95,
+    "rank": 60,
+    "needN": 96,
     "reasons": [
      "unvalued"
     ],
@@ -10185,8 +10187,8 @@
      0,
      0
     ],
-    "rank": 63,
-    "needN": 93,
+    "rank": 64,
+    "needN": 94,
     "reasons": [
      "unvalued"
     ],
@@ -10209,8 +10211,8 @@
      0,
      0
     ],
-    "rank": 64,
-    "needN": 94,
+    "rank": 65,
+    "needN": 95,
     "reasons": [
      "unvalued"
     ],
@@ -10233,8 +10235,8 @@
      0,
      0
     ],
-    "rank": 65,
-    "needN": 43,
+    "rank": 66,
+    "needN": 44,
     "reasons": [
      "unvalued"
     ],
@@ -10257,8 +10259,8 @@
      0,
      0
     ],
-    "rank": 67,
-    "needN": 63,
+    "rank": 68,
+    "needN": 64,
     "reasons": [
      "unvalued"
     ],
@@ -10281,8 +10283,8 @@
      0,
      0
     ],
-    "rank": 68,
-    "needN": 71,
+    "rank": 69,
+    "needN": 72,
     "reasons": [
      "unvalued"
     ],
@@ -10305,8 +10307,8 @@
      0,
      0
     ],
-    "rank": 69,
-    "needN": 82,
+    "rank": 70,
+    "needN": 83,
     "reasons": [
      "unvalued"
     ],
@@ -10329,8 +10331,8 @@
      0,
      0
     ],
-    "rank": 71,
-    "needN": 64,
+    "rank": 72,
+    "needN": 65,
     "reasons": [
      "unvalued"
     ],
@@ -10353,8 +10355,8 @@
      0,
      0
     ],
-    "rank": 72,
-    "needN": 65,
+    "rank": 73,
+    "needN": 66,
     "reasons": [
      "unvalued"
     ],
@@ -10377,8 +10379,8 @@
      0,
      0
     ],
-    "rank": 73,
-    "needN": 66,
+    "rank": 74,
+    "needN": 67,
     "reasons": [
      "unvalued"
     ],
@@ -10401,8 +10403,8 @@
      0,
      0
     ],
-    "rank": 74,
-    "needN": 67,
+    "rank": 75,
+    "needN": 68,
     "reasons": [
      "unvalued"
     ],
@@ -10425,8 +10427,8 @@
      0,
      0
     ],
-    "rank": 75,
-    "needN": 68,
+    "rank": 76,
+    "needN": 69,
     "reasons": [
      "unvalued"
     ],
@@ -10449,8 +10451,8 @@
      0,
      0
     ],
-    "rank": 78,
-    "needN": 70,
+    "rank": 79,
+    "needN": 71,
     "reasons": [
      "unvalued"
     ],
@@ -10473,8 +10475,8 @@
      0,
      0
     ],
-    "rank": 79,
-    "needN": 81,
+    "rank": 80,
+    "needN": 82,
     "reasons": [
      "unvalued"
     ],
@@ -10497,8 +10499,8 @@
      0,
      0
     ],
-    "rank": 80,
-    "needN": 77,
+    "rank": 81,
+    "needN": 78,
     "reasons": [
      "unvalued"
     ],
@@ -10521,8 +10523,8 @@
      0,
      0
     ],
-    "rank": 81,
-    "needN": 114,
+    "rank": 82,
+    "needN": 115,
     "reasons": [
      "unvalued"
     ],
@@ -10545,8 +10547,8 @@
      0,
      0
     ],
-    "rank": 82,
-    "needN": 55,
+    "rank": 83,
+    "needN": 56,
     "reasons": [
      "unvalued"
     ],
@@ -10569,8 +10571,8 @@
      0,
      0
     ],
-    "rank": 83,
-    "needN": 115,
+    "rank": 84,
+    "needN": 116,
     "reasons": [
      "unvalued"
     ],
@@ -10593,8 +10595,8 @@
      0,
      0
     ],
-    "rank": 84,
-    "needN": 44,
+    "rank": 85,
+    "needN": 45,
     "reasons": [
      "unvalued"
     ],
@@ -10617,8 +10619,8 @@
      0,
      0
     ],
-    "rank": 85,
-    "needN": 80,
+    "rank": 86,
+    "needN": 81,
     "reasons": [
      "unvalued"
     ],
@@ -10641,8 +10643,8 @@
      0,
      0
     ],
-    "rank": 88,
-    "needN": 99,
+    "rank": 89,
+    "needN": 100,
     "reasons": [
      "conditional"
     ]
@@ -10651,30 +10653,6 @@
     "slot": "trinket1",
     "id": 19979,
     "name": "Hook of the Master Angler",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": 0,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     0,
-     0,
-     0
-    ],
-    "rank": 89,
-    "needN": 74,
-    "reasons": [
-     "unvalued"
-    ],
-    "unvalued": "unmodelled use"
-   },
-   {
-    "slot": "trinket1",
-    "id": 20084,
-    "name": "Hunting Net",
     "stats": [
      0,
      0,
@@ -10697,6 +10675,30 @@
    },
    {
     "slot": "trinket1",
+    "id": 20084,
+    "name": "Hunting Net",
+    "stats": [
+     0,
+     0,
+     0
+    ],
+    "effects": 0,
+    "weapon": 0,
+    "set": 0,
+    "total": [
+     0,
+     0,
+     0
+    ],
+    "rank": 91,
+    "needN": 76,
+    "reasons": [
+     "unvalued"
+    ],
+    "unvalued": "unmodelled use"
+   },
+   {
+    "slot": "trinket1",
     "id": 20525,
     "name": "Earthen Sigil",
     "stats": [
@@ -10712,8 +10714,8 @@
      0,
      0
     ],
-    "rank": 91,
-    "needN": 59,
+    "rank": 92,
+    "needN": 60,
     "reasons": [
      "unvalued"
     ],
@@ -10736,8 +10738,8 @@
      0,
      0
     ],
-    "rank": 92,
-    "needN": 52,
+    "rank": 93,
+    "needN": 53,
     "reasons": [
      "unvalued"
     ],
@@ -10760,8 +10762,8 @@
      0,
      0
     ],
-    "rank": 93,
-    "needN": 56,
+    "rank": 94,
+    "needN": 57,
     "reasons": [
      "conditional"
     ]
@@ -10783,8 +10785,8 @@
      0,
      0
     ],
-    "rank": 100,
-    "needN": 51,
+    "rank": 101,
+    "needN": 52,
     "reasons": [
      "unvalued"
     ],
@@ -10807,8 +10809,8 @@
      0,
      0
     ],
-    "rank": 113,
-    "needN": 88,
+    "rank": 114,
+    "needN": 89,
     "reasons": [
      "conditional"
     ]
@@ -10830,8 +10832,8 @@
      0,
      0
     ],
-    "rank": 115,
-    "needN": 118,
+    "rank": 116,
+    "needN": 119,
     "reasons": [
      "conditional"
     ]
@@ -10853,31 +10855,8 @@
      0,
      0
     ],
-    "rank": 116,
-    "needN": 98,
-    "reasons": [
-     "conditional"
-    ]
-   },
-   {
-    "slot": "trinket1",
-    "id": 11819,
-    "name": "Second Wind",
-    "stats": [
-     0,
-     0,
-     0
-    ],
-    "effects": -0.014285660920450027,
-    "weapon": 0,
-    "set": 0,
-    "total": [
-     -0.014285660920450027,
-     -0.014285660920450027,
-     -0.014285660920450027
-    ],
-    "rank": 120,
-    "needN": 120,
+    "rank": 117,
+    "needN": 99,
     "reasons": [
      "conditional"
     ]
