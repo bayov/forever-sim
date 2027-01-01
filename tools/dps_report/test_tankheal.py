@@ -653,5 +653,46 @@ class MethodNumbers(unittest.TestCase):
                 tankheal.heal_line_text(bad)
 
 
+class ScoreScale(unittest.TestCase):
+    """The report's own tank scores and its tank luck goals are in tankscore.ScoreScale's points, as tankbench's are."""
+
+    def test_scale_from_tankscore(self):
+        import score_scale
+        self.assertEqual(tankheal.bench_races.TANK_SCALE, score_scale.SCALE['tank'])
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'x.go'), 'w').write('package tankscore\n\nconst ScoreScale float64 = 0.25 // a note\n')
+            self.assertEqual(score_scale.go_consts(['ScoreScale'], d), [0.25])
+            with self.assertRaises(SystemExit):
+                score_scale.go_consts(['ScoreScale', 'Gone'], d)
+        self.assertEqual(set(score_scale.SCALE), set(tankheal.MODES))  # one scale per role the report scores
+
+    def test_tank_score_scaled(self):
+        br = tankheal.bench_races
+        safe, need, w = 1500.0, 700.0, 3.0
+        raw = br.THREAT_MEMBERS * float(br.threat_curve(safe)) - w * br.DPS_SLOT / br.HEALER_HPS * need
+        self.assertAlmostEqual(float(br.tank_score(safe, need, w)), br.TANK_SCALE * raw, places=9)
+
+    def test_goals_keep_fight_counts(self):
+        # the floors scale with the score, so a spread in points asks for the fights the same spread in raid DPS did
+        import adaptive
+        k = tankheal.bench_races.TANK_SCALE
+        for kind in ('race', 'racial'):
+            floor, share = adaptive.BENCH_GOALS['tank'][kind]
+            raw = adaptive.GOALS[kind][0] * adaptive.BENCH_LOOSE
+            self.assertAlmostEqual(floor, raw * k)
+            self.assertEqual(share, adaptive.GOALS[kind][1])
+            for sd in (16.0, 130.0, 300.0):
+                self.assertEqual(adaptive.fights(sd * k, floor, adaptive.RACE_PILOT), adaptive.fights(sd, raw, adaptive.RACE_PILOT))
+        heal = adaptive.BENCH_GOALS['heal']['race'][0]
+        self.assertAlmostEqual(heal, adaptive.GOALS['race'][0] * adaptive.BENCH_LOOSE * adaptive.TYPICAL_CARRY / adaptive.TYPICAL_DPS * adaptive.SCALE['heal'])
+
+    def test_method_says_the_scale(self):
+        fill = tankheal.objective_text()
+        self.assertEqual(float(fill['score_scale']), tankheal.bench_races.TANK_SCALE)
+        self.assertAlmostEqual(float(fill['score_point_dps']) * tankheal.bench_races.TANK_SCALE, 1.0)
+        text = open(os.path.join(HERE, 'tankheal_text', 'tank.md')).read()
+        self.assertIn('Score = {score_scale} × (', text)
+
+
 if __name__ == '__main__':
     unittest.main()

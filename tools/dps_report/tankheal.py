@@ -642,7 +642,7 @@ PROBE_P = int(os.environ.get('TANKHEAL_PROBE_P', 2))  # presets at a time, each 
 CHECK_DIR = os.path.join(D, 'probe_check', 'bench')  # a check's probes and audit.json, by mode (hydrate empties it)
 # the report switches sim/core/report_switches.go reads: each one set in the caller's environment changes the sims
 SWITCH_VARS = ('DASH_NAMES', 'DASH_SPLITS', 'DASH_RACIALS_OFF', 'DASH_RACIALS_OFF_CLASS', 'DASH_ASSUME')
-PROBE_SCRIPTS = ('tankheal.py', 'bench_races.py', 'adaptive.py', 'dashpaths.py', 'run_build.py', 'probe_cli.py')
+PROBE_SCRIPTS = ('tankheal.py', 'bench_races.py', 'adaptive.py', 'score_scale.py', 'dashpaths.py', 'run_build.py', 'probe_cli.py')
 # healbench -tank, -filler and the stand-in healers (healscore.DefaultStandIns: every preset's team holds them)
 HEAL_RAID = ('tools/tankbench/req/warrior_protection.json', 'tools/dps_report/req/mage__frost.json') + tuple(
     f'tools/healbench/req/{s}{r}.json' for r in ('', '_raid') for s in ('priest_holy', 'shaman_restoration', 'paladin_holy', 'druid_restoration'))
@@ -1420,14 +1420,16 @@ def secs(n):
 def objective_text():
     """The Method text's numbers of the tank score ({name} in tankheal_text/tank.md), from tools/tankscore's constants
     and its threat need file (bench_races.go_consts and threat_curve), so the page can't show other numbers than the
-    score uses: the threat need D's 5th, 95th and 50th percentiles and its mean, the SafeDPS it counts in full up to
-    (its 1st percentile), and what a few SafeDPS count for."""
+    score uses: the score scale (tankscore.ScoreScale) and the raid DPS a point is, the threat need D's 5th, 95th and
+    50th percentiles and its mean, the SafeDPS it counts in full up to (its 1st percentile), and what a few SafeDPS
+    count for."""
     q = bench_races.threat_need_quantiles()
     mean = float(((q[:-1] + q[1:]) / 2).mean())  # E[D], tankscore.ThreatCurve.Mean
     r = lambda x, k: f'{round(x / k) * k:,.0f}'  # noqa: E731
     ex = [f'{x:,} Safe DPS counts as about {float(bench_races.threat_curve(x)):,.0f}' if i == 0 else
           f'{x:,} as {float(bench_races.threat_curve(x)):,.0f}' for i, x in enumerate((1200, 1500, 2000, 3000))]
-    return {'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
+    return {'score_scale': f'{bench_races.TANK_SCALE:g}', 'score_point_dps': f'{1 / bench_races.TANK_SCALE:g}',
+            'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
             'healer_hps': f'{bench_races.HEALER_HPS:,.0f}', 'threat_need_low': r(q[5], 10), 'threat_need_high': r(q[95], 100),
             'threat_need_median': r(q[50], 10), 'threat_need_mean': r(mean, 50), 'threat_full': r(q[1], 100),
             'threat_examples': ', '.join(ex[:-1]) + ' and ' + ex[-1]}

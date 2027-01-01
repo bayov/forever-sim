@@ -53,12 +53,12 @@ def stat_order(stats_go):
     return order
 
 
-def item_stats(it, order, suffix=None):
+def item_stats(it, order, suffix=None, names=STATS):
     """An item's stats by BayovCore's names, from db.json's stat arrays (with its random suffix)."""
     out = {}
     for arr in [it.get('stats') or []] + ([suffix.get('stats') or []] if suffix else []):
         for i, v in enumerate(arr):
-            key = STATS.get(order[i]) if i < len(order) else None
+            key = names.get(order[i]) if i < len(order) else None
             if v and key:
                 out[key] = out.get(key, 0) + v
     if it.get('hitRating'):
@@ -174,12 +174,17 @@ class Scorer:
     the wow repo's statweights.json, and the spec's "weights_run". set_hit is the BiS set's hit (from the
     character sheet). The set's expertise is the sum of the picks' expertise."""
 
-    def __init__(self, ctx, set_hit):
+    names = STATS  # the stats that count, sim name to weight name
+
+    def load_run(self, ctx):
         runs = json.load(open(ctx.wow_path('bayovui/generated/statweights.json')))
         rid = ctx.spec['weights_run']
         if rid not in runs:
             raise SystemExit(f'statweights.json has no run {rid!r} (has {", ".join(runs)})')
-        self.run = runs[rid]
+        return runs[rid]
+
+    def __init__(self, ctx, set_hit):
+        self.run = self.load_run(ctx)
         self.w = self.run['weights']
         self.below, self.above = self.run['hitBelow'], self.run['hitAbove']
         self.cap, self.per = self.run['hitCap'], self.run['dpsPer']
@@ -218,7 +223,7 @@ class Scorer:
         it = self.items.get(iid)
         if not it:
             return None
-        return item_stats(it, self.order, self.suffixes.get(suffix) if suffix else None)
+        return item_stats(it, self.order, self.suffixes.get(suffix) if suffix else None, self.names)
 
     def score(self, x, slot):
         """{view: points for each view, 'hit', 'exp', 'fx'} for a list entry, or None for an item not in
@@ -247,7 +252,7 @@ class Scorer:
         e = next((e for e in es if e.get('spellId') == x.get('spell')), es[0] if es else None)
         if not e:
             return None
-        st = item_stats(e, self.order)
+        st = item_stats(e, self.order, names=self.names)
         pts = base_score(st, self.w, skip=self.skip) + sum(st.get(s, 0) * c['below'] for s, c in self.caps.items())
         return pts if pts > 0 else None
 
@@ -293,3 +298,37 @@ class Scorer:
         """What 1% of a capped stat is worth on one side of its cap, in DPS."""
         c = self.caps[stat]
         return (c['above'] if side_ == 'over' else c['below']) * self.per
+
+
+class ShortlistScorer(Scorer):
+    """The scorer of a tank (or healer) list, whose score isn't DPS and has no BayovCore weights run. The
+    list's shortlist file (<list>.shortlist.json, written with the list by rotopt -gear-shortlist) has the
+    stat weights and each listed item's points, in the list's own unit, measured under and over the hit cap:
+    stats, procs and uses, the weapon as a whole and the item's share of its set. So a point is a point of the
+    list's score (dpsPer 1)."""
+    names = {**STATS, **{s: s for s in ('Stamina', 'Armor', 'BonusArmor', 'Defense', 'Dodge', 'Parry', 'Block',
+                                        'BlockValue')}, 'MeleeHaste': 'MeleeHaste'}
+    REGIMES = {'under': 'below 8% hit', 'over': 'above 8% hit'}
+
+    def load_run(self, ctx):
+        s = json.load(open(ctx.list_path.replace('.bis.json', '.shortlist.json')))
+        w = {r: {k: float(v) for k, v in (x.split() for x in rows)} for r, rows in s['weights'].items()}
+        self.at = {side_: s['regimes'].index(r) for side_, r in self.REGIMES.items()}
+        self.totals = {slot: {(x['id'], x.get('suffix') or 0): x['total'] for x in rows} for slot, rows in s['slots'].items()}
+        now = w['current']
+        return {'weights': {'SpellPen' if k == 'SpellPenetration' else k: v for k, v in now.items()},
+                'hitBelow': w[self.REGIMES['under']]['Hit'], 'hitAbove': w[self.REGIMES['over']]['Hit'], 'hitCap': 8.0,
+                'dpsPer': 1.0, 'dps': ctx.list['dps']}
+
+    def score(self, x, slot):
+        rows = self.totals.get(slot) or {}
+        t = rows.get((x['id'], x.get('suffix') or 0)) or rows.get((x['id'], 0))
+        if t is None:
+            return None
+        return {'under': t[self.at['under']], 'over': t[self.at['over']], 'fx': None,
+                'hit': (self.stats_of(x['id'], x.get('suffix')) or {}).get('Hit', 0), 'exp': 0}
+
+
+def scorer(ctx, set_hit):
+    """The spec's scorer: by the list's own shortlist ("weights_run": "shortlist"), or a BayovCore run."""
+    return (ShortlistScorer if ctx.spec['weights_run'] == 'shortlist' else Scorer)(ctx, set_hit)

@@ -122,9 +122,12 @@ def load(ctx, game=None, guid=None):
 
 def snapshot_path(ctx, path=None):
     """The character's file in the wow repo's game snapshot (bayovui/build/gamesnapshot.py there):
-    `path` itself when given, else <wow repo>/bayovui/data/game_snapshot/<guid>.json."""
+    `path` itself when given, else <wow repo>/bayovui/data/game_snapshot/<guid>.json. A spec without a
+    "player" has no character to read, so its path is the folder, for the auction prices in it."""
     if path:
         return path
+    if 'player' not in ctx.spec:
+        return os.path.join(ctx.wow, SNAPSHOT, '')
     guid = json.load(open(ctx.path(ctx.spec['player'])))['guid']
     return os.path.join(ctx.wow, SNAPSHOT, guid + '.json')
 

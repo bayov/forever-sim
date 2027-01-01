@@ -2,7 +2,8 @@
 // objective), shared by tools/tankbench and rotopt's -tank: the encounter files
 // (tools/encounters), setting a request up to score its first player as the tank, and the score.
 //
-// The score is in raid DPS: threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS,
+// The score is ScoreScale × (threat members × f(SafeDPS) − w × DPS slot × healing needed / HealerHPS): the
+// bracket is raid DPS, and the frozen ScoreScale puts a good set near a DPS spec's numbers,
 // with f(x) = E[min(x, D)], D the threat the hungriest DPS members need (ThreatNeeds). A healer on the
 // tank costs one DPS slot, and each point of SafeDPS frees the DPS of the raid members close to the
 // tank's threat as often as one of them needs it, so threat past every need earns nothing. SafeDPS
@@ -439,8 +440,8 @@ func (o Objective) Score(m *proto.UnitMetrics, iterations int32) Score {
 	}
 	threat, threatErr := o.threat(s.SafeDps, s.SafeDpsErr)
 	perHps := o.Weight * o.DpsSlot / o.HealerEach
-	s.Value = o.ThreatMembers*threat - perHps*s.Needed
-	s.StdErr = math.Hypot(o.ThreatMembers*threatErr, perHps*s.NeededErr)
+	s.Value = ScoreScale * (o.ThreatMembers*threat - perHps*s.Needed)
+	s.StdErr = ScoreScale * math.Hypot(o.ThreatMembers*threatErr, perHps*s.NeededErr)
 	return s
 }
 
@@ -566,5 +567,5 @@ func (o Objective) resampled(ts *proto.TankScore, idx []int) (float64, bool) {
 		}
 		needed *= perUnit
 	}
-	return o.ThreatMembers*threat - o.Weight*o.DpsSlot/o.HealerEach*needed, true
+	return ScoreScale * (o.ThreatMembers*threat - o.Weight*o.DpsSlot/o.HealerEach*needed), true
 }

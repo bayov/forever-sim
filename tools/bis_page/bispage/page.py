@@ -4,12 +4,15 @@ import json
 import os
 import re
 
-from bispage import core, icons
+from bispage import core, icons, presets
 
 
 def status_line(ctx):
-    """The header's status line: the spec's `status` with the list's numbers filled in."""
+    """The header's status line: the spec's `status` with the list's numbers filled in. {presets} is each
+    preset's name and number."""
     lst = ctx.list
+    if ctx.spec.get('presets'):
+        return ctx.spec['status'].format(presets=' · '.join(f'{p["label"]} {c.list["dps"]:.0f}' for p, c in ctx.presets()))
     return ctx.spec['status'].format(dps=f"{lst['dps']:.1f}", dur=ctx.dur, use_dur=ctx.use_dur)
 
 
@@ -27,11 +30,17 @@ def build_tabs(ctx, only=None):
             continue
         mod = importlib.import_module(f'bispage.tabs.{t.get("module", t["id"])}')
         ctx.log(f'tab {t["id"]}')
-        r = mod.build(ctx, t)
+        r = presets.build(ctx, t, mod) if ctx.spec.get('presets') else mod.build(ctx, t)
         ctx.tips.update(r.get('tips') or {})
         ctx.ranks.update(r.get('ranks') or {})
         out.append((t, r))
     return out
+
+
+def search_tag(ctx):
+    """The artifact's search description, for a spec that has one ("search": what the page is, for its viewers)."""
+    t = ctx.spec.get('search')
+    return f'\n<meta name="claude:search" content="{core.esc(t)}">' if t else ''
 
 
 def assemble(ctx, tabs):
@@ -40,8 +49,11 @@ def assemble(ctx, tabs):
     title = ctx.spec['title']
     css = ''.join(r.get('css') or '' for _, r in tabs)
     sections = '\n'.join(r['html'] for _, r in tabs)
+    if ctx.spec.get('presets'):
+        css += presets.CSS
+        sections = presets.selector(ctx) + sections + presets.SCRIPT
     buttons = '\n'.join(tab_button(t, i == 0) for i, (t, _) in enumerate(tabs))
-    page = (tpl.replace('{{TITLE}}', core.esc(title)).replace('{{H1}}', core.esc(title))
+    page = (tpl.replace('{{TITLE}}</title>', core.esc(title) + '</title>' + search_tag(ctx)).replace('{{H1}}', core.esc(title))
             .replace('{{STATUS}}', core.esc(status_line(ctx))).replace('{{TABS}}', buttons)
             .replace('{{TAB_CSS}}', css).replace('{{SECTIONS}}', sections))
     # the first tab is the open one

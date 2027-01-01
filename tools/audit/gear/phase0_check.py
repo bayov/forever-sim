@@ -66,7 +66,7 @@ def faction_of(race):
 
 
 # The bench ranks run at 1000 iterations, and their noise is far above 0.1% of scoreRef: about 2 standard errors is
-# 0.5% of scoreRef on tankbench (warrior 17, paladin 14 points) and 1.5% on healbench (about 17 points at 1100),
+# 0.5% of scoreRef on tankbench (warrior 9, paladin 7 points) and 1.5% on healbench (about 17 points at 1100),
 # as measured in the 2026-11-25 Phase 0 tank and healer round.
 BENCH_NOISE_PCT = {'tank': 0.5, 'heal': 1.5}
 

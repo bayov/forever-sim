@@ -132,8 +132,8 @@ func main() {
 		fmt.Println("The boss crits at Forever's normal-mob rate (0.6% at level 63), not a raid boss's.")
 	}
 	each := *healerEach
-	fmt.Printf("Objective: %g x f(SafeDPS), f(x) = E[min(x, D)] (D's median %.0f, mean %.0f), - w x %g x healing needed at %g%% deaths / %g, in raid DPS (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
-		*threatMembers, tankscore.ThreatNeeds.Table.Quantiles[50], tankscore.ThreatNeeds.Mean(), *dpsSlot, 100**deathTarget, each, 100*tankscore.SafeShare)
+	fmt.Printf("Objective: %g x [%g x f(SafeDPS), f(x) = E[min(x, D)] (D's median %.0f, mean %.0f), - w x %g x healing needed at %g%% deaths / %g, in raid DPS] (Max threat w = 1/3, Balanced 1, Max survival 3). SafeDPS is its %g%% worst fight.\n",
+		tankscore.ScoreScale, *threatMembers, tankscore.ThreatNeeds.Table.Quantiles[50], tankscore.ThreatNeeds.Mean(), *dpsSlot, 100**deathTarget, each, 100*tankscore.SafeShare)
 	if enc != nil {
 		fight := googleProto.Clone(enc.encounter).(*proto.Encounter)
 		tankscore.SwapFight(fight, enc.TankSwaps)

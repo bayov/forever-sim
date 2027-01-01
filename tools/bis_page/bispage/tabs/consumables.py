@@ -10,15 +10,21 @@ item's use is worth its extra damage / (base DPS x 36) hours of 1% DPS. The tab'
 1% DPS for an hour is worth to the reader, and each slot's sweet spot is the row with the most net gold.
 
 Config (the spec's "consumables" object): slots (the slots, items and sim jobs file), items (the committed
-research: sources, availability, prices), iters and casts_iters, hit_weight (the weights run's field for
+research: sources, availability, prices; a file or a list of them, later ones on top), iters and casts_iters, hit_weight (the weights run's field for
 Hit, when the set sits at the hit cap), zone_label, share (buff lengths and how much of a long buff we use),
 gold_default (the slider's start), weights_file (in the wow repo).
+
+For a list that isn't scored in DPS, or with presets: ah_prices (true: the build's auction prices for every
+item sold there, so the research needs none), gold_points (the slider's gold is for this many points, not 1%
+of a score whose zero is arbitrary), min_gain (the least gain that counts as one, over the sims' noise). In the
+slots file, cur_from_request marks the consumables the preset's own request has, in place of each item's "cur".
 """
 import json
 import math
 import re
 
-from bispage import core
+from bispage import bench, core
+from bispage.steps import casts as casts_step, cons_sims
 
 esc = core.esc
 AV_RANK = {'now': 0, 'doubtful': 1, 'out': 2}
@@ -122,7 +128,7 @@ def short(name):
     return re.sub(r'^Elixir of (the )?', '', name)
 
 
-def blocker_pick(blocker, stat_slots, best_row):
+def blocker_pick(blocker, stat_slots, best_row, min_gain=0.05):
     """The blocking slot's pick (say the 2% crit elixirs, each also its stat's elixir, so the one we pick takes
     that stat's slot): the row h (or None) with the most DPS from h plus the best picks of the stat slots it
     leaves open. Totals within 0.1 DPS count as tied, and the cheapest set wins."""
@@ -134,7 +140,7 @@ def blocker_pick(blocker, stat_slots, best_row):
                 sum(r['price_exact'] if r['price_exact'] is not None else math.inf for r in picked))
 
     blocks = {r['id']: r['blocks'] for r in blocker['rows']}
-    opts = {h: option(h) for h in [None] + [r['id'] for r in blocker['rows'] if r['avail'] == 'now' and r['dps'] >= 0.05]}
+    opts = {h: option(h) for h in [None] + [r['id'] for r in blocker['rows'] if r['avail'] == 'now' and r['dps'] >= min_gain]}
     top = max(v[0] for v in opts.values())
     return min((h for h in opts if opts[h][0] >= top - 0.1), key=lambda h: (opts[h][1], -opts[h][0]))
 
@@ -149,25 +155,45 @@ def weights_of(ctx, cfg):
     return w, run['dpsPer']
 
 
-def uses_of(it, slot, casts, fight):
-    """(uses a fight, where the number comes from) of a one-use item."""
+def uses_of(it, slot, casts, fights):
+    """(uses a fight, where the number comes from) of a one-use item, the mean over the list's fight lengths."""
     u = it.get('uses') or slot.get('uses')
     if not u:
         return 1.0, 'guess'
     if u.get('every'):
-        return math.ceil(fight / u['every']), u['src']
+        return round(sum(math.ceil(f / u['every']) for f in fights) / len(fights), 2), u['src']
     key = f'spell:{u["spell"]}' if u.get('spell') else str(u.get('id', it['id']))
     return round(casts[u['job']].get(key, 0), 2), u.get('src', 'sim')
+
+
+def research(ctx, cfg, ids):
+    """{id: source, availability, price} from the research files, with the build's auction prices on top when
+    ah_prices is on: every item the auction house sells takes its newest scan, and the rest keep their price."""
+    info = {}
+    for f in core.as_list(cfg['items']):
+        info.update(json.load(open(ctx.path(f))))
+    if cfg.get('ah_prices') and ctx.prices is not None:
+        for i in ids:
+            got = ctx.prices.of(i)
+            if got:
+                info[str(i)] = {**info.get(str(i), {}), 'price_g': round(got[0], 1), 'price_exact': got[0], 'price_date': got[1],
+                                'price_kind': 'ah', 'price_how': ''}
+    return info
 
 
 def slot_rows(ctx, cfg, data):
     """Every slot with its rows valued and sorted, the picks made, and each row's gold line."""
     sims = ctx.step('cons_sims')
-    casts = ctx.step('casts')
-    w, dps_per = weights_of(ctx, cfg)
-    info = json.load(open(ctx.path(cfg['items'])))
+    casts = ctx.step('casts') if casts_step.cast_jobs(data) else {}
+    by_weights = any(it.get(k) for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
+    w, dps_per = weights_of(ctx, cfg) if by_weights else ({}, 0)
+    info = research(ctx, cfg, [it['id'] for s in data['slots'] for it in s['items']])
+    req = cons_sims.bis_request(ctx) if data.get('cur_from_request') else None
+    min_gain = cfg.get('min_gain', 0.05)
     share = {'full_secs': 600, 'kept': 0.95, 'lost': 0.80, **cfg.get('share', {})}
-    base, fight = sims['base']['dps'], ctx.dur
+    fights = bench.lengths(ctx)
+    fight = sum(fights) / len(fights)
+    base = cfg['gold_points'] * 100 if cfg.get('gold_points') else sims['base']['dps']
 
     def value(it, k):
         if it.get(k + 'sim'):
@@ -192,13 +218,14 @@ def slot_rows(ctx, cfg, data):
                 source=inf.get('source', ''), price=pg,
                 price_exact=(inf.get('price_exact') or pg or 0.01) if pg is not None else None,
                 price_date=inf.get('price_date'), price_kind=inf.get('price_kind') or 'ah',
-                price_how=inf.get('price_how', ''), note=it.get('note', ''), cur=bool(it.get('cur')),
+                price_how=inf.get('price_how', ''), note=it.get('note', ''),
+                cur=cons_sims.in_request(req, data['jobs'][it['sim'][0]]) if req and it.get('sim') else bool(it.get('cur')),
                 blocks=it.get('blocks'), _it=it))
         rows.sort(key=lambda r: (-round(r['dps'], 1), AV_RANK[r['avail']]))
         now = sorted([r for r in rows if r['avail'] == 'now'], key=lambda r: (-round(r['dps'], 1), not r['cur'], r['price'] or 0))
         slots.append(dict(key=s['key'], title=s['title'], note=s.get('note', ''), rows=rows, use=bool(s.get('use')),
                           kept=bool(s.get('kept')), cfg=s, blocked_by=None,
-                          best=now[0]['id'] if now and now[0]['dps'] >= 0.05 else None))
+                          best=now[0]['id'] if now and now[0]['dps'] >= min_gain else None))
 
     by_key = {d['key']: d for d in slots}
     blockers = [d for d in slots if any(r['blocks'] for r in d['rows'])]
@@ -207,7 +234,7 @@ def slot_rows(ctx, cfg, data):
     blocker = blockers[0] if blockers else None
     if blocker:
         stat_slots = {k: by_key[k] for k in sorted({r['blocks'] for r in blocker['rows']})}
-        pick = blocker_pick(blocker, stat_slots, lambda d: next((r for r in d['rows'] if r['id'] == d['best']), None))
+        pick = blocker_pick(blocker, stat_slots, lambda d: next((r for r in d['rows'] if r['id'] == d['best']), None), min_gain)
         blocker['best'] = pick
         if pick:
             bd = by_key[next(r['blocks'] for r in blocker['rows'] if r['id'] == pick)]
@@ -221,7 +248,7 @@ def slot_rows(ctx, cfg, data):
         d['differs'] = d['cur'] != d['best']
         for r in d['rows']:
             if d['use']:
-                r['uses'], r['uses_src'] = uses_of(r['_it'], d['cfg'], casts, fight)
+                r['uses'], r['uses_src'] = uses_of(r['_it'], d['cfg'], casts, fights)
                 r['gp'] = gold_line(r['dps'], base, r['price_exact'], uses=r['uses'], fight=fight)
             else:
                 tip = (ctx.wowhead_item(r['id']) or {}).get('tooltip', '')
@@ -268,7 +295,7 @@ def gain_html(g, is_best, pe, unit):
     return h
 
 
-def row_tip(ctx, d, r, by_key, unit, zone_label):
+def row_tip(ctx, d, r, by_key, unit, zone_label, goal_txt):
     j = ctx.wowhead_item(r['id'])
     if j and j.get('tooltip'):
         q, lines = game_tip(j['tooltip'])
@@ -299,13 +326,13 @@ def row_tip(ctx, d, r, by_key, unit, zone_label):
             m = f'{r["uses"]:g} uses a fight ({r["uses_src"]}) · ~{r["gp"]["fight"]:.2f}g a fight'
         else:
             m = f'Lasts {fmt_dur(r["secs"])} · {r["share"] * 100:.0f}% of it used · ~{r["gp"]["cost"]:.2f}g an hour'
-        tip += f'<br><span class="dim">Pays from {rate(r["gp"]["needs"])} for 1% {unit} an hour · {m}</span>'
+        tip += f'<br><span class="dim">Pays from {rate(r["gp"]["needs"])} for {goal_txt} an hour · {m}</span>'
     elif r['price'] is None and r['dps'] >= 0.05:
         tip += '<br><span class="dim">No price, so never the sweet spot</span>'
     return tip
 
 
-def slot_html(ctx, sid, d, by_key, tips, unit, zone_label):
+def slot_html(ctx, sid, d, by_key, tips, unit, zone_label, goal_txt):
     best = next((r for r in d['rows'] if r['id'] == d['best']), None)
     hicon = (best or d['rows'][0])['icon']
     sub = head_sub(d) + '<span class="ssn"></span>'
@@ -337,7 +364,7 @@ def slot_html(ctx, sid, d, by_key, tips, unit, zone_label):
                          f'  <img class="bi" src="icons/{r["icon"]}.jpg" alt="" loading="lazy" width="28" height="28">\n'
                          f'  <div class="nm"><div class="l1"><a class="q1" href="https://www.wowhead.com/forever/item={r["id"]}" target="_blank" rel="noopener">{esc(r["name"])}</a>{chips}</div><div class="l2">{l2}</div></div>\n'
                          f'  <div class="rt">{gain}</div>\n</div>')
-        tips[key] = row_tip(ctx, d, r, by_key, unit, zone_label)
+        tips[key] = row_tip(ctx, d, r, by_key, unit, zone_label, goal_txt)
     more = len(d['rows']) - SHOWN
     if more > 0:
         rows_html.append(f'<button type="button" class="more-btn" aria-expanded="false">+{more} more</button>')
@@ -368,11 +395,32 @@ def gp_data(slots):
     return dict(slots=out)
 
 
+def goal(cfg, unit):
+    """What the slider's gold buys: "1% DPS", or "10 pts" with gold_points."""
+    return f'{cfg["gold_points"]} {unit}' if cfg.get('gold_points') else f'1% {unit}'
+
+
+def scoped(js, sid, preset):
+    """The tab's script for one preset of several: its ids get the preset's name, it finds rows only in the
+    preset's part of the page, and a new gold value reaches the other presets."""
+    if not preset:
+        return js
+    js = js.replace(f"'#{sid} .", f"'#{sid} .preset[data-preset=\"{preset}\"] .")
+    for i in ('cs-gp-data', 'cs-range', 'cs-val', 'cs-live'):
+        js = js.replace(f"'{i}'", f"'{i}-{preset}'")
+    return js.replace('  set(w);\n', '''  set(w);
+  range.addEventListener('input', tell); box.addEventListener('change', tell);
+  function tell() { document.dispatchEvent(new CustomEvent('cs-gold', { detail: { w: w, from: range } })); }
+  document.addEventListener('cs-gold', function (e) { if (e.detail.from !== range) set(e.detail.w); });
+''')
+
+
 def build(ctx, tab_cfg):
     sid = tab_cfg['id']
     cfg = {**ctx.spec['consumables'], **{k: v for k, v in tab_cfg.items() if k not in ('id', 'label')}}
     unit = ctx.spec.get('loss', {}).get('unit', 'DPS')
     zone_label = cfg.get('zone_label', 'Zone')
+    preset = ctx.spec.get('key')
     data = json.load(open(ctx.path(cfg['slots'])))
     slots, _ = slot_rows(ctx, cfg, data)
     by_key = {d['key']: d for d in slots}
@@ -382,21 +430,22 @@ def build(ctx, tab_cfg):
         if d['group'] != shown:
             shown = d['group']
             blocks.append(f'<div class="esg">{esc(data["groups"][shown][0])}</div>')
-        blocks.append(slot_html(ctx, sid, d, by_key, tips, unit, zone_label))
+        blocks.append(slot_html(ctx, sid, d, by_key, tips, unit, zone_label, goal(cfg, unit)))
     total = sum(d['best_dps'] for d in slots)
     n_diff = sum(1 for d in slots if d['differs'] and d['best'])
     status = f'{len(slots)} slots · most {unit} +{total:.0f} · {n_diff} picks differ from the list'
     gold = cfg.get('gold_default', 4)
-    lbl = f'Gold per 1% {unit} an hour'
+    lbl = f'Gold per {goal(cfg, unit)} an hour'
     gp = json.dumps(gp_data(slots), separators=(',', ':')).replace('</', '<\\/')
     js = JS.replace('#consumables', '#' + sid).replace('__GOLD__', json.dumps(gold)).replace('__UNIT__', unit)
+    js, at = scoped(js, sid, preset), f'-{preset}' if preset else ''
     html = f'''<section id="{sid}" role="tabpanel" aria-labelledby="tab-{sid}" hidden>
   <div class="bw">
-    <div class="bw-bar"><span class="bw-title">{esc(cfg.get('title', tab_cfg.get('label', 'Consumables')))}</span><span class="bw-status" id="cs-live"></span><span class="bw-status">{status}</span></div>
-    <div class="cs-gp"><label for="cs-range">{lbl}</label><input type="range" id="cs-range" min="0" max="1000" step="1" aria-label="{lbl}"><span class="cs-boxw"><input class="cs-box" id="cs-val" type="text" inputmode="decimal" aria-label="{lbl}, in gold" value="{gold:g}"><span>g</span></span></div>
+    <div class="bw-bar"><span class="bw-title">{esc(cfg.get('title', tab_cfg.get('label', 'Consumables')))}</span><span class="bw-status" id="cs-live{at}"></span><span class="bw-status">{status}</span></div>
+    <div class="cs-gp"><label for="cs-range{at}">{lbl}</label><input type="range" id="cs-range{at}" min="0" max="1000" step="1" aria-label="{lbl}"><span class="cs-boxw"><input class="cs-box" id="cs-val{at}" type="text" inputmode="decimal" aria-label="{lbl}, in gold" value="{gold:g}"><span>g</span></span></div>
     <div class="bw-list">{"".join(blocks)}</div>
   </div>
-  <script type="application/json" id="cs-gp-data">{gp}</script>
+  <script type="application/json" id="cs-gp-data{at}">{gp}</script>
   <script>{js}</script>
 </section>'''
     return {'html': html, 'css': CSS.replace('#consumables', '#' + sid), 'tips': tips, 'ranks': {}}
