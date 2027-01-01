@@ -52,6 +52,7 @@ const (
 	WyrraendorTheRotcleaver     = 278217
 	AbysswalkerGreathammer      = 280206
 	PrismOfDuality              = 278304
+	HighborneResearchTablet     = 260205
 	SoulripStaff                = 278229
 	SecarealasEdgeOfShattering  = 278461
 	DemonWorshippersNecklace    = 287035
@@ -348,6 +349,19 @@ func init() {
 			VsMultiplier: 3, Vs: isMobFamily(proto.MobFamily_MobFamilyElf)})
 	})
 
+	// Highborne Research Tablet: "Chance on hit to deal 69 to 81 Arcane damage. Deals 2 times as much
+	// damage to Naga and Satyrs" (1318159, which casts 1265634, no coefficient). Its row states no rate,
+	// so we take wowsims/forever's count on 617 wearers of Forever's Warcraft Logs (EV-0131; user ruling
+	// 2027-01-01, not checked on our own logs). Weapon hits that deal damage roll it on their weapon's
+	// speed, Auto Shot too, and spells on their cast time. Ticks, damage shields and Thunder Clap never
+	// do. We have no Naga or Satyr family for a target, so the double damage isn't modelled.
+	registerIfKnown(HighborneResearchTablet, func() {
+		newForeverSpellcastProc(HighborneResearchTablet, foreverSpellcastProc{Name: "Highborne Research Tablet", SpellID: 1265634,
+			Schools: []core.SpellSchool{core.SpellSchoolArcane},
+			DmgMin:  69, DmgRange: 12, PPM: highborneResearchTabletPPM,
+			WeaponHits: true})
+	})
+
 	// Soulrip Staff: "Chance on harmful spell cast to deal 82 to 114 Shadow damage to the target and
 	// drain 98 Mana. Deals 3 times as much damage to Undead. (1s cooldown)" (1307315). A boss has
 	// no mana for us to take, so we leave the drain out.
@@ -509,6 +523,8 @@ const (
 	leftTuskPPM       = prismOfDualityPPM
 	rightTuskPPM      = 1.0
 
+	highborneResearchTabletPPM = 2.95
+
 	yjnraathmaPPM           = 2.0
 	amalgamationSplitterPPM = 2.25
 	burizaDoKyanonPPM       = 3.0
@@ -569,6 +585,10 @@ type foreverSpellcastProc struct {
 	// RollsOnAreaCast is for a proc that the cast of Blizzard or Rain of Fire rolls once for each
 	// enemy it lands on, priced on 1 sec (Soulrip Staff's).
 	RollsOnAreaCast bool
+
+	// WeaponHits is for a "chance on hit": melee and ranged hits that deal damage roll PPM too, on their
+	// weapon's speed. A spell's hit then needs damage as well, and a Physical one (Thunder Clap) rolls nothing.
+	WeaponHits bool
 }
 
 func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
@@ -597,19 +617,37 @@ func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
 			})
 		}
 		icd := core.Cooldown{Timer: character.NewTimer(), Duration: p.ICD}
-		roll := func(sim *core.Simulation, target *core.Unit, castTime time.Duration) {
-			if !icd.IsReady(sim) || (p.OnlyVs && !p.Vs(target)) {
-				return
-			}
-			if !sim.Proc(p.PPM*castTime.Seconds()/60, p.Name) {
-				return
-			}
+		fire := func(sim *core.Simulation, target *core.Unit) {
 			icd.Use(sim)
 			proc := spells[0]
 			if len(spells) > 1 {
 				proc = spells[int(sim.RandomFloat(p.Name+" School")*float64(len(spells)))%len(spells)]
 			}
 			proc.Cast(sim, target)
+		}
+		roll := func(sim *core.Simulation, target *core.Unit, castTime time.Duration) {
+			if !icd.IsReady(sim) || (p.OnlyVs && !p.Vs(target)) {
+				return
+			}
+			if sim.Proc(p.PPM*castTime.Seconds()/60, p.Name) {
+				fire(sim, target)
+			}
+		}
+		if p.WeaponHits {
+			core.MakeProcTriggerAura(&character.Unit, core.ProcTrigger{
+				Name:              p.Name + " Weapon Trigger",
+				Callback:          core.CallbackOnSpellHitDealt,
+				Outcome:           core.OutcomeLanded,
+				ProcMask:          core.ProcMaskMeleeOrRanged,
+				SpellFlagsExclude: core.SpellFlagSuppressEquipProcs,
+				Harmful:           true,
+				PPM:               p.PPM,
+				Handler: func(sim *core.Simulation, _ *core.Spell, result *core.SpellResult) {
+					if icd.IsReady(sim) && (!p.OnlyVs || p.Vs(result.Target)) {
+						fire(sim, result.Target)
+					}
+				},
+			})
 		}
 		core.MakePermanent(character.RegisterAura(core.Aura{
 			Label: p.Name + " Trigger",
@@ -619,7 +657,8 @@ func newForeverSpellcastProc(itemID int32, p foreverSpellcastProc) {
 				// their ~1,430 waves would give dozens).
 				if !result.Landed() || !spell.ProcMask.Matches(core.ProcMaskSpellDamage) ||
 					spell.ProcMask.Matches(core.ProcMaskProc|core.ProcMaskSpellDamageProc) ||
-					spell.Flags.Matches(core.SpellFlagPassiveSpell) || spell.IsAreaChannel() {
+					spell.Flags.Matches(core.SpellFlagPassiveSpell) || spell.IsAreaChannel() ||
+					(p.WeaponHits && (result.Damage <= 0 || spell.SpellSchool == core.SpellSchoolPhysical)) {
 					return
 				}
 				roll(sim, result.Target, max(spell.CurCast.CastTime, core.GCDDefault))
