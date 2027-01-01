@@ -321,6 +321,35 @@
                   "action": {
                     "castSpell": {
                       "spellId": {
+                        "itemId": 18370
+                      }
+                    },
+                    "condition": {
+                      "cmp": {
+                        "lhs": {
+                          "remainingTime": {}
+                        },
+                        "op": "OpLe",
+                        "rhs": {
+                          "const": {
+                            "val": "60s"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "notes": "When Vigilance Charm is worn, it's pressed in the last 60 sec. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Any other on-use trinket on cooldown from the pull, off the global cooldown."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
                         "itemId": 10646
                       }
                     }
