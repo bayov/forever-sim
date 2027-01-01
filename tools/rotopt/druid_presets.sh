@@ -9,7 +9,8 @@
 # Light on its own line (elune=1). The Wrath build is Night Elf too since 2026-11-02 (its race re-pick
 # at 36 yd). Until 2026-11-26 both held Elune's Light for the synthetic spell power trinket and used
 # that trinket before the pull; the Phase 0 sets wear no such trinket, so the template no longer
-# writes either (TestDruidBalanceNoTrinketHold). The Feral presets are Night Elf and keep it in.
+# writes either (TestDruidBalanceNoTrinketHold). The Feral presets are Night Elf and dropped the
+# same hold on 2027-01-01.
 set -e
 balance=$1
 feral=$2
@@ -30,9 +31,9 @@ gen() {
 # otherwise. Innervate is left to its own trigger. The search kept that at 120, 180 and 300 sec,
 # and again on the hotfix trees (2026-11-01, both Balance builds).
 # cdStack (rotation auditor): the potion and Elune's Light 0.1 sec before the pull too (Balance
-# 2.2 / 1.5 / 1.6 ahead, Wrath 1.2 / 0.8 / 1.0, measured with the trinket hold since dropped); for the
-# cat, Elune's Light held for the Strength trinket (until the 2026-10-30 hotfix took Berserk out of
-# the tree, Berserk held for the trinket and Elune's Light out of Berserk, 2.5 / 0.9 / 2.7).
+# 2.2 / 1.5 / 1.6 ahead, Wrath 1.2 / 0.8 / 1.0, measured with the trinket hold since dropped). The
+# cat's cdStack is 0 since 2027-01-01: it held Elune's Light for the synthetic Strength trinket, which
+# no set wears, and the autocast line uses it on cooldown.
 # wrathFallback (2026-11-03 exploration): Wrath after the Starfire lines, so the druid casts Wrath
 # when Starfire's mana is not there instead of waiting for it; the Clearcasting Starfire line goes
 # (the Starfire line below takes the free cast anyway). +0.9 / +0.7 / +2.0 at 120 / 180 / 300 sec
@@ -56,13 +57,12 @@ gen druid_balance "$balance" ui/balance_druid/apls level60_wrath_ff "innervateMa
 # whenever it is down, Ferocious Bite at 5 with 45 Energy or more while Rip has 4 sec left (Predatory
 # Discipline keeps the extra Energy, which still adds damage), Shadowmeld into Ravage on Clearcasting
 # or in the last 10 sec, Rake whenever it is down with more than 6 sec left, Shred, Shifting Power
-# (8 sec cooldown since the hotfix) at 60 Energy or less, Bite due or not, Elune's Light held for the
-# Strength trinket unless waiting would lose a use, no Tiger's Fury (Forever removed it,
+# (8 sec cooldown since the hotfix) at 60 Energy or less, Bite due or not, Elune's Light on
+# cooldown (the autocast line), no Tiger's Fury (Forever removed it,
 # sim/druid/tigers_fury.go). No new Rip in the last 8 sec, and Ferocious Bite at any combo points in
 # the last 2 sec. The knob search over 120, 180 and 300 sec together (2026-11-01) moved ripCP 5 -> 4,
 # biteRipTime 6 -> 4, biteEnergy 35 -> 45, shiftEnergy 50 -> 60 and shiftHoldForBite 1 -> 0: +9.2 /
-# +9.4 / +8.9 at 120 / 180 / 300 sec (20,000 iterations, seeds 1 and 1000003 within 0.4). Berserk is
-# out of the tree, so cdStack holds Elune's Light for the trinket instead of out of Berserk.
+# +9.4 / +8.9 at 120 / 180 / 300 sec (20,000 iterations, seeds 1 and 1000003 within 0.4).
 # The 2026-11-03 exploration added bomb=1 (the filler explosive on its own line, at 60 Energy or less
 # right after a main hand swing, instead of the autocast line throwing it on cooldown), rakeAt5=1
 # (Rake at 5 combo points too) and meldAt5=1 (Shadowmeld Ravage on Clearcasting at 5 combo points
@@ -78,7 +78,7 @@ gen druid_balance "$balance" ui/balance_druid/apls level60_wrath_ff "innervateMa
 # wfGate=2 (Shred, Rake, Rip, Bite and Ravage wait while the totem's 100 ms cooldown runs) adds +1.1 / +0.6
 # / +0.8 on top (seed 1000003 +0.9 / +0.8 / +0.8). wfGate=1 (0.1 sec after every swing) added +0.7 / +0.7
 # / +0.5 (+0.5 / +0.4 / +0.1), wfGate=3 (0.1 sec clear on both sides) less than 1.
-gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1,wfGate=2"
+gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=0,tigersFury=0,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1,wfGate=2"
 # The cat's Faerie Fire duty: the caster Faerie Fire from Cat Form (Forever has no Faerie Fire
 # (Feral); it's free in Cat Form, 1.5 sec global cooldown, no cooldown), first after the cooldowns and
 # again once it has under 7 sec left. That was the old 6 sec cooldown's second try; with no cooldown
@@ -86,4 +86,4 @@ gen druid_feral "$feral" ui/feral_druid/apls level60 "rake=1,rakeMinTime=6,ripCP
 # iterations, 180 sec), so 7 stayed. After Rip, or at 3 sec, was within the noise.
 # Windfury re-tune (2026-11-15): biteEnergy 45 -> 65, +1.6 / +1.7 / +2.5 (seed 1000003 +1.4 / +1.6 /
 # +2.5); wfGate=2 on top is noise here (-0.5 / -0.1 / +0.1, seed 1000003 +0.1 / +0.6 / +0.6), so not taken.
-gen druid_feral "$feral" ui/feral_druid/apls level60_ff "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=1,tigersFury=0,faerieFire=1,ffRefresh=7,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1"
+gen druid_feral "$feral" ui/feral_druid/apls level60_ff "rake=1,rakeMinTime=6,ripCP=4,shiftEnergy=60,shiftHoldForBite=0,endBite=2,ripMinTime=8,biteRipTime=4,biteEnergy=65,cdStack=0,tigersFury=0,faerieFire=1,ffRefresh=7,elune=1,bomb=1,bombEnergy=60,rakeAt5=1,meldAt5=1"

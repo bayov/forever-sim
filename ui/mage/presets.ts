@@ -114,8 +114,8 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // Arcane Missiles takes a Missile Barrage proc. Since 70425 every Fire Blast adds a Heating Up
 // stack, so Fire Blast goes on cooldown above 80% mana and below that with the mana the fight
 // can't use (above 70 a second of the fight left). Evocation below 20% mana with at least 45 sec
-// of the fight left, then rank 2 Frostfire Bolt when the mana won't last. The on-use trinket waits
-// for the 5th Fire Vulnerability stack. When a Frostfire Bolt would not land before the end (its
+// of the fight left, then rank 2 Frostfire Bolt when the mana won't last. The on-use trinket waited
+// for the 5th Fire Vulnerability stack until 2027-01-01. When a Frostfire Bolt would not land before the end (its
 // cast plus 1.5 sec) Ice Lance goes instead. The knobs were searched over 120, 180 and 300 sec
 // together, with the raid's hits (pushback); the rotation auditor's pass 23 moved the Scorch
 // refresh, Evocation and spare-mana Fire Blast thresholds (+6.0 at 180 sec). It wands when
@@ -167,7 +167,7 @@ export const APLLevel60Fire = PresetUtils.makePresetAPLRotation('Fire', Level60F
 // 40% to proc it, so a proc during the ramp is used while the stacks boost it instead of being
 // rolled over (+40.5 at 180 sec, the rotation auditor's pass 23). Frostbolt is the filler: it
 // beats Arcane Missiles that aren't free. No Evocation. Arcane Power and Presence of Mind wait for
-// the on-use trinket unless it won't be back before the last 15 sec. When a Frostbolt would not
+// the on-use trinket the line names, when it's worn, unless it won't be back before the last 15 sec. When a Frostbolt would not
 // land before the end (its cast plus 0.75 sec), Fire Blast instead. Arcane stands at Fire Blast's
 // 20 yd, out of Arcane Explosion's 10, so the finisher no longer casts it (2026-11-02).
 // Round 70753 (2026-11-03): the build ended its fights with about 5000 mana it couldn't spend, so
