@@ -43,6 +43,21 @@ class BisListTest(unittest.TestCase):
         self.assertEqual(bislist.rank_text(3, -5, False), '#3 · 5.0 DPS over BiS')
 
 
+class SwapTest(unittest.TestCase):
+    """Chained Essence of Eranikus (10455) is a swap: first in the list, but never one of the two worn."""
+    LST = [{'id': 10455, 'name': 'E', 'loss': -6.0}, {'id': 1, 'name': 'A', 'loss': 0.0, 'bis': True},
+           {'id': 2, 'name': 'B', 'loss': 0.0, 'bis': True}, {'id': 3, 'name': 'C', 'loss': 2.0}]
+
+    def test_it_goes_on_for_its_use_and_two_others_stay_on(self):
+        self.assertIn(10455, bislist.swap_ids())
+        entries, cut = bislist.prio_entries(self.LST)
+        self.assertEqual([e['when'] for e in entries[:cut]], ['use ready', 'always', 'always'])
+        self.assertEqual(bislist.never_on(self.LST), {3})
+
+    def test_the_picks_leave_it_out(self):
+        self.assertEqual([x['id'] for x in bislist.picks_of('trinket', self.LST)], [1, 2])
+
+
 class AhPriceTest(unittest.TestCase):
     def test_the_real_lowest_is_the_price(self):
         self.assertEqual(ahprice.price('1000,50000,900,40000,3,1000;2500,,50000,3'), (50000, 1000))

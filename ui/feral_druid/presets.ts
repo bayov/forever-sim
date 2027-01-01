@@ -100,7 +100,8 @@ export const DefaultGear = GearLevel60Phase1SyntheticHitMinus4;
 // together): Berserk is out of the tree, Shifting Power has an 8 sec cooldown, and Predatory Discipline
 // (which Shifting Power needs) makes Ferocious Bite keep its extra Energy and still deal the damage for
 // it. Rip at 4 combo points, Bite at 5 with 45 Energy or more while Rip has 4 sec left, Shifting Power
-// at 60 Energy or less whether a Bite is due or not, and Elune's Light held for the Strength trinket:
+// at 60 Energy or less whether a Bite is due or not, and Elune's Light held for the synthetic Strength trinket
+// (on cooldown since 2027-01-01):
 // +9.2 / +9.4 / +8.9 at 120 / 180 / 300 sec over the old knobs on the new talents (20,000 iterations,
 // seeds 1 and 1000003).
 //

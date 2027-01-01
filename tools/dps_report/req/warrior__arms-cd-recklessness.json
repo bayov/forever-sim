@@ -9,7 +9,7 @@
             "equipment": {
               "items": [
                 {
-                  "id": 12640,
+                  "id": 278488,
                   "enchant": 1506
                 },
                 {
@@ -28,7 +28,7 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278685,
+                  "id": 278948,
                   "enchant": 1885
                 },
                 {
@@ -36,10 +36,10 @@
                   "enchant": 1248640
                 },
                 {
-                  "id": 279517
+                  "id": 278308
                 },
                 {
-                  "id": 22385,
+                  "id": 278486,
                   "enchant": 1506
                 },
                 {
@@ -47,10 +47,10 @@
                   "enchant": 1887
                 },
                 {
-                  "id": 280212
+                  "id": 278311
                 },
                 {
-                  "id": 278433
+                  "id": 280212
                 },
                 {
                   "id": 11815
@@ -59,12 +59,12 @@
                   "id": 22321
                 },
                 {
-                  "id": 647,
+                  "id": 278217,
                   "enchant": 1900
                 },
                 {},
                 {
-                  "id": 19107
+                  "id": 278666
                 }
               ]
             },
@@ -314,9 +314,90 @@
                       "spellId": {
                         "spellId": 20572
                       }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "auraIsActive": {
+                              "auraId": {
+                                "spellId": 1719
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesRemaining": {
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 1719
+                                  }
+                                }
+                              },
+                              "op": "OpEq",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "max": {
+                                      "vals": [
+                                        {
+                                          "const": {
+                                            "val": "0s"
+                                          }
+                                        },
+                                        {
+                                          "math": {
+                                            "lhs": {
+                                              "remainingTime": {}
+                                            },
+                                            "op": "OpSub",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "25s"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "spellId": 20572
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
                     }
                   },
-                  "notes": "Other races can ignore the warning on this line."
+                  "notes": "Orc. Blood Fury with Recklessness, or now if waiting would cost a use. Other races can ignore the warning on this line."
                 },
                 {
                   "action": {
@@ -1217,7 +1298,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

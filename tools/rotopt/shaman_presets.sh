@@ -56,9 +56,11 @@ gen() {
 # Flametongue Totem to Searing Totem (with fireTotemMinTime 10): 801.8 against 795.9 at 180 sec
 # with Windfury Totem kept for the group. Flametongue Totem holds the same weapon buff slot as
 # Windfury Totem. Searing goes down at the pull, so the Level 60 builds have no fire starting totem.
-# Since the rotation auditor's cooldown pass Rage of the Farseer waits for the on-use trinket when the
-# wait costs it no use (rageHoldForTrinket, here and in magma and mana_tide): paired at 20000
-# iterations +0.7 at 300 sec on Level 60 (+0.7 to +1.3 across the builds), within ±0.2 at 120 and 180.
+# Rage of the Farseer goes on cooldown since 2027-01-01. From the rotation auditor's cooldown pass until
+# then it waited for the on-use trinket (rageHoldForTrinket), +0.7 to +1.3 at 300 sec with the synthetic
+# attack power trinket. The sets wear no such trinket, so the line's condition was dropped and it went on
+# cooldown already. With Chained Essence of Eranikus worn, going at once is +1.6 / +0.4 / -0.2 / +0.5 / +0.6
+# at 120 / 170 / 300 / 420 / 600 sec (batch 19 of the log audits, 2027-01-01).
 # Fire Nova outside Clearcasting needs 12 mana a second left in the fight in place of the 20%
 # floor (fireNovaManaPerSec=12, the rotation auditor, 2026-10-15): +0.4 / +2.2 / +1.7 on Level 60
 # and +0.5 / +2.2 / +0.3 on Imp GW at 120 / 180 / 300 sec, paired at 20000 iterations.
@@ -120,7 +122,7 @@ gen() {
 # Maelstrom Weapon stacks (earthShockSaveMark) -26 / -20 and -10 / -6, -7 / -4 with Flame Shock refreshed up to 6 sec early
 # meanwhile, Fire Nova as the filler no change; holding the 5-stack bolt for the next Stormstrike mark (maelstromHold)
 # within 0.5 / 1 / 2 sec -0.5 / -0.9 / -3.0 and -0.6 / -1.2 / -4.2, about 1 / 2 / 3.5 Maelstrom Weapon stacks lost a fight.
-gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,rageHoldForTrinket=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=0,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.2" -level 60
+gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=0,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.2" -level 60
 # The Water Shield and Mana Tide talent builds have no Improved Fire Nova, so Magma Totem
 # beats Searing Totem there (899.7 against 879.5 at 180 sec on the Water Shield build). A
 # new Magma Totem goes down with as little as 10 sec left.
@@ -141,7 +143,7 @@ gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=
 # stormstrikeWfIdle=0), +1.2 / +0.9 / +1.2 and +2.2 / +2.1 / +2.4 on Water Shield at 120 / 180 / 300 sec on seeds 1 /
 # 1000003, 20000 iterations.
 # The Stormstrike hold as on optimized, 0.3 sec (see there).
-gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
+gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
 # On 2026-10-12, on the searched Water Shield build (050031-053030031005112151-052030001), Fire
 # Nova ahead of the shocks is +2.7 here too, and holding Earth Shock while Flame Shock has 1 sec
 # or less left (so the shock cooldown is back when the DoT runs out) +1.0: 762.3 as the mean of
@@ -166,12 +168,12 @@ gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNova
 # Windfury Totem's Forever rule re-search: the same Stormstrike hold for Windfury Weapon, +1.6 / +1.3 / +1.3 and +1.8 /
 # +1.6 / +1.5.
 # The Stormstrike hold as on optimized, 0.3 sec (see there).
-gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
+gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
 
 # The elemental presets in ui/elemental_shaman/apls, from the shaman_ele template. Mana Spring and
 # Searing Totem, Flame Shock when its DoT is down, Lightning Bolt, a lower rank once the mana would not
-# last the rest of the fight (lightningBoltDownrankManaPerSec, below), and no Chain Lightning (it
-# loses on one target even above 80% mana). The November 2 development notes removed Lava Burst
+# last the rest of the fight (lightningBoltDownrankManaPerSec, below), and Chain Lightning on cooldown
+# (chainLightning=3, below). The November 2 development notes removed Lava Burst
 # (its line and lavaBurstFlameShockLeft are gone). Chain Lightning under them is 1.45 times a bolt for
 # 2.25 times the mana: on cooldown -80.6 and only under Lightning Mastery -35.6 at the mean of 120 /
 # 180 / 300 sec (3000 iterations, round 70753). The fight opens with Mana Spring at -3.9 sec, a Lightning
@@ -203,7 +205,7 @@ gen_ele() {
 # +0.3 at 240 sec and over). Searched over 120, 150 to 300 sec in 30 sec steps, 360 and 180 ± 20 (8 seeds
 # x 2500 iterations, paired): Level 60 needs 28 or more to hold at 210 and 240 (24: -0.5 / -1.2) and
 # loses ground at 300 above 30; Mana Tide needs 22 or less at 300 (24: +1.0, 26: -1.3).
-ele60="chainLightning=0,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,shield=1,shieldMinMana=50,shieldMinTime=60,prepullShield=1,flameShockMinTime=9"
+ele60="chainLightning=3,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,shield=1,shieldMinMana=50,shieldMinTime=60,prepullShield=1,flameShockMinTime=9"
 # Round 70753: Level 60 drops one rank (rank 9) in place of two once the mana runs short
 # (lightningBoltDownrank=1, the cheaper ranks 8 and 9 deal 0.78 of Era's now): 0 / 0 / +5.0 to +5.3 at
 # 120 / 180 / 300 sec, paired at 20000 iterations on two seed sets. Mana Tide keeps rank 8.
@@ -213,5 +215,12 @@ ele60="chainLightning=0,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,sh
 # 480 / 600; Mana Tide never reached its downrank rule or 10% mana up to 300 sec, +25 / +38 at 480 / 600. Chain
 # Lightning still loses with the mana to spare: -18 / -19 / -12 on cooldown and -30 / -31 / -26 under Lightning
 # Mastery at 120 / 180 / 300 sec (5000 iterations). Lightning Mastery stays on cooldown (2 min now).
-gen_ele level60 "$ele60,lightningBoltDownrank=0"
+# Since 2027-01-01 both cast Chain Lightning on cooldown ahead of Lightning Bolt while Lightning Mastery isn't up
+# (chainLightning=3, user ruling 2027-01-01; six top Elemental players on Forever's Warcraft Logs cast it for 12% of
+# their Lightning Bolts and Chain Lightnings on one target). Level 60, with no Mana Tide, casts it only when the mana
+# after it still pays for Lightning Bolts to the end, or under Clearcasting (chainLightningSpare=1): without that it runs
+# dry from 420 sec. Level 60 +9.5 / +7.8 / +5.9 and Mana Tide +10.2 / +10.2 / +10.3 at 120 / 170 / 300 sec (10,000
+# iterations, paired). The losses above all count its casts under
+# Lightning Mastery.
+gen_ele level60 "$ele60,chainLightningSpare=1,lightningBoltDownrank=0"
 gen_ele level60_mana_tide "$ele60,lightningBoltDownrank=0,manaTideMana=10"

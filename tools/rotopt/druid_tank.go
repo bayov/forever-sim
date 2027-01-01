@@ -37,7 +37,8 @@ func (druidTank) Knobs() []Knob {
 		// Demoralizing Roar again once it has less than roarRefresh seconds left on the boss, 0 never
 		// (no line at all, as Balanced and Max threat ship it since tank_rotations-20261125-1).
 		{Name: "roarRefresh", Default: 3, Min: 0, Max: 9, Step: 1},
-		// Demoralizing Roar's line just below Lacerate's keep-up line, 0/1 (0: ahead of the attacks,
+		// Demoralizing Roar's line just below Lacerate's keep-up line, and only once Lacerate is on the
+		// boss, 0/1 (0: ahead of the attacks,
 		// where it takes the pull's first GCD and Rage; tank_rotations-20261104-1).
 		{Name: "roarAfterLacerate", Default: 1, Min: 0, Max: 1, Step: 1},
 		// Primal Bite on cooldown, 0/1.
@@ -91,6 +92,7 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 	if k["potion"] == 1 {
 		items = append(items, cast(potion, nil, "Greater Stoneshield Potion on cooldown."))
 	}
+	items = append(items, tankDefensiveUseLines(bearDefensiveUses)...)
 	items = append(items, autocastOtherCooldowns(nil, "Racials, trinkets and potions."))
 	if k["armorTrinket"] == 1 {
 		items = append(items, cast(itemID(druid.FeralTankSyntheticArmorTrinket), nil,
@@ -120,8 +122,16 @@ func (druidTank) Build(k Knobs) *proto.APLRotation {
 		items = append(items, cast(bearEnrage, lt(currentRage(), num(k["enrageRage"])),
 			fmt.Sprintf("Enrage in the fight under %.0f Rage (off the GCD; 16%% less armor from items for 10 sec).", k["enrageRage"])))
 	}
-	roar := cast(bearDemoRoar, lt(targetAuraRemainingTime(bearDemoRoar), seconds(k["roarRefresh"])),
-		"Demoralizing Roar kept up on the boss: the tank applies its own (the bench drops the raid's Roar and Shout).")
+	roarDue := lt(targetAuraRemainingTime(bearDemoRoar), seconds(k["roarRefresh"]))
+	roarNote := "Demoralizing Roar kept up on the boss: the tank applies its own (the bench drops the raid's Roar and Shout)."
+	if k["roarAfterLacerate"] == 1 {
+		// The pull's first 10 Rage goes to Lacerate or Primal Bite, not to a Roar that makes little
+		// threat (user ruling 2027-01-01): since a Sapper Charge's own damage gives no Rage, the bear
+		// pulls with Enrage's 10 alone.
+		roarDue = and(roarDue, ge(targetAuraNumStacks(bearLacerate), num(1)))
+		roarNote = "Demoralizing Roar kept up on the boss, once Lacerate is on it: the tank applies its own (the bench drops the raid's Roar and Shout)."
+	}
+	roar := cast(bearDemoRoar, roarDue, roarNote)
 	if k["roarRefresh"] == 0 {
 		roar = nil
 	}

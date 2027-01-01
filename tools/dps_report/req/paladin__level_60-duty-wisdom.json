@@ -10,7 +10,7 @@
               "items": [
                 {
                   "id": 12640,
-                  "enchant": 2543
+                  "enchant": 1506
                 },
                 {
                   "id": 279498,
@@ -20,7 +20,7 @@
                   "id": 278968
                 },
                 {
-                  "id": 278539,
+                  "id": 18204,
                   "enchant": 1219587
                 },
                 {
@@ -28,11 +28,11 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 279494,
+                  "id": 278948,
                   "enchant": 1220624
                 },
                 {
-                  "id": 278971,
+                  "id": 278239,
                   "enchant": 931
                 },
                 {
@@ -115,93 +115,6 @@
                 }
               ],
               "priorityList": [
-                {
-                  "notes": "The spell power on-use trinket at the pull, then held for the execute phase when that loses no use.",
-                  "action": {
-                    "condition": {
-                      "or": {
-                        "vals": [
-                          {
-                            "cmp": {
-                              "op": "OpLt",
-                              "lhs": {
-                                "currentTime": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "1s"
-                                }
-                              }
-                            }
-                          },
-                          {
-                            "isExecutePhase": {
-                              "threshold": "E20"
-                            }
-                          },
-                          {
-                            "cmp": {
-                              "op": "OpGt",
-                              "lhs": {
-                                "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "itemId": 10455
-                                  },
-                                  "delay": {
-                                    "math": {
-                                      "op": "OpDiv",
-                                      "lhs": {
-                                        "math": {
-                                          "op": "OpSub",
-                                          "lhs": {
-                                            "math": {
-                                              "op": "OpMul",
-                                              "lhs": {
-                                                "remainingTime": {}
-                                              },
-                                              "rhs": {
-                                                "const": {
-                                                  "val": "4"
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "rhs": {
-                                            "currentTime": {}
-                                          }
-                                        }
-                                      },
-                                      "rhs": {
-                                        "const": {
-                                          "val": "5"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "minTimeLeft": {
-                                    "const": {
-                                      "val": "20s"
-                                    }
-                                  }
-                                }
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "0"
-                                }
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "itemId": 10455
-                      }
-                    }
-                  }
-                },
                 {
                   "notes": "Goblin Sapper Charge on cooldown.",
                   "action": {
@@ -624,7 +537,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

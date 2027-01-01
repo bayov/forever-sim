@@ -761,11 +761,12 @@ var usablesSlots = map[proto.ItemType][]proto.ItemSlot{
 }
 
 // probe builds the character once with the edit, so core.ItemHasUse knows its items.
-func (u *usablesRunner) probe(edit func(*proto.Player)) {
+func (u *usablesRunner) probe(edit func(*proto.Player)) *core.Character {
 	request := u.setup.clone()
 	edit(request.Raid.Parties[0].Players[0])
 	request.Raid.Parties[0].Players[0].Rotation = u.rot
-	buildCharacter(request)
+	character, _ := buildCharacter(request)
+	return character
 }
 
 // gearSource is an item to equip. weaker is the slot of each pair the set loses less without, where
@@ -807,7 +808,22 @@ func (u *usablesRunner) gearSource(id int32, weaker map[proto.ItemType]proto.Ite
 		}
 		p.Equipment = e
 	}
-	u.probe(equip)
+	action := core.ActionID{}
+	if on := u.probe(equip); core.ItemHasUse(id) {
+		action, _ = core.ItemUseActionID(id)
+		if on.GetInitialMajorCooldown(action).Type.Matches(core.CooldownTypeSurvival) {
+			// The sim holds a defensive use (Vigilance Charm's) for a health share, which is never by
+			// default. At 1 it goes off as soon as it's ready, like every other use here.
+			worn := equip
+			equip = func(p *proto.Player) {
+				worn(p)
+				if p.Cooldowns == nil {
+					p.Cooldowns = &proto.Cooldowns{}
+				}
+				p.Cooldowns.HpPercentForDefensives = 1
+			}
+		}
+	}
 	src := usableSource{id: id, name: item.Name, kind: "gear", passive: core.HasItemEffect(id), conditions: core.ItemConditions(id),
 		on:     equip,
 		useOff: func(p *proto.Player) { equip(p); p.ItemUsesOff = append(p.ItemUsesOff, id) },
@@ -816,7 +832,7 @@ func (u *usablesRunner) gearSource(id int32, weaker map[proto.ItemType]proto.Ite
 	if item.Type == proto.ItemType_ItemTypeTrinket {
 		src.kind = "trinket"
 	}
-	src.action, _ = core.ItemUseActionID(id)
+	src.action = action
 	return src, true
 }
 

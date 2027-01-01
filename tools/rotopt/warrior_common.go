@@ -83,6 +83,8 @@ func warriorKnobs() []Knob {
 		{Name: "recklessAt", Default: 15, Min: 10, Max: 30, Step: 5},
 		// Bloodrage below this much Rage.
 		{Name: "bloodrageRage", Default: 70, Min: 0, Max: 100, Step: 10},
+		// 1 keeps the fight's last Bloodrage for the execute phase, where its Rage goes into Execute.
+		{Name: "bloodrageExecute", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Reckless Swings (15 sec, a 1 sec GCD since hotfix push 113539: the next 4 swings give 5 more
 		// Rage each) below this much Rage, 0 never. 100 is on cooldown.
 		{Name: "recklessSwingsRage", Default: 100, Min: 0, Max: 100, Step: 10},
@@ -104,6 +106,12 @@ func warriorKnobs() []Knob {
 		// no use. (Elune's Light has its own rule, elunesLightWhen: never with Recklessness.) The potion can instead (2) wait for the last potionAt seconds when
 		// the wait costs no use, for Arms' Recklessness or a Death Wish that is held to the end.
 		{Name: "racialHoldForDw", Default: 1, Min: 0, Max: 2, Step: 1},
+		// Blood Fury waits for Recklessness (recklessness=2, in the last recklessAt seconds) when the
+		// wait costs no use, whatever racialHoldForDw says.
+		{Name: "bloodFuryForReck", Default: 0, Min: 0, Max: 1, Step: 1},
+		// Elune's Light waits for Death Wish when the wait costs no use. Only for a rotation without
+		// Recklessness (recklessness=4): with it elunesLightWhen has its own rule.
+		{Name: "eluneHoldForDw", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "potionHoldForDw", Default: 1, Min: 0, Max: 2, Step: 1},
 		{Name: "potionAt", Default: 30, Min: 10, Max: 60, Step: 5},
 		// With potionHoldForDw 2: 1 also drinks at the pull (the first 3 sec), which matters in
@@ -212,15 +220,18 @@ func warriorCooldowns(k Knobs) []*proto.APLListItem {
 	if k["deathWish"] == 2 {
 		dwWait = warriorMax(dwWait, sub(remainingTime(), seconds(k["dwEnd"])))
 	}
+	withDeathWish := func(spell *proto.ActionID, timeLeft value) value {
+		return or(
+			auraIsActive(deathWish),
+			eq(spellUsesRemaining(deathWish, deathWishDuration), num(0)),
+			gt(spellUsesLostByDelay(spell, dwWait, timeLeft), num(0)),
+		)
+	}
 	hold := func(spell *proto.ActionID, on bool) value {
 		if !on {
 			return nil
 		}
-		return or(
-			auraIsActive(deathWish),
-			eq(spellUsesRemaining(deathWish, deathWishDuration), num(0)),
-			gt(spellUsesLostByDelay(spell, dwWait, buffDuration), num(0)),
-		)
+		return withDeathWish(spell, buffDuration)
 	}
 	racial := k["racialHoldForDw"] == 1
 	racialHold := func(spell *proto.ActionID) value {
@@ -229,22 +240,39 @@ func warriorCooldowns(k Knobs) []*proto.APLListItem {
 		}
 		return hold(spell, racial)
 	}
+	bloodFuryWhen, bloodFuryNote := racialHold(bloodFury), "Other races can ignore the warning on this line."
+	if k["bloodFuryForReck"] == 1 && k["recklessness"] == 2 {
+		bloodFuryWhen = or(
+			auraIsActive(recklessness),
+			eq(spellUsesRemaining(recklessness, seconds(0)), num(0)),
+			gt(spellUsesLostByDelay(bloodFury, warriorMax(seconds(0), sub(remainingTime(), seconds(k["recklessAt"]))), seconds(0)), num(0)),
+		)
+		bloodFuryNote = "Orc. Blood Fury with Recklessness, or now if waiting would cost a use. Other races can ignore the warning on this line."
+	}
+	elunesWhen := elunesLightWhen(k)
 	elunesNote := "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless. Other races can ignore the warning on this line."
 	if k["recklessness"] == 4 {
 		elunesNote = "Elune's Light on cooldown. Other races can ignore the warning on this line."
+		if k["eluneHoldForDw"] == 1 {
+			elunesWhen = withDeathWish(elunesLight, seconds(0))
+			elunesNote = "Night Elf. Elune's Light with Death Wish, or now if waiting would cost a use. Other races can ignore the warning on this line."
+		}
 	}
 	items = append(items,
-		cast(bloodFury, racialHold(bloodFury), "Other races can ignore the warning on this line."),
+		cast(bloodFury, bloodFuryWhen, bloodFuryNote),
 		cast(berserking, racialHold(berserking), "Other races can ignore the warning on this line."),
-		cast(elunesLight, elunesLightWhen(k), elunesNote),
+		cast(elunesLight, elunesWhen, elunesNote),
 		potionLine(k, hold),
 	)
 	if k["trinketAt"] > 0 {
 		items = append(items, cast(battleTrinket, heldForLast(battleTrinket, k["trinketAt"], 15), ""))
 	}
-	items = append(items,
-		cast(bloodrage, lt(currentRage(), num(k["bloodrageRage"])), ""),
-	)
+	bloodrageWhen, bloodrageNote := lt(currentRage(), num(k["bloodrageRage"])), ""
+	if k["bloodrageExecute"] == 1 {
+		bloodrageWhen = and(bloodrageWhen, or(executePhase(), gt(spellUsesRemaining(bloodrage, nil), num(1))))
+		bloodrageNote = "The fight's last Bloodrage waits for the execute phase."
+	}
+	items = append(items, cast(bloodrage, bloodrageWhen, bloodrageNote))
 	if k["rsLate"] == 0 {
 		items = append(items, recklessSwingsLine(k)...)
 	}

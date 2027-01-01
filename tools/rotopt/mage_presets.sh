@@ -24,11 +24,11 @@ gen() {
 # Missiles on a Missile Barrage proc (free and twice as fast) goes ahead of the Arcane Blasts, so a
 # proc during the ramp isn't rolled over (+40.5 at 180 sec, the rotation auditor's pass 23).
 # The cheaper stacks leave the mana for Arcane Wrath on cooldown (the 2026-11-01 search, with the
-# talent and Accelerant: +35 at 120 / 180 / 300 sec together), and Presence of Mind goes on an
-# Arcane Wrath (+10). Frostbolt is the filler (it beats Arcane Missiles once the missiles aren't
-# free). No Evocation, no mana gems (the Demonic Rune takes their cooldown). An Arcane Blast
-# precast lands at the pull. Arcane Power and Presence of Mind wait for the on-use trinket unless
-# it won't be back in time. When a Frostbolt would not land before the end (its cast plus 0.75
+# talent and Accelerant: +35 at 120 / 180 / 300 sec together). Frostbolt is the filler (it beats Arcane Missiles once the missiles aren't
+# free). No Evocation. The mana gems need no line: the sim gives the cooldown they share to the biggest restore,
+# the Demonic Rune (since 2027-01-01, and so for every mage here; before, each had lines that kept the
+# gems from going first). An Arcane Blast
+# precast lands at the pull. When a Frostbolt would not land before the end (its cast plus 0.75
 # sec), Fire Blast instead. Arcane stands at Fire Blast's 20 yd (standards 33), where Arcane
 # Explosion (10 yd around the mage) would not reach, so the finisher no longer casts it (it was
 # +2.3 at 180 sec in a sim that doesn't hold it to its radius).
@@ -57,23 +57,29 @@ gen() {
 # report request), +82 / +83 / +76 / +85. On the first knobs (5,000 iterations) Accelerant 5 for
 # Incineration 3 is 3 / 10 behind at 170 / 75 sec, Master of Elements for an Arcane Subtlety point
 # 9 / 15, and Pyroblast at 2 stacks 48 / 71.
-gen mage_arcane level60_arcane "blastFiller=25,blastClearcast=1,blastBuff=4,blastRefresh=6,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=30,evocationMinTime=60,gems=0,prepull=1,powerWithTrinket=1,pomWrath=1,finisher=1,finishPad=0.85,wand=1,pyroStacks=3,fireBlastMana=10"
+# Arcane Power goes at 3 Arcane Blast stacks and Presence of Mind in Arcane Power, each at once when the wait would cost
+# a use (powerStacks=3, user ruling 2027-01-01, the rotations played against Forever's Warcraft Logs): +6.5 / +6.3 /
+# +6.8 at 120 / 170 / 300 sec (10,000 iterations, paired). Before, both waited for an on-use trinket no set wears any
+# more, and Presence of Mind went on an Arcane Wrath. The Skyborne High Order's own rotation
+# (tools/dps_report/req/races) is this one plus prepullAt=1.47: remake it whenever these knobs change.
+gen mage_arcane level60_arcane "blastFiller=25,blastClearcast=1,blastBuff=4,blastRefresh=6,barrageBeforeBlast=1,arcaneWrath=1,conserveMana=0,filler=3,missileBarrage=1,barrageFirst=0,evocationMana=30,evocationMinTime=60,prepull=1,powerStacks=3,pomWrath=1,finisher=1,finishPad=0.85,wand=1,pyroStacks=3,fireBlastMana=10"
 # Scorch to 5 Fire Vulnerability stacks and again with under 9 sec left on them (5 sec until the
 # 2026-11-03 knob search, round 70753: +1.4 / +0.6 / +1.5 at 120 / 180 / 300 sec on two seed sets),
 # Pyroblast at 3 Heating Up
 # stacks (a 1.5 sec cast), Arcane Missiles on Missile Barrage, Fire Blast above 10% mana (since
 # 70425 every Fire Blast adds a Heating Up stack, two on a crit), Fireball. Evocation below 20% mana
-# with 90 sec of the fight left. Combustion and the on-use trinket wait for the 5th stack, so its
-# crits go on spells that take all 15%, and so do Berserking and Blood Fury (the Scorch ramp's 1.5
-# sec casts are held by the GCD, so haste buys nothing there; Troll +2.5 / +2.5 / +1.4 and Orc +2.8
-# / +2.2 / +1.5 at 120 / 180 / 300 sec, nothing for other races). No mana gems: they share the
-# Demonic Rune's 2 min cooldown, and the rune gives more. When a Fireball would not land before the
+# with 90 sec of the fight left. Combustion waits for the 5th stack, so its
+# crits go on spells that take all 15%, and so does Blood Fury (Orc +2.8 / +2.2 / +1.5 at 120 / 180 /
+# 300 sec, nothing for other races). When a Fireball would not land before the
 # end (its cast plus 1.25 sec, the Fireball's flight from Fire's 30 yd; 1.04 from 25 yd before
 # 2026-11-02, +0.6 / +0.4 / +0.3 at 120 / 180 / 300 sec), Fire Blast and Scorch instead.
 # Phase 1 gear (2026-12-10): Evocation below 30% mana, not 20%: +0.0 / +0.1 / +2.0 at 120 / 180 / 300 sec.
 # With the Manaflare 4P and 5P (2026-12-10, second pass): Evocation while more than 60 sec are left, not 90:
 # +0.0 / +5.6 / +0.3 at 120 / 180 / 300 sec (20,000 iterations).
-gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=30,evocationMinTime=60,cooldownsAfterScorch=1,trinketAfterScorch=1,racialAfterScorch=1,gems=0,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
+# Berserking no longer waits for the 5th stack (racialAfterScorch=2, user ruling 2027-01-01, the rotations played
+# against Forever's Warcraft Logs): the wait cost a second use in some fights. Troll +4.0 / +2.9 / +1.8 at 120 / 170 /
+# 300 sec (10,000 iterations, paired).
+gen mage_fire level60_fire "scorchRefresh=9,pyroStacks=3,fireBlastMana=10,fireBlastHeating=0,missileBarrage=1,filler=1,evocationMana=30,evocationMinTime=60,cooldownsAfterScorch=1,racialAfterScorch=2,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.25,wand=1"
 # Frostbolt to Ice Barrier (the launch realms' 2026-10-30 hotfix: Frigid Power 15% Frost damage for
 # a minute from each Ice Barrier, 5% more while the shield holds, Ice Lance 4 times the damage on a
 # Frozen target). Ice Barrier goes up before the pull and again when Frigid Power has under 2 sec
@@ -106,11 +112,11 @@ gen mage_frost level60_frost "iceLance=4,missileBarrage=1,fireBlastMana=0,evocat
 # (285 mana for 9% less damage). The 2026-10-23 knob search (120, 180 and 300 sec together, after
 # the Fingers of Frost batch timing) moved Ice Lance to the last charge, Evocation from 20% and 45
 # sec, and the rank 2 line from 60 a second: +15 / +44 / +39 at 120 / 180 / 300 sec on both seed
-# sets. No mana gems, for the Demonic Rune. The rank 2 line read 60 sec while Evocation read 90
+# sets. The rank 2 line read 60 sec while Evocation read 90
 # sec, so with 60 to 90 sec left and Evocation ready neither went (full-rank bolts drained the
 # mana, the wand finished); one cutoff searched at 180 +- 20 sec (2026-10-28, 8 seeds x 2500): 70
 # to 90 tie there (+0.5 to +0.9), 60 loses 3.1, and 75 gains most at 210 / 240 sec (+10.2 / +7.4,
-# 0 at 120 / 150 / 300). The on-use trinket waits for the 5th Fire Vulnerability stack. When a
+# 0 at 120 / 150 / 300). When a
 # Frostfire Bolt would not land before the end (its cast plus 1.5 sec), Ice Lance instead, and the
 # wand when out of mana.
 # Round of 2026-11-22 (Ice Lance's spell power coefficient is 0.11 under Forever, from 0.429;
@@ -126,4 +132,4 @@ gen mage_frost level60_frost "iceLance=4,missileBarrage=1,fireBlastMana=0,evocat
 # the mana runs short; kept (2026-11-23), since the report is tuned at 120 / 180 / 300 sec.
 # Phase 1 gear (2026-12-10): Evocation below 30% mana, not 10%: +0.0 / +4.8 / +1.0 at 120 / 180 / 300 sec
 # (40% was +8.4 at 180 sec but -3.9 at 300 sec).
-gen mage_frostfire level60_frostfire "scorchRefresh=7,pyroStacks=3,pyroMana=0,iceLance=2,missileBarrage=1,fireBlastMana=40,evocationMana=30,evocationMinTime=75,gems=0,lowManaRank=30,fireBlastSurplus=70,trinketAfterScorch=1,iceLanceFirst=1,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.5,wand=1"
+gen mage_frostfire level60_frostfire "scorchRefresh=7,pyroStacks=3,pyroMana=0,iceLance=2,missileBarrage=1,fireBlastMana=40,evocationMana=30,evocationMinTime=75,lowManaRank=30,fireBlastSurplus=70,iceLanceFirst=1,blastBuff=0,arcaneWrath=0,finisher=1,finishPad=1.5,wand=1"

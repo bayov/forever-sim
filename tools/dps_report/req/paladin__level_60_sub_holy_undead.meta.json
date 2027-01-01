@@ -43,7 +43,7 @@
     "Holy Conduit"
   ],
   "rotation": [
-    "The spell power on-use trinket at the pull, then held for the execute phase when that loses no use; Goblin Sapper Charge on cooldown",
+    "Goblin Sapper Charge on cooldown",
     "Pre-pull: Seal of Righteousness at -1.5s",
     "Hammer of Wrath under 20% boss health, before Consecration",
     "Consecration on cooldown at 20%+ mana",
@@ -52,7 +52,7 @@
     "Seal of Righteousness whenever no damage seal is up",
     "Unsealed Wrath: with Seal of Righteousness up, once it has stored 2 copies, Seal of Command, so the next swing spends them all (one Righteousness hit each) and stores a Command copy. Back to Seal of Righteousness once Command has stored all 3, keeping the mana for Exorcism",
     "Exorcism on cooldown (only against Undead and Demons)",
-    "Racials on free GCDs"
+    "Blackhand's Breadth under 20% boss health, sooner when waiting would cost a use. Racials on free GCDs"
   ],
   "consumes": [
     "Flask of Supreme Power",

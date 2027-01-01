@@ -607,9 +607,9 @@ export const DefaultTalents = TalentsLevel60;
 ///////////////////////////////////////////////////////////////////////////
 
 // The raid damage in the Level 60 encounter (PresetUtils.LEVEL_60_RAID_DAMAGE, the same for every
-// spec since 2026-10-16): 2 direct hits a minute, at random times. Nothing we can read measures
-// it (Warcraft Logs was out of reach, 2026-10-15), so it comes from Season of Discovery boss
-// timers in the Deadly Boss Mods source. Most bosses land one or two hits on the raid every 20 to
+// spec since 2026-10-16): 2 direct hits a minute, at random times. The rate came from Season
+// of Discovery boss timers in the Deadly Boss Mods source, and Forever's Warcraft Logs put it at about
+// 2 a minute too (2027-01-01). Most bosses land one or two hits on the raid every 20 to
 // 40 sec (Ragnaros's Wrath every 26 sec, Broodlord's Blast Wave, Kel'Thuzad's Frostbolt Volley,
 // Chromaggus's breaths), Patchwerk and Loatheb none, and Firemaw, Vaelastrasz and Huhuran's last
 // 30% about 10. The DPS report's assumptions run 0 and 10 too.
@@ -840,8 +840,8 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // moved the Optimized rotation's fire totem from Flametongue Totem to Searing Totem (+5.9 at 180
 // sec; Flametongue Totem holds the weapon buff slot Windfury Totem needs), and kept every other knob.
 //
-// Since then (the rotation auditor's cooldown pass) Rage of the Farseer waits for the on-use trinket
-// when the wait costs it no use, in all three Level 60 rotations. Paired at 20000 iterations it is
+// Since then (the rotation auditor's cooldown pass, until 2027-01-01) Rage of the Farseer waited for the
+// synthetic on-use trinket when the wait cost it no use, in all three Level 60 rotations. Paired at 20000 iterations it is
 // +0.7 to +1.3 at 300 sec and within ±0.2 at 120 and 180 (standard error 0.4): Level 60 is now
 // 813.8 / 801.6 / 782.3, Level 60 + Imp GW 810.4 / 797.7 / 778.7, Level 60 + Water Shield 762.9 /
 // 755.4 / 742.3 and Level 60 + Mana Tide 739.9 / 733.4 / 728.4.

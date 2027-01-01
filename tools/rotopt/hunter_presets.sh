@@ -45,8 +45,8 @@ ranged="aimed=1,aimedMana=0,hawk=2,intimidation=0,serpent=1,sniper=1,sniperFirst
 # (+2.5 and +1.9 over 25; Lone Wolf at range +1.3 and +1.0 over 20 on the two seed sets). All three cast Rapid Fire 0.1 sec before
 # the pull (+2 at 120 sec), and Summon Hawk while fewer than 2 hawks are out (hawk=2) only matters
 # with the talent, which no build takes (the hawk Beast Mastery build is 11.8 behind at 180 sec).
-bm="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=2,serpentMana=0,holdElune=1"
-mmBase="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMana=40,holdRapid=1,holdElune=1"
+bm="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=2,serpentMana=0"
+mmBase="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMana=40"
 mm="$mmBase,sniperManaPerSec=10"
 # The recheck after the hunter's crit per Agility became Classic's at 60 (2026-10-25, knob searches
 # at 120, 180 and 300 sec combined, confirmed at 20000 iterations on seeds 1 and 1000003): the talents
@@ -95,8 +95,8 @@ mmWeave="$weave,weaveManaPerSec=25"
 # - Beast Mastery walks into melee only when Arcane Shot and the Aimed Shot cooldown stay down until
 #   it is back at range (weaveShotSlack=0, was 0.75 sec of slack: the bigger shots aren't delayed), on its new talents:
 #   1197.3 / 1195.6 / 1176.3, the knob +1.3 / +1.6 / +2.0 over the talents alone (+0.7 / +1.5 / +2.2).
-mm70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=0,serpentMana=0,aimedMana=0,holdRapid=1,holdElune=1,sniperManaPerSec=10"
-lw70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMana=0,holdRapid=1,holdElune=1,sniperManaPerSec=10"
+mm70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=0,serpentMana=0,aimedMana=0,sniperManaPerSec=10"
+lw70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMana=0,sniperManaPerSec=10"
 # Update 2026-11-17 (the pet's white swings no longer take the hunter's crit, Predator's Edge counts
 # twice on Raptor Strike, a queued Raptor Strike keeps the off-hand miss penalty). Knob searches at 120,
 # 180 and 300 sec combined, 3000 iterations, the report's requests, frozen as in round 70753; confirmed
@@ -120,15 +120,18 @@ lw70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMan
 #   Shot's cut makes two hawks on the cooldown they share worth more than Arcane Shot, +43 combined
 #   (hawk=2; hawk=1, the hawk on every cooldown, -13 under it). With it the weave may cost a shot 0.5 sec
 #   (weaveShotSlack=0.5: +2.6 on the old talents, +4.6 on the hawk talents over 0).
-gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0.5,weaveRaptor=0"
+#   Since 2027-01-01 Rapid Fire goes with Bestial Wrath unless the wait costs a use (rapidWithWrath=1, user ruling
+#   2027-01-01, the rotations played against Forever's Warcraft Logs): nothing up to 300 sec,
+#   +1.8 at 420 and +0.3 at 600, where a last Rapid Fire with under 15 sec left is sometimes lost.
+gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0.5,weaveRaptor=0,rapidWithWrath=1"
 gen hunter_ranged mm "$mm70753,$mmWeave"
 gen hunter_ranged lw "$lw70753,$mmWeave"
 # The Beast Mastery rotation at range, which the hunter Go tests run. The UI dropped the turret
 # rotations on 2026-10-31.
 gen hunter_ranged bm_turret "$bm"
-# Marksmanship and Lone Wolf hold Rapid Fire and Elune's Light for the on-use trinket when the wait
-# costs no use, Beast Mastery only Elune's Light (rotation auditor, 2026-10-13: +2.3 / +1.7 / +0.5
-# at 300 sec, nothing at 120 and 180).
+# No build holds Rapid Fire or Elune's Light for the on-use trinket since 2027-01-01 (holdRapid and
+# holdElune, +2.3 / +1.7 / +0.5 at 300 sec with the synthetic trinket of 2026-10-13). The trinket they
+# waited for became Chained Essence of Eranikus, a poison cloud of flat damage that reaches 6 yd.
 # Survival melees and doesn't weave (2026-10-23, 180 sec, 20000 iterations): stepping out to 12 yd for
 # each Auto Shot after a main hand swing is 874.0 against its 997.2, and the ranged weave rotation on
 # its build and gear 850.1.

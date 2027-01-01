@@ -44,10 +44,13 @@ var (
 	lockSoulLink     = spellID(19028)
 	// The synthetic on-use trinket, tools/database/forever_synthetic_items_warlock.go.
 	lockSyntheticTalisman = itemID(997022)
-	lockCurseOfElement    = spellID(1311680)
-	lockCurseOfReckl      = spellID(11717)
-	lockDecimation        = spellID(440873)
-	lockShadowTrance      = spellID(17941)
+	// Weakness Analyzer (sim/common/item_effects.go): 5% crit for 20 sec or until the first crit that
+	// isn't a tick, 6 min.
+	lockWeaknessAnalyzer = itemID(272438)
+	lockCurseOfElement   = spellID(1311680)
+	lockCurseOfReckl     = spellID(11717)
+	lockDecimation       = spellID(440873)
+	lockShadowTrance     = spellID(17941)
 	// Gnome Eureka! (sim/core/racials_forever.go): 10% less cost and 10% more damage for 8 sec,
 	// 2 min. The warlock's own mask covers Shadow Bolt, Searing Pain, Soul Fire, Conflagrate and
 	// Immolate's hit, and not Incinerate or the damage over time spells.
@@ -65,11 +68,16 @@ func (warlockRotation) Knobs() []Knob {
 		// cooldown or the fight ends before Doom would land.
 		{Name: "bane", Default: 2, Min: 0, Max: 2, Step: 1},
 		// Bane of Doom deals its damage in one tick a minute after the cast, on the warlock's stats
-		// when it lands (Forever's periodic damage doesn't snapshot). The pull's 2 min cooldowns (the
-		// trinket, and Blood Fury beside it) come back as the second Doom ticks, and fire at the
+		// when it lands (Forever's periodic damage doesn't snapshot). With a 2 min trinket worn, the
+		// pull's 2 min cooldowns (it, and Blood Fury beside it) come back as the second Doom ticks, and fire at the
 		// first GCD check after: hold that Doom this many seconds past its cooldown so the tick lands
 		// after them, inside their window (0 recasts it on cooldown).
 		{Name: "doomAlign", Default: 0, Min: 0, Max: 6, Step: 1},
+		// 1 holds the Orc's Blood Fury, and 1 in doomAnalyzer the Weakness Analyzer, for the moment Bane of
+		// Doom lands: its one tick is all of its damage and reads the warlock's spell power and crit when
+		// it lands (heldForDoom). With bane=2 only. 0 leaves both to the other cooldowns.
+		{Name: "doomBloodFury", Default: 0, Min: 0, Max: 1, Step: 1},
+		{Name: "doomAnalyzer", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Amplify Curse ahead of each Bane of Agony (the Affliction talent, 3 min cooldown).
 		{Name: "amplifyCurse", Default: 0, Min: 0, Max: 1, Step: 1},
 		// The curse slot (separate from the bane under Forever): 0 none, the raid has its curses
@@ -154,6 +162,14 @@ func (warlockRotation) Knobs() []Knob {
 
 func (warlockRotation) Build(k Knobs) *proto.APLRotation {
 	var items []*proto.APLListItem
+	if k["doomBloodFury"] == 1 && k["bane"] == 2 {
+		items = append(items, cast(bloodFury, heldForDoom(bloodFury, doomBloodFuryLead),
+			fmt.Sprintf("Orc. Blood Fury for the landing of Bane of Doom, which reads spell power when it lands: in its last %g sec, or now if waiting would cost a use. Other races ignore the warning on this line.", doomBloodFuryLead)))
+	}
+	if k["doomAnalyzer"] == 1 && k["bane"] == 2 {
+		items = append(items, cast(lockWeaknessAnalyzer, heldForDoom(lockWeaknessAnalyzer, doomAnalyzerLead),
+			"Weakness Analyzer just before Bane of Doom lands, or now if waiting would cost a use. Without the trinket ignore the warning on this line."))
+	}
 	items = append(items, autocastOtherCooldowns(nil, "Racials and trinkets on cooldown."))
 
 	// The filler can cost more than the Life Tap threshold, so tap also when it cannot be cast
@@ -317,6 +333,40 @@ func (warlockRotation) Build(k Knobs) *proto.APLRotation {
 	// before the opener lands so it counts too. Without the trinket the action is dropped.
 	rot.PrepullActions = append(rot.PrepullActions, prepull(lockSyntheticTalisman, 0.1))
 	return rot
+}
+
+// How long before Bane of Doom lands its helpers go out. Blood Fury lasts 15 sec, so 14.5 covers the
+// landing and the casts before it. The Weakness Analyzer is spent by the first crit, so it goes out
+// only just before.
+const (
+	doomDuration      = 60.0
+	doomBloodFuryLead = 14.5
+	doomAnalyzerLead  = 2.0
+	// A wait costs a use when it, and this many seconds of the fight left after it, leave room for
+	// fewer uses than going now.
+	doomHoldRoom = 9.0
+)
+
+// heldForDoom is true when spell should go out for Bane of Doom's landing: in the last lead seconds of
+// the one that is up, or at once when waiting for that moment (or, with none up, for the next Doom's)
+// would cost spell a use, or when no Doom lands any more before the fight ends.
+func heldForDoom(spell *proto.ActionID, lead float64) value {
+	up := dotIsActive(lockBaneOfDoom)
+	costsUse := func(delay value) value { return gt(spellUsesLostByDelay(spell, delay, seconds(0)), num(0)) }
+	untilLanding := dotRemainingTime(lockBaneOfDoom)
+	wait := sub(untilLanding, seconds(lead-doomHoldRoom))
+	if lead < doomHoldRoom {
+		wait = add(untilLanding, seconds(doomHoldRoom-lead))
+	}
+	nextDoom := spellTimeToReady(lockBaneOfDoom)
+	return or(
+		and(up, le(untilLanding, seconds(lead))),
+		and(up, costsUse(wait)),
+		and(not(up), or(
+			le(sub(remainingTime(), nextDoom), seconds(doomDuration)),
+			costsUse(add(nextDoom, seconds(doomDuration-lead+doomHoldRoom))),
+		)),
+	)
 }
 
 // doomWhen is when Bane of Doom goes out: it lands before the fight ends, and with align above 0 its

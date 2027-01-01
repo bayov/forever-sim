@@ -31,12 +31,9 @@
   "(Fire Vulnerability under 5 stacks or Fire Vulnerability has under 7s left) and (Fingers of Frost is not up or Scorch takes 1.49s or more to cast or Fire Vulnerability under 5 stacks or Fire Vulnerability has under 4s left)": "Fire Vulnerability under 5 stacks or under 7s left. While Fingers of Frost is up and Scorch casts in under 1.49s, only under 5 stacks or under 4s left",
   "Fire Vulnerability under 5 stacks or Fire Vulnerability has under 7s left": "Fire Vulnerability under 5 stacks or under 7s left",
   "Fire Vulnerability under 5 stacks or Fire Vulnerability has under 5s left": "Fire Vulnerability under 5 stacks or under 5s left",
-  "{trinket} is up or the trinket won't be ready again before the last 10s of the fight, or as soon as holding it for the trinket would mean one fewer use": "With {trinket} up, unless waiting for it would cost a use",
-  "{trinket} is up or no more trinket uses this fight, or as soon as holding it for the trinket would mean one fewer use": "With {trinket} up, unless waiting for it would cost a use",
   "Death Wish is up or no more Death Wish this fight, or as soon as holding it for Death Wish and the last 33s of the fight would mean one fewer use": "With Death Wish, unless waiting for it would cost a use",
   "Rage of the Farseer is up or no more Rage of the Farseer this fight, or as soon as holding it for Rage of the Farseer would mean one fewer use": "With Rage of the Farseer, unless waiting for it would cost a use",
   "Adrenaline Rush is up or no more Adrenaline Rush this fight, or as soon as holding it for Adrenaline Rush would mean one fewer use": "With Adrenaline Rush, unless waiting for it would cost a use",
-  "No Bane of Agony on the boss and over 60s of the fight left and ({trinket} is ready within 59s or over 60s until the trinket is ready)": "No Bane of Agony on the boss and over 60s of the fight left, but not while {trinket} is 59 to 60s from ready, so Bane of Doom's hit lands after the trinket is back",
   "{trinket} is up or the trinket won't be ready again before the last 15s of the fight": "With {trinket} up, unless it won't be back before the last 15s",
   "In the first 1s of the fight or boss under 20% health, or as soon as holding it would mean one fewer use": "At the pull, then held for the boss under 20% health unless that would cost a use",
   "No melee weave fits before the next Auto Shot, Arcane Shot or Multi-Shot or time to cast Sniper Shot and reach melee before the next melee swing": "When no melee weave fits before the next shot, or Sniper Shot's cast and the run in both fit before the next swing",
@@ -74,7 +71,20 @@
   "5+ Rage and time to the next main-hand swing at most main-hand swing time minus 0.1s": "5+ Rage and at least 0.1s since the last main-hand swing, so it can roll Windfury Totem",
   "No Rend on the boss and boss over 20% health and time to the next main-hand swing at most main-hand swing time minus 0.1s": "No Rend on the boss, the boss over 20% health and at least 0.1s since the last main-hand swing, so it can roll Windfury Totem",
   "Time to the next main-hand swing at most main-hand swing time minus 0.1s": "At least 0.1s since the last main-hand swing, so it can roll Windfury Totem",
-  "Shadowmeld is ready and behind the boss and (fewer than 5 combo points or Clearcasting is up) and (Clearcasting is up or (enough Energy for Ravage and in the last 10s of the fight)) and Windfury Totem can proc again": "Shadowmeld is ready, behind the boss and Windfury Totem can proc again, on Clearcasting, or under 5 combo points in the last 10s of the fight with the Energy for Ravage"
+  "Shadowmeld is ready and behind the boss and (fewer than 5 combo points or Clearcasting is up) and (Clearcasting is up or (enough Energy for Ravage and in the last 10s of the fight)) and Windfury Totem can proc again": "Shadowmeld is ready, behind the boss and Windfury Totem can proc again, on Clearcasting, or under 5 combo points in the last 10s of the fight with the Energy for Ravage",
+  "Bestial Wrath is up or Bestial Wrath is ready or no more Rapid Fire this fight, or as soon as holding it for Bestial Wrath would mean one fewer use": "With Bestial Wrath, unless waiting for it would cost a use",
+  "Arcane Blast at 3+ stacks, or as soon as holding it would mean one fewer use": "At 3+ stacks of Arcane Blast, unless waiting for them would cost a use",
+  "Arcane Power is up, or as soon as holding it would mean one fewer use": "With Arcane Power, unless waiting for it would cost a use",
+  "Blade Flurry is up or no more Blade Flurry this fight, or as soon as holding it for Blade Flurry would mean one fewer use": "With Blade Flurry, unless waiting for it would cost a use",
+  "4+ combo points and enough Energy for Eviscerate and Slice and Dice has over 6s left and (fewer than 5 combo points or Adrenaline Rush is not ready or no more Adrenaline Rush this fight or Slice and Dice's time left and Adrenaline Rush's cooldown add up to at least 1s)": "4+ combo points, the Energy for Eviscerate and over 6s of Slice and Dice",
+  "Death Wish is up or no more Death Wish this fight, or as soon as holding it for Death Wish and the last 36s of the fight would mean one fewer use": "With Death Wish, unless waiting for it would cost a use",
+  "Under 50 Rage and (boss under 20% health or Bloodrage uses left over 1)": "Under 50 Rage. The last Bloodrage of the fight is held for the boss under 20% health",
+  "Under 20 Rage and (boss under 20% health or Bloodrage uses left over 1)": "Under 20 Rage. The last Bloodrage of the fight is held for the boss under 20% health",
+  "(Bane of Doom on the boss and Bane of Doom has under 14.5s left) or (Bane of Doom on the boss and as soon as holding it would mean one fewer use) or (no Bane of Doom on the boss and (fight time left minus Bane of Doom's cooldown at most 60s, or as soon as holding it would mean one fewer use))": "In the last 14.5s of a Bane of Doom, unless waiting for that would cost a use. With none on the boss, once a new one wouldn't land before the end",
+  "(Bane of Doom on the boss and Bane of Doom has under 2s left) or (Bane of Doom on the boss and as soon as holding it would mean one fewer use) or (no Bane of Doom on the boss and (fight time left minus Bane of Doom's cooldown at most 60s, or as soon as holding it would mean one fewer use))": "In the last 2s of a Bane of Doom, unless waiting for that would cost a use. With none on the boss, once a new one wouldn't land before the end",
+  "Elemental Mastery is not up and (mana at least fight time left divided by Lightning Bolt cast time times Lightning Bolt cost plus Chain Lightning cost or Clearcasting is up)": "Lightning Mastery is not up, and the mana left after it still pays for Lightning Bolts to the end, or Clearcasting is up",
+  "Boss under 20% health, or as soon as holding it would mean one fewer use": "Boss under 20% health, unless waiting for that would cost a use",
+  "Elemental Mastery is not up": "Lightning Mastery is not up"
  },
  "why": [
   {
@@ -139,14 +149,6 @@
    "key": "s1326082",
    "when": "Enough of the fight left for an Arcane Wrath",
    "why": "Why Arcane Wrath? Four Arcane Blast stacks no longer use up your mana, so it spends the rest."
-  },
-  {
-   "builds": [
-    "mage__arcane"
-   ],
-   "key": "s12043",
-   "when": "Arcane Wrath]] is ready",
-   "why": "Why Presence of Mind on Arcane Wrath? It's the longest cast."
   },
   {
    "builds": [
@@ -368,7 +370,7 @@
     "mage__fire"
    ],
    "key": "s26297t2",
-   "why": "Why wait for 5 Scorch stacks? Until then the Scorches are capped by the global cooldown, so the haste buys nothing."
+   "why": "Why not wait for 5 Scorch stacks? Haste buys nothing on Scorches, which the global cooldown caps, but the wait cost a second use in some fights."
   },
   {
    "builds": [
@@ -533,7 +535,6 @@
   "Anything not listed above (trinkets).": "",
   "Arcane Blast up to the stack target: each stack is 12% of Intellect as spell damage for 18 sec from the first.": "Each stack adds 12% of Intellect as spell damage, for 18 sec from the first.",
   "Arcane Missiles on a Missile Barrage proc, free and twice as fast.": "Free and twice as fast.",
-  "Arcane Power with the on-use trinket, unless the trinket won't be back in time.": "",
   "Arcane Shot on its cooldown.": "",
   "Arcane Wrath on cooldown.": "",
   "Arcane Wrath while Presence of Mind is up.": "",
@@ -550,8 +551,6 @@
   "Earth Shock otherwise.": "",
   "Earthstrike on cooldown.": "",
   "Elune's Light with the cooldowns, never during Recklessness, whose 100% crit makes its 10% worthless.": "Recklessness's 100% crit makes its 10% worthless.",
-  "Elune's Light with the on-use trinket, unless waiting would cost a use.": "",
-  "Elune's Light with the trinket, unless waiting for it would lose a use.": "",
   "Evocation once the mana runs low, with enough of the fight left to spend it.": "",
   "Exorcism on cooldown, only against Undead and Demons.": "Only against Undead and Demons.",
   "Ferocious Bite at 5 combo points while Rip has time left, once the Energy reaches 45 (the extra Energy adds damage, and Predatory Discipline keeps it).": "",
@@ -589,9 +588,7 @@
   "Moonfire when a Wrath would not land before the end.": "",
   "Moonfire whenever its dot is down.": "",
   "Multi-Shot when Aimed Shot is not taken.": "When Aimed Shot isn't taken.",
-  "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more.": "Mana gems share a cooldown with [[k:i12662|Demonic Rune]], and the rune gives more mana.",
   "Night Elf. Elune's Light waits for Adrenaline Rush when the wait costs no use.": "",
-  "Night Elf: Elune's Light with the Strength trinket, unless waiting for it would lose a use.": "",
   "Night Elf: Shadowmeld into Ambush, as the Vanish line.": "",
   "Night Elf: Shadowmeld into Ravage on Clearcasting, or in the last seconds with the Energy for it.": "",
   "Orc. Blood Fury once Fire Vulnerability has 5 stacks.": "",
@@ -604,7 +601,6 @@
   "Racials and trinkets on cooldown.": "",
   "Rake whenever it is down, but not at the very end of the fight.": "",
   "Rank 2 Frostfire Bolt when the mana will not last the fight.": "",
-  "Rapid Fire with the on-use trinket, unless waiting would cost a use.": "",
   "Recklessness with the fight's last Death Wish.": "",
   "Right before a 5 point Eviscerate.": "",
   "Rip whenever it is down.": "",
@@ -626,14 +622,10 @@
   "Starfire.": "",
   "Strider Kick on cooldown, with the talent.": "With the talent.",
   "Summon Hawk while fewer than 2 hawks are out, with the talent.": "With the talent.",
-  "The on-use trinket once Fire Vulnerability has 5 stacks (or on cooldown without Improved Scorch).": "",
-  "The spell power on-use trinket at the pull, then held for the execute phase when that loses no use.": "",
-  "The synthetic on-use trinket on cooldown.": "",
   "Thistle Tea when there is room for the 100 energy.": "So all 100 Energy fit.",
   "Trinkets.": "",
   "Troll. Berserking is auto attack speed, so it goes on cooldown.": "Auto attack speed, so on cooldown.",
   "Troll. Berserking just before a filler, so its 15 sec of cast speed go on the casts it speeds up, not the instants of the opener.": "Just before a filler, so its 15 sec of cast speed go on casts, not the opener's instants.",
-  "Troll. Berserking once Fire Vulnerability has 5 stacks.": "",
   "Troll. Shadowguard again once its charges are spent.": "",
   "Undead. Dark Sacrifice when mana runs low.": "",
   "Unsealed Wrath: once the seal has stored 2 copies while the mana lasts the fight (30 mana a second left), and all 3 when it won't, the other damage seal, so the next swing spends them all.": "The other damage seal, so the next swing spends all the stored copies.",
@@ -660,8 +652,24 @@
   "Bane of Agony while Bane of Doom is on cooldown or would not land.": "While Bane of Doom is on cooldown or would land too late.",
   "Inner Focus right before Mind Blast.": "",
   "Presence of Mind for an instant Arcane Wrath.": "For an instant Arcane Wrath.",
-  "Presence of Mind with Arcane Power and the trinket.": "With Arcane Power too.",
   "Mind Flay fills, and when a damage over time spell fell off.": "The filler.",
-  "For the procs.": ""
+  "For the procs.": "",
+  "Rapid Fire with Bestial Wrath, unless waiting would cost a use.": "",
+  "Arcane Power once Arcane Blast is at 3 stacks, sooner if waiting for them would cost a use.": "",
+  "Presence of Mind in Arcane Power, or now if holding it for Arcane Power would cost a use.": "",
+  "Arcane Power on cooldown.": "",
+  "Presence of Mind on cooldown, with Arcane Power.": "With Arcane Power too.",
+  "Troll. Berserking on cooldown.": "",
+  "Blackhand's Breadth in the execute phase, or now if holding it there would cost a use.": "",
+  "Divine Favor for the Holy Shock that is ready.": "For a critical Holy Shock.",
+  "Orc. Blood Fury waits for Blade Flurry when the wait costs no use.": "",
+  "Cold Blood is spent by the next hit, so only ever right before an Eviscerate, from 4 combo points.": "The next hit spends it.",
+  "Thistle Tea at 10 energy or less with Death Mark ready within 6 sec, so its Energy goes into the next mark.": "So its Energy goes into the next Death Mark.",
+  "Chain Lightning on cooldown ahead of Lightning Bolt: it hits harder even on one target. Not while Lightning Mastery shortens the bolts. Only when the mana it leaves still pays for Lightning Bolts to the end, or when Clearcasting makes it free.": "It hits harder than a Lightning Bolt even on one target. Lightning Mastery's shorter bolts beat it.",
+  "Chain Lightning on cooldown ahead of Lightning Bolt: it hits harder even on one target. Not while Lightning Mastery shortens the bolts.": "It hits harder than a Lightning Bolt even on one target. Lightning Mastery's shorter bolts beat it.",
+  "Orc. Blood Fury for the landing of Bane of Doom, which reads spell power when it lands: in its last 14.5 sec, or now if waiting would cost a use.": "Bane of Doom reads spell power when it lands.",
+  "Weakness Analyzer just before Bane of Doom lands, or now if waiting would cost a use.": "Bane of Doom rolls its crit when it lands.",
+  "Night Elf. Elune's Light with Death Wish, or now if waiting would cost a use.": "",
+  "The fight's last Bloodrage waits for the execute phase.": ""
  }
 }

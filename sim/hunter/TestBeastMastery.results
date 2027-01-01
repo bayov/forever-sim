@@ -68,7 +68,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0.02495
-  weights: 6.18428
+  weights: 6.1875
   weights: 10.28015
   weights: 0
   weights: 0
@@ -155,7 +155,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-DevilsaurEye-19991"
  value: {
-  dps: 1241.33233
+  dps: 1241.36717
   tps: 887.69221
   dtps: 1.773
  }
@@ -163,7 +163,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-DevilsaurTooth-19992"
  value: {
-  dps: 1234.333
+  dps: 1234.36783
   tps: 880.98453
   dtps: 1.773
  }
@@ -203,7 +203,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-HunterSyntheticRanged(Phase1)"
  value: {
-  dps: 1240.13133
+  dps: 1240.166
   tps: 887.71335
   dtps: 1.773
  }
@@ -211,7 +211,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-HunterSyntheticSurvival(Phase1)"
  value: {
-  dps: 1219.77367
+  dps: 1219.80817
   tps: 872.66496
   dtps: 1.734
  }
@@ -307,15 +307,15 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-Striker'sGarb"
  value: {
-  dps: 1245.64383
-  tps: 896.96127
+  dps: 1254.34467
+  tps: 901.27086
   dtps: 1.7335
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-AllItems-SurvivalSyntheticOn-UseTrinket(Phase1)-993117"
  value: {
-  dps: 1247.73767
+  dps: 1247.77233
   tps: 893.77683
   dtps: 1.773
  }
@@ -339,15 +339,15 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Average-Default"
  value: {
-  dps: 1244.79892
-  tps: 892.51224
+  dps: 1244.79778
+  tps: 892.48945
   dtps: 1.72221
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 1307.06067
+  dps: 1307.04467
   tps: 967.22025
   dtps: 1.85333
  }
@@ -355,7 +355,7 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-FullBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 1238.85283
+  dps: 1238.83683
   tps: 898.99054
   dtps: 1.69117
  }
@@ -371,15 +371,15 @@ dps_results: {
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongMultiTarget"
  value: {
-  dps: 834.08333
-  tps: 573.68189
+  dps: 834.0855
+  tps: 573.66455
   dtps: 2.03267
  }
 }
 dps_results: {
  key: "TestBeastMastery-Phase1-Settings-NightElf-level60_phase1_synthetic_ranged-Options-bm-NoBuffs-Ranged-LongSingleTarget"
  value: {
-  dps: 780.26617
+  dps: 780.28583
   tps: 520.25462
   dtps: 1.85467
  }

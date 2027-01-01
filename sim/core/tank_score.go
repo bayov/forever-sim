@@ -71,6 +71,7 @@ type tankReplayEvent struct {
 	damage    float64
 	heal      float64
 	units     float64
+	lost      float64 // max health that runs out, and as much health with it (LoseMaxHealth)
 	maxHealth float64
 	at        float64 // seconds into the fight
 	blocked   float64
@@ -234,6 +235,12 @@ func (ts *tankScore) healTaken(sim *Simulation, unit *Unit, amount float64, metr
 	}
 }
 
+func (ts *tankScore) maxHealthLost(sim *Simulation, unit *Unit, amount float64) {
+	if ts.replay {
+		ts.events = append(ts.events, tankReplayEvent{lost: amount, maxHealth: unit.MaxHealth(), at: sim.CurrentTime.Seconds()})
+	}
+}
+
 // checkSafe takes the SafeDPS of this moment, with the tank's threat so far.
 func (ts *tankScore) checkSafe(t float64) {
 	if t > ts.dpsStart {
@@ -302,6 +309,8 @@ func (ts *tankScore) replayFrom(hps float64, from int, h0 float64) (bool, int, f
 			} else {
 				health = v
 			}
+		case e.lost > 0:
+			health = afterMaxHealthLoss(health, e.lost)
 		}
 	}
 	return true, at, ah

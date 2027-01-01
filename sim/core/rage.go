@@ -175,8 +175,17 @@ func (unit *Unit) foreverWhiteHitRage(spell *Spell, result *SpellResult) float64
 // saw about half, EV-0048, EV-0052), except its Physical specials, such as Shoot, which read 0.965
 // and give the full amount. A Rage user or an attacker with no power gives the full amount. Energy
 // users were not seen and give the full amount too.
+//
+// Damage a warrior or a bear does to itself gives no Rage (user ruling 2027-01-01, Forever's Warcraft
+// Logs: 25 clean Goblin Sapper Charge self-hits of 14 players gave 0 and so did 68 of Conflagration,
+// where NPCs' hits read by the same method gave about 1.0 of this rule). wowsims/forever gives it
+// (sim/core/rage.go:102-131), and so did ours before.
 func ForeverDamageTakenRage(spell *Spell, result *SpellResult, periodic bool) float64 {
 	if !result.Landed() {
+		return 0
+	}
+	// Damage done to oneself, a Goblin Sapper Charge's or a Conflagration's, gives none.
+	if spell.Unit == result.Target {
 		return 0
 	}
 	damage := foreverRageDamage(spell, result, periodic)

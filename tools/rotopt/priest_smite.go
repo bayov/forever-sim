@@ -82,8 +82,9 @@ func (priestSmite) Knobs() []Knob {
 		{Name: "wandFallback", Default: 1, Min: 0, Max: 1, Step: 1},
 		// A Smite 2 sec before the pull (Divine Fury 5/5), landing at 0.
 		{Name: "prepullSmite", Default: 1, Min: 0, Max: 1, Step: 1},
-		// The Level 60 on-use trinket at -0.1 sec, so the pre-cast Smite landing at 0 gets it.
-		{Name: "prepullTrinket", Default: 1, Min: 0, Max: 1, Step: 1},
+		// The on-use trinket at -0.1 sec, so the pre-cast Smite landing at 0 gets it. Off since
+		// 2027-01-01: no Smite set wears the one it named.
+		{Name: "prepullTrinket", Default: 0, Min: 0, Max: 1, Step: 1},
 	}
 }
 

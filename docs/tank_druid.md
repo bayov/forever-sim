@@ -284,6 +284,12 @@ What round 1's searches found (round 2's changes are under "Presets"; the detail
   since 2026-11-12 (Max survival re-searched, below).
 - **Demoralizing Roar below Lacerate's keep-up line** (round 2, `roarAfterLacerate`): ahead of the attacks it
   took the pull's first GCD and 10 Rage, about +200 at every weight (tank_rotations-20261104-1).
+- **Demoralizing Roar waits for Lacerate on the boss** (2027-01-01, user ruling; the same knob). A Goblin Sapper
+  Charge's damage to the bear itself gives no Rage, so Max survival, which drinks no Mighty Rage Potion, pulls with
+  Enrage's 10 Rage alone: enough for the Roar and nothing else, and the Roar took the first GCD in 20 of 20 logged
+  fights. Tankbench, 10,000 iterations, seeds 1 / 2, before and after: SafeDPS 1,507 / 1,501 and 1,635 / 1,654, healing
+  needed 244 and 243, score at its own weight 761 / 757 and 812 / 818; it gains on Anara, Dusksong, Gharalis and Kathris
+  too. Balanced and Max threat cast no Roar.
 
 ## Gear (`tools/database/forever_synthetic_items_druid_tank.go`)
 

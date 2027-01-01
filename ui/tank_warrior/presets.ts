@@ -165,12 +165,13 @@ export const DefaultConsumes = Consumes.create({
 	agilityElixir: AgilityElixir.ElixirOfTheMongoose,
 	armorElixir: ArmorElixir.ElixirOfThePhalanx,
 	attackPowerBuff: AttackPowerBuff.JujuMight,
+	// Balanced drinks the Titans and eats Flank au Poivre since 2027-01-01 (the user's choice): with the Mighty Rage
+	// Potion the best of the eight sets of its old and new flask, food and potion, without Chained Essence of Eranikus
+	// (+7 over Natural Precision and the Dumpling; the Greater Stoneshield Potion is 1 behind on the final gear).
 	defaultPotion: Potions.MightyRagePotion,
 	dragonBreathChili: true,
-	food: Food.FoodSmokedDesertDumpling,
-	// Round 4 (docs/tank_warrior.md, Round 4 consumables): the Flask of Natural Precision, +5% expertise in the
-	// Natural flasks' zones (the encounter's naturalFlaskZone), beats the Titans by 380 to 660.
-	flask: Flask.FlaskOfNaturalPrecision,
+	food: Food.FoodFlankAuPoivre,
+	flask: Flask.FlaskOfTheTitans,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
 	// The stone goes on the main hand: a shield can't hold one. The Dense Sharpening Stone is the best stone a phase-1 player can get (the Elemental is within noise of it, 2026-12-28); the Dense Weightstone is -12.
 	mainHandImbue: WeaponImbue.DenseSharpeningStone,
@@ -184,19 +185,21 @@ export const DefaultConsumes = Consumes.create({
 	sapperExplosive: SapperExplosive.SapperGoblinSapper,
 });
 
-// Max threat takes R.O.I.D.S. in the Zanza slot (+19 to +23 over Ground Scorpok Assay).
+// Max threat takes R.O.I.D.S. in the Zanza slot (+19 to +23 over Ground Scorpok Assay), the Flask of Natural Precision
+// (expertise in the Natural flasks' zones, the encounter's naturalFlaskZone) and the Dumpling.
 export const MaxThreatConsumes = Consumes.create({
 	...DefaultConsumes,
+	food: Food.FoodSmokedDesertDumpling,
+	flask: Flask.FlaskOfNaturalPrecision,
 	zanzaBuff: ZanzaBuff.ROIDS,
 });
 
 // Max survival eats Dirge's Kickin' Chimaerok Chops (+41 to +46 over the Dumpling) and drinks the Greater
 // Stoneshield Potion for the Mighty Rage Potion (+83 to +92) at weight 3. Since client 70862 halved the Natural
 // flasks (30 Stamina), the Flask of the Titans wins here (+46.5 / +41.8, 10,000 iterations, seeds 1 / 2;
-// tank_fairness-20261111-1); Natural Precision still wins at Max threat and Balanced.
+// tank_fairness-20261111-1); Natural Precision still wins at Max threat.
 export const MaxSurvivalConsumes = Consumes.create({
 	...DefaultConsumes,
-	flask: Flask.FlaskOfTheTitans,
 	food: Food.FoodDirgesKickChimaerokChops,
 	defaultPotion: Potions.GreaterStoneshieldPotion,
 });

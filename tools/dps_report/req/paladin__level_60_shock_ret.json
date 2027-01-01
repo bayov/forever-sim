@@ -116,24 +116,15 @@
               ],
               "priorityList": [
                 {
-                  "notes": "The spell power on-use trinket at the pull, then held for the execute phase when that loses no use.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 13965
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
-                          {
-                            "cmp": {
-                              "op": "OpLt",
-                              "lhs": {
-                                "currentTime": {}
-                              },
-                              "rhs": {
-                                "const": {
-                                  "val": "1s"
-                                }
-                              }
-                            }
-                          },
                           {
                             "isExecutePhase": {
                               "threshold": "E20"
@@ -141,24 +132,18 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "spellUsesLostByDelay": {
-                                  "spellId": {
-                                    "itemId": 10455
-                                  },
                                   "delay": {
                                     "math": {
-                                      "op": "OpDiv",
                                       "lhs": {
                                         "math": {
-                                          "op": "OpSub",
                                           "lhs": {
                                             "math": {
-                                              "op": "OpMul",
                                               "lhs": {
                                                 "remainingTime": {}
                                               },
+                                              "op": "OpMul",
                                               "rhs": {
                                                 "const": {
                                                   "val": "4"
@@ -166,11 +151,13 @@
                                               }
                                             }
                                           },
+                                          "op": "OpSub",
                                           "rhs": {
                                             "currentTime": {}
                                           }
                                         }
                                       },
+                                      "op": "OpDiv",
                                       "rhs": {
                                         "const": {
                                           "val": "5"
@@ -180,11 +167,15 @@
                                   },
                                   "minTimeLeft": {
                                     "const": {
-                                      "val": "20s"
+                                      "val": "0s"
                                     }
+                                  },
+                                  "spellId": {
+                                    "itemId": 13965
                                   }
                                 }
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "0"
@@ -194,37 +185,54 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "itemId": 10455
-                      }
                     }
-                  }
+                  },
+                  "notes": "Blackhand's Breadth in the execute phase, or now if holding it there would cost a use. Without the trinket ignore the warning on this line."
                 },
                 {
-                  "notes": "Goblin Sapper Charge on cooldown.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20216
+                      }
+                    },
+                    "condition": {
+                      "spellIsReady": {
+                        "spellId": {
+                          "spellId": 20930
+                        }
+                      }
+                    }
+                  },
+                  "notes": "Divine Favor for the Holy Shock that is ready. Without the talent ignore the warning on this line."
+                },
+                {
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "itemId": 10646
                       }
                     }
-                  }
+                  },
+                  "notes": "Goblin Sapper Charge on cooldown."
                 },
                 {
-                  "notes": "Consecration on cooldown, down to the last point of mana.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 20924
                       }
                     }
-                  }
+                  },
+                  "notes": "Consecration on cooldown, down to the last point of mana."
                 },
                 {
-                  "notes": "Judgement on cooldown.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20271
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -237,17 +245,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20271
-                      }
                     }
-                  }
+                  },
+                  "notes": "Judgement on cooldown."
                 },
                 {
-                  "notes": "Seal of Command whenever it is down. Judgement does not consume it under Forever. Without the talent ignore the warning on this line.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20920
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -264,59 +272,55 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20920
-                      }
                     }
-                  }
+                  },
+                  "notes": "Seal of Command whenever it is down. Judgement does not consume it under Forever. Without the talent ignore the warning on this line."
                 },
                 {
-                  "notes": "Holy Shock on cooldown. Without the talent ignore the warning on this line.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 20930
                       }
                     }
-                  }
+                  },
+                  "notes": "Holy Shock on cooldown. Without the talent ignore the warning on this line."
                 },
                 {
-                  "notes": "Hammer of Wrath below 20% health.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 24239
                       }
                     }
-                  }
+                  },
+                  "notes": "Hammer of Wrath below 20% health."
                 },
                 {
-                  "notes": "Holy Strike on cooldown.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 10333
                       }
                     }
-                  }
+                  },
+                  "notes": "Holy Strike on cooldown."
                 },
                 {
-                  "notes": "Exorcism on cooldown, only against Undead and Demons.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 10314
                       }
                     }
-                  }
+                  },
+                  "notes": "Exorcism on cooldown, only against Undead and Demons."
                 },
                 {
-                  "notes": "Racials and trinkets on a free GCD.",
                   "action": {
                     "autocastOtherCooldowns": {}
-                  }
+                  },
+                  "notes": "Racials and trinkets on a free GCD."
                 }
               ]
             },
@@ -438,7 +442,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

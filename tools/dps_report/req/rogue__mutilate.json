@@ -20,7 +20,7 @@
                   "id": 280876
                 },
                 {
-                  "id": 278962,
+                  "id": 18204,
                   "enchant": 1219587
                 },
                 {
@@ -28,12 +28,12 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278977,
+                  "id": 278948,
                   "enchant": 1248599
                 },
                 {
                   "id": 280875,
-                  "enchant": 1248640
+                  "enchant": 20012
                 },
                 {
                   "id": 278308
@@ -63,7 +63,7 @@
                   "enchant": 1900
                 },
                 {
-                  "id": 18392,
+                  "id": 278461,
                   "enchant": 1900
                 },
                 {
@@ -941,7 +941,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

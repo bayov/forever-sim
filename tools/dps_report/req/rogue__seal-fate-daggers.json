@@ -28,12 +28,12 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278977,
+                  "id": 278948,
                   "enchant": 1248599
                 },
                 {
                   "id": 280875,
-                  "enchant": 1248640
+                  "enchant": 20012
                 },
                 {
                   "id": 278308
@@ -56,10 +56,10 @@
                   "id": 22321
                 },
                 {
-                  "id": 13965
+                  "id": 19289
                 },
                 {
-                  "id": 278670,
+                  "id": 278461,
                   "enchant": 1900
                 },
                 {
@@ -392,7 +392,7 @@
                                     "op": "OpGe",
                                     "rhs": {
                                       "const": {
-                                        "val": "5"
+                                        "val": "4"
                                       }
                                     }
                                   }
@@ -546,7 +546,7 @@
                       }
                     }
                   },
-                  "notes": "Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate."
+                  "notes": "Cold Blood is spent by the next hit, so only ever right before an Eviscerate, from 4 combo points."
                 },
                 {
                   "action": {
@@ -1123,7 +1123,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {
