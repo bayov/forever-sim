@@ -507,7 +507,9 @@ Raw output: `orchestration/tank_handoff/windfury_retune/`.
 
 ## Re-tuned on Windfury Totem rolling on every main-hand hit (2026-11-15)
 
-Since 2026-11-15 (standards 17) Windfury Totem rolls on every landed main-hand melee hit, Shield Slam's included. Each
+Since 2026-11-15 (standards 17) Windfury Totem rolls on every landed main-hand melee hit. Shield Slam's rolled it then
+too, but no longer does (`SpellFlagNoWindfuryTotem`, `sim/warrior/shield_slam.go`; Forever's Warcraft Logs, Dec 30 to
+Jan 1: 1 of 2,408). Each
 preset was re-searched as on 2026-11-12: `rotopt -template warrior_tank -tank <preset>` on the six scoring bosses at its
 own weight, the knob search from the shipped knobs (1,000 a candidate, 3,000 to confirm; Shield Wall, the trinket and
 the potion held), then the candidates that showed more than their error at 20,000 iterations on seeds 1 and 1000003

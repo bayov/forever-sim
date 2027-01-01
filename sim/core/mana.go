@@ -189,7 +189,7 @@ func (unit *Unit) MP5ManaRegenPerSecond() float64 {
 	return unit.stats[stats.MP5] / 5.0
 }
 
-// The MP5's regen with Innervate's or Energized's multiplier on it. A periodic energize aura
+// The MP5's regen with Innervate's, Evocation's or Energized's multiplier on it. A periodic energize aura
 // (Blessing of Wisdom, Mana Spring) ticks the same amount under Innervate as outside it, so its
 // share stays unscaled. Adding only the surplus keeps a multiplier of 1 bit-exact.
 func (unit *Unit) scaledMP5ManaRegenPerSecond() float64 {

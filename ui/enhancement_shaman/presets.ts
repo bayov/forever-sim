@@ -607,9 +607,9 @@ export const DefaultTalents = TalentsLevel60;
 ///////////////////////////////////////////////////////////////////////////
 
 // The raid damage in the Level 60 encounter (PresetUtils.LEVEL_60_RAID_DAMAGE, the same for every
-// spec since 2026-10-16): 2 direct hits a minute, at random times. Nothing we can read measures
-// it (Warcraft Logs was out of reach, 2026-10-15), so it comes from Season of Discovery boss
-// timers in the Deadly Boss Mods source. Most bosses land one or two hits on the raid every 20 to
+// spec since 2026-10-16): 2 direct hits a minute, at random times. The rate came from Season
+// of Discovery boss timers in the Deadly Boss Mods source, and Forever's Warcraft Logs put it at about
+// 2 a minute too (2027-01-01). Most bosses land one or two hits on the raid every 20 to
 // 40 sec (Ragnaros's Wrath every 26 sec, Broodlord's Blast Wave, Kel'Thuzad's Frostbolt Volley,
 // Chromaggus's breaths), Patchwerk and Loatheb none, and Firemaw, Vaelastrasz and Huhuran's last
 // 30% about 10. The DPS report's assumptions run 0 and 10 too.

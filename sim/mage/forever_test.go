@@ -1084,7 +1084,7 @@ func TestForeverReadLeyline(t *testing.T) {
 	}
 }
 
-// Innervate and Energized are aura 110, which under Forever multiplies the MP5 as well as the Spirit
+// Innervate, Evocation and Energized are aura 110, which under Forever multiplies the MP5 as well as the Spirit
 // regen, while a periodic energize aura like Blessing of Wisdom ticks its own amount under it:
 // wowsims/forever EV-0114 reads a Tauren druid's regen under Innervate as 5 × (Spirit regen + MP5),
 // with Blessing of Wisdom's ticks at 30 mana under it as outside it (1.60.1.70938).
@@ -1120,6 +1120,15 @@ func TestForeverAura110ScalesMP5(t *testing.T) {
 	near("Innervate while casting", mage.ManaRegenPerSecondWhileCasting(), 5*(spirit+gear)+bow)
 	innervate.Deactivate(sim)
 	near("after Innervate", mage.ManaRegenPerSecondWhileNotCasting(), spirit+gear+bow)
+
+	// Evocation's 16 times reaches the gear's MP5 the same way (user ruling 2027-01-01, Forever's Warcraft
+	// Logs: 15.99 [15.98, 16.02] over 65 channels of 32 mages; 544 energize ticks unchanged).
+	evocation := mage.GetAura(core.EvocationRegenLabel)
+	evocation.Activate(sim)
+	near("Evocation", mage.ManaRegenPerSecondWhileNotCasting(), 16*(spirit+gear)+bow)
+	near("Evocation while casting", mage.ManaRegenPerSecondWhileCasting(), 16*(spirit+gear)+bow)
+	evocation.Deactivate(sim)
+	near("after Evocation", mage.ManaRegenPerSecondWhileNotCasting(), spirit+gear+bow)
 }
 
 func newMageWithRace(race proto.Race, buffs ...*proto.IndividualBuffs) (*core.Simulation, *Mage) {
