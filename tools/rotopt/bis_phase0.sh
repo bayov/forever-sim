@@ -475,7 +475,7 @@ if [ "$(field "$spec" character)" = true ] && [ "$choices" = 1 ]; then
 	skipped="$(jq -r '[.items[] | select(.avail == "skipped") | .id] | join(",")' "$pool")"
 fi
 # swap_only is the items the user only swaps in when a condition holds ("noPick" in the hand check,
-# with the reason): Chained Essence of Eranikus (user, 2027-01-01). No list picks one, the user's own
+# with the reason), like Chained Essence of Eranikus (user, 2027-01-01). No list picks one, the user's own
 # character lists included, and no DPS Report build wears one (tools/dps_report/no_pick.py). The
 # lists still rank it with its real loss, and its conditional ranks ("vs 4 mobs") still say bis
 # when it beats the picks (-gear-swap-only), so Auto Swap and the usables keep it.
