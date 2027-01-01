@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """no_pick.py: no DPS Report build may wear an item marked "noPick" in tools/rotopt/phase0_content.json.
 
-The lists still rank such an item (bis_phase0.sh no_pick_for), for the user's own character, but it stays off every DPS,
-tank and healer build of both factions: first Chained Essence of Eranikus (user, 2027-01-01). This looks at what each
-report request and race request wears (and could swap in), and at the gear sets of the raid phases, which
-phase_gear.py, race_gear.py and bench_races.py copy onto them. The user's character lists ("character": true in
-phase0_specs.json) may keep the item, so their sets aren't checked. A rotation may still name the item.
+Such an item is a swap for when a condition holds, never one of the picks: first Chained Essence of Eranikus (user,
+2027-01-01). Every list still ranks it (bis_phase0.sh swap_only), but it stays off every DPS, tank and healer build of
+both factions. This looks at what each report request and race request wears (and could swap in), and at the gear sets
+of the raid phases, which phase_gear.py, race_gear.py and bench_races.py copy onto them. The user's own character sets
+follow the same rule. A rotation may still name the item.
 
 parallel.py plan and publish_guard.py stop on it. By hand: python3 tools/dps_report/no_pick.py. Exits 1 and lists
 what wears one.
@@ -39,15 +39,10 @@ def gear_ids(doc):
 def worn(tree=R):
     """[(file, item id, item name)] of every report build or set that wears a noPick item."""
     banned = {int(k): v.get('name', k) for k, v in load(tree, 'tools/rotopt/phase0_content.json').items() if v.get('noPick')}
-    specs = load(tree, 'tools/rotopt/phase0_specs.json')['specs'].values()
-    own = {os.path.basename(s['gearOut'])[len('level60_phase0'):] + '@' + s['dir'] for s in specs
-           if isinstance(s, dict) and s.get('character') and s.get('gearOut')}
     out = []
     for pattern in FILES:
         for path in sorted(glob.glob(os.path.join(tree, pattern))):
             rel = os.path.relpath(path, tree)
-            if rel.startswith('ui/') and os.path.basename(rel)[len('level60_phase1'):] + '@' + rel.split('/')[1] in own:
-                continue
             out += [(rel, i, banned[i]) for i in sorted(gear_ids(load(tree, rel)) & set(banned))]
     return out
 

@@ -537,3 +537,22 @@ func TestPinGearPairedSlots(t *testing.T) {
 		t.Errorf("starting trinkets = %d and %d, want 13965 and 10455", a, b)
 	}
 }
+
+// An item we only swap in is never picked, like a -gear-no-pick item, but it is BiS under a condition
+// that makes it beat the picks.
+func TestSwapOnly(t *testing.T) {
+	pool := [][]gearOption{{{spec: &proto.ItemSpec{Id: 10455}}, {spec: &proto.ItemSpec{Id: 19323}}, {spec: &proto.ItemSpec{Id: 1}}}}
+	markSwapOnly(pool, []int32{10455})
+	markNoPick(pool, []int32{19323})
+	if got := pickable(pool[0]); len(got) != 1 || got[0].spec.Id != 1 {
+		t.Errorf("pickable = %v, want only item 1", got)
+	}
+	for i, want := range []bool{true, false, true} {
+		if got := bisWins(conditionEntry(pool[0][i]), -5); got != want {
+			t.Errorf("item %d wins under a condition = %t, want %t", pool[0][i].spec.Id, got, want)
+		}
+	}
+	if bisWins(conditionEntry(pool[0][0]), 2) {
+		t.Error("a swap that loses under its condition says bis")
+	}
+}

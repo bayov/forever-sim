@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71619", "fetched": "2026-12-30T11:34Z", "source": "client 1.60.1.71619 (wago.tools ItemEffect, SpellEffect, SpellRadius, SpellMisc)", "tool": "tools/sources/use_items.py"},
+"meta": {"build": "1.60.1.71619", "fetched": "2027-01-01T12:04Z", "source": "client 1.60.1.71619 (wago.tools ItemEffect, SpellEffect, SpellRadius, SpellMisc, AreaTriggerSphere)", "tool": "tools/sources/use_items.py"},
 "items": {
 "744": {"spell": 12257, "name": "Breath of Fire", "cd": 300, "radius": 10},
 "833": {"spell": 17712, "name": "Lifestone Healing", "cd": 480, "category": 2554, "categoryCd": 20},
@@ -54,7 +54,7 @@
 "9492": {"spell": 11826, "name": "Electromagnetic Gigaflux Reactivator", "cd": 300, "category": 1141, "categoryCd": 10},
 "10030": {"spell": 12022, "name": "Admiral's Hat", "cd": 60, "radius": 30},
 "10418": {"spell": 12733, "name": "Fearless", "cd": 600},
-"10455": {"spell": 12766, "name": "Cloud of Chained Essence", "cd": 600, "category": 1141, "categoryCd": 20},
+"10455": {"spell": 12766, "name": "Cloud of Chained Essence", "cd": 600, "category": 1141, "categoryCd": 20, "radius": 6},
 "10507": {"spell": 12419, "name": "Solid Dynamite", "category": 24, "categoryCd": 60, "cast": 1, "radius": 5},
 "10518": {"spell": 12438, "name": "Slow Fall", "cd": 1800, "category": 2466, "categoryCd": 1800},
 "10543": {"spell": 12561, "name": "Fire Protection", "cd": 3600, "category": 0, "categoryCd": 1},

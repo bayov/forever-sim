@@ -30,11 +30,28 @@ func (mage *Mage) registerManaGemCD() {
 				ShouldActivate: func(sim *core.Simulation, character *core.Character) bool {
 					// Only pop if we have less than the max mana provided by the potion minus 1mp5 tick.
 					totalRegen := character.ManaRegenPerSecondWhileCasting() * 2
-					return (character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxMana)
+					return character.MaxMana()-(character.CurrentMana()+totalRegen) >= maxMana && !mage.hasBiggerThanManaGem(rank)
 				},
 			})
 		}
 	}
+}
+
+// hasBiggerThanManaGem is whether we can still use something that restores more mana than the gem and
+// shares its cooldown. Then the gem waits, so the cooldown always goes to the biggest restore we have
+// left, Ruby before Citrine, Jade and Agate (user ruling 2027-01-01). Each item still waits until we
+// miss all it can restore. Without this the Agate went first, as soon as we missed 425 mana.
+//
+// The Demonic Rune (900 to 1500 mana) gives more on average than any gem and never runs out, so with
+// one in the consumables the gems only go when we lack the health for it. An item that the rotation
+// casts on its own isn't among the major cooldowns and holds nothing back.
+func (mage *Mage) hasBiggerThanManaGem(rank int) bool {
+	for bigger := rank + 1; bigger <= ManaGemRanks; bigger++ {
+		if gem := mage.GetMajorCooldown(core.ActionID{ItemID: ManaGemItemId[bigger]}); gem != nil && gem.IsEnabled() {
+			return true
+		}
+	}
+	return mage.GetMajorCooldown(core.DemonicRuneActionID) != nil && mage.HasHealthForDemonicRune()
 }
 
 func (mage *Mage) newManaGemCooldown(rank int) core.SpellConfig {
@@ -77,7 +94,7 @@ func (mage *Mage) newManaGemCooldown(rank int) core.SpellConfig {
 
 			remainingManaGems--
 			if remainingManaGems == 0 {
-				// Disable this cooldown since we're out of emeralds.
+				// Disable this cooldown since we're out of this gem.
 				mage.GetMajorCooldown(actionID).Disable()
 			}
 		},
