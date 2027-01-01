@@ -12,7 +12,7 @@
             "equipment": {
               "items": [
                 {
-                  "id": 278488,
+                  "id": 278302,
                   "enchant": 2545
                 },
                 {
@@ -28,7 +28,7 @@
                 },
                 {
                   "id": 278275,
-                  "enchant": 1891
+                  "enchant": 1306532
                 },
                 {
                   "id": 278499,
@@ -56,10 +56,10 @@
                   "id": 275984
                 },
                 {
-                  "id": 18406
+                  "id": 272440
                 },
                 {
-                  "id": 278208
+                  "id": 18370
                 },
                 {
                   "id": 13952,
@@ -229,6 +229,196 @@
                     }
                   },
                   "notes": "Greater Stoneshield Potion on cooldown."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 18370
+                      }
+                    }
+                  },
+                  "notes": "When Vigilance Charm is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 272440
+                      }
+                    }
+                  },
+                  "notes": "When Defender's Grip Stabilizer is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 280060
+                      }
+                    }
+                  },
+                  "notes": "When Lucky Shovelnose Tuft is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 274386
+                      }
+                    }
+                  },
+                  "notes": "When Toy Soldier is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 11811
+                      }
+                    }
+                  },
+                  "notes": "When Smoking Heart of the Mountain is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 15867
+                      }
+                    }
+                  },
+                  "notes": "When Prismcharm is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 10418
+                      }
+                    }
+                  },
+                  "notes": "When Glimmering Mithril Insignia is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 278208
+                      }
+                    }
+                  },
+                  "notes": "When Seed of Eternity is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 13966
+                      }
+                    }
+                  },
+                  "notes": "When Mark of Tyranny is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 19024
+                      }
+                    }
+                  },
+                  "notes": "When Arena Grand Master is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 17759
+                      }
+                    }
+                  },
+                  "notes": "When Mark of Resolution is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 20071
+                      }
+                    }
+                  },
+                  "notes": "When Talisman of Arathor is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 20072
+                      }
+                    }
+                  },
+                  "notes": "When Defiler's Talisman is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 21117
+                      }
+                    }
+                  },
+                  "notes": "When Talisman of Arathor (level 48) is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 21115
+                      }
+                    }
+                  },
+                  "notes": "When Defiler's Talisman (level 48) is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 833
+                      }
+                    }
+                  },
+                  "notes": "When Lifestone is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 1713
+                      }
+                    }
+                  },
+                  "notes": "When Ankh of Life is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 280065
+                      }
+                    }
+                  },
+                  "notes": "When Behemoth Bones is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 18637
+                      }
+                    }
+                  },
+                  "notes": "When Major Recombobulator is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
                 },
                 {
                   "action": {

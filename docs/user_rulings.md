@@ -9,8 +9,10 @@ When the user rules on something new, add a line here with the date.
 - Every BiS answer is a Horde one. Alliance-only items are out of every gear search (user, 2026-09-22).
 - The shaman is an Orc, the paladin and the rogue are Undead, and the priest is Undead too (user,
   2026-09-22, rogue 2026-09-23, priest 2026-12-31).
-- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, and the
-  rogue Leatherworking with the second profession open (user, 2026-09-29, shaman 2026-10-06).
+- The shaman has Engineering and Leatherworking, the paladin Blacksmithing and Enchanting, the
+  priest Enchanting and Tailoring, and the rogue Leatherworking with the second profession open
+  (user, 2026-09-29, shaman 2026-10-06, priest 2027-01-01). The priest's lists are made with them
+  (`professions` in `tools/rotopt/phase0_specs.json`), so Truefaith Vestments are open.
 - Crafted gear from a profession the character doesn't have is allowed only when it binds on equip,
   because then we can buy it (user, 2026-09-29).
 - Any Orc race comparison for rogue or Enhancement also gets an "Orc (axe)" row with the best axe of
@@ -53,11 +55,16 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   with a second trinket ranking or trinket swaps in the report: BayovCore's Auto Swap values each
   use for the next fight's length in game ("use same fight length we sim ... No need for trinket
   swaps in report", user, 2027-01-01).
-- No DPS Report build wears Chained Essence of Eranikus (10455): not a DPS, tank or healer build, of
-  either faction. The next best trinket takes its place (user, 2027-01-01). The lists still rank it,
-  for the user's Auto Swap list and the Enhancement usables. It's `noPick` in
-  `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or publish
-  with a build that wears it.
+- The two picked trinkets of a list are the mainstays: what you wear all the time. They may have a use.
+  Some trinkets are only swaps for when their conditions hold: Chained Essence of Eranikus (10455),
+  Cannonball Runner (13382), Smokey's Lighter (13171), Barov Peasant Caller (14022) and Everlook
+  Pathcarver (274759). They do almost nothing until pressed. No list picks one, the user's own lists
+  included, and no DPS Report build of either faction wears one. The next best trinket takes its place
+  ("I consider eranikus to be a 'swap' I can use when conditions are met", user, 2027-01-01). Every list
+  still ranks them and marks the conditions they win under, for Auto Swap and the usables. They are
+  `noPick` in `tools/rotopt/phase0_content.json`, and `tools/dps_report/no_pick.py` stops a report run or
+  publish with a build that wears one or a list that picks one. Blackhand's Breadth stays a mainstay (user, 2027-01-01). Ask the
+  user before another trinket becomes a swap.
 - Raids get their own ranking and Auto Swap priority. There, uses count on the raid fight length
   (170s) and are pressed as often as their cooldown allows (user, 2026-12-19, 170s since 2026-12-21).
 - A use counts in the main rank, so a trinket with a strong use can be the overall BiS. Items with a
@@ -122,6 +129,9 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   Zul'Gurub, Blackwing Lair, Ahn'Qiraj, Naxxramas), and no holiday soulbound items. So Brilliant oils
   are out and Enhancement uses Elemental Sharpening Stone (2026-12-28). See
   [standards.md](../orchestration/standards.md#consumables).
+- Assume the user's Enhancement Shaman uses Elemental Sharpening Stone, whatever it costs. It's locked on the BiS
+  page's Consumables tab (`lock` in its `slots.json`) and in BayovCore (`LS.LOCKS` in `LoadoutSeeds.lua`) until they
+  say otherwise (user, 2027-01-01).
 - Under Forever a shaman imbue and a totem's weapon buff act as character buffs, so every class can
   add an oil or a stone on top. The shaman imbue is a class setting, not a consumable (user, 2026-10-08).
 - Enhancement presets assume we provide Windfury Totem for the group (user, 2026-10-07).

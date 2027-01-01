@@ -7,7 +7,10 @@ values, so tests can call them without a build context. Rows that draw icons and
 
 The rows mirror BayovCore's windows (Modules/UpgradesBiSUI.lua, UpgradesEnchantsUI.lua in the wow repo).
 """
+import functools
 import html
+import json
+import os
 import re
 
 from bispage import sitbis
@@ -26,6 +29,15 @@ def esc(s):
 
 def list_slot(cell):
     return LIST_SLOT.get(cell, cell)
+
+
+@functools.lru_cache(maxsize=None)
+def swap_ids():
+    """Ids of the items we only swap in when a condition holds, so no list picks one even when it ranks
+    first ("noPick" in tools/rotopt/phase0_content.json, docs/user_rulings.md 2027-01-01)."""
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    with open(os.path.join(repo, 'tools/rotopt/phase0_content.json')) as f:
+        return frozenset(int(k) for k, v in json.load(f).items() if isinstance(v, dict) and v.get('noPick'))
 
 
 def slot_count(slot):
@@ -246,7 +258,8 @@ def prio_entries(lst, n_slots=2):
         if x.get('avail') in ('out', 'skipped'):
             continue
         cd = x.get('cooldown')
-        base.append({'x': x, 'loss': x['loss'], 'when': 'use ready' if cd else 'always', 'sure': not cd})
+        use = cd or x['id'] in swap_ids()  # a tank list measures no cooldown line, and a swap is worn for its use
+        base.append({'x': x, 'loss': x['loss'], 'when': 'use ready' if use else 'always', 'sure': not use})
         for c in x.get('conditional') or []:
             if c['loss'] < x['loss']:
                 extra.append({'x': x, 'loss': c['loss'], 'when': c['label'], 'sure': False})
@@ -337,6 +350,8 @@ class Rows:
             out.append('<span class="ch ch-bis">BiS</span>')
         elif sit:
             out.append(sitbis.chip())
+        if x['id'] in swap_ids():
+            out.append('<span class="ch ch-swap">Swap</span>')
         av = x.get('avail')
         if av == 'doubtful':
             out.append('<span class="ch ch-doubt">Doubtful</span>')

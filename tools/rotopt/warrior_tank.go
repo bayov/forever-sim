@@ -177,6 +177,10 @@ func (warriorTank) Build(k Knobs) *proto.APLRotation {
 	}
 	items = append(items, tankTrinketLines(k)...)
 	items = append(items, tankRacialLines(k)...)
+	// The gear search ranks trinkets on this rotation, and the lines above press only the two on-use
+	// trinkets they name.
+	items = append(items, tankDefensiveUseLines(warriorDefensiveUses)...)
+	items = append(items, autocastOtherCooldowns(nil, "Any other on-use trinket on cooldown from the pull, off the global cooldown."))
 	// The presets' Goblin Sapper Charge (standards 11, round 4): right after the trinkets, once a fight.
 	items = append(items, cast(tankSapper, nil, "Goblin Sapper Charge on cooldown (once a fight): its threat at the pull (docs/tank_warrior.md, Round 4 consumables)."))
 	switch k["shieldWall"] {

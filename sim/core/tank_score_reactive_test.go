@@ -166,3 +166,29 @@ func TestTankScoreButtonLowersLeastHps(t *testing.T) {
 		}
 	}
 }
+
+// A max health raise's fade takes its health away in the replay too, down to 1 (LoseMaxHealth), with
+// and without buttons: 1000 hit to 400, then up 600 to 1000 of 1600 and down again to 400.
+func TestTankScoreMaxHealthRaiseFades(t *testing.T) {
+	for _, scoring := range []*proto.TankScoring{{}, {BarkskinBelow: 0.01}} {
+		fade := func(between, after float64) bool {
+			ts, unit, _ := buttonScore(scoring, 60)
+			hit(ts, unit, 1, 600, 0, SpellSchoolPhysical)
+			unit.stats[stats.Health] = 1600
+			ts.healTaken(at(2), unit, 600, &ResourceMetrics{})
+			if between > 0 {
+				hit(ts, unit, 3, between, 0, SpellSchoolPhysical)
+			}
+			unit.stats[stats.Health] = 1000
+			ts.maxHealthLost(at(17), unit, 600)
+			hit(ts, unit, 18, after, 0, SpellSchoolPhysical)
+			return ts.lives(0)
+		}
+		if !fade(0, 399) || fade(0, 401) {
+			t.Errorf("%v: after the fade the tank should have 400 health", scoring)
+		}
+		if !fade(900, 0.5) || fade(900, 2) {
+			t.Errorf("%v: a fade of more health than is left should leave 1", scoring)
+		}
+	}
+}

@@ -140,7 +140,8 @@ Guardian's Favor, Stoicism, Divine Precision (Holy hit), Consecrated Ground, Hol
   already in for the damage.
 - **Libram of Holy Alacrity** (228175): its proc 449980 triggers buff 449982, which client 70755 (tables
   byte-identical to 70753's) gives e0 aura 107 misc 10 bp -200: the next Holy Light casts 0.2 sec faster, 10 sec,
-  1 charge. The trigger condition is server side (the tooltip: casting Holy Shock). Not added (call 9);
+  1 charge. The trigger condition is server side (the tooltip: casting Holy Shock). Added 2027-01-01
+  (`applyLibramOfHolyAlacrity`, `sim/paladin/healing.go`), as wowsims/forever has it;
   healer_mechanics-20261104-9 corrected this line, which said 449982 had no effect rows.
 - Libram of Divinity (23201) heals the party for 25 on a Judgement now (1302540), and Libram of Light is
   Naxxramas. Not used.
@@ -594,4 +595,4 @@ Each is the default I used, with the alternatives' measured effect (tank healer,
 9. **Libram of Holy Alacrity** (228175): answered from the client (healer_mechanics-20261104-9): buff 449982
    takes 0.2 sec off the next Holy Light within 10 sec, 1 charge, triggered (server side) by Holy Shock. At one
    Holy Shock every 15 sec that is at most 0.2 sec a 15 sec, about 1.3% more casting time, against the 6% Holy
-   Shock crit of Libram of Infusion or the mana of Libram of Economy; not added. Whether to add it is open.
+   Shock crit of Libram of Infusion or the mana of Libram of Economy. Added 2027-01-01 (Items, above).

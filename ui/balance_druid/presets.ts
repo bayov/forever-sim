@@ -89,12 +89,11 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // shorter) without throwing Wraths at a full stack. The knob search kept it at 120, 180 and 300
 // sec (827.0 at 180 sec, 40,000 iterations). On the set before the 5a rebudget, dropping
 // Moonfire cost 56 DPS at 180 sec, Insect Swarm 62, and casting only Starfire 74. Innervate is
-// left to its own trigger (at 500 mana), 2 ahead of casting it at 40% mana. The synthetic spell
-// power trinket goes 0.1 sec before the pull, so it is up when the Starfire lands: 1.8 / 1.1 /
-// 0.7 ahead of using it at 0 (rotation auditor). Major Spellblasting Potion and Elune's Light
-// (the Night Elf's racial) went at the same moment, and Elune's later uses waited for the trinket
-// when waiting loses no use: 2.2 / 1.5 / 1.6 ahead at 120 / 180 / 300 sec (rotation auditor's
-// cooldown pass; the Wrath build gains 1.2 / 0.8 / 1.0 from the same lines). In the last seconds,
+// left to its own trigger (at 500 mana), 2 ahead of casting it at 40% mana. Major Spellblasting
+// Potion and Elune's Light (the Night Elf's racial) go 0.1 sec before the pull, so they are up when
+// the Starfire lands, and Elune's Light on cooldown after. Until 2026-11-26 the synthetic on-use
+// trinket went with them and Elune's later uses waited for it: 2.2 / 1.5 / 1.6 ahead at 120 / 180 /
+// 300 sec then (rotation auditor's cooldown pass; 1.2 / 0.8 / 1.0 on the Wrath build). In the last seconds,
 // once a Starfire would no longer land before the end, it casts Moonfire instead: 4.4 / 2.9 / 1.4
 // ahead (rotation auditor), 835.9 / 831.6 / 820.7 with Wrath rank 8 at x1.085 (Night Elf, before
 // the raid's damage hits and Nature's Focus).
