@@ -520,15 +520,17 @@ func TestRaidForeverBuffScope(t *testing.T) {
 
 // Check 4: a cast Battle Shout reaches the raid, and of two warriors' shouts the strongest
 // counts, whichever came first. With 3 pieces of Battle Gear of Wrath a shout is 30 stronger.
-// The rogue is in neither warrior's party.
+// The rogue is in neither warrior's party, and wears nothing: its report set's procs give attack power too.
 func TestRaidForeverCastBattleShout(t *testing.T) {
 	wrath := raidPlayer(t, "warrior__fury")
 	for slot, id := range map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotHead: 16963, proto.ItemSlot_ItemSlotShoulder: 16961, proto.ItemSlot_ItemSlotChest: 16966} {
 		wrath.Equipment.Items[slot] = &proto.ItemSpec{Id: id}
 	}
+	bareRogue := raidPlayer(t, "rogue__subtlety")
+	bareRogue.Equipment = &proto.EquipmentSpec{}
 	gains := func(strongFirst bool) (first, second float64) {
 		rsr := raidOfParties(t, "rogue__subtlety", [][]*proto.Player{
-			{idle(raidPlayer(t, "warrior__fury"))}, {idle(googleProto.Clone(wrath).(*proto.Player))}, {idle(raidPlayer(t, "rogue__subtlety"))},
+			{idle(raidPlayer(t, "warrior__fury"))}, {idle(googleProto.Clone(wrath).(*proto.Player))}, {idle(googleProto.Clone(bareRogue).(*proto.Player))},
 		}, 1)
 		rsr.Raid.Buffs.BattleShout = proto.TristateEffect_TristateEffectMissing
 		sim := stepRaid(rsr)
