@@ -33,6 +33,16 @@ class NoPick(unittest.TestCase):
                   'ui/warrior/gear_sets/level60_phase0_fury.gear.json': {'items': [{'id': 7}]}})
         self.assertEqual(no_pick.worn(d), [])
 
+    def test_lists(self):
+        pick, swap = {'id': 7, 'bis': True}, {'id': 7, 'conditional': [{'label': 'vs Undead', 'bis': True}]}
+        d = tree({'ui/warrior/bis/level60_phase1_fury.bis.json': {'slots': {'trinket': [{'id': 8, 'bis': True}, pick]}},
+                  'ui/warrior/bis/level60_phase1_arms.bis.json': {'slots': {'trinket': [{'id': 8, 'bis': True}, swap]}},
+                  'ui/warrior/bis/level60_phase0_arms.bis.json': {'slots': {'trinket': [pick]}}})
+        self.assertEqual(no_pick.picked(d), [('ui/warrior/bis/level60_phase1_fury.bis.json', 7, 'Banned')])
+        self.assertEqual(no_pick.worn(d), [])
+        with self.assertRaises(SystemExit):
+            no_pick.check(d)
+
 
 if __name__ == '__main__':
     unittest.main()
