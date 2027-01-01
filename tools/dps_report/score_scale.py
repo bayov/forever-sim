@@ -5,14 +5,13 @@ and its luck goals (adaptive.py's BENCH_GOALS) are in the same unit as the bench
   tank   tankscore.ScoreScale (tools/tankscore): the score's raid DPS times it (docs/tank_sim.md, The scale). tankbench
          scores, gaps and errors come out scaled already; the report scales what it works out itself from the
          per-fight vectors.
-  heal   1: the report's healing scores are still the damage carried, healbench's own unit. The healing scale is
-         tools/rotopt/heal_scale.json's pointsPerCarry (one number for every healing spec). When the report's healing
-         scores turn into points, set it here (and scale what tankheal.py reads from healbench the same way, unless
-         healbench comes to print points itself): the healing goals follow.
+  heal   tools/rotopt/heal_scale.json's pointsPerCarry (one number for every healing spec): the damage carried times it.
+         healbench prints and caches the raw carry, so the report scales what it reads from it (tankheal.heal_rows,
+         heal_pse) and what it works out from the per-fight vectors (bench_races.HealSide).
 
 A role's scale is frozen once picked (docs/user_rulings.md), so it changes scores only by unit, never their order.
 """
-import glob, os, re
+import glob, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -31,5 +30,13 @@ def go_consts(names, src=os.path.join(HERE, '..', 'tankscore')):
     return [found[n] for n in names]
 
 
+def heal_points(src=os.path.join(HERE, '..', 'rotopt', 'heal_scale.json')):
+    """Points per damage carried, from the one file that holds it: a file without it stops the import."""
+    v = json.load(open(src)).get('pointsPerCarry')
+    if not isinstance(v, (int, float)) or v <= 0:
+        raise SystemExit(f'score_scale.py: {os.path.basename(src)} has no pointsPerCarry')
+    return float(v)
+
+
 # score points per unit of each bench's raw score: raid DPS for a tank, damage carried for a healer
-SCALE = {'tank': go_consts(['ScoreScale'])[0], 'heal': 1.0}
+SCALE = {'tank': go_consts(['ScoreScale'])[0], 'heal': heal_points()}
