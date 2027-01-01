@@ -171,7 +171,7 @@ func (shamanTank) Build(k Knobs) *proto.APLRotation {
 	if k["potion"] == 1 {
 		items = append(items, cast(potion, nil, "Greater Stoneshield Potion on cooldown."))
 	}
-	items = append(items, tankDefensiveUseLines(wardenDefensiveUseAt)...)
+	items = append(items, tankDefensiveUseLines(wardenDefensiveUses)...)
 	items = append(items,
 		autocastOtherCooldowns(nil, "Rage of the Farseer, racials, trinkets on cooldown."),
 	)

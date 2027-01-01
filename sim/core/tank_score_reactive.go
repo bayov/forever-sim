@@ -206,6 +206,8 @@ func (ts *tankScore) replayButtons(hps float64) bool {
 			health = min(health+hps*e.units, maxHealth)
 		case e.heal > 0:
 			health = min(health+e.heal, maxHealth)
+		case e.lost > 0:
+			health = afterMaxHealthLoss(health, e.lost)
 		}
 	}
 	return true
