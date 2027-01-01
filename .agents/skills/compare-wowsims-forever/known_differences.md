@@ -251,6 +251,7 @@ Searing Pain (Demonic Brand, EV-0201) or Hellfire (EV-0229). The demon's crit is
 | Inner Focus after a DoT (Smite) | Goes off inside Shadow Word: Pain's GCD, so Devouring Plague after it is free | Next GCD check, Shadow Word: Pain takes it | Choice. 2.4 for ours (2026-11-15; mana keeps rank 8 Smite longer). Reordering on purpose gains nothing |
 | Smite rank 8 | Client's since 2026-12-23 (user ruling, Forever's Warcraft Logs; `sim/priest/smite.go`); x1.09 before (`priest_smite8_tuning`, ruling 2026-10-15) | Client's | **Settled 2026-12-23: ours changed to match.** 15 level 60 priests read a median x1.02 [0.97, 1.05] once Spiritual Guidance, which the log's spell power leaves out, is added back. Before, Smite 8.5 for ours (2026-12-01); the fix moved our Smite request -8.6 (721.4 to 712.8) |
 | Chained Essence of Eranikus's cloud | 1,488 damage a fight | 1,291 | Not traced. 1.1 for ours on Shadow (one tick more in ours, 2026-12-01) |
+| Chained Essence of Eranikus's reach | 6 yd since 2027-01-01 (user ruling, Forever's Warcraft Logs; `sim/common/item_effects.go`, `chainedEssenceRadius`), so a ranged player's use hits nothing and isn't pressed | No range check (`sim/common/forever/items_trinkets.go`, 10455: every active enemy) | **Ours changed.** At range theirs has the whole cloud, 1,291 damage a use; take the trinket off both sides to compare a caster or hunter |
 
 The miss floor is in the Mage table.
 

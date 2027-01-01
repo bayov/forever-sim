@@ -840,8 +840,8 @@ export const EncounterLevel60 = PresetUtils.makePresetEncounter(
 // moved the Optimized rotation's fire totem from Flametongue Totem to Searing Totem (+5.9 at 180
 // sec; Flametongue Totem holds the weapon buff slot Windfury Totem needs), and kept every other knob.
 //
-// Since then (the rotation auditor's cooldown pass) Rage of the Farseer waits for the on-use trinket
-// when the wait costs it no use, in all three Level 60 rotations. Paired at 20000 iterations it is
+// Since then (the rotation auditor's cooldown pass, until 2027-01-01) Rage of the Farseer waited for the
+// synthetic on-use trinket when the wait cost it no use, in all three Level 60 rotations. Paired at 20000 iterations it is
 // +0.7 to +1.3 at 300 sec and within ±0.2 at 120 and 180 (standard error 0.4): Level 60 is now
 // 813.8 / 801.6 / 782.3, Level 60 + Imp GW 810.4 / 797.7 / 778.7, Level 60 + Water Shield 762.9 /
 // 755.4 / 742.3 and Level 60 + Mana Tide 739.9 / 733.4 / 728.4.
