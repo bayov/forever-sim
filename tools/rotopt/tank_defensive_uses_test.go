@@ -26,6 +26,7 @@ var defensiveUseSpecs = []struct {
 	{"../tankbench/req/druid_bear_%s.json", "../../ui/feral_tank_druid/apls/%s.apl.json", druidTank{}, bearDefensiveUseAt},
 	{"../tankbench/req/paladin_protection_%s.json", "../../ui/protection_paladin/apls/level60_%s.apl.json", paladinTank{}, paladinDefensiveUseAt},
 	{"../tankbench/req/shaman_warden_%s.json", "../../ui/warden_shaman/apls/level60_%s.apl.json", shamanTank{}, wardenDefensiveUseAt},
+	{"../tankbench/req/warrior_protection_%s.json", "../../ui/tank_warrior/apls/level60_%s.apl.json", warriorTank{}, warriorDefensiveUseAt},
 }
 
 func readProto(t *testing.T, path string, m goproto.Message) {
@@ -59,7 +60,7 @@ func wearing(base *proto.RaidSimRequest, slot proto.ItemSlot, item *proto.UIItem
 }
 
 // Every open item of the pool whose use is a survival cooldown, which the autocast never presses in
-// a tank score, has its line in tankDefensiveUses, and the nine shipped rotations and the templates
+// a tank score, has its line in tankDefensiveUses, and the twelve shipped rotations and the templates
 // have those lines above their autocast. The items are found by building a character that wears them.
 func TestTankDefensiveUses(t *testing.T) {
 	sim.RegisterAll()
