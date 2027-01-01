@@ -115,14 +115,14 @@ func TestForeverItemUses(t *testing.T) {
 	}
 }
 
-// Force of Will (EV-0154): its buff 15595 takes 51 off a Physical hit before armor, at most half of
-// the hit; a 6.2% roll on a landed melee hit taken that deals damage, on a 30 sec cooldown.
-func TestForeverForceOfWill(t *testing.T) {
+// A level 60 Forever mage that the target attacks, wearing trinket and nothing else.
+func newForeverMageTank(t *testing.T, trinket int32) (*core.Simulation, *mage.Mage) {
+	t.Helper()
 	specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
 	for i := range specs {
 		specs[i] = &proto.ItemSpec{}
 	}
-	specs[proto.ItemSlot_ItemSlotTrinket1].Id = common.ForceOfWill
+	specs[proto.ItemSlot_ItemSlotTrinket1].Id = trinket
 	player := &proto.Player{
 		Race:      proto.Race_RaceGnome,
 		Class:     proto.Class_ClassMage,
@@ -140,7 +140,13 @@ func TestForeverForceOfWill(t *testing.T) {
 	}, simsignals.CreateSignals())
 	sim.Reset()
 	sim.PrePull()
-	m := sim.Raid.Parties[0].Players[0].(*mage.Mage)
+	return sim, sim.Raid.Parties[0].Players[0].(*mage.Mage)
+}
+
+// Force of Will (EV-0154): its buff 15595 takes 51 off a Physical hit before armor, at most half of
+// the hit; a 6.2% roll on a landed melee hit taken that deals damage, on a 30 sec cooldown.
+func TestForeverForceOfWill(t *testing.T) {
+	sim, m := newForeverMageTank(t, common.ForceOfWill)
 	buff := m.GetAura("Force of Will")
 	if buff == nil {
 		t.Fatal("no Force of Will buff")

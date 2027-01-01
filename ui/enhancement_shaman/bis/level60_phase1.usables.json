@@ -49,7 +49,7 @@
   "14022": {"name":"Barov Peasant Caller","kind":"trinket","passive":0,"use":{"cd":360,"secs":15,"damage":733,"first":693,"hits":1},"se":{"damage":2,"first":2,"passive":0}},
   "14134": {"name":"Cloak of Fire","kind":"gear","passive":0,"use":{"cd":120,"secs":15,"damage":93,"hits":"all","radius":8},"se":{"damage":1,"cost":17,"passive":0}},
   "15993": {"name":"Thorium Grenade","kind":"consumable","passive":0,"use":{"cd":60,"group":"explosive","groupCd":60,"secs":1,"damage":0,"first":-87,"hits":"all","cap":10,"radius":3,"cost":120,"note":"raid bosses are immune"},"conditional":[{"label":"vs enemies that can be stunned","passive":0,"damage":493,"first":406}],"se":{"damage":1,"first":10,"cost":8,"passive":0}},
-  "18370": {"name":"Vigilance Charm","kind":"trinket","passive":0,"se":{"passive":0}},
+  "18370": {"name":"Vigilance Charm","kind":"trinket","passive":0,"use":{"cd":360,"group":"defensive","groupCd":20,"secs":20,"damage":0,"hits":1},"se":{"damage":1,"passive":0}},
   "18371": {"name":"Mindtap Talisman","kind":"trinket","passive":0,"use":{"cd":420,"secs":60,"damage":-2177,"first":-2628,"hits":1,"note":"gives mana, worth more on a fight long enough to run dry"},"se":{"damage":148,"first":14,"passive":0}},
   "18471": {"name":"Royal Seal of Eldre'Thalas","kind":"trinket","passive":0,"conditional":[{"label":"vs Demons","passive":5.9}],"se":{"passive":0}},
   "18537": {"name":"Counterattack Lodestone","kind":"trinket","passive":0,"conditional":[{"label":"vs Mechanicals","passive":6.9}],"se":{"passive":0}},
