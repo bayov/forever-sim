@@ -25,14 +25,14 @@ A spec without the hit toggle has one view, and then both gains are at our hit n
 The gear is the spec's player export (or --gear-from-game), and bags and bank are plan.owned, with
 plan.owned_where saying which of the two each is in.
 
-The math is in plain functions (hit_fix, gain_pct, side_gain, sim_view, percent_text, delta_text,
+The math is in plain functions (hit_fix, gain_dps, side_gain, sim_view, delta_text,
 total_gain) so tests can call them with small numbers.
 """
 import re
 
 from bispage import bislist, score, swapsim
 
-MIN_GAIN = 0.01  # percent: P.MIN_GAIN is 0.0001 of the whole
+MIN_GAIN = 0.05  # DPS: the smallest gain that shows as one
 HAVE_WORDS = {'worn': 'Worn', 'bags': 'In your bags', 'bank': 'In your bank', 'owned': 'In your bags or bank'}
 BADGES = {'worn': 'Worn', 'bags': 'Bags', 'bank': 'Bank', 'owned': 'Owned'}
 
@@ -47,13 +47,14 @@ def hit_fix(d, H, cap, below, above, flat):
     return (above - flat) * d + (below - above) * under
 
 
-def gain_pct(new, old, d, H, run, per):
-    """The gain in percent of our DPS (M.compare): new and old are flat scores, d the hit the swap adds."""
+def gain_dps(new, old, d, H, run, per):
+    """The gain in DPS (M.compare): new and old are flat scores, d the hit the swap adds, per the score
+    points of 1 DPS."""
     return (new + hit_fix(d, H, run['cap'], run['below'], run['above'], run['flat']) - old) / per
 
 
 def side_gain(new_base, new_hit, old_base, old_hit, w, per):
-    """The gain in percent of our DPS in one hit view (M.sideScore): every 1% hit, the item's and the worn
+    """The gain in DPS in one hit view (M.sideScore): every 1% hit, the item's and the worn
     item's, counts at that view's weight w. *_base are the scores without hit."""
     return ((new_base + new_hit * w) - (old_base + old_hit * w)) / per
 
@@ -65,29 +66,23 @@ def sim_view(gain, d, H, cap, k, view):
     return -score.view_loss(-gain, d, H, cap, k, view)
 
 
-def percent_text(p):
-    """P.percent: "+0.8%", or "<0.1%" for a gain under 0.05%."""
-    if 0 < p < 0.05:
-        return '<0.1%'
-    return f'+{p:.1f}%'
-
-
-def delta_text(p):
-    """P.delta: the gain, "Same", or the loss ("−0.4%"). The page's minus sign is U+2212."""
+def delta_text(p, unit='DPS'):
+    """A gain over what we wear: "+6.8 DPS", "Same" or "−4.4 DPS". The page's minus sign is U+2212. Never
+    a percent (docs/user_rulings.md, 2026-12-31)."""
     if p is None:
         return ''
     if p >= MIN_GAIN:
-        return percent_text(p)
-    if p > -0.05:
+        return f'+{p:.1f} {unit}'
+    if p > -MIN_GAIN:
         return 'Same'
-    return f'−{-p:.1f}%'
+    return f'−{-p:.1f} {unit}'
 
 
 def total_gain(pieces, worn_scores, per):
     """P.total: the best upgrade of each slot added up, and for a ring or trinket slot the second best
     too, but only what its score adds over the stronger item we wear there.
 
-    pieces: [{'slot', 'gain' (percent), 'score'}], items we don't have yet, in one hit view.
+    pieces: [{'slot', 'gain' (DPS), 'score'}], items we don't have yet, in one hit view.
     worn_scores: {slot: [scores of the worn items]}, in the same view."""
     by = {}
     for p in pieces:
@@ -125,7 +120,7 @@ class MyGear:
                 self.have[x['id']] = 'worn'
         self.run = {'cap': SC.cap, 'below': SC.below, 'above': SC.above, 'flat': SC.w.get('Hit', SC.below)}
         self.caps = SC.caps
-        self.per = SC.pts_per_pct
+        self.per = 1.0 / SC.per  # score points of 1 DPS
         self.views = SC.views_list
         self.cur_caps = {s: self.now(s) for s in self.caps}
         self.H = self.cur_caps['Hit']
@@ -234,7 +229,7 @@ class MyGear:
         return best[1:] if best else None
 
     def entry(self, slot, x):
-        """{'have', 'vs' (id it replaces), 'gain', 'score', 'sim'} of a list entry. gain (percent by
+        """{'have', 'vs' (id it replaces), 'gain', 'score', 'sim'} of a list entry. gain (DPS by
         score), score (the item's score) and sim (DPS in our gear) are {view: value}, or None when we
         can't tell (no score, or past the bulk step's ranks)."""
         out = {'have': self.have.get(x['id']), 'gain': None, 'score': None, 'sim': None, 'vs': None}

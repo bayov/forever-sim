@@ -26,11 +26,11 @@ def cond_line(x):
 def rank_block(R, n, x, is_pick):
     """A trinket's tooltip rank rows: its rank, on cooldown and each condition."""
     rows = [f'<tr><td class="q">{esc(R.rank_label)}</td><th class="{"gold" if is_pick else ""}">'
-            f'{esc(bislist.rank_text(n, x["loss"], is_pick, R.dps))}</th></tr>']
+            f'{esc(bislist.rank_text(n, x["loss"], is_pick, R.unit))}</th></tr>']
     cd = x.get('cooldown')
     if cd:
         rk = f'#{cd["rank"]} · ' if cd.get('rank') else ''
-        rows.append(f'<tr><td class="dim indent">on cooldown</td><th class="dim">{rk}{R.pct(cd["loss"]):.1f}% behind</th></tr>')
+        rows.append(f'<tr><td class="dim indent">on cooldown</td><th class="dim">{rk}{cd["loss"]:.1f} {R.unit} behind</th></tr>')
     for c in x.get('conditional') or []:
         word = bislist.cond_word(c)
         rows.append(f'<tr><td class="dim indent">{esc(c["label"])}</td><th class="{"gold" if word == "BiS" else "dim"}">{word}</th></tr>')
@@ -58,7 +58,7 @@ def item_rows(R, lst, ranks, n_slots):
         rows.append(f'''<div class="br{dim}{" pk" if is_pick else ""}" data-tip="{x["id"]}|{key}">
   <span class="rk">#{n}</span>{R.item_icon(x["id"])}
   <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick)}</div><div class="l2">{line2}</div></div>
-  <div class="rt">{bislist.gain_html(x["loss"], R.dps, is_pick, unit=R.unit)}</div>
+  <div class="rt">{bislist.dps_right(x["loss"], is_pick, R.unit)}</div>
 </div>''')
     return ''.join(rows)
 
@@ -71,7 +71,7 @@ def prio_rows(R, lst, n_slots):
         if cut is not None and n - 1 == cut:
             rows.append(f'<div class="pcut">Nothing below goes on: {n_slots} trinkets above always count</div>')
         right = ('<b class="gain gold">BiS</b>' if abs(e['loss']) < bislist.SAME
-                 else bislist.gain_html(e['loss'], R.dps, False, unit=R.unit))
+                 else bislist.dps_right(e['loss'], False, R.unit))
         cls = ' never' if cut is not None and n - 1 >= cut else ''
         when = esc(e['when'])
         line2 = when if e['when'] == 'always' else f'<span class="cnd">{when}</span>'

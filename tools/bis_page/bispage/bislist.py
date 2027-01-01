@@ -1,7 +1,7 @@
 """What the BiS, Trinkets and Enchants tabs share: the list's picks, the near BiS sets, rank and loss
 text, the short source lines and the item and enchant rows.
 
-The pure helpers (picks_of, rank_text, gain_html, fix_note, src_line, prio_entries and so on) take plain
+The pure helpers (picks_of, rank_text, dps_right, fix_note, src_line, prio_entries and so on) take plain
 values, so tests can call them without a build context. Rows that draw icons and qualities go through
 `Rows`, which holds the context.
 
@@ -31,11 +31,6 @@ def list_slot(cell):
 def slot_count(slot):
     """How many items of a list slot are worn at once."""
     return 2 if slot in ('finger', 'trinket') else 1
-
-
-def pct(loss, dps):
-    """A DPS loss as a percent of the list's DPS."""
-    return loss / dps * 100
 
 
 # ---------------------------------------------------------------- picks and sets
@@ -138,14 +133,16 @@ def src_tip(x):
     return f'<div class="tt-src dim" style="margin-top:5px;font-size:11px">{esc(x["detail"])}</div>' if x.get('detail') else ''
 
 
-def rank_text(n, loss, is_pick, dps):
+def rank_text(n, loss, is_pick, unit='DPS'):
+    """A row's rank and how far it is from BiS in DPS. Gains and losses never show as a percent
+    (docs/user_rulings.md, 2026-12-31)."""
     if is_pick:
         return 'BiS'
     if abs(loss) < SAME:
         return f'#{n}'
     if loss < 0:
-        return f'#{n} · {pct(-loss, dps):.1f}% over BiS'
-    return f'#{n} · {pct(loss, dps):.1f}% behind'
+        return f'#{n} · {-loss:.1f} {unit} over BiS'
+    return f'#{n} · {loss:.1f} {unit} behind'
 
 
 def cond_word(c):
@@ -153,25 +150,15 @@ def cond_word(c):
     return 'BiS' if c.get('bis') or c['loss'] <= 0 else f'#{c.get("rank", "?")}'
 
 
-def gain_html(loss, dps, is_pick, same='Same', sub=True, unit='DPS'):
-    """The right column of a row: BiS, Same, or the gain or loss as a percent with the DPS under it."""
-    if is_pick:
-        return '<b class="gain gold">BiS</b>'
-    if loss < -SAME:
-        return f'<b class="gain good">+{pct(-loss, dps):.1f}%</b>' + (f'<span class="sub2">+{-loss:.1f} {unit}</span>' if sub else '')
-    if abs(loss) < SAME and same:
-        return f'<b class="gain">{same}</b>'
-    return f'<b class="gain bad">−{pct(loss, dps):.1f}%</b>' + (f'<span class="sub2">−{loss:.1f} {unit}</span>' if sub else '')
-
-
-def dps_right(dl, is_pick, unit='DPS'):
-    """The right column in DPS alone (the BiS tab's slot lists)."""
+def dps_right(dl, is_pick, unit='DPS', same='Same'):
+    """The right column of a row: BiS, Same, or the gain or loss in DPS. With same=None a tie shows as a
+    loss of 0."""
     if is_pick:
         return '<b class="gain gold">BiS</b>'
     if dl < -SAME:
         return f'<b class="gain good">+{-dl:.1f} {unit}</b>'
-    if abs(dl) < SAME:
-        return '<b class="gain">Same</b>'
+    if abs(dl) < SAME and same:
+        return f'<b class="gain">{same}</b>'
     return f'<b class="gain bad">−{dl:.1f} {unit}</b>'
 
 
@@ -310,9 +297,6 @@ class Rows:
         for slot in set0_mismatches(self.lst, self.sets):
             ctx.log(f'WARNING: sets file set 0 {slot} is not the list picks')
 
-    def pct(self, loss):
-        return pct(loss, self.dps)
-
     def ico(self, name):
         return f'icons/{name}.jpg'
 
@@ -410,7 +394,7 @@ class Rows:
             delta = f'+{-x["loss"]:.1f} {self.unit}' if x['loss'] < 0 else f'−{x["loss"]:.1f} {self.unit}'
             place = '' if is_pick else (by_sort(f'#{n} · {delta}', f'#{by_score[n - 1]} · {delta}') if score else f'#{n} · {delta}')
             bits = [esc(x.get('effect', ''))] + ([place] if place else []) + ([esc(fix_note(x['note'], self.fixes))] if x.get('note') else [])
-            right = gain_html(x['loss'], self.dps, is_pick, same=None, sub=False)
+            right = dps_right(x['loss'], is_pick, self.unit, same=None)
             av = '<span class="ch ch-doubt">Doubtful</span>' if x.get('avail') == 'doubtful' else ''
             more = ' more' if limit is not None and n > limit and not is_pick else ''
             href = f'item={x["item"]}' if x.get('item') else f'spell={x["spell"]}'

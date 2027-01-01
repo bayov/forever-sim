@@ -1111,6 +1111,11 @@ Warrior set of 2026-12-31 (2,306 raid DPS, 1,153 points). It is frozen: it isn't
 score grows with gear like DPS does. All three weights and every class share it, because the report scores each
 build at all three weights and compares classes. Rejected (-1e6) isn't scaled. Scores written before
 2026-12-31, here and in the notes, are the old raid DPS: halve them to compare.
+The committed tank lists and shortlists were halved with it, not ranked again.
+
+The DPS Report doesn't follow yet: `tank_score` in `tools/dps_report/bench_races.py` (the race scores) works out the
+score itself, without `ScoreScale`, and `adaptive.py`'s tank goals are in the old points. Both need the 0.5 before the
+report's tank builds are made again, or a build and its races come out in different units.
 
 ## Against the logs on the re-tuned presets (2026-12-22)
 

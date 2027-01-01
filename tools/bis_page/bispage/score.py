@@ -295,9 +295,9 @@ class Scorer:
         return side_label({s: c['cap'] for s, c in self.caps.items()}, stat, view)
 
     def worth(self, stat, side_):
-        """What 1% of a capped stat is worth on one side of its cap, in percent of the run's DPS."""
+        """What 1% of a capped stat is worth on one side of its cap, in DPS."""
         c = self.caps[stat]
-        return (c['above'] if side_ == 'over' else c['below']) * self.per / self.run['dps'] * 100
+        return (c['above'] if side_ == 'over' else c['below']) * self.per
 
 
 class ShortlistScorer(Scorer):

@@ -396,7 +396,7 @@ func (s *searcher) shortlistCacheKey(request *proto.RaidSimRequest, rot *proto.A
 }
 
 // hashSimSources hashes the sim's version: run from the repo root, every Go file under sim/
-// and tools/ but the shortlist's own and the tests, the item database and go.sum, so a change
+// and tools/ but the shortlist's own and the tests, the healing scale, the item database and go.sum, so a change
 // to the sim, the scoring code or the items makes a new key and a change to the table doesn't.
 // Anywhere else it hashes the rotopt binary, which has all of that compiled in.
 func hashSimSources(h io.Writer) error {
@@ -429,7 +429,7 @@ func hashSimSources(h io.Writer) error {
 			return err
 		}
 	}
-	files = append(files, "go.sum", "assets/database/db.bin", "assets/database/leftover_db.bin")
+	files = append(files, "go.sum", "tools/rotopt/heal_scale.json", "assets/database/db.bin", "assets/database/leftover_db.bin")
 	slices.Sort(files)
 	for _, path := range files {
 		data, err := os.ReadFile(path)

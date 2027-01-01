@@ -97,9 +97,9 @@ class Plan(unittest.TestCase):
 
     def test_texts(self):
         p = {'rank': 3, 'e': {'loss': 4.9}}
-        self.assertEqual(plan.rank_text(p, 1000), '#3 · 0.5% behind')
-        self.assertEqual(plan.rank_text({'rank': 2, 'e': {'loss': 0.1}}, 1000), '#2')
-        self.assertIsNone(plan.rank_text({'rank': 1, 'e': {'loss': 0, 'bis': True}}, 1000))
+        self.assertEqual(plan.rank_text(p), '#3 · 4.9 DPS behind')
+        self.assertEqual(plan.rank_text({'rank': 2, 'e': {'loss': 0.04}}), '#2')
+        self.assertIsNone(plan.rank_text({'rank': 1, 'e': {'loss': 0, 'bis': True}}))
         self.assertEqual(plan.chance_text({'chance': 0.4}), '0.4% drop')
         self.assertEqual(plan.chance_text({'chance': 12.6}), '13% drop')
         self.assertIsNone(plan.chance_text({'chance': 0}))
@@ -115,10 +115,6 @@ class Raids(unittest.TestCase):
         self.assertEqual([c['state'] for c in cs], ['sim', 'worn', 'nosim', 'sim', 'nosim'])
         got = [c['id'] for c in sorted(cs, key=lambda c: raids.order(c, 0.5))]
         self.assertEqual(got, [1, 2, 4, 3, 5])
-
-    def test_pct_text(self):
-        self.assertEqual(raids.pct_text(12.0, 1000, '+'), '+1.2%')
-        self.assertEqual(raids.pct_text(0.2, 1000, '−'), '0.0%')
 
 
 class RaidCands(unittest.TestCase):
