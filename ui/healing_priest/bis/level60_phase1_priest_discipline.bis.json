@@ -259,6 +259,7 @@
         "loss": 0,
         "bis": true,
         "source": "Stratholme - Ramstein the Gorger",
+        "enchant": 1249058,
         "note": "Drop: Ramstein the Gorger, Stratholme"
       },
       {
@@ -600,14 +601,16 @@
         "name": "Deep Woodlands Cloak",
         "dps": 1027.22,
         "loss": -3.06,
-        "source": "Quest: Wanted: Vile Priestess Hexx and Her Minions"
+        "source": "Quest Wanted: Vile Priestess Hexx and Her Minions, Horde only",
+        "note": "Quest Wanted: Vile Priestess Hexx and Her Minions, Horde only (item_pool source) (2026-12-31)"
       },
       {
         "id": 13860,
         "name": "Runecloth Cloak",
         "dps": 1026.29,
         "loss": -2.12,
-        "source": "Tailoring"
+        "source": "Crafted, Tailoring",
+        "note": "Crafted, Tailoring (item_pool source) (2026-12-31)"
       },
       {
         "id": 278917,
@@ -1044,7 +1047,8 @@
         "name": "Cultist's Cuffs",
         "dps": 1025.44,
         "loss": -1.27,
-        "source": "World drop"
+        "source": "World drop",
+        "note": "World drop (item_pool source) (2026-12-31)"
       },
       {
         "id": 11962,
@@ -2706,7 +2710,8 @@
         "dps": 1024.25,
         "loss": -0.09,
         "with": 278551,
-        "source": "Blackrock Spire - Spirestone Lord Magus"
+        "source": "Blackrock Spire - Spirestone Lord Magus",
+        "note": "Blackrock Spire, Spirestone Lord Magus (item_pool source) (2026-12-31)"
       },
       {
         "id": 15967,
@@ -2931,7 +2936,8 @@
         "name": "Banshee Finger",
         "dps": 1023.23,
         "loss": 0.94,
-        "source": "Stratholme - Baroness Anastari"
+        "source": "Stratholme - Baroness Anastari",
+        "note": "Stratholme, Baroness Anastari (item_pool source) (2026-12-31)"
       },
       {
         "id": 11748,
@@ -2982,6 +2988,29 @@
         "effect": "+8 Spirit",
         "dps": 1024.16,
         "loss": 0
+      }
+    ],
+    "neck": [
+      {
+        "id": 1249058,
+        "game": 8219,
+        "spell": 1249058,
+        "name": "Enchant Necklace - Healing Power",
+        "effect": "+11 healing, +4 spell damage",
+        "dps": 1024.16,
+        "loss": 0,
+        "note": "120 Merchant's Favor · The ranking couldn't tell it from no enchant; picked by hand for its extra healing (2027-01-01)",
+        "bis": true
+      },
+      {
+        "id": 1249057,
+        "game": 8218,
+        "spell": 1249057,
+        "name": "Enchant Necklace - Spell Power",
+        "effect": "+6 spell power",
+        "dps": 1024.16,
+        "loss": 0,
+        "note": "120 Merchant's Favor"
       }
     ],
     "chest": [
