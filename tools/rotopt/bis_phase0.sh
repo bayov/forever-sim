@@ -221,7 +221,7 @@
 #     the mean over the report's bosses (tankheal.py BOSSES: the four Hyjal Summit files in
 #     tools/encounters since 2026-12-13, all scored), each at its own length and healing. The synthetic tank sets differ by preset, so each preset has
 #     its own list (Balanced, Max threat, Max survival).
-#   - heal: the damage carried in percent (tools/healscore, rotopt -heal-roles), the mean over
+#   - heal: the damage carried (tools/healscore, rotopt -heal-roles) x heal_scale.json, the mean over
 #     the same four bosses in each of its roles (healRoles), the roles weighed alike. The raid role
 #     sims the raid preset (raidReqFile) under the set. The synthetic healer sets are one a spec,
 #     so a healer has one list. docs/healing_sim.md has the search's quicker carry estimate.
