@@ -233,6 +233,16 @@
                 },
                 {
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 18370
+                      }
+                    }
+                  },
+                  "notes": "When Vigilance Charm is worn, it's pressed as soon as it's ready. Without it ignore the warning on this line."
+                },
+                {
+                  "action": {
                     "autocastOtherCooldowns": {}
                   },
                   "notes": "Rage of the Farseer, racials, trinkets on cooldown."

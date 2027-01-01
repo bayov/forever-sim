@@ -56,9 +56,11 @@ gen() {
 # Flametongue Totem to Searing Totem (with fireTotemMinTime 10): 801.8 against 795.9 at 180 sec
 # with Windfury Totem kept for the group. Flametongue Totem holds the same weapon buff slot as
 # Windfury Totem. Searing goes down at the pull, so the Level 60 builds have no fire starting totem.
-# Since the rotation auditor's cooldown pass Rage of the Farseer waits for the on-use trinket when the
-# wait costs it no use (rageHoldForTrinket, here and in magma and mana_tide): paired at 20000
-# iterations +0.7 at 300 sec on Level 60 (+0.7 to +1.3 across the builds), within ±0.2 at 120 and 180.
+# Rage of the Farseer goes on cooldown since 2027-01-01. From the rotation auditor's cooldown pass until
+# then it waited for the on-use trinket (rageHoldForTrinket), +0.7 to +1.3 at 300 sec with the synthetic
+# attack power trinket. The sets wear no such trinket, so the line's condition was dropped and it went on
+# cooldown already. With Chained Essence of Eranikus worn, going at once is +1.6 / +0.4 / -0.2 / +0.5 / +0.6
+# at 120 / 170 / 300 / 420 / 600 sec (batch 19 of the log audits, 2027-01-01).
 # Fire Nova outside Clearcasting needs 12 mana a second left in the fight in place of the 20%
 # floor (fireNovaManaPerSec=12, the rotation auditor, 2026-10-15): +0.4 / +2.2 / +1.7 on Level 60
 # and +0.5 / +2.2 / +0.3 on Imp GW at 120 / 180 / 300 sec, paired at 20000 iterations.
@@ -120,7 +122,7 @@ gen() {
 # Maelstrom Weapon stacks (earthShockSaveMark) -26 / -20 and -10 / -6, -7 / -4 with Flame Shock refreshed up to 6 sec early
 # meanwhile, Fire Nova as the filler no change; holding the 5-stack bolt for the next Stormstrike mark (maelstromHold)
 # within 0.5 / 1 / 2 sec -0.5 / -0.9 / -3.0 and -0.6 / -1.2 / -4.2, about 1 / 2 / 3.5 Maelstrom Weapon stacks lost a fight.
-gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,rageHoldForTrinket=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=0,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.2" -level 60
+gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=0,fireNova=2,fireNovaMana=20,waterTotem=1,flameShockFirst=1,fireNovaClearcast=2,prepullTotems=1,fireNovaManaPerSec=16,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,earthShockBeforeBolt=0,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.2" -level 60
 # The Water Shield and Mana Tide talent builds have no Improved Fire Nova, so Magma Totem
 # beats Searing Totem there (899.7 against 879.5 at 180 sec on the Water Shield build). A
 # new Magma Totem goes down with as little as 10 sec left.
@@ -141,7 +143,7 @@ gen optimized "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,earthShockHold=
 # stormstrikeWfIdle=0), +1.2 / +0.9 / +1.2 and +2.2 / +2.1 / +2.4 on Water Shield at 120 / 180 / 300 sec on seeds 1 /
 # 1000003, 20000 iterations.
 # The Stormstrike hold as on optimized, 0.3 sec (see there).
-gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
+gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,earthShockFlameShockLeft=1,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1.5,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
 # On 2026-10-12, on the searched Water Shield build (050031-053030031005112151-052030001), Fire
 # Nova ahead of the shocks is +2.7 here too, and holding Earth Shock while Flame Shock has 1 sec
 # or less left (so the shock cooldown is back when the DoT runs out) +1.0: 762.3 as the mean of
@@ -166,7 +168,7 @@ gen magma "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNova
 # Windfury Totem's Forever rule re-search: the same Stormstrike hold for Windfury Weapon, +1.6 / +1.3 / +1.3 and +1.8 /
 # +1.6 / +1.5.
 # The Stormstrike hold as on optimized, 0.3 sec (see there).
-gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,rageHoldForTrinket=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
+gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fireNovaMana=20,waterTotem=1,manaTideMana=20,earthShockFlameShockLeft=0,flameShockFirst=2,earthShockBeforeBolt=0,prepullTotems=1,totemMinTime=20,shield=1,prepullShield=2,prepullFireLead=1,stormstrikeWfHold=1.5,stormstrikeWfIdle=0,stormstrikeCdHold=0.3" -level 60
 
 # The elemental presets in ui/elemental_shaman/apls, from the shaman_ele template. Mana Spring and
 # Searing Totem, Flame Shock when its DoT is down, Lightning Bolt, a lower rank once the mana would not

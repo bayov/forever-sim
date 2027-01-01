@@ -126,7 +126,8 @@ func (shamanEnh) Knobs() []Knob {
 		// with it.
 		{Name: "rageWithStormstrike", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Rage of the Farseer waits for the synthetic attack power on-use trinket (20 sec every 2
-		// min) when the wait costs it no use, the way Blood Fury waits for Rage.
+		// min) when the wait costs it no use, the way Blood Fury waits for Rage. Off in every preset
+		// since 2027-01-01, as no set wears one (shaman_presets.sh).
 		{Name: "rageHoldForTrinket", Default: 0, Min: 0, Max: 1, Step: 1},
 		// 1 puts the totems down in the prepull actions, one totem GCD apart, 0 leaves them out
 		// and the rotation puts them down after the pull.

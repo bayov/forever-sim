@@ -85,6 +85,12 @@ func bisWins(e bisEntry, loss float64) bool {
 	return !e.noPick && loss < 0
 }
 
+// conditionEntry is the entry bisWins judges an option's conditional rank by. An item we only swap in
+// can't be a pick, but with its condition met it is the one to wear.
+func conditionEntry(o gearOption) bisEntry {
+	return bisEntry{noPick: o.noPick && !o.swapOnly}
+}
+
 // rankConditions adds the conditional ranks to the lists, and the conditional items that make a
 // list only with their condition met. sources are the lists' options (rankBisPass), and base is
 // the set best's normal score.
@@ -241,7 +247,7 @@ func (s *searcher) rankConditions(slots []bisSlot, sources map[string][]rankSour
 	// The conditional entries of an item, ranked on the list as it is. A "vs 4 mobs" or "vs boss"
 	// line is left out when the use gains too little there (useGains).
 	conditionalOf := func(c *candidate, entries []bisEntry, self int) []bisConditional {
-		item := bisEntry{noPick: c.option.noPick}
+		item := conditionEntry(c.option)
 		var out []bisConditional
 		id := c.option.spec.Id
 		for j, condition := range c.conditions {

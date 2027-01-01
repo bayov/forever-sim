@@ -103,6 +103,8 @@ against 1 and 4 enemies.
 - The rotation is the report's without what it says about trinkets (`trinketRotation`), so every use
   goes off as soon as it's ready, as the formula counts them. The report's lines hold Rage of the
   Farseer for its own trinket, and with them a use measured what the hold does.
+- A defensive use (Vigilance Charm's) goes off as soon as it's ready too. The sim holds those for a
+  health share, so the run sets that share to all of our health.
 - Cooldowns, shared cooldowns and cast times come from the registered spell, and how long a use works
   and its stat from a few logged fights. The radius comes from the client's tables
   (`assets/db_inputs/forever_use_items.json`), and the run prints where the sim's facts differ from
