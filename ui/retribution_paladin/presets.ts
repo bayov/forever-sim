@@ -159,9 +159,8 @@ export const DefaultGear = GearLevel60Phase1SyntheticHitMinus3;
 // The paladin_ret template (tools/rotopt/paladin_ret.go) with the knobs tools/rotopt/paladin_presets.sh
 // gives each build, re-searched on the launch realms' October 30 hotfix trees (1.60.1.70707+hf) (2026-11-01): talent searches at 180
 // sec, knob searches over 120, 180 and 300 sec together, each choice checked at 20000 iterations at
-// 120 / 180 / 300 sec. The script's notes have the numbers. Every rotation puts the on-use trinket
-// (at the pull, then held for the execute phase when that loses no use) and the Goblin Sapper Charge
-// at the top, Hammer of Wrath in the execute phase at any mana, and Judgement on cooldown.
+// 120 / 180 / 300 sec. The script's notes have the numbers. Every rotation puts the Goblin Sapper Charge
+// at the top (and until 2027-01-01 a line for an on-use trinket the sets no longer wear), Hammer of Wrath in the execute phase at any mana, and Judgement on cooldown.
 //
 // Ret twist: Unsealed Wrath. Since the November 11 hotfix (Judgements roll as ranged attacks, so
 // Judgement of Command lost its melee-table edge) Seal of Righteousness stays up; once it has stored

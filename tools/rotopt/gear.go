@@ -54,6 +54,20 @@ type gearOption struct {
 	// doesn't count on it. The Phase 0 lists used it for Exalted rewards and the gold line until
 	// those budgets went (user ruling 2026-12-06), so bis_phase0.sh no longer passes any.
 	noPick bool
+	// swapOnly marks a noPick item the user swaps in when a condition holds (-gear-swap-only). It is
+	// never one of the picks, but its conditional ranks still say when it beats them (conditionEntry).
+	swapOnly bool
+}
+
+// markSwapOnly sets swapOnly on every option of the pool whose item is in ids.
+func markSwapOnly(pool [][]gearOption, ids []int32) {
+	for _, options := range pool {
+		for i := range options {
+			if slices.Contains(ids, options[i].spec.Id) {
+				options[i].noPick, options[i].swapOnly = true, true
+			}
+		}
+	}
 }
 
 // markNoPick sets noPick on every option of the pool whose item is in ids.
@@ -84,7 +98,7 @@ func pinGear(pool [][]gearOption, equipment *proto.EquipmentSpec, pins []int32) 
 		}
 		for j := range options {
 			if !slices.Contains(pins, options[j].spec.Id) {
-				options[j].noPick = true
+				options[j].noPick, options[j].swapOnly = true, false
 			}
 		}
 		if equipment == nil || slot >= len(equipment.Items) {

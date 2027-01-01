@@ -153,9 +153,9 @@ func mageCommonKnobs() []Knob {
 		{Name: "cooldownsTogether", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Presence of Mind on Pyroblast (1) or on the next spell whatever it is (0).
 		{Name: "pomPyroblast", Default: 0, Min: 0, Max: 1, Step: 1},
-		// The mana gems (1), or none so the Demonic Rune gets the cooldown they share (0). The
-		// client puts gems and runes in one category with a 2 min cooldown, and the sim's
-		// autocast takes the smallest gem first.
+		// The mana gems (1), or none (0). They share one cooldown with the Demonic Rune, and since
+		// 2027-01-01 the sim uses the biggest restore first, the rune before any gem (sim/mage/mana_gem.go),
+		// so 0 only changes a build without a rune.
 		{Name: "gems", Default: 1, Min: 0, Max: 1, Step: 1},
 		// Shoot the wand when nothing else can be cast (out of mana), 0 never.
 		{Name: "wand", Default: 1, Min: 0, Max: 1, Step: 1},
@@ -240,7 +240,7 @@ func mageCooldowns(k Knobs, s mageSpells) []*proto.APLListItem {
 	items = append(items, readLeylineLines(k, nil)...)
 	if k["gems"] == 0 {
 		for _, gem := range manaGems {
-			items = append(items, cast(gem, gt(num(0), num(1)), "Never: the mana gems share the Demonic Rune's cooldown, and the rune gives more."))
+			items = append(items, cast(gem, gt(num(0), num(1)), "Never: no mana gems."))
 		}
 	}
 	return items

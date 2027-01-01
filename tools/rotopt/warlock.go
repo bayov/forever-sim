@@ -65,8 +65,8 @@ func (warlockRotation) Knobs() []Knob {
 		// cooldown or the fight ends before Doom would land.
 		{Name: "bane", Default: 2, Min: 0, Max: 2, Step: 1},
 		// Bane of Doom deals its damage in one tick a minute after the cast, on the warlock's stats
-		// when it lands (Forever's periodic damage doesn't snapshot). The pull's 2 min cooldowns (the
-		// trinket, and Blood Fury beside it) come back as the second Doom ticks, and fire at the
+		// when it lands (Forever's periodic damage doesn't snapshot). With a 2 min trinket worn, the
+		// pull's 2 min cooldowns (it, and Blood Fury beside it) come back as the second Doom ticks, and fire at the
 		// first GCD check after: hold that Doom this many seconds past its cooldown so the tick lands
 		// after them, inside their window (0 recasts it on cooldown).
 		{Name: "doomAlign", Default: 0, Min: 0, Max: 6, Step: 1},
