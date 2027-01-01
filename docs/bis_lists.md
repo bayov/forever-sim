@@ -650,7 +650,9 @@ list whose pick went out keeps it, and the run warns, so name that slot in `SLOT
 
 A `SLOTS`, `EFFECTS_ONLY` or `USE_READY_ONLY` rerun stops when `FROM` was ranked on other lengths
 than `DUR` and `USE_DUR`. A few slots ranked on 170s next to lists copied from a 180s list would read
-as one list. `MIX_DURS=1` goes on anyway. `RANK_ONLY` without `SLOTS` ranks every slot again and takes
+as one list. `MIX_DURS=1` goes on anyway. A run also stops when its race is of another faction than `FROM` or the
+list at `OUT` (a forgotten `RACE`); `MIX_FACTIONS=1` goes on, and a faction copy (`RACE` with an `OUT` of its own) may
+start from the other faction's `FROM`. `RANK_ONLY` without `SLOTS` ranks every slot again and takes
 only the picks from `FROM`, so it is how a list moves to a new length. The faction lists copy most
 slots from the main list, so rank the main list first.
 
