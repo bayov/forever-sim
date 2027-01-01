@@ -893,7 +893,7 @@ Hyjal bosses, `-labeled -gaps`, 5,000 fights a boss on each of seeds 3 and 4, in
 
 Vigilance Charm is a defensive use, which the autocast never presses in a tank score, so its runs have a line of
 their own above the autocast: cast it with 60 sec or less left. On seed 2 (2,000 fights) 45 to 75 sec were level,
-the pull, 150 and 120 sec were worse for most presets, and all but the pull give the same single use. **A
+and the pull, 150 and 120 sec were worse. It has one use a fight whenever it's pressed (6 min cooldown). **A
 preset that wears it needs that line, and a gear search without it scores the charm as its 10 Strength alone.**
 
 ### The threat curve
