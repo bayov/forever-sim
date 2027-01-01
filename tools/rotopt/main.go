@@ -67,6 +67,7 @@ func main() {
 	gearWeapons := flag.String("gear-weapons", "any", "gear search: the weapon setup, two-hand, dual-wield, one-hand (and a shield or off hand item) or any (applyWeaponRules in gear.go)")
 	gearMainHandTypes := flag.String("gear-mh-types", "", "gear search: the weapon types the main hand may hold, comma separated (Dagger for Mutilate), empty for all")
 	gearOffHandTypes := flag.String("gear-oh-types", "", "gear search: the weapon types the off hand may hold, comma separated, empty for all")
+	gearSwapOnly := flag.String("gear-swap-only", "", "item IDs that are only swapped in when a condition holds, comma separated: like -gear-no-pick, but a conditional rank that beats the picks still says bis (bis_phase0.sh passes the hand check's noPick items)")
 	gearPin := flag.String("gear-pin", "", "item IDs the gear search keeps on their slots, comma separated: every other item of the slot is -gear-no-pick, and the pinned item goes on the starting set (bis_phase0.sh passes the hand check's \"pin\" items, the user's picks)")
 	gearNoPick := flag.String("gear-no-pick", "", "item IDs the gear search never picks, comma separated, but the -gear-rank-out list still ranks with their real loss (the Phase 0 list's Exalted reputation items)")
 	minHealth := flag.Float64("min-health", 0, "gear search: the least health the set must have without buffs or consumes, for a PvP set")
@@ -427,7 +428,7 @@ func main() {
 			}
 			return out
 		}
-		exclude, include, noPick := ids(*gearExclude), ids(*gearInclude), ids(*gearNoPick)
+		exclude, include, noPick, swapOnly := ids(*gearExclude), ids(*gearInclude), ids(*gearNoPick), ids(*gearSwapOnly)
 		// With an item pool, an item of a later phase or one the pool leaves out comes off the
 		// starting set like an excluded one.
 		if *gearPoolPath != "" {
@@ -449,7 +450,7 @@ func main() {
 		// search may not pick, like a pick of the list a RANK_ONLY run starts from.
 		if equipment := setup.player().Equipment; equipment != nil {
 			for _, item := range equipment.Items {
-				if item != nil && (slices.Contains(exclude, item.Id) || slices.Contains(noPick, item.Id)) {
+				if item != nil && (slices.Contains(exclude, item.Id) || slices.Contains(noPick, item.Id) || slices.Contains(swapOnly, item.Id)) {
 					item.Reset()
 				}
 			}
@@ -479,6 +480,7 @@ func main() {
 				}
 			}
 		}
+		markSwapOnly(pool, swapOnly)
 		markNoPick(pool, noPick)
 		pinGear(pool, setup.player().Equipment, ids(*gearPin))
 		mhTypes, err := parseWeaponTypes(*gearMainHandTypes)

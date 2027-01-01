@@ -731,3 +731,26 @@ func TestSpiritualFocusPushback(t *testing.T) {
 		}
 	}
 }
+
+// TestLibramOfHolyAlacrity: a Holy Shock takes 0.2 sec off the next Holy Light within 10 sec, and only
+// that one (client 449980 and its buff 449982).
+func TestLibramOfHolyAlacrity(t *testing.T) {
+	sim, pal, units := newHolySim(t, holyOpts{talents: talentHolyShock, items: map[proto.ItemSlot]int32{proto.ItemSlot_ItemSlotRanged: paladin.LibramOfHolyAlacrity}})
+	noCrit(sim, pal, 0)
+	hl, hs := spell(t, pal, 10329), spell(t, pal, 20930)
+	want := func(when string, want time.Duration) {
+		t.Helper()
+		if _, ct := castAt(t, sim, pal, hl, units[1]); ct != want {
+			t.Errorf("Holy Light %s took %s, want %s", when, ct, want)
+		}
+	}
+	want("before a Holy Shock", 2500*time.Millisecond)
+	castAt(t, sim, pal, hs, units[1])
+	want("after a Holy Shock", 2300*time.Millisecond)
+	want("after that one", 2500*time.Millisecond)
+	sim.CurrentTime += 10 * time.Second // Holy Shock's cooldown
+	castAt(t, sim, pal, hs, units[1])
+	if buff := pal.GetAura("Holy Alacrity"); !buff.IsActive() || buff.Duration != 10*time.Second {
+		t.Errorf("the libram's buff after a Holy Shock: active %v for %v, want 10 sec", buff.IsActive(), buff.Duration)
+	}
+}
