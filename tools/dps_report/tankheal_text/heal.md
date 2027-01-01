@@ -9,7 +9,8 @@ Sections (# level), each a list of ## entries:
             Specs page of every preset it names (a class: all of its presets)
   Bosses    ## <boss file name>: a line or two on what the fight has and what it leaves out
   Utility   ## <Class>: one line, what the class brings that the score leaves out (shown under each of its presets)
-  Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section
+  Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section, and
+            {tank_line}, {raid_line} and {heal_points...} the score's own numbers (tankheal.py heal_line_text, heal_scale_text)
   Rotation  from: <regex> / to: <replacement> pairs, applied in order to the rotation's notes (the requests' own)
 Every preset and boss needs its entry: the build stops when one is missing.
 -->
@@ -79,7 +80,7 @@ run out of mana, so it doesn't matter much.
 
 ## Shaman: Riptide
 Riptide here only puts the heal over time on the target, not the instant heal: Forever's patch notes don't mention
-one. If Riptide does heal up front in game, the raid shaman would score a bit higher (about 0.07).
+one. If Riptide does heal up front in game, the raid shaman would score a bit higher (about 60 points).
 
 ## Priest: What's left out
 Shadowfiend and Lightwell aren't used.
@@ -134,8 +135,10 @@ team here has it), Dispel Magic and Abolish Disease.
 
 ## How healers are scored
 We turn the boss's damage up until the team starts losing more players than a fixed line. The score is how far it
-got, in times the damage real raids took on that boss: **1.20** means the team holds the line at 20% more damage than
-real raids took, and **0.80** that it already loses more at 80% of it. The line is the same on every boss and is set so
+got, in points: **{heal_points}** is the damage real raids took on that boss, **{heal_points_120}** means the team holds the line at 20%
+more than that, and **{heal_points_80}** that it already loses more at 80% of it. So {heal_points_1pct} points are 1% of the boss's damage.
+The scale makes a healer's score read like DPS. It is the same for every healer and boss and never changes, so a score
+grows with gear. The line is the same on every boss and is set so
 the score ranks healers well. It isn't a count of deaths that are fine: the aim is no deaths at all.
 
 This counts everything that matters in a fight: how much you heal, how well your heals land where they're needed,
@@ -156,10 +159,8 @@ decides its score.
 
 Every fight lasts as long as a typical real kill of that boss, not the DPS ranking's 2:50.
 
-**A tank healer's score is usually under 1.00×.** One healer alone carries less than all the tank healing of a real
-kill, where it came from more than one healer. The score is a scale to rank tank healers by: 0.80× isn't a team that
-fails, only one that carries less than a 0.90× one. The score leads with each healer over the middle one, and the
-damage carried is there for reference.
+**Compare scores within a role.** One healer alone on the tanks and a team of three on the raid are different jobs with
+different lines, so a raid healer's higher score doesn't make it better than a tank healer.
 
 ## The bosses
 Four Hyjal Summit bosses, all scored, with the damage real 20-player raids took on them in their first kills
@@ -189,8 +190,8 @@ the plain ones.
   drawn at random at each boss's spacing, which comes from how close real raids stood.
 
 ## The exact math
-On each boss, the score is the biggest multiple of the damage real raids took there at which the team loses no more
-players a fight than the line:
+On each boss, we find the biggest multiple of the damage real raids took there at which the team loses no more players
+a fight than the line, the damage it carries:
 
 - **Tank healer**: the tanks' deaths a fight, against {tank_line}.
 - **Raid healer**: the deaths of everyone but the tanks a fight, against {raid_line}.
@@ -200,12 +201,10 @@ healing running short rather than from hits no healer could have stopped, and hi
 from one set of fights to the next. They don't stand for an acceptable number of deaths. Real raids lost more (4 tank
 deaths and 74 others in 22 kills over the four bosses), mostly to damage no healer can stop.
 
-The average over the four bosses puts each boss's score over the middle healer's score there first, so a boss where
-every healer scores high doesn't count for more than the others; the Ranking lists each healer's worst boss next to
-it. Every healer fights the very same fights, so the ± next to a number is how far it could move by luck, and two
-healers whose gap is under twice the luck of that gap are about even (≈). The luck counts the middle healer's own (it
-is a score with luck of its own), and each boss is fought on fights of its own, so the luck partly averages out over
-the four.
+**Score = {heal_points} × damage carried**, averaged over the four bosses. The Ranking lists each healer's lowest boss next
+to it. Every healer fights the very same fights, so the ± next to a number is how far it could move by luck, and two
+healers whose gap is under twice the luck of that gap are about even (≈). Each boss is fought on fights of its own, so
+the luck partly averages out over the four.
 
 Five more columns describe the score without counting in it:
 
@@ -214,8 +213,8 @@ Five more columns describe the score without counting in it:
   team holds until its mana runs out, then loses many at once. Gentle is spikes: a few players die at any damage, to
   hits that land between two heals.
 - **Scares**: how often a fight someone drops under 20% health and lives, at the score's damage.
-- **Safe**: the damage, in times real raids', at which only 2% of fights have a death (a tank's for tank healers,
-  anyone's for raid healers): how far the team is from deathless. It is information, not part of the score.
+- **Safe**: the damage at which only 2% of fights have a death (a tank's for tank healers, anyone's for raid healers),
+  on the score's scale: how far the team is from deathless. It is information, not part of the score.
 - **Mana at score**: the healer's mana at the end of the fight, as a share of its mana at the start, at the score's
   damage. A healer that ends with a lot left isn't held back by mana there, but by spikes or cast time.
 - **Casting at score**: the share of the fight the healer spends casting, at the score's damage (a cancelled heal

@@ -23,11 +23,11 @@ read as noise.
          pilot.
   heal   the raw score is the damage carried, a scale of the encounter's damage (about TYPICAL_CARRY for the typical
          preset), so the floors keep the loosened DPS floors' relative precision at the report's typical DPS: a race
-         0.875 / TYPICAL_DPS of TYPICAL_CARRY, a racial max(0.625 / TYPICAL_DPS of TYPICAL_CARRY, 10%), times the
-         healing scale (1 while the report's healing scores are the carry itself). The carry's
+         0.875 / TYPICAL_DPS of TYPICAL_CARRY, a racial max(0.625 / TYPICAL_DPS of TYPICAL_CARRY, 10%), times
+         heal_scale.json's pointsPerCarry in points. The raw carry's
          paired spread is about 0.2 a fight (whether a fight dies at a given scale), so even those goals would need some
-         50k fights; healing sims stop at HEAL_CEIL instead (an error of about 0.0025, a quarter of a percent of the
-         damage), the most the full run's time allows (about 1.3 ms a fight over seven bosses and two lattice scales).
+         50k fights; healing sims stop at HEAL_CEIL instead (an error of about 0.0025 of carry, a quarter of a percent
+         of the damage), the most the full run's time allows (about 1.3 ms a fight over seven bosses and two lattice scales).
          That still reads the racials that matter (a 1% one is four errors). The errors shown are the ones reached,
          and the report's ties use them.
 

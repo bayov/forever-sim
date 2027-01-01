@@ -108,7 +108,17 @@ func main() {
 	tankDpsSlot := flag.Float64("tank-dps-slot", tankscore.DpsSlot, "tank: a raid DPS member's DPS, what a healer slot costs (tankscore.DpsSlot)")
 	tankDeath := flag.Float64("tank-death", 0.05, "tank: the chance of death healing needed aims at (the user's ruling: 5%)")
 	freeze := flag.String("freeze", "", "knobs the search keeps at their starting values, comma separated (a player's reaction times, say)")
+	raceFactionFlag := flag.String("race-faction", "", "print the faction this race (a proto race, RaceOrc) plays for, Alliance or Horde, then stop (bis_phase0.sh's faction guard)")
 	flag.Parse()
+	if *raceFactionFlag != "" {
+		race, ok := proto.Race_value[*raceFactionFlag]
+		if !ok || core.RaceFaction(proto.Race(race)) == proto.Faction_Unknown {
+			fmt.Fprintf(os.Stderr, "-race-faction: no faction for %q\n", *raceFactionFlag)
+			os.Exit(2)
+		}
+		fmt.Println(factionName(proto.Race(race)))
+		return
+	}
 	simSeed = *seed
 	for _, name := range strings.Split(*freeze, ",") {
 		if name = strings.TrimSpace(name); name != "" {

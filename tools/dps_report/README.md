@@ -369,7 +369,8 @@ What is simmed (the docs say how, `tankheal.py` does not choose):
   Summit), the reqs' own seed (`simOptions.randomSeed`). A score is the mean over the four, all scored,
   weights max threat 1/3, balanced 1, max survival 3.
 - Healing: the presets in `tools/healbench/req/`, `-carry`, `-role tank` for the tank healer files and `-role raid` for
-  `_raid`, 1,000 iterations, each file at its own length, healbench's fixed seed 101, and the mean over the 4 boss files
+  `_raid`, 1,000 iterations, each file at its own length, healbench's fixed seed 101, and the mean over the 4 boss files.
+  The score is the carry times `tools/rotopt/heal_scale.json`'s `pointsPerCarry` (`score_scale.py`); healbench's files keep the raw carry
   (docs/healing_sim.md, Hyjal Summit). Until 2026-12-13 both modes ran the 7 Classic bosses, now in tools/encounters/classic.
 - Gear: each request wears its Phase 0 list in `.raid.parties[0].players[0].equipment` (standards 35, 36 and 43, since
   2026-11-25; the synthetic sets before that). `bis_phase0.sh` searches it by the report's own score: a tank preset's
@@ -391,7 +392,8 @@ What is simmed (the docs say how, `tankheal.py` does not choose):
   heal up to `HEAL_CEIL`, 6,000), racials pilot 1,000 and go to what their difference needs. A tank's score per fight
   set is the bosses' mean of 2 x SafeDPS less the healer slots the 95th percentile of its healing needs; a healer's
   carry per boss walks the lattice of scales 1.03^j from the main run's carry and interpolates where the deaths cross
-  the line (tank healer: tank deaths 2%; raid healer: any death 5%). The errors are a paired bootstrap (400 resamples
+  the line (tank healer: tank deaths 2%; raid healer: any death 5%), then goes in points (`scoreScale` in its row says the unit; rows
+  without it, from before 2027-01-01, are scaled at the build). The errors are a paired bootstrap (400 resamples
   of the fights, shared by every side). The build puts the races on the main run's numbers (each race moved by the
   preset race's gap) and splits a race's gap over its base stats into its parts (`_race_breakdown`: Shapley for two,
   scaled leave-one-out for three or more, like build_races.py). A race of the other faction from the request's race
