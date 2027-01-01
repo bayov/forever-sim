@@ -62,6 +62,10 @@
 # With RANK_ONLY, SLOTS, FROM and OUT it ranks the build's faction slots for that faction, and
 # GEAR_ONLY with that list and GEAR_OUT writes the set's faction copy, <gearOut minus .gear.json>_<horde|alliance>.gear.json,
 # which tools/dps_report/race_gear.py gives the other faction's races (2026-11-24).
+# A run stops when its race is of another faction than the list it starts from (FROM) or the one it
+# would write over (OUT): a forgotten RACE once ranked an Alliance list again as Horde. A faction
+# copy, with RACE set and an OUT of its own, may start from the other faction's FROM. MIX_FACTIONS=1
+# goes on anyway, to move a list to the other faction.
 #
 # MH_IMBUE and OH_IMBUE (a proto weapon imbue, DenseWeightstone) put another imbue on a hand. The
 # whole pool is ranked with the request's imbue, and a stone only fits its weapon type (a
@@ -419,6 +423,28 @@ content=tools/rotopt/phase0_content.json
 enchants=tools/rotopt/phase0_enchants.json
 out="${OUT:-$def_out}"
 from="$(from_path "$spec")"
+# The faction guard (RACE above). DRY_RUN and GEAR_ONLY rank nothing, so they skip it.
+if [ -z "$DRY_RUN$GEAR_ONLY$MIX_FACTIONS" ]; then
+	race="${RACE:-$(jq -r '.raid.parties[0].players[0].race' "$req")}"
+	faction="$(go run --tags=with_db ./tools/rotopt -race-faction "$race")"
+	guard="$from $out"
+	if [ -n "$USABLES_ONLY" ]; then
+		guard="$def_out"
+	elif [ -n "$RACE" ] && [ "$out" != "$from" ]; then
+		guard="$out"
+	fi
+	for f in $guard; do
+		if [ ! -f "$f" ]; then
+			continue
+		fi
+		list_faction="$(jq -r '.faction // empty' "$f")"
+		if [ -n "$list_faction" ] && [ "$list_faction" != "$faction" ]; then
+			echo "$f is a $list_faction list ($(jq -r .race "$f")), but this run's race is $race ($faction)." >&2
+			echo "Set RACE to a $list_faction race, or MIX_FACTIONS=1 to run it anyway." >&2
+			exit 1
+		fi
+	done
+fi
 # The item pool (see above). Every run writes it again first, so it follows db.json and the hand
 # check. exclude is what the phase doesn't have: the later phases' items and the excluded ones.
 # rotopt leaves them out of the search and takes them off the starting set (-gear-pool), and the
