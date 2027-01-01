@@ -52,6 +52,10 @@ named just before the price (by the client's item names in `assets/db_inputs/for
 Prices of anything else (vendors, quests, mats) and items with no scan keep the note's price. The snapshot
 has no random suffix rolls, so their prices stay too. The build log lists each price it changed.
 
+An enchant or armor kit row shows what its reagents cost instead of its note (`bispage/mats.py`): the
+reagents come from BayovCore's `ProfessionsData/forever.lua` in the `--wow` checkout, the prices from the
+same scans. The tooltip has each reagent's price and the note.
+
 ## Inputs, by kind
 
 The spec's config is `specs/<spec>.json` (on top of `specs/_defaults.json`): title, status line, race and
