@@ -107,7 +107,7 @@ work:
 | Step | What it runs | Fresh |
 |---|---|---|
 | `struct` | the BiS set's character sheet (`rotopt -print-stats`) | under 1s |
-| `trinkets` | every pair of the ranked trinkets the user owns, in their gear (n(n-1)/2 runs at 4x iterations) | minutes |
+| `trinkets` | every pair of the ranked trinkets the user owns, in their gear (n(n-1)/2 runs at 4x iterations) | about 12 min on 4 cores |
 | `bulk` | one swap sim of the user's gear per list entry (137 runs) | about 5 min |
 | `raids_sim` | one swap sim per raid drop candidate (about 220 runs) | about 8 min |
 | `cons_sims` | one sim per consumable change (49 runs at 100k iterations) | 5 to 15 min |
