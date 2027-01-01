@@ -172,7 +172,9 @@ more than they save.
 
 The coordinator (this session):
 
-1. Commit and push to master everything the sims read. Pin that SHA and pick a run id, `<date>-<sha7>`.
+1. Put every build in its list's current gear first: `python3 tools/dps_report/phase_gear.py --phase 1 --dry-run` must
+   move nothing. A spec session's new list changes the gear set, not the tank or healer request the report sims. Run it
+   without `--dry-run` for what it names. Commit and push to master everything the sims read. Pin that SHA and pick a run id, `<date>-<sha7>`.
 2. `python3 tools/dps_report/parallel.py plan --run <run> --commit <sha>`, with `--heal-presets <stem,...>` when only
    some Healing presets are stale and `--modes` to leave a mode out. It prints one worker command per session (dps-0..
    with the DPS builds split by cost, as many as keep each within the longest other session, tank, heal-0 with the
