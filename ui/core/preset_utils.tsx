@@ -234,13 +234,14 @@ function makePresetRotationHelper(name: string, rotation: SavedRotation, options
 }
 
 // The raid damage on a DPS player in every level 60 preset's encounter (standards 24): 2 direct
-// hits a minute at random times, 1500 damage each. The boss is on the tank, and these stand in
-// for the raid-wide spells, cleaves and volleys that still reach the raid. The rate and the
-// damage are estimates from Season of Discovery boss timers (Ragnaros's Wrath every 26 sec,
-// Broodlord's Blast Wave, Kel'Thuzad's Frostbolt Volley, Chromaggus's breaths; none on Patchwerk,
-// Loatheb and Sapphiron; about 10 a minute on Firemaw, Vaelastrasz and Huhuran below 30%), which
-// hit for about 1000 to 2500 in Classic.
-export const LEVEL_60_RAID_DAMAGE = { raidDamageHitsPerMinute: 2, raidDamagePerHit: 1500 };
+// hits a minute at random times, 2400 damage each. The boss is on the tank, and these stand in
+// for the raid-wide spells, cleaves and volleys that still reach the raid. Since 2027-01-01 (user
+// ruling) the damage is Forever's Warcraft Logs': over 144 boss kills by DPS warriors in 24 reports,
+// 2.3 [2.0, 2.9] hits a minute could proc Enrage, and the hits gave 64.5 Rage a minute, which is 2
+// hits of 2400 [2190, 2890]. About 1.8 hits a minute push back a caster, so the rate stays at 2.
+// It was 1500 before, from Season of Discovery boss timers. Only a warrior's Rage reads the damage.
+// tools/rotopt/mksettings has a copy, and its test checks that copy and every request against this.
+export const LEVEL_60_RAID_DAMAGE = { raidDamageHitsPerMinute: 2, raidDamagePerHit: 2400 };
 
 // The length of every level 60 DPS preset's fight, the DPS Report's too (tools/dps_report/dashpaths.py
 // MAIN_SECS): 2:50 since 2026-12-21 (the user's ruling). Hyjal was nerfed about 2026-12-16, and the

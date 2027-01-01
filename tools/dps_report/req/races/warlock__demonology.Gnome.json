@@ -48,6 +48,376 @@
   "priorityList": [
    {
     "action": {
+     "castSpell": {
+      "spellId": {
+       "spellId": 20572
+      }
+     },
+     "condition": {
+      "or": {
+       "vals": [
+        {
+         "and": {
+          "vals": [
+           {
+            "dotIsActive": {
+             "spellId": {
+              "spellId": 603
+             }
+            }
+           },
+           {
+            "cmp": {
+             "lhs": {
+              "dotRemainingTime": {
+               "spellId": {
+                "spellId": 603
+               }
+              }
+             },
+             "op": "OpLe",
+             "rhs": {
+              "const": {
+               "val": "14.5s"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "and": {
+          "vals": [
+           {
+            "dotIsActive": {
+             "spellId": {
+              "spellId": 603
+             }
+            }
+           },
+           {
+            "cmp": {
+             "lhs": {
+              "spellUsesLostByDelay": {
+               "delay": {
+                "math": {
+                 "lhs": {
+                  "dotRemainingTime": {
+                   "spellId": {
+                    "spellId": 603
+                   }
+                  }
+                 },
+                 "op": "OpSub",
+                 "rhs": {
+                  "const": {
+                   "val": "5.5s"
+                  }
+                 }
+                }
+               },
+               "minTimeLeft": {
+                "const": {
+                 "val": "0s"
+                }
+               },
+               "spellId": {
+                "spellId": 20572
+               }
+              }
+             },
+             "op": "OpGt",
+             "rhs": {
+              "const": {
+               "val": "0"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "and": {
+          "vals": [
+           {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 603
+               }
+              }
+             }
+            }
+           },
+           {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "lhs": {
+                 "math": {
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "op": "OpSub",
+                  "rhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 603
+                    }
+                   }
+                  }
+                 }
+                },
+                "op": "OpLe",
+                "rhs": {
+                 "const": {
+                  "val": "60s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "spellUsesLostByDelay": {
+                  "delay": {
+                   "math": {
+                    "lhs": {
+                     "spellTimeToReady": {
+                      "spellId": {
+                       "spellId": 603
+                      }
+                     }
+                    },
+                    "op": "OpAdd",
+                    "rhs": {
+                     "const": {
+                      "val": "54.5s"
+                     }
+                    }
+                   }
+                  },
+                  "minTimeLeft": {
+                   "const": {
+                    "val": "0s"
+                   }
+                  },
+                  "spellId": {
+                   "spellId": 20572
+                  }
+                 }
+                },
+                "op": "OpGt",
+                "rhs": {
+                 "const": {
+                  "val": "0"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "notes": "Orc. Blood Fury for the landing of Bane of Doom, which reads spell power when it lands: in its last 14.5 sec, or now if waiting would cost a use. Other races ignore the warning on this line."
+   },
+   {
+    "action": {
+     "castSpell": {
+      "spellId": {
+       "itemId": 272438
+      }
+     },
+     "condition": {
+      "or": {
+       "vals": [
+        {
+         "and": {
+          "vals": [
+           {
+            "dotIsActive": {
+             "spellId": {
+              "spellId": 603
+             }
+            }
+           },
+           {
+            "cmp": {
+             "lhs": {
+              "dotRemainingTime": {
+               "spellId": {
+                "spellId": 603
+               }
+              }
+             },
+             "op": "OpLe",
+             "rhs": {
+              "const": {
+               "val": "2s"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "and": {
+          "vals": [
+           {
+            "dotIsActive": {
+             "spellId": {
+              "spellId": 603
+             }
+            }
+           },
+           {
+            "cmp": {
+             "lhs": {
+              "spellUsesLostByDelay": {
+               "delay": {
+                "math": {
+                 "lhs": {
+                  "dotRemainingTime": {
+                   "spellId": {
+                    "spellId": 603
+                   }
+                  }
+                 },
+                 "op": "OpAdd",
+                 "rhs": {
+                  "const": {
+                   "val": "7s"
+                  }
+                 }
+                }
+               },
+               "minTimeLeft": {
+                "const": {
+                 "val": "0s"
+                }
+               },
+               "spellId": {
+                "itemId": 272438
+               }
+              }
+             },
+             "op": "OpGt",
+             "rhs": {
+              "const": {
+               "val": "0"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "and": {
+          "vals": [
+           {
+            "not": {
+             "val": {
+              "dotIsActive": {
+               "spellId": {
+                "spellId": 603
+               }
+              }
+             }
+            }
+           },
+           {
+            "or": {
+             "vals": [
+              {
+               "cmp": {
+                "lhs": {
+                 "math": {
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "op": "OpSub",
+                  "rhs": {
+                   "spellTimeToReady": {
+                    "spellId": {
+                     "spellId": 603
+                    }
+                   }
+                  }
+                 }
+                },
+                "op": "OpLe",
+                "rhs": {
+                 "const": {
+                  "val": "60s"
+                 }
+                }
+               }
+              },
+              {
+               "cmp": {
+                "lhs": {
+                 "spellUsesLostByDelay": {
+                  "delay": {
+                   "math": {
+                    "lhs": {
+                     "spellTimeToReady": {
+                      "spellId": {
+                       "spellId": 603
+                      }
+                     }
+                    },
+                    "op": "OpAdd",
+                    "rhs": {
+                     "const": {
+                      "val": "67s"
+                     }
+                    }
+                   }
+                  },
+                  "minTimeLeft": {
+                   "const": {
+                    "val": "0s"
+                   }
+                  },
+                  "spellId": {
+                   "itemId": 272438
+                  }
+                 }
+                },
+                "op": "OpGt",
+                "rhs": {
+                 "const": {
+                  "val": "0"
+                 }
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "notes": "Weakness Analyzer just before Bane of Doom lands, or now if waiting would cost a use. Without the trinket ignore the warning on this line."
+   },
+   {
+    "action": {
      "autocastOtherCooldowns": {}
     },
     "notes": "Racials and trinkets on cooldown."
@@ -286,69 +656,6 @@
     "action": {
      "castSpell": {
       "spellId": {
-       "spellId": 11668
-      }
-     },
-     "condition": {
-      "and": {
-       "vals": [
-        {
-         "or": {
-          "vals": [
-           {
-            "not": {
-             "val": {
-              "dotIsActive": {
-               "spellId": {
-                "spellId": 11668
-               }
-              }
-             }
-            }
-           },
-           {
-            "cmp": {
-             "lhs": {
-              "dotRemainingTime": {
-               "spellId": {
-                "spellId": 11668
-               }
-              }
-             },
-             "op": "OpLt",
-             "rhs": {
-              "const": {
-               "val": "1.5s"
-              }
-             }
-            }
-           }
-          ]
-         }
-        },
-        {
-         "cmp": {
-          "lhs": {
-           "remainingTime": {}
-          },
-          "op": "OpGt",
-          "rhs": {
-           "const": {
-            "val": "15s"
-           }
-          }
-         }
-        }
-       ]
-      }
-     }
-    },
-    "notes": "Immolate when it is down."
-   },
-   {
-    "action": {
-     "castSpell": {
-      "spellId": {
        "spellId": 17926
       }
      },
@@ -477,13 +784,13 @@
  },
  "note": "Eureka! held for the filler: its 8 sec go on Shadow Bolts, not the bane, Corruption and Life Tap",
  "gain": {
-  "dps": 4.1,
-  "se": 0.21,
+  "dps": 2.29,
+  "se": 0.5,
   "iterations": 20000,
   "seed": 1,
-  "duration": 180
+  "duration": 170
  },
- "how": "rotopt -template warlock -race Gnome -durs 180 -eval, the preset's knobs (bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15) plus eureka=1 (tools/rotopt/warlock.go). At the pull and on cooldown its 8 sec went on Bane of Doom, Corruption, Immolate and Life Tap, which it does not cover, and one Shadow Bolt landed inside it. Paired over 20000 iterations. Remade 2026-10-28 when the presets took berserking=1 (the Troll Berserking line, which does nothing for a Gnome): the same gain over the new preset.",
+ "how": "rotopt -template warlock -race Gnome -durs 180 -eval, the preset's knobs (bane=2,corruption=1,immolate=1,lifeTapMana=5,shadowburn=0,soulFire=0,endInstants=1,berserking=1,filler=1,conflagrate=0,siphonLife=0,soulLink=1,prepullLifeTap=1,dotLead=1.5,prepullAt=2.5,corruptionMinTime=15,immolateMinTime=15,immolate=0) plus eureka=1 (tools/rotopt/warlock.go). At the pull and on cooldown its 8 sec went on Bane of Doom, Corruption, Immolate and Life Tap, which it does not cover, and one Shadow Bolt landed inside it. Paired over 20000 iterations. Remade 2026-10-28 when the presets took berserking=1 (the Troll Berserking line, which does nothing for a Gnome): the same gain over the new preset. 2027-01-01: the preset's new Blood Fury and Weakness Analyzer lines for Bane of Doom added (user ruling 2027-01-01). Remade 2027-01-01 (user ruling) without Immolate, which the preset dropped with the Phase 0 gear (immolate=0): +9.6 / +9.9 / +10.5 / +10.6 at 120 / 170 / 300 / 600 sec over the file before (10,000 iterations). Gain over the preset's rotation at Gnome: +2.29 (seed 1) and +2.44 (seed 1000003), 20,000 iterations, 170 sec, the standard error unpaired.",
  "gearSet": "level60_phase1_demonology_alliance",
  "equipment": {
   "items": [

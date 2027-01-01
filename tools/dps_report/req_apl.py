@@ -21,7 +21,6 @@ REQ = os.path.join(HERE, 'req')
 # own pass: drop an id once its request is synced.
 KNOWN_DRIFT = {
     'druid__balance', 'druid__feral-cat', 'druid__feral-cat-duty-ff', 'priest__shadow', 'priest__shadow-holy',
-    'shaman__elemental-level60',
 }
 
 

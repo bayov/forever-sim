@@ -127,7 +127,7 @@
    {"id": 18269, "what": "+10 Stamina", "stats": {}},
    {"id": 18284, "what": "+25 Spirit · -5 Intellect", "stats": {"Spirit": 25, "Intellect": -5}}
   ]},
-  {"key": "mh", "title": "Main hand oil or stone", "note": "Stacks with Windfury Weapon", "kept": true, "items": [
+  {"key": "mh", "title": "Main hand oil or stone", "note": "Stacks with Windfury Weapon", "kept": true, "lock": 18262, "items": [
    {"id": 12404, "what": "+8 weapon damage", "sim": ["mh_DenseSharpeningStone", "mh_none"]},
    {"id": 18262, "what": "+2% crit on main hand attacks", "sim": ["base", "mh_none"], "cur": true},
    {"id": 7964, "what": "+6 weapon damage", "sim": ["mh_SolidSharpeningStone", "mh_none"]},

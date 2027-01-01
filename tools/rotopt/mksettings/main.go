@@ -29,6 +29,13 @@ import (
 	goproto "google.golang.org/protobuf/proto"
 )
 
+// The raid damage on a DPS player in a level 60 raid fight, a copy of ui/core/preset_utils.tsx
+// LEVEL_60_RAID_DAMAGE. TestLevel60RaidDamage fails when the two differ.
+const (
+	level60RaidDamageHitsPerMinute = 2
+	level60RaidDamagePerHit        = 2400
+)
+
 func main() {
 	spec := flag.String("spec", "rogue", "one of the specs registered in spec_*.go: "+strings.Join(specNames(), ", "))
 	gear := flag.String("gear", "", "gear set name under ui/<spec>/gear_sets")
@@ -113,10 +120,9 @@ func main() {
 		ExecuteProportion_20: 0.2,
 		ExecuteProportion_25: 0.25,
 		ExecuteProportion_35: 0.35,
-		// The raid damage on a DPS player in a level 60 raid fight
-		// (ui/core/preset_utils.tsx LEVEL_60_RAID_DAMAGE). A low level encounter has none.
-		RaidDamageHitsPerMinute: 2,
-		RaidDamagePerHit:        1500,
+		// A low level encounter has no raid damage.
+		RaidDamageHitsPerMinute: level60RaidDamageHitsPerMinute,
+		RaidDamagePerHit:        level60RaidDamagePerHit,
 		// The fight is in Hyjal Summit or the Barrow Deeps (ui/core/preset_utils.tsx
 		// LEVEL_60_ZONE), where the natural flasks give their bonus.
 		NaturalFlaskZone: true,
