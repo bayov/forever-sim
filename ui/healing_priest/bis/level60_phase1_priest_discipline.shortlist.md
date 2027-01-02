@@ -1,902 +1,830 @@
 # Shortlist: priest_discipline
 
-Made 2026-12-31 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `00530f69271f95bde468`, in 18s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
+Made 2027-01-02 by `rotopt -gear-shortlist` (tools/rotopt/shortlist.go), cache key `43d85e58578570bc97a9`, in 6m12s. Each slot keeps the top 45 items by score under each regime, the guide items, the current pick, the items with an effect the scorer can't value and the other pieces of a valued set. The full sims pick from these.
 
 A score is in the search's own unit (DPS, or the tank or healer score) on the current set: stats by the regime's stat weights, plus the measured effects (procs, uses), the weapon as a whole past its stats (damage, speed, skill) and the item's share of its set's bonuses. A weapon's value is next to the current set's weapon, so only the order within a slot means something.
 
 Weights per point (the six largest):
 
-- current: SpellHaste 4.3290, Crit 1.7671, MP5 -0.2456, Spirit -0.1292, SpellPower 0.0748, HealingPower 0.0068
+- current: SpellHaste 5.1040, Crit 2.4026, MP5 0.2692, Intellect 0.2008, Spirit 0.0820, SpellPower 0.0760
 
-## head (54 of 384 options)
-
-| rank | item | stats | effects | weapon | set | total current | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Cap of the Scarlet Savant (12752) | 3.6 |  |  |  | 3.6 | top |  |
-| 2 | Virtuous Cowl (226957) | 2.2 |  |  | 0.9 | 3.1 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 3 | Tempestwing Circlet (278280) | 3.1 |  |  |  | 3.1 | top |  |
-| 4 | Circlet of Preserved Moments (278940) | 2.6 |  |  |  | 2.6 | top |  |
-| 5 | Master's Hat of Magic (10250, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 6 | Eternal Crown of Magic (14332, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 7 | High Councillor's Circlet of Magic (10139, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 8 | Celestial Crown of Magic (14312, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 9 | Resplendent Circlet of Magic (14322, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 10 | Hood of Twisted Renewal (278247) | 2.4 |  |  |  | 2.4 | top |  |
-| 11 | Elegant Circlet of Magic (10219, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 12 | Bonecaster's Crown of Magic (14307, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 13 | Crown of the Hollow Queen (278615) | 2.2 |  |  |  | 2.2 | top |  |
-| 14 | Councillor's Circlet of Magic (10097, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 15 | Crown of Conviction (280924) | 2.1 |  |  |  | 2.1 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 16 | Mystical Headwrap of Magic (10175, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 17 | Arachnidian Circlet of Magic (14293, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 18 | Opulent Crown of Magic (14281, suffix 990481) | 2.0 |  |  |  | 2.0 | top |  |
-| 19 | Spellpower Goggles Xtreme Plus (15999) | 2.0 |  |  |  | 2.0 | top |  |
-| 20 | Duskwoven Turban of Magic (10061, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 21 | Abjurer's Hood of Magic (9940, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 22 | Virtuous Crown (226947) | 0.7 |  |  | 0.9 | 1.6 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 23 | Wizardweave Turban (14130) | 1.6 |  |  |  | 1.6 | top |  |
-| 24 | Dragonskin Cowl of Arcane Resistance (22225, suffix 1320) | 1.4 |  |  |  | 1.4 | top |  |
-| 25 | Sylvan Crown (22757) | 1.4 |  |  |  | 1.4 | top |  |
-| 26 | Hakkari Shroud (10782) | 1.3 |  |  |  | 1.3 | top |  |
-| 27 | Runecloth Headband (13866) | 1.2 |  |  |  | 1.2 | top |  |
-| 28 | Crimson Felt Hat (18727) | 1.0 |  |  |  | 1.0 | top |  |
-| 29 | Slime-Resistant Shroud (279932) | 0.9 |  |  |  | 0.9 | top |  |
-| 30 | Magister's Crown (16686) | 0.9 |  |  |  | 0.9 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 31 | Ironweave Cowl (22302) | 0.9 |  |  |  | 0.9 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 32 | Spellweaver's Turban (22267) | 0.8 |  |  |  | 0.8 | top |  |
-| 33 | Soulcatcher Halo (10630) | 0.6 |  |  |  | 0.6 | top |  |
-| 34 | Eye of Theradras (17715) | 0.5 |  |  |  | 0.5 | top |  |
-| 35 | Halo of Conviction (280918) | -0.7 |  |  | 1.1 | 0.4 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 36 | Crown of the Ogre King (18526) | 0.4 |  |  |  | 0.4 | top |  |
-| 37 | Dreamweave Circlet (10041) | 0.1 |  |  |  | 0.1 | top |  |
-| 38 | Elunarian Diadem (14460) | 0.1 |  |  |  | 0.1 | top |  |
-| 39 | Bear Fur Cowl (281539) | 0.0 |  |  |  | 0.0 | top |  |
-| 40 | Venomshroud Mask (14441) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Cowl of Dark Ambition (280072) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Felcloth Hood (14111) | 0.0 |  |  |  | 0.0 | top |  |
-| 43 | Frost Runed Headdress (19105) | 0.0 |  |  |  | 0.0 | top |  |
-| 44 | Brewmancer Nightcap (276877) | 0.0 |  |  |  | 0.0 | top |  |
-| 45 | Bloodsail Admiral's Hat (12185) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 46 | Twilight Cultist Cowl (20408) | 0.0 |  |  |  | 0.0 | unvalued: set not in the sim |  |
-| 50 | The Postmaster's Band (13390) | -0.1 |  |  |  | -0.1 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 52 | Dreadmist Mask (16698) | -0.4 |  |  |  | -0.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 53 | Mooncloth Circlet (14140) | -0.4 |  |  |  | -0.4 | guide |  |
-| 56 | Bad Hat (260212) | -1.1 |  |  |  | -1.1 | guide |  |
-| 57 | Earthenweave Crown (254137) | -1.1 |  |  |  | -1.1 | guide |  |
-| 61 | Devout Crown (16693) | -1.3 |  |  |  | -1.3 | guide: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 70 | Halo of Transcendence (16921) | -2.5 |  |  |  | -2.5 | unvalued: Vestments of Transcendence: 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 71 | Headdress of Enduring Faith (278318) | -2.9 |  |  |  | -2.9 | guide |  |
-
-## neck (49 of 391 options)
+## head (48 of 382 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Shockseed Amulet (278546) | 2.9 |  |  |  | 2.9 | top |  |
-| 2 | Locket of Forbidden Love (279498) | 2.7 |  |  |  | 2.7 | top |  |
-| 3 | Whisperchain Amulet (278453) | 2.5 |  |  |  | 2.5 | top, guide |  |
-| 4 | Emberfury Talisman (12929) | 2.2 |  |  |  | 2.2 | top |  |
-| 5 | King's Covenant (278495) | 2.0 |  |  |  | 2.0 | top |  |
-| 6 | Seed of Unreason (278271) | 1.8 |  |  |  | 1.8 | top |  |
-| 7 | Mark of Fordring (15411) | 1.8 |  |  |  | 1.8 | top |  |
-| 8 | Eskhandar's Collar (18205) | 1.8 |  |  |  | 1.8 | top |  |
-| 9 | Onyxia Tooth Pendant (18404) | 1.8 |  |  |  | 1.8 | top |  |
-| 10 | Riptide Pendant (278933) | 1.8 |  |  |  | 1.8 | top |  |
-| 11 | Tempest Talisman (18317) | 1.2 |  |  |  | 1.2 | top |  |
-| 12 | Beads of Ogre Mojo (22149) | 1.0 |  |  |  | 1.0 | top |  |
-| 13 | Illegible Dogtags (274384) | 1.0 |  |  |  | 1.0 | top |  |
-| 14 | Archlight Talisman (15856) | 0.9 |  |  |  | 0.9 | top |  |
-| 15 | Frost's Whisper Pendant (281281) | 0.9 |  |  |  | 0.9 | top |  |
-| 16 | Skywarden Pendant (278298) | 0.9 |  |  |  | 0.9 | top |  |
-| 17 | Lady Maye's Pendant (14558) | 0.9 |  |  |  | 0.9 | top |  |
-| 18 | Demon Worshipper's Necklace (287035) | 0.9 |  |  |  | 0.9 | top |  |
-| 19 | Museum Keeper's Chain (281636) | 0.9 |  |  |  | 0.9 | top |  |
-| 20 | Nacreous Shell Necklace (22403) | 0.7 |  |  |  | 0.7 | top |  |
-| 21 | Gorget of Remorse (278475) | 0.6 |  |  |  | 0.6 | top |  |
-| 22 | Orb of the Darkmoon (19426) | 0.6 |  |  |  | 0.6 | top, guide |  |
-| 23 | Prismatic Pendant of the Sorcerer (12048, suffix 990403) | 0.5 |  |  |  | 0.5 | top |  |
-| 24 | Vermilion Necklace of the Sorcerer (12027, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 25 | Granite Necklace of the Sorcerer (12036, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 26 | Jungle Necklace of the Sorcerer (12046, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 27 | Gemshard Heart (17707) | 0.5 |  |  |  | 0.5 | top |  |
-| 28 | Quicksilver Pendant of the Sorcerer (12026, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 29 | Obsidian Pendant of the Sorcerer (12035, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 30 | Swamp Pendant of the Sorcerer (12045, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 31 | Selenium Chain of the Sorcerer (12025, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 32 | Marble Necklace of the Sorcerer (12034, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 33 | Conqueror's Pendant (270126) | 0.3 |  |  |  | 0.3 | top |  |
-| 34 | Fire Opal Necklace of the Sorcerer (11946, suffix 990209) | 0.3 |  |  |  | 0.3 | top |  |
-| 35 | Vanadium Talisman of the Sorcerer (12024, suffix 990209) | 0.3 |  |  |  | 0.3 | top |  |
-| 36 | Arctic Pendant of the Sorcerer (12044, suffix 990209) | 0.3 |  |  |  | 0.3 | top |  |
-| 37 | Drake Tooth Necklace (21531) | 0.2 |  |  |  | 0.2 | top |  |
-| 38 | Animated Chain Necklace (18723) | 0.1 |  |  |  | 0.1 | top, current |  |
-| 39 | Darkspear Warding Pendant (272072) | 0.0 |  |  |  | 0.0 | top |  |
-| 40 | Darkspear Warding Pendant (272073) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Dark Advisor's Pendant (18691) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Barbed Thorn Necklace (18289) | 0.0 |  |  |  | 0.0 | top |  |
-| 43 | Tempestria's Frozen Necklace (18678) | 0.0 |  |  |  | 0.0 | top |  |
-| 44 | Nature's Whisper (20645) | 0.0 |  |  |  | 0.0 | top |  |
-| 67 | Abyssal War Beads (20695) | 0.0 |  |  |  | 0.0 | top |  |
-| 84 | Tooth of Gnarr (13141) | -0.3 |  |  |  | -0.3 | guide |  |
-| 93 | Heart of the Fiend (13960) | -0.7 |  |  |  | -0.7 | guide |  |
-| 94 | Jeweled Amulet of Cainwyn (1443) | -0.7 |  |  |  | -0.7 | guide |  |
-| 109 | Lei of Lilies (1315) | -1.9 |  |  |  | -1.9 | unvalued: unmodelled use |  |
+| 1 | Hood of Twisted Renewal (278247) | 12.4 |  |  |  | 12.4 | top |  |
+| 2 | Virtuous Crown (226947) | 9.2 |  |  | 3.1 | 12.3 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 3 | Virtuous Cowl (226957) | 9.0 |  |  | 3.1 | 12.0 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 4 | Tempestwing Circlet (278280) | 11.5 |  |  |  | 11.5 | top |  |
+| 5 | Halo of Conviction (280918) | 8.0 |  |  | 3.3 | 11.3 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 6 | Circlet of Preserved Moments (278940) | 10.7 |  |  |  | 10.7 | top, current |  |
+| 7 | Halo of Transcendence (16921) | 9.9 |  |  |  | 9.9 | top, unvalued: Vestments of Transcendence: 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Devout Crown (16693) | 7.3 |  |  | 2.3 | 9.6 | top, guide: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 9 | Magister's Crown (16686) | 6.9 |  |  | 2.3 | 9.1 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 10 | Dreadmist Mask (16698) | 6.7 |  |  | 2.3 | 8.9 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 11 | Headdress of Enduring Faith (278318) | 8.8 |  |  |  | 8.8 | top, guide |  |
+| 12 | Cap of the Scarlet Savant (12752) | 8.8 |  |  |  | 8.8 | top |  |
+| 13 | The Postmaster's Band (13390) | 7.0 |  |  | 1.2 | 8.2 | top, unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 14 | Bad Hat (260212) | 7.1 |  |  |  | 7.1 | top, guide |  |
+| 15 | Eye of Theradras (17715) | 7.0 |  |  |  | 7.0 | top |  |
+| 16 | Crown of Conviction (280924) | 5.7 |  |  | 1.1 | 6.9 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 17 | Crown of the Ogre King (18526) | 6.5 |  |  |  | 6.5 | top |  |
+| 18 | Crown of the Penitent (13216) | 6.3 |  |  |  | 6.3 | top |  |
+| 19 | Soulcatcher Halo (10630) | 6.2 |  |  |  | 6.2 | top |  |
+| 20 | Master's Hat of the Prophet (10250, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 21 | Eternal Crown of the Prophet (14332, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 22 | High Councillor's Circlet of the Prophet (10139, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 23 | Celestial Crown of the Prophet (14312, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 24 | Resplendent Circlet of the Prophet (14322, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 25 | Crown of the Hollow Queen (278615) | 5.8 |  |  |  | 5.8 | top |  |
+| 26 | Elegant Circlet of the Prophet (10219, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 27 | Bonecaster's Crown of the Prophet (14307, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 28 | Gemburst Circlet (10751) | 5.7 |  |  |  | 5.7 | top |  |
+| 29 | Slime-Resistant Shroud (279932) | 5.7 |  |  |  | 5.7 | top |  |
+| 30 | Crown of Caer Darrow (13986) | 5.6 |  |  |  | 5.6 | top |  |
+| 31 | Councillor's Circlet of the Prophet (10097, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 32 | Mystical Headwrap of the Prophet (10175, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 33 | Arachnidian Circlet of the Prophet (14293, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 34 | Runecloth Headband (13866) | 5.2 |  |  |  | 5.2 | top |  |
+| 35 | Crimson Felt Hat (18727) | 5.1 |  |  |  | 5.1 | top |  |
+| 36 | Chief Architect's Monocle (11839) | 5.1 |  |  |  | 5.1 | top |  |
+| 37 | Opulent Crown of the Prophet (14281, suffix 990484) | 5.1 |  |  |  | 5.1 | top |  |
+| 38 | Highborne Crown (14449) | 4.9 |  |  |  | 4.9 | top |  |
+| 39 | Duskwoven Turban of the Prophet (10061, suffix 990499) | 4.8 |  |  |  | 4.8 | top |  |
+| 40 | Abjurer's Hood of the Prophet (9940, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 41 | Dreamweave Circlet (10041) | 4.6 |  |  |  | 4.6 | top |  |
+| 42 | Ironweave Cowl (22302) | 3.8 |  |  | 0.7 | 4.6 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 43 | Mooncloth Circlet (14140) | 4.5 |  |  |  | 4.5 | top, guide |  |
+| 44 | Imperial Red Circlet (8254) | 4.4 |  |  |  | 4.4 | top |  |
+| 45 | Dragonskin Cowl of Arcane Resistance (22225, suffix 1320) | 4.4 |  |  |  | 4.4 | top |  |
+| 47 | Earthenweave Crown (254137) | 4.0 |  |  |  | 4.0 | guide |  |
+| 65 | Bloodsail Admiral's Hat (12185) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 66 | Twilight Cultist Cowl (20408) | 0.0 |  |  |  | 0.0 | unvalued: set not in the sim |  |
 
-## shoulder (50 of 354 options)
-
-| rank | item | stats | effects | weapon | set | total current | why | picked |
-|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Deepburn Mantle (278946) | 3.7 |  |  |  | 3.7 | top |  |
-| 2 | Mantle of the Timbermaw (19050) | 3.1 |  |  |  | 3.1 | top |  |
-| 3 | Spritewing Mantle (278263) | 2.7 |  |  |  | 2.7 | top |  |
-| 4 | Virtuous Epaulets (226955) | 1.5 |  |  | 0.9 | 2.3 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 5 | Master's Mantle of Magic (10253, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 6 | Eternal Spaulders of Magic (14335, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 7 | High Councillor's Mantle of Magic (10142, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 8 | Elegant Mantle of Magic (10210, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 9 | Resplendent Epaulets of Magic (14325, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 10 | Celestial Pauldrons of Magic (14316, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 11 | Dreamless Sky Epaulets (278441) | 1.6 |  |  |  | 1.6 | top |  |
-| 12 | Councillor's Shoulders of Magic (10100, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 13 | Mystical Mantle of Magic (10172, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 14 | Bonecaster's Spaulders of Magic (14298, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 15 | Burial Shawl (18681) | 1.5 |  |  |  | 1.5 | top |  |
-| 16 | Arachnidian Pauldrons of Magic (14296, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 17 | Legion Commander Mantle (278922) | 1.5 |  |  |  | 1.5 | top |  |
-| 18 | Duskwoven Amice of Magic (10063, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 19 | Opulent Mantle of Magic (14278, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 20 | Shroud of the Nathrezim (18720) | 1.3 |  |  |  | 1.3 | top |  |
-| 21 | Mantle of Conviction (280923) | 1.2 |  |  |  | 1.2 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 22 | Thuzadin Mantle (22412) | 1.2 |  |  |  | 1.2 | top |  |
-| 23 | Rotgrip Mantle (17732) | 1.0 |  |  |  | 1.0 | top |  |
-| 24 | Mantle of Conviction (273922) | 1.0 |  |  |  | 1.0 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 25 | Argent Shoulders (19059) | 1.0 |  |  |  | 1.0 | top |  |
-| 26 | Darkspear Shoulderpads (272103) | 1.0 |  |  |  | 1.0 | top |  |
-| 27 | Runecloth Shoulders (13867) | 0.9 |  |  |  | 0.9 | top |  |
-| 28 | Elder Wizard's Mantle (13013) | 0.9 |  |  |  | 0.9 | top |  |
-| 29 | Dreadmist Mantle (16701) | 0.9 |  |  |  | 0.9 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 30 | Azure Moon Amice (12109) | 0.7 |  |  |  | 0.7 | top |  |
-| 31 | Amice of Sorrow (260169) | 0.7 |  |  |  | 0.7 | top |  |
-| 32 | Ironweave Mantle (22305) | 0.7 |  |  |  | 0.7 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 33 | Magister's Mantle (16689) | 0.7 |  |  |  | 0.7 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 34 | Sylvan Shoulders (22758) | 0.5 |  |  |  | 0.5 | top |  |
-| 35 | Pauldrons of Conviction (273926) | -0.7 |  |  | 1.1 | 0.4 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 36 | Kentic Amice (11624) | 0.3 |  |  |  | 0.3 | top |  |
-| 37 | Pauldrons of Conviction (280917) | -0.8 |  |  | 1.1 | 0.2 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 38 | Soulstealer Mantle (13374) | 0.1 |  |  |  | 0.1 | top |  |
-| 39 | Frozen Shoulderpads (278312) | 0.1 |  |  |  | 0.1 | top |  |
-| 40 | Arcane Pads (8288) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Imperial Red Mantle (8250) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Deadwalker Mantle (14538) | 0.0 |  |  |  | 0.0 | top |  |
-| 43 | Boreal Mantle (11782) | 0.0 |  |  |  | 0.0 | top |  |
-| 44 | Twilight Cultist Mantle (20406) | 0.0 |  |  |  | 0.0 | top, unvalued: set not in the sim |  |
-| 45 | Virtuous Mantle (226951) | -0.9 |  |  | 0.9 | -0.0 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 47 | Mantle of Lost Hope (22234) | -0.2 |  |  |  | -0.2 | guide |  |
-| 48 | Mooncloth Shoulders (14139) | -0.3 |  |  |  | -0.3 | guide |  |
-| 53 | Devout Mantle (16695) | -0.8 |  |  |  | -0.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 56 | Mantle of the Scarlet Crusade (22405) | -0.9 |  |  |  | -0.9 | guide |  |
-| 62 | Shoulders of the First Priestess (279487) | -2.0 |  |  |  | -2.0 | guide |  |
-
-## back (50 of 938 options)
+## neck (47 of 391 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Cloak of Fire (14134) | 0.0 | 9.6 |  |  | 9.6 | top |  |
-| 2 | Cloak of Wild Majesty (280205) | 4.6 |  |  |  | 4.6 | top |  |
-| 3 | Drape of the Black March (278917) | 3.5 |  |  |  | 3.5 | top |  |
-| 4 | Sapphiron Drape (17078) | 2.3 |  |  |  | 2.3 | top |  |
-| 5 | Heliotrope Cloak (18496) | 1.8 |  |  |  | 1.8 | top |  |
-| 6 | Eskhandar's Pelt (18204) | 1.8 |  |  |  | 1.8 | top |  |
-| 7 | Chromatic Cloak (18509) | 1.8 |  |  |  | 1.8 | top |  |
-| 8 | Drape of the Black Thorn (278215) | 1.8 |  |  |  | 1.8 | top |  |
-| 9 | Fel Cape (279269) | 1.8 |  |  |  | 1.8 | top |  |
-| 10 | Astral Veil (278539) | 1.5 |  |  |  | 1.5 | top |  |
-| 11 | Master's Cloak of Magic (10249, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 12 | Adventurer's Cape of Magic (10258, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 13 | Masterwork Cape of Magic (10267, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 14 | Supreme Cape of Magic (15437, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 15 | Hide of the Wild (18510) | 1.3 |  |  |  | 1.3 | top, current |  |
-| 16 | Arcanoweave Cloak (272411) | 1.2 |  |  |  | 1.2 | top |  |
-| 17 | High Councillor's Cloak of Magic (10138, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 18 | Mighty Cloak of Magic (10148, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 19 | Mercurial Cloak of Magic (10159, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 20 | Elegant Cloak of Magic (10212, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 21 | Nightshade Cloak of Magic (10224, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 22 | Eternal Cloak of Magic (14331, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 23 | Magnificent Cloak of Magic (15671, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 24 | Triumphant Cloak of Magic (15681, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 25 | Decayer's Drape (278270) | 1.2 |  |  |  | 1.2 | top |  |
-| 26 | Councillor's Cloak of Magic (10098, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 27 | Wanderer's Cloak of Magic (10108, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 28 | Ornate Cloak of Magic (10120, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 29 | Engraved Cape of Magic (10231, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 30 | Celestial Cape of Magic (14313, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 31 | Resplendent Cloak of Magic (14321, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 32 | Grand Cloak of Magic (15190, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 33 | Peerless Cloak of Magic (15427, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 34 | Impenetrable Cloak of Magic (15661, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 35 | Wild Leather Cloak of Magic (8215, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 36 | Mystical Cape of Magic (10174, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 37 | Swashbuckler's Cape of Magic (10185, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 38 | Crusader's Cloak of Magic (10194, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 39 | Bonecaster's Cape of Magic (14300, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 40 | Praetorian Cloak of Magic (15183, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 41 | Merciless Cloak of Magic (15652, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 42 | Frostwolf Advisor's Cloak (19085) | 1.1 |  |  |  | 1.1 | top |  |
-| 43 | Deep Woodlands Cloak (19121) | 0.9 |  |  |  | 0.9 | top |  |
-| 44 | Regal Direhorn Drape (280045) | 0.9 |  |  |  | 0.9 | top |  |
-| 45 | Runecloth Cloak (13860) | 0.7 |  |  |  | 0.7 | top |  |
-| 46 | Chimaera Wing Cape (275711) | 0.7 |  |  |  | 0.7 | guide |  |
-| 48 | Cloak of the Cosmos (18389) | 0.6 |  |  |  | 0.6 | guide |  |
-| 114 | Drape of Recovery (272413) | -0.1 |  |  |  | -0.1 | guide |  |
-| 129 | Shroud of Vitality (278317) | -0.9 |  |  |  | -0.9 | guide |  |
-| 130 | Soulwoven Drape (276072) | -0.9 |  |  |  | -0.9 | guide |  |
+| 1 | Jeweled Amulet of Cainwyn (1443) | 5.6 |  |  |  | 5.6 | top, guide |  |
+| 2 | Umbrinoth's Heart (278913) | 5.4 |  |  |  | 5.4 | top, current |  |
+| 3 | Lady Maye's Pendant (14558) | 4.7 |  |  |  | 4.7 | top |  |
+| 4 | Tempest Talisman (18317) | 4.5 |  |  |  | 4.5 | top |  |
+| 5 | Seed of Unreason (278271) | 4.2 |  |  |  | 4.2 | top |  |
+| 6 | Tooth of Gnarr (13141) | 4.0 |  |  |  | 4.0 | top, guide |  |
+| 7 | Whisperchain Amulet (278453) | 3.9 |  |  |  | 3.9 | top, guide |  |
+| 8 | Drake Tooth Necklace (21531) | 3.9 |  |  |  | 3.9 | top |  |
+| 9 | The Eye of Zuldazar (19593) | 3.7 |  |  |  | 3.7 | top |  |
+| 10 | Amulet of the Redeemed (22327) | 3.6 |  |  |  | 3.6 | top |  |
+| 11 | Prismatic Pendant of the Prophet (12048, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 12 | Locket of Forbidden Love (279498) | 3.6 |  |  |  | 3.6 | top |  |
+| 13 | Shockseed Amulet (278546) | 3.5 |  |  |  | 3.5 | top |  |
+| 14 | Demon Worshipper's Necklace (287035) | 3.4 |  |  |  | 3.4 | top |  |
+| 15 | Beads of Ogre Mojo (22149) | 3.4 |  |  |  | 3.4 | top |  |
+| 16 | Vermilion Necklace of the Prophet (12027, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 17 | Granite Necklace of the Prophet (12036, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 18 | Jungle Necklace of the Prophet (12046, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 19 | King's Covenant (278495) | 3.3 |  |  |  | 3.3 | top |  |
+| 20 | Courier's Clasp (279833) | 3.2 |  |  |  | 3.2 | top |  |
+| 21 | Horizon Choker (13085) | 3.1 |  |  |  | 3.1 | top |  |
+| 22 | Elder Magus Pendant (18397) | 3.1 |  |  |  | 3.1 | top |  |
+| 23 | Frostwolf Advisor's Pendant (19096) | 3.1 |  |  |  | 3.1 | top |  |
+| 24 | Quicksilver Pendant of the Prophet (12026, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 25 | Obsidian Pendant of the Prophet (12035, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 26 | Swamp Pendant of the Prophet (12045, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 27 | The Eye of Zuldazar (19592) | 3.0 |  |  |  | 3.0 | top |  |
+| 28 | Archlight Talisman (15856) | 2.9 |  |  |  | 2.9 | top |  |
+| 29 | Emberfury Talisman (12929) | 2.9 |  |  |  | 2.9 | top |  |
+| 30 | Museum Keeper's Chain (281636) | 2.8 |  |  |  | 2.8 | top |  |
+| 31 | Darkmoon Necklace (19303) | 2.8 |  |  |  | 2.8 | top |  |
+| 32 | Conqueror's Pendant (270126) | 2.8 |  |  |  | 2.8 | top |  |
+| 33 | Gemshard Heart (17707) | 2.8 |  |  |  | 2.8 | top |  |
+| 34 | Selenium Chain of the Prophet (12025, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 35 | Marble Necklace of the Prophet (12034, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 36 | Fire Opal Necklace of the Prophet (11946, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 37 | Vanadium Talisman of the Prophet (12024, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 38 | Arctic Pendant of the Prophet (12044, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 39 | Animated Chain Necklace (18723) | 2.7 |  |  |  | 2.7 | top, guide |  |
+| 40 | Gruff's Tough Tongue (286614) | 2.5 |  |  |  | 2.5 | top |  |
+| 41 | Mark of Fordring (15411) | 2.4 |  |  |  | 2.4 | top |  |
+| 42 | Eskhandar's Collar (18205) | 2.4 |  |  |  | 2.4 | top |  |
+| 43 | Onyxia Tooth Pendant (18404) | 2.4 |  |  |  | 2.4 | top |  |
+| 44 | Riptide Pendant (278933) | 2.4 |  |  |  | 2.4 | top |  |
+| 45 | Orb of the Darkmoon (19426) | 2.3 |  |  |  | 2.3 | top, guide |  |
+| 48 | Heart of the Fiend (13960) | 2.2 |  |  |  | 2.2 | guide |  |
+| 58 | Lei of Lilies (1315) | 1.2 |  |  |  | 1.2 | unvalued: unmodelled use |  |
 
-## chest (55 of 836 options)
+## shoulder (48 of 355 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Garb of Endless Gleam (278662) | 2.7 |  |  |  | 2.7 | top |  |
-| 2 | Master's Vest of Magic (10246, suffix 990589) | 2.6 |  |  |  | 2.6 | top |  |
-| 3 | Master's Robe of Magic (10254, suffix 990589) | 2.6 |  |  |  | 2.6 | top |  |
-| 4 | Eternal Chestguard of Magic (14328, suffix 990589) | 2.6 |  |  |  | 2.6 | top |  |
-| 5 | Eternal Wraps of Magic (14336, suffix 990589) | 2.6 |  |  |  | 2.6 | top |  |
-| 6 | High Councillor's Tunic of Magic (10135, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 7 | High Councillor's Robe of Magic (10143, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 8 | Resplendent Tunic of Magic (14318, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 9 | Resplendent Robes of Magic (14326, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 10 | Elegant Robes of Magic (10215, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 11 | Elegant Tunic of Magic (10218, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 12 | Celestial Tunic of Magic (14308, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 13 | Celestial Silk Robes of Magic (14317, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 14 | Vest of Unshackled Beasts (278541) | 2.3 |  |  |  | 2.3 | top |  |
-| 15 | Robe of Withered Boughs (278236) | 2.3 |  |  |  | 2.3 | top |  |
-| 16 | Councillor's Robes of Magic (10102, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 17 | Councillor's Tunic of Magic (10104, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 18 | Bonecaster's Shroud of Magic (14303, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 19 | Bonecaster's Vest of Magic (14306, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 20 | Darlissa's Embrace (278964) | 2.3 |  |  |  | 2.3 | top |  |
-| 21 | Mystical Robe of Magic (10178, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 22 | Mystical Armor of Magic (10181, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 23 | Arachnidian Armor of Magic (14288, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 24 | Arachnidian Robes of Magic (14297, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 25 | Duskwoven Tunic of Magic (10057, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 26 | Duskwoven Robe of Magic (10065, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 27 | Opulent Robes of Magic (14284, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 28 | Opulent Tunic of Magic (14287, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 29 | Robes of Conviction (280912) | 1.0 |  |  | 1.1 | 2.1 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 30 | Abjurer's Robe of Magic (9943, suffix 990481) | 2.0 |  |  |  | 2.0 | top |  |
-| 31 | Abjurer's Tunic of Magic (9946, suffix 990481) | 2.0 |  |  |  | 2.0 | top |  |
-| 32 | Bloodwoven Wraps of Magic (14265, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 33 | Bloodwoven Jerkin of Magic (14267, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 34 | Gaea's Raiment of Magic (14275, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 35 | Gaea's Tunic of Magic (14277, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 36 | Gossamer Tunic of Magic (7517, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 37 | Gossamer Robe of Magic (7518, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 38 | Garb of Conviction (280919) | 1.8 |  |  |  | 1.8 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 39 | Alanna's Embrace (13314) | 1.8 |  |  |  | 1.8 | top |  |
-| 40 | Robes of Dark Summons (280057) | 1.6 |  |  |  | 1.6 | top |  |
-| 41 | Wizardweave Robe (14128) | 1.5 |  |  |  | 1.5 | top |  |
-| 42 | Robe of Everlasting Night (18385) | 1.4 |  |  |  | 1.4 | top |  |
-| 43 | Brightcloth Robe (14100) | 1.4 |  |  |  | 1.4 | top |  |
-| 44 | Luxurious Smoking Jacket (276394) | 1.3 |  |  |  | 1.3 | top |  |
-| 45 | Runecloth Tunic (13857) | 1.3 |  |  |  | 1.3 | top |  |
-| 51 | The Postmaster's Tunic (13388) | 0.1 |  |  |  | 0.1 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 58 | Ironweave Robe (22301) | 0.0 |  |  |  | 0.0 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 65 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | unvalued: set not in the sim |  |
-| 67 | Magister's Robes (16688) | -0.1 |  |  |  | -0.1 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 71 | Robe of Unseen Whispers (278420) | -0.9 |  |  |  | -0.9 | guide |  |
-| 72 | Earthenweave Vest (254121) | -1.0 |  |  |  | -1.0 | guide |  |
-| 75 | Dreadmist Robe (16700) | -1.2 |  |  |  | -1.2 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 76 | Devout Robe (16690) | -1.3 |  |  |  | -1.3 | current: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 89 | Robes of the Exalted (13346) | -2.1 |  |  |  | -2.1 | guide |  |
-| 98 | Embrace of the Wind Serpent (12462) | -2.9 |  |  |  | -2.9 | guide |  |
+| 1 | Spritewing Mantle (278263) | 9.6 |  |  |  | 9.6 | top, current |  |
+| 2 | Pauldrons of Conviction (280917) | 6.2 |  |  | 3.3 | 9.4 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 3 | Pauldrons of Conviction (273926) | 5.3 |  |  | 3.3 | 8.6 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 4 | Virtuous Mantle (226951) | 5.0 |  |  | 3.1 | 8.0 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 5 | Devout Mantle (16695) | 5.7 |  |  | 2.3 | 7.9 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 6 | Rugged Mantle of the Timbermaw (227808) | 7.5 |  |  |  | 7.5 | top |  |
+| 7 | Magister's Mantle (16689) | 5.0 |  |  | 2.3 | 7.3 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Virtuous Epaulets (226955) | 3.9 |  |  | 3.1 | 6.9 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 9 | Legion Commander Mantle (278922) | 6.8 |  |  |  | 6.8 | top |  |
+| 10 | Shroud of the Nathrezim (18720) | 6.8 |  |  |  | 6.8 | top |  |
+| 11 | Defiler's Epaulets (20176) | 5.4 |  |  | 1.0 | 6.4 | top |  |
+| 12 | Darkspear Shoulderpads (272103) | 6.3 |  |  |  | 6.3 | top |  |
+| 13 | Mantle of the Timbermaw (19050) | 6.3 |  |  |  | 6.3 | top |  |
+| 14 | Shoulders of the First Priestess (279487) | 6.2 |  |  |  | 6.2 | top, guide |  |
+| 15 | Dreadmist Mantle (16701) | 3.8 |  |  | 2.3 | 6.1 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 16 | Mantle of Conviction (280923) | 5.0 |  |  | 1.1 | 6.1 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 17 | Mantle of Conviction (273922) | 4.4 |  |  | 1.1 | 5.5 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 18 | Dreamless Sky Epaulets (278441) | 5.4 |  |  |  | 5.4 | top |  |
+| 19 | Mantle of Lost Hope (22234) | 4.9 |  |  |  | 4.9 | top, guide |  |
+| 20 | Sunderseer Mantle (13185) | 4.9 |  |  |  | 4.9 | top |  |
+| 21 | Elder Wizard's Mantle (13013) | 4.9 |  |  |  | 4.9 | top |  |
+| 22 | Thuzadin Mantle (22412) | 4.8 |  |  |  | 4.8 | top |  |
+| 23 | Burial Shawl (18681) | 4.7 |  |  |  | 4.7 | top |  |
+| 24 | Mantle of the Scarlet Crusade (22405) | 4.7 |  |  |  | 4.7 | top, guide |  |
+| 25 | Rotgrip Mantle (17732) | 4.6 |  |  |  | 4.6 | top |  |
+| 26 | Master's Mantle of the Prophet (10253, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 27 | Eternal Spaulders of the Prophet (14335, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 28 | High Councillor's Mantle of the Prophet (10142, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 29 | Elegant Mantle of the Prophet (10210, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 30 | Resplendent Epaulets of the Prophet (14325, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 31 | Soulstealer Mantle (13374) | 4.4 |  |  |  | 4.4 | top |  |
+| 32 | Frozen Shoulderpads (278312) | 4.4 |  |  |  | 4.4 | top |  |
+| 33 | Deepburn Mantle (278946) | 4.4 |  |  |  | 4.4 | top |  |
+| 34 | Necropile Mantle (14633) | 3.6 |  |  | 0.7 | 4.3 | top |  |
+| 35 | Celestial Pauldrons of the Prophet (14316, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 36 | Kentic Amice (11624) | 4.2 |  |  |  | 4.2 | top |  |
+| 37 | Runecloth Shoulders (13867) | 3.9 |  |  |  | 3.9 | top |  |
+| 38 | Councillor's Shoulders of the Prophet (10100, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 39 | Mystical Mantle of the Prophet (10172, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 40 | Bonecaster's Spaulders of the Prophet (14298, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 41 | Azure Moon Amice (12109) | 3.7 |  |  |  | 3.7 | top |  |
+| 42 | Arachnidian Pauldrons of the Prophet (14296, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 43 | Arcane Pads (8288) | 3.6 |  |  |  | 3.6 | top |  |
+| 44 | Duskwoven Amice of the Prophet (10063, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 45 | Opulent Mantle of the Prophet (14278, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 46 | Ironweave Mantle (22305) | 2.9 |  |  | 0.7 | 3.6 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 49 | Mooncloth Shoulders (14139) | 3.3 |  |  |  | 3.3 | guide |  |
+| 63 | Twilight Cultist Mantle (20406) | 0.0 |  |  |  | 0.0 | unvalued: set not in the sim |  |
 
-## wrist (49 of 304 options)
+## back (47 of 938 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Bracers of the Unmade King (280208) | 1.4 |  |  |  | 1.4 | top |  |
-| 2 | High Councillor's Bracers of Magic (10136, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 3 | Master's Bracers of Magic (10248, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 4 | Eternal Bindings of Magic (14330, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 5 | Elegant Bracers of Magic (10213, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 6 | Resplendent Bracelets of Magic (14320, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 7 | Councillor's Cuffs of Magic (10096, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 8 | Mystical Bracers of Magic (10173, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 9 | Bonecaster's Bindings of Magic (14301, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 10 | Celestial Bindings of Magic (14311, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 11 | Duskwoven Bracers of Magic (10059, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 12 | Arachnidian Bracelets of Magic (14291, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 13 | Arena Wristguards (18709) | 1.0 |  |  |  | 1.0 | top |  |
-| 14 | Runecloth Cuffs (254123) | 0.9 |  |  |  | 0.9 | top |  |
-| 15 | Shallow Bindings (275390) | 0.8 |  |  |  | 0.8 | top |  |
-| 16 | Dryad's Wrist Bindings (19595) | 0.8 |  |  |  | 0.8 | top, guide |  |
-| 17 | Dryad's Wrist Bindings (19596) | 0.7 |  |  |  | 0.7 | top |  |
-| 18 | Tormented Cuffs (287028) | 0.7 |  |  |  | 0.7 | top |  |
-| 19 | Rootsilk Cuffs (279511) | 0.7 |  |  |  | 0.7 | top |  |
-| 20 | Funeral Cuffs (12626) | 0.6 |  |  |  | 0.6 | top, guide |  |
-| 21 | Manacle Cuffs (11962) | 0.6 |  |  |  | 0.6 | top |  |
-| 22 | Aristocratic Cuffs (12546) | 0.4 |  |  |  | 0.4 | top |  |
-| 23 | Elven Chain Wristguards (269501) | 0.4 |  |  |  | 0.4 | top |  |
-| 24 | Virtuous Wraps (226953) | -0.7 |  |  | 0.9 | 0.2 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 25 | Sublime Wristguards (18497) | 0.2 |  |  |  | 0.2 | top |  |
-| 26 | Magiskull Cuffs (13107) | 0.0 |  |  |  | 0.0 | top |  |
-| 27 | Flameweave Cuffs of Intellect (11766, suffix 383) | 0.0 |  |  |  | 0.0 | top |  |
-| 28 | Tearfall Bracers of Intellect (13409, suffix 383) | 0.0 |  |  |  | 0.0 | top |  |
-| 29 | Specterskin Bracers (278434) | 0.0 |  |  |  | 0.0 | top, guide |  |
-| 30 | Imperial Red Bracers (8247) | 0.0 |  |  |  | 0.0 | top |  |
-| 31 | Arcane Bands (8285) | 0.0 |  |  |  | 0.0 | top |  |
-| 32 | Mardenholde Armbands (278570) | 0.0 |  |  |  | 0.0 | top |  |
-| 33 | Highborne Bracelets (14448) | 0.0 |  |  |  | 0.0 | top |  |
-| 34 | Scorched Bands (4990) | 0.0 |  |  |  | 0.0 | top |  |
-| 35 | Ironweave Bracers (22313) | 0.0 |  |  |  | 0.0 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 36 | Virtuous Bracers (226949) | -0.9 |  |  | 0.9 | 0.0 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 37 | Incendic Bracers (11768) | 0.0 |  |  |  | 0.0 | top |  |
-| 38 | Black Court Bindings (279047) | 0.0 |  |  |  | 0.0 | top |  |
-| 39 | Necropile Cuffs (14629) | -0.0 |  |  |  | -0.0 | top |  |
-| 40 | Cultist's Cuffs (284104) | -0.1 |  |  |  | -0.1 | top |  |
-| 41 | Dreadmist Bracers (16703) | -0.2 |  |  |  | -0.2 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 42 | Shizzle's Nozzle Wiper (11917) | -0.4 |  |  |  | -0.4 | top |  |
-| 43 | Moonwake Bands (278210) | -0.4 |  |  |  | -0.4 | top |  |
-| 44 | Shackles of Lost Sisters (278505) | -0.4 |  |  |  | -0.4 | top, current |  |
-| 45 | Earthenweave Cuffs (254131) | -0.6 |  |  |  | -0.6 | top, guide |  |
-| 46 | Magister's Bindings (16683) | -0.7 |  |  |  | -0.7 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 48 | Devout Bracers (16697) | -0.9 |  |  |  | -0.9 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 50 | Verek's Loyal Wraps (276884) | -1.2 |  |  |  | -1.2 | guide |  |
-| 52 | Wyrmthalak's Shackles (13958) | -1.3 |  |  |  | -1.3 | guide |  |
+| 1 | Cloak of Wild Majesty (280205) | 9.9 |  |  |  | 9.9 | top |  |
+| 2 | Drape of the Black March (278917) | 6.5 |  |  |  | 6.5 | top |  |
+| 3 | Shroud of Vitality (278317) | 5.0 |  |  |  | 5.0 | top, current |  |
+| 4 | Sapphiron Drape (17078) | 4.8 |  |  |  | 4.8 | top |  |
+| 5 | Hide of the Wild (18510) | 4.7 |  |  |  | 4.7 | top, guide |  |
+| 6 | Heliotrope Cloak (18496) | 4.4 |  |  |  | 4.4 | top |  |
+| 7 | Archivist Cape of Intellect (13386, suffix 383) | 4.1 |  |  |  | 4.1 | top |  |
+| 8 | Cloak of the Cosmos (18389) | 4.1 |  |  |  | 4.1 | top, guide |  |
+| 9 | Darkspear Raider's Cloak (272063) | 3.7 |  |  |  | 3.7 | top |  |
+| 10 | Royal Tribunal Cloak (13376) | 3.6 |  |  |  | 3.6 | top |  |
+| 11 | Shroud of the Exile (15421) | 3.5 |  |  |  | 3.5 | top |  |
+| 12 | Gracious Cape (18743) | 3.5 |  |  |  | 3.5 | top |  |
+| 13 | Astral Veil (278539) | 3.5 |  |  |  | 3.5 | top |  |
+| 14 | Master's Cloak of the Prophet (10249, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 15 | Adventurer's Cape of the Prophet (10258, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 16 | Masterwork Cape of the Prophet (10267, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 17 | Supreme Cape of the Prophet (15437, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 18 | Faded Hakkari Cloak (20218) | 3.2 |  |  |  | 3.2 | top |  |
+| 19 | Darkspear Raider's Cloak (272076) | 3.2 |  |  |  | 3.2 | top |  |
+| 20 | High Councillor's Cloak of the Prophet (10138, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 21 | Mighty Cloak of the Prophet (10148, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 22 | Mercurial Cloak of the Prophet (10159, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 23 | Elegant Cloak of the Prophet (10212, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 24 | Nightshade Cloak of the Prophet (10224, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 25 | Eternal Cloak of the Prophet (14331, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 26 | Magnificent Cloak of the Prophet (15671, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 27 | Triumphant Cloak of the Prophet (15681, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 28 | Drape of Recovery (272413) | 3.0 |  |  |  | 3.0 | top, guide |  |
+| 29 | Wisdom of Ursol (279892) | 2.9 |  |  |  | 2.9 | top |  |
+| 30 | Arcanoweave Cloak (272411) | 2.8 |  |  |  | 2.8 | top |  |
+| 31 | Engraved Cape of Intellect (10231, suffix 214) | 2.8 |  |  |  | 2.8 | top |  |
+| 32 | Resplendent Cloak of Intellect (14321, suffix 214) | 2.8 |  |  |  | 2.8 | top |  |
+| 33 | Grand Cloak of Intellect (15190, suffix 214) | 2.8 |  |  |  | 2.8 | top |  |
+| 34 | Raincaster Drape (12110) | 2.8 |  |  |  | 2.8 | top |  |
+| 35 | Spritecaster Cape (11623) | 2.8 |  |  |  | 2.8 | top |  |
+| 36 | Councillor's Cloak of the Prophet (10098, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 37 | Wanderer's Cloak of the Prophet (10108, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 38 | Ornate Cloak of the Prophet (10120, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 39 | Celestial Cape of the Prophet (14313, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 40 | Peerless Cloak of the Prophet (15427, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 41 | Impenetrable Cloak of the Prophet (15661, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 42 | Deep Woodlands Cloak (19121) | 2.7 |  |  |  | 2.7 | top |  |
+| 46 | Crusader's Cloak of the Prophet (10194, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 47 | Bonecaster's Cape of the Prophet (14300, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 49 | Merciless Cloak of the Prophet (15652, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 59 | Soulwoven Drape (276072) | 2.3 |  |  |  | 2.3 | guide |  |
+| 71 | Chimaera Wing Cape (275711) | 1.4 |  |  |  | 1.4 | guide |  |
 
-## hands (53 of 359 options)
+## chest (48 of 839 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Grips of Tortured Worlds (278923) | 5.6 |  |  |  | 5.6 | top |  |
-| 2 | Gloves of Distant Self (278971) | 4.6 |  |  |  | 4.6 | top |  |
-| 3 | Gloves of Flourishing Grace (278407) | 2.7 |  |  |  | 2.7 | top |  |
-| 4 | Sandworm Skin Gloves (20716) | 2.0 |  |  |  | 2.0 | top |  |
-| 5 | Master's Gloves of Magic (10251, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 6 | Eternal Gloves of Magic (14333, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 7 | Brightspark Gloves (18387) | 1.8 |  |  |  | 1.8 | top |  |
-| 8 | High Councillor's Gloves of Magic (10140, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 9 | Resplendent Gauntlets of Magic (14323, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 10 | Elegant Gloves of Magic (10214, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 11 | Celestial Handwraps of Magic (14314, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 12 | Earth Warder's Gloves (21318) | 1.7 |  |  |  | 1.7 | top |  |
-| 13 | Councillor's Gloves of Magic (10099, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 14 | Bonecaster's Gloves of Magic (14302, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 15 | Mystical Gloves of Magic (10176, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 16 | Duskwoven Gloves of Magic (10062, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 17 | Opulent Gloves of Magic (14282, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 18 | Arachnidian Gloves of Magic (14294, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 19 | Gloves of Conviction (280920) | 1.2 |  |  |  | 1.2 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 20 | Gordok's Handwraps (18369) | 1.1 |  |  |  | 1.1 | top, guide |  |
-| 21 | Mooncloth Gloves (18409) | 1.0 |  |  |  | 1.0 | top, guide |  |
-| 22 | Brightcloth Gloves (14101) | 1.0 |  |  |  | 1.0 | top |  |
-| 23 | Desert Bloom Gloves (20717) | 0.9 |  |  |  | 0.9 | top |  |
-| 24 | Gloves of Conviction (273921) | 0.9 |  |  |  | 0.9 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 25 | Compound Gloves (287018) | 0.8 |  |  |  | 0.8 | top |  |
-| 26 | Virtuous Hands (226958) | -0.1 |  |  | 0.9 | 0.8 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 27 | Raider Handwraps (272097) | 0.8 |  |  |  | 0.8 | top |  |
-| 28 | Hands of Power (13253) | 0.7 |  |  |  | 0.7 | top |  |
-| 29 | Raider Handwraps (272098) | 0.7 |  |  |  | 0.7 | top, guide |  |
-| 30 | Greenleaf Handwraps (19116) | 0.7 |  |  |  | 0.7 | top |  |
-| 31 | Darkbind Fingers (13525) | 0.6 |  |  |  | 0.6 | top |  |
-| 32 | Slime-Coated Gloves (284218) | 0.5 |  |  |  | 0.5 | top |  |
-| 33 | Plain Handwraps (277215) | 0.4 |  |  |  | 0.4 | top |  |
-| 34 | Mana Shaping Handwraps (22256) | 0.3 |  |  |  | 0.3 | top |  |
-| 35 | Shadowy Laced Handwraps (18730) | 0.1 |  |  |  | 0.1 | top |  |
-| 36 | Atal'ai Gloves of the Eagle (10787, suffix 873) | 0.0 |  |  |  | 0.0 | top |  |
-| 37 | Arcane Gloves (8287) | 0.0 |  |  |  | 0.0 | top |  |
-| 38 | Imperial Red Gloves (8249) | 0.0 |  |  |  | 0.0 | top |  |
-| 39 | Ironweave Gloves (22304) | 0.0 |  |  |  | 0.0 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 40 | Venomspew Gloves (275604) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Wingcrest Gloves (9665) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Inferno Gloves (18408) | 0.0 |  |  |  | 0.0 | top |  |
-| 43 | Frostweave Gloves (13870) | 0.0 |  |  |  | 0.0 | top |  |
-| 44 | Felcloth Gloves (18407) | 0.0 |  |  |  | 0.0 | top |  |
-| 45 | Grimm's Packing Gloves (276395) | 0.0 |  |  |  | 0.0 | top |  |
-| 48 | Last Seer's Handwraps (278508) | -0.3 |  |  |  | -0.3 | guide |  |
-| 50 | Hands of the Exalted Herald (12554) | -0.6 |  |  |  | -0.6 | guide |  |
-| 52 | Virtuous Mitts (226950) | -1.6 |  |  | 0.9 | -0.7 | guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 56 | Handguards of Conviction (273925) | -2.1 |  |  | 1.1 | -1.0 | unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 57 | Handguards of Conviction (280913) | -2.1 |  |  | 1.1 | -1.0 | current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 59 | Magister's Gloves (16684) | -1.2 |  |  |  | -1.2 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 67 | Devout Gloves (16692) | -1.7 |  |  |  | -1.7 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 68 | Dreadmist Wraps (16705) | -1.8 |  |  |  | -1.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Robes of Conviction (280912) | 9.6 |  |  | 3.3 | 12.8 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 2 | Virtuous Robe (226945) | 9.2 |  |  | 3.1 | 12.2 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 3 | Virtuous Gown (226960) | 7.1 |  |  | 3.1 | 10.1 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 4 | Devout Robe (16690) | 7.3 |  |  | 2.3 | 9.6 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 5 | Magister's Robes (16688) | 7.2 |  |  | 2.3 | 9.5 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 6 | Robe of Unseen Whispers (278420) | 8.4 |  |  |  | 8.4 | top, guide |  |
+| 7 | The Postmaster's Tunic (13388) | 6.2 |  |  | 1.2 | 7.4 | top, unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 8 | Dreadmist Robe (16700) | 5.0 |  |  | 2.3 | 7.3 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 9 | Mooncloth Vest (14138) | 7.2 |  |  |  | 7.2 | top |  |
+| 10 | Vest of Unshackled Beasts (278541) | 6.9 |  |  |  | 6.9 | top |  |
+| 11 | Mooncloth Robe (18486) | 6.7 |  |  |  | 6.7 | top |  |
+| 12 | Garb of Endless Gleam (278662) | 6.7 |  |  |  | 6.7 | top |  |
+| 13 | Mindsurge Robe (18532) | 6.6 |  |  |  | 6.6 | top |  |
+| 14 | Embrace of the Wind Serpent (12462) | 6.6 |  |  |  | 6.6 | top, guide |  |
+| 15 | Garb of Conviction (280919) | 5.2 |  |  | 1.1 | 6.4 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 16 | Master's Vest of the Prophet (10246, suffix 990591) | 6.3 |  |  |  | 6.3 | top |  |
+| 17 | Master's Robe of the Prophet (10254, suffix 990591) | 6.3 |  |  |  | 6.3 | top |  |
+| 18 | Eternal Chestguard of the Prophet (14328, suffix 990591) | 6.3 |  |  |  | 6.3 | top |  |
+| 19 | Eternal Wraps of the Prophet (14336, suffix 990591) | 6.3 |  |  |  | 6.3 | top |  |
+| 20 | Robes of the Exalted (13346) | 6.2 |  |  |  | 6.2 | top, guide |  |
+| 21 | High Councillor's Tunic of the Prophet (10135, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 22 | High Councillor's Robe of the Prophet (10143, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 23 | Resplendent Tunic of the Prophet (14318, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 24 | Resplendent Robes of the Prophet (14326, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 25 | Widow's Clutch (13080) | 6.0 |  |  |  | 6.0 | top |  |
+| 26 | Elegant Robes of the Prophet (10215, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 27 | Elegant Tunic of the Prophet (10218, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 28 | Celestial Tunic of the Prophet (14308, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 29 | Celestial Silk Robes of the Prophet (14317, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 30 | Truefaith Vestments (14154) | 5.9 |  |  |  | 5.9 | top, guide |  |
+| 31 | Alanna's Embrace (13314) | 5.8 |  |  |  | 5.8 | top |  |
+| 32 | Councillor's Robes of the Prophet (10102, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 33 | Councillor's Tunic of the Prophet (10104, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 34 | Bonecaster's Shroud of the Prophet (14303, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 35 | Bonecaster's Vest of the Prophet (14306, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 36 | Shaper's Robe (287037) | 5.6 |  |  |  | 5.6 | top |  |
+| 37 | Astoria Robes (15824) | 5.6 |  |  |  | 5.6 | top |  |
+| 38 | Mystical Robe of the Prophet (10178, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 39 | Mystical Armor of the Prophet (10181, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 40 | Arachnidian Armor of the Prophet (14288, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 41 | Arachnidian Robes of the Prophet (14297, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 42 | Necropile Robe (14626) | 4.5 |  |  | 0.7 | 5.2 | top |  |
+| 43 | Duskwoven Tunic of the Prophet (10057, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 44 | Duskwoven Robe of the Prophet (10065, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 45 | Opulent Robes of the Prophet (14284, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 70 | Earthenweave Vest (254121) | 3.9 |  |  |  | 3.9 | guide |  |
+| 72 | Ironweave Robe (22301) | 3.0 |  |  | 0.7 | 3.7 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 102 | Twilight Cultist Robe (20407) | 0.0 |  |  |  | 0.0 | unvalued: set not in the sim |  |
 
-## waist (51 of 311 options)
+## wrist (45 of 310 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Belt of the Archmage (18405) | 3.3 |  |  |  | 3.3 | top, guide |  |
-| 2 | Defiler's Cloth Girdle (20163) | 2.8 |  |  |  | 2.8 | top |  |
-| 3 | Defiler's Cloth Girdle (20165) | 2.5 |  |  |  | 2.5 | top |  |
-| 4 | High Councillor's Sash of Magic (10144, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 5 | Master's Belt of Magic (10255, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 6 | Eternal Cord of Magic (14337, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 7 | Elegant Belt of Magic (10216, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 8 | Resplendent Belt of Magic (14327, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 9 | Bonecaster's Belt of Magic (14304, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 10 | Celestial Belt of Magic (14309, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 11 | Councillor's Sash of Magic (10103, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 12 | Mystical Belt of Magic (10180, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 13 | Magician's Cord (272393) | 1.5 |  |  |  | 1.5 | top |  |
-| 14 | Opulent Belt of Magic (14286, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 15 | Arachnidian Girdle of Magic (14289, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 16 | Frostwolf Cloth Belt (19090) | 1.4 |  |  |  | 1.4 | top |  |
-| 17 | Valconian Sash (12083) | 1.3 |  |  |  | 1.3 | top |  |
-| 18 | Oddly Magical Belt (18475) | 1.2 |  |  |  | 1.2 | top |  |
-| 19 | Cincture of Possession (278428) | 1.2 |  |  |  | 1.2 | top |  |
-| 20 | Satyrmane Sash (17755) | 1.1 |  |  |  | 1.1 | top |  |
-| 21 | Webwoven Sash (278659) | 1.0 |  |  |  | 1.0 | top |  |
-| 22 | Ban'thok Sash (11662) | 0.9 |  |  |  | 0.9 | top |  |
-| 23 | Dustfeather Sash (12589) | 0.7 |  |  |  | 0.7 | top |  |
-| 24 | Ogre Sorcerer Belt (282074) | 0.7 |  |  |  | 0.7 | top |  |
-| 25 | Runecloth Belt (13856) | 0.6 |  |  |  | 0.6 | top |  |
-| 26 | Magister's Belt (16685) | 0.6 |  |  |  | 0.6 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 27 | Dawnspire Cord (12466) | 0.6 |  |  |  | 0.6 | top |  |
-| 28 | Swarmtender's Cord (275608) | 0.4 |  |  |  | 0.4 | top |  |
-| 29 | Defiance Waistcord (278986) | 0.3 |  |  |  | 0.3 | top |  |
-| 30 | Sash of the Broodmother (278548) | 0.1 |  |  |  | 0.1 | top, guide |  |
-| 31 | Clutch of Andros (13956) | 0.0 |  |  |  | 0.0 | top |  |
-| 32 | Serenity Belt (13144) | 0.0 |  |  |  | 0.0 | top |  |
-| 33 | Arcane Sash (8291) | 0.0 |  |  |  | 0.0 | top |  |
-| 34 | Imperial Red Sash (8253) | 0.0 |  |  |  | 0.0 | top |  |
-| 35 | Venomspew Cord (275605) | 0.0 |  |  |  | 0.0 | top |  |
-| 36 | Highborne Cord (14454) | 0.0 |  |  |  | 0.0 | top |  |
-| 37 | Ironweave Belt (22306) | 0.0 |  |  |  | 0.0 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 38 | Chloromesh Girdle (17750) | 0.0 |  |  |  | 0.0 | top |  |
-| 39 | SAF-T Nitro Boosts (260828) | 0.0 |  |  |  | 0.0 | top |  |
-| 40 | EZ-Thro Magnetic Displacer (260829) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Sand-Covered Silk Sash (286612) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Deeproar Cord (280011) | -0.0 |  |  |  | -0.0 | top |  |
-| 43 | Virtuous Cord (226954) | -0.9 |  |  | 0.9 | -0.1 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 44 | Belt of Restorative Gales (278272) | -0.1 |  |  |  | -0.1 | top, current |  |
-| 45 | Wisdom of the Timbermaw (19047) | -0.2 |  |  |  | -0.2 | top, guide |  |
-| 47 | Dreadmist Belt (16702) | -0.4 |  |  |  | -0.4 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 49 | Virtuous Belt (226948) | -1.4 |  |  | 0.9 | -0.5 | guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 51 | Whipvine Cord (18327) | -0.6 |  |  |  | -0.6 | guide |  |
-| 52 | Earthenweave Cord (254077) | -0.6 |  |  |  | -0.6 | guide |  |
-| 53 | Devout Belt (16696) | -0.8 |  |  |  | -0.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 62 | Penitent's Cinch (272394) | -2.4 |  |  |  | -2.4 | guide |  |
+| 1 | Virtuous Bracers (226949) | 3.8 |  |  | 3.1 | 6.9 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 2 | Virtuous Wraps (226953) | 3.6 |  |  | 3.1 | 6.7 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 3 | Devout Bracers (16697) | 3.1 |  |  | 2.3 | 5.4 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 4 | Magister's Bindings (16683) | 3.1 |  |  | 2.3 | 5.4 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 5 | Dreadmist Bracers (16703) | 3.0 |  |  | 2.3 | 5.3 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 6 | Specterskin Bracers (278434) | 4.1 |  |  |  | 4.1 | top, guide |  |
+| 7 | Funeral Cuffs (12626) | 3.9 |  |  |  | 3.9 | top, guide |  |
+| 8 | Dryad's Wrist Bindings (19595) | 3.9 |  |  |  | 3.9 | top, guide |  |
+| 9 | Rootsilk Cuffs (279511) | 3.8 |  |  |  | 3.8 | top |  |
+| 10 | Bracers of the Unmade King (280208) | 3.8 |  |  |  | 3.8 | top |  |
+| 11 | Shackles of Lost Sisters (278505) | 3.7 |  |  |  | 3.7 | top, current |  |
+| 12 | Aristocratic Cuffs (12546) | 3.7 |  |  |  | 3.7 | top |  |
+| 13 | Necropile Cuffs (14629) | 3.0 |  |  | 0.7 | 3.7 | top |  |
+| 14 | Manacle Cuffs (11962) | 3.5 |  |  |  | 3.5 | top |  |
+| 15 | Magiskull Cuffs (13107) | 3.4 |  |  |  | 3.4 | top |  |
+| 16 | Sublime Wristguards (18497) | 3.4 |  |  |  | 3.4 | top |  |
+| 17 | High Councillor's Bracers of the Prophet (10136, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 18 | Master's Bracers of the Prophet (10248, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 19 | Eternal Bindings of the Prophet (14330, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 20 | Dryad's Wrist Bindings (19596) | 3.2 |  |  |  | 3.2 | top |  |
+| 21 | Nethergeld Cuffs (254061) | 3.1 |  |  |  | 3.1 | top, guide |  |
+| 22 | Elegant Bracers of the Prophet (10213, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 23 | Resplendent Bracelets of the Prophet (14320, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 24 | Flameweave Cuffs of Intellect (11766, suffix 383) | 3.0 |  |  |  | 3.0 | top |  |
+| 25 | Tearfall Bracers of Intellect (13409, suffix 383) | 3.0 |  |  |  | 3.0 | top |  |
+| 26 | Arena Wristguards (18709) | 2.9 |  |  |  | 2.9 | top |  |
+| 27 | Manaflow Bracers (278928) | 2.9 |  |  |  | 2.9 | top |  |
+| 28 | Runecloth Cuffs (254123) | 2.8 |  |  |  | 2.8 | top |  |
+| 29 | Celestial Bindings of Intellect (14311, suffix 214) | 2.8 |  |  |  | 2.8 | top |  |
+| 30 | Councillor's Cuffs of the Prophet (10096, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 31 | Mystical Bracers of the Prophet (10173, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 32 | Bonecaster's Bindings of the Prophet (14301, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 33 | Duskwoven Bracers of the Prophet (10059, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 34 | Arachnidian Bracelets of the Prophet (14291, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 35 | Shizzle's Nozzle Wiper (11917) | 2.7 |  |  |  | 2.7 | top |  |
+| 36 | Wyrmthalak's Shackles (13958) | 2.5 |  |  |  | 2.5 | top, guide |  |
+| 37 | Verek's Loyal Wraps (276884) | 2.4 |  |  |  | 2.4 | top, guide |  |
+| 38 | Ironweave Bracers (22313) | 1.6 |  |  | 0.7 | 2.3 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 39 | Earthenweave Cuffs (254131) | 2.2 |  |  |  | 2.2 | top, guide |  |
+| 40 | Imperial Red Bracers (8247) | 2.2 |  |  |  | 2.2 | top |  |
+| 41 | Arcane Bands (8285) | 2.2 |  |  |  | 2.2 | top |  |
+| 42 | Moonwake Bands (278210) | 2.1 |  |  |  | 2.1 | top |  |
+| 43 | Mardenholde Armbands (278570) | 2.0 |  |  |  | 2.0 | top |  |
+| 44 | Orphic Bracers (18337) | 2.0 |  |  |  | 2.0 | top |  |
+| 46 | Netherflame Cuffs (254065) | 1.8 |  |  |  | 1.8 | top |  |
 
-## legs (57 of 396 options)
+## hands (46 of 365 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Dreadspun Legwraps (278934) | 3.4 |  |  |  | 3.4 | top |  |
-| 2 | Legwraps of Gathering Flame (278970) | 3.1 |  |  |  | 3.1 | top |  |
-| 3 | High Councillor's Pants of Magic (10141, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 4 | Master's Leggings of Magic (10252, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 5 | Eternal Sarong of Magic (14334, suffix 990558) | 2.5 |  |  |  | 2.5 | top |  |
-| 6 | Elegant Leggings of Magic (10217, suffix 990568) | 2.4 |  |  |  | 2.4 | top |  |
-| 7 | Skyshroud Leggings (13170) | 2.3 |  |  |  | 2.3 | top |  |
-| 8 | Celestial Kilt of Magic (14315, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 9 | Resplendent Sarong of Magic (14324, suffix 990537) | 2.3 |  |  |  | 2.3 | top |  |
-| 10 | Councillor's Pants of Magic (10101, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 11 | Bonecaster's Sarong of Magic (14305, suffix 990527) | 2.2 |  |  |  | 2.2 | top |  |
-| 12 | Mystical Leggings of Magic (10177, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 13 | Arachnidian Legguards of Magic (14295, suffix 990298) | 2.1 |  |  |  | 2.1 | top |  |
-| 14 | Wildweave Pants (278389) | 2.1 |  |  |  | 2.1 | top |  |
-| 15 | Moonscribe Trousers (278520) | 2.0 |  |  |  | 2.0 | top |  |
-| 16 | Duskwoven Pants of Magic (10064, suffix 990481) | 2.0 |  |  |  | 2.0 | top |  |
-| 17 | Opulent Leggings of Magic (14283, suffix 990481) | 2.0 |  |  |  | 2.0 | top |  |
-| 18 | Gaea's Leggings of Magic (14274, suffix 990496) | 2.0 |  |  |  | 2.0 | top |  |
-| 19 | Abjurer's Pants of Magic (9942, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 20 | Skullsmoke Pants (14577) | 1.8 |  |  |  | 1.8 | top |  |
-| 21 | Spellshock Leggings (9484) | 1.8 |  |  |  | 1.8 | top |  |
-| 22 | Threadbare Trousers (18346) | 1.7 |  |  |  | 1.7 | top |  |
-| 23 | Pants of Conviction (280922) | 1.7 |  |  |  | 1.7 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 24 | Pants of Conviction (273920) | 1.6 |  |  |  | 1.6 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 25 | Brightcloth Pants (14104) | 1.4 |  |  |  | 1.4 | top |  |
-| 26 | Wizardweave Leggings (14132) | 1.4 |  |  |  | 1.4 | top |  |
-| 27 | Virtuous Leggings (226956) | 0.5 |  |  | 0.9 | 1.4 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 28 | Cenarion Reservist's Pants (20705) | 1.1 |  |  |  | 1.1 | top |  |
-| 29 | Cenarion Reservist's Pants (20706) | 1.1 |  |  |  | 1.1 | top |  |
-| 30 | Cenarion Reservist's Pants (20707) | 0.9 |  |  |  | 0.9 | top |  |
-| 31 | Outrider's Silk Leggings (22747) | 0.9 |  |  |  | 0.9 | top |  |
-| 32 | Hippogryph Down Leggings (284847) | 0.7 |  |  |  | 0.7 | top |  |
-| 33 | Leggings of Overwhelming Power (279495) | 0.0 |  |  |  | 0.0 | top |  |
-| 34 | Arcane Leggings (8289) | 0.0 |  |  |  | 0.0 | top |  |
-| 35 | High Priestess's Kilt (286640) | 0.0 |  |  |  | 0.0 | top |  |
-| 36 | Leggings of Torment (22342) | 0.0 |  |  |  | 0.0 | top |  |
-| 37 | Imperial Red Pants (8251) | 0.0 |  |  |  | 0.0 | top |  |
-| 38 | Ironweave Pants (22303) | 0.0 |  |  |  | 0.0 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 39 | Cindercloth Pants (14045) | 0.0 |  |  |  | 0.0 | top |  |
-| 40 | Felcloth Pants (14107) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Leggings of Curation (280025) | -0.1 |  |  |  | -0.1 | top |  |
-| 42 | Incanter's Pantaloons (270127) | -0.1 |  |  |  | -0.1 | top |  |
-| 43 | Marshdweller's Pants (279826) | -0.4 |  |  |  | -0.4 | top |  |
-| 44 | Sacred Cloth Leggings (18745) | -0.4 |  |  |  | -0.4 | top |  |
-| 45 | Trousers of the Ebon Giant (280066) | -0.5 |  |  |  | -0.5 | top |  |
-| 46 | Leggings of Conviction (273924) | -1.6 |  |  | 1.1 | -0.5 | unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 47 | Virtuous Skirt (226946) | -1.4 |  |  | 0.9 | -0.5 | guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 48 | Lucid Slumber Leggings (278448) | -0.5 |  |  |  | -0.5 | guide |  |
-| 50 | Padre's Trousers (18386) | -0.6 |  |  |  | -0.6 | guide |  |
-| 52 | Leggings of Conviction (280915) | -1.7 |  |  | 1.1 | -0.7 | current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 54 | The Postmaster's Trousers (13389) | -0.9 |  |  |  | -0.9 | unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 56 | Senior Designer's Pantaloons (11841) | -1.2 |  |  |  | -1.2 | guide |  |
-| 62 | Mooncloth Leggings (14137) | -1.8 |  |  |  | -1.8 | guide |  |
-| 64 | Dreadmist Leggings (16699) | -1.8 |  |  |  | -1.8 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 67 | Magister's Leggings (16687) | -2.1 |  |  |  | -2.1 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 68 | Devout Skirt (16694) | -2.2 |  |  |  | -2.2 | guide: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 69 | Moonwoven Leggings (278203) | -2.3 |  |  |  | -2.3 | guide |  |
+| 1 | Handguards of Conviction (280913) | 6.9 |  |  | 3.3 | 10.1 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 2 | Handguards of Conviction (273925) | 5.9 |  |  | 3.3 | 9.2 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 3 | Grips of Tortured Worlds (278923) | 9.1 |  |  |  | 9.1 | top, current |  |
+| 4 | Gloves of Distant Self (278971) | 8.7 |  |  |  | 8.7 | top |  |
+| 5 | Virtuous Mitts (226950) | 5.2 |  |  | 3.1 | 8.3 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 6 | Virtuous Hands (226958) | 5.0 |  |  | 3.1 | 8.1 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 7 | Gloves of Flourishing Grace (278407) | 7.2 |  |  |  | 7.2 | top |  |
+| 8 | Last Seer's Handwraps (278508) | 7.1 |  |  |  | 7.1 | top, guide |  |
+| 9 | Raider Handwraps (272097) | 6.9 |  |  |  | 6.9 | top |  |
+| 10 | Magister's Gloves (16684) | 4.5 |  |  | 2.3 | 6.8 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 11 | Devout Gloves (16692) | 4.3 |  |  | 2.3 | 6.6 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 12 | Raider Handwraps (272098) | 6.0 |  |  |  | 6.0 | top, guide |  |
+| 13 | Brightspark Gloves (18387) | 5.6 |  |  |  | 5.6 | top |  |
+| 14 | Hands of the Exalted Herald (12554) | 5.5 |  |  |  | 5.5 | top, guide |  |
+| 15 | Mooncloth Gloves (18409) | 5.3 |  |  |  | 5.3 | top, guide |  |
+| 16 | Dreadmist Wraps (16705) | 3.0 |  |  | 2.3 | 5.2 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 17 | Gloves of Conviction (280920) | 3.8 |  |  | 1.1 | 4.9 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 18 | Shadowy Laced Handwraps (18730) | 4.7 |  |  |  | 4.7 | top |  |
+| 19 | Desert Bloom Gloves (20717) | 4.6 |  |  |  | 4.6 | top |  |
+| 20 | Master's Gloves of the Prophet (10251, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 21 | Eternal Gloves of the Prophet (14333, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 22 | Gilded Gloves (254095) | 4.5 |  |  |  | 4.5 | top, guide |  |
+| 23 | Gordok's Handwraps (18369) | 4.5 |  |  |  | 4.5 | top, guide |  |
+| 24 | High Councillor's Gloves of the Prophet (10140, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 25 | Resplendent Gauntlets of the Prophet (14323, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 26 | Hands of Power (13253) | 4.2 |  |  |  | 4.2 | top |  |
+| 27 | Elegant Gloves of the Prophet (10214, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 28 | Celestial Handwraps of the Prophet (14314, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 29 | Gloves of Conviction (273921) | 3.0 |  |  | 1.1 | 4.2 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 30 | Silkweb Gloves (11634) | 4.1 |  |  |  | 4.1 | top |  |
+| 31 | Mana Shaping Handwraps (22256) | 4.0 |  |  |  | 4.0 | top |  |
+| 32 | Councillor's Gloves of the Prophet (10099, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 33 | Bonecaster's Gloves of the Prophet (14302, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 34 | Atal'ai Gloves of the Owl (10787, suffix 790) | 3.7 |  |  |  | 3.7 | top |  |
+| 35 | Mystical Gloves of the Prophet (10176, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 36 | Duskwoven Gloves of the Prophet (10062, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 37 | Opulent Gloves of the Prophet (14282, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 38 | Arachnidian Gloves of the Prophet (14294, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 39 | Greenleaf Handwraps (19116) | 3.6 |  |  |  | 3.6 | top |  |
+| 40 | Darkbind Fingers (13525) | 3.5 |  |  |  | 3.5 | top |  |
+| 41 | Runecloth Gloves (13863) | 3.5 |  |  |  | 3.5 | top |  |
+| 42 | Mirewoven Mitts (278413) | 3.4 |  |  |  | 3.4 | top |  |
+| 43 | Shivery Handwraps (18693) | 3.1 |  |  |  | 3.1 | top |  |
+| 44 | Slime-Coated Gloves (284218) | 3.1 |  |  |  | 3.1 | top |  |
+| 45 | Sandworm Skin Gloves (20716) | 3.1 |  |  |  | 3.1 | top |  |
+| 49 | Ironweave Gloves (22304) | 2.2 |  |  | 0.7 | 2.9 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
 
-## feet (56 of 364 options)
+## waist (47 of 318 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Boots of Conviction (280914) | 0.9 |  |  | 1.1 | 2.0 | top, current: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 2 | Master's Boots of Magic (10247, suffix 990447) | 1.9 |  |  |  | 1.9 | top |  |
-| 3 | Boots of Conviction (273927) | 0.8 |  |  | 1.1 | 1.8 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 4 | High Councillor's Boots of Magic (10137, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 5 | Eternal Boots of Magic (14329, suffix 990454) | 1.7 |  |  |  | 1.7 | top |  |
-| 6 | Elegant Boots of Magic (10211, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 7 | Celestial Slippers of Magic (14310, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 8 | Resplendent Boots of Magic (14319, suffix 990392) | 1.7 |  |  |  | 1.7 | top |  |
-| 9 | Footpads of Final Judgment (278976) | 1.6 |  |  |  | 1.6 | top |  |
-| 10 | Councillor's Boots of Magic (10095, suffix 990428) | 1.6 |  |  |  | 1.6 | top |  |
-| 11 | Omnicast Boots (11822) | 1.5 |  |  |  | 1.5 | top |  |
-| 12 | Mystical Boots of Magic (10179, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 13 | Bonecaster's Boots of Magic (14299, suffix 990433) | 1.5 |  |  |  | 1.5 | top |  |
-| 14 | Duskwoven Sandals of Magic (10058, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 15 | Opulent Boots of Magic (14285, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 16 | Arachnidian Footpads of Magic (14290, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 17 | Dragonrider Boots (18102) | 1.4 |  |  |  | 1.4 | top |  |
-| 18 | Virtuous Slippers (226959) | 0.4 |  |  | 0.9 | 1.3 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 19 | Swarmtender's Footpads (275609) | 1.2 |  |  |  | 1.2 | top, guide |  |
-| 20 | Defiler's Cloth Boots (20159) | 0.9 |  |  |  | 0.9 | top |  |
-| 21 | Sad-Sack Sandals (280081) | 0.9 |  |  |  | 0.9 | top |  |
-| 22 | Stormcloth Boots (10039) | 0.7 |  |  |  | 0.7 | top, unvalued: set not in the sim |  |
-| 23 | Defiler's Cloth Boots (20160) | 0.7 |  |  |  | 0.7 | top |  |
-| 24 | Tattered Sandals (274721) | 0.6 |  |  |  | 0.6 | top |  |
-| 25 | Venomspew Footpads (275606) | 0.6 |  |  |  | 0.6 | top |  |
-| 26 | Argent Boots (19056) | 0.6 |  |  |  | 0.6 | top |  |
-| 27 | Footwraps of Serenity (278455) | 0.3 |  |  |  | 0.3 | top |  |
-| 28 | Kayser's Boots of Precision (22231) | 0.3 |  |  |  | 0.3 | top |  |
-| 29 | Shriekstep Slippers (278463) | 0.0 |  |  |  | 0.0 | top |  |
-| 30 | Treads of Rotting Flesh (284161) | 0.0 |  |  |  | 0.0 | top |  |
-| 31 | Highborne Footpads (14447) | 0.0 |  |  |  | 0.0 | top |  |
-| 32 | Maleki's Footwraps (18735) | 0.0 |  |  |  | 0.0 | top |  |
-| 33 | Ironweave Boots (22311) | 0.0 |  |  |  | 0.0 | top, unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 34 | Archaeologist's Quarry Boots (11908) | 0.0 |  |  |  | 0.0 | top |  |
-| 35 | Riptide Shoes (18307) | 0.0 |  |  |  | 0.0 | top |  |
-| 36 | Rancor Boots (11865) | 0.0 |  |  |  | 0.0 | top |  |
-| 37 | Phasing Boots of Arcane Resistance (18295, suffix 1324) | 0.0 |  |  |  | 0.0 | top |  |
-| 38 | Fangdrip Runners (13530) | 0.0 |  |  |  | 0.0 | top |  |
-| 39 | The Postmaster's Treads (13391) | -0.1 |  |  |  | -0.1 | top, unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 40 | Footwraps of the Fallen Watch (278254) | -0.1 |  |  |  | -0.1 | top |  |
-| 41 | Necropile Boots (14631) | -0.2 |  |  |  | -0.2 | top |  |
-| 42 | Sayaadstep Sandals (278556) | -0.2 |  |  |  | -0.2 | top |  |
-| 43 | Blackthorne Boots (278501) | -0.3 |  |  |  | -0.3 | top, guide |  |
-| 44 | Treads of Conviction (273923) | -0.4 |  |  |  | -0.4 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 45 | Wolfrunner Shoes (13101) | -0.4 |  |  |  | -0.4 | top |  |
-| 47 | Treads of Conviction (280921) | -0.5 |  |  |  | -0.5 | unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
-| 48 | Dreadmist Sandals (16704) | -0.6 |  |  |  | -0.6 | unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 49 | Boots of the Full Moon (18507) | -0.6 |  |  |  | -0.6 | guide |  |
-| 53 | Moonstep Slippers (278306) | -0.8 |  |  |  | -0.8 | guide |  |
-| 54 | Faith Healer's Boots (22247) | -0.8 |  |  |  | -0.8 | guide |  |
-| 55 | Ogreseer Tower Boots (13282) | -0.9 |  |  |  | -0.9 | guide |  |
-| 57 | Mooncloth Boots (15802) | -0.9 |  |  |  | -0.9 | guide |  |
-| 60 | Magister's Boots (16682) | -1.1 |  |  |  | -1.1 | unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
-| 63 | Virtuous Sandals (226952) | -2.4 |  |  | 0.9 | -1.5 | guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
-| 64 | Naturopathy Footpads (287038) | -1.6 |  |  |  | -1.6 | guide |  |
-| 66 | Devout Sandals (16691) | -1.8 |  |  |  | -1.8 | unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 1 | Virtuous Belt (226948) | 5.4 |  |  | 3.1 | 8.5 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 2 | Defiance Waistcord (278986) | 8.5 |  |  |  | 8.5 | top |  |
+| 3 | Belt of Restorative Gales (278272) | 8.0 |  |  |  | 8.0 | top, current |  |
+| 4 | Virtuous Cord (226954) | 4.8 |  |  | 3.1 | 7.8 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 5 | Devout Belt (16696) | 5.5 |  |  | 2.3 | 7.7 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 6 | Belt of the Archmage (18405) | 7.1 |  |  |  | 7.1 | top, guide |  |
+| 7 | Magister's Belt (16685) | 4.7 |  |  | 2.3 | 7.0 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Dreadmist Belt (16702) | 4.2 |  |  | 2.3 | 6.5 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 9 | Knowledge of the Timbermaw (228190) | 6.3 |  |  |  | 6.3 | top |  |
+| 10 | Magician's Cord (272393) | 6.3 |  |  |  | 6.3 | top |  |
+| 11 | Stagspeaker Sash (279491) | 6.1 |  |  |  | 6.1 | top |  |
+| 12 | Deeproar Cord (280011) | 6.0 |  |  |  | 6.0 | top |  |
+| 13 | Defiler's Cloth Girdle (20163) | 4.7 |  |  | 1.0 | 5.7 | top |  |
+| 14 | Sash of the Broodmother (278548) | 5.6 |  |  |  | 5.6 | top, guide |  |
+| 15 | Wisdom of the Timbermaw (19047) | 5.5 |  |  |  | 5.5 | top, guide |  |
+| 16 | Whipvine Cord (18327) | 5.3 |  |  |  | 5.3 | top, guide |  |
+| 17 | Grimgore Noose (13403) | 5.1 |  |  |  | 5.1 | top |  |
+| 18 | Dawnspire Cord (12466) | 5.0 |  |  |  | 5.0 | top |  |
+| 19 | Elunarian Belt (14465) | 4.8 |  |  |  | 4.8 | top |  |
+| 20 | High Councillor's Sash of the Prophet (10144, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 21 | Master's Belt of the Prophet (10255, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 22 | Eternal Cord of the Prophet (14337, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 23 | Cincture of Possession (278428) | 4.4 |  |  |  | 4.4 | top |  |
+| 24 | Thuzadin Sash (18740) | 4.2 |  |  |  | 4.2 | top |  |
+| 25 | Elegant Belt of the Prophet (10216, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 26 | Resplendent Belt of the Prophet (14327, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 27 | Webwoven Sash (278659) | 4.2 |  |  |  | 4.2 | top |  |
+| 28 | Dustfeather Sash (12589) | 4.1 |  |  |  | 4.1 | top |  |
+| 29 | Defiler's Cloth Girdle (20165) | 4.1 |  |  |  | 4.1 | top |  |
+| 30 | Bonecaster's Belt of the Prophet (14304, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 31 | Celestial Belt of the Prophet (14309, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 32 | Clutch of Andros (13956) | 3.8 |  |  |  | 3.8 | top |  |
+| 33 | Makeshift Belt (279473) | 3.7 |  |  |  | 3.7 | top |  |
+| 34 | Councillor's Sash of the Prophet (10103, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 35 | Mystical Belt of the Prophet (10180, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 36 | Gilded Waistcord (254081) | 3.6 |  |  |  | 3.6 | top, guide |  |
+| 37 | Opulent Belt of the Prophet (14286, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 38 | Arachnidian Girdle of the Prophet (14289, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 39 | Penitent's Cinch (272394) | 3.4 |  |  |  | 3.4 | top, guide |  |
+| 40 | Serenity Belt (13144) | 3.4 |  |  |  | 3.4 | top |  |
+| 41 | Frostwolf Cloth Belt (19090) | 3.4 |  |  |  | 3.4 | top |  |
+| 42 | Ogre Sorcerer Belt (282074) | 3.3 |  |  |  | 3.3 | top |  |
+| 43 | Arcane Sash (8291) | 3.2 |  |  |  | 3.2 | top |  |
+| 44 | Satyrmane Sash (17755) | 3.1 |  |  |  | 3.1 | top |  |
+| 45 | Ancestral Waistcord (281260) | 3.1 |  |  |  | 3.1 | top |  |
+| 48 | Ironweave Belt (22306) | 2.2 |  |  | 0.7 | 2.9 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 53 | Earthenweave Cord (254077) | 2.6 |  |  |  | 2.6 | guide |  |
 
-## finger (61 of 635 options)
+## legs (47 of 396 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Warden's Signet of Brilliance (275982) | 3.1 |  |  |  | 3.1 | top |  |
-| 2 | Watcher's Signet of Brilliance (275977) | 2.9 |  |  |  | 2.9 | top |  |
-| 3 | Don Mauricio's Band of Domination (22433) | 2.6 |  |  |  | 2.6 | top |  |
-| 4 | Tracker's Signet of Brilliance (275973) | 2.5 |  |  |  | 2.5 | top |  |
-| 5 | Initiate's Signet of Brilliance (275969) | 2.4 |  |  |  | 2.4 | top |  |
-| 6 | Dragonslayer's Signet (18403) | 2.3 |  |  |  | 2.3 | top |  |
-| 7 | Loop of Lingering Echoes (278433) | 1.8 |  |  |  | 1.8 | top |  |
-| 8 | Painweaver Band (13098) | 1.8 |  |  |  | 1.8 | top |  |
-| 9 | Band of the Penitent (13217) | 1.8 |  |  |  | 1.8 | top |  |
-| 10 | Don Julio's Band (19325) | 1.8 |  |  |  | 1.8 | top |  |
-| 11 | Don Rodrigo's Band (21563) | 1.8 |  |  |  | 1.8 | top |  |
-| 12 | Ring of Last Light (278311) | 1.8 |  |  |  | 1.8 | top |  |
-| 13 | Ring of Violet Diamonds (278921) | 1.5 |  |  |  | 1.5 | top |  |
-| 14 | Eye of Orgrimmar (12545) | 1.4 |  |  |  | 1.4 | top |  |
-| 15 | Signet of Darkhallow (278981) | 1.2 |  |  |  | 1.2 | top |  |
-| 16 | Darkened Apotheosis Signet (280213) | 1.2 |  |  |  | 1.2 | top |  |
-| 17 | Band of the Bound Wyrm (278395) | 1.1 |  |  |  | 1.1 | top |  |
-| 18 | Fordring's Seal (16058) | 1.1 |  |  |  | 1.1 | top, guide |  |
-| 19 | Nighthunt Signet (278547) | 1.1 |  |  |  | 1.1 | top |  |
-| 20 | Amalgam's Band (22326) | 1.0 |  |  |  | 1.0 | top |  |
-| 21 | Ring of Feral Hunger (279512) | 1.0 |  |  |  | 1.0 | top |  |
-| 22 | Rune Band of Wizardry (22339) | 1.0 |  |  |  | 1.0 | top |  |
-| 23 | Blood of the Martyr (17045) | 0.9 |  |  |  | 0.9 | top |  |
-| 24 | Deep Rooted Ring (19109) | 0.9 |  |  |  | 0.9 | top |  |
-| 25 | Dark Iron Signet (270119) | 0.9 |  |  |  | 0.9 | top |  |
-| 26 | Channeler's Ring (272406) | 0.7 |  |  |  | 0.7 | top |  |
-| 27 | Seal of Rivendare (13345) | 0.6 |  |  |  | 0.6 | top |  |
-| 28 | Maiden's Circle (13001) | 0.6 |  |  |  | 0.6 | top |  |
-| 29 | Runed Ring of Intellect (862, suffix 214) | 0.6 |  |  |  | 0.6 | top |  |
-| 30 | Band of Rumination (18103) | 0.5 |  |  |  | 0.5 | top |  |
-| 31 | Opal Ring of the Sorcerer (11980, suffix 990403) | 0.5 |  |  |  | 0.5 | top |  |
-| 32 | Prismatic Band of the Sorcerer (12017, suffix 990403) | 0.5 |  |  |  | 0.5 | top |  |
-| 33 | Peridot Circle of the Sorcerer (11979, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 34 | Vermilion Band of the Sorcerer (11992, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 35 | Granite Ring of the Sorcerer (12005, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 36 | Jungle Ring of the Sorcerer (12016, suffix 990415) | 0.5 |  |  |  | 0.5 | top |  |
-| 37 | Flame Seared Signet (282080) | 0.5 |  |  |  | 0.5 | top |  |
-| 38 | Jasper Link of the Sorcerer (11978, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 39 | Quicksilver Ring of the Sorcerer (11991, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 40 | Obsidian Band of the Sorcerer (12004, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 41 | Swamp Ring of the Sorcerer (12015, suffix 990227) | 0.4 |  |  |  | 0.4 | top |  |
-| 42 | Dark Iron Ring of the Sorcerer (11945, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 44 | Selenium Loop of the Sorcerer (11990, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 45 | Marble Circle of the Sorcerer (12002, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 46 | Arctic Ring of the Sorcerer (12014, suffix 990237) | 0.4 |  |  |  | 0.4 | top |  |
-| 47 | Band of the Damned (276073) | 0.4 |  |  |  | 0.4 | guide |  |
-| 52 | Jereman's Bauble (275738) | 0.3 |  |  |  | 0.3 | guide |  |
-| 54 | Band of Mending (22334) | 0.1 |  |  |  | 0.1 | guide |  |
-| 75 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 130 | Band of Bossman (286428) | -0.0 |  |  |  | -0.0 | guide |  |
-| 132 | Blessed Band of Light (272407) | -0.1 |  |  |  | -0.1 | guide |  |
-| 134 | Bloodclot Band (22257) | -0.3 |  |  |  | -0.3 | guide |  |
-| 139 | Royal Seal of Alexis (18022) | -0.4 |  |  |  | -0.4 | guide |  |
-| 140 | Votive Ring (278519) | -0.4 |  |  |  | -0.4 | guide |  |
-| 143 | Emerald Flame Ring (18395) | -0.6 |  |  |  | -0.6 | guide |  |
-| 144 | The Postmaster's Seal (13392) | -0.6 |  |  |  | -0.6 | guide: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
-| 145 | Astraea's Promise (278498) | -0.6 |  |  |  | -0.6 | current |  |
-| 149 | Watcher's Signet of Resolve (275979) | -0.7 |  |  |  | -0.7 | guide |  |
-| 151 | Rosewine Circle (13178) | -0.8 |  |  |  | -0.8 | guide |  |
-| 153 | Warden's Signet of Resolve (275983) | -0.8 |  |  |  | -0.8 | current |  |
-| 163 | Ring of Nature's Cycles (275740) | -1.2 |  |  |  | -1.2 | guide |  |
+| 1 | Leggings of Conviction (280915) | 7.7 |  |  | 3.3 | 11.0 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 2 | Pants of Conviction (280922) | 9.2 |  |  | 1.1 | 10.4 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 3 | Leggings of Conviction (273924) | 6.9 |  |  | 3.3 | 10.2 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 4 | Virtuous Skirt (226946) | 6.6 |  |  | 3.1 | 9.7 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 5 | Lucid Slumber Leggings (278448) | 9.2 |  |  |  | 9.2 | top, current | yes |
+| 6 | Pants of Conviction (273920) | 8.0 |  |  | 1.1 | 9.1 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 7 | Virtuous Leggings (226956) | 6.0 |  |  | 3.1 | 9.1 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 8 | Devout Skirt (16694) | 6.4 |  |  | 2.3 | 8.7 | top, guide: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 9 | Legwraps of Gathering Flame (278970) | 8.6 |  |  |  | 8.6 | top |  |
+| 10 | Moonscribe Trousers (278520) | 8.4 |  |  |  | 8.4 | top |  |
+| 11 | Padre's Trousers (18386) | 8.2 |  |  |  | 8.2 | top, guide |  |
+| 12 | Dreadmist Leggings (16699) | 5.4 |  |  | 2.3 | 7.7 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 13 | Moonwoven Leggings (278203) | 7.6 |  |  |  | 7.6 | top, guide |  |
+| 14 | Magister's Leggings (16687) | 5.3 |  |  | 2.3 | 7.5 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 15 | The Postmaster's Trousers (13389) | 6.2 |  |  | 1.2 | 7.4 | top, unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 16 | Outrider's Silk Leggings (22747) | 6.8 |  |  |  | 6.8 | top |  |
+| 17 | Wildweave Pants (278389) | 6.3 |  |  |  | 6.3 | top |  |
+| 18 | High Councillor's Pants of the Prophet (10141, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 19 | Master's Leggings of the Prophet (10252, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 20 | Eternal Sarong of the Prophet (14334, suffix 990561) | 6.1 |  |  |  | 6.1 | top |  |
+| 21 | Dreadspun Legwraps (278934) | 6.0 |  |  |  | 6.0 | top |  |
+| 22 | Elegant Leggings of the Prophet (10217, suffix 990571) | 6.0 |  |  |  | 6.0 | top |  |
+| 23 | Spiritshroud Leggings (12965) | 6.0 |  |  |  | 6.0 | top |  |
+| 24 | Necropile Leggings (14632) | 5.2 |  |  | 0.7 | 5.9 | top |  |
+| 25 | Sacred Cloth Leggings (18745) | 5.9 |  |  |  | 5.9 | top |  |
+| 26 | Celestial Kilt of the Prophet (14315, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 27 | Resplendent Sarong of the Prophet (14324, suffix 990539) | 5.7 |  |  |  | 5.7 | top |  |
+| 28 | Kilt of the Atal'ai Prophet (10807) | 5.7 |  |  |  | 5.7 | top |  |
+| 29 | Councillor's Pants of the Prophet (10101, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 30 | Bonecaster's Sarong of the Prophet (14305, suffix 990530) | 5.5 |  |  |  | 5.5 | top |  |
+| 31 | Skullsmoke Pants (14577) | 5.4 |  |  |  | 5.4 | top |  |
+| 32 | Senior Designer's Pantaloons (11841) | 5.2 |  |  |  | 5.2 | top, guide |  |
+| 33 | Mystical Leggings of the Prophet (10177, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 34 | Arachnidian Legguards of the Prophet (14295, suffix 990511) | 5.2 |  |  |  | 5.2 | top |  |
+| 35 | Duskwoven Pants of the Prophet (10064, suffix 990484) | 5.1 |  |  |  | 5.1 | top |  |
+| 36 | Opulent Leggings of the Prophet (14283, suffix 990484) | 5.1 |  |  |  | 5.1 | top |  |
+| 37 | Incanter's Pantaloons (270127) | 5.0 |  |  |  | 5.0 | top |  |
+| 38 | Gaea's Leggings of the Prophet (14274, suffix 990499) | 4.8 |  |  |  | 4.8 | top |  |
+| 39 | Skyshroud Leggings (13170) | 4.7 |  |  |  | 4.7 | top |  |
+| 40 | Hippogryph Down Leggings (284847) | 4.7 |  |  |  | 4.7 | top |  |
+| 41 | Abjurer's Pants of the Prophet (9942, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 42 | Haunting Specter Leggings (11929) | 4.5 |  |  |  | 4.5 | top |  |
+| 43 | Venomshroud Leggings (14444) | 4.0 |  |  |  | 4.0 | top |  |
+| 44 | Elunarian Sarong (14462) | 4.0 |  |  |  | 4.0 | top |  |
+| 45 | Dalewind Trousers (13008) | 3.9 |  |  |  | 3.9 | top |  |
+| 48 | Ironweave Pants (22303) | 3.0 |  |  | 0.7 | 3.7 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 50 | Mooncloth Leggings (14137) | 3.7 |  |  |  | 3.7 | guide |  |
 
-## trinket (75 of 121 options)
+## feet (49 of 371 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Infernal Lasso (219345) | 0.6 | 10.8 |  |  | 11.4 | top, guide |  |
-| 2 | Inverted Stopwatch (278975) | 6.5 |  |  |  | 6.5 | top |  |
-| 3 | Barov Peasant Caller (14022) | 0.0 | 4.9 |  |  | 4.9 | top |  |
-| 4 | Everlook Pathcarver (274759) | 0.0 | 4.7 |  |  | 4.7 | top |  |
-| 5 | Second Wind (11819) | 0.4 | 4.2 |  |  | 4.6 | top, guide |  |
-| 6 | Serenity Field (272439) | 0.6 | 2.6 |  |  | 3.3 | top, guide |  |
-| 7 | Smokey's Lighter (13171) | 0.0 | 2.8 |  |  | 2.8 | top |  |
-| 8 | Weakness Analyzer (272438) | 1.4 | 1.4 |  |  | 2.7 | top |  |
-| 9 | Darkmoon Card: Blue Dragon (19288) | 0.0 | 1.9 |  |  | 1.9 | top, current |  |
-| 10 | Blackhand's Breadth (13965) | 1.8 |  |  |  | 1.8 | top |  |
-| 11 | Eye of the Beast (13968) | 1.8 |  |  |  | 1.8 | top |  |
-| 12 | Jewel of the Guard Captain (270225) | 1.5 |  |  |  | 1.5 | top |  |
-| 13 | Chained Essence of Eranikus (10455) | 0.0 | 1.4 |  |  | 1.4 | top |  |
-| 14 | Briarwood Reed (12930) | 1.1 |  |  |  | 1.1 | top |  |
-| 15 | Zarla's Snack Pouch (276744) | 0.8 |  |  |  | 0.8 | top, guide |  |
-| 16 | Royal Seal of Eldre'Thalas (18469) | 0.6 |  |  |  | 0.6 | top, current |  |
-| 17 | Uther's Strength (11302) | 0.5 |  |  |  | 0.5 | top, guide |  |
-| 18 | Lifestone (833) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 20 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 21 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 23 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 24 | Demon's Blood (10779) | 0.0 |  |  |  | 0.0 | top |  |
-| 25 | Carrot on a Stick (11122) | 0.0 |  |  |  | 0.0 | top |  |
-| 26 | Force of Will (11810) | 0.0 |  |  |  | 0.0 | top |  |
-| 29 | Heart of the Scale (13164) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 32 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 33 | Cannonball Runner (13382) | 0.0 |  |  |  | 0.0 | top |  |
-| 34 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 38 | Prismcharm (15867) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 39 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 40 | Arcanite Dragonling (16022) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 41 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 42 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 43 | Mark of Resolution (17759) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 45 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 46 | Frostwolf Insignia Rank 3 (17906) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 47 | Frostwolf Insignia Rank 4 (17907) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 48 | Frostwolf Insignia Rank 5 (17908) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 49 | Frostwolf Insignia Rank 6 (17909) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 52 | Counterattack Lodestone (18537) | 0.0 |  |  |  | 0.0 | top |  |
-| 53 | Gyrofreeze Ice Reflector (18634) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 54 | Major Recombobulator (18637) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 55 | Hyper-Radiant Flame Reflector (18638) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 56 | Ultra-Flash Shadow Reflector (18639) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 57 | Dimensional Ripper - Everlook (18984) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 58 | Ultrasafe Transporter: Gadgetzan (18986) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 59 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 61 | Luffa (19141) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 62 | Darkmoon Card: Heroism (19287) | 0.0 |  |  |  | 0.0 | top |  |
-| 63 | Darkmoon Card: Maelstrom (19289) | 0.0 |  |  |  | 0.0 | top |  |
-| 64 | Darkmoon Card: Twisting Nether (19290) | 0.0 |  |  |  | 0.0 | top |  |
-| 66 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 67 | Defiler's Talisman (20072) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 68 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 69 | Earthen Sigil (20525) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 70 | Defiler's Talisman (21115) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 71 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
-| 72 | Draconic Infused Emblem (22268) | 0.0 |  |  |  | 0.0 | top |  |
-| 74 | Failsafe Phylactery (191312) | 0.0 |  |  |  | 0.0 | top |  |
-| 76 | EZ-Thro Field Transporter: Gadgetzan (260819) | 0.0 |  |  |  | 0.0 | top |  |
-| 78 | EZ and SAF Field Transporter: Mt. Hyjal (260821) | 0.0 |  |  |  | 0.0 | top |  |
-| 80 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | top, unvalued: set not in the sim |  |
-| 83 | Adaptive Combat Assistant (272437) | 0.0 |  |  |  | 0.0 | top |  |
-| 84 | Defender's Grip Stabilizer (272440) | 0.0 |  |  |  | 0.0 | top |  |
-| 86 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | guide |  |
-| 90 | Fingerbreaker Stamp (276743) | 0.0 |  |  |  | 0.0 | top |  |
-| 98 | Bark of the Scale (278476) | 0.0 |  |  |  | 0.0 | top |  |
-| 102 | Bolt's Charged Eyeball (280032) | 0.0 |  |  |  | 0.0 | top |  |
-| 103 | Behemoth Bones (280065) | 0.0 |  |  |  | 0.0 | top |  |
-| 104 | Flamebreak Talisman (280071) | 0.0 |  |  |  | 0.0 | top |  |
-| 112 | Darkspear Voodoo Seal (272061) | -1.2 |  |  |  | -1.2 | guide |  |
-| 115 | Ankh of Life (1713) | -1.5 |  |  |  | -1.5 | guide: unmodelled use |  |
-| 116 | Shard of the Scale (17064) | -2.0 |  |  |  | -2.0 | guide |  |
-| 120 | Mindtap Talisman (18371) | -1.5 | -8.0 |  |  | -9.5 | guide |  |
-| 121 | Burst of Knowledge (11832) | -2.0 | -10.4 |  |  | -12.4 | guide |  |
+| 1 | Boots of Conviction (280914) | 6.7 |  |  | 3.3 | 9.9 | top, guide: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 2 | Virtuous Sandals (226952) | 6.1 |  |  | 3.1 | 9.1 | top, guide: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 3 | Boots of Conviction (273927) | 5.7 |  |  | 3.3 | 9.0 | top, unvalued: Vestments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 4 | Virtuous Slippers (226959) | 5.7 |  |  | 3.1 | 8.8 | top, unvalued: Vestments of the Virtuous: 4 piece bonus not modelled |  |
+| 5 | Sayaadstep Sandals (278556) | 8.3 |  |  |  | 8.3 | top |  |
+| 6 | Footwraps of Serenity (278455) | 7.9 |  |  |  | 7.9 | top, current |  |
+| 7 | Magister's Boots (16682) | 4.6 |  |  | 2.3 | 6.9 | top, unvalued: Magister's Regalia: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 8 | Moonstep Slippers (278306) | 6.6 |  |  |  | 6.6 | top, guide |  |
+| 9 | Incandescent Mooncloth Boots (227862) | 6.5 |  |  |  | 6.5 | top |  |
+| 10 | Devout Sandals (16691) | 4.1 |  |  | 2.3 | 6.4 | top, unvalued: Vestments of the Devout: 4 piece bonus not modelled, 5 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 11 | Treads of Conviction (280921) | 5.0 |  |  | 1.1 | 6.1 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 12 | Blackthorne Boots (278501) | 5.6 |  |  |  | 5.6 | top, guide |  |
+| 13 | Treads of Conviction (273923) | 4.3 |  |  | 1.1 | 5.4 | top, unvalued: Raiments of Conviction: 3 piece bonus not modelled, 5 piece bonus clashes |  |
+| 14 | Footpads of Final Judgment (278976) | 5.4 |  |  |  | 5.4 | top |  |
+| 15 | Mooncloth Boots (15802) | 5.4 |  |  |  | 5.4 | top, guide |  |
+| 16 | The Postmaster's Treads (13391) | 4.2 |  |  | 1.2 | 5.4 | top, unvalued: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 17 | Ogreseer Tower Boots (13282) | 5.3 |  |  |  | 5.3 | top, guide |  |
+| 18 | Footwraps of the Fallen Watch (278254) | 5.2 |  |  |  | 5.2 | top |  |
+| 19 | Dreadmist Sandals (16704) | 2.9 |  |  | 2.3 | 5.2 | top, unvalued: Dreadmist Raiment: 4 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 20 | Boots of the Full Moon (18507) | 5.0 |  |  |  | 5.0 | top, guide |  |
+| 21 | Faith Healer's Boots (22247) | 4.9 |  |  |  | 4.9 | top, guide |  |
+| 22 | Master's Boots of the Prophet (10247, suffix 990449) | 4.6 |  |  |  | 4.6 | top |  |
+| 23 | Dragonrider Boots (18102) | 4.6 |  |  |  | 4.6 | top |  |
+| 24 | High Councillor's Boots of the Prophet (10137, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 25 | Eternal Boots of the Prophet (14329, suffix 990456) | 4.5 |  |  |  | 4.5 | top |  |
+| 26 | Necropile Boots (14631) | 3.7 |  |  | 0.7 | 4.4 | top |  |
+| 27 | Soot Encrusted Footwear (22245) | 4.2 |  |  |  | 4.2 | top |  |
+| 28 | Elegant Boots of the Prophet (10211, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 29 | Celestial Slippers of the Prophet (14310, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 30 | Resplendent Boots of the Prophet (14319, suffix 990394) | 4.2 |  |  |  | 4.2 | top |  |
+| 31 | Wolfrunner Shoes (13101) | 4.1 |  |  |  | 4.1 | top |  |
+| 32 | Tattered Sandals (274721) | 3.9 |  |  |  | 3.9 | top |  |
+| 33 | Omnicast Boots (11822) | 3.9 |  |  |  | 3.9 | top |  |
+| 34 | Councillor's Boots of the Prophet (10095, suffix 990430) | 3.9 |  |  |  | 3.9 | top |  |
+| 35 | Kayser's Boots of Precision (22231) | 3.9 |  |  |  | 3.9 | top |  |
+| 36 | Coldstone Slippers (18697) | 3.9 |  |  |  | 3.9 | top |  |
+| 37 | Shriekstep Slippers (278463) | 3.8 |  |  |  | 3.8 | top |  |
+| 38 | Gilded Sandals (254107) | 3.8 |  |  |  | 3.8 | top |  |
+| 39 | Vinerot Sandals (17748) | 3.8 |  |  |  | 3.8 | top |  |
+| 40 | Mystical Boots of the Prophet (10179, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 41 | Bonecaster's Boots of the Prophet (14299, suffix 990435) | 3.7 |  |  |  | 3.7 | top |  |
+| 42 | Duskwoven Sandals of the Prophet (10058, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 43 | Opulent Boots of the Prophet (14285, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 44 | Arachnidian Footpads of the Prophet (14290, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 45 | Defiler's Cloth Boots (20159) | 2.5 |  |  | 1.0 | 3.5 | top |  |
+| 46 | Ironweave Boots (22311) | 2.2 |  |  | 0.7 | 2.9 | unvalued: Ironweave Battlesuit: 4 piece bonus not modelled, 6 piece bonus not modelled, 8 piece bonus not modelled |  |
+| 48 | Naturopathy Footpads (287038) | 2.8 |  |  |  | 2.8 | guide |  |
+| 49 | Swarmtender's Footpads (275609) | 2.7 |  |  |  | 2.7 | guide |  |
+| 68 | Stormcloth Boots (10039) | 1.5 |  |  |  | 1.5 | unvalued: set not in the sim |  |
 
-## mainhand (68 of 555 options)
+## finger (50 of 635 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Parallax (278671) | 15.1 |  |  |  | 15.1 | top, top two-hand |  |
-| 2 | Soulrip Staff (278229) | 10.9 |  |  |  | 10.9 | top, top two-hand |  |
-| 3 | Ironbark Staff (20220) | 10.2 |  |  |  | 10.2 | top, top two-hand |  |
-| 4 | Headmaster's Charge (13937) | 4.2 | 4.7 |  |  | 8.9 | top, top two-hand |  |
-| 5 | Mindfang (20214) | 8.4 |  |  |  | 8.4 | top, top one-hand |  |
-| 6 | Grove Subjugator's Blade (287034) | 8.2 |  |  |  | 8.2 | top, top one-hand |  |
-| 7 | Gallowsbough (278664) | 8.1 |  |  |  | 8.1 | top, top two-hand, guide |  |
-| 8 | Astralthorn Dagger (278454) | 7.4 |  |  |  | 7.4 | top, top one-hand |  |
-| 9 | Stoneflower Staff (18353) | 7.1 |  |  |  | 7.1 | top, top two-hand |  |
-| 10 | Hand of the Zealous (276397) | 6.9 |  |  |  | 6.9 | top, top two-hand |  |
-| 11 | Dream's Divide (279513) | 6.8 |  |  |  | 6.8 | top, top one-hand |  |
-| 12 | Kindling Stave (11750) | 6.3 |  |  |  | 6.3 | top, top two-hand |  |
-| 13 | Rod of the Ogre Magi (18534) | 5.8 |  |  |  | 5.8 | top, top two-hand |  |
-| 14 | Whiteout Staff (19101) | 5.6 |  |  |  | 5.6 | top, top two-hand |  |
-| 15 | Hand of Edward the Odd (2243) | 5.5 |  |  |  | 5.5 | top, top one-hand, guide |  |
-| 16 | Lord Valthalak's Staff of Command (22335) | 5.5 |  |  |  | 5.5 | top, top two-hand |  |
-| 17 | Witchblade (13964) | 5.4 |  |  |  | 5.4 | top, top one-hand |  |
-| 18 | Energetic Rod (18321) | 5.1 |  |  |  | 5.1 | top, top one-hand |  |
-| 19 | Mastersmith's Hammer (18048) | 5.1 |  |  |  | 5.1 | top, top one-hand |  |
-| 20 | Wisepaw Totem (274420) | 5.0 |  |  |  | 5.0 | top, top two-hand |  |
-| 21 | Blood-Etched Blade (11922) | 5.0 |  |  |  | 5.0 | top, top one-hand |  |
-| 22 | Spire of the Stoneshaper (12532) | 4.8 |  |  |  | 4.8 | top, top two-hand, unvalued: unmodelled use |  |
-| 23 | Darkspear Insurgent's Spellblade (272083) | 4.8 |  |  |  | 4.8 | top, top one-hand |  |
-| 24 | Enchantresses' Spire (287025) | 4.7 |  |  |  | 4.7 | top, top two-hand |  |
-| 25 | Blade of Eternal Darkness (17780) | 4.7 |  |  |  | 4.7 | top, top one-hand |  |
-| 26 | Elderwild Construction Hammer (281586) | 4.6 |  |  |  | 4.6 | top, top one-hand |  |
-| 27 | Bloodstrike Dagger of Magic (15247, suffix 990634) | 4.3 |  |  |  | 4.3 | top, top one-hand |  |
-| 28 | Brutehammer of Magic (15267, suffix 990707) | 4.3 |  |  |  | 4.3 | top, top two-hand |  |
-| 29 | Fierce Mauler of Magic (15266, suffix 990701) | 4.1 |  |  |  | 4.1 | top, top two-hand |  |
-| 30 | Corrupted Blackwood Staff (20724) | 4.1 |  |  |  | 4.1 | top, top two-hand |  |
-| 31 | Sarah's Guide (17004) | 4.1 |  |  |  | 4.1 | top, top two-hand |  |
-| 32 | Hammer of Divine Might (22333) | 4.0 |  |  |  | 4.0 | top, top two-hand |  |
-| 33 | Darkspear Insurgent's Spellblade (272084) | 4.0 |  |  |  | 4.0 | top, top one-hand |  |
-| 34 | Matron's Call (278551) | 4.0 |  |  |  | 4.0 | top, top one-hand, current |  |
-| 35 | Solstice Staff of Magic (15278, suffix 990713) | 4.0 |  |  |  | 4.0 | top, top two-hand |  |
-| 36 | Demon Blade of Magic (15246, suffix 990626) | 3.9 |  |  |  | 3.9 | top, top one-hand |  |
-| 37 | Trindlehaven Staff (13161) | 3.8 |  |  |  | 3.8 | top, top two-hand |  |
-| 38 | Painbringer of Magic (15265, suffix 990697) | 3.8 |  |  |  | 3.8 | top |  |
-| 39 | Magus Long Staff of Magic (15276, suffix 990697) | 3.8 |  |  |  | 3.8 | top, top two-hand |  |
-| 40 | Barkskin Scepter (275293) | 3.8 |  |  |  | 3.8 | top, top one-hand |  |
-| 41 | Nanaya's Control Spire (280023) | 3.7 |  |  |  | 3.7 | top |  |
-| 42 | Fang of the Forlorn (278223) | 3.7 |  |  |  | 3.7 | top, top one-hand, guide |  |
-| 43 | Backbreaker of Magic (15264, suffix 990691) | 3.7 |  |  |  | 3.7 | top |  |
-| 44 | Blesswind Hammer of Magic (15229, suffix 990618) | 3.6 |  |  |  | 3.6 | top, top one-hand |  |
-| 45 | The Hammer of Grace (11923) | 3.6 |  |  |  | 3.6 | top, top one-hand, guide |  |
-| 46 | The Unstoppable Force (19323) | 3.5 |  |  |  | 3.5 | unvalued: unmodelled chance on hit |  |
-| 48 | Bough of the World Tree (266152) | 3.4 |  |  |  | 3.4 | guide |  |
-| 50 | Horn of Antilos (284283) | 3.3 |  |  |  | 3.3 | top one-hand |  |
-| 51 | Glowing Brightwood Staff (812) | 3.3 |  |  |  | 3.3 | guide |  |
-| 54 | Smashing Star of Magic (15228, suffix 990610) | 3.3 |  |  |  | 3.3 | top one-hand |  |
-| 60 | Gift of the Elven Magi (13360) | 3.1 |  |  |  | 3.1 | guide |  |
-| 62 | Charstone Dirk (17710) | 2.9 |  |  |  | 2.9 | guide |  |
-| 69 | Hammer of Revitalization (22315) | 2.6 |  |  |  | 2.6 | guide |  |
-| 70 | Masterwork Crimson Hammer (276404) | 2.4 |  |  |  | 2.4 | guide |  |
-| 73 | Lorespinner (18491) | 2.3 |  |  |  | 2.3 | guide |  |
-| 84 | Staff of Metanoia (22394) | 1.2 |  |  |  | 1.2 | guide |  |
-| 100 | Julie's Dagger (6660) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 108 | Enchanted Azsharite Felbane Dagger (10697) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 109 | Enchanted Azsharite Felbane Staff (10698) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 111 | Fist of the Damned (10804) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 114 | Dark Iron Pulverizer (11608) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 121 | The Judge's Gavel (12528) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 128 | Serenity (12781) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 132 | Hammer of the Titans (12796) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 154 | Princess Theradras' Scepter (17766) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 155 | Fist of Stone (17943) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
-| 195 | Fist of Stone (17733) | -0.6 |  |  |  | -0.6 | unvalued: unmodelled chance on hit |  |
-| 196 | Redemption (22406) | -0.7 |  |  |  | -0.7 | guide |  |
+| 1 | Astraea's Promise (278498) | 5.9 |  |  |  | 5.9 | top, current |  |
+| 2 | Dragonslayer's Signet (18403) | 5.1 |  |  |  | 5.1 | top |  |
+| 3 | Votive Ring (278519) | 5.0 |  |  |  | 5.0 | top, guide |  |
+| 4 | Amalgam's Band (22326) | 4.4 |  |  |  | 4.4 | top |  |
+| 5 | Darkened Apotheosis Signet (280213) | 4.3 |  |  |  | 4.3 | top |  |
+| 6 | Loop of Lingering Echoes (278433) | 4.2 |  |  |  | 4.2 | top |  |
+| 7 | Seal of Rivendare (13345) | 4.0 |  |  |  | 4.0 | top |  |
+| 8 | Emerald Flame Ring (18395) | 4.0 |  |  |  | 4.0 | top, guide |  |
+| 9 | Jereman's Bauble (275738) | 3.9 |  |  |  | 3.9 | top, guide |  |
+| 10 | Malefactor's End (260218) | 3.9 |  |  |  | 3.9 | top |  |
+| 11 | Band of Mending (22334) | 3.8 |  |  |  | 3.8 | top, guide |  |
+| 12 | Band of the Damned (276073) | 3.8 |  |  |  | 3.8 | top, guide |  |
+| 13 | Warden's Signet of Brilliance (275982) | 3.8 |  |  |  | 3.8 | top |  |
+| 14 | The Postmaster's Seal (13392) | 2.6 |  |  | 1.2 | 3.8 | top, guide: The Postmaster: 2 piece bonus not modelled, 4 piece bonus not modelled |  |
+| 15 | Band of Rumination (18103) | 3.7 |  |  |  | 3.7 | top |  |
+| 16 | Warden's Signet of Resolve (275983) | 3.7 |  |  |  | 3.7 | top, current |  |
+| 17 | Opal Ring of the Prophet (11980, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 18 | Prismatic Band of the Prophet (12017, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 19 | Watcher's Signet of Brilliance (275977) | 3.5 |  |  |  | 3.5 | top |  |
+| 20 | Fordring's Seal (16058) | 3.5 |  |  |  | 3.5 | top, guide |  |
+| 21 | Channeler's Ring (272406) | 3.5 |  |  |  | 3.5 | top |  |
+| 22 | Ring of Violet Diamonds (278921) | 3.5 |  |  |  | 3.5 | top |  |
+| 23 | Runed Ring of Intellect (862, suffix 214) | 3.3 |  |  |  | 3.3 | top |  |
+| 24 | Peridot Circle of the Prophet (11979, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 25 | Vermilion Band of the Prophet (11992, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 26 | Granite Ring of the Prophet (12005, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 27 | Jungle Ring of the Prophet (12016, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 28 | Maiden's Circle (13001) | 3.3 |  |  |  | 3.3 | top |  |
+| 29 | Don Mauricio's Band of Domination (22433) | 3.2 |  |  |  | 3.2 | top |  |
+| 30 | Emperor's Seal of Intellect (11934, suffix 384) | 3.2 |  |  |  | 3.2 | top |  |
+| 31 | Tracker's Signet of Brilliance (275973) | 3.2 |  |  |  | 3.2 | top |  |
+| 32 | Watcher's Signet of Resolve (275979) | 3.2 |  |  |  | 3.2 | top, guide |  |
+| 33 | Rosewine Circle (13178) | 3.1 |  |  |  | 3.1 | top, guide |  |
+| 34 | Ring of Demonic Guile (18314) | 3.1 |  |  |  | 3.1 | top |  |
+| 35 | Jasper Link of the Prophet (11978, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 36 | Quicksilver Ring of the Prophet (11991, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 37 | Obsidian Band of the Prophet (12004, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 38 | Swamp Ring of the Prophet (12015, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 39 | Bloodclot Band (22257) | 3.0 |  |  |  | 3.0 | top, guide |  |
+| 40 | Signet of Darkhallow (278981) | 3.0 |  |  |  | 3.0 | top |  |
+| 41 | Drakeclaw Band of Intellect (10795, suffix 383) | 3.0 |  |  |  | 3.0 | top |  |
+| 42 | Initiate's Signet of Brilliance (275969) | 3.0 |  |  |  | 3.0 | top |  |
+| 43 | Ring of Feral Hunger (279512) | 3.0 |  |  |  | 3.0 | top |  |
+| 44 | Magus Ring (13283) | 3.0 |  |  |  | 3.0 | top |  |
+| 45 | Blood of the Martyr (17045) | 2.9 |  |  |  | 2.9 | top |  |
+| 60 | Blessed Band of Light (272407) | 2.6 |  |  |  | 2.6 | guide |  |
+| 63 | Ring of Nature's Cycles (275740) | 2.4 |  |  |  | 2.4 | guide |  |
+| 78 | Royal Seal of Alexis (18022) | 2.0 |  |  |  | 2.0 | guide |  |
+| 83 | Band of Bossman (286428) | 1.8 |  |  |  | 1.8 | guide |  |
+| 113 | Mark of the Dragon Lord (13143) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
 
-## offhand (52 of 530 options)
+## trinket (65 of 116 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Ancient Cornerstone Grimoire (17067) | 0.7 | 2.8 |  |  | 3.5 | top |  |
-| 2 | Therazane's Touch (19315) | 2.2 |  |  |  | 2.2 | top |  |
-| 3 | Obsidian Bauble (18316) | 2.0 |  |  |  | 2.0 | top |  |
-| 4 | Spirit of Aquementas (11904) | 1.6 |  |  |  | 1.6 | top |  |
-| 5 | High Councillor's Scepter of Magic (15941, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 6 | Master's Rod of Magic (15942, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 7 | Eternal Rod of Magic (15989, suffix 990400) | 1.4 |  |  |  | 1.4 | top |  |
-| 8 | Tome of the Lost (22253) | 1.4 |  |  |  | 1.4 | top |  |
-| 9 | Elegant Scepter of Magic (15940, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 10 | Bonecaster's Star of Magic (15986, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 11 | Astral Orb of Magic (15987, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 12 | Resplendent Orb of Magic (15988, suffix 990410) | 1.4 |  |  |  | 1.4 | top |  |
-| 13 | Mystical Orb of Magic (15938, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 14 | Councillor's Scepter of Magic (15939, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 15 | Opulent Scepter of Magic (15984, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 16 | Arachnidian Branch of Magic (15985, suffix 990225) | 1.2 |  |  |  | 1.2 | top |  |
-| 17 | Abjurer's Crystal of Magic (9944, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 18 | Duskwoven Branch of Magic (15936, suffix 990235) | 1.1 |  |  |  | 1.1 | top |  |
-| 19 | Gossamer Rod of Magic (7557, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 20 | Bloodwoven Rod of Magic (15982, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 21 | Gaea's Scepter of Magic (15983, suffix 990205) | 1.1 |  |  |  | 1.1 | top |  |
-| 22 | Despair's End (278405) | 1.0 |  |  |  | 1.0 | top, guide |  |
-| 23 | Glowing Black Orb (20694) | 0.9 |  |  |  | 0.9 | top |  |
-| 24 | Vial of Vile Liquid (284228) | 0.9 |  |  |  | 0.9 | top |  |
-| 25 | Depleted Eye of Influence (275630) | 0.9 |  |  |  | 0.9 | top |  |
-| 26 | Brightly Glowing Stone (18523) | 0.9 |  |  |  | 0.9 | top, guide |  |
-| 27 | Scepter of Interminable Focus (22329) | 0.8 |  |  |  | 0.8 | top |  |
-| 28 | Flask of Forest Mojo (19115) | 0.7 |  |  |  | 0.7 | top |  |
-| 29 | Tome of the Darkspear Prophecy (272087) | 0.6 |  |  |  | 0.6 | top |  |
-| 30 | Heart of Smoldar (282088) | 0.4 |  |  |  | 0.4 | top |  |
-| 31 | Tome of the Darkspear Prophecy (272088) | 0.4 |  |  |  | 0.4 | top |  |
-| 32 | Magmus Stone (11935) | 0.3 |  |  |  | 0.3 | top |  |
-| 33 | Enthralled Sphere (11625) | 0.1 |  |  |  | 0.1 | top |  |
-| 34 | Spellbound Tome (18695) | 0.0 |  |  |  | 0.0 | top |  |
-| 35 | Drakestone of Intellect (10796, suffix 383) | 0.0 |  |  |  | 0.0 | top |  |
-| 36 | Elunarian Sphere (15968) | 0.0 |  |  |  | 0.0 | top |  |
-| 37 | Imperial Red Scepter (15930) | 0.0 |  |  |  | 0.0 | top |  |
-| 38 | Globe of D'sak (13261) | 0.0 |  |  |  | 0.0 | top |  |
-| 39 | Highborne Star (15967) | 0.0 |  |  |  | 0.0 | top |  |
-| 40 | Tome of Knowledge (13385) | 0.0 |  |  |  | 0.0 | top |  |
-| 41 | Cloud Stone (17737) | 0.0 |  |  |  | 0.0 | top |  |
-| 42 | Tome of the Ice Lord (19310) | 0.0 |  |  |  | 0.0 | top |  |
-| 43 | Basilisk Bone (13030) | 0.0 |  |  |  | 0.0 | top |  |
-| 44 | Father Flame (13371) | 0.0 |  |  |  | 0.0 | top |  |
-| 47 | Furbolg Medicine Pouch (16768) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
-| 48 | Elemental Ember (18672) | 0.0 |  |  |  | 0.0 | top |  |
-| 51 | Testament of Hope (13315) | -0.1 |  |  |  | -0.1 | unvalued: unmodelled use |  |
-| 52 | Lei of the Lifegiver (19312) | -0.2 |  |  |  | -0.2 | current |  |
-| 53 | Tome of Divine Right (22319) | -0.2 |  |  |  | -0.2 | guide |  |
-| 55 | Penelope's Rose (15805) | -0.6 |  |  |  | -0.6 | guide |  |
-| 57 | Thaurissan's Royal Scepter (11928) | -0.7 |  |  |  | -0.7 | guide |  |
-| 68 | Lapidis Tankard of Tidesippe (4696) | -2.1 |  |  |  | -2.1 | unvalued: unmodelled use |  |
+| 1 | Inverted Stopwatch (278975) | 7.7 |  |  |  | 7.7 | top, current |  |
+| 2 | Infernal Lasso (219345) | 0.6 | 3.1 |  |  | 3.7 | top, guide |  |
+| 3 | Blackhand's Breadth (13965) | 2.4 | 0.9 |  |  | 3.3 | top |  |
+| 4 | Everlook Pathcarver (274759) | 0.0 | 3.2 |  |  | 3.2 | top |  |
+| 5 | Burst of Knowledge (11832) | 2.2 | 0.9 |  |  | 3.1 | top, guide |  |
+| 6 | Eye of the Beast (13968) | 2.4 |  |  |  | 2.4 | top |  |
+| 7 | Shard of the Scale (17064) | 2.2 |  |  |  | 2.2 | top, guide |  |
+| 8 | Jewel of the Guard Captain (270225) | 1.8 |  |  |  | 1.8 | top |  |
+| 9 | Shard of the Splithooves (10659) | 1.6 |  |  |  | 1.6 | top |  |
+| 10 | Mindtap Talisman (18371) | 1.6 | -0.1 |  |  | 1.5 | top, guide |  |
+| 11 | Royal Seal of Eldre'Thalas (18469) | 1.4 |  |  |  | 1.4 | top, guide |  |
+| 12 | Darkspear Voodoo Seal (272061) | 1.3 |  |  |  | 1.3 | top, guide |  |
+| 13 | Briarwood Reed (12930) | 1.1 |  |  |  | 1.1 | top |  |
+| 14 | Uther's Strength (11302) | 1.1 |  |  |  | 1.1 | top, guide |  |
+| 15 | Scalding Flamehoof (280074) | 1.1 |  |  |  | 1.1 | top |  |
+| 16 | Ankh of Life (1713) | 1.0 |  |  |  | 1.0 | top, guide |  |
+| 17 | Lucky Shovelnose Tuft (280060) | 0.9 |  |  |  | 0.9 | top |  |
+| 18 | Cannonball Runner (13382) | 0.0 | 0.9 |  |  | 0.9 | top |  |
+| 19 | Zarla's Snack Pouch (276744) | 0.8 |  |  |  | 0.8 | top, guide |  |
+| 20 | Alchemist's Stone (13503) | 0.3 |  |  |  | 0.3 | top |  |
+| 23 | Orb of Deception (1973) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 24 | Nifty Stopwatch (2820) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 26 | Six Demon Bag (7734) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 27 | Chained Essence of Eranikus (10455) | 0.0 |  |  |  | 0.0 | top |  |
+| 28 | Demon's Blood (10779) | 0.0 |  |  |  | 0.0 | top |  |
+| 29 | Carrot on a Stick (11122) | 0.0 |  |  |  | 0.0 | top |  |
+| 30 | Force of Will (11810) | 0.0 |  |  |  | 0.0 | top |  |
+| 36 | Piccolo of the Flaming Fire (13379) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 37 | Ramstein's Lightning Bolts (13515) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 42 | Ragged John's Neverending Cup (15873) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 43 | Frostwolf Insignia Rank 1 (17690) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 44 | Heart of Noxxion (17744) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 47 | Frostwolf Insignia Rank 2 (17905) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 48 | Frostwolf Insignia Rank 3 (17906) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 49 | Frostwolf Insignia Rank 4 (17907) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 50 | Frostwolf Insignia Rank 5 (17908) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 51 | Frostwolf Insignia Rank 6 (17909) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 54 | Counterattack Lodestone (18537) | 0.0 |  |  |  | 0.0 | top |  |
+| 55 | Arena Grand Master (19024) | 0.0 |  |  |  | 0.0 | top |  |
+| 57 | Luffa (19141) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 58 | Darkmoon Card: Heroism (19287) | 0.0 |  |  |  | 0.0 | top |  |
+| 59 | Darkmoon Card: Maelstrom (19289) | 0.0 |  |  |  | 0.0 | top |  |
+| 60 | Darkmoon Card: Twisting Nether (19290) | 0.0 |  |  |  | 0.0 | top |  |
+| 62 | Hook of the Master Angler (19979) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 63 | Defiler's Talisman (20072) | 0.0 |  |  |  | 0.0 | top |  |
+| 64 | Hunting Net (20084) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 65 | Defiler's Talisman (21115) | 0.0 |  |  |  | 0.0 | top |  |
+| 66 | Defender of the Timbermaw (21326) | 0.0 |  |  |  | 0.0 | top, unvalued: unmodelled use |  |
+| 67 | Draconic Infused Emblem (22268) | 0.0 |  |  |  | 0.0 | top |  |
+| 69 | Failsafe Phylactery (191312) | 0.0 |  |  |  | 0.0 | top |  |
+| 72 | Dormant Heart of the Mountain (249473) | 0.0 |  |  |  | 0.0 | top, guide |  |
+| 74 | EZ-Thro Field Transporter: Gadgetzan (260819) | 0.0 |  |  |  | 0.0 | top |  |
+| 76 | EZ and SAF Field Transporter: Mt. Hyjal (260821) | 0.0 |  |  |  | 0.0 | top |  |
+| 77 | Defender of the Barkskin (268873) | 0.0 |  |  |  | 0.0 | top, unvalued: set not in the sim |  |
+| 80 | Adaptive Combat Assistant (272437) | 0.0 |  |  |  | 0.0 | top |  |
+| 81 | Defender's Grip Stabilizer (272440) | 0.0 |  |  |  | 0.0 | top |  |
+| 83 | Heart of the Primeval (274615) | 0.0 |  |  |  | 0.0 | guide |  |
+| 87 | Fingerbreaker Stamp (276743) | 0.0 |  |  |  | 0.0 | top |  |
+| 95 | Bark of the Scale (278476) | 0.0 |  |  |  | 0.0 | top |  |
+| 99 | Bolt's Charged Eyeball (280032) | 0.0 |  |  |  | 0.0 | top |  |
+| 100 | Behemoth Bones (280065) | 0.0 |  |  |  | 0.0 | top |  |
+| 101 | Flamebreak Talisman (280071) | 0.0 |  |  |  | 0.0 | top |  |
+| 109 | Second Wind (11819) | 0.9 | -1.9 |  |  | -0.9 | current |  |
+| 111 | Serenity Field (272439) | 1.3 | -3.1 |  |  | -1.7 | guide |  |
+| 113 | Darkmoon Card: Blue Dragon (19288) | 0.0 | -3.1 |  |  | -3.1 | guide |  |
 
-## ranged (37 of 177 options)
+## mainhand (72 of 559 options)
 
 | rank | item | stats | effects | weapon | set | total current | why | picked |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Sorrow's Reflection (278667) | 1.6 |  |  |  | 1.6 | top |  |
-| 2 | Wand of Forgotten Wails (278226) | 1.1 |  |  |  | 1.1 | top |  |
-| 3 | Tidesong Wand (276735) | 0.9 |  |  |  | 0.9 | top |  |
-| 4 | Bonecreeper Stylus (13938) | 0.8 |  |  |  | 0.8 | top, guide |  |
-| 5 | Lunar Wand of Magic (15283, suffix 990144) | 0.8 |  |  |  | 0.8 | top |  |
-| 6 | Ritssyn's Wand of Bad Mojo (22408) | 0.8 |  |  |  | 0.8 | top, guide |  |
-| 7 | Wand of Pale Light (278305) | 0.7 |  |  |  | 0.7 | top, current | yes |
-| 8 | Oblivion's Touch (18761) | 0.7 |  |  |  | 0.7 | top, guide |  |
-| 9 | Glowstar Rod of Magic (15281, suffix 990148) | 0.7 |  |  |  | 0.7 | top |  |
-| 10 | Dragon Finger of Magic (15282, suffix 990148) | 0.7 |  |  |  | 0.7 | top |  |
-| 11 | Lethtendris's Wand (18301) | 0.7 |  |  |  | 0.7 | top |  |
-| 12 | Greater Eternal Wand (249237) | 0.7 |  |  |  | 0.7 | top |  |
-| 13 | Ivory Wand of Magic (15279, suffix 990189) | 0.6 |  |  |  | 0.6 | top |  |
-| 14 | Wizard's Hand of Magic (15280, suffix 990189) | 0.6 |  |  |  | 0.6 | top |  |
-| 15 | Lesser Eternal Wand (249232) | 0.6 |  |  |  | 0.6 | top |  |
-| 16 | Felflick's Fire Flicker (275837) | 0.6 |  |  |  | 0.6 | top |  |
-| 17 | Noxious Shooter (17745) | 0.4 |  |  |  | 0.4 | top |  |
-| 18 | Sparklance Wand (280031) | 0.4 |  |  |  | 0.4 | top |  |
-| 19 | Stonegaze Wand (282020) | 0.0 |  |  |  | 0.0 | top |  |
-| 20 | Nature's Breath (19118) | 0.0 |  |  |  | 0.0 | top |  |
-| 21 | Stormrager (16997) | 0.0 |  |  |  | 0.0 | top |  |
-| 22 | Rod of Corrosion (10836) | 0.0 |  |  |  | 0.0 | top |  |
-| 23 | Serpentine Skuller (12605) | 0.0 |  |  |  | 0.0 | top |  |
-| 24 | Torch of Austen (13004) | 0.0 |  |  |  | 0.0 | top |  |
-| 25 | Wand of Allistarj (13065) | 0.0 |  |  |  | 0.0 | top |  |
-| 26 | Skul's Ghastly Touch (13396) | 0.0 |  |  |  | 0.0 | top |  |
-| 27 | Smokey's Fireshooter (16993) | 0.0 |  |  |  | 0.0 | top |  |
-| 28 | Wand of Arcane Potency (18338) | 0.0 |  |  |  | 0.0 | top |  |
-| 29 | Wand of Biting Cold (19108) | 0.0 |  |  |  | 0.0 | top |  |
-| 30 | Dreadwhisper's Touch (284070) | 0.0 |  |  |  | 0.0 | top |  |
-| 31 | Satyr's Touch (287036) | 0.0 |  |  |  | 0.0 | top |  |
-| 32 | Wand of Eternal Light (22254) | -0.2 |  |  |  | -0.2 | top, guide |  |
-| 33 | Banshee Finger (13534) | -0.2 |  |  |  | -0.2 | top |  |
-| 34 | Pyric Caduceus (11748) | -0.4 |  |  |  | -0.4 | top |  |
-| 35 | Mana Channeling Wand (18483) | -0.5 |  |  |  | -0.5 | top, guide |  |
-| 36 | Wail of Death (281600) | -0.5 |  |  |  | -0.5 | top |  |
-| 37 | Torch of Light (279246) | -0.9 |  |  |  | -0.9 | top, guide |  |
+| 1 | Parallax (278671) | 23.8 |  |  |  | 23.8 | top, top two-hand |  |
+| 2 | Gallowsbough (278664) | 21.6 |  |  |  | 21.6 | top, top two-hand, current |  |
+| 3 | Bough of the World Tree (266152) | 20.8 |  |  |  | 20.8 | top, top two-hand, guide |  |
+| 4 | Twisted Bough of the World Tree (266151) | 20.0 |  |  |  | 20.0 | top, top two-hand |  |
+| 5 | Soulrip Staff (278229) | 16.1 |  |  |  | 16.1 | top, top two-hand |  |
+| 6 | Glowing Brightwood Staff (812) | 16.0 |  |  |  | 16.0 | top, top two-hand, guide |  |
+| 7 | Key to the Kingdom (228166) | 15.9 |  |  |  | 15.9 | top, top two-hand |  |
+| 8 | Argent Crusader (13249) | 15.4 |  |  |  | 15.4 | top, top two-hand |  |
+| 9 | Hammer of the Grand Crusader (18717) | 15.1 |  |  |  | 15.1 | top, top two-hand |  |
+| 10 | Ironbark Staff (20220) | 14.5 |  |  |  | 14.5 | top, top two-hand |  |
+| 11 | Quel'dorai Channeling Rod (18311) | 14.3 |  |  |  | 14.3 | top, top two-hand |  |
+| 12 | Hammer of Divine Might (22333) | 13.7 |  |  |  | 13.7 | top, top two-hand |  |
+| 13 | Matron's Call (278551) | 13.5 |  |  |  | 13.5 | top, top one-hand, guide |  |
+| 14 | Staff of Metanoia (22394) | 13.3 |  |  |  | 13.3 | top, top two-hand, guide |  |
+| 15 | Gravetoll Gavel (276069) | 13.3 |  |  |  | 13.3 | top, top two-hand |  |
+| 16 | Rod of the Ogre Magi (18534) | 12.8 |  |  |  | 12.8 | top, top two-hand |  |
+| 17 | Fang of the Forlorn (278223) | 12.7 |  |  |  | 12.7 | top, top one-hand, guide |  |
+| 18 | Stoneflower Staff (18353) | 12.5 |  |  |  | 12.5 | top, top two-hand |  |
+| 19 | Redemption (22406) | 12.5 |  |  |  | 12.5 | top, top two-hand, guide |  |
+| 20 | Trindlehaven Staff (13161) | 12.0 |  |  |  | 12.0 | top, top two-hand |  |
+| 21 | Brutehammer of Healing (15267, suffix 990705) | 11.6 |  |  |  | 11.6 | top, top two-hand |  |
+| 22 | Fierce Mauler of Healing (15266, suffix 990655) | 11.2 |  |  |  | 11.2 | top, top two-hand |  |
+| 23 | Nanaya's Control Spire (280023) | 11.2 |  |  |  | 11.2 | top, top two-hand |  |
+| 24 | Gift of the Elven Magi (13360) | 11.1 |  |  |  | 11.1 | top, top one-hand, guide |  |
+| 25 | Hand of the Zealous (276397) | 10.8 |  |  |  | 10.8 | top, top two-hand |  |
+| 26 | Whiteout Staff (19101) | 10.6 |  |  |  | 10.6 | top |  |
+| 27 | Solstice Staff of the Prophet (15278, suffix 990654) | 10.6 |  |  |  | 10.6 | top |  |
+| 28 | Guiding Stave of Wisdom (11932) | 10.5 |  |  |  | 10.5 | top |  |
+| 29 | Painbringer of Healing (15265, suffix 990647) | 10.4 |  |  |  | 10.4 | top |  |
+| 30 | Hand of Edward the Odd (2243) | 10.3 |  |  |  | 10.3 | top, top one-hand, guide |  |
+| 31 | Lorespinner (18491) | 10.3 |  |  |  | 10.3 | top, top one-hand, guide |  |
+| 32 | Magus Long Staff of the Prophet (15276, suffix 990650) | 10.2 |  |  |  | 10.2 | top |  |
+| 33 | Charstone Dirk (17710) | 10.1 |  |  |  | 10.1 | top, top one-hand, guide |  |
+| 34 | Resurgence Rod (17743) | 10.0 |  |  |  | 10.0 | top |  |
+| 35 | Dancing Sliver (15854) | 10.0 |  |  |  | 10.0 | top |  |
+| 36 | Backbreaker of Healing (15264, suffix 990689) | 9.9 |  |  |  | 9.9 | top |  |
+| 37 | Staff of Sorrow (280082) | 9.8 |  |  |  | 9.8 | top |  |
+| 38 | Lord Valthalak's Staff of Command (22335) | 9.7 |  |  |  | 9.7 | top |  |
+| 39 | Wisepaw Totem (274420) | 9.6 |  |  |  | 9.6 | top |  |
+| 40 | Hammer of Revitalization (22315) | 9.6 |  |  |  | 9.6 | top, top one-hand, guide |  |
+| 41 | Staff of the Deeproar (275291) | 9.5 |  |  |  | 9.5 | top |  |
+| 42 | Kindling Stave (11750) | 9.4 |  |  |  | 9.4 | top |  |
+| 43 | Thaumaturgist Staff of the Prophet (15275, suffix 990646) | 9.3 |  |  |  | 9.3 | top |  |
+| 44 | Mindfang (20214) | 9.1 |  |  |  | 9.1 | top, top one-hand |  |
+| 45 | Diviner Long Staff of the Prophet (15274, suffix 990642) | 9.0 |  |  |  | 9.0 | top |  |
+| 47 | Masterwork Crimson Hammer (276404) | 8.8 |  |  |  | 8.8 | top one-hand, guide |  |
+| 50 | Bloodstrike Dagger of the Prophet (15247, suffix 990636) | 8.4 |  |  |  | 8.4 | top one-hand |  |
+| 51 | Spire of the Stoneshaper (12532) | 8.3 |  |  |  | 8.3 | unvalued: unmodelled use |  |
+| 52 | Dream's Divide (279513) | 8.2 |  |  |  | 8.2 | top one-hand |  |
+| 54 | Yaely's Mending Tool (275698) | 8.1 |  |  |  | 8.1 | top one-hand |  |
+| 55 | Darkspear Insurgent's Spellblade (272083) | 8.1 |  |  |  | 8.1 | top one-hand |  |
+| 60 | The Hammer of Grace (11923) | 7.8 |  |  |  | 7.8 | top one-hand, guide |  |
+| 62 | Demon Blade of the Prophet (15246, suffix 990628) | 7.7 |  |  |  | 7.7 | top one-hand |  |
+| 63 | Elderwild Construction Hammer (281586) | 7.5 |  |  |  | 7.5 | top one-hand |  |
+| 64 | Astralthorn Dagger (278454) | 7.5 |  |  |  | 7.5 | top one-hand |  |
+| 66 | Witchblade (13964) | 7.1 |  |  |  | 7.1 | top one-hand |  |
+| 67 | Blesswind Hammer of the Prophet (15229, suffix 990620) | 7.1 |  |  |  | 7.1 | top one-hand |  |
+| 68 | Darkspear Insurgent's Spellblade (272084) | 6.9 |  |  |  | 6.9 | top one-hand |  |
+| 71 | Grove Subjugator's Blade (287034) | 6.8 |  |  |  | 6.8 | top one-hand |  |
+| 72 | Cleansed Ritual Kris (275647) | 6.4 |  |  |  | 6.4 | top one-hand |  |
+| 83 | The Unstoppable Force (19323) | 4.8 |  |  |  | 4.8 | unvalued: unmodelled chance on hit |  |
+| 117 | Fist of Stone (17733) | 0.4 |  |  |  | 0.4 | unvalued: unmodelled chance on hit |  |
+| 124 | Julie's Dagger (6660) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 132 | Enchanted Azsharite Felbane Dagger (10697) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 133 | Enchanted Azsharite Felbane Staff (10698) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+| 135 | Fist of the Damned (10804) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 138 | Dark Iron Pulverizer (11608) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 145 | The Judge's Gavel (12528) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 152 | Serenity (12781) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 156 | Hammer of the Titans (12796) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 178 | Princess Theradras' Scepter (17766) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+| 179 | Fist of Stone (17943) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled chance on hit |  |
+
+## offhand (48 of 532 options)
+
+| rank | item | stats | effects | weapon | set | total current | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---|---|
+| 1 | Ancient Cornerstone Grimoire (17067) | 5.0 |  |  |  | 5.0 | top |  |
+| 2 | Despair's End (278405) | 4.7 |  |  |  | 4.7 | top, guide |  |
+| 3 | Scepter of Interminable Focus (22329) | 4.7 |  |  |  | 4.7 | top |  |
+| 4 | Penelope's Rose (15805) | 4.4 |  |  |  | 4.4 | top, guide |  |
+| 5 | Obsidian Bauble (18316) | 4.1 |  |  |  | 4.1 | top |  |
+| 6 | Tome of Divine Right (22319) | 3.9 |  |  |  | 3.9 | top, guide |  |
+| 7 | Book of the Dead (13353) | 3.8 |  |  |  | 3.8 | top |  |
+| 8 | Vial of Vile Liquid (284228) | 3.8 |  |  |  | 3.8 | top |  |
+| 9 | Lei of the Lifegiver (19312) | 3.7 |  |  |  | 3.7 | top, guide |  |
+| 10 | High Councillor's Scepter of the Prophet (15941, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 11 | Master's Rod of the Prophet (15942, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 12 | Eternal Rod of the Prophet (15989, suffix 990402) | 3.6 |  |  |  | 3.6 | top |  |
+| 13 | Thaurissan's Royal Scepter (11928) | 3.4 |  |  |  | 3.4 | top, guide |  |
+| 14 | Elegant Scepter of the Prophet (15940, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 15 | Bonecaster's Star of the Prophet (15986, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 16 | Astral Orb of the Prophet (15987, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 17 | Resplendent Orb of the Prophet (15988, suffix 990413) | 3.3 |  |  |  | 3.3 | top |  |
+| 18 | Spellbound Tome (18695) | 3.2 |  |  |  | 3.2 | top |  |
+| 19 | Mystical Orb of the Prophet (15938, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 20 | Councillor's Scepter of the Prophet (15939, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 21 | Opulent Scepter of the Prophet (15984, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 22 | Arachnidian Branch of the Prophet (15985, suffix 990226) | 3.1 |  |  |  | 3.1 | top |  |
+| 23 | Drakestone of Intellect (10796, suffix 383) | 3.0 |  |  |  | 3.0 | top |  |
+| 24 | Glowing Black Orb (20694) | 2.9 |  |  |  | 2.9 | top |  |
+| 25 | Duskwoven Branch of Intellect (15936, suffix 214) | 2.8 |  |  |  | 2.8 | top |  |
+| 26 | Elunarian Sphere (15968) | 2.8 |  |  |  | 2.8 | top |  |
+| 27 | Tome of the Lost (22253) | 2.8 |  |  |  | 2.8 | top |  |
+| 28 | Abjurer's Crystal of the Prophet (9944, suffix 990236) | 2.7 |  |  |  | 2.7 | top |  |
+| 29 | Gossamer Rod of the Prophet (7557, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 30 | Bloodwoven Rod of the Prophet (15982, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 31 | Gaea's Scepter of the Prophet (15983, suffix 990207) | 2.7 |  |  |  | 2.7 | top |  |
+| 32 | Arcane Star (15931) | 2.7 |  |  |  | 2.7 | top |  |
+| 33 | Enthralled Sphere (11625) | 2.5 |  |  |  | 2.5 | top |  |
+| 34 | Milli's Lexicon (18536) | 2.5 |  |  |  | 2.5 | top |  |
+| 35 | Imperial Red Scepter (15930) | 2.4 |  |  |  | 2.4 | top |  |
+| 36 | Truesilver Conduit (249455) | 2.4 |  |  |  | 2.4 | top |  |
+| 37 | Lapidis Tankard of Tidesippe (4696) | 2.3 |  |  |  | 2.3 | top, unvalued: unmodelled use |  |
+| 38 | Flask of Forest Mojo (19115) | 2.3 |  |  |  | 2.3 | top |  |
+| 39 | Globe of D'sak (13261) | 2.2 |  |  |  | 2.2 | top |  |
+| 40 | Highborne Star (15967) | 2.2 |  |  |  | 2.2 | top |  |
+| 41 | Therazane's Touch (19315) | 2.2 |  |  |  | 2.2 | top |  |
+| 42 | Barkskin Baubles (274417) | 2.2 |  |  |  | 2.2 | top |  |
+| 43 | Tome of the Darkspear Prophecy (272087) | 2.0 |  |  |  | 2.0 | top |  |
+| 44 | Yashiro's Spirit Bead (276336) | 1.9 |  |  |  | 1.9 | top |  |
+| 45 | Twisting Essence Jar (249456) | 1.8 |  |  |  | 1.8 | top |  |
+| 46 | Brightly Glowing Stone (18523) | 1.8 |  |  |  | 1.8 | guide |  |
+| 53 | Testament of Hope (13315) | 1.5 |  |  |  | 1.5 | unvalued: unmodelled use |  |
+| 67 | Furbolg Medicine Pouch (16768) | 0.0 |  |  |  | 0.0 | unvalued: unmodelled use |  |
+
+## ranged (38 of 178 options)
+
+| rank | item | stats | effects | weapon | set | total current | why | picked |
+|---:|---|---:|---:|---:|---:|---:|---|---|
+| 1 | Sorrow's Reflection (278667) | 2.7 |  |  |  | 2.7 | top, current |  |
+| 2 | Wand of Forgotten Wails (278226) | 2.5 |  |  |  | 2.5 | top |  |
+| 3 | Wand of Eternal Light (22254) | 2.3 |  |  |  | 2.3 | top, guide |  |
+| 4 | Oblivion's Touch (18761) | 2.1 |  |  |  | 2.1 | top, guide |  |
+| 5 | Brilliant Wand (249385) | 2.1 |  |  |  | 2.1 | top, guide |  |
+| 6 | Lunar Wand of the Prophet (15283, suffix 990231) | 2.1 |  |  |  | 2.1 | top |  |
+| 7 | Tidesong Wand (276735) | 2.0 |  |  |  | 2.0 | top |  |
+| 8 | Torch of Light (279246) | 2.0 |  |  |  | 2.0 | top, guide |  |
+| 9 | Bonecreeper Stylus (13938) | 1.8 |  |  |  | 1.8 | top, guide |  |
+| 10 | Glowstar Rod of the Prophet (15281, suffix 990164) | 1.8 |  |  |  | 1.8 | top |  |
+| 11 | Dragon Finger of the Prophet (15282, suffix 990164) | 1.8 |  |  |  | 1.8 | top |  |
+| 12 | Ivory Wand of the Prophet (15279, suffix 990190) | 1.5 |  |  |  | 1.5 | top |  |
+| 13 | Wizard's Hand of the Prophet (15280, suffix 990190) | 1.5 |  |  |  | 1.5 | top |  |
+| 14 | Sparklance Wand (280031) | 1.5 |  |  |  | 1.5 | top |  |
+| 15 | Wand of Pale Light (278305) | 1.5 |  |  |  | 1.5 | top, guide |  |
+| 16 | Nature's Breath (19118) | 1.2 |  |  |  | 1.2 | top |  |
+| 17 | Stormrager (16997) | 1.0 |  |  |  | 1.0 | top |  |
+| 18 | Ritssyn's Wand of Bad Mojo (22408) | 0.8 |  |  |  | 0.8 | top, guide |  |
+| 19 | Lethtendris's Wand (18301) | 0.7 |  |  |  | 0.7 | top |  |
+| 20 | Greater Eternal Wand (249237) | 0.7 |  |  |  | 0.7 | top |  |
+| 21 | Lesser Eternal Wand (249232) | 0.6 |  |  |  | 0.6 | top |  |
+| 22 | Felflick's Fire Flicker (275837) | 0.6 |  |  |  | 0.6 | top |  |
+| 23 | Mana Channeling Wand (18483) | 0.5 |  |  |  | 0.5 | top, guide |  |
+| 24 | Stonegaze Wand (282020) | 0.4 |  |  |  | 0.4 | top |  |
+| 25 | Noxious Shooter (17745) | 0.4 |  |  |  | 0.4 | top |  |
+| 26 | Wail of Death (281600) | 0.3 |  |  |  | 0.3 | top |  |
+| 27 | Banshee Finger (13534) | 0.3 |  |  |  | 0.3 | top |  |
+| 28 | Pyric Caduceus (11748) | 0.2 |  |  |  | 0.2 | top |  |
+| 29 | Rod of Corrosion (10836) | 0.0 |  |  |  | 0.0 | top |  |
+| 30 | Serpentine Skuller (12605) | 0.0 |  |  |  | 0.0 | top |  |
+| 31 | Torch of Austen (13004) | 0.0 |  |  |  | 0.0 | top |  |
+| 32 | Wand of Allistarj (13065) | 0.0 |  |  |  | 0.0 | top |  |
+| 33 | Skul's Ghastly Touch (13396) | 0.0 |  |  |  | 0.0 | top |  |
+| 34 | Smokey's Fireshooter (16993) | 0.0 |  |  |  | 0.0 | top |  |
+| 35 | Wand of Arcane Potency (18338) | 0.0 |  |  |  | 0.0 | top |  |
+| 36 | Wand of Biting Cold (19108) | 0.0 |  |  |  | 0.0 | top |  |
+| 37 | Dreadwhisper's Touch (284070) | 0.0 |  |  |  | 0.0 | top |  |
+| 38 | Satyr's Touch (287036) | 0.0 |  |  |  | 0.0 | top |  |
 
