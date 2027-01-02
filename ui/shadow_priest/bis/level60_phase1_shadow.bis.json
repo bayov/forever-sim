@@ -2718,12 +2718,14 @@
           {
             "label": "vs Trolls",
             "rank": 1,
-            "loss": -6.12
+            "loss": -6.12,
+            "bis": true
           },
           {
             "label": "vs 4 mobs",
             "rank": 1,
-            "loss": -22.72
+            "loss": -22.72,
+            "bis": true
           }
         ],
         "cooldown": {

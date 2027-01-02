@@ -447,6 +447,7 @@ func Test_MultiSchoolModifiers(t *testing.T) {
 	}
 
 	attackTable := NewAttackTable(caster, target, nil)
+	caster.AttackTables = []map[proto.CastType]*AttackTable{{proto.CastType_CastTypeUnknown: attackTable}} // the bare test spells name no cast type
 
 	t.Run("DamageDealt", func(t *testing.T) {
 		SchoolMultiplierArrayHelper(t, caster, target, &caster.PseudoStats.SchoolDamageDealtMultiplier,

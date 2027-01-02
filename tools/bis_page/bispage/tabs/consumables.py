@@ -17,7 +17,8 @@ gold_default (the slider's start), weights_file (in the wow repo).
 For a list that isn't scored in DPS, or with presets: ah_prices (true: the build's auction prices for every
 item sold there, so the research needs none), gold_points (the slider's gold is for this many points, not 1%
 of a score whose zero is arbitrary), min_gain (the least gain that counts as one, over the sims' noise). In the
-slots file, cur_from_request marks the consumables the preset's own request has, in place of each item's "cur".
+slots file, a slot's "lock" is the item the user settled on: it's the slot's sweet spot at any gold.
+cur_from_request marks the consumables the preset's own request has, in place of each item's "cur".
 """
 import json
 import math
@@ -188,7 +189,7 @@ def slot_rows(ctx, cfg, data):
     by_weights = any(it.get(k) for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
     w, dps_per = weights_of(ctx, cfg) if by_weights else ({}, 0)
     info = research(ctx, cfg, [it['id'] for s in data['slots'] for it in s['items']])
-    req = cons_sims.bis_request(ctx) if data.get('cur_from_request') else None
+    reqs = [r for r in (cons_sims.bis_request(ctx), bench.raid_request(ctx)) if r] if data.get('cur_from_request') else []
     min_gain = cfg.get('min_gain', 0.05)
     share = {'full_secs': 600, 'kept': 0.95, 'lost': 0.80, **cfg.get('share', {})}
     fights = bench.lengths(ctx)
@@ -219,7 +220,7 @@ def slot_rows(ctx, cfg, data):
                 price_exact=(inf.get('price_exact') or pg or 0.01) if pg is not None else None,
                 price_date=inf.get('price_date'), price_kind=inf.get('price_kind') or 'ah',
                 price_how=inf.get('price_how', ''), note=it.get('note', ''),
-                cur=cons_sims.in_request(req, data['jobs'][it['sim'][0]]) if req and it.get('sim') else bool(it.get('cur')),
+                cur=any(cons_sims.in_request(r, data['jobs'][it['sim'][0]]) for r in reqs) if reqs and it.get('sim') else bool(it.get('cur')),
                 blocks=it.get('blocks'), _it=it))
         rows.sort(key=lambda r: (-round(r['dps'], 1), AV_RANK[r['avail']]))
         now = sorted([r for r in rows if r['avail'] == 'now'], key=lambda r: (-round(r['dps'], 1), not r['cur'], r['price'] or 0))
@@ -357,7 +358,7 @@ def slot_html(ctx, sid, d, by_key, tips, unit, zone_label, goal_txt):
         if r['cur']:
             chips += '<span class="ch ch-set">In list</span>'
         if r['gp'] and r['avail'] == 'now':
-            chips += '<span class="ch ch-ss" hidden>Sweet spot</span>'
+            chips += f'<span class="ch ch-ss" hidden>{"Locked" if r["id"] == d["cfg"].get("lock") else "Sweet spot"}</span>'
         gain = gain_html(r['dps'], r['id'] == d['best'], r['price_exact'], unit)
         cls = 'br er' + (' out' if r['avail'] == 'out' else '') + (' more' if i >= SHOWN else '')
         rows_html.append(f'<div class="{cls}" data-tip="{key}" data-id="{r["id"]}"{" hidden" if i >= SHOWN else ""}>\n'
@@ -391,7 +392,8 @@ def gp_data(slots):
             if r['blocks']:
                 x.update(b=r['blocks'], sn=short(r['name']))
             rows.append(x)
-        out.append(dict(key=d['key'], use=d['use'], best=d['best'], rows=rows))
+        out.append(dict(key=d['key'], use=d['use'], best=d['best'], rows=rows,
+                        **({'lock': d['cfg']['lock']} if d['cfg'].get('lock') else {})))
     return dict(slots=out)
 
 
@@ -460,7 +462,8 @@ JS = '''(function () {
   function nice(v) { return Number(v.toPrecision(2)); }
   function gold(g) { return g < 10 ? g.toFixed(1) + 'g' : Math.round(g) + 'g'; }
   function sweet(sl, w) {
-    var best = null, bn = 0, bs = 0;
+    var best = null, bn = 0, bs = 0, lk = sl.lock && sl.rows.find(function (r) { return r.id === sl.lock && r.s != null; });
+    if (lk) return { r: lk, net: w * lk.s - lk.c, c: lk.c };
     sl.rows.forEach(function (r) {
       if (!r.now || r.s == null) return;
       var net = w * r.s - r.c;
@@ -512,6 +515,7 @@ JS = '''(function () {
       var hn = el.querySelector('.ssn');
       if (hn) {
         if (blocked) hn.textContent = best === null && el.dataset.tb === cp.r.sn ? '' : ' · sweet spot taken by ' + cp.r.sn;
+        else if (ss && sl.lock === ss.id) hn.innerHTML = ' · <span class="ssg">locked</span>';
         else if (ss) hn.innerHTML = ss.id === best ? ' · <span class="ssg">sweet spot too</span>' : ' · sweet spot <span class="ssg"></span>';
         else hn.textContent = sl.rows.some(function (r) { return r.now; }) && best ? ' · nothing pays' : '';
         if (!blocked && ss && ss.id !== best) hn.querySelector('.ssg').textContent = ss.name;

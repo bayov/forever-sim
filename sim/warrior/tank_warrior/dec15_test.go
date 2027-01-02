@@ -52,6 +52,29 @@ func TestDec15SpearingStrike(t *testing.T) {
 	}
 }
 
+// bossHit is a spell of the boss's, for a hit the warrior takes.
+func bossHit(war *warrior.Warrior) *core.Spell { return &core.Spell{Unit: war.CurrentTarget} }
+
+// TestEnrageSelfDamage checks that damage the warrior does to itself never gives Enrage, crits
+// included (user ruling 2027-01-01, Forever's Warcraft Logs: 0 of about 560 self-hits).
+func TestEnrageSelfDamage(t *testing.T) {
+	sim, war := dec15Tank(t, "", "-00000005")
+	trigger := war.GetAura("Enrage Trigger")
+	self := &core.Spell{Unit: &war.Unit}
+	for i := 0; i < 200; i++ {
+		for _, outcome := range []core.HitOutcome{core.OutcomeHit, core.OutcomeCrit} {
+			trigger.OnSpellHitTaken(trigger, sim, self, &core.SpellResult{Damage: 500, Outcome: outcome})
+		}
+	}
+	if war.EnrageAura.IsActive() {
+		t.Error("a self-hit gave Enrage")
+	}
+	trigger.OnSpellHitTaken(trigger, sim, bossHit(war), &core.SpellResult{Damage: 500, Outcome: core.OutcomeCrit})
+	if !war.EnrageAura.IsActive() {
+		t.Error("the boss's crit gave no Enrage")
+	}
+}
+
 // TestDec15Enrage: a crit taken gives the strong Enrage (5% a point), any other damaging hit the 30%
 // chance at 2% a point, and a weaker proc replaces the strong one only with under 3 sec of it left.
 // Before, a crit was a hit like any other.
@@ -64,7 +87,7 @@ func TestDec15Enrage(t *testing.T) {
 	// hitUntilProc takes hits until the 30% roll fires (the trigger is a permanent aura).
 	hitUntilProc := func(sim *core.Simulation, war *warrior.Warrior, trigger *core.Aura, procs func() bool) {
 		for i := 0; i < 200 && !procs(); i++ {
-			trigger.OnSpellHitTaken(trigger, sim, nil, hit)
+			trigger.OnSpellHitTaken(trigger, sim, bossHit(war), hit)
 		}
 	}
 
@@ -74,7 +97,7 @@ func TestDec15Enrage(t *testing.T) {
 		trigger := war.GetAura("Enrage Trigger")
 		base := mult(war)
 
-		trigger.OnSpellHitTaken(trigger, sim, nil, crit)
+		trigger.OnSpellHitTaken(trigger, sim, bossHit(war), crit)
 		near(t, "crit Enrage with "+talents, mult(war)/base, 1+0.05*float64(points), 1e-9)
 
 		// A weak proc 9.5 sec into it (2.5 sec left) replaces it, as a fresh 12 sec one.
@@ -83,10 +106,10 @@ func TestDec15Enrage(t *testing.T) {
 		near(t, "weak Enrage over a fading strong one", mult(war)/base, 1+0.02*float64(points), 1e-9)
 
 		// A crit puts the strong one back, and a weak proc with 3+ sec left leaves it alone.
-		trigger.OnSpellHitTaken(trigger, sim, nil, crit)
+		trigger.OnSpellHitTaken(trigger, sim, bossHit(war), crit)
 		advance(sim, 2*time.Second)
 		for i := 0; i < 50; i++ {
-			trigger.OnSpellHitTaken(trigger, sim, nil, hit)
+			trigger.OnSpellHitTaken(trigger, sim, bossHit(war), hit)
 		}
 		near(t, "strong Enrage kept against weak procs", mult(war)/base, 1+0.05*float64(points), 1e-9)
 		if r := war.EnrageAura.RemainingDuration(sim); r != 10*time.Second {
@@ -101,7 +124,7 @@ func TestDec15Enrage(t *testing.T) {
 	trigger := war.GetAura("Enrage Trigger")
 	base := mult(war)
 	for i := 0; i < 200 && !war.EnrageAura.IsActive(); i++ {
-		trigger.OnSpellHitTaken(trigger, sim, nil, crit)
+		trigger.OnSpellHitTaken(trigger, sim, bossHit(war), crit)
 	}
 	near(t, "crit Enrage on 2026-12-14", mult(war)/base, 1.10, 1e-9)
 }

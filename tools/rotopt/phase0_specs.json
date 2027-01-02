@@ -44,7 +44,7 @@
     "rogue_assassination": {"req": "rogue__mutilate", "weapons": "dual-wield", "mhTypes": "Dagger", "ohTypes": "Dagger", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_assassination.gear.json"},
     "rogue_subtlety": {"req": "rogue__subtlety", "weapons": "dual-wield", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_subtlety.gear.json"},
     "rogue_combat_daggers": {"req": "rogue__combat-daggers", "weapons": "dual-wield", "mhTypes": "Dagger", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_combat_daggers.gear.json"},
-    "rogue_seal_fate_swords": {"req": "rogue__seal-fate-swords", "weapons": "dual-wield", "mhTypes": "Sword", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_seal_fate_swords.gear.json"},
+    "rogue_seal_fate_swords": {"req": "rogue__seal-fate-swords", "weapons": "dual-wield", "mhTypes": "Sword,Axe,Mace,Fist", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_seal_fate_swords.gear.json"},
     "rogue_seal_fate_daggers": {"req": "rogue__seal-fate-daggers", "weapons": "dual-wield", "mhTypes": "Dagger", "dir": "rogue", "gearOut": "ui/rogue/gear_sets/level60_phase0_rogue_seal_fate_daggers.gear.json"},
     "affliction": {"req": "warlock__affliction", "weapons": "any", "dir": "warlock", "gearOut": "ui/warlock/gear_sets/level60_phase0_affliction.gear.json"},
     "affliction_shadow_bolt": {"req": "warlock__affliction_shadow_bolt", "weapons": "any", "dir": "warlock", "gearOut": "ui/warlock/gear_sets/level60_phase0_affliction_shadow_bolt.gear.json"},

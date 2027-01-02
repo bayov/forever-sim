@@ -101,6 +101,18 @@ def total_gain(pieces, worn_scores, per):
 
 
 # ---------------------------------------------------------------- the user's gear for one spec
+def noted_enchants(notes):
+    """{item name: (game enchant ID, name)} of the worn enchants logcheck couldn't put on the item (the sim's
+    database lacked them or had other stats): it counts their stats, and says so only in its notes
+    (addClientEnchant in tools/logcheck/export.go)."""
+    out = {}
+    for n in notes or []:
+        m = re.match(r'enchant (\d+) on (.+) \((.+?)\) (?:taken from|does more than)', n)
+        if m:
+            out[m.group(2)] = (int(m.group(1)), m.group(3))
+    return out
+
+
 class MyGear:
     """Worn and owned items, and each list entry's gain over what we wear in each hit view (by score and by
     sim).
@@ -111,6 +123,7 @@ class MyGear:
         self.ctx, self.SC = ctx, SC
         self.player = swapsim.player(ctx)
         self.date = self.player.get('date') or ''
+        self.noted = noted_enchants(self.player.get('notes'))
         self.source = self.player.get('export') or ''
         self.worn = swapsim.base(ctx)  # the gear we compare with
         plan = ctx.spec.get('plan') or {}

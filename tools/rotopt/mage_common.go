@@ -131,6 +131,10 @@ func mul(lhs, rhs value) value {
 	return &proto.APLValue{Value: &proto.APLValue_Math{Math: &proto.APLValueMath{Op: proto.APLValueMath_OpMul, Lhs: lhs, Rhs: rhs}}}
 }
 
+func div(lhs, rhs value) value {
+	return &proto.APLValue{Value: &proto.APLValue_Math{Math: &proto.APLValueMath{Op: proto.APLValueMath_OpDiv, Lhs: lhs, Rhs: rhs}}}
+}
+
 // manaAbove is a mana floor in percent, nil (no condition) at 0.
 func manaAbove(percent float64) value {
 	if percent <= 0 {
@@ -185,9 +189,10 @@ func trinketAfterScorchKnob() Knob {
 
 // racialAfterScorchKnob holds the Troll's Berserking and the Orc's Blood Fury the same way (1),
 // where the autocast line (0, the default, which adds no line) uses them at the pull, while
-// Scorch's 1.5 sec casts take nothing from haste (the GCD holds them).
+// Scorch's 1.5 sec casts take nothing from haste (the GCD holds them). 2 holds only Blood Fury and
+// puts Berserking on cooldown, where the wait for the 5th stack costs its second use in some fights.
 func racialAfterScorchKnob() Knob {
-	return Knob{Name: "racialAfterScorch", Default: 0, Min: 0, Max: 1, Step: 1}
+	return Knob{Name: "racialAfterScorch", Default: 0, Min: 0, Max: 2, Step: 1}
 }
 
 // mageCooldowns is the cooldown line, ahead of the spells.
@@ -222,10 +227,14 @@ func mageCooldowns(k Knobs, s mageSpells) []*proto.APLListItem {
 			cast(mageSyntheticTalisman, fullStacks, "The on-use trinket once Fire Vulnerability has 5 stacks (or on cooldown without Improved Scorch). Without the trinket ignore the warning on this line."),
 		)
 	}
-	if k["racialAfterScorch"] == 1 {
+	if k["racialAfterScorch"] > 0 {
 		fullStacks := or(and(targetAuraIsKnown(fireVulnerability), ge(targetAuraNumStacks(fireVulnerability), num(5))), not(targetAuraIsKnown(fireVulnerability)))
+		berserkingLine := cast(berserking, fullStacks, "Troll. Berserking once Fire Vulnerability has 5 stacks. Other races ignore the warning on this line.")
+		if k["racialAfterScorch"] == 2 {
+			berserkingLine = cast(berserking, nil, "Troll. Berserking on cooldown. Other races ignore the warning on this line.")
+		}
 		items = append(items,
-			cast(berserking, fullStacks, "Troll. Berserking once Fire Vulnerability has 5 stacks. Other races ignore the warning on this line."),
+			berserkingLine,
 			cast(bloodFury, fullStacks, "Orc. Blood Fury once Fire Vulnerability has 5 stacks. Other races ignore the warning on this line."),
 		)
 	}

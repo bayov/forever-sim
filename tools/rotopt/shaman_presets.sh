@@ -172,8 +172,8 @@ gen mana_tide "shock=4,airTotem=2,fireTotem=2,fireTotemMinTime=2,fireNova=2,fire
 
 # The elemental presets in ui/elemental_shaman/apls, from the shaman_ele template. Mana Spring and
 # Searing Totem, Flame Shock when its DoT is down, Lightning Bolt, a lower rank once the mana would not
-# last the rest of the fight (lightningBoltDownrankManaPerSec, below), and no Chain Lightning (it
-# loses on one target even above 80% mana). The November 2 development notes removed Lava Burst
+# last the rest of the fight (lightningBoltDownrankManaPerSec, below), and Chain Lightning on cooldown
+# (chainLightning=3, below). The November 2 development notes removed Lava Burst
 # (its line and lavaBurstFlameShockLeft are gone). Chain Lightning under them is 1.45 times a bolt for
 # 2.25 times the mana: on cooldown -80.6 and only under Lightning Mastery -35.6 at the mean of 120 /
 # 180 / 300 sec (3000 iterations, round 70753). The fight opens with Mana Spring at -3.9 sec, a Lightning
@@ -205,7 +205,7 @@ gen_ele() {
 # +0.3 at 240 sec and over). Searched over 120, 150 to 300 sec in 30 sec steps, 360 and 180 ± 20 (8 seeds
 # x 2500 iterations, paired): Level 60 needs 28 or more to hold at 210 and 240 (24: -0.5 / -1.2) and
 # loses ground at 300 above 30; Mana Tide needs 22 or less at 300 (24: +1.0, 26: -1.3).
-ele60="chainLightning=0,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,shield=1,shieldMinMana=50,shieldMinTime=60,prepullShield=1,flameShockMinTime=9"
+ele60="chainLightning=3,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,shield=1,shieldMinMana=50,shieldMinTime=60,prepullShield=1,flameShockMinTime=9"
 # Round 70753: Level 60 drops one rank (rank 9) in place of two once the mana runs short
 # (lightningBoltDownrank=1, the cheaper ranks 8 and 9 deal 0.78 of Era's now): 0 / 0 / +5.0 to +5.3 at
 # 120 / 180 / 300 sec, paired at 20000 iterations on two seed sets. Mana Tide keeps rank 8.
@@ -215,5 +215,12 @@ ele60="chainLightning=0,prepullBolt=1,earthShockFinish=1,waterTotemMinTime=20,sh
 # 480 / 600; Mana Tide never reached its downrank rule or 10% mana up to 300 sec, +25 / +38 at 480 / 600. Chain
 # Lightning still loses with the mana to spare: -18 / -19 / -12 on cooldown and -30 / -31 / -26 under Lightning
 # Mastery at 120 / 180 / 300 sec (5000 iterations). Lightning Mastery stays on cooldown (2 min now).
-gen_ele level60 "$ele60,lightningBoltDownrank=0"
+# Since 2027-01-01 both cast Chain Lightning on cooldown ahead of Lightning Bolt while Lightning Mastery isn't up
+# (chainLightning=3, user ruling 2027-01-01; six top Elemental players on Forever's Warcraft Logs cast it for 12% of
+# their Lightning Bolts and Chain Lightnings on one target). Level 60, with no Mana Tide, casts it only when the mana
+# after it still pays for Lightning Bolts to the end, or under Clearcasting (chainLightningSpare=1): without that it runs
+# dry from 420 sec. Level 60 +9.5 / +7.8 / +5.9 and Mana Tide +10.2 / +10.2 / +10.3 at 120 / 170 / 300 sec (10,000
+# iterations, paired). The losses above all count its casts under
+# Lightning Mastery.
+gen_ele level60 "$ele60,chainLightningSpare=1,lightningBoltDownrank=0"
 gen_ele level60_mana_tide "$ele60,lightningBoltDownrank=0,manaTideMana=10"

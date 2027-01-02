@@ -9,54 +9,54 @@
             "equipment": {
               "items": [
                 {
-                  "id": 227013,
-                  "enchant": 1509
+                  "id": 278940,
+                  "enchant": 2543
                 },
                 {
-                  "id": 22149,
+                  "id": 278913,
                   "enchant": 1249058
                 },
                 {
-                  "id": 227011
+                  "id": 278481
                 },
                 {
-                  "id": 18510,
-                  "enchant": 1889
+                  "id": 280205,
+                  "enchant": 903
                 },
                 {
-                  "id": 227016,
+                  "id": 278422,
                   "enchant": 1306532
                 },
                 {
-                  "id": 227009,
+                  "id": 278978,
                   "enchant": 2566
                 },
                 {
-                  "id": 278407,
+                  "id": 278947,
                   "enchant": 1843
                 },
                 {
-                  "id": 227010
+                  "id": 278272
                 },
                 {
-                  "id": 252486,
-                  "enchant": 1483
+                  "id": 278970,
+                  "enchant": 1255074
                 },
                 {
-                  "id": 227007,
+                  "id": 278522,
                   "enchant": 1255124
                 },
                 {
-                  "id": 16058
+                  "id": 278498
                 },
                 {
-                  "id": 22334
+                  "id": 280213
                 },
                 {
-                  "id": 11832
+                  "id": 270225
                 },
                 {
-                  "id": 11819
+                  "id": 272439
                 },
                 {
                   "id": 278223,
@@ -683,7 +683,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

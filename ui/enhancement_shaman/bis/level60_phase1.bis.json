@@ -3727,12 +3727,37 @@
         "note": "Formula on AH ~351g"
       },
       {
+        "id": 1893,
+        "spell": 20028,
+        "name": "Enchant Chest - Major Mana",
+        "effect": "+10 Intellect",
+        "dps": 1193.86,
+        "loss": 0.64,
+        "note": "1.1% formula drop (Major Intellect +10)"
+      },
+      {
+        "id": 913,
+        "spell": 13917,
+        "name": "Enchant Chest - Superior Mana",
+        "effect": "+8 Intellect",
+        "dps": 1192.99,
+        "loss": 1.51
+      },
+      {
         "id": 928,
         "spell": 13941,
         "name": "Enchant Chest - Stats",
         "effect": "+3 all stats",
         "dps": 1192.89,
         "loss": 1.61
+      },
+      {
+        "id": 857,
+        "spell": 13663,
+        "name": "Enchant Chest - Greater Mana",
+        "effect": "+6 Intellect",
+        "dps": 1191.77,
+        "loss": 2.73
       },
       {
         "id": 866,
@@ -3750,6 +3775,15 @@
         "effect": "+10 AP, +40 armor",
         "dps": 1191.21,
         "loss": 3.29
+      },
+      {
+        "id": 843,
+        "spell": 13607,
+        "name": "Enchant Chest - Mana",
+        "effect": "+4 Intellect",
+        "dps": 1190.92,
+        "loss": 3.58,
+        "note": "Forever: +4 Intellect"
       },
       {
         "id": 1254966,
@@ -3770,41 +3804,6 @@
         "dps": 1190.74,
         "loss": 3.76,
         "note": "60 Merchant's Favor, Friendly"
-      },
-      {
-        "id": 1255074,
-        "game": 8489,
-        "spell": 1255074,
-        "name": "Mystic Thick Armor Kit",
-        "effect": "+5 spell power, +32 armor",
-        "dps": 1190.53,
-        "loss": 3.97
-      },
-      {
-        "id": 1255095,
-        "game": 8486,
-        "spell": 1255095,
-        "name": "Forceful Heavy Armor Kit",
-        "effect": "+6 AP, +24 armor",
-        "dps": 1190.27,
-        "loss": 4.23
-      },
-      {
-        "id": 1255096,
-        "game": 8485,
-        "spell": 1255096,
-        "name": "Mystic Heavy Armor Kit",
-        "effect": "+4 spell power, +24 armor",
-        "dps": 1190.2,
-        "loss": 4.3
-      },
-      {
-        "id": 847,
-        "spell": 13626,
-        "name": "Enchant Chest - Minor Stats",
-        "effect": "+1 all stats",
-        "dps": 1190.11,
-        "loss": 4.39
       }
     ],
     "wrist": [
@@ -3875,6 +3874,15 @@
         "loss": 2.54
       },
       {
+        "id": 2566,
+        "spell": 23802,
+        "name": "Enchant Bracer - Healing Power",
+        "effect": "+24 healing, +8 spell damage",
+        "dps": 1191.81,
+        "loss": 2.69,
+        "note": "Argent Dawn Revered, 6g formula"
+      },
+      {
         "id": 905,
         "spell": 13822,
         "name": "Enchant Bracer - Intellect",
@@ -3890,15 +3898,6 @@
         "effect": "+16 healing, +6 spell damage",
         "dps": 1191.15,
         "loss": 3.35
-      },
-      {
-        "id": 13536,
-        "game": 823,
-        "spell": 13536,
-        "name": "Enchant Bracer - Lesser Strength",
-        "effect": "+4 Strength",
-        "dps": 1191.02,
-        "loss": 3.48
       }
     ],
     "hands": [

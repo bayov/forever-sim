@@ -269,10 +269,18 @@ class Tab:
 </div>'''
 
     def worn_enchants(self, slot):
-        """The enchant IDs on what we wear in the slot (two for rings), as the sim has them."""
+        """The enchant IDs on what we wear in the slot (two for rings), as the sim has them. One the gear export
+        only names in its notes (mygear.noted_enchants) has the game's ID when the list doesn't rank it."""
         if not self.G:
             return []
-        return [self.G.worn[i].get('enchant') for i in swapsim.INDEXES.get(slot, []) if self.G.worn[i].get('enchant')]
+        sim_id = {x.get('game') or x['id']: x['id'] for x in self.lst['enchants'].get(slot) or []}
+        out = []
+        for i, iid in self.G.worn_in(slot):
+            noted = self.G.noted.get(self.G.worn_name(iid)) if iid else None
+            e = self.G.worn[i].get('enchant') or (noted and sim_id.get(noted[0], noted[0]))
+            if e:
+                out.append(e)
+        return out
 
     def ench_wearing(self, el, worn):
         """BayovCore's line over its Enchants pane, for an enchant we wear that the list doesn't rank
@@ -280,7 +288,7 @@ class Tab:
         if not self.G:
             return ''
         ranked = {x['id'] for x in el}
-        names = {e['effectId']: e['name'] for es in self.SC.enchants.values() for e in es}
+        names = {**dict(self.G.noted.values()), **{e['effectId']: e['name'] for es in self.SC.enchants.values() for e in es}}
         out = [f'<div class="pn">Wearing: {esc(names.get(e, f"enchant {e}").replace("Enchant ", ""))} · not ranked</div>'
                for e in worn if e not in ranked]
         if not worn:
@@ -465,7 +473,7 @@ class Tab:
         ctx, cfg = self.ctx, self.cfg
         t = (f"Click a slot for its ranked list. {self.R.unit} is behind the BiS pick, on the list's score "
              f"({bislist.fight_text(ctx)}). Hover a row for its tooltip and condition ranks."
-             f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, with its procs and use.")
+             f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, {esc(cfg.get('score_with', 'with its procs and use'))}.")
         if self.G:
             t += ("<br>My gear shows each row's gain over what you wear, or for trinkets over the two best you own. "
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "

@@ -9,18 +9,18 @@
             "equipment": {
               "items": [
                 {
-                  "id": 12640,
-                  "enchant": 2543
+                  "id": 278488,
+                  "enchant": 1506
                 },
                 {
                   "id": 279498,
                   "enchant": 1249019
                 },
                 {
-                  "id": 280903
+                  "id": 278915
                 },
                 {
-                  "id": 278412,
+                  "id": 18204,
                   "enchant": 1219587
                 },
                 {
@@ -28,7 +28,7 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278549,
+                  "id": 278948,
                   "enchant": 1885
                 },
                 {
@@ -39,18 +39,18 @@
                   "id": 278308
                 },
                 {
-                  "id": 22385,
+                  "id": 278486,
                   "enchant": 1506
                 },
                 {
-                  "id": 280900,
+                  "id": 278459,
                   "enchant": 1887
                 },
                 {
                   "id": 280212
                 },
                 {
-                  "id": 284716
+                  "id": 278311
                 },
                 {
                   "id": 13965
@@ -64,7 +64,7 @@
                 },
                 {},
                 {
-                  "id": 19107
+                  "id": 278666
                 }
               ]
             },
@@ -598,19 +598,54 @@
                       }
                     },
                     "condition": {
-                      "cmp": {
-                        "lhs": {
-                          "currentRage": {}
-                        },
-                        "op": "OpLt",
-                        "rhs": {
-                          "const": {
-                            "val": "20"
+                      "and": {
+                        "vals": [
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "currentRage": {}
+                              },
+                              "op": "OpLt",
+                              "rhs": {
+                                "const": {
+                                  "val": "20"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "or": {
+                              "vals": [
+                                {
+                                  "isExecutePhase": {
+                                    "threshold": "E20"
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "spellUsesRemaining": {
+                                        "spellId": {
+                                          "spellId": 2687
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "1"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           }
-                        }
+                        ]
                       }
                     }
-                  }
+                  },
+                  "notes": "The fight's last Bloodrage waits for the execute phase."
                 },
                 {
                   "action": {
@@ -1119,7 +1154,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

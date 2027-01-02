@@ -43,8 +43,12 @@ func (shamanEle) Knobs() []Knob {
 		{Name: "flameShock", Default: 1, Min: 0, Max: 1, Step: 1},
 		// 0 never, 1 Chain Lightning on cooldown (on one target a 2.5 sec cast for 1.45 times a
 		// Lightning Bolt's damage and 2.25 times its mana, on a 6 sec cooldown that Lightning
-		// Mastery takes away), 2 only while Lightning Mastery is up.
-		{Name: "chainLightning", Default: 1, Min: 0, Max: 2, Step: 1},
+		// Mastery takes away), 2 only while Lightning Mastery is up, 3 just ahead of the Lightning Bolt
+		// filler while Lightning Mastery isn't up (under it the bolts are 1.5 sec casts).
+		{Name: "chainLightning", Default: 1, Min: 0, Max: 3, Step: 1},
+		// With chainLightning 3: only while the mana left after it still pays for Lightning Bolts to the
+		// end of the fight, or while Clearcasting makes it free.
+		{Name: "chainLightningSpare", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Chain Lightning only above this much mana, or while Clearcasting makes it free.
 		{Name: "chainLightningMana", Default: 0, Min: 0, Max: 80, Step: 10},
 		// Earth Shock on the shared shock cooldown when Flame Shock does not need it, 0 never.
@@ -151,7 +155,7 @@ func (shamanEle) Build(k Knobs) *proto.APLRotation {
 		}
 		items = append(items, cast(flameShock, when, notes))
 	}
-	if c := k["chainLightning"]; c > 0 {
+	if c := k["chainLightning"]; c == 1 || c == 2 {
 		when := manaFloor(k["chainLightningMana"])
 		if when != nil {
 			// The sim drops a condition on an aura the build does not have, which leaves just
@@ -213,6 +217,17 @@ func (shamanEle) Build(k Knobs) *proto.APLRotation {
 			items = append(items, cast(low, lt(currentManaPercent(), num(k["lightningBoltDownrankMana"]/100)),
 				"A lower rank of Lightning Bolt once the mana runs low."))
 		}
+	}
+	if k["chainLightning"] == 3 {
+		when := not(auraIsActive(lightningMastery))
+		notes := "Chain Lightning on cooldown ahead of Lightning Bolt: it hits harder even on one target. Not while Lightning Mastery shortens the bolts."
+		if k["chainLightningSpare"] == 1 {
+			boltsLeft := div(remainingTime(), spellCastTime(lightningBolt))
+			boltToTheEnd := add(mul(boltsLeft, spellCurrentCost(lightningBolt)), spellCurrentCost(chainLightning))
+			when = and(when, or(ge(currentMana(), boltToTheEnd), auraIsActive(clearcasting)))
+			notes += " Only when the mana it leaves still pays for Lightning Bolts to the end, or when Clearcasting makes it free."
+		}
+		items = append(items, cast(chainLightning, when, notes))
 	}
 	items = append(items, cast(lightningBolt, nil, "Lightning Bolt."))
 

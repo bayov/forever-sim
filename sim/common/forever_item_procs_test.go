@@ -3,6 +3,7 @@
 package common_test
 
 import (
+	"math"
 	"testing"
 	"time"
 
@@ -183,5 +184,49 @@ func TestForeverForceOfWill(t *testing.T) {
 	}
 	if rate := float64(procs) / float64(hits); rate < 0.055 || rate > 0.069 {
 		t.Errorf("Force of Will procced on %.2f%% of landed hits, want 6.2%%", 100*rate)
+	}
+}
+
+// The on-hit equips off the melee table can miss under Forever (user ruling 2027-01-01, Forever's
+// Warcraft Logs: 349 of 4,297 gauntlet hits missed against level 63): the gauntlets and Blazefury
+// Medallion by spell miss, 17% on a level 63 target with no hit, with crits for 1.5 times, Hurricane
+// by the ranged table's with crits for 2 times. Iceblade Hacker's and Warblade of Caer Darrow's
+// always land, and so does Blazefury Medallion's in Classic.
+func TestForeverOnHitEquipsMiss(t *testing.T) {
+	const spellMiss, rangedMiss = 0.17, 0.08
+	for _, c := range []struct {
+		name        string
+		ruleset     proto.Ruleset
+		slot        proto.ItemSlot
+		item, spell int32
+		miss, crit  float64
+	}{
+		{"Fiery Plate Gauntlets", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotHands, common.FieryPlateGauntlets, 7714, spellMiss, 1.5},
+		{"Force Imbued Gauntlets", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotHands, common.ForceImbuedGauntlets, 1302247, spellMiss, 1.5},
+		{"Storm Gauntlets", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotHands, common.StormGauntlets, 16614, spellMiss, 1.5},
+		{"Blazefury Medallion", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotNeck, common.BlazefuryMedallion, 7712, spellMiss, 1.5},
+		{"Blazefury Medallion", proto.Ruleset_RulesetClassic, proto.ItemSlot_ItemSlotNeck, common.BlazefuryMedallion, 7712, 0, 1.5},
+		{"Hurricane", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotRanged, common.Hurricane, 29502, rangedMiss, 2},
+		{"Iceblade Hacker", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotMainHand, common.IcebladeHacker, 1298414, 0, 2},
+		{"Warblade of Caer Darrow", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotMainHand, common.WarbladeOfCaerDarrow, 1298499, 0, 2},
+	} {
+		sim, m := newMageVs(t, c.ruleset, proto.MobType_MobTypeHumanoid, c.slot, c.item)
+		target := m.CurrentTarget
+		proc := m.GetSpell(core.ActionID{SpellID: c.spell})
+		if proc == nil {
+			t.Fatalf("%s: no spell %d", c.name, c.spell)
+		}
+		// Storm Gauntlets have 1% hit of their own.
+		m.AddStatDynamic(sim, stats.SpellHit, -m.GetStat(stats.SpellHit))
+		const hits = 20000
+		for range hits {
+			proc.ApplyEffects(sim, target, proc)
+		}
+		if got := float64(proc.SpellMetrics()[target.UnitIndex].Misses) / hits; math.Abs(got-c.miss) > 0.01 {
+			t.Errorf("%s %s: missed %.3f of its hits, want %.3f", c.ruleset, c.name, got, c.miss)
+		}
+		if got := proc.CritMultiplier(m.AttackTables[target.UnitIndex][proc.CastType]); got != c.crit {
+			t.Errorf("%s %s: crits for %.2f times, want %.2f", c.ruleset, c.name, got, c.crit)
+		}
 	}
 }

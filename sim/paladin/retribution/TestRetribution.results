@@ -55,7 +55,7 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.27011
+  weights: 0.2701
   weights: 0
   weights: 0
   weights: 0
@@ -63,13 +63,13 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 3.06403
-  weights: 2.13136
+  weights: 3.06406
+  weights: 2.13231
   weights: 0
   weights: 0
   weights: 0.08514
-  weights: 3.06403
-  weights: 2.13136
+  weights: 3.06406
+  weights: 2.13231
   weights: 0
   weights: 0
   weights: 0
@@ -99,225 +99,225 @@ stat_weights_results: {
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Avenger'sBattlegear"
  value: {
-  dps: 333.69567
-  tps: 362.8388
+  dps: 333.6835
+  tps: 362.82661
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-BattlegearofEternalJustice"
  value: {
-  dps: 305.41517
-  tps: 325.43428
+  dps: 305.37767
+  tps: 325.39722
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Champion'sAegis"
  value: {
-  dps: 259.2455
-  tps: 288.33623
+  dps: 259.21083
+  tps: 288.30154
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Champion'sVindication"
  value: {
-  dps: 273.77067
-  tps: 303.58225
+  dps: 273.72367
+  tps: 303.53541
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-FieldMarshal'sAegis"
  value: {
-  dps: 271.88833
-  tps: 300.65335
+  dps: 271.8525
+  tps: 300.61732
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-FieldMarshal'sVindication"
  value: {
-  dps: 291.33383
-  tps: 321.15461
+  dps: 291.32233
+  tps: 321.14297
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Freethinker'sArmor"
  value: {
-  dps: 258.3215
-  tps: 287.89012
+  dps: 258.27517
+  tps: 287.84353
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-HolySynthetic(Phase1)"
  value: {
-  dps: 243.6775
-  tps: 273.49087
+  dps: 243.63117
+  tps: 273.44462
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JudgementArmor"
  value: {
-  dps: 336.3485
-  tps: 365.00215
+  dps: 336.31267
+  tps: 364.96612
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeArmor"
  value: {
-  dps: 286.21917
-  tps: 315.72519
+  dps: 286.1855
+  tps: 315.69163
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeBattlegear"
  value: {
-  dps: 322.43733
-  tps: 352.63876
+  dps: 322.42583
+  tps: 352.62721
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-JusticeBattleplate"
  value: {
-  dps: 292.07767
-  tps: 322.11727
+  dps: 292.03467
+  tps: 322.07428
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Knight-Lieutenant'sLamellarGauntlets-16410"
  value: {
-  dps: 236.57283
-  tps: 266.3865
+  dps: 236.56083
+  tps: 266.37449
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Knight-Lieutenant'sLamellarGauntlets-23274"
  value: {
-  dps: 238.3515
-  tps: 268.1608
+  dps: 238.31767
+  tps: 268.12733
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LawbringerArmor"
  value: {
-  dps: 278.004
-  tps: 307.03992
+  dps: 277.9925
+  tps: 307.02828
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sAegis"
  value: {
-  dps: 259.2455
-  tps: 288.33623
+  dps: 259.21083
+  tps: 288.30154
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sRedoubt"
  value: {
-  dps: 302.73
-  tps: 332.54788
+  dps: 302.68267
+  tps: 332.50055
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-LieutenantCommander'sVindication"
  value: {
-  dps: 273.77067
-  tps: 303.58225
+  dps: 273.72367
+  tps: 303.53541
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Marshal'sLamellarGloves-16471"
  value: {
-  dps: 242.6975
-  tps: 272.51017
+  dps: 242.65733
+  tps: 272.47011
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-ProtectionPaladinSynthetic(Phase1)"
  value: {
-  dps: 240.49483
-  tps: 270.30467
+  dps: 240.48283
+  tps: 270.29266
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-ProtectionPaladinSyntheticStrengthOn-UseTrinket(Phase1)-990716"
  value: {
-  dps: 233.50983
-  tps: 263.32011
+  dps: 233.49783
+  tps: 263.3081
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RedemptionArmor"
  value: {
-  dps: 286.57217
-  tps: 313.46203
+  dps: 286.5665
+  tps: 313.45626
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RetributionSynthetic(Phase1)"
  value: {
-  dps: 254.8675
-  tps: 284.18057
+  dps: 254.82167
+  tps: 284.13499
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-RetributionSyntheticSpellPowerOn-UseTrinket(Phase1)-992015"
  value: {
-  dps: 233.50983
-  tps: 263.32011
+  dps: 233.49783
+  tps: 263.3081
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-SanctifiedOrb-20512"
  value: {
-  dps: 237.58683
-  tps: 267.40387
+  dps: 237.57483
+  tps: 267.39186
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-SoulforgeArmor"
  value: {
-  dps: 318.01683
-  tps: 347.11424
+  dps: 318.00467
+  tps: 347.10205
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-TenetsoftheSilverHand-249397"
  value: {
-  dps: 233.50983
-  tps: 263.32011
+  dps: 233.49783
+  tps: 263.3081
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Warlord'sAegis"
  value: {
-  dps: 271.88833
-  tps: 300.65335
+  dps: 271.8525
+  tps: 300.61732
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-AllItems-Warlord'sVindication"
  value: {
-  dps: 291.33383
-  tps: 321.15461
+  dps: 291.32233
+  tps: 321.14297
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Average-Default"
  value: {
-  dps: 233.20109
-  tps: 263.03395
+  dps: 233.17893
+  tps: 263.01177
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Dwarf-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 32.467
-  tps: 35.59195
+  dps: 32.38417
+  tps: 35.50897
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Dwarf-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongSingleTarget"
  value: {
-  dps: 28.9615
-  tps: 32.0857
+  dps: 28.9505
+  tps: 32.07484
  }
 }
 dps_results: {
@@ -330,8 +330,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Dwarf-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 19.9465
-  tps: 21.72014
+  dps: 19.94133
+  tps: 21.71489
  }
 }
 dps_results: {
@@ -351,15 +351,15 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Human-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 32.9875
-  tps: 36.11627
+  dps: 32.93017
+  tps: 36.05865
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Human-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongSingleTarget"
  value: {
-  dps: 29.483
-  tps: 32.60977
+  dps: 29.46983
+  tps: 32.59655
  }
 }
 dps_results: {
@@ -372,8 +372,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Human-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 19.97217
-  tps: 21.74251
+  dps: 19.9475
+  tps: 21.71782
  }
 }
 dps_results: {
@@ -393,15 +393,15 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 34.54167
-  tps: 37.65353
+  dps: 34.467
+  tps: 37.57899
  }
 }
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-FullBuffs-P5-Consumes-LongSingleTarget"
  value: {
-  dps: 31.057
-  tps: 34.16965
+  dps: 31.04617
+  tps: 34.1588
  }
 }
 dps_results: {
@@ -414,8 +414,8 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-Settings-Undead-blank-P5 Seal of Righteousness Ret-basic_ret-NoBuffs-P5-Consumes-LongMultiTarget"
  value: {
-  dps: 20.83683
-  tps: 22.60796
+  dps: 20.83167
+  tps: 22.60271
  }
 }
 dps_results: {
@@ -435,7 +435,7 @@ dps_results: {
 dps_results: {
  key: "TestRetribution-Phase5-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 204.51117
-  tps: 233.22747
+  dps: 204.49933
+  tps: 233.21555
  }
 }

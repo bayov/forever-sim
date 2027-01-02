@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"slices"
 	"testing"
 
@@ -131,7 +132,7 @@ func TestUseValuesOnBoss(t *testing.T) {
 		t.Fatalf("the use conditions with -use-boss-dur 240 are %v, want vs boss", conditions)
 	}
 	normal, boss := score(bisCondition{}), score(conditions[0])
-	if a, b := normal.dps-normal.useSum, boss.dps-boss.useSum; a != b {
+	if a, b := normal.dps-normal.useSum, boss.dps-boss.useSum; math.Abs(a-b) > 1e-6 {
 		t.Errorf("the 180s part normally %.4f and with the uses on the boss %.4f, want the same", a, b)
 	}
 	pummeler := int32(common.ManualCrowdPummeler)

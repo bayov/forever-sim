@@ -116,61 +116,139 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Goblin Sapper Charge on cooldown.",
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 13965
+                      }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "isExecutePhase": {
+                              "threshold": "E20"
+                            }
+                          },
+                          {
+                            "cmp": {
+                              "lhs": {
+                                "spellUsesLostByDelay": {
+                                  "delay": {
+                                    "math": {
+                                      "lhs": {
+                                        "math": {
+                                          "lhs": {
+                                            "math": {
+                                              "lhs": {
+                                                "remainingTime": {}
+                                              },
+                                              "op": "OpMul",
+                                              "rhs": {
+                                                "const": {
+                                                  "val": "4"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "op": "OpSub",
+                                          "rhs": {
+                                            "currentTime": {}
+                                          }
+                                        }
+                                      },
+                                      "op": "OpDiv",
+                                      "rhs": {
+                                        "const": {
+                                          "val": "5"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "minTimeLeft": {
+                                    "const": {
+                                      "val": "0s"
+                                    }
+                                  },
+                                  "spellId": {
+                                    "itemId": 13965
+                                  }
+                                }
+                              },
+                              "op": "OpGt",
+                              "rhs": {
+                                "const": {
+                                  "val": "0"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Blackhand's Breadth in the execute phase, or now if holding it there would cost a use. Without the trinket ignore the warning on this line."
+                },
+                {
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "itemId": 10646
                       }
                     }
-                  }
+                  },
+                  "notes": "Goblin Sapper Charge on cooldown."
                 },
                 {
-                  "notes": "Hammer of Wrath below 20% health.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 24239
                       }
                     }
-                  }
+                  },
+                  "notes": "Hammer of Wrath below 20% health."
                 },
                 {
-                  "notes": "Consecration with the mana to spare.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20924
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpGe",
                         "lhs": {
                           "currentManaPercent": {}
                         },
+                        "op": "OpGe",
                         "rhs": {
                           "const": {
                             "val": "0.2"
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20924
-                      }
                     }
-                  }
+                  },
+                  "notes": "Consecration with the mana to spare."
                 },
                 {
-                  "notes": "Holy Strike on cooldown.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 10333
                       }
                     }
-                  }
+                  },
+                  "notes": "Holy Strike on cooldown."
                 },
                 {
-                  "notes": "Judgement on cooldown, on whichever damage seal is up.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20271
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -196,17 +274,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20271
-                      }
                     }
-                  }
+                  },
+                  "notes": "Judgement on cooldown, on whichever damage seal is up."
                 },
                 {
-                  "notes": "Seal of Righteousness whenever it is down. Judgement does not consume it under Forever.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20293
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -236,17 +314,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20293
-                      }
                     }
-                  }
+                  },
+                  "notes": "Seal of Righteousness whenever it is down. Judgement does not consume it under Forever."
                 },
                 {
-                  "notes": "Unsealed Wrath: once the seal has stored 2 copies, the other damage seal, so the next swing spends them all.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20920
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -259,7 +337,6 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "auraNumStacks": {
                                   "auraId": {
@@ -267,6 +344,7 @@
                                   }
                                 }
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "2"
@@ -276,17 +354,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20920
-                      }
                     }
-                  }
+                  },
+                  "notes": "Unsealed Wrath: once the seal has stored 2 copies, the other damage seal, so the next swing spends them all."
                 },
                 {
-                  "notes": "And back once the other seal has stored 3 copies, which the next swing spends.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20293
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -299,7 +377,6 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGe",
                               "lhs": {
                                 "auraNumStacks": {
                                   "auraId": {
@@ -307,6 +384,7 @@
                                   }
                                 }
                               },
+                              "op": "OpGe",
                               "rhs": {
                                 "const": {
                                   "val": "3"
@@ -316,29 +394,25 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 20293
-                      }
                     }
-                  }
+                  },
+                  "notes": "And back once the other seal has stored 3 copies, which the next swing spends."
                 },
                 {
-                  "notes": "Exorcism on cooldown, only against Undead and Demons.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 10314
                       }
                     }
-                  }
+                  },
+                  "notes": "Exorcism on cooldown, only against Undead and Demons."
                 },
                 {
-                  "notes": "Racials and trinkets on a free GCD.",
                   "action": {
                     "autocastOtherCooldowns": {}
-                  }
+                  },
+                  "notes": "Racials and trinkets on a free GCD."
                 }
               ]
             },
@@ -461,7 +535,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

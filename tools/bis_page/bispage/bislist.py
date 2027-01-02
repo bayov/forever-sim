@@ -13,7 +13,7 @@ import json
 import os
 import re
 
-from bispage import sitbis
+from bispage import mats, sitbis
 
 # The sim's equipment slots in proto order (ItemSlot), the order a request's equipment.items has.
 EQUIP_SLOTS = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist', 'legs', 'feet', 'finger1',
@@ -303,6 +303,7 @@ class Rows:
         self.sets = ctx.sets
         self.best_set = best_sets(self.sets)
         self.fixes = note_fixes(ctx)
+        self.mats = mats.Mats.load(ctx)
         self.set_words = self.cfg.get('set_words') or []
         self.rank_label = f'{ctx.spec["spec_label"]} {ctx.list.get("level", 60)} · {ctx.list["name"]}'
         self.unit = (ctx.spec.get('loss') or {}).get('unit', 'DPS')
@@ -379,15 +380,16 @@ class Rows:
 
     def ench_tip(self, x):
         """An enchant's tooltip: Wowhead Forever's for its item (Arcanums, armor kits) or else its spell,
-        with the list's note dim under it. Without either, its name and effect."""
-        note = fix_note(x.get('note'), self.fixes)
+        with its reagents and the list's note dim under it. Without either, its name and effect."""
+        note = '<br>'.join(esc(t) for t in self.mats.lines(x.get('spell'))
+                           + [self.mats.tip_note(x.get('spell'), fix_note(x.get('note'), self.fixes))] if t)
         j = self.ctx.wowhead_item(x['item']) if x.get('item') else None
         if not (j and j.get('tooltip')) and x.get('spell'):
             j = self.ctx.wowhead_spell(x['spell'])
         if j and j.get('tooltip'):
-            return j['tooltip'] + (f'<div class="dim" style="margin-top:6px">{esc(note)}</div>' if note else '')
+            return j['tooltip'] + (f'<div class="dim" style="margin-top:6px">{note}</div>' if note else '')
         return (f'<b class="q1">{esc(x["name"])}</b><br><span class="q2">{esc(x.get("effect", ""))}</span>'
-                + (f'<br><span class="dim">{esc(note)}</span>' if note else ''))
+                + (f'<br><span class="dim">{note}</span>' if note else ''))
 
     def ench_rows(self, slot, lst, limit=None, score=None, worn=(), views=('under',)):
         """An enchant list's rows (the BiS tab's Enchants view and the Enchants tab). With a limit, rows
@@ -408,7 +410,7 @@ class Rows:
             self.tips[tipkey] = self.ench_tip(x)
             delta = f'+{-x["loss"]:.1f} {self.unit}' if x['loss'] < 0 else f'−{x["loss"]:.1f} {self.unit}'
             place = '' if is_pick else (by_sort(f'#{n} · {delta}', f'#{by_score[n - 1]} · {delta}') if score else f'#{n} · {delta}')
-            bits = [esc(x.get('effect', ''))] + ([place] if place else []) + ([esc(fix_note(x['note'], self.fixes))] if x.get('note') else [])
+            bits = [esc(x.get('effect', '')), place, esc(self.mats.row_note(x.get('spell'), fix_note(x.get('note'), self.fixes)))]
             right = dps_right(x['loss'], is_pick, self.unit, same=None)
             av = '<span class="ch ch-doubt">Doubtful</span>' if x.get('avail') == 'doubtful' else ''
             more = ' more' if limit is not None and n > limit and not is_pick else ''

@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.31736
+  weights: 0.27824
   weights: 0
-  weights: 0.80433
-  weights: 0
-  weights: 0
+  weights: 0.78806
   weights: 0
   weights: 0
   weights: 0
   weights: 0
   weights: 0
-  weights: 10.2725
-  weights: 10.37214
+  weights: 0
+  weights: 0
+  weights: 10.27708
+  weights: 10.55868
   weights: 0
   weights: 0
   weights: 0
@@ -99,208 +99,208 @@ stat_weights_results: {
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Champion'sDreadgear"
  value: {
-  dps: 931.2385
-  tps: 743.75419
-  hps: 1.35883
+  dps: 914.59167
+  tps: 730.48048
+  hps: 1.33583
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Champion'sThreads"
  value: {
-  dps: 868.34617
-  tps: 695.2501
-  hps: 2.14317
+  dps: 845.90933
+  tps: 677.36758
+  hps: 2.08633
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-DeathmistRaiment"
  value: {
-  dps: 854.094
-  tps: 681.15357
+  dps: 837.75567
+  tps: 668.13088
   hps: 2.43167
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-DeathmistRaiment-1681"
  value: {
-  dps: 860.75483
-  tps: 685.6849
-  hps: 2.10033
+  dps: 841.4715
+  tps: 670.31333
+  hps: 2.03317
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-DemonheartRaiment"
  value: {
-  dps: 996.5495
-  tps: 793.19333
+  dps: 977.07717
+  tps: 777.70106
   hps: 1.67
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Demoniac'sThreads"
  value: {
-  dps: 947.51167
-  tps: 755.80034
-  hps: 2.07667
+  dps: 930.30067
+  tps: 742.09396
+  hps: 2.021
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Doomcaller'sAttire"
  value: {
-  dps: 1039.6425
-  tps: 821.69445
-  hps: 1.27467
+  dps: 1021.33533
+  tps: 807.11814
+  hps: 1.25117
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-FelheartRaiment"
  value: {
-  dps: 860.84367
-  tps: 681.11983
-  hps: 1.9465
+  dps: 839.03483
+  tps: 663.70864
+  hps: 1.92417
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-FieldMarshal'sThreads"
  value: {
-  dps: 917.92567
-  tps: 733.25776
+  dps: 897.58283
+  tps: 717.05192
   hps: 1.67933
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Hazza'rah'sCharmofDestruction-19957"
  value: {
-  dps: 1026.38133
-  tps: 815.96172
-  hps: 2.38933
+  dps: 1009.52283
+  tps: 802.45691
+  hps: 2.28317
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 788.14133
-  tps: 630.85116
-  hps: 1.1705
+  dps: 773.73033
+  tps: 619.36699
+  hps: 1.10517
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-LieutenantCommander'sDreadgear"
  value: {
-  dps: 931.2385
-  tps: 743.75419
-  hps: 1.35883
+  dps: 914.59167
+  tps: 730.48048
+  hps: 1.33583
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-LieutenantCommander'sThreads"
  value: {
-  dps: 868.34617
-  tps: 695.2501
-  hps: 2.14317
+  dps: 845.90933
+  tps: 677.36758
+  hps: 2.08633
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-NemesisRaiment"
  value: {
-  dps: 922.0405
-  tps: 644.92644
-  hps: 1.65617
+  dps: 902.39017
+  tps: 631.38399
+  hps: 1.58667
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-PlagueheartRaiment"
  value: {
-  dps: 1051.194
-  tps: 774.94609
+  dps: 1028.42733
+  tps: 757.87238
   hps: 2.48783
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-TheBlackBook-19337"
  value: {
-  dps: 1027.70583
-  tps: 811.38743
-  hps: 2.38933
+  dps: 1011.54433
+  tps: 798.45346
+  hps: 2.28317
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-WarlockSynthetic(Phase1)"
  value: {
-  dps: 1040.11433
-  tps: 826.82174
+  dps: 1025.28383
+  tps: 815.02067
   hps: 2.18917
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-AllItems-Warlord'sThreads"
  value: {
-  dps: 915.56883
-  tps: 731.37639
-  hps: 2.18867
+  dps: 893.525
+  tps: 713.77228
+  hps: 2.161
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Average-Default"
  value: {
-  dps: 1056.52592
-  tps: 839.47524
-  hps: 2.01164
+  dps: 1035.4835
+  tps: 822.70606
+  hps: 1.987
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-FullBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 1053.49383
-  tps: 837.46886
+  dps: 1034.37683
+  tps: 822.25164
   hps: 1.87
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-FullBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 1053.49383
-  tps: 837.46886
+  dps: 1034.37683
+  tps: 822.25164
   hps: 1.87
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-FullBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 1071.6925
-  tps: 828.01612
+  dps: 1049.73583
+  tps: 810.54955
   hps: 16.85333
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-NoBuffs-Consumes-LongMultiTarget"
  value: {
-  dps: 858.47683
-  tps: 698.44967
+  dps: 840.65833
+  tps: 684.23359
   hps: 0.5795
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-NoBuffs-Consumes-LongSingleTarget"
  value: {
-  dps: 858.47683
-  tps: 698.44967
+  dps: 840.65833
+  tps: 684.23359
   hps: 0.5795
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-Settings-Gnome-level60_phase1_synthetic-Destruction Warlock-level60_destruction-NoBuffs-Consumes-ShortSingleTarget"
  value: {
-  dps: 921.00583
-  tps: 719.52499
+  dps: 899.46667
+  tps: 702.35506
   hps: 2.8325
  }
 }
 dps_results: {
  key: "TestWarlockDestruction-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 1046.51867
-  tps: 831.79611
-  hps: 2.38933
+  dps: 1029.99667
+  tps: 818.56126
+  hps: 2.28317
  }
 }

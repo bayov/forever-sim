@@ -167,6 +167,12 @@ var foreverDamagingOnlyOnHit = map[int32]bool{
 
 // newForeverOnHitDamage is a Forever equip that deals DmgMin to DmgMin + DmgRange with every
 // landed attack in procMask (a weapon's own mask for "attacks with this weapon").
+//
+// The ones off the melee table can miss, and crit by their own table: Storm, Force Imbued and Fiery
+// Plate Gauntlets roll spell hit and crit for 1.5 times, Hurricane ranged hit and crit for 2 times
+// (user ruling 2027-01-01, Forever's Warcraft Logs: 349 of 4,297 gauntlet hits missed against level
+// 63, 8.1% [7.3, 9.0], and 0 of 2,935 at 61 and 62; wowsims/forever's roll the same). Before, they
+// always landed, and Hurricane's crit by spell crit for 1.5 times.
 func newForeverOnHitDamage(itemID int32, name string, spellID int32, school core.SpellSchool, defenseType core.DefenseType,
 	dmgMin, dmgRange float64, procMask func(character *core.Character) core.ProcMask) {
 
@@ -197,6 +203,7 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 		ActionID:         core.ActionID{SpellID: spellID},
 		SpellSchool:      school,
 		DefenseType:      defenseType,
+		CastType:         core.Ternary(defenseType == core.DefenseTypeRanged, proto.CastType_CastTypeRanged, proto.CastType_CastTypeMainHand),
 		ProcMask:         core.Ternary(defenseType == core.DefenseTypeMelee, core.ProcMaskMeleeSpecial, core.ProcMaskEmpty),
 		Flags:            flags,
 		DamageMultiplier: 1,
@@ -206,7 +213,7 @@ func registerForeverOnHitDamage(character *core.Character, name string, spellID 
 			if dmgRange > 0 {
 				damage += sim.RandomFloat(name) * dmgRange
 			}
-			outcome := spell.OutcomeMagicCrit
+			outcome := foreverProcOutcome(spell, defenseType, true)
 			if defenseType == core.DefenseTypeMelee {
 				// EV-0164: Iceblade Hacker's and Warblade's rows are Always Hit: none of their
 				// events in the logs missed or was dodged, parried or blocked, and they crit at the
@@ -387,8 +394,9 @@ func init() {
 	// Force Imbued Gauntlets: Force Imbued (1302247), 2 Arcane with each melee attack.
 	newForeverOnHitDamage(ForceImbuedGauntlets, "Force Imbued Gauntlets", 1302247, core.SpellSchoolArcane, core.DefenseTypeMagic, 2, 0, allMeleeMask)
 
-	// Hurricane: Frost Arrow (29502), 8 Frost, variance 0.5 (6 to 10), with each ranged auto shot.
-	newForeverOnHitDamage(Hurricane, "Hurricane", 29502, core.SpellSchoolFrost, core.DefenseTypeMagic, 6, 4, func(character *core.Character) core.ProcMask {
+	// Hurricane: Frost Arrow (29502), 8 Frost, variance 0.5 (6 to 10), with each ranged auto shot,
+	// on the ranged table (its client row's defense type).
+	newForeverOnHitDamage(Hurricane, "Hurricane", 29502, core.SpellSchoolFrost, core.DefenseTypeRanged, 6, 4, func(character *core.Character) core.ProcMask {
 		return character.GetProcMaskForItem(Hurricane) & core.ProcMaskRangedAuto
 	})
 

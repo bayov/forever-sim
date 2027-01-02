@@ -57,6 +57,9 @@ func rogueCooldownKnobs() []Knob {
 		{Name: "bfSnd", Default: 1, Min: 0, Max: 24, Step: 3},
 		{Name: "bfHoldForAr", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "cbSnd", Default: 6, Min: 0, Max: 24, Step: 3},
+		// Cold Blood at this many combo points: 5, or lower for a build that Eviscerates below 5
+		// (evisCp), where a fifth point comes too seldom to use Cold Blood on cooldown.
+		{Name: "cbCp", Default: 5, Min: 3, Max: 5, Step: 1},
 		// Build to 5 points for a Cold Blood Eviscerate while Cold Blood is ready, instead
 		// of spending them on a Rupture. Only matters with a Rupture threshold under 5.
 		{Name: "cbPool", Default: 0, Min: 0, Max: 1, Step: 1},
@@ -65,8 +68,14 @@ func rogueCooldownKnobs() []Knob {
 		// finishers go out at 3 points and 5 never comes.
 		{Name: "eurekaCp", Default: 5, Min: 0, Max: 5, Step: 5},
 		{Name: "teaEnergy", Default: 10, Min: 0, Max: 50, Step: 10},
+		// Thistle Tea only with Death Mark ready within this many seconds (the 6 sec it stores damage
+		// for), so its Energy goes into the next mark. 0 any time.
+		{Name: "teaDeathMark", Default: 0, Min: 0, Max: 10, Step: 2},
 		{Name: "bloodFurySnd", Default: 0, Min: 0, Max: 24, Step: 4},
 		{Name: "bloodFuryHoldForAr", Default: 1, Min: 0, Max: 1, Step: 1},
+		// Blood Fury waits for Blade Flurry instead (with bloodFuryHoldForAr=0) when the wait
+		// costs no use, so its attack power goes on the extra swings.
+		{Name: "bloodFuryHoldForBf", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "trinketSnd", Default: 0, Min: 0, Max: 24, Step: 4},
 		{Name: "trinketHoldForAr", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "eluneHoldForAr", Default: 1, Min: 0, Max: 1, Step: 1},
@@ -294,14 +303,30 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 	if k["berserkingHoldForBf"] == 1 && hasBladeFlurry {
 		berserkingNotes = "Berserking waits for Blade Flurry when the wait costs no use."
 	}
+	coldBloodEviscerate := c.fivePointEviscerate
+	coldBloodNotes := "Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate."
+	if cp := k["cbCp"]; cp < 5 {
+		coldBloodEviscerate = and(ge(comboPoints(), num(cp)), ge(energy(), spellCurrentCost(eviscerate)))
+		coldBloodNotes = fmt.Sprintf("Cold Blood is spent by the next hit, so only ever right before an Eviscerate, from %g combo points.", cp)
+	}
+	bloodFuryHold := holdFor(bloodFury, adrenalineRush, k["bloodFuryHoldForAr"] == 1)
+	bloodFuryNotes := timedBuffNotes("Blood Fury", k["bloodFuryHoldForAr"] == 1 && hasAdrenalineRush, k["bloodFurySnd"])
+	if k["bloodFuryHoldForAr"] == 0 && k["bloodFuryHoldForBf"] == 1 && hasBladeFlurry {
+		bloodFuryHold = holdFor(bloodFury, bladeFlurry, true)
+		bloodFuryNotes = "Blood Fury waits for Blade Flurry when the wait costs no use."
+	}
+	teaWhen, teaNotes := le(energy(), num(k["teaEnergy"])), "Thistle Tea when there is room for the 100 energy."
+	if secs := k["teaDeathMark"]; secs > 0 {
+		teaWhen = and(teaWhen, le(spellTimeToReady(deathMark), seconds(secs)))
+		teaNotes = fmt.Sprintf("Thistle Tea at %g energy or less with Death Mark ready within %g sec, so its Energy goes into the next mark.", k["teaEnergy"], secs)
+	}
 	c.cooldowns = append(c.cooldowns,
-		cast(coldBlood, and(c.fivePointEviscerate, sndAtLeast(k["cbSnd"]), c.notRefreshing),
-			"Cold Blood is spent by the next hit, so only ever right before a 5 point Eviscerate."),
+		cast(coldBlood, and(coldBloodEviscerate, sndAtLeast(k["cbSnd"]), c.notRefreshing), coldBloodNotes),
 
 		eurekaLine,
 
-		cast(bloodFury, and(sndAtLeast(k["bloodFurySnd"]), holdFor(bloodFury, adrenalineRush, k["bloodFuryHoldForAr"] == 1)),
-			"Orc. "+timedBuffNotes("Blood Fury", k["bloodFuryHoldForAr"] == 1 && hasAdrenalineRush, k["bloodFurySnd"])+" Other races can ignore the warning on this line."),
+		cast(bloodFury, and(sndAtLeast(k["bloodFurySnd"]), bloodFuryHold),
+			"Orc. "+bloodFuryNotes+" Other races can ignore the warning on this line."),
 
 		cast(elunesLight, holdFor(elunesLight, adrenalineRush, k["eluneHoldForAr"] == 1),
 			"Night Elf. "+timedBuffNotes("Elune's Light", k["eluneHoldForAr"] == 1 && hasAdrenalineRush, 0)+" Other races can ignore the warning on this line."),
@@ -314,8 +339,7 @@ func buildRogueCooldowns(k Knobs) rogueCooldowns {
 		cast(synthTrinket, and(sndAtLeast(k["trinketSnd"]), holdFor(synthTrinket, adrenalineRush, k["trinketHoldForAr"] == 1)),
 			timedBuffNotes("The on-use trinket", k["trinketHoldForAr"] == 1 && hasAdrenalineRush, k["trinketSnd"])+" Without the trinket ignore the warning on this line."),
 
-		cast(thistleTea, le(energy(), num(k["teaEnergy"])),
-			"Thistle Tea when there is room for the 100 energy."),
+		cast(thistleTea, teaWhen, teaNotes),
 
 		// The Land Mine's 1 sec cast restarts both swing timers from its end, so it goes right after a
 		// main hand swing (rotations auditor, +0.6 to +1.5). It shares the explosives cooldown with the

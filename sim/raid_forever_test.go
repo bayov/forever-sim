@@ -363,49 +363,117 @@ func TestRaidForeverHealthFightVariation(t *testing.T) {
 	}
 }
 
-// Bug: the last paladin to register Judgement of the Crusader took over its refresh hook,
-// and the first one's bonus applied whoever judged. Two paladins on Crusader duty, one
-// without Libram of Fervor (161 instead of 194): the bonus on the boss is the last judge's.
-func TestRaidForeverJudgementOfTheCrusader(t *testing.T) {
+// crusaderPair is two paladins on Crusader duty, one with Libram of Fervor (194 Holy damage taken) and
+// one without (161), in a raid with the settings' Judgement of the Crusader or without it.
+func crusaderPair(t *testing.T, strongFirst bool, settings proto.TristateEffect) *proto.RaidSimRequest {
 	strong := raidPlayer(t, "paladin__level_60_shock_ret-duty-crusader")
 	strong.Equipment.Items[proto.ItemSlot_ItemSlotRanged] = &proto.ItemSpec{Id: 23203} // Libram of Fervor (the preset may wear another)
 	weak := raidPlayer(t, "paladin__level_60_shock_ret-duty-crusader")
 	weak.Equipment.Items[proto.ItemSlot_ItemSlotRanged] = &proto.ItemSpec{}
-	for _, order := range [][2]float64{{194, 161}, {161, 194}} {
-		players := []*proto.Player{googleProto.Clone(strong).(*proto.Player), googleProto.Clone(weak).(*proto.Player)}
-		if order[0] == 161 {
-			players[0], players[1] = players[1], players[0]
-		}
-		rsr := raidOf(t, "paladin__level_60_shock_ret-duty-crusader", players, 3)
-		rsr.Raid.Debuffs.JudgementOfTheCrusader = proto.TristateEffect_TristateEffectMissing
-		judged, bad := map[string]int{}, 0
-		core.EnvHooks = []func(env *core.Environment){func(env *core.Environment) {
-			boss := env.Encounter.TargetUnits[0]
-			jotc := boss.GetAura("Judgement of the Crusader")
-			bonus := map[*core.Unit]float64{}
-			for i, party := range env.Raid.Parties[0].Players {
-				bonus[&party.GetCharacter().Unit] = order[i]
+	players := []*proto.Player{strong, weak}
+	if !strongFirst {
+		players[0], players[1] = weak, strong
+	}
+	rsr := raidOf(t, "paladin__level_60_shock_ret-duty-crusader", players, 3)
+	rsr.Raid.Debuffs.JudgementOfTheCrusader = settings
+	return rsr
+}
+
+// The strongest Judgement of the Crusader counts (user ruling 2027-01-01, Forever's Warcraft Logs): once
+// the stronger of two paladins has judged, the weaker one's judgements never lower the bonus,
+// whichever of them registered first. Over the settings' permanent 161 it counts too.
+func TestRaidForeverJudgementOfTheCrusader(t *testing.T) {
+	for _, settings := range []proto.TristateEffect{proto.TristateEffect_TristateEffectMissing, proto.TristateEffect_TristateEffectImproved} {
+		for strongSlot := range 2 {
+			rsr := crusaderPair(t, strongSlot == 0, settings)
+			judged, bad := map[string]int{}, 0
+			core.EnvHooks = []func(env *core.Environment){func(env *core.Environment) {
+				boss := env.Encounter.TargetUnits[0]
+				strong := &env.Raid.Parties[0].Players[strongSlot].GetCharacter().Unit
+				want := 0.0
+				if settings != proto.TristateEffect_TristateEffectMissing {
+					want = 161
+				}
+				core.MakePermanent(boss.RegisterAura(core.Aura{
+					Label: "JotC check",
+					OnSpellHitTaken: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, _ *core.SpellResult) {
+						// The judgement's own hit comes before it puts the debuff up.
+						if want > 0 && math.Abs(boss.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly]-want) > 0.01 {
+							bad++
+						}
+						if spell.ActionID.SpellID == 20303 {
+							judged[spell.Unit.Label]++
+							if spell.Unit == strong {
+								want = 194
+							} else if want == 0 {
+								want = 161
+							}
+						}
+					},
+					OnReset: func(_ *core.Aura, _ *core.Simulation) {
+						want = core.TernaryFloat64(settings == proto.TristateEffect_TristateEffectMissing, 0, 161)
+					},
+				}))
+			}}
+			runRaid(t, rsr)
+			core.EnvHooks = nil
+			if len(judged) != 2 || bad > 0 {
+				t.Errorf("settings %v, the stronger in slot %d: judgements %v, %d hits with the wrong bonus", settings, strongSlot, judged, bad)
 			}
-			var last *core.Unit
-			core.MakePermanent(boss.RegisterAura(core.Aura{
-				Label: "JotC check",
-				OnSpellHitTaken: func(_ *core.Aura, sim *core.Simulation, spell *core.Spell, _ *core.SpellResult) {
-					// The judgement's own hit comes before it puts the debuff up.
-					if last != nil && jotc.IsActive() && boss.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly] != bonus[last] {
-						bad++
-					}
-					if spell.ActionID.SpellID == 20303 {
-						last = spell.Unit
-						judged[spell.Unit.Label]++
-					}
-				},
-			}))
-		}}
-		runRaid(t, rsr)
-		core.EnvHooks = nil
-		if len(judged) != 2 || bad > 0 {
-			t.Errorf("judgements %v, %d hits with another paladin's bonus", judged, bad)
 		}
+	}
+}
+
+// What each judgement does to the one up: a weaker one nothing, an equal one takes it over, a stronger
+// one replaces it, and a weaker one goes on again once it ran out. The settings' permanent one
+// comes back when a stronger paladin's runs out.
+func TestRaidForeverJudgementOfTheCrusaderSteps(t *testing.T) {
+	for _, settings := range []proto.TristateEffect{proto.TristateEffect_TristateEffectMissing, proto.TristateEffect_TristateEffectImproved} {
+		rsr := crusaderPair(t, true, settings)
+		for _, player := range rsr.Raid.Parties[0].Players[:2] {
+			idle(player)
+			player.DistanceFromTarget = 20 // no swings, which would refresh it
+		}
+		base := 0.0
+		if settings != proto.TristateEffect_TristateEffectMissing {
+			base = 161
+		}
+		sim := stepRaid(rsr)
+		boss := sim.Encounter.TargetUnits[0]
+		jotc := boss.GetAura("Judgement of the Crusader")
+		a, b := &member(sim, 0, 0).Unit, &member(sim, 0, 1).Unit
+		holy := func(at float64, label string, want float64) {
+			if got := boss.PseudoStats.SchoolBonusDamageTaken[stats.SchoolIndexHoly]; math.Abs(got-want) > 0.01 {
+				t.Errorf("settings %v at %.0f sec, %s: %.1f Holy damage taken, want %.1f", settings, at, label, got, want)
+			}
+		}
+		// Every judgement here lasts 40 sec and nothing refreshes it.
+		for _, step := range []struct {
+			at     float64
+			caster *core.Unit
+			bonus  float64
+			label  string
+			want   float64
+		}{
+			{1, b, 161, "the first", 161},
+			{5, a, 194, "a stronger one", 194},
+			{10, b, 161, "a weaker one", 194},
+			{44, nil, 0, "the stronger one still up", 194},
+			{46, nil, 0, "the stronger one ran out", base},
+			{50, b, 161, "a weaker one after it", 161},
+			{60, a, 194, "the stronger one again", 194},
+			{70, b, 194, "an equal one", 194},
+			{105, nil, 0, "the equal one 35 sec in", 194},
+			{111, nil, 0, "the equal one ran out", base},
+		} {
+			raidAt(sim, step.at, func(sim *core.Simulation) {
+				if step.caster != nil {
+					core.JudgeTheCrusader(sim, jotc, step.caster, step.bonus)
+				}
+				holy(step.at, step.label, step.want)
+			})
+		}
+		runSteps(sim)
 	}
 }
 

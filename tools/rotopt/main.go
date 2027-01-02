@@ -393,6 +393,14 @@ func main() {
 		return
 	}
 
+	if *healVariants != "" {
+		if err := scoreHealVariants(setup, *healVariants, *healVariantsOut, int32(*confirmIterations)); err != nil {
+			fmt.Fprintf(os.Stderr, "-heal-variants: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	if *gearEvalSets != "" {
 		// A tank's or healer's bosses take the fight lengths' place, and its score is their mean.
 		if len(durations) != 1 && tankSlots == nil && healSlots == nil {

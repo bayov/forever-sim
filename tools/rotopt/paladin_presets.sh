@@ -94,13 +94,18 @@ gen level60_wisdom_duty "seal=1,jotc=2,consecration=1,consecrationFirst=1,consec
 # twistWindow 0.5 to 2.5 sec -2.7 to -11.3, Holy Wrath at any mana -25 to -52, Seal of Command up -7.6
 # to -9.4, Exorcism first -0.8 to -1.4, Consecration at any mana +0.0 to +0.2 (a tie). The sub Holy
 # Crusader duty loses with Holy Strike first (-2.2 to -7.4); sub Holy and its Wisdom duty already have it.
-gen level60_undead "seal=1,jotc=0,consecration=1,consecrationFirst=1,consecrationMana=20,twist=1,twistStacks=2,twistBack=3,twistMana=0,twistWindow=0,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=1,exorcism=1,holyWrathMana=100,swiftJudgement=0,holyStrikeFirst=1" -level 60
+# Blackhand's Breadth waits for the execute phase unless that costs a use (breadthExecute=1, user ruling 2027-01-01,
+# the rotations played against Forever's Warcraft Logs): +0.9 / +0.8 / +0.7 at 120 / 170 / 300 sec (10,000
+# iterations, paired). Only on the builds that wear it: this one and the three Ret Shock ones.
+gen level60_undead "seal=1,jotc=0,consecration=1,consecrationFirst=1,consecrationMana=20,twist=1,twistStacks=2,twistBack=3,twistMana=0,twistWindow=0,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=1,exorcism=1,holyWrathMana=100,swiftJudgement=0,holyStrikeFirst=1,breadthExecute=1" -level 60
 # Ret Shock (level60_shock_ret, 20 Holy for Holy Shock, so no Unsealed Wrath): the knob search kept
 # its knobs. Seal of Command up, Consecration first at any mana, Judgement, Holy Strike and Holy Shock
 # on cooldown, Hammer of Wrath above Holy Strike. Its duties put the seal back up ahead of
 # Consecration, since the opener's judgement leaves it down (sealFirst: +0.7 / +1.8 / +2.1).
-gen level60_shock_ret "seal=2,jotc=0,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=2,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0" -level 60
-gen level60_shock_ret_crusader_duty "seal=2,jotc=1,sealFirst=1,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=1,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0" -level 60
-gen level60_shock_ret_wisdom_duty "seal=2,jotc=2,sealFirst=1,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=1,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0" -level 60
+# Divine Favor goes for a Holy Shock that is ready (divineFavor=1, user ruling 2027-01-01, the same round). With
+# breadthExecute=1: +1.7 / +0.9 / +0.9 at 120 / 170 / 300 sec, the duties +1.3 / +0.4 / +0.6.
+gen level60_shock_ret "seal=2,jotc=0,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=2,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0,breadthExecute=1,divineFavor=1" -level 60
+gen level60_shock_ret_crusader_duty "seal=2,jotc=1,sealFirst=1,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=1,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0,breadthExecute=1,divineFavor=1" -level 60
+gen level60_shock_ret_wisdom_duty "seal=2,jotc=2,sealFirst=1,consecration=1,consecrationFirst=1,consecrationMana=0,holyShock=1,hammerOfWrathMana=0,cooldownsFirst=1,hammerOfWrathFirst=3,swiftJudgement=0,breadthExecute=1,divineFavor=1" -level 60
 # Ret Shock (deep Holy), the 31 point Holy Shock build (level60_shock, its duties and level60_shock_undead),
 # was dropped by the user's ruling (2026-11-02, "drop deep holy shock"); its rotations went with it.

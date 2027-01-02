@@ -399,6 +399,12 @@ func (warrior *Warrior) applyEnrage() {
 			if result.Damage <= 0 {
 				return
 			}
+			// Damage the warrior does to itself, like a Goblin Sapper Charge's, never procs it under
+			// Forever (user ruling 2027-01-01, Forever's Warcraft Logs: 0 of about 560 self-hits;
+			// wowsims/forever EV-0345 has the same).
+			if spell.Unit == &warrior.Unit && warrior.Env.IsForever() {
+				return
+			}
 
 			if critMultiplier > 0 && result.DidCrit() {
 				enrage(sim, critMultiplier)
