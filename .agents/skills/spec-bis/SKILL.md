@@ -66,7 +66,9 @@ Add a row when a new spec session starts.
 9. **Page.** `python3 tools/bis_page/build.py --spec <spec> --gear-from-snapshot --wow <wow clone> --out
    tmp/bis_page/out/<spec> --live-files <live list>`, check it with `compare.py` and `screenshot.sh`
    (`local-sim` may use `--gear-from-game` instead),
-   then republish the "Phase 1 BiS" artifact (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12, link claude.ai/artifact/YKQAefvoBM7S798ots39MT) yourself:
+   then republish the spec's artifact yourself: "Enhancement Phase 1 BiS" (slug fd9cf68d-e946-4233-b14e-d5428c5ebf12,
+   link claude.ai/artifact/YKQAefvoBM7S798ots39MT) or "Priest Healer Phase 1 BiS" (slug a4367e8a-046d-471b-88d0-8faaf0e1080c,
+   link claude.ai/artifact/MH7CbBvQLjMJZv2vvoANXd, Holy and Discipline on one page, `--spec healing_priest`):
    `list_files` first, the manifest's files, and the listed files removed in the same publish.
 
 ## Full (about 3 hours)
