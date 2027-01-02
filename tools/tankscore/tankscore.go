@@ -42,8 +42,9 @@ type Weights struct {
 }
 
 // AllGoals are the presets that value survival, threat and the tank's own DPS: balanced counts the three at
-// their value in raid DPS, and each other one counts its own goal three times the other two. The Protection
-// Warrior's lists use them, the other tanks still Presets.
+// their value in raid DPS, and each other one counts its own goal three times the other two. The lists of
+// Protection Warrior, bear and Protection Paladin use them (tankPreset in tools/rotopt/phase0_specs.json), the
+// Warden still Presets: no Warden set meets Floors' healing limit at Dusksong.
 var AllGoals = map[string]Weights{
 	"balanced+dps":     {Survival: 1, OwnDps: 1, Floors: true},
 	"max-threat+dps":   {Survival: 1.0 / 3, OwnDps: 1.0 / 3, Floors: true},

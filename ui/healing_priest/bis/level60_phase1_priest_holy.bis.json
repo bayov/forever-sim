@@ -712,13 +712,6 @@
     ],
     "back": [
       {
-        "id": 18510,
-        "name": "Hide of the Wild",
-        "dps": 1141.22,
-        "loss": -0.27,
-        "source": "Leatherworking"
-      },
-      {
         "id": 278317,
         "name": "Shroud of Vitality",
         "dps": 1140.95,
@@ -728,6 +721,14 @@
         "source": "Hyjal Summit - Elder Minderel",
         "detail": "revealed by 2026-12-10",
         "note": "Hyjal Summit, Elder Minderel (AllTheThings) · revealed by 2026-12-10, stats from foreverchanges.pro"
+      },
+      {
+        "id": 18510,
+        "name": "Hide of the Wild",
+        "dps": 1140.83,
+        "loss": 0.12,
+        "source": "Leatherworking",
+        "paired": 10000
       },
       {
         "id": 278917,
@@ -1599,10 +1600,11 @@
       {
         "id": 278986,
         "name": "Defiance Waistcord",
-        "dps": 1141.8,
-        "loss": -0.85,
+        "dps": 1141.38,
+        "loss": -0.43,
         "source": "Barrow Deeps - Umbrinoth",
-        "note": "Barrow Deeps, Umbrinoth"
+        "note": "Barrow Deeps, Umbrinoth",
+        "paired": 10000
       },
       {
         "id": 278272,
@@ -2035,33 +2037,25 @@
     ],
     "feet": [
       {
-        "id": 278556,
-        "name": "Sayaadstep Sandals",
-        "dps": 1143.02,
-        "loss": -2.07,
-        "source": "Barrow Deeps - Ravus and Darlissa",
-        "note": "The Barrow Deeps, Ravus and Darlissa (Wowhead Forever (5 of 62 kills); worn in logs, 2026-12-18)"
-      },
-      {
         "id": 227862,
         "name": "Incandescent Mooncloth Boots",
-        "dps": 1141.53,
-        "loss": -0.58,
+        "dps": 1141.64,
+        "loss": -0.69,
         "unsourced": true,
         "source": "Meilosh",
         "caveat": "needs Tailoring",
         "detail": "Mooncloth Boots + Mooncloth + 25 Winterfall Spirit Beads",
-        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Mooncloth Boots + Mooncloth + 25 Winterfall Spirit Beads"
+        "note": "Needs Tailoring to wear, the search checks it · Meilosh · Mooncloth Boots + Mooncloth + 25 Winterfall Spirit Beads",
+        "paired": 10000
       },
       {
-        "id": 280914,
-        "name": "Boots of Conviction",
-        "dps": 1141.47,
-        "loss": -0.52,
-        "source": "Hyjal Summit - Tracker Stillwind",
-        "caveat": "token",
-        "detail": "Hyjal Summit tier set · Corrupted Boots token",
-        "note": "Hyjal Summit tier set (item level 65, set 2104) · token: Hyjal Summit, Tracker Stillwind (Corrupted Boots token)"
+        "id": 278556,
+        "name": "Sayaadstep Sandals",
+        "dps": 1141.38,
+        "loss": -0.43,
+        "source": "Barrow Deeps - Ravus and Darlissa",
+        "note": "The Barrow Deeps, Ravus and Darlissa (Wowhead Forever (5 of 62 kills); worn in logs, 2026-12-18)",
+        "paired": 10000
       },
       {
         "id": 278455,
@@ -2081,6 +2075,17 @@
         "loss": 0.54,
         "source": "Hyjal Summit",
         "note": "Hyjal Summit (Hyjal raid icon on foreverchanges.pro)"
+      },
+      {
+        "id": 280914,
+        "name": "Boots of Conviction",
+        "dps": 1140.24,
+        "loss": 0.71,
+        "source": "Hyjal Summit - Tracker Stillwind",
+        "caveat": "token",
+        "detail": "Hyjal Summit tier set · Corrupted Boots token",
+        "note": "Hyjal Summit tier set (item level 65, set 2104) · token: Hyjal Summit, Tracker Stillwind (Corrupted Boots token)",
+        "paired": 10000
       },
       {
         "id": 275609,
@@ -2483,21 +2488,23 @@
     ],
     "trinket": [
       {
-        "id": 219345,
-        "name": "Infernal Lasso",
-        "dps": 1141.23,
-        "loss": -0.28,
-        "source": "Quest: Brought to Heel",
-        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item"
-      },
-      {
         "id": 18469,
         "name": "Royal Seal of Eldre'Thalas",
-        "dps": 1141.17,
-        "loss": -0.22,
+        "dps": 1142.04,
+        "loss": -1.09,
         "source": "Quest: Holy Bologna: What the Light Won't Tell You",
         "detail": "Priest · Dire Maul",
-        "note": "Quest: Holy Bologna: What the Light Won't Tell You (Priest), Dire Maul"
+        "note": "Quest: Holy Bologna: What the Light Won't Tell You (Priest), Dire Maul",
+        "paired": 10000
+      },
+      {
+        "id": 219345,
+        "name": "Infernal Lasso",
+        "dps": 1141.14,
+        "loss": -0.19,
+        "source": "Quest: Brought to Heel",
+        "note": "Quest reward: Brought to Heel · ilvl 50, its id is in the SoD range, so the pool dropped it · Holy Paladin guide item",
+        "paired": 10000
       },
       {
         "id": 19288,

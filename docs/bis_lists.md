@@ -532,6 +532,9 @@ can be filled in.
   way of getting yet, worth a look by hand. `with` is the item in the other hand: on a one hand
   main hand the off hand it was scored with, on an off hand the main hand.
 - `enchant` on a pick is the enchant the set has on it, by its `id` in the slot's enchant list.
+- `paired` on an entry says its `loss` is from a paired run of the whole set with that one item in
+  (`rotopt -heal-variants`), of that many fights. The priest lists have it on the items that ranked
+  above their pick, since one slot's ranking is off by up to 4 points there. A new ranking drops it.
 - `conditional` (only with `-gear-rank-conditions`, and only on an item with a condition) says
   where the item would go on this list with its condition met, one line for each condition:
   `{"label":"vs Orcs or Ogres","rank":2,"loss":-0.42,"bis":true}`. `label` is what the player
