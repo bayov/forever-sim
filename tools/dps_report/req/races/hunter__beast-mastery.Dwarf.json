@@ -14,7 +14,7 @@
     "id": 280897
    },
    {
-    "id": 18204,
+    "id": 278962,
     "enchant": 1219587
    },
    {
@@ -22,19 +22,19 @@
     "enchant": 1891
    },
    {
-    "id": 278499,
+    "id": 278977,
     "enchant": 1248599
    },
    {
     "id": 280893,
-    "enchant": 931
+    "enchant": 20012
    },
    {
     "id": 278308
    },
    {
     "id": 278436,
-    "enchant": 1508
+    "enchant": 2543
    },
    {
     "id": 280894,
@@ -64,21 +64,21 @@
   ]
  },
  "bonusStats": {
-  "MeleeHit": -0.2,
-  "MeleeCrit": 0.036,
-  "Agility": 0.837,
-  "Intellect": 0.486,
-  "AttackPower": 0.182,
-  "RangedAttackPower": 0.263,
-  "Strength": 0.054
+  "MeleeHit": -1.0,
+  "MeleeCrit": 0.166,
+  "Agility": 4.605,
+  "Intellect": 2.303,
+  "RangedAttackPower": 1.073,
+  "AttackPower": 0.658,
+  "Strength": 0.277
  },
- "note": "Alliance: wears level60_phase1_hunter_bm_alliance, the set without the Horde rewards; 0.2% hit over the cap re-spent as 0.8 Agility",
+ "note": "Alliance: wears level60_phase1_hunter_bm_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 4.6 Agility, 0.17% crit, 2.3 Intellect and 1.1 ranged attack power",
  "gain": {
-  "dps": 1.27,
-  "se": 0.03,
+  "dps": 5.56,
+  "se": 0.06,
   "iterations": 20000,
   "seed": 1,
   "duration": 170
  },
- "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_hunter_bm. It wears level60_phase1_hunter_bm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 8.2% against the 8% yellow cap, the set's own hit 7.2%: 0.2% (2 budget points) re-spent over the set's shares at the 1b prices (Agility 41.8%, CritRating 25.0%, Intellect 24.3%, AttackPowerBoth 4.6%, Strength 2.7%, RangedAttackPower 1.6%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1135.8 with the set, 1137.0 with the swap; gain.se is the paired error (the same seeded fights), 0.32 unpaired."
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_hunter_bm. It wears level60_phase1_hunter_bm_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 9% against the 8% yellow cap, the set's own hit 8%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Agility 46.1%, CritRating 23.2%, Intellect 23.0%, AttackPowerBoth 3.3%, Strength 2.8%, RangedAttackPower 1.7%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1133.6 with the set, 1139.2 with the swap; gain.se is the paired error (the same seeded fights), 0.32 unpaired."
 }
