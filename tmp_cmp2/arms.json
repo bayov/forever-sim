@@ -1,0 +1,9020 @@
+{
+ "spec": "arms",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "edc0425fd9462493",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "we have no Alliance copy of this list, so Alliance sets are scored on the Horde one",
+  "1 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 1,
+ "lists": [
+  {
+   "list": "ui/warrior/bis/level60_phase1_arms.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1208.02,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.28,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1211.56,
+    "ours": 1208.02,
+    "se": 0.28,
+    "diff": -3.54,
+    "listSim": "f4ed275d47b4+",
+    "simCommitsSince": 31
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 81,
+   "seconds": 300.9,
+   "sets": [
+    {
+     "source": "wowsims/forever",
+     "url": "https://github.com/wowsims/forever/blob/master/ui/specs/warrior/dps/gear_sets/bis_arms.gear.json",
+     "date": "2027-01-01",
+     "variant": "arms",
+     "faction": null,
+     "notes": "sim preset, ids only, names resolved from our db; bis_arms | page phase label: raid set (bis_*), repo preset",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272604,
+       "name": "Premier High Warlord's Greatsword",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278217,
+       "byName": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272604,
+        "name": "Premier High Warlord's Greatsword",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1222.32,
+       "blocks": 3,
+       "diff": 14.3,
+       "se": 0.24,
+       "verdict": "wins"
+      },
+      "obtainable": {
+       "score": 1208.02,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "wowhead.com/forever",
+       "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/bis-gear",
+       "date": "2026-12-29",
+       "variant": "arms",
+       "faction": null,
+       "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever) | id fixes: Classic id replaced by the Forever copy: 22672 -> 237825 | unmatched: waist:  (id 16482) [id 16482 is on our deny list (unreleased Classic leftover), dropped]",
+       "also": [],
+       "version": "as linked",
+       "filled": [
+        {
+         "slot": "ranged",
+         "id": 278666,
+         "name": "Crystalstring Hornbow"
+        }
+       ],
+       "replaced": [
+        {
+         "slot": "mainhand",
+         "id": 272604,
+         "name": "Premier High Warlord's Greatsword",
+         "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+         "by": 278217,
+         "byName": "Wyr'raendor, the Rotcleaver"
+        }
+       ],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "waist",
+         "id": 16482,
+         "name": "item 16482",
+         "why": "unavailable, not in our database: a PvP belt the game never released"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "enchant": 1506
+         },
+         {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "enchant": 1249019
+         },
+         {
+          "slot": "shoulder",
+          "id": 278915,
+          "name": "Pauldrons of Shattered Summits"
+         },
+         {
+          "slot": "back",
+          "id": 18204,
+          "name": "Eskhandar's Pelt",
+          "enchant": 1219587
+         },
+         {
+          "slot": "chest",
+          "id": 278452,
+          "name": "Warplate of Burden",
+          "enchant": 1891
+         },
+         {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "enchant": 1885
+         },
+         {
+          "slot": "hands",
+          "id": 278537,
+          "name": "Great-Horn Gauntlets",
+          "enchant": 1248640
+         },
+         {
+          "slot": "waist",
+          "id": 278308,
+          "name": "Moonsplitter Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278486,
+          "name": "Mortal King Legguards",
+          "enchant": 1506
+         },
+         {
+          "slot": "feet",
+          "id": 278459,
+          "name": "Direclaw Greaves",
+          "enchant": 1887
+         },
+         {
+          "slot": "finger",
+          "id": 280212,
+          "name": "Band of Fallen Ambition"
+         },
+         {
+          "slot": "finger",
+          "id": 278311,
+          "name": "Ring of Last Light"
+         },
+         {
+          "slot": "trinket",
+          "id": 11815,
+          "name": "Hand of Justice"
+         },
+         {
+          "slot": "trinket",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak"
+         },
+         {
+          "slot": "mainhand",
+          "id": 272604,
+          "name": "Premier High Warlord's Greatsword",
+          "enchant": 1900
+         },
+         {
+          "slot": "ranged",
+          "id": 278666,
+          "name": "Crystalstring Hornbow"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "enchant": 1506
+         },
+         {
+          "slot": "neck",
+          "id": 279498,
+          "name": "Locket of Forbidden Love",
+          "enchant": 1249019
+         },
+         {
+          "slot": "shoulder",
+          "id": 278915,
+          "name": "Pauldrons of Shattered Summits"
+         },
+         {
+          "slot": "back",
+          "id": 18204,
+          "name": "Eskhandar's Pelt",
+          "enchant": 1219587
+         },
+         {
+          "slot": "chest",
+          "id": 278452,
+          "name": "Warplate of Burden",
+          "enchant": 1891
+         },
+         {
+          "slot": "wrist",
+          "id": 278948,
+          "name": "Destructive Bindings",
+          "enchant": 1885
+         },
+         {
+          "slot": "hands",
+          "id": 278537,
+          "name": "Great-Horn Gauntlets",
+          "enchant": 1248640
+         },
+         {
+          "slot": "waist",
+          "id": 278308,
+          "name": "Moonsplitter Cord"
+         },
+         {
+          "slot": "legs",
+          "id": 278486,
+          "name": "Mortal King Legguards",
+          "enchant": 1506
+         },
+         {
+          "slot": "feet",
+          "id": 278459,
+          "name": "Direclaw Greaves",
+          "enchant": 1887
+         },
+         {
+          "slot": "finger",
+          "id": 280212,
+          "name": "Band of Fallen Ambition"
+         },
+         {
+          "slot": "finger",
+          "id": 278311,
+          "name": "Ring of Last Light"
+         },
+         {
+          "slot": "trinket",
+          "id": 11815,
+          "name": "Hand of Justice"
+         },
+         {
+          "slot": "trinket",
+          "id": 22321,
+          "name": "Heart of Wyrmthalak"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278217,
+          "name": "Wyr'raendor, the Rotcleaver",
+          "enchant": 1900
+         },
+         {
+          "slot": "ranged",
+          "id": 278666,
+          "name": "Crystalstring Hornbow"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1218.94,
+         "blocks": 3,
+         "diff": 10.92,
+         "se": 0.35,
+         "verdict": "wins"
+        },
+        "obtainable": {
+         "score": 1204.6,
+         "blocks": 1,
+         "diff": -3.07,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "wowforeverbislist.com",
+     "url": "https://wowforeverbislist.com/raidp1/warrior/",
+     "date": null,
+     "variant": "Arms 2H + Fury DW",
+     "faction": null,
+     "notes": "PARTIAL overview: only a few slots shown. | page gives one list for several specs, repeated under each | page phase label: Raid P1",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 11815,
+       "name": "Hand of Justice"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1204.78,
+       "blocks": 1,
+       "diff": -2.9,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1204.78,
+       "blocks": 1,
+       "diff": -2.9,
+       "se": 0.4,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowtbc.gg",
+     "url": "https://wowtbc.gg/warcraftforever/bis-list/arms-warrior/",
+     "date": null,
+     "variant": "arms-warrior",
+     "faction": null,
+     "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824; faction twin: Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1204.14,
+       "blocks": 1,
+       "diff": -3.54,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1204.14,
+       "blocks": 1,
+       "diff": -3.54,
+       "se": 0.4,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "forever.bisbeard.com",
+     "url": "https://forever.bisbeard.com/guides/warrior-phase-1-bis",
+     "date": "2026-12-31",
+     "variant": "Arms 2H",
+     "faction": null,
+     "notes": "Page lists Arms 2H and Fury DW only. Legs for Fury is Blacksmithing. | page phase label: Phase 1 | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824 | unmatched: mainhand: Wyr'raendor [not in db]",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "mainhand",
+       "id": null,
+       "name": "Wyr'raendor",
+       "why": "not in our database"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 19325,
+        "name": "Don Julio's Band"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 19325,
+        "name": "Don Julio's Band"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1202.63,
+       "blocks": 1,
+       "diff": -5.05,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1202.63,
+       "blocks": 1,
+       "diff": -5.05,
+       "se": 0.4,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1200.72,
+         "blocks": 1,
+         "diff": -6.96,
+         "se": 0.4,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1200.72,
+         "blocks": 1,
+         "diff": -6.96,
+         "se": 0.4,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowforeverbislist.com",
+     "url": "https://wowforeverbislist.com/raidp1/warrior/arms/",
+     "date": "2026-12-30",
+     "variant": "Arms 2H (Alliance)",
+     "faction": "Alliance",
+     "notes": "Alliance set. | page phase label: Phase 1 (raids)",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1201.84,
+       "blocks": 1,
+       "diff": -5.84,
+       "se": 0.41,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1201.84,
+       "blocks": 1,
+       "diff": -5.84,
+       "se": 0.41,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/warriorarms/",
+     "date": "2027-01-01",
+     "variant": "warriorarms",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Champion's Plate Helm 23244 -> 227043, Lieutenant Commander's Plate Helm 23314 -> 227044, Outrider's Chain Leggings 22673 -> 237824, Sentinel's Chain Leggings 22748 -> 237819, Outrider's Plate Legguards 22651 -> 237826, Sentinel's Plate Legguards 22672 -> 237825, Boots of Heroism 21995 -> 226879; faction twin: Theramore Pauldrons 271955 -> 272105, Theramore Epaulets 271956 -> 272106 | unmatched: ranged: Stillwind String (id 254679) [not in db]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "ranged",
+       "id": 254679,
+       "name": "Stillwind String",
+       "why": "unavailable, not in our database: a bow with no known source"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1197.18,
+       "blocks": 1,
+       "diff": -10.5,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1197.18,
+       "blocks": 1,
+       "diff": -10.5,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "talentsforever.com",
+     "url": "https://talentsforever.com/bis/arms-warrior",
+     "date": "2026-12-23",
+     "variant": "Arms 2H",
+     "faction": null,
+     "notes": "Main hand is Horde Premier High Warlord's Greatsword, Alliance Premier Grand Marshal's Claymore (PvP items). Enchants general. | page phase label: Phase 1 (raids) | id fixes: Classic id replaced by the Forever copy: Outrider's Plate Legguards 22651 -> 237826",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272604,
+       "name": "Premier High Warlord's Greatsword",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278217,
+       "byName": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272604,
+        "name": "Premier High Warlord's Greatsword",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1205.94,
+       "blocks": 1,
+       "diff": -1.74,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1190.77,
+       "blocks": 1,
+       "diff": -16.91,
+       "se": 0.28,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1201.05,
+         "blocks": 1,
+         "diff": -6.62,
+         "se": 0.4,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1186.14,
+         "blocks": 1,
+         "diff": -21.53,
+         "se": 0.27,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "kingboost.net",
+     "url": "https://kingboost.net/blog/wow-forever/wow-forever-warrior-bis-gear-guide/",
+     "date": "2026-12-30",
+     "variant": "Arms 2H",
+     "faction": null,
+     "notes": "Blog, no enchants. | page phase label: Phase 1 (raids)",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1186.97,
+       "blocks": 1,
+       "diff": -20.7,
+       "se": 0.42,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1186.97,
+       "blocks": 1,
+       "diff": -20.7,
+       "se": 0.42,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1181.54,
+         "blocks": 1,
+         "diff": -26.14,
+         "se": 0.42,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1181.54,
+         "blocks": 1,
+         "diff": -26.14,
+         "se": 0.42,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "sixtysim.com",
+     "url": "https://sixtysim.com/guides/warrior/arms/gear/",
+     "date": "2026-12-25",
+     "variant": "Arms 2H (Horde)",
+     "faction": "Horde",
+     "notes": "Horde set, marked still updating. Alternatives truncated. Enchant names as on page ('Lesser Arcane Amalgamation' for head/legs). | FLAG: two agent reads disagreed on trinket, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 (raids) | id fixes: Classic id replaced by the Forever copy: Outrider's Plate Legguards 22651 -> 237826 | unmatched: trinket: Gnomish Battle Chicken [not in db]; mainhand: Drazhuul [not in db]; mainhand: Wyr'raendor [not in db]",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272604,
+       "name": "Premier High Warlord's Greatsword",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278217,
+       "byName": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 10725,
+       "name": "Gnomish Battle Chicken",
+       "why": "unavailable, not in our database: the sim doesn't model its summon"
+      },
+      {
+       "slot": "mainhand",
+       "id": null,
+       "name": "Drazhuul",
+       "why": "not in our database"
+      },
+      {
+       "slot": "mainhand",
+       "id": null,
+       "name": "Wyr'raendor",
+       "why": "not in our database"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278394,
+        "name": "Drake Root Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272604,
+        "name": "Premier High Warlord's Greatsword",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278394,
+        "name": "Drake Root Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1197.47,
+       "blocks": 1,
+       "diff": -10.21,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1178.99,
+       "blocks": 1,
+       "diff": -28.69,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowforeverbis.com",
+     "url": "https://wowforeverbis.com/bis/warrior/arms/raid/",
+     "date": "2026-12-23",
+     "variant": "Arms 2H",
+     "faction": null,
+     "notes": "No enchants. | page phase label: Phase 1 (raids)",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 12640,
+        "name": "Lionheart Helm",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 278475,
+        "name": "Gorget of Remorse",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 279517,
+        "name": "Frost Giant Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278961,
+        "name": "Earthshaker Sabatons",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 280573,
+        "name": "Right Tusk of Umbrinoth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 12640,
+        "name": "Lionheart Helm",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 278475,
+        "name": "Gorget of Remorse",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278537,
+        "name": "Great-Horn Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 279517,
+        "name": "Frost Giant Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278961,
+        "name": "Earthshaker Sabatons",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 280573,
+        "name": "Right Tusk of Umbrinoth"
+       },
+       {
+        "slot": "trinket",
+        "id": 280065,
+        "name": "Behemoth Bones"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1125.25,
+       "blocks": 1,
+       "diff": -82.42,
+       "se": 0.41,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1125.25,
+       "blocks": 1,
+       "diff": -82.42,
+       "se": 0.41,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowsod.pro",
+     "url": "https://wowsod.pro/wow-forever/bis/warrior",
+     "date": "2026-12-17",
+     "variant": "Arms 2H",
+     "faction": null,
+     "notes": "Page says Forever Phase 1 (checked 2026-12-17), credits community sources. First 100k chars read. No enchants read. | page phase label: Phase 1 (raids)",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278549,
+        "name": "Bracers of Royal Authority",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278303,
+        "name": "Shattering Star Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278549,
+        "name": "Bracers of Royal Authority",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278303,
+        "name": "Shattering Star Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278478,
+        "name": "Temerabor, Greatsword of Reckoning",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1123.72,
+       "blocks": 1,
+       "diff": -83.96,
+       "se": 0.41,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1123.72,
+       "blocks": 1,
+       "diff": -83.96,
+       "se": 0.41,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1111.9,
+         "blocks": 1,
+         "diff": -95.77,
+         "se": 0.4,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1111.9,
+         "blocks": 1,
+         "diff": -95.77,
+         "se": 0.4,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/warrior/pve-raid",
+     "date": null,
+     "variant": "Arms Warrior PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page phase label: Tier 1 raid | id fixes: Classic id replaced by the Forever copy: Gauntlets of Heroism 21998 -> 226861; faction twin: Cleansed Vilebranch Medallion 270275 -> 19120 | unmatched: trinket: Drazhuul, Harvester of Empires (id 278678) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "finger",
+       "id": 12548,
+       "name": "Magni's Will",
+       "why": "only the other faction gets it (content)",
+       "by": 278311,
+       "byName": "Ring of Last Light"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278678,
+       "name": "Drazhuul, Harvester of Empires",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280904,
+        "name": "Helm of Glory",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 18205,
+        "name": "Eskhandar's Collar",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 278215,
+        "name": "Drape of the Black Thorn",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278496,
+        "name": "Starbreaker Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 279517,
+        "name": "Frost Giant Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278932,
+        "name": "Undertow Legplates",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 12548,
+        "name": "Magni's Will"
+       },
+       {
+        "slot": "finger",
+        "id": 13098,
+        "name": "Painweaver Band"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 228165,
+        "name": "Dragonslayer's Javelin"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280904,
+        "name": "Helm of Glory",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 18205,
+        "name": "Eskhandar's Collar",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 278215,
+        "name": "Drape of the Black Thorn",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278509,
+        "name": "Vest of the Lightless Sky",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278496,
+        "name": "Starbreaker Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 279517,
+        "name": "Frost Giant Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 278932,
+        "name": "Undertow Legplates",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "finger",
+        "id": 13098,
+        "name": "Painweaver Band"
+       },
+       {
+        "slot": "trinket",
+        "id": 11815,
+        "name": "Hand of Justice"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 228165,
+        "name": "Dragonslayer's Javelin"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1085.85,
+       "blocks": 1,
+       "diff": -121.83,
+       "se": 0.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1101.12,
+       "blocks": 1,
+       "diff": -106.55,
+       "se": 0.4,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H + Fury DW",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 12640,
+     "name": "Lionheart Helm",
+     "status": "ranked",
+     "why": "#2 on our list, loses 11.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1195.75,
+      "blocks": 1,
+      "diff": -11.93,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 280904,
+     "name": "Helm of Glory",
+     "status": "ranked",
+     "why": "#3 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1191.24,
+      "blocks": 1,
+      "diff": -16.44,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278972,
+     "name": "Hood of Fractured Halls",
+     "status": "ranked",
+     "why": "#4 on our list, loses 19.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 12587,
+     "name": "Eye of Rend",
+     "status": "ranked",
+     "why": "#5 on our list, loses 20.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 279253,
+     "name": "Outlaw's Collar",
+     "status": "ranked",
+     "why": "#6 on our list, loses 23.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278933,
+     "name": "Riptide Pendant",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278271,
+     "name": "Seed of Unreason",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278475,
+     "name": "Gorget of Remorse",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1202.44,
+      "blocks": 1,
+      "diff": -5.24,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "status": "ranked",
+     "why": "#6 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18205,
+     "name": "Eskhandar's Collar",
+     "status": "ranked",
+     "why": "#8 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1198.41,
+      "blocks": 1,
+      "diff": -9.26,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278394,
+     "name": "Drake Root Pauldrons",
+     "status": "ranked",
+     "why": "#17 on our list, loses 26.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1180.41,
+      "blocks": 1,
+      "diff": -27.27,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272637,
+     "name": "Premier Mortarplate Shoulders",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278915,
+     "name": "Pauldrons of Shattered Summits",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H + Fury DW",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278297,
+     "name": "Thundercrest Pauldrons",
+     "status": "ranked",
+     "why": "#6 on our list, loses 21.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1186.55,
+      "blocks": 1,
+      "diff": -21.13,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 273946,
+     "name": "Shoulders of Glory",
+     "status": "ranked",
+     "why": "#21 on our list, loses 27.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280903,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1180.09,
+      "blocks": 1,
+      "diff": -27.59,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278613,
+     "name": "Pit Lord Pauldrons",
+     "status": "ranked",
+     "why": "#22 on our list, loses 27.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 272105,
+     "name": "Darkspear Pauldrons",
+     "status": "ranked",
+     "why": "#9 on our list, loses 22.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1206.79,
+      "blocks": 1,
+      "diff": -0.88,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272414,
+     "name": "Howler's Furs",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "ranked",
+     "why": "#18 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278215,
+     "name": "Drape of the Black Thorn",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1195.21,
+      "blocks": 1,
+      "diff": -12.47,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278509,
+     "name": "Vest of the Lightless Sky",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1204.89,
+      "blocks": 1,
+      "diff": -2.78,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 252484,
+     "name": "Timbermaw Tunic",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 279486,
+     "name": "Dynastic Breastplate",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278452,
+     "name": "Warplate of Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H + Fury DW",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278935,
+     "name": "Scarletfang Vest",
+     "status": "ranked",
+     "why": "#8 on our list, loses 17.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280902,
+     "name": "Breastplate of Glory",
+     "status": "ranked",
+     "why": "#16 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1183.84,
+      "blocks": 1,
+      "diff": -23.83,
+      "se": 0.29,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1198.21,
+      "blocks": 1,
+      "diff": -9.46,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 12936,
+     "name": "Battleborn Armbraces",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278549,
+     "name": "Bracers of Royal Authority",
+     "status": "ranked",
+     "why": "#6 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1189.14,
+      "blocks": 1,
+      "diff": -18.54,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278685,
+     "name": "Armplates of Dominion",
+     "status": "ranked",
+     "why": "#7 on our list, loses 20.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1185.49,
+      "blocks": 1,
+      "diff": -22.18,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 280061,
+     "name": "Spike Crested Bracers",
+     "status": "ranked",
+     "why": "#8 on our list, loses 21.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278322,
+     "name": "Bearclaw Bracers",
+     "status": "ranked",
+     "why": "#11 on our list, loses 22.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278239,
+     "name": "Grips of Fading Life",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
+     "status": "ranked",
+     "why": "#20 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279503,
+     "name": "Talons of the Iron Raven",
+     "status": "ranked",
+     "why": "#8 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273945,
+     "name": "Gauntlets of Glory",
+     "status": "ranked",
+     "why": "#11 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280899,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1196.3,
+      "blocks": 1,
+      "diff": -11.38,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278496,
+     "name": "Starbreaker Gauntlets",
+     "status": "ranked",
+     "why": "#5 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1199.88,
+      "blocks": 1,
+      "diff": -7.8,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272513,
+     "name": "Premier Champion's Mortarplate Gauntlets",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272403,
+     "name": "Valiant's Waistguard",
+     "status": "ranked",
+     "why": "#12 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278965,
+     "name": "Lover's Guile",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 279497,
+     "name": "Warbelt of the Wildlord",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278303,
+     "name": "Shattering Star Girdle",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1196.49,
+      "blocks": 1,
+      "diff": -11.19,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278424,
+     "name": "Girdle of the Drowned",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 279517,
+     "name": "Frost Giant Belt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1194.0,
+      "blocks": 1,
+      "diff": -13.68,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278486,
+     "name": "Mortal King Legguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
+     "status": "ranked",
+     "why": "#18 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278932,
+     "name": "Undertow Legplates",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1198.74,
+      "blocks": 1,
+      "diff": -8.94,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278294,
+     "name": "Dusksong Dungarees",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 14554,
+     "name": "Cloudkeeper Legplates",
+     "status": "ranked",
+     "why": "#9 on our list, loses 13.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237826,
+     "name": "Outrider's Plate Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22651,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1209.31,
+      "blocks": 3,
+      "diff": 1.3,
+      "se": 0.15,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 15065,
+     "name": "Warbear Woolies",
+     "status": "ranked",
+     "why": "#12 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278459,
+     "name": "Direclaw Greaves",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226857,
+     "name": "Battleboots of Heroism",
+     "status": "ranked",
+     "why": "#9 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 273947,
+     "name": "Greaves of Glory",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280900,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1204.57,
+      "blocks": 1,
+      "diff": -3.11,
+      "se": 0.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278930,
+     "name": "Stillwater Striders",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278919,
+     "name": "Pulsewalker Boots",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278480,
+     "name": "Foreststalker Treads",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278961,
+     "name": "Earthshaker Sabatons",
+     "status": "ranked",
+     "why": "#10 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.74,
+      "blocks": 1,
+      "diff": -9.94,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       6
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H + Fury DW",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1206.68,
+      "blocks": 1,
+      "diff": -1.0,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 275981,
+     "name": "Warden's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275976,
+     "name": "Watcher's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278433,
+     "name": "Loop of Lingering Echoes",
+     "status": "ranked",
+     "why": "#9 on our list, loses 8.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1197.88,
+      "blocks": 1,
+      "diff": -9.8,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 275972,
+     "name": "Tracker's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#8 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       8
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1206.75,
+      "blocks": 1,
+      "diff": -0.93,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1204.1,
+      "blocks": 1,
+      "diff": -3.58,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 28 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       4
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1198.56,
+      "blocks": 1,
+      "diff": -9.12,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#13 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1222.32,
+      "blocks": 3,
+      "diff": 14.3,
+      "se": 0.24,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 647,
+     "name": "Destiny",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278478,
+     "name": "Temerabor, Greatsword of Reckoning",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H + Fury DW",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1204.78,
+      "blocks": 1,
+      "diff": -2.9,
+      "se": 0.4,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278217,
+     "name": "Wyr'raendor, the Rotcleaver",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278661,
+     "name": "Hexcalibur",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278678,
+     "name": "Drazhuul, Harvester of Empires",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278666,
+     "name": "Crystalstring Hornbow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 19107,
+     "name": "Bloodseeker",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278260,
+     "name": "Wraithfang Knives",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 18323,
+     "name": "Satyr's Bow",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 228165,
+     "name": "Dragonslayer's Javelin",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       5
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1194.58,
+      "blocks": 1,
+      "diff": -13.09,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 12651,
+     "name": "Blackcrow",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       6
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 280020,
+     "name": "Deep Jungle Rifle",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Arms 2H (Horde)",
+       7
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 16.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278410,
+     "name": "Spaulders of the King's Hunt",
+     "status": "ranked",
+     "why": "#7 on our list, loses 21.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "arms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands",
+     "status": "ranked",
+     "why": "#3 on our list, loses 15.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 22232,
+     "name": "Marksman's Girdle",
+     "status": "ranked",
+     "why": "#5 on our list, loses 11.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 273944,
+     "name": "Legplates of Glory",
+     "status": "ranked",
+     "why": "#10 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280901,
+       72
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237824,
+     "name": "Outrider's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22673,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1209.97,
+      "blocks": 3,
+      "diff": 1.95,
+      "se": 0.2,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278211,
+     "name": "Grovewalker Treads",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       5
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H",
+       4
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1201.25,
+      "blocks": 1,
+      "diff": -6.43,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 270275,
+     "name": "Cleansed Vilebranch Medallion",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280899,
+     "name": "Gauntlets of Glory",
+     "status": "ranked",
+     "why": "#6 on our list, loses 7.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H raid version",
+       3
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273945,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1198.98,
+      "blocks": 1,
+      "diff": -8.7,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 280901,
+     "name": "Legplates of Glory",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H raid version",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273944,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280900,
+     "name": "Greaves of Glory",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "talentsforever.com",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273947,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1207.06,
+      "blocks": 1,
+      "diff": -0.62,
+      "se": 0.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278660,
+     "name": "Twin Fang Mantle",
+     "status": "ranked",
+     "why": "#4 on our list, loses 20.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278537,
+     "name": "Great-Horn Gauntlets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       1
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1204.6,
+      "blocks": 1,
+      "diff": -3.07,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278464,
+     "name": "Gloves of Bitter Service",
+     "status": "ranked",
+     "why": "#13 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "ranked",
+     "why": "#24 on our list, loses 17.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Arms 2H (Alliance)",
+       4
+      ],
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278989,
+     "name": "Worldbreaker Belt",
+     "status": "ranked",
+     "why": "#10 on our list, loses 16.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 22385,
+     "name": "Titanic Leggings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 7.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280573,
+     "name": "Right Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#15 on our list, loses 14.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1192.25,
+      "blocks": 1,
+      "diff": -15.42,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278939,
+     "name": "The Hanging Thread",
+     "status": "ranked",
+     "why": "#9 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1197.32,
+      "blocks": 1,
+      "diff": -10.36,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278614,
+     "name": "Strataspike",
+     "status": "ranked",
+     "why": "#6 on our list, loses 28.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278669,
+     "name": "Blackmaw Chopper",
+     "status": "ranked",
+     "why": "#11 on our list, loses 54.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbis.com",
+       "Arms 2H",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280903,
+     "name": "Shoulders of Glory",
+     "status": "ranked",
+     "why": "#12 on our list, loses 24.2",
+     "obtainable": true,
+     "on": [
+      [
+       "talentsforever.com",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "wowsod.pro",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "kingboost.net",
+       "Arms 2H raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273946,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1183.5,
+      "blocks": 1,
+      "diff": -24.18,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278237,
+     "name": "Mask of Festering Madness",
+     "status": "ranked",
+     "why": "#7 on our list, loses 23.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 20521,
+     "name": "Fury Visor",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278258,
+     "name": "Greathelm of the Colossus",
+     "status": "ranked",
+     "why": "#8 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#11 on our list, loses 13.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 271956,
+     "name": "Theramore Epaulets",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278968,
+     "name": "Mantle of Desire",
+     "status": "ranked",
+     "why": "#14 on our list, loses 25.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278259,
+     "name": "Phantom Commander Cloak",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
+     "status": "ranked",
+     "why": "#14 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 12757,
+     "name": "Breastplate of Bloodthirst",
+     "status": "ranked",
+     "why": "#7 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 11726,
+     "name": "Savage Gladiator Chain",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19587,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#13 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19589,
+       55
+      ],
+      [
+       19590,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278390,
+     "name": "Godhunter Grips",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch",
+     "status": "ranked",
+     "why": "#9 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278951,
+     "name": "Darklash Girdle",
+     "status": "ranked",
+     "why": "#11 on our list, loses 16.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278319,
+     "name": "Leggings of the White Summit",
+     "status": "ranked",
+     "why": "#8 on our list, loses 13.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278444,
+     "name": "Boots of Emerald Lightning",
+     "status": "ranked",
+     "why": "#12 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 260205,
+     "name": "Highborne Research Tablet",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "status": "ranked",
+     "why": "#6 on our list, loses 10.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 12592,
+     "name": "Blackblade of Shahram",
+     "status": "ranked",
+     "why": "#7 on our list, loses 37.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 12790,
+     "name": "Arcanite Champion",
+     "status": "ranked",
+     "why": "#8 on our list, loses 39.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 2100,
+     "name": "Precisely Calibrated Boomstick",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "arms-warrior",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 227043,
+     "name": "Champion's Plate Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1186.38,
+      "blocks": 1,
+      "diff": -21.29,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 227044,
+     "name": "Lieutenant Commander's Plate Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ]
+     ],
+     "ilvl": 71,
+     "sameName": [
+      [
+       16429,
+       63
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1186.38,
+      "blocks": 1,
+      "diff": -21.29,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22659,
+     "name": "Medallion of the Dawn",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 272106,
+     "name": "Darkspear Epaulets",
+     "status": "ranked",
+     "why": "#8 on our list, loses 22.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#9 on our list, loses 15.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19578,
+     "name": "Berserker Bracers",
+     "status": "ranked",
+     "why": "#14 on our list, loses 24.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19580,
+       55
+      ],
+      [
+       19581,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237819,
+     "name": "Sentinel's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22748,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1209.97,
+      "blocks": 3,
+      "diff": 1.95,
+      "se": 0.2,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 237825,
+     "name": "Sentinel's Plate Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       2
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22672,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1209.31,
+      "blocks": 3,
+      "diff": 1.3,
+      "se": 0.15,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 226879,
+     "name": "Boots of Heroism",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1198.61,
+      "blocks": 1,
+      "diff": -9.07,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 284716,
+     "name": "Band of the Better Half",
+     "status": "ranked",
+     "why": "#13 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 22656,
+     "name": "The Purifier",
+     "status": "rule",
+     "why": "phase 3: Classic phase 6 content",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278540,
+     "name": "Starlight Throwing Knives",
+     "status": "ranked",
+     "why": "#13 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warriorarms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278960,
+     "name": "Crown of the Blackmaw",
+     "status": "ranked",
+     "why": "#9 on our list, loses 26.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278524,
+     "name": "Moon Guard Warhelm",
+     "status": "ranked",
+     "why": "#16 on our list, loses 27.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10263,
+     "name": "Adventurer's Shoulders",
+     "status": "ranked",
+     "why": "#25 on our list, loses 30.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278429,
+     "name": "Dreambound Husk",
+     "status": "ranked",
+     "why": "#11 on our list, loses 19.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278314,
+     "name": "Chain of the Dark Elder",
+     "status": "ranked",
+     "why": "#10 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278435,
+     "name": "Bands of the Abyss",
+     "status": "ranked",
+     "why": "#23 on our list, loses 27.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 13400,
+     "name": "Vambraces of the Sadist",
+     "status": "ranked",
+     "why": "#22 on our list, loses 27.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 18375,
+     "name": "Bracers of the Eclipse",
+     "status": "ranked",
+     "why": "#24 on our list, loses 29.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278918,
+     "name": "Gemcutter's Grips",
+     "status": "ranked",
+     "why": "#9 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 226861,
+     "name": "Gauntlets of Heroism",
+     "status": "ranked",
+     "why": "#12 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278416,
+     "name": "Belt of Faded Steps",
+     "status": "ranked",
+     "why": "#13 on our list, loses 17.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 19044,
+     "name": "Might of the Timbermaw",
+     "status": "ranked",
+     "why": "#14 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 22195,
+     "name": "Light Obsidian Belt",
+     "status": "rule",
+     "why": "phase 3: craft that needs a later raid's material",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278214,
+     "name": "Rootbreaker Boots",
+     "status": "ranked",
+     "why": "#8 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278266,
+     "name": "Legionstriders",
+     "status": "ranked",
+     "why": "#26 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12548,
+     "name": "Magni's Will",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1191.11,
+      "blocks": 1,
+      "diff": -16.57,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 13098,
+     "name": "Painweaver Band",
+     "status": "ranked",
+     "why": "#23 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1189.88,
+      "blocks": 1,
+      "diff": -17.8,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 260219,
+     "name": "Engraved Band",
+     "status": "ranked",
+     "why": "#21 on our list, loses 16.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 11980,
+     "name": "Opal Ring",
+     "status": "ranked",
+     "why": "#25 on our list, loses 17.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "ranked",
+     "why": "#20 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 20130,
+     "name": "Diamond Flask",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 12653,
+     "name": "Riphook",
+     "status": "ranked",
+     "why": "#12 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 10624,
+     "name": "Stinging Bow",
+     "status": "never",
+     "why": "no row in the item pool: item level 47, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1191.79,
+      "blocks": 1,
+      "diff": -15.89,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13039,
+     "name": "Skull Splitting Crossbow",
+     "status": "never",
+     "why": "no row in the item pool: item level 48, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1191.79,
+      "blocks": 1,
+      "diff": -15.89,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 280083,
+     "name": "Truesight Rifle",
+     "status": "ranked",
+     "why": "#9 on our list, loses 13.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Arms Warrior PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278421,
+     "name": "Spaulders of Lost Paths",
+     "status": "ranked",
+     "why": "#11 on our list, loses 23.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 22241,
+     "name": "Dark Warder's Pauldrons",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 272095,
+     "name": "Raider Gauntlets",
+     "status": "ranked",
+     "why": "#10 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       272096,
+       55
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278487,
+     "name": "Wild God's Favor",
+     "status": "ranked",
+     "why": "#28 on our list, loses 19.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13209,
+     "name": "Seal of the Dawn",
+     "status": "ranked",
+     "why": "#27 on our list, loses 19.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13382,
+     "name": "Cannonball Runner",
+     "status": "ranked",
+     "why": "#7 on our list, loses 10.4",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 280206,
+     "name": "Abysswalker Greathammer",
+     "status": "ranked",
+     "why": "#9 on our list, loses 44.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "arms",
+       7
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

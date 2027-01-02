@@ -1,0 +1,8941 @@
+{
+ "spec": "shadow",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "4461135512a14f40",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "2 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 2,
+ "lists": [
+  {
+   "list": "ui/shadow_priest/bis/level60_phase1_shadow.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1029.18,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.11,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1045.86,
+    "ours": 1029.18,
+    "se": 0.11,
+    "diff": -16.68,
+    "listSim": "a9a445adcd84",
+    "simCommitsSince": 74
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 84,
+   "seconds": 138.0,
+   "sets": [
+    {
+     "source": "wowtbc.gg",
+     "url": "https://wowtbc.gg/warcraftforever/bis-list/shadow-priest/",
+     "date": null,
+     "variant": "shadow-priest",
+     "faction": null,
+     "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Silk Leggings 22747 -> 237820; faction twin: Songstone of Ironforge 12543 -> 12545, Stormpike Cloth Girdle 19094 -> 19090, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278541,
+        "name": "Vest of Unshackled Beasts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 995.78,
+       "blocks": 3,
+       "diff": -33.4,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 995.78,
+       "blocks": 3,
+       "diff": -33.4,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "classicwowforever.com",
+       "url": "https://classicwowforever.com/bis-list/shadow-priest/p1/",
+       "date": "2026-12-28",
+       "variant": "Shadow Priest",
+       "faction": null,
+       "notes": "Sim-backed note: Talisman of Ascendance trinket 2 pick. | page phase label: Phase 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278546,
+          "name": "Shockseed Amulet",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278546,
+          "name": "Shockseed Amulet",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 994.52,
+         "blocks": 1,
+         "diff": -34.51,
+         "se": 0.17,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 994.52,
+         "blocks": 1,
+         "diff": -34.51,
+         "se": 0.17,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "wowforeverbislist.com",
+       "url": "https://wowforeverbislist.com/raidp1/priest/shadow/",
+       "date": "2026-12-30",
+       "variant": "Shadow Priest",
+       "faction": null,
+       "notes": "Page says Alliance. | page phase label: Raid P1",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 993.92,
+         "blocks": 1,
+         "diff": -35.11,
+         "se": 0.16,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 993.92,
+         "blocks": 1,
+         "diff": -35.11,
+         "se": 0.16,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "wowforever.be",
+       "url": "https://wowforever.be/bis/forever/p1/priest-shadow/",
+       "date": "2026-12-24",
+       "variant": "Shadow Priest",
+       "faction": null,
+       "notes": "Fan site, not named creator. Date is the only one on page, may not be update date. Page lists no off-hand. | FLAG: two agent reads disagreed on mainhand, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Phase 1 | id fixes: faction twin: Ironbark Staff 20069 -> 20220",
+       "also": [],
+       "version": "as linked",
+       "filled": [
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire"
+        }
+       ],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 279513,
+          "name": "Dream's Divide",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 17067,
+          "name": "Ancient Cornerstone Grimoire",
+          "enchant": 1219579
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 279513,
+          "name": "Dream's Divide",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 17067,
+          "name": "Ancient Cornerstone Grimoire",
+          "enchant": 1219579
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 993.74,
+         "blocks": 1,
+         "diff": -35.29,
+         "se": 0.16,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 993.74,
+         "blocks": 1,
+         "diff": -35.29,
+         "se": 0.16,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "wowhead.com/forever",
+       "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/bis-gear",
+       "date": "2026-12-17",
+       "variant": "shadow",
+       "faction": null,
+       "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever)",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 13353,
+         "name": "Book of the Dead",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 19309,
+         "name": "Tome of Shadow Force",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 18316,
+         "name": "Obsidian Bauble",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 15942,
+         "name": "Master's Rod",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 22253,
+         "name": "Tome of the Lost",
+         "why": "no off hand next to a two-hander"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 988.43,
+         "blocks": 1,
+         "diff": -40.6,
+         "se": 0.16,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 988.43,
+         "blocks": 1,
+         "diff": -40.6,
+         "se": 0.16,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "skycoach.gg",
+       "url": "https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide",
+       "date": "2026-12-30",
+       "variant": "Shadow Priest",
+       "faction": null,
+       "notes": "Single picks with boss sources, no alternatives. | page phase label: Phase 1",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 986.79,
+         "blocks": 1,
+         "diff": -42.24,
+         "se": 0.16,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 986.79,
+         "blocks": 1,
+         "diff": -42.24,
+         "se": 0.16,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "sixtysim.com",
+       "url": "https://sixtysim.com/guides/priest/shadow/gear/",
+       "date": "2026-12-25",
+       "variant": "Shadow Priest",
+       "faction": "Horde",
+       "notes": "Sim-based. Alternatives truncated ('3 more' per slot); only first 100000 of 145931 chars read. | page phase label: Phase 1 (Horde)",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278546,
+          "name": "Shockseed Amulet",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278615,
+          "name": "Crown of the Hollow Queen",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278546,
+          "name": "Shockseed Amulet",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278270,
+          "name": "Decayer's Drape"
+         },
+         {
+          "slot": "chest",
+          "id": 278236,
+          "name": "Robe of Withered Boughs",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 280208,
+          "name": "Bracers of the Unmade King",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 971.57,
+         "blocks": 1,
+         "diff": -57.46,
+         "se": 0.17,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 971.57,
+         "blocks": 1,
+         "diff": -57.46,
+         "se": 0.17,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/shadow-priest",
+     "date": "2026-12-30",
+     "variant": "Shadow Priest",
+     "faction": null,
+     "notes": "page phase label: Tier 1 (provisional, 6 drops unconfirmed) | id fixes: faction twin: Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 21563,
+        "name": "Don Rodrigo's Band"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 21563,
+        "name": "Don Rodrigo's Band"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 986.67,
+       "blocks": 1,
+       "diff": -42.36,
+       "se": 0.16,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 986.67,
+       "blocks": 1,
+       "diff": -42.36,
+       "se": 0.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/priestshadow/",
+     "date": "2027-01-01",
+     "variant": "priestshadow",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: faction twin: Highlander's Cloth Girdle 20047 -> 20163, Sageclaw 20070 -> 20214, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272683,
+       "name": "Premier High Warlord's Spellblade",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278454,
+       "byName": "Astralthorn Dagger"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280924,
+        "name": "Crown of Conviction",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280919,
+        "name": "Garb of Conviction",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272683,
+        "name": "Premier High Warlord's Spellblade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 19309,
+        "name": "Tome of Shadow Force",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280924,
+        "name": "Crown of Conviction",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280919,
+        "name": "Garb of Conviction",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278454,
+        "name": "Astralthorn Dagger",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 19309,
+        "name": "Tome of Shadow Force",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 975.24,
+       "blocks": 1,
+       "diff": -53.79,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 980.03,
+       "blocks": 1,
+       "diff": -49.0,
+       "se": 0.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/priest/shadow-raid",
+     "date": null,
+     "variant": "Shadow Priest PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page phase label: Tier 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545, Cleansed Vilebranch Icon 270276 -> 270225 | unmatched: trinket: Soulrip Staff (id 278229) [listed under trinket but db type is 13]; trinket: Key to the Kingdom (id 228166) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278229,
+       "name": "Soulrip Staff",
+       "why": "listed under trinket but db type is 13"
+      },
+      {
+       "slot": "trinket",
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 14136,
+        "name": "Robe of Winter Night",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 10144,
+        "name": "High Councillor's Sash",
+        "suffix": 1856
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 279513,
+        "name": "Dream's Divide",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 14136,
+        "name": "Robe of Winter Night",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 10144,
+        "name": "High Councillor's Sash",
+        "suffix": 1856
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 279513,
+        "name": "Dream's Divide",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 902.87,
+       "blocks": 1,
+       "diff": -126.16,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 902.87,
+       "blocks": 1,
+       "diff": -126.16,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowcalc.net",
+     "url": "https://wowcalc.net/en/forever/wiki/best-in-slot/priest/shadow",
+     "date": null,
+     "variant": "Shadow Priest",
+     "faction": null,
+     "notes": "DOUBTFUL: picks look like a healer-leaning or non-optimized ranking (Tempestwing Circlet, Virtuous Gown, Blade of Eternal Darkness). Partial. | page phase label: Raid (page says raids opened Dec 9)",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "hands",
+       "id": 271945,
+       "name": "Theramore Handwraps",
+       "why": "only the other faction gets it (content)",
+       "by": 278971,
+       "byName": "Gloves of Distant Self"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 226960,
+        "name": "Virtuous Gown",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 18497,
+        "name": "Sublime Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 271945,
+        "name": "Theramore Handwraps",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278272,
+        "name": "Belt of Restorative Gales"
+       },
+       {
+        "slot": "legs",
+        "id": 278520,
+        "name": "Moonscribe Trousers",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 226959,
+        "name": "Virtuous Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "finger",
+        "id": 278519,
+        "name": "Votive Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17780,
+        "name": "Blade of Eternal Darkness",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 22149,
+        "name": "Beads of Ogre Mojo",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 17078,
+        "name": "Sapphiron Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 226960,
+        "name": "Virtuous Gown",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 18497,
+        "name": "Sublime Wristguards",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278272,
+        "name": "Belt of Restorative Gales"
+       },
+       {
+        "slot": "legs",
+        "id": 278520,
+        "name": "Moonscribe Trousers",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 226959,
+        "name": "Virtuous Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "finger",
+        "id": 278519,
+        "name": "Votive Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17780,
+        "name": "Blade of Eternal Darkness",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 834.72,
+       "blocks": 1,
+       "diff": -194.31,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 852.37,
+       "blocks": 1,
+       "diff": -176.66,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 279484,
+     "name": "Shawl of the Seventh Vision",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1026.56,
+      "blocks": 1,
+      "diff": -2.47,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.87,
+      "blocks": 1,
+      "diff": -3.16,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1028.11,
+      "blocks": 1,
+      "diff": -0.91,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#9 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1020.48,
+      "blocks": 1,
+      "diff": -8.55,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 226955,
+     "name": "Virtuous Epaulets",
+     "status": "ranked",
+     "why": "#4 on our list, loses 13.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.57,
+      "blocks": 1,
+      "diff": -4.46,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1027.56,
+      "blocks": 1,
+      "diff": -1.47,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280919,
+     "name": "Garb of Conviction",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.81,
+      "blocks": 1,
+      "diff": -4.22,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 14136,
+     "name": "Robe of Winter Night",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1024.26,
+      "blocks": 1,
+      "diff": -4.77,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.83,
+      "blocks": 1,
+      "diff": -4.2,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 13409,
+     "name": "Tearfall Bracers",
+     "status": "ranked",
+     "why": "#10 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1023.93,
+      "blocks": 1,
+      "diff": -5.1,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19597,
+     "name": "Dryad's Wrist Bindings",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19596,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 1022.07,
+      "blocks": 1,
+      "diff": -6.96,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 14146,
+     "name": "Gloves of Spell Mastery",
+     "status": "rule",
+     "why": "phase 3: hand check: Tailoring 295 \u00b7 pattern drops only from raid and world bosses \u00b7 10 Mooncloth",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278413,
+     "name": "Mirewoven Mitts",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#14 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#3 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 10247,
+     "name": "Master's Boots",
+     "status": "ranked",
+     "why": "#5 on our list, loses 14.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 280921,
+     "name": "Treads of Conviction",
+     "status": "ranked",
+     "why": "#2 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273923,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273923,
+     "name": "Treads of Conviction",
+     "status": "ranked",
+     "why": "#9 on our list, loses 16.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280921,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "ranked",
+     "why": "#9 on our list, loses 5.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1023.84,
+      "blocks": 1,
+      "diff": -5.19,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 21563,
+     "name": "Don Rodrigo's Band",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1025.39,
+      "blocks": 1,
+      "diff": -3.64,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       6
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1027.87,
+      "blocks": 1,
+      "diff": -1.16,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#7 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1025.85,
+      "blocks": 1,
+      "diff": -3.18,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 279513,
+     "name": "Dream's Divide",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.11,
+      "blocks": 1,
+      "diff": -3.92,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20070,
+     "name": "Sageclaw",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#10 on our list, loses 17.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20220,
+     "name": "Ironbark Staff",
+     "status": "ranked",
+     "why": "#14 on our list, loses 24.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#8 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       6
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1015.76,
+      "blocks": 1,
+      "diff": -13.27,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "status": "ranked",
+     "why": "#4 on our list, loses 20.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1008.38,
+      "blocks": 1,
+      "diff": -20.65,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13396,
+     "name": "Skul's Ghastly Touch",
+     "status": "ranked",
+     "why": "#6 on our list, loses 21.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 15283,
+     "name": "Lunar Wand",
+     "status": "ranked",
+     "why": "#7 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 280924,
+     "name": "Crown of Conviction",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.29,
+      "blocks": 1,
+      "diff": -3.73,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#6 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278453,
+     "name": "Whisperchain Amulet",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#5 on our list, loses 13.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 279269,
+     "name": "Fel Cape",
+     "status": "ranked",
+     "why": "#5 on our list, loses 8.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 254067,
+     "name": "Netherpearl Cuffs",
+     "status": "ranked",
+     "why": "#18 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 20166,
+     "name": "Defiler's Cloth Girdle",
+     "status": "never",
+     "why": "no row in the item pool: item level 43, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ]
+     ],
+     "ilvl": 43,
+     "sameName": [
+      [
+       20163,
+       63
+      ],
+      [
+       20164,
+       33
+      ],
+      [
+       20165,
+       53
+      ]
+     ],
+     "swap": {
+      "score": 1015.32,
+      "blocks": 1,
+      "diff": -13.71,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278986,
+     "name": "Defiance Waistcord",
+     "status": "ranked",
+     "why": "#8 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "ranked",
+     "why": "#15 on our list, loses 21.2",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1006.66,
+      "blocks": 1,
+      "diff": -22.37,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278455,
+     "name": "Footwraps of Serenity",
+     "status": "ranked",
+     "why": "#10 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       6
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 275977,
+     "name": "Watcher's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       7
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1017.07,
+      "blocks": 1,
+      "diff": -11.96,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1017.08,
+      "blocks": 1,
+      "diff": -11.95,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 28 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#13 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278667,
+     "name": "Sorrow's Reflection",
+     "status": "ranked",
+     "why": "#5 on our list, loses 21.1",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 275837,
+     "name": "Felflick's Fire Flicker",
+     "status": "ranked",
+     "why": "#11 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278505,
+     "name": "Shackles of Lost Sisters",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1020.37,
+      "blocks": 1,
+      "diff": -8.66,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#15 on our list, loses 32.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforeverbislist.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18691,
+     "name": "Dark Advisor's Pendant",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1020.21,
+      "blocks": 1,
+      "diff": -8.82,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 10248,
+     "name": "Master's Bracers",
+     "status": "ranked",
+     "why": "#9 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 10255,
+     "name": "Master's Belt",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10252,
+     "name": "Master's Leggings",
+     "status": "ranked",
+     "why": "#7 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "status": "ranked",
+     "why": "#6 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22678,
+     "name": "Talisman of Ascendance",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Shadow Priest",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 12543,
+     "name": "Songstone of Ironforge",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#13 on our list, loses 7.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20069,
+     "name": "Ironbark Staff",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Shadow Priest",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 226957,
+     "name": "Virtuous Cowl",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22149,
+     "name": "Beads of Ogre Mojo",
+     "status": "ranked",
+     "why": "#12 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1016.81,
+      "blocks": 1,
+      "diff": -12.22,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18397,
+     "name": "Elder Magus Pendant",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1012.67,
+      "blocks": 1,
+      "diff": -16.36,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278263,
+     "name": "Spritewing Mantle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 15.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#6 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1020.66,
+      "blocks": 1,
+      "diff": -8.37,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18510,
+     "name": "Hide of the Wild",
+     "status": "ranked",
+     "why": "#23 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 226960,
+     "name": "Virtuous Gown",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1017.55,
+      "blocks": 1,
+      "diff": -11.48,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 18497,
+     "name": "Sublime Wristguards",
+     "status": "ranked",
+     "why": "#19 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1020.4,
+      "blocks": 1,
+      "diff": -8.63,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 271945,
+     "name": "Theramore Handwraps",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       271946,
+       55
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1009.0,
+      "blocks": 1,
+      "diff": -20.03,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 226958,
+     "name": "Virtuous Hands",
+     "status": "ranked",
+     "why": "#19 on our list, loses 15.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#16 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1020.31,
+      "blocks": 1,
+      "diff": -8.72,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "ranked",
+     "why": "#4 on our list, loses 14.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1015.12,
+      "blocks": 1,
+      "diff": -13.91,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 226959,
+     "name": "Virtuous Slippers",
+     "status": "ranked",
+     "why": "#11 on our list, loses 16.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1013.1,
+      "blocks": 1,
+      "diff": -15.93,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#11 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1022.46,
+      "blocks": 1,
+      "diff": -6.57,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278519,
+     "name": "Votive Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.15,
+      "blocks": 1,
+      "diff": -10.88,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 17780,
+     "name": "Blade of Eternal Darkness",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1007.01,
+      "blocks": 1,
+      "diff": -22.02,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 17710,
+     "name": "Charstone Dirk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 990.91,
+      "blocks": 1,
+      "diff": -38.12,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 278405,
+     "name": "Despair's End",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1006.76,
+      "blocks": 1,
+      "diff": -22.26,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 249385,
+     "name": "Brilliant Wand",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowcalc.net",
+       "Shadow Priest",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278940,
+     "name": "Circlet of Preserved Moments",
+     "status": "ranked",
+     "why": "#18 on our list, loses 11.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 23125,
+     "name": "Chains of the Lich",
+     "status": "rule",
+     "why": "Balzaphon \u00b7 Stratholme",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#22 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280923,
+     "name": "Mantle of Conviction",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273922,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 273922,
+     "name": "Mantle of Conviction",
+     "status": "ranked",
+     "why": "#14 on our list, loses 16.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280923,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 14112,
+     "name": "Felcloth Shoulders",
+     "status": "ranked",
+     "why": "#15 on our list, loses 18.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1013.29,
+      "blocks": 1,
+      "diff": -15.74,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
+     "status": "ranked",
+     "why": "#24 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 14106,
+     "name": "Felcloth Robe",
+     "status": "ranked",
+     "why": "#23 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 13314,
+     "name": "Alanna's Embrace",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 272571,
+     "name": "Premier Legionnaire's Satin Bracers",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 254123,
+     "name": "Runecloth Cuffs",
+     "status": "ranked",
+     "why": "#20 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 18407,
+     "name": "Felcloth Gloves",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 280920,
+     "name": "Gloves of Conviction",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273921,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#17 on our list, loses 14.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278407,
+     "name": "Gloves of Flourishing Grace",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 20047,
+     "name": "Highlander's Cloth Girdle",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20097,
+       53
+      ],
+      [
+       20098,
+       43
+      ],
+      [
+       20099,
+       33
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 11662,
+     "name": "Ban'thok Sash",
+     "status": "ranked",
+     "why": "#22 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "status": "ranked",
+     "why": "#13 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280922,
+     "name": "Pants of Conviction",
+     "status": "ranked",
+     "why": "#8 on our list, loses 18.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273920,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 22342,
+     "name": "Leggings of Torment",
+     "status": "ranked",
+     "why": "#10 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237820,
+     "name": "Outrider's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22747,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1026.41,
+      "blocks": 1,
+      "diff": -2.62,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 13170,
+     "name": "Skyshroud Leggings",
+     "status": "ranked",
+     "why": "#20 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#12 on our list, loses 17.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278254,
+     "name": "Footwraps of the Fallen Watch",
+     "status": "ranked",
+     "why": "#17 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#14 on our list, loses 8.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1021.45,
+      "blocks": 1,
+      "diff": -7.58,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#10 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 249469,
+     "name": "Frozen Heart of the Mountain",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1029.49,
+      "blocks": 3,
+      "diff": 0.31,
+      "se": 0.08,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
+     "status": "ranked",
+     "why": "#8 on our list, loses 22.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 20082,
+     "name": "Woestave",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 18761,
+     "name": "Oblivion's Touch",
+     "status": "ranked",
+     "why": "#10 on our list, loses 23.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "shadow-priest",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 14332,
+     "name": "Eternal Crown",
+     "status": "ranked",
+     "why": "#8 on our list, loses 8.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10253,
+     "name": "Master's Mantle",
+     "status": "ranked",
+     "why": "#10 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1013.52,
+      "blocks": 1,
+      "diff": -15.51,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#7 on our list, loses 10.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1007.96,
+      "blocks": 1,
+      "diff": -21.07,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 10246,
+     "name": "Master's Vest",
+     "status": "ranked",
+     "why": "#12 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 10254,
+     "name": "Master's Robe",
+     "status": "ranked",
+     "why": "#11 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19596,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 10251,
+     "name": "Master's Gloves",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 14333,
+     "name": "Eternal Gloves",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 20163,
+     "name": "Defiler's Cloth Girdle",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20164,
+       33
+      ],
+      [
+       20165,
+       53
+      ],
+      [
+       20166,
+       43
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 14337,
+     "name": "Eternal Cord",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10141,
+     "name": "High Councillor's Pants",
+     "status": "ranked",
+     "why": "#6 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1012.1,
+      "blocks": 1,
+      "diff": -16.93,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 14329,
+     "name": "Eternal Boots",
+     "status": "ranked",
+     "why": "#3 on our list, loses 14.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 272570,
+     "name": "Premier Centurion's Satin Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1022.2,
+      "blocks": 1,
+      "diff": -6.83,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 219345,
+     "name": "Infernal Lasso",
+     "status": "ranked",
+     "why": "#8 on our list, loses 3.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 2243,
+     "name": "Hand of Edward the Odd",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20214,
+     "name": "Mindfang",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18372,
+     "name": "Blade of the New Moon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19309,
+     "name": "Tome of Shadow Force",
+     "status": "ranked",
+     "why": "#3 on our list, loses 12.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1016.11,
+      "blocks": 1,
+      "diff": -12.92,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#4 on our list, loses 14.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 15942,
+     "name": "Master's Rod",
+     "status": "ranked",
+     "why": "#8 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 15989,
+     "name": "Eternal Rod",
+     "status": "ranked",
+     "why": "#6 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 13353,
+     "name": "Book of the Dead",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22329,
+     "name": "Scepter of Interminable Focus",
+     "status": "ranked",
+     "why": "#21 on our list, loses 20.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278305,
+     "name": "Wand of Pale Light",
+     "status": "ranked",
+     "why": "#15 on our list, loses 25.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 279246,
+     "name": "Torch of Light",
+     "status": "ranked",
+     "why": "#19 on our list, loses 26.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "priestshadow",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 10250,
+     "name": "Master's Hat",
+     "status": "ranked",
+     "why": "#11 on our list, loses 9.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 14111,
+     "name": "Felcloth Hood",
+     "status": "ranked",
+     "why": "#21 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 18727,
+     "name": "Crimson Felt Hat",
+     "status": "ranked",
+     "why": "#20 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 270126,
+     "name": "Conqueror's Pendant",
+     "status": "ranked",
+     "why": "#16 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 274384,
+     "name": "Illegible Dogtags",
+     "status": "ranked",
+     "why": "#19 on our list, loses 14.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 15856,
+     "name": "Archlight Talisman",
+     "status": "ranked",
+     "why": "#17 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 14558,
+     "name": "Lady Maye's Pendant",
+     "status": "ranked",
+     "why": "#13 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 19059,
+     "name": "Argent Shoulders",
+     "status": "ranked",
+     "why": "#19 on our list, loses 18.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 18681,
+     "name": "Burial Shawl",
+     "status": "ranked",
+     "why": "#21 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 10249,
+     "name": "Master's Cloak",
+     "status": "ranked",
+     "why": "#12 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 18385,
+     "name": "Robe of Everlasting Night",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 284104,
+     "name": "Cultist's Cuffs",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.7,
+      "blocks": 1,
+      "diff": -10.33,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 21318,
+     "name": "Earth Warder's Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1012.33,
+      "blocks": 1,
+      "diff": -16.7,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 10144,
+     "name": "High Councillor's Sash",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1023.14,
+      "blocks": 1,
+      "diff": -5.89,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 254087,
+     "name": "Black Waistcord",
+     "status": "ranked",
+     "why": "#21 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 12083,
+     "name": "Valconian Sash",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1016.42,
+      "blocks": 1,
+      "diff": -12.61,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 14107,
+     "name": "Felcloth Pants",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1005.72,
+      "blocks": 1,
+      "diff": -23.31,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 275606,
+     "name": "Venomspew Footpads",
+     "status": "ranked",
+     "why": "#23 on our list, loses 19.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 11822,
+     "name": "Omnicast Boots",
+     "status": "ranked",
+     "why": "#16 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 254113,
+     "name": "Black Sandals",
+     "status": "ranked",
+     "why": "#21 on our list, loses 19.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 862,
+     "name": "Runed Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1016.18,
+      "blocks": 1,
+      "diff": -12.85,
+      "se": 0.04,
+      "verdict": "loses"
+     },
+     "suffix": 214
+    },
+    {
+     "slot": "finger",
+     "id": 13001,
+     "name": "Maiden's Circle",
+     "status": "ranked",
+     "why": "#12 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1014.84,
+      "blocks": 1,
+      "diff": -14.19,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13349,
+     "name": "Scepter of the Unholy",
+     "status": "ranked",
+     "why": "#6 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "status": "ranked",
+     "why": "#9 on our list, loses 15.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 13964,
+     "name": "Witchblade",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 15941,
+     "name": "High Councillor's Scepter",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Shadow Priest PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 10504,
+     "name": "Green Lens",
+     "status": "never",
+     "why": "no row in the item pool: item level 49, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1018.56,
+      "blocks": 1,
+      "diff": -10.47,
+      "se": 0.15,
+      "verdict": "loses"
+     },
+     "suffix": 1861
+    },
+    {
+     "slot": "shoulder",
+     "id": 18720,
+     "name": "Shroud of the Nathrezim",
+     "status": "ranked",
+     "why": "#20 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 13386,
+     "name": "Archivist Cape",
+     "status": "ranked",
+     "why": "#8 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 18496,
+     "name": "Heliotrope Cloak",
+     "status": "ranked",
+     "why": "#24 on our list, loses 16.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 11623,
+     "name": "Spritecaster Cape",
+     "status": "ranked",
+     "why": "#25 on our list, loses 16.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 18102,
+     "name": "Dragonrider Boots",
+     "status": "ranked",
+     "why": "#22 on our list, loses 19.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 11934,
+     "name": "Emperor's Seal",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ],
+     "suffix": 384
+    },
+    {
+     "slot": "trinket",
+     "id": 19812,
+     "name": "Rune of the Dawn",
+     "status": "ranked",
+     "why": "#28 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 291869,
+     "name": "Wild God's Blessing",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1017.08,
+      "blocks": 1,
+      "diff": -11.95,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13937,
+     "name": "Headmaster's Charge",
+     "status": "ranked",
+     "why": "#16 on our list, loses 38.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 280023,
+     "name": "Nanaya's Control Spire",
+     "status": "ranked",
+     "why": "#17 on our list, loses 40.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 18534,
+     "name": "Rod of the Ogre Magi",
+     "status": "ranked",
+     "why": "#18 on our list, loses 41.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 22335,
+     "name": "Lord Valthalak's Staff of Command",
+     "status": "ranked",
+     "why": "#22 on our list, loses 44.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18353,
+     "name": "Stoneflower Staff",
+     "status": "ranked",
+     "why": "#20 on our list, loses 42.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#17 on our list, loses 19.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "shadow",
+       6
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
