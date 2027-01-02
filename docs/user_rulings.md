@@ -122,8 +122,10 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   three times. Every list keeps one-hander and shield, needs at most one healer and lets an average raider go all
   out, on every boss (user's go-ahead on that proposal, 2027-01-01, and on the four lists, 2027-01-02). See
   [tank_sim.md](tank_sim.md#own-damage-and-floors-2027-01-02).
-- Bear, Protection Paladin and Warden count their own damage too, scored like the warrior's lists (user, 2027-01-02,
-  passed on by local-sim).
+- Bear and Protection Paladin count their own damage too, scored like the warrior's lists (user, 2027-01-02,
+  passed on by local-sim). The Warden was to as well, but no Warden set gets by with one healer at Dusksong, so it
+  keeps its old scoring and its lists for now (user, 2027-01-02). See
+  [tank_sim.md](tank_sim.md#own-damage-and-floors-2027-01-02).
 - Every tank spec and weight we sim shares that one constant (Protection Warrior's four presets, bear,
   Protection Paladin, Warden), so tank scores compare across specs. Healing has its own. A point should feel like a DPS:
   +1 is a tiny upgrade and +50 a big one, about 4% at BiS (user, 2026-12-31).

@@ -1347,7 +1347,8 @@ The bear's and the Protection Paladin's lists use the same presets since 2027-01
 well, but the healing floor doesn't fit it: in the gear of its Phase 1 lists on the old score it needs 700 to 887 HPS at
 Dusksong, Max survival included, and Max threat needs 659 at Gharalis. The
 bears' and paladins' sets keep within it, but for the Max threat bear's 628 HPS at Dusksong. All of them stay far above the SafeDPS floor (`tankbench`, 1,000
-fights). So the Warden keeps the old presets, without own damage and floors, until the user decides.
+fights). So the Warden keeps the old presets for now, without own damage and floors, and its lists stay as they are (user,
+2027-01-02).
 
 **One setting says which goals a spec uses:** its rows' `tankPreset` in `tools/rotopt/phase0_specs.json`
 (`tankscore.LoadClassGoals`, and `score_scale.py` `class_goals` for the report). The lists, `tankbench`, `abtest` and the DPS
