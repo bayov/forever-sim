@@ -623,7 +623,7 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
 - **Both in raid DPS:** a healer on the tank costs one DPS slot, and SafeDPS frees the DPS of the members
   close to the tank's threat (2 or 3). So w = 1 means one more healer costs one DPS player, which holds
   across bosses and gear. Presets: Max threat w = 1/3, Balanced 1, Max survival 3.
-- **Every tank but the Warden counts its own DPS too**, with floors on survival and threat
+- **Every tank counts its own DPS too**, with floors on survival and threat
   ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
 - **One hard reject:** a death floor over 5% (no healing saves it). Deaths at the encounter's own healing don't
   enter the score (no death chance floor, the user's ruling); the report marks a preset that dies in over 5% of
@@ -1343,22 +1343,20 @@ rather than meets a wall. Own DPS counts in full and isn't scaled to the preset,
 `-tank-variants` scores a file of changed sets against the base and reports healing needed, SafeDPS and own DPS for each.
 `tools/bis_page/tank_parts.py` writes them for each list's first items (`<list>.parts.json`), for the page and BayovCore.
 
-The bear's and the Protection Paladin's lists use the same presets since 2027-01-02 (user). The Warden is meant to as
-well, but the healing floor doesn't fit it: in the gear of its Phase 1 lists on the old score it needs 700 to 887 HPS at
-Dusksong, Max survival included, and Max threat needs 659 at Gharalis. The
-bears' and paladins' sets keep within it, but for the Max threat bear's 628 HPS at Dusksong. All of them stay far above the SafeDPS floor (`tankbench`, 1,000
-fights). So the Warden keeps the old presets for now, without own damage and floors, and its lists stay as they are (user,
-2027-01-02).
+The bear's, the Protection Paladin's and the Warden's lists use the same presets since 2027-01-02 (user). The
+bears' and paladins' sets keep within the healing floor, but for the Max threat bear's 628 HPS at Dusksong. The Warden can't:
+in the gear of its Phase 1 lists on the old score it needed 700 to 887 HPS at Dusksong, Max survival included, and Max
+threat needed 659 at Gharalis. It gets no exception, though its three lists may become nearly the same (user, 2027-01-02).
+Every tank stays far above the SafeDPS floor (`tankbench`, 1,000 fights).
 
 **One setting says which goals a spec uses:** its rows' `tankPreset` in `tools/rotopt/phase0_specs.json`
 (`tankscore.LoadClassGoals`, and `score_scale.py` `class_goals` for the report). The lists, `tankbench`, `abtest` and the DPS
-Report's Tanking mode all read it, so switching the Warden is a change to that file (its three rows to `balanced+dps`,
-`max-threat+dps` and `max-survival+dps`), then a new search of its lists and a new sim of its report builds (stale.mjs
-marks them).
+Report's Tanking mode all read it, so switching a spec is a change to that file, then a new search of its lists and a new sim of its report
+builds (stale.mjs marks them).
 
 **The DPS Report** scores each tank on those goals. Max DPS is a fourth setup that only Protection Warrior has: the other
 tanks' Max DPS score is empty. A gap needs two tanks on the same goals, so a tank alone in its setup (Max DPS) or on
-other goals than the rest of it (the Warden) has no gap and no rank. The page shows its own score and says why
+other goals than the rest of it has no gap and no rank. The page shows its own score and says why
 (tankheal.py `other_goals`). The report works the score out for races in Python (`bench_races.py` `tank_score`).
 `tools/tankscore/testdata/score_cases.json` holds fights within and past each floor with their score on every preset:
 tankscore's `TestScoreCases` and the report's `TankScoreCases` test both check it, so neither side can change alone.
