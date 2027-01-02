@@ -1,0 +1,7621 @@
+{
+ "spec": "hunter_lw",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "3f6e2b7d76fe",
+ "sim": "b7f87b878133b04a",
+ "inputs": "851d6064c6c2f70a",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/hunter/bis/level60_phase1_hunter_lw.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1151.84,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 0.3,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1153.05,
+    "ours": 1151.84,
+    "se": 0.3,
+    "diff": -1.21,
+    "listSim": "96c4c351e72d+",
+    "simCommitsSince": 16
+   },
+   "iters": 20000,
+   "seeds": 1,
+   "entries": 58,
+   "seconds": 337.3,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 272693,
+       "name": "Premier Grand Marshal's Longsword",
+       "why": "the page has no main hand for it, and our pick is a two-hander"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1151.84,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.06,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1151.84,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.06,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "ranged weapons",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 272841,
+        "name": "Premier Grand Marshal's Bullseye",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 272841,
+        "name": "Premier Grand Marshal's Bullseye",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1129.34,
+       "blocks": 1,
+       "diff": -22.51,
+       "se": 0.24,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1129.34,
+       "blocks": 1,
+       "diff": -22.51,
+       "se": 0.24,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274969,
+        "name": "Premier Master Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274969,
+        "name": "Premier Master Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1126.98,
+       "blocks": 1,
+       "diff": -24.86,
+       "se": 0.11,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1126.98,
+       "blocks": 1,
+       "diff": -24.86,
+       "se": 0.11,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1122.25,
+       "blocks": 1,
+       "diff": -29.6,
+       "se": 0.18,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1122.25,
+       "blocks": 1,
+       "diff": -29.6,
+       "se": 0.18,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "offhand",
+       "id": 276786,
+       "name": "Quel'Shalla, the Perfect Darkness"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272693,
+        "name": "Premier Grand Marshal's Longsword",
+        "enchant": 2564
+       },
+       {
+        "slot": "offhand",
+        "id": 276786,
+        "name": "Quel'Shalla, the Perfect Darkness",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272693,
+        "name": "Premier Grand Marshal's Longsword",
+        "enchant": 2564
+       },
+       {
+        "slot": "offhand",
+        "id": 276786,
+        "name": "Quel'Shalla, the Perfect Darkness",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1120.25,
+       "blocks": 1,
+       "diff": -31.59,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1120.25,
+       "blocks": 1,
+       "diff": -31.59,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: hands and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1104.75,
+       "blocks": 1,
+       "diff": -47.09,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1104.75,
+       "blocks": 1,
+       "diff": -47.09,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: hands and chest",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1103.59,
+       "blocks": 1,
+       "diff": -48.26,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1103.59,
+       "blocks": 1,
+       "diff": -48.26,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: hands and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1103.19,
+       "blocks": 1,
+       "diff": -48.65,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1103.19,
+       "blocks": 1,
+       "diff": -48.65,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: chest and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1099.45,
+       "blocks": 1,
+       "diff": -52.4,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1099.45,
+       "blocks": 1,
+       "diff": -52.4,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: feet and hands",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1099.15,
+       "blocks": 1,
+       "diff": -52.69,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1099.15,
+       "blocks": 1,
+       "diff": -52.69,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: shoulder and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1098.61,
+       "blocks": 1,
+       "diff": -53.24,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1098.61,
+       "blocks": 1,
+       "diff": -53.24,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: chest and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1097.9,
+       "blocks": 1,
+       "diff": -53.95,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1097.9,
+       "blocks": 1,
+       "diff": -53.95,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: hands and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1095.64,
+       "blocks": 1,
+       "diff": -56.21,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1095.64,
+       "blocks": 1,
+       "diff": -56.21,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: feet and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1095.42,
+       "blocks": 1,
+       "diff": -56.43,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1095.42,
+       "blocks": 1,
+       "diff": -56.43,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: feet and chest",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1094.63,
+       "blocks": 1,
+       "diff": -57.21,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1094.63,
+       "blocks": 1,
+       "diff": -57.21,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: feet and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278436,
+       "name": "Leggings of Borrowed Flesh"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1093.48,
+       "blocks": 1,
+       "diff": -58.36,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1093.48,
+       "blocks": 1,
+       "diff": -58.36,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: legs and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1091.85,
+       "blocks": 1,
+       "diff": -59.99,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1091.85,
+       "blocks": 1,
+       "diff": -59.99,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: chest and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1090.38,
+       "blocks": 1,
+       "diff": -61.46,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1090.38,
+       "blocks": 1,
+       "diff": -61.46,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: legs and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280894,
+       "name": "Wildstalker's Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1090.28,
+       "blocks": 1,
+       "diff": -61.56,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1090.28,
+       "blocks": 1,
+       "diff": -61.56,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail: feet and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280898,
+       "name": "Wildstalker's Helm"
+      },
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280897,
+       "name": "Wildstalker's Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280896,
+       "name": "Wildstalker's Breastplate"
+      },
+      {
+       "slot": "wrist",
+       "id": 278977,
+       "name": "Nightwarden Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280893,
+       "name": "Wildstalker's Gauntlets"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1085.96,
+       "blocks": 1,
+       "diff": -65.88,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1085.96,
+       "blocks": 1,
+       "diff": -65.88,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail Epic set",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272774,
+        "name": "Premier Field Marshal's Chainmail Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272777,
+        "name": "Premier Marshal's Chainmail Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272775,
+        "name": "Premier Field Marshal's Chainmail Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272770,
+        "name": "Premier Knight-Captain's Chainmail Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272772,
+        "name": "Premier Lieutenant Commander's Chainmail Grips",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272773,
+        "name": "Premier Knight-Captain's Chainmail Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272776,
+        "name": "Premier Marshal's Chainmail Legguards",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272771,
+        "name": "Premier Knight-Champion's Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272774,
+        "name": "Premier Field Marshal's Chainmail Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272777,
+        "name": "Premier Marshal's Chainmail Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272775,
+        "name": "Premier Field Marshal's Chainmail Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272770,
+        "name": "Premier Knight-Captain's Chainmail Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272772,
+        "name": "Premier Lieutenant Commander's Chainmail Grips",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272773,
+        "name": "Premier Knight-Captain's Chainmail Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272776,
+        "name": "Premier Marshal's Chainmail Legguards",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272771,
+        "name": "Premier Knight-Champion's Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 984.27,
+       "blocks": 1,
+       "diff": -167.57,
+       "se": 0.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 984.27,
+       "blocks": 1,
+       "diff": -167.57,
+       "se": 0.26,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Chainmail Rare set",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278271,
+       "name": "Seed of Unreason"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      },
+      {
+       "slot": "ranged",
+       "id": 278957,
+       "name": "Buriza-Do Kyanon"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272830,
+        "name": "Premier Chainmail Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272712,
+        "name": "Premier Chainmail Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272737,
+        "name": "Premier Chainmail Helmet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272736,
+        "name": "Premier Chainmail Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272734,
+        "name": "Premier Chainmail Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272830,
+        "name": "Premier Chainmail Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272715,
+        "name": "Premier Chainmail Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272712,
+        "name": "Premier Chainmail Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272735,
+        "name": "Premier Chainmail Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272713,
+        "name": "Premier Chainmail Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 933.67,
+       "blocks": 1,
+       "diff": -218.17,
+       "se": 0.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 933.67,
+       "blocks": 1,
+       "diff": -218.17,
+       "se": 0.26,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "wrist",
+     "id": 272770,
+     "name": "Premier Knight-Captain's Chainmail Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1127.21,
+      "blocks": 1,
+      "diff": -24.63,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272771,
+     "name": "Premier Knight-Champion's Chainmail Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1111.68,
+      "blocks": 1,
+      "diff": -40.17,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272772,
+     "name": "Premier Lieutenant Commander's Chainmail Grips",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1121.53,
+      "blocks": 1,
+      "diff": -30.31,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272773,
+     "name": "Premier Knight-Captain's Chainmail Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1123.51,
+      "blocks": 1,
+      "diff": -28.33,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272774,
+     "name": "Premier Field Marshal's Chainmail Helm",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1122.88,
+      "blocks": 1,
+      "diff": -28.97,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272775,
+     "name": "Premier Field Marshal's Chainmail Breastplate",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.67,
+      "blocks": 1,
+      "diff": -31.17,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272776,
+     "name": "Premier Marshal's Chainmail Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.08,
+      "blocks": 1,
+      "diff": -31.76,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272777,
+     "name": "Premier Marshal's Chainmail Spaulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1117.48,
+      "blocks": 1,
+      "diff": -34.36,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272712,
+     "name": "Premier Chainmail Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1118.51,
+      "blocks": 1,
+      "diff": -33.33,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272713,
+     "name": "Premier Chainmail Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1106.71,
+      "blocks": 1,
+      "diff": -45.13,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272715,
+     "name": "Premier Chainmail Gauntlets",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and head",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1116.22,
+      "blocks": 1,
+      "diff": -35.62,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272734,
+     "name": "Premier Chainmail Hauberk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1110.93,
+      "blocks": 1,
+      "diff": -40.91,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272735,
+     "name": "Premier Chainmail Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: legs and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: legs and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1114.18,
+      "blocks": 1,
+      "diff": -37.66,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272736,
+     "name": "Premier Chainmail Pauldrons",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: legs and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: shoulder and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1112.54,
+      "blocks": 1,
+      "diff": -39.3,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272737,
+     "name": "Premier Chainmail Helmet",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: legs and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Chainmail: shoulder and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1111.07,
+      "blocks": 1,
+      "diff": -40.77,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272830,
+     "name": "Premier Chainmail Armguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Chainmail Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1124.9,
+      "blocks": 1,
+      "diff": -26.94,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1122.42,
+      "blocks": 1,
+      "diff": -29.43,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1132.79,
+      "blocks": 1,
+      "diff": -19.06,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1122.42,
+      "blocks": 1,
+      "diff": -29.43,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1132.79,
+      "blocks": 1,
+      "diff": -19.06,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1122.42,
+      "blocks": 1,
+      "diff": -29.43,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274969,
+     "name": "Premier Master Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1127.05,
+      "blocks": 1,
+      "diff": -24.79,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272693,
+     "name": "Premier Grand Marshal's Longsword",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.45,
+      "blocks": 1,
+      "diff": -31.39,
+      "se": 0.18,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272839,
+     "name": "Premier Grand Marshal's Handaxe",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.45,
+      "blocks": 1,
+      "diff": -31.39,
+      "se": 0.18,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272840,
+     "name": "Premier Grand Marshal's Sunderer",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1119.78,
+      "blocks": 1,
+      "diff": -32.06,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272843,
+     "name": "Premier Grand Marshal's Dirk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1106.37,
+      "blocks": 1,
+      "diff": -45.47,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272844,
+     "name": "Premier Grand Marshal's Right Hand Blade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.45,
+      "blocks": 1,
+      "diff": -31.39,
+      "se": 0.18,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272847,
+     "name": "Premier Grand Marshal's Punisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272848,
+     "name": "Premier Grand Marshal's Battle Hammer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272849,
+     "name": "Premier Grand Marshal's Glaive",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1119.78,
+      "blocks": 1,
+      "diff": -32.06,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272850,
+     "name": "Premier Grand Marshal's Stave",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1103.54,
+      "blocks": 1,
+      "diff": -48.3,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272851,
+     "name": "Premier Grand Marshal's Claymore",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1119.78,
+      "blocks": 1,
+      "diff": -32.06,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1101.62,
+      "blocks": 1,
+      "diff": -50.23,
+      "se": 0.18,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272857,
+     "name": "Premier Grand Marshal's Warhammer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272858,
+     "name": "Premier Grand Marshal's Demolisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272859,
+     "name": "Premier Grand Marshal's Swiftblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1103.2,
+      "blocks": 1,
+      "diff": -48.64,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 272693,
+     "name": "Premier Grand Marshal's Longsword",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swapNote": "our pick is a two-hander, so it only counts with the page's main hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 272838,
+     "name": "Premier Grand Marshal's Aegis",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272839,
+     "name": "Premier Grand Marshal's Handaxe",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swapNote": "our pick is a two-hander, so it only counts with the page's main hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 272843,
+     "name": "Premier Grand Marshal's Dirk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swapNote": "our pick is a two-hander, so it only counts with the page's main hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 272845,
+     "name": "Premier Grand Marshal's Left Hand Blade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swapNote": "our pick is a two-hander, so it only counts with the page's main hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 272847,
+     "name": "Premier Grand Marshal's Punisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272859,
+     "name": "Premier Grand Marshal's Swiftblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swapNote": "our pick is a two-hander, so it only counts with the page's main hand"
+    },
+    {
+     "slot": "offhand",
+     "id": 278157,
+     "name": "Premier Grand Marshal's Tome of Restoration",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278158,
+     "name": "Premier Grand Marshal's Tome of Power",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278468,
+     "name": "Premier Grand Marshal's Barricade",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272841,
+     "name": "Premier Grand Marshal's Bullseye",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1129.46,
+      "blocks": 1,
+      "diff": -22.38,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272842,
+     "name": "Premier Grand Marshal's Repeater",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1132.31,
+      "blocks": 1,
+      "diff": -19.53,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272846,
+     "name": "Premier Grand Marshal's Hand Cannon",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1132.31,
+      "blocks": 1,
+      "diff": -19.53,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}
