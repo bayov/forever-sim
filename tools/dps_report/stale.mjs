@@ -235,6 +235,14 @@ export const benchFactionSets = (r, reqFile) => {
 	if (!out?.endsWith('.gear.json')) return [];
 	return ['horde', 'alliance'].map(f => `${out.slice(0, -'.gear.json'.length)}_${f}.gear.json`).filter(p => lsTree(r, p).length);
 };
+// what a tank class's setups are scored on at a revision: its specs' tankPreset (score_scale.py class_goals). A setup's
+// row holds the preset's score at every setup its class has, so each of them counts.
+const tankGoals = (r, cls) =>
+	Object.entries(showJson(r, 'tools/rotopt/phase0_specs.json')?.specs || {})
+		.filter(([k, s]) => s?.bench === 'tank' && k.startsWith(`${cls}_`))
+		.map(([k, s]) => `${k} ${s.tankPreset}`)
+		.sort()
+		.join('\n');
 export const benchFingerprint = memo((r, mode, stem) => {
 	const b = BENCH[mode];
 	const raid = b.raid(stem);
@@ -247,6 +255,7 @@ export const benchFingerprint = memo((r, mode, stem) => {
 	fp['sim/*.go'] = topSim(r);
 	const sets = benchFactionSets(r, `${b.dir}/req/${stem}.json`);
 	for (const p of sets) fp[p] = inputHash(r, p);
+	if (mode === 'tank') fp["tools/rotopt/phase0_specs.json (its class's tankPreset)"] = sha(tankGoals(r, stem.split('_')[0]));
 	fp['assets/database (the entries it wears)'] = dbSlice(r, [...reqs.flatMap(p => equipmentOf(showJson(r, p))), ...sets.map(p => showJson(r, p))]);
 	return fp;
 });

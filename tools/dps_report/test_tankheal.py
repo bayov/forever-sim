@@ -66,7 +66,9 @@ class Reuse(unittest.TestCase):
             old = tankheal.pack_files(mode)
             if old is None or not set(tankheal.main_names(mode, tankheal.presets(mode))) <= set(old):
                 continue  # no pack, or one simmed on another boss set (before the next run)
-            stems = tankheal.presets(mode)
+            # a preset added since the pack was simmed has nothing to keep
+            stems = [s for s in tankheal.presets(mode) if any(tankheal.main_rows(old, mode, s) or [])]
+            self.assertTrue(stems, mode)
             self.assertEqual(sorted(tankheal.reusable(mode, stems, set(), old, old)), stems, mode)
 
 
@@ -505,26 +507,141 @@ class TankGaps(unittest.TestCase):
                 tankheal.tank_gaps(f'gap balanced a_balanced b_balanced {bad}\n')
 
     def test_presets_listed(self):
-        # the tank presets are TANK_PRESETS: a request missing or a stray one in the folder stops the build
-        saved = tankheal.TREE
-        with tempfile.TemporaryDirectory() as tmp:
+        # the tank presets are phase0_specs.json's tank specs: a request missing or a stray one in the folder stops the build
+        want = tankheal.tank_presets()
+        self.assertEqual(tankheal.presets('tank'), want)  # the checkout's own folder
+        with spec_tree() as tmp:
             d = os.path.join(tmp, tankheal.TANK_REQ)
             os.makedirs(d)
-            tankheal.TREE = tmp
-            try:
-                for s in tankheal.TANK_PRESETS + tuple(tankheal.NOT_PRESETS):
-                    open(os.path.join(d, s + '.json'), 'w').write('{}')
-                self.assertEqual(tankheal.presets('tank'), sorted(tankheal.TANK_PRESETS))
-                open(os.path.join(d, 'warrior_protection_copy.json'), 'w').write('{}')
+            for s in (*want, *tankheal.NOT_PRESETS):
+                open(os.path.join(d, s + '.json'), 'w').write('{}')
+            self.assertEqual(tankheal.presets('tank'), want)
+            open(os.path.join(d, 'warrior_protection_copy.json'), 'w').write('{}')
+            with self.assertRaises(SystemExit):
+                tankheal.presets('tank')
+            os.remove(os.path.join(d, 'warrior_protection_copy.json'))
+            os.remove(os.path.join(d, want[0] + '.json'))
+            with self.assertRaises(SystemExit):
+                tankheal.presets('tank')
+
+    def test_other_goals_have_no_gap(self):
+        # a preset scored on other goals than most of its setup isn't measured against them, nor they against it
+        from score_scale import TankGoals
+        new, old = TankGoals('balanced+dps', 1, 1, True), TankGoals('balanced', 1)
+        goals = {'a_balanced': new, 'b_balanced': new, 'w_balanced': old, 'a_max_dps': TankGoals('max-dps', 1, 3, True)}
+        apart = tankheal.other_goals(list(goals), goals)
+        self.assertEqual(apart, {'w_balanced': (old, new), 'a_max_dps': (goals['a_max_dps'], None)})
+        self.assertIn('without its own damage and without the limits on healing and threat', tankheal.apart_text('w_balanced', *apart['w_balanced']))
+        self.assertIn('only tank with a Max DPS setup', tankheal.apart_text('a_max_dps', *apart['a_max_dps']))
+        per = {s: {b: {'scoreBalanced': v, 'scoreMaxDps': v} for b in tankheal.SCORED} for s, v in (('a_balanced', 100), ('b_balanced', 90), ('w_balanced', 900), ('a_max_dps', 50))}
+        gaps = {b: tankheal.tank_gaps('gap balanced a_balanced b_balanced -10.0 ± 3.0 paired\n') for b in tankheal.SCORED}
+        g = tankheal.gap_rows(list(goals), per, gaps, apart)
+        self.assertEqual((g['w_balanced'], g['a_max_dps']), ({}, {}))
+        self.assertEqual(g['b_balanced']['mean'][0], -10.0)
+        self.assertEqual(g['a_balanced']['mean'][0], 0.0)
+        self.assertEqual(tankheal.other_goals(['a_balanced', 'b_balanced'], goals), {})
+
+
+@contextlib.contextmanager
+def spec_tree(**preset):
+    """A temporary tankheal.TREE with this checkout's phase0_specs.json, its specs' tankPreset changed as given."""
+    saved = tankheal.TREE
+    specs = json.load(open(os.path.join(saved, 'tools', 'rotopt', 'phase0_specs.json')))
+    for k, v in preset.items():
+        specs['specs'][k]['tankPreset'] = v
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, 'tools', 'rotopt'))
+        json.dump(specs, open(os.path.join(tmp, 'tools', 'rotopt', 'phase0_specs.json'), 'w'))
+        tankheal.TREE = tmp
+        try:
+            yield tmp
+        finally:
+            tankheal.TREE = saved
+
+
+WARDEN_OLD = {f'shaman_warden_{k}': k.replace('_', '-') for k in ('max_threat', 'balanced', 'max_survival')}
+WARDEN_NEW = {k: v + '+dps' for k, v in WARDEN_OLD.items()}
+
+
+class TankGoalsSetting(unittest.TestCase):
+    """What a tank is scored on comes from tankscore's tables and its specs' tankPreset (phase0_specs.json)."""
+
+    def test_class_goals(self):
+        import score_scale
+        goals = score_scale.class_goals(tankheal.TREE)
+        self.assertEqual([c for c, gs in goals.items() if 'max_dps' in gs], ['warrior'])
+        for gs in goals.values():
+            for k, g in gs.items():
+                self.assertEqual(g.name.removesuffix('+dps'), k.replace('_', '-'))
+
+    def test_warden_switch(self):
+        # switching the Warden is a change of its tankPreset alone: its probe key and the Method text follow
+        for preset, apart in ((WARDEN_OLD, True), (WARDEN_NEW, False)):
+            with spec_tree(**preset):
+                goals = {s: tankheal.goals_of(s)[tankheal.setup_of(s)] for s in tankheal.tank_presets()}
+                out = tankheal.other_goals(list(goals), goals)
+                self.assertEqual({s for s in out if 'warden' in s}, set(WARDEN_OLD) if apart else set())
+                self.assertIn('warrior_protection_max_dps', out)
+                text = tankheal.objective_text()
+                self.assertEqual('Warden' in text['other_goals'], apart)
+                self.assertEqual(text['other_goals'] == '', not apart)
+                self.assertIn('**Max DPS** is for Protection Warriors only.', text['setup_classes'])
+
+    def test_check_goals(self):
+        # a run scored on other goals than the specs say, or without a preset, can't be built
+        stem = 'shaman_warden_balanced'
+        rows = lambda g: {stem: {b: {'goals': g} for b in tankheal.SCORED}}  # noqa: E731
+        with spec_tree(**WARDEN_OLD):
+            tankheal.check_goals([stem], rows('max-threat, balanced, max-survival'))
+            for per in (rows('max-threat+dps, balanced+dps, max-survival+dps'), rows(None), {}):
                 with self.assertRaises(SystemExit):
-                    tankheal.presets('tank')
-                os.remove(os.path.join(d, 'warrior_protection_copy.json'))
-                os.remove(os.path.join(d, tankheal.TANK_PRESETS[0] + '.json'))
+                    tankheal.check_goals([stem], per)
+
+    def test_unreadable_goals_stop(self):
+        import score_scale
+        src = open(os.path.join(HERE, '..', 'tankscore', 'tankscore.go')).read()
+        with tempfile.TemporaryDirectory() as d:
+            for old, new in (('Floors: true}', 'Floors: true, Armor: 2}'), ('Survival: 3', 'Survival: three')):
+                self.assertIn(old, src)
+                open(os.path.join(d, 'x.go'), 'w').write(src.replace(old, new))
                 with self.assertRaises(SystemExit):
-                    tankheal.presets('tank')
-            finally:
-                tankheal.TREE = saved
-        self.assertEqual(tankheal.presets('tank'), sorted(tankheal.TANK_PRESETS))  # the checkout's own folder
+                    score_scale.go_goals(d)
+        with spec_tree(druid_bear_balanced='balancd'), self.assertRaises(SystemExit):
+            score_scale.class_goals(tankheal.TREE)
+
+    def test_page_setups(self):
+        # the page's own list of setups and score fields is tankscore's
+        import score_scale
+        js = open(os.path.join(HERE, '..', '..', 'ui', 'dps_report', 'report.js')).read()
+        line = re.search(r'const TANK_W = \[(.*)\];', js)[1]
+        self.assertEqual([tuple(re.findall(r"'([^']*)'", x)) for x in re.findall(r'\[([^\]]*)\]', line)],
+                         [(k, title, score_scale.SCORE_KEY[k]) for k, title in score_scale.SETUPS.items()])
+
+
+class TankScoreCases(unittest.TestCase):
+    """The report's tank score (bench_races.py) is tankscore's: the same fights through both, on every preset, within the
+    floors and past each (tools/tankscore/testdata/score_cases.json, which tankscore's TestScoreCases writes and checks)."""
+
+    def test_cases(self):
+        import numpy as np
+        import score_scale
+        br = tankheal.bench_races
+        data = json.load(open(os.path.join(HERE, '..', 'tankscore', 'testdata', 'score_cases.json')))
+        goals = score_scale.go_goals()
+        self.assertEqual({k: {'survival': g.survival, 'ownDps': g.own_dps, 'floors': g.floors} for k, g in goals.items()}, data['weights'])
+        past = set()
+        for c in data['cases']:
+            need = np.array([np.inf if x < 0 else x for x in c['surviveHps']])
+            a = np.column_stack([c['safeDps'], need, np.zeros(len(need)), np.zeros(len(need)), c['dps']])
+            for name, want in c['scores'].items():
+                side = br.TankSide({'boss': a}, goals[name])
+                r = side.score()
+                if want is None:
+                    self.assertIsNone(r['score'], c['name'])
+                    continue
+                self.assertAlmostEqual(r['score'], want, places=6, msg=f"{c['name']}, {name}")
+                past.add((r['safeDps'] < br.DPS_SLOT, r['healingNeeded'] > br.HEALER_HPS))
+        self.assertEqual(past, {(False, False), (True, False), (False, True), (True, True)})  # every side of both floors
 
 
 def txt_cols(text):
@@ -649,6 +766,14 @@ class MethodNumbers(unittest.TestCase):
         with self.assertRaises(SystemExit):
             tankheal.method_rows(md, 'tank', {'Method': [('Math', '{dps_slots}')], 'Bosses': {}}, [])
 
+    def test_method_text_fills(self):
+        # tank.md's own Method: every placeholder has its number, and no list is left empty
+        md = type('M', (), {'convert': staticmethod(lambda t: t)})
+        T = tankheal.page_text('tank')
+        html = '\n'.join(r['html'] for r in tankheal.method_rows(md, 'tank', T, []))
+        for s in ('**Max threat**: ⅓ for healing, ⅓ for', '**Balanced**: 1 for healing, 1 for', '**Max survival**: 3 for healing, 1 for', '**Max DPS**: 1 for healing, 3 for'):
+            self.assertIn(s, html)
+
     def test_heal_lines(self):
         # heal.md's lines are healscore's TankLineDeaths and RaidLineDeaths, and a missing one stops the build
         src = os.path.join(tankheal.HERE, '..', 'healscore', 'healscore.go')
@@ -680,12 +805,6 @@ class ScoreScale(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 score_scale.go_consts(['ScoreScale', 'Gone'], d)
         self.assertEqual(set(score_scale.SCALE), set(tankheal.MODES))  # one scale per role the report scores
-
-    def test_tank_score_scaled(self):
-        br = tankheal.bench_races
-        safe, need, w = 1500.0, 700.0, 3.0
-        raw = br.THREAT_MEMBERS * float(br.threat_curve(safe)) - w * br.DPS_SLOT / br.HEALER_HPS * need
-        self.assertAlmostEqual(float(br.tank_score(safe, need, w)), br.TANK_SCALE * raw, places=9)
 
     def test_goals_keep_fight_counts(self):
         # the floors scale with the score, so a spread in points asks for the fights the same spread in raid DPS did

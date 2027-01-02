@@ -70,7 +70,8 @@ FULL_X = 1
 ALONE_X = 0.6  # a preset alone has all 4 cores: the priests, alone on 2026-11-18, took about 0.6 of the model
 MAIN_S = {'heal': 231, 'tank': 20}  # the main bench, the 2026-11-18 Healing run at 87ce834 and 2026-11-17 Tanking run.json
 MODE_S = {'dps': 80 * 60, 'tank': 940}  # DPS: pipeline.sh plan's 310 core-minutes on 4 cores; Tanking: the
-# 2026-11-19 run at d82ab73 (its session took 17 min with the build)
+# 2026-11-19 run at d82ab73 (its session took 17 min with the build), of TANK_PRESETS presets
+TANK_PRESETS = 12
 SLOTS = 2  # tankheal.race_sims runs 2 presets at a time
 
 
@@ -221,8 +222,9 @@ def plan(run, commit, heal_groups=None, heal_presets=None, logs=(), modes=('dps'
     sessions = []
     cmd = lambda name, *more: ' '.join(['python3 tools/dps_report/parallel.py worker', run, name, '--commit', commit, *more])  # noqa: E731
     if 'tank' in modes:
-        sessions.append({'session': 'tank', 'mode': 'tank', 'presets': tankheal.presets('tank'), 'main': True,
-                         'estimate': MODE_S['tank'], 'command': cmd('tank')})
+        stems = tankheal.presets('tank')
+        sessions.append({'session': 'tank', 'mode': 'tank', 'presets': stems, 'main': True,
+                         'estimate': round(MODE_S['tank'] * len(stems) / TANK_PRESETS), 'command': cmd('tank')})
     if 'heal' in modes:
         stems = [s for s in tankheal.presets('heal') if heal_presets is None or s in heal_presets]
         cost = costs('heal', stems, logs)

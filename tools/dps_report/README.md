@@ -363,11 +363,12 @@ tooltips, talenttrees, treeart) have `"mode": "common"`, and no mode means DPS.
 
 What is simmed (the docs say how, `tankheal.py` does not choose):
 
-- Tanking: the 12 presets in `tools/tankbench/req/` (`warrior_protection.json` is the healbench's default tank, not a
+- Tanking: the tank specs of `tools/rotopt/phase0_specs.json`, one request each in `tools/tankbench/req/` (`warrior_protection.json` is the healbench's default tank, not a
   preset), `tankbench -iters 1000 -encounter tools/encounters/<boss>.json` for each of the 4 bosses (`tankheal.py` BOSSES: Hyjal
   Summit's Gharalis, Kathris, Dusksong and Anara from WoW Forever's logs, since 2026-12-13; docs/tank_sim.md, Hyjal
-  Summit), the reqs' own seed (`simOptions.randomSeed`). A score is the mean over the four, all scored,
-  weights max threat 1/3, balanced 1, max survival 3.
+  Summit), the reqs' own seed (`simOptions.randomSeed`). A score is the mean over the four, all scored, on the goals the
+  specs' `tankPreset` names (docs/tank_sim.md, Own damage and floors). Changing a `tankPreset` marks that class's tank
+  presets stale, and the build stops on a run scored on other goals than the specs say.
 - Healing: the presets in `tools/healbench/req/`, `-carry`, `-role tank` for the tank healer files and `-role raid` for
   `_raid`, 1,000 iterations, each file at its own length, healbench's fixed seed 101, and the mean over the 4 boss files.
   The score is the carry times `tools/rotopt/heal_scale.json`'s `pointsPerCarry` (`score_scale.py`); healbench's files keep the raw carry
@@ -383,14 +384,14 @@ What is simmed (the docs say how, `tankheal.py` does not choose):
   (`CLASS_RACES` in run_build.py), and each race with every racial left out (`off`) and, for a race with more than one
   part that can count, each part left out (`off:<part>`: the DPS parts plus Night Elf `dodge`; the beast and elemental
   parts are skipped, since no bench boss has a creature type). The benches write each fight's values (`-vectors`):
-  tankbench its SafeDPS, the healing it lived through, DTPS and TPS; healbench, at a list of damage scales (`-scales`),
+  tankbench its SafeDPS, the healing it lived through, DTPS, TPS and own DPS; healbench, at a list of damage scales (`-scales`),
   each fight's deaths (`fight_deaths`), HPS, useful HPS and mana left. Every side runs seed 1 with labeled random
   streams (`-seed 1 -labeled`), so fight i is the same fight for every race and racial, and adaptive.py's `values`
   keeps the vectors (`vec/bench_tank`, `vec/bench_heal`) and tops them up. Fights are sized like the DPS race sims,
   with the paired pilots and `BENCH_GOALS` (adaptive.py's docstring says how they follow from the DPS goals): races
   pilot 2,000 fights, then go to what the widest gap between neighbouring races needs (tank up to `CEIL`, 40,000;
   heal up to `HEAL_CEIL`, 6,000), racials pilot 1,000 and go to what their difference needs. A tank's score per fight
-  set is the bosses' mean of 2 x SafeDPS less the healer slots the 95th percentile of its healing needs; a healer's
+  set is the bosses' mean of tankscore's score (bench_races.py `tank_score`); a healer's
   carry per boss walks the lattice of scales 1.03^j from the main run's carry and interpolates where the deaths cross
   the line (tank healer: tank deaths 2%; raid healer: any death 5%), then goes in points (`scoreScale` in its row says the unit; rows
   without it, from before 2027-01-01, are scaled at the build). The errors are a paired bootstrap (400 resamples
