@@ -37,6 +37,8 @@ A swap can win even when the whole online set loses.
 
 Two pages with the same set are scored once, and the report names them all.
 
+rank_gear_sets.py writes PvP rank gear as such sets (--input), to find where it beats our lists.
+
 Every set runs on the same rolls as our picks, on --seeds blocks of seeds. What clearly loses on the
 first block stops there, but for the best online set, so the time goes to the close calls. The error of a difference
 is the larger of the blocks' spread and the paired error over the iterations. A win is a difference
