@@ -1,0 +1,7340 @@
+{
+ "spec": "hunter_bm",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "eec8ce3fa8428cc0",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "2 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 2,
+ "lists": [
+  {
+   "list": "ui/hunter/bis/level60_phase1_hunter_bm.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1156.57,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.13,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1157.36,
+    "ours": 1156.57,
+    "se": 0.13,
+    "diff": -0.79,
+    "listSim": "96c4c351e72d+",
+    "simCommitsSince": 15
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 73,
+   "seconds": 1196.6,
+   "sets": [
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/hunter",
+     "date": "2026-12-30 (footer links a 2027-01-01 version)",
+     "variant": "Beast Mastery",
+     "faction": null,
+     "notes": "Sim-based list, 'Tier 1 sim'. Page shows no spec split beyond BM, no enchants. | page phase label: Phase 1 Tier 1 raid | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1156.48,
+       "blocks": 3,
+       "diff": -0.09,
+       "se": 0.11,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1156.48,
+       "blocks": 3,
+       "diff": -0.09,
+       "se": 0.11,
+       "verdict": "tie"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1139.05,
+         "blocks": 1,
+         "diff": -17.52,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1139.05,
+         "blocks": 1,
+         "diff": -17.52,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowtbc.gg",
+     "url": "https://wowtbc.gg/warcraftforever/bis-list/beast-mastery-hunter/",
+     "date": null,
+     "variant": "beast-mastery-hunter",
+     "faction": null,
+     "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824; faction twin: Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1154.73,
+       "blocks": 1,
+       "diff": -1.85,
+       "se": 0.13,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1154.73,
+       "blocks": 1,
+       "diff": -1.85,
+       "se": 0.13,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "kovarel.com",
+     "url": "https://kovarel.com/wow-forever/bis/hunter/beast-mastery",
+     "date": "2026-12-31",
+     "variant": "Beast Mastery",
+     "faction": null,
+     "notes": "Page text was cut at 100000 chars, rest not read. Trinket 1 is faction-specific (Horde Rune of the Guard Captain), ranged Horde is a PvP bow. | page phase label: Phase 1 (Tier 1 raid)",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "ranged",
+       "id": 272594,
+       "name": "Premier High Warlord's Recurve",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278957,
+       "byName": "Buriza-Do Kyanon"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 19120,
+        "name": "Rune of the Guard Captain"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 19120,
+        "name": "Rune of the Guard Captain"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1101.6,
+       "blocks": 1,
+       "diff": -54.97,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1149.33,
+       "blocks": 1,
+       "diff": -7.25,
+       "se": 0.13,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1078.51,
+         "blocks": 1,
+         "diff": -78.06,
+         "se": 0.21,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1125.13,
+         "blocks": 1,
+         "diff": -31.44,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "forever.bisbeard.com",
+     "url": "https://forever.bisbeard.com/guides/hunter-phase-1-bis",
+     "date": "2026-12-31",
+     "variant": "Beast Mastery",
+     "faction": null,
+     "notes": "Guide site, not a creator list. Pet build. | page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "trinket",
+       "id": 270275,
+       "name": "Cleansed Vilebranch Medallion",
+       "why": "only the other faction gets it (content)",
+       "by": 22321,
+       "byName": "Heart of Wyrmthalak"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280895,
+        "name": "Wildstalker's Legguards",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 270275,
+        "name": "Cleansed Vilebranch Medallion"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280895,
+        "name": "Wildstalker's Legguards",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1140.01,
+       "blocks": 1,
+       "diff": -16.56,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1143.1,
+       "blocks": 1,
+       "diff": -13.48,
+       "se": 0.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1116.58,
+         "blocks": 1,
+         "diff": -40.0,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1119.49,
+         "blocks": 1,
+         "diff": -37.09,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowhead.com/forever",
+     "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
+     "date": "2026-12-29",
+     "variant": "hunter_bm",
+     "faction": null,
+     "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever) | id fixes: Classic id replaced by the Forever copy: 22673 -> 237824, 22740 -> 237822; faction twin: Theramore Epaulets 271956 -> 272106",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "ranged",
+       "id": 272594,
+       "name": "Premier High Warlord's Recurve",
+       "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+       "by": 278957,
+       "byName": "Buriza-Do Kyanon"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1095.17,
+       "blocks": 1,
+       "diff": -61.41,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1142.45,
+       "blocks": 1,
+       "diff": -14.12,
+       "se": 0.13,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Arcanite Dragonling (trinket): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/hunter-turret",
+     "date": "2026-12-30",
+     "variant": "Beast Mastery (turret)",
+     "faction": null,
+     "notes": "'Turret' variant, page does not mention Lone Wolf. Unclear if it equals our BM Lone Wolf. | page phase label: Phase 1 (Tier 1 raid) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824; id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18473",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1136.34,
+       "blocks": 1,
+       "diff": -20.24,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1136.34,
+       "blocks": 1,
+       "diff": -20.24,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1111.42,
+         "blocks": 1,
+         "diff": -45.16,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1111.42,
+         "blocks": 1,
+         "diff": -45.16,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "skycoach.gg",
+     "url": "https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide",
+     "date": "2026-12-30",
+     "variant": "Beast Mastery",
+     "faction": null,
+     "notes": "Read from https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide hunter section, not wowvendor directly (403). No enchants. | page phase label: Phase 1",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278473,
+        "name": "Sky-Shorn Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278256,
+        "name": "Belt of Endless Marches"
+       },
+       {
+        "slot": "legs",
+        "id": 280895,
+        "name": "Wildstalker's Legguards",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 18404,
+        "name": "Onyxia Tooth Pendant",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278473,
+        "name": "Sky-Shorn Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278256,
+        "name": "Belt of Endless Marches"
+       },
+       {
+        "slot": "legs",
+        "id": 280895,
+        "name": "Wildstalker's Legguards",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1104.91,
+       "blocks": 1,
+       "diff": -51.67,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1104.91,
+       "blocks": 1,
+       "diff": -51.67,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1093.09,
+         "blocks": 1,
+         "diff": -63.49,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1093.09,
+         "blocks": 1,
+         "diff": -63.49,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/hunter/pve-raid",
+     "date": null,
+     "variant": "Hunter PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page gives one list for several specs, repeated under each | page phase label: Tier 1 raid | id fixes: faction twin: Cleansed Vilebranch Medallion 270275 -> 19120 | unmatched: trinket: Blackmaw Chopper (id 278669) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278669,
+       "name": "Blackmaw Chopper",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278951,
+        "name": "Darklash Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278553,
+        "name": "Prestor's Stride",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 272408,
+        "name": "Cutthroat's Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 18537,
+        "name": "Counterattack Lodestone"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278951,
+        "name": "Darklash Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278553,
+        "name": "Prestor's Stride",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 272408,
+        "name": "Cutthroat's Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 18537,
+        "name": "Counterattack Lodestone"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1079.64,
+       "blocks": 1,
+       "diff": -76.94,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1079.64,
+       "blocks": 1,
+       "diff": -76.94,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/hunterbeastmastery/",
+     "date": "2027-01-01",
+     "variant": "hunterbeastmastery",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Champion's Chain Helm 23251 -> 227067, Lieutenant Commander's Chain Helm 23306 -> 227066, Beastmaster's Tunic 22060 -> 226886, Outrider's Chain Leggings 22673 -> 237824, Sentinel's Chain Leggings 22748 -> 237819, Legionnaire's Chain Legguards 22875 -> 227073, Knight-Captain's Chain Legguards 23293 -> 227072; faction twin: Theramore Pauldrons 271955 -> 272105, Theramore Epaulets 271956 -> 272106, Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278669,
+       "name": "Blackmaw Chopper"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 278990,
+        "name": "Left Tusk of Umbrinoth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 911
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 278990,
+        "name": "Left Tusk of Umbrinoth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1071.68,
+       "blocks": 1,
+       "diff": -84.89,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1071.68,
+       "blocks": 1,
+       "diff": -84.89,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280898,
+     "name": "Wildstalker's Helm",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 252605,
+     "name": "Black Dragonscale Helm",
+     "status": "ranked",
+     "why": "#2 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1146.58,
+      "blocks": 1,
+      "diff": -9.99,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "ranked",
+     "why": "#3 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1146.11,
+      "blocks": 1,
+      "diff": -10.47,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#6 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 273902,
+     "name": "Wildstalker's Spaulders",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280897,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1153.24,
+      "blocks": 1,
+      "diff": -3.33,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272105,
+     "name": "Darkspear Pauldrons",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278259,
+     "name": "Phantom Commander Cloak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1149.72,
+      "blocks": 1,
+      "diff": -6.85,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#8 on our list, loses 9.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280896,
+     "name": "Wildstalker's Breastplate",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278275,
+     "name": "Cuirass of the Broken Oath",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "status": "ranked",
+     "why": "#3 on our list, loses 12.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1143.99,
+      "blocks": 1,
+      "diff": -12.59,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1154.72,
+      "blocks": 1,
+      "diff": -1.85,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278205,
+     "name": "Longwatch Handguards",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1150.07,
+      "blocks": 1,
+      "diff": -6.51,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "ranked",
+     "why": "#4 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273901,
+     "name": "Wildstalker's Gauntlets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280893,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1153.78,
+      "blocks": 1,
+      "diff": -2.8,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278951,
+     "name": "Darklash Girdle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1145.61,
+      "blocks": 1,
+      "diff": -10.96,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 22232,
+     "name": "Marksman's Girdle",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 273900,
+     "name": "Wildstalker's Legguards",
+     "status": "ranked",
+     "why": "#6 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280895,
+       72
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1141.89,
+      "blocks": 1,
+      "diff": -14.69,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278436,
+     "name": "Leggings of Borrowed Flesh",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237824,
+     "name": "Outrider's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22673,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1157.7,
+      "blocks": 3,
+      "diff": 1.13,
+      "se": 0.04,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 273903,
+     "name": "Wildstalker's Greaves",
+     "status": "ranked",
+     "why": "#2 on our list, loses 13.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280894,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1142.99,
+      "blocks": 1,
+      "diff": -13.58,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278444,
+     "name": "Boots of Emerald Lightning",
+     "status": "ranked",
+     "why": "#3 on our list, loses 17.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.05,
+      "blocks": 1,
+      "diff": -17.53,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278930,
+     "name": "Stillwater Striders",
+     "status": "ranked",
+     "why": "#4 on our list, loses 21.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1134.74,
+      "blocks": 1,
+      "diff": -21.83,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278433,
+     "name": "Loop of Lingering Echoes",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1154.25,
+      "blocks": 1,
+      "diff": -2.33,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270275,
+     "name": "Cleansed Vilebranch Medallion",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1146.28,
+      "blocks": 1,
+      "diff": -10.3,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.3",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "ranked",
+     "why": "#24 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 249469,
+     "name": "Frozen Heart of the Mountain",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278669,
+     "name": "Blackmaw Chopper",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278614,
+     "name": "Strataspike",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1151.96,
+      "blocks": 1,
+      "diff": -4.61,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 279910,
+     "name": "Beastslayer's Trident",
+     "status": "ranked",
+     "why": "#4 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278957,
+     "name": "Buriza-Do Kyanon",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278219,
+     "name": "Featherstorm Longbow",
+     "status": "ranked",
+     "why": "#2 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278666,
+     "name": "Crystalstring Hornbow",
+     "status": "ranked",
+     "why": "#6 on our list, loses 23.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1133.42,
+      "blocks": 1,
+      "diff": -23.16,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 280897,
+     "name": "Wildstalker's Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret) raid version",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273902,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280893,
+     "name": "Wildstalker's Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery raid version",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery raid version",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret) raid version",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273901,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280895,
+     "name": "Wildstalker's Legguards",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery raid version",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret) raid version",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery raid version",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273900,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1144.94,
+      "blocks": 1,
+      "diff": -11.63,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret) raid version",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273903,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278302,
+     "name": "Crown of the Crescent Hunt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 18.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1138.38,
+      "blocks": 1,
+      "diff": -18.19,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278271,
+     "name": "Seed of Unreason",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 271956,
+     "name": "Theramore Epaulets",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1154.27,
+      "blocks": 1,
+      "diff": -2.3,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272414,
+     "name": "Howler's Furs",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278935,
+     "name": "Scarletfang Vest",
+     "status": "ranked",
+     "why": "#4 on our list, loses 16.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.85,
+      "blocks": 1,
+      "diff": -16.73,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278256,
+     "name": "Belt of Endless Marches",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.81,
+      "blocks": 1,
+      "diff": -16.77,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278965,
+     "name": "Lover's Guile",
+     "status": "ranked",
+     "why": "#3 on our list, loses 15.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226881,
+     "name": "Beastmaster's Treads",
+     "status": "ranked",
+     "why": "#10 on our list, loses 30.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#11 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18537,
+     "name": "Counterattack Lodestone",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1150.33,
+      "blocks": 1,
+      "diff": -6.24,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278939,
+     "name": "The Hanging Thread",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1150.33,
+      "blocks": 1,
+      "diff": -6.24,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278217,
+     "name": "Wyr'raendor, the Rotcleaver",
+     "status": "ranked",
+     "why": "#14 on our list, loses 33.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278678,
+     "name": "Drazhuul, Harvester of Empires",
+     "status": "ranked",
+     "why": "#3 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 2099,
+     "name": "Dwarven Hand Cannon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 22.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278473,
+     "name": "Sky-Shorn Bracers",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "skycoach.gg",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1142.14,
+      "blocks": 1,
+      "diff": -14.43,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278919,
+     "name": "Pulsewalker Boots",
+     "status": "ranked",
+     "why": "#5 on our list, loses 22.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1149.61,
+      "blocks": 1,
+      "diff": -6.96,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 18473,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "ranked",
+     "why": "#8 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278664,
+     "name": "Gallowsbough",
+     "status": "ranked",
+     "why": "#16 on our list, loses 33.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 13023,
+     "name": "Eaglehorn Long Bow",
+     "status": "ranked",
+     "why": "#23 on our list, loses 61.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Beast Mastery (turret)",
+       2
+      ],
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278925,
+     "name": "Skullforged Pauldrons",
+     "status": "ranked",
+     "why": "#5 on our list, loses 23.1",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278410,
+     "name": "Spaulders of the King's Hunt",
+     "status": "ranked",
+     "why": "#9 on our list, loses 25.9",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278294,
+     "name": "Dusksong Dungarees",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.2",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 260217,
+     "name": "Eagle's Head Signet",
+     "status": "ranked",
+     "why": "#13 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "status": "ranked",
+     "why": "#19 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1146.28,
+      "blocks": 1,
+      "diff": -10.3,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278985,
+     "name": "Felbrand",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1098.99,
+      "blocks": 1,
+      "diff": -57.58,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "mainhand",
+     "id": 250619,
+     "name": "Legionite Glaive",
+     "status": "rule",
+     "why": "needs Blacksmithing to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "kovarel.com",
+       "Beast Mastery",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1105.71,
+      "blocks": 1,
+      "diff": -50.86,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278237,
+     "name": "Mask of Festering Madness",
+     "status": "ranked",
+     "why": "#8 on our list, loses 20.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278972,
+     "name": "Hood of Fractured Halls",
+     "status": "ranked",
+     "why": "#21 on our list, loses 26.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 226887,
+     "name": "Beastmaster's Cap",
+     "status": "ranked",
+     "why": "#14 on our list, loses 25.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 279253,
+     "name": "Outlaw's Collar",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#21 on our list, loses 16.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1139.92,
+      "blocks": 1,
+      "diff": -16.65,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22340,
+     "name": "Pendant of Celerity",
+     "status": "ranked",
+     "why": "#23 on our list, loses 18.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22150,
+     "name": "Beads of Ogre Might",
+     "status": "ranked",
+     "why": "#24 on our list, loses 19.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18205,
+     "name": "Eskhandar's Collar",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278421,
+     "name": "Spaulders of Lost Paths",
+     "status": "ranked",
+     "why": "#20 on our list, loses 31.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 20059,
+     "name": "Highlander's Leather Shoulders",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 12927,
+     "name": "Truestrike Shoulders",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278215,
+     "name": "Drape of the Black Thorn",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
+     "status": "ranked",
+     "why": "#6 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#7 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1136.86,
+      "blocks": 1,
+      "diff": -19.72,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278509,
+     "name": "Vest of the Lightless Sky",
+     "status": "ranked",
+     "why": "#6 on our list, loses 20.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278449,
+     "name": "Tunic of the Restless",
+     "status": "ranked",
+     "why": "#14 on our list, loses 26.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278544,
+     "name": "Wildfang Chainmail",
+     "status": "ranked",
+     "why": "#13 on our list, loses 25.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 12757,
+     "name": "Breastplate of Bloodthirst",
+     "status": "ranked",
+     "why": "#15 on our list, loses 27.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278502,
+     "name": "Stillwind's Bindings",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 18296,
+     "name": "Marksman Bands",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278435,
+     "name": "Bands of the Abyss",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1143.91,
+      "blocks": 1,
+      "diff": -12.66,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19587,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#9 on our list, loses 14.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19589,
+       55
+      ],
+      [
+       19590,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279503,
+     "name": "Talons of the Iron Raven",
+     "status": "ranked",
+     "why": "#13 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278655,
+     "name": "Felclaw Gauntlets",
+     "status": "ranked",
+     "why": "#6 on our list, loses 19.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 271948,
+     "name": "Theramore Gloves",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       271949,
+       55
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 13963,
+     "name": "Voone's Vice Grips",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 22207,
+     "name": "Sash of the Grand Hunt",
+     "status": "ranked",
+     "why": "#7 on our list, loses 20.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 272397,
+     "name": "Ranger's Belt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 19.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch",
+     "status": "ranked",
+     "why": "#12 on our list, loses 22.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278553,
+     "name": "Prestor's Stride",
+     "status": "ranked",
+     "why": "#8 on our list, loses 20.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1136.33,
+      "blocks": 1,
+      "diff": -20.24,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 18736,
+     "name": "Plaguehound Leggings",
+     "status": "ranked",
+     "why": "#13 on our list, loses 22.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279488,
+     "name": "Nightsaber Leggings",
+     "status": "ranked",
+     "why": "#17 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 13967,
+     "name": "Windreaver Greaves",
+     "status": "ranked",
+     "why": "#6 on our list, loses 24.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278480,
+     "name": "Foreststalker Treads",
+     "status": "ranked",
+     "why": "#7 on our list, loses 24.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275981,
+     "name": "Warden's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#7 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275976,
+     "name": "Watcher's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#9 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 32 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       1
+      ]
+     ],
+     "effect": "not modelled: Use",
+     "swap": {
+      "score": 1142.49,
+      "blocks": 1,
+      "diff": -14.09,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "ranked",
+     "why": "#25 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1142.68,
+      "blocks": 1,
+      "diff": -13.9,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#23 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1142.67,
+      "blocks": 1,
+      "diff": -13.9,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 260205,
+     "name": "Highborne Research Tablet",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278224,
+     "name": "Yjn'raathma, Sword of the Still Wind",
+     "status": "ranked",
+     "why": "#22 on our list, loses 42.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 276786,
+     "name": "Quel'Shalla, the Perfect Darkness",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278461,
+     "name": "Secare'alas, Edge of Shattering Skies",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278670,
+     "name": "Edge of Obsession",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1085.12,
+      "blocks": 1,
+      "diff": -71.46,
+      "se": 0.19,
+      "verdict": "loses"
+     },
+     "swapNote": "with Quel'Shalla, the Perfect Darkness in the off hand"
+    },
+    {
+     "slot": "ranged",
+     "id": 279273,
+     "name": "Hyper Deluxe Sniper Rifle Mk XVII",
+     "status": "ranked",
+     "why": "#17 on our list, loses 40.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 18388,
+     "name": "Stoneshatter",
+     "status": "ranked",
+     "why": "#14 on our list, loses 35.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "beast-mastery-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 227067,
+     "name": "Champion's Chain Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1145.85,
+      "blocks": 1,
+      "diff": -10.73,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 227066,
+     "name": "Lieutenant Commander's Chain Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1145.85,
+      "blocks": 1,
+      "diff": -10.73,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 272106,
+     "name": "Darkspear Epaulets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 15.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278607,
+     "name": "Auroral Epaulets",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 226886,
+     "name": "Beastmaster's Tunic",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 13211,
+     "name": "Slashclaw Bracers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13255,
+     "name": "Trueaim Gauntlets",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278941,
+     "name": "Songwood Grasps",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278204,
+     "name": "Wildkeeper's Cord",
+     "status": "ranked",
+     "why": "#22 on our list, loses 27.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237819,
+     "name": "Sentinel's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       3
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22748,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1157.7,
+      "blocks": 3,
+      "diff": 1.13,
+      "se": 0.04,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 227073,
+     "name": "Legionnaire's Chain Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1145.37,
+      "blocks": 1,
+      "diff": -11.21,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 227072,
+     "name": "Knight-Captain's Chain Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       8
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1145.37,
+      "blocks": 1,
+      "diff": -11.21,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278274,
+     "name": "Summitrider Footpads",
+     "status": "ranked",
+     "why": "#18 on our list, loses 34.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278211,
+     "name": "Grovewalker Treads",
+     "status": "ranked",
+     "why": "#8 on our list, loses 24.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "status": "ranked",
+     "why": "#18 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272842,
+     "name": "Premier Grand Marshal's Repeater",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272841,
+     "name": "Premier Grand Marshal's Bullseye",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "hunterbeastmastery",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 279515,
+     "name": "Howling Peak Helm",
+     "status": "ranked",
+     "why": "#9 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 18421,
+     "name": "Backwood Helm",
+     "status": "ranked",
+     "why": "#7 on our list, loses 19.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 18742,
+     "name": "Stratholme Militia Shoulderguard",
+     "status": "ranked",
+     "why": "#10 on our list, loses 26.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 18375,
+     "name": "Bracers of the Eclipse",
+     "status": "ranked",
+     "why": "#12 on our list, loses 15.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 226885,
+     "name": "Beastmaster's Bindings",
+     "status": "ranked",
+     "why": "#10 on our list, loses 15.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 18368,
+     "name": "Gordok's Gloves",
+     "status": "ranked",
+     "why": "#8 on our list, loses 19.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18393,
+     "name": "Warpwood Binding",
+     "status": "ranked",
+     "why": "#8 on our list, loses 20.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 12903,
+     "name": "Legguards of the Chromatic Defier",
+     "status": "ranked",
+     "why": "#7 on our list, loses 19.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278503,
+     "name": "Boots of Hidden Tracks",
+     "status": "ranked",
+     "why": "#9 on our list, loses 28.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "ranked",
+     "why": "#8 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 280020,
+     "name": "Deep Jungle Rifle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 24.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 18738,
+     "name": "Carapace Spine Crossbow",
+     "status": "ranked",
+     "why": "#4 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 12651,
+     "name": "Blackcrow",
+     "status": "ranked",
+     "why": "#8 on our list, loses 26.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 19491,
+     "name": "Amulet of the Darkmoon",
+     "status": "ranked",
+     "why": "#7 on our list, loses 11.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237822,
+     "name": "Outrider's Leather Pants",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       5
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22740,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1151.4,
+      "blocks": 1,
+      "diff": -5.17,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 13098,
+     "name": "Painweaver Band",
+     "status": "ranked",
+     "why": "#12 on our list, loses 9.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_bm",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    }
+   ]
+  }
+ ]
+}

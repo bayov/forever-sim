@@ -1,0 +1,1050 @@
+{
+ "spec": "smite",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "589e34d27661cb6b",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/shadow_priest/bis/level60_phase1_smite.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 720.76,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.06,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 726.82,
+    "ours": 720.76,
+    "se": 0.06,
+    "diff": -6.06,
+    "listSim": "92f2f3ddb27c",
+    "simCommitsSince": 60
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 17,
+   "seconds": 35.2,
+   "sets": [
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/smite-priest",
+     "date": "2026-12-30",
+     "variant": "Smite Priest",
+     "faction": null,
+     "notes": "Provisional per page: 9 drops not yet confirmed. Sim-based, only top 2 alternatives shown. | page phase label: Phase 1 Tier 1 (raid)",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "wrist",
+       "id": 19597,
+       "name": "Dryad's Wrist Bindings",
+       "why": "item level 45, under the floor of 50, and the hand check doesn't let it in",
+       "by": 19595,
+       "byName": "Dryad's Wrist Bindings"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19597,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1213622
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278970,
+        "name": "Legwraps of Gathering Flame",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278976,
+        "name": "Footpads of Final Judgment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1213622
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278970,
+        "name": "Legwraps of Gathering Flame",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278976,
+        "name": "Footpads of Final Judgment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 674.63,
+       "blocks": 1,
+       "diff": -46.13,
+       "se": 0.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 678.64,
+       "blocks": 3,
+       "diff": -42.12,
+       "se": 0.07,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 718.37,
+      "blocks": 1,
+      "diff": -2.39,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 226957,
+     "name": "Virtuous Cowl",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 720.22,
+      "blocks": 1,
+      "diff": -0.54,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 720.49,
+      "blocks": 3,
+      "diff": -0.28,
+      "se": 0.04,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280919,
+     "name": "Garb of Conviction",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19597,
+     "name": "Dryad's Wrist Bindings",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19596,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 716.87,
+      "blocks": 1,
+      "diff": -3.89,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 226958,
+     "name": "Virtuous Hands",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 718.72,
+      "blocks": 1,
+      "diff": -2.04,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 713.88,
+      "blocks": 1,
+      "diff": -6.88,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 717.67,
+      "blocks": 1,
+      "diff": -3.09,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 713.17,
+      "blocks": 1,
+      "diff": -7.59,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278254,
+     "name": "Footwraps of the Fallen Watch",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 719.68,
+      "blocks": 1,
+      "diff": -1.08,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278927,
+     "name": "Purified Loop",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 13001,
+     "name": "Maiden's Circle",
+     "status": "ranked",
+     "why": "#5 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#1 on our list, loses -0.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 720.23,
+      "blocks": 1,
+      "diff": -0.52,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#8 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 219345,
+     "name": "Infernal Lasso",
+     "status": "ranked",
+     "why": "#4 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#12 on our list, loses 20.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 699.66,
+      "blocks": 1,
+      "diff": -21.1,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#14 on our list, loses 25.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#13 on our list, loses 23.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "status": "ranked",
+     "why": "#4 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 713.46,
+      "blocks": 1,
+      "diff": -7.29,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Smite Priest",
+       3
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

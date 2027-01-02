@@ -1,0 +1,2010 @@
+{
+ "spec": "druid_bear_max_threat",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "ef5850becf6857b5",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/feral_tank_druid/bis/level60_phase1_druid_bear_max_threat.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1420.15,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.26,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1420.47,
+    "ours": 1420.15,
+    "se": 0.26,
+    "diff": -0.32,
+    "listSim": "97bec68baf75",
+    "simCommitsSince": 14
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 21,
+   "seconds": 158.1,
+   "sets": [
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/druidferalbear-threat/",
+     "date": "2027-01-01",
+     "variant": "druidferalbear-threat",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Outrider's Leather Pants 22740 -> 237822; faction twin: Highlander's Leather Shoulders 20059 -> 20194, Highlander's Lizardhide Shoulders 20060 -> 20175, Stormpike Insignia Rank 6 17904 -> 17909 | unmatched: ranged: Thaloruun, Crown of the Wild King (id 278488) [listed under ranged but db type is head]; ranged: Gorget of Remorse (id 278475) [listed under ranged but db type is neck]; ranged: Doomwarden Spaulders (id 278987) [listed under ranged but db type is shoulder]; ranged: Cloak of the Verdant Conclave (id 278446) [listed under ranged but db type is back]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 278228,
+       "name": "Halberd of Regret"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "ranged",
+       "id": 263435,
+       "name": "Mark of Urs'endris",
+       "why": "item level 10, under the floor of 50, and the hand check doesn't let it in",
+       "by": 279251,
+       "byName": "Idol of the Ursine Twins"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "ranged",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King",
+       "why": "listed under ranged but db type is head"
+      },
+      {
+       "slot": "ranged",
+       "id": 278475,
+       "name": "Gorget of Remorse",
+       "why": "listed under ranged but db type is neck"
+      },
+      {
+       "slot": "ranged",
+       "id": 278987,
+       "name": "Doomwarden Spaulders",
+       "why": "listed under ranged but db type is shoulder"
+      },
+      {
+       "slot": "ranged",
+       "id": 278446,
+       "name": "Cloak of the Verdant Conclave",
+       "why": "listed under ranged but db type is back"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278475,
+        "name": "Gorget of Remorse",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278987,
+        "name": "Doomwarden Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278300,
+        "name": "Astral Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 279503,
+        "name": "Talons of the Iron Raven",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278965,
+        "name": "Lover's Guile"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 278409,
+        "name": "Ashleaf Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 284716,
+        "name": "Band of the Better Half"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 18370,
+        "name": "Vigilance Charm"
+       },
+       {
+        "slot": "trinket",
+        "id": 280573,
+        "name": "Right Tusk of Umbrinoth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 263435,
+        "name": "Mark of Urs'endris"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278475,
+        "name": "Gorget of Remorse",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278987,
+        "name": "Doomwarden Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278300,
+        "name": "Astral Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 279503,
+        "name": "Talons of the Iron Raven",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278965,
+        "name": "Lover's Guile"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 278409,
+        "name": "Ashleaf Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 284716,
+        "name": "Band of the Better Half"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 18370,
+        "name": "Vigilance Charm"
+       },
+       {
+        "slot": "trinket",
+        "id": 280573,
+        "name": "Right Tusk of Umbrinoth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1393.47,
+       "blocks": 1,
+       "diff": -26.72,
+       "se": 0.51,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1393.3,
+       "blocks": 3,
+       "diff": -26.85,
+       "se": 0.43,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1419.14,
+      "blocks": 1,
+      "diff": -1.05,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278273,
+     "name": "Roostkeeper's Visage",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278972,
+     "name": "Hood of Fractured Halls",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278237,
+     "name": "Mask of Festering Madness",
+     "status": "ranked",
+     "why": "#10 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278936,
+     "name": "Mask of the Dreadmother",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 272515,
+     "name": "Premier Warlord's Dragonhide Helmet",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 280986,
+     "name": "Grovekeeper Headdress",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 272760,
+     "name": "Premier Field Marshal's Beasthide Helmet",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278475,
+     "name": "Gorget of Remorse",
+     "status": "ranked",
+     "why": "#9 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1418.93,
+      "blocks": 1,
+      "diff": -1.26,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "ranked",
+     "why": "#6 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278323,
+     "name": "Great Bear's Mark",
+     "status": "ranked",
+     "why": "#4 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278538,
+     "name": "Oath of Elune",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#7 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19491,
+     "name": "Amulet of the Darkmoon",
+     "status": "ranked",
+     "why": "#11 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278987,
+     "name": "Doomwarden Spaulders",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1417.1,
+      "blocks": 1,
+      "diff": -3.1,
+      "se": 0.33,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 20194,
+     "name": "Defiler's Leather Shoulders",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278660,
+     "name": "Twin Fang Mantle",
+     "status": "ranked",
+     "why": "#11 on our list, loses 7.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278212,
+     "name": "Mantle of the Greatstag",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 20175,
+     "name": "Defiler's Lizardhide Shoulders",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1419.93,
+      "blocks": 3,
+      "diff": -0.22,
+      "se": 0.14,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278550,
+     "name": "Regent's Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 18511,
+     "name": "Shifting Cloak",
+     "status": "ranked",
+     "why": "#8 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278215,
+     "name": "Drape of the Black Thorn",
+     "status": "ranked",
+     "why": "#21 on our list, loses 4.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 272415,
+     "name": "Stalwart Cloak",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278935,
+     "name": "Scarletfang Vest",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1413.81,
+      "blocks": 1,
+      "diff": -6.38,
+      "se": 0.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278509,
+     "name": "Vest of the Lightless Sky",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278429,
+     "name": "Dreambound Husk",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 12757,
+     "name": "Breastplate of Bloodthirst",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 226804,
+     "name": "Feralheart Armor",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278449,
+     "name": "Tunic of the Restless",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280994,
+     "name": "Grovekeeper Leathers",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278300,
+     "name": "Astral Bindings",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1418.62,
+      "blocks": 1,
+      "diff": -1.57,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278502,
+     "name": "Stillwind's Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 272518,
+     "name": "Premier Legionnaire's Dragonhide Bracers",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 272754,
+     "name": "Premier Knight-Captain's Beasthide Bracers",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19587,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19589,
+       55
+      ],
+      [
+       19590,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 22668,
+     "name": "Bracers of Subterfuge",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279503,
+     "name": "Talons of the Iron Raven",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1418.16,
+      "blocks": 1,
+      "diff": -2.04,
+      "se": 0.32,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278464,
+     "name": "Gloves of Bitter Service",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278924,
+     "name": "Mooncrusher Handguards",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273897,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278390,
+     "name": "Godhunter Grips",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273897,
+     "name": "Grovekeeper Gauntlets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280991,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 272520,
+     "name": "Premier Champion's Dragonhide Gloves",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278965,
+     "name": "Lover's Guile",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1415.74,
+      "blocks": 1,
+      "diff": -4.46,
+      "se": 0.32,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "ranked",
+     "why": "#14 on our list, loses 7.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272521,
+     "name": "Premier Legionnaire's Dragonhide Belt",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272756,
+     "name": "Premier Knight-Captain's Beasthide Waistguard",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272396,
+     "name": "Shifter's Belt",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 226797,
+     "name": "Feralheart Waistguard",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278958,
+     "name": "Greatbear Legguards",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1417.7,
+      "blocks": 1,
+      "diff": -2.49,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278294,
+     "name": "Dusksong Dungarees",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278319,
+     "name": "Leggings of the White Summit",
+     "status": "ranked",
+     "why": "#10 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 272517,
+     "name": "Premier General's Dragonhide Leggings",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 272759,
+     "name": "Premier Marshal's Beasthide Legguards",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280989,
+     "name": "Grovekeeper Leggings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273896,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278248,
+     "name": "Leggings of Forgotten Duty",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237822,
+     "name": "Outrider's Leather Pants",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22740,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1419.22,
+      "blocks": 3,
+      "diff": -0.93,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278409,
+     "name": "Ashleaf Treads",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1418.02,
+      "blocks": 1,
+      "diff": -2.17,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273899,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278480,
+     "name": "Foreststalker Treads",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280996,
+     "name": "Grovekeeper Sandals",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273891,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 272519,
+     "name": "Premier Centurion's Dragonhide Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 272768,
+     "name": "Premier Knight-Champion's Beasthide Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273899,
+     "name": "Grovekeeper Treads",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280990,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278211,
+     "name": "Grovewalker Treads",
+     "status": "ranked",
+     "why": "#13 on our list, loses 7.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 284716,
+     "name": "Band of the Better Half",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1417.69,
+      "blocks": 1,
+      "diff": -2.5,
+      "se": 0.32,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "ranked",
+     "why": "#6 on our list, loses 0.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278506,
+     "name": "Ring of Root and Star",
+     "status": "ranked",
+     "why": "#14 on our list, loses 2.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275984,
+     "name": "Warden's Signet of Vigilance",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275980,
+     "name": "Watcher's Signet of Vigilance",
+     "status": "ranked",
+     "why": "#4 on our list, loses 0.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275981,
+     "name": "Warden's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#9 on our list, loses 1.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 18370,
+     "name": "Vigilance Charm",
+     "status": "ranked",
+     "why": "#16 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1418.36,
+      "blocks": 1,
+      "diff": -1.83,
+      "se": 0.32,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 280573,
+     "name": "Right Tusk of Umbrinoth",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1417.43,
+      "blocks": 1,
+      "diff": -2.77,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 272437,
+     "name": "Adaptive Combat Assistant",
+     "status": "ranked",
+     "why": "#10 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 17909,
+     "name": "Frostwolf Insignia Rank 6",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       7
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "ranged",
+     "id": 263435,
+     "name": "Mark of Urs'endris",
+     "status": "never",
+     "why": "no row in the item pool: item level 10, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1419.95,
+      "blocks": 3,
+      "diff": -0.2,
+      "se": 0.07,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 23198,
+     "name": "Idol of Brutality",
+     "status": "ranked",
+     "why": "#1 on our list, loses -0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272428,
+     "name": "Enraged Idol",
+     "status": "ranked",
+     "why": "#2 on our list, loses -0.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 279251,
+     "name": "Idol of the Ursine Twins",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "druidferalbear-threat",
+       4
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
