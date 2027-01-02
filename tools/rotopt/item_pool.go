@@ -27,8 +27,8 @@ import (
 //
 // (bis_phase0.sh writes it again before every run, so it follows db.json). It is the one place
 // to read what is open: each row has the item's slot, item level, armor or weapon type, its
-// sources (dungeon, raid, world boss, quest, crafted, reputation, PvP reputation, world drop,
-// vendor, auction house), its phase and why, its faction, the profession it needs, the classes
+// sources (dungeon, raid, world boss, quest, crafted, reputation, PvP reputation, PvP rank, world
+// drop, vendor, auction house), its phase and why, its faction, the profession it needs, the classes
 // it is for, its unique-equip category, and the hand check's note and doubt. Items that are not
 // in Forever at all are in "excluded", with the reason.
 //
@@ -52,8 +52,8 @@ import (
 //     auction house. No acquisition budget: an item obtainable now is fair however long the
 //     grind or high the price (user ruling 2026-12-06).
 //   - 1: the first raids, opening 2026-12-09: Barrow Deeps, Hyjal Summit and Onyxia's Lair,
-//     their quest rewards (Onyxia's head) and the crafts that need their materials (Malleable
-//     Essence of Nature).
+//     their quest rewards (Onyxia's head), the crafts that need their materials (Malleable
+//     Essence of Nature) and PvP rank gear (pvp_rank.go).
 //   - 2: Molten Core, which has no date yet: its loot, its quests and the crafts of its
 //     materials.
 //   - 3: later content, no date: Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas, the world
@@ -390,13 +390,16 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 		if neverPooled(item, entry) != "" {
 			continue
 		}
-		if pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name) {
-			pool.Excluded = append(pool.Excluded, poolExcluded{item.Id, item.Name, slot, item.Ilvl,
-				"PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)"})
+		rankGear := foreverRankGear(item)
+		if pvpRank[item.Id] && !rankGear {
+			pool.Excluded = append(pool.Excluded, poolExcluded{item.Id, item.Name, slot, item.Ilvl, rankGearClassic})
 			continue
 		}
 		unsourced := len(item.Sources) == 0 && unsourcedItems[item.Id]
 		phase, why, doubt, excluded := names.itemPhase(item, entry, listed, unsourced)
+		if rankGear && excluded == "" {
+			phase, why, doubt = phaseFirstRaids, rankGearWhy, ""
+		}
 		if excluded == "" && phase >= phaseFirstRaids && item.Id >= foreverFirstItemID &&
 			item.HiddenStats == proto.UIItem_HIDDEN_STATS_PARTIAL {
 			excluded = "raid loot whose stats Forever still hides: in once players loot it and its stats reach us"
@@ -411,9 +414,14 @@ func buildItemPool(db *proto.UIDatabase, pvpRank, unsourcedItems map[int32]bool,
 			Set: item.SetName, Doubt: doubt, Note: entry.Note}
 		row.Avail = poolAvail(entry, why)
 		row.Pin = entry.Pin
-		for _, src := range item.Sources {
-			if s := names.describe(src); !slices.Contains(row.Sources, s) {
-				row.Sources = append(row.Sources, s)
+		if rankGear {
+			// Wowhead's source for some of it is the vendor's NPC, told like a drop.
+			row.Sources = append(row.Sources, poolSource{"pvp rank", rankGearWhy})
+		} else {
+			for _, src := range item.Sources {
+				if s := names.describe(src); !slices.Contains(row.Sources, s) {
+					row.Sources = append(row.Sources, s)
+				}
 			}
 		}
 		if entry.Raid != "" {
@@ -519,6 +527,7 @@ func writeItemPool(path, dbPath, levelsPath, foreverPath, contentPath string) er
 	if err != nil {
 		return err
 	}
+	factions.rank = rankGearFactions(db.Items)
 	raidLoot, err := readRaidLoot(*raidLootPath)
 	if err != nil {
 		return err
