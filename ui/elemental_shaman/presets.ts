@@ -112,6 +112,8 @@ export const DefaultGear = GearLevel60Phase1Synthetic;
 // Since Call of Thunder halves the bolt's cost (Blizzard 2026-12-04 class tuning, live Dec 7) neither build
 // downranks: the mana lasts (+4.1 at the mean of 120 / 180 / 300 sec, +25 at 480 sec). Chain Lightning still
 // loses: -18 / -19 / -12 on cooldown, -30 / -31 / -26 under Lightning Mastery (5000 iterations).
+// Since 2027-01-01 both cast it on cooldown on one target too, but not under Lightning Mastery, and Level 60 only with
+// the mana to spare (user ruling 2027-01-01; the rule and its gains are in tools/rotopt/shaman_presets.sh).
 export const APLLevel60 = PresetUtils.makePresetAPLRotation('Elemental', Level60APLJson, {
 	tooltip: 'The tools/rotopt search result for the Elemental talents.',
 	group: 'Synthetic',

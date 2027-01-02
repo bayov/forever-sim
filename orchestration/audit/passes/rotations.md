@@ -99,7 +99,7 @@ Give each the brief in `tools/audit/rotations/brief.txt`, with its "What changed
 - **Sim state:**
   - No level-based partial resists (#102).
   - Off-hand Rage ×0.5.
-  - Raid hits in core: 2 a minute at 1500 damage. Warriors get rage from them, and Enrage procs on them.
+  - Raid hits in core: 2 a minute at 2400 damage (1500 before 2027-01-01). Warriors get rage from them, and Enrage procs on them.
   - Racials rework: Blood Fury is on a 3-minute cooldown; Windshaper, Human, Undead and High Order are
     passive-only in raid.
   - Curse of the Elements and Mana Spring last 300 s.

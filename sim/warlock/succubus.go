@@ -142,12 +142,17 @@ func (wp *WarlockPet) registerSuccubusLashOfPainSpell() {
 			},
 		},
 
-		// Improved Sayaad: 10% a point. Malevolence's crit covers Lash of Pain too.
-		DamageMultiplier:         1,
-		DamageMultiplierAdditive: 1 + 0.1*float64(wp.owner.Talents.ImprovedSayaad),
-		BonusCritRating:          float64(wp.owner.Talents.Malevolence) * core.SpellCritRatingPerCritChance,
-		ThreatMultiplier:         1,
-		BonusCoefficient:         spellCoeff,
+		// Improved Sayaad: 10% a point of Lash of Pain's base damage only, not of what spell power
+		// adds (user ruling 2027-01-01, Forever's Warcraft Logs, 21 warlocks in two checks: at rank 3
+		// the rule on the whole hit reads 8.8% too high for 12 of 12, the one on the base 0.1% too
+		// low; the client's modifier is a base points one, where Improved Imp's is on the damage).
+		// Before, it multiplied the whole hit, as wowsims/forever's does. Malevolence's crit covers
+		// Lash of Pain too.
+		DamageMultiplier:             1,
+		BaseDamageMultiplierAdditive: 1 + 0.1*float64(wp.owner.Talents.ImprovedSayaad),
+		BonusCritRating:              float64(wp.owner.Talents.Malevolence) * core.SpellCritRatingPerCritChance,
+		ThreatMultiplier:             1,
+		BonusCoefficient:             spellCoeff,
 
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 			spell.CalcAndDealDamage(sim, target, baseDamage, spell.OutcomeMagicHitAndCrit)

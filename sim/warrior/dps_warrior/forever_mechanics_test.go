@@ -300,6 +300,30 @@ func TestForeverWarriorDamageTakenRage(t *testing.T) {
 	}
 }
 
+// TestForeverSelfDamageNoRage checks that damage done to oneself, a Goblin Sapper Charge's or a
+// Conflagration's, gives no Rage, as a hit or as a tick (user ruling 2027-01-01, Forever's Warcraft
+// Logs: 25 clean Goblin Sapper Charge self-hits and 68 of Conflagration gave 0), and that the same
+// damage from the boss still does. Warriors and bears share the rule (core.ForeverDamageTakenRage).
+func TestForeverSelfDamageNoRage(t *testing.T) {
+	_, war := newForeverWarrior(t, "")
+	for _, c := range []struct {
+		name     string
+		attacker *core.Unit
+		rage     bool
+	}{
+		{"the warrior's own", &war.Unit, false},
+		{"the boss's", war.CurrentTarget, true},
+	} {
+		spell := &core.Spell{Unit: c.attacker, SpellSchool: core.SpellSchoolFire, ProcMask: core.ProcMaskSpellDamage}
+		result := &core.SpellResult{Target: &war.Unit, Outcome: core.OutcomeHit, Damage: 600}
+		for _, periodic := range []bool{false, true} {
+			if got := core.ForeverDamageTakenRage(spell, result, periodic); (got > 0) != c.rage {
+				t.Errorf("%s 600 damage (tick %v) gives %.2f Rage", c.name, periodic, got)
+			}
+		}
+	}
+}
+
 // TestForeverWarriorSpellValues checks the Forever client values (1.60.1.70338) that are easy to get
 // wrong: Slam's cooldown and the talent Rage discounts.
 func TestForeverWarriorSpellValues(t *testing.T) {

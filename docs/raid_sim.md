@@ -306,7 +306,7 @@ run (a Balance druid's own Moonkin Aura comes from its hook).
 **Pets.** Standard 14 blocks every player buff on pets, and the engine skips them (`applyPetBuffEffects`).
 Some buffs lack the client's players-only flag: Furious Howl, Trueshot Aura, Mana Spring, Mana Tide, Blood
 Pact and Dark Inspiration. Of those, only Furious Howl and the mana totems (a demon's mana) could change
-DPS. They're unverified exceptions, and until the launch checks they don't reach pets (see
+DPS. Furious Howl doesn't reach them (settled 2026-12-26), and the mana totems don't until a check says so (see
 [Hunter pets](#hunter-pets)). Target debuffs do reach pets: armor debuffs raise every pet's damage, and
 Curse of the Elements raises the demons' spells.
 
@@ -359,9 +359,9 @@ is no given form yet:
 
 | Buff | Given by | Scope | Several providers | Excludes | Lasts / in-fight cost | Settings field |
 |---|---|---|---|---|---|---|
-| Battle Shout (melee AP, rank 6, 115 at 60) | any warrior | raid, 20 yd, players | strongest counts (unverified) | Furious Howl (sim rule) | 3 min; refreshed once in fights over about 177 s | `battle_shout` |
-| Furious Howl (melee AP, 83 at 60) | hunter with a wolf | raid, 15 yd; no players-only flag, so probably pets too | unverified | Battle Shout (sim rule) | the pet's: 60 s, 30 s cooldown | `furious_howl` (read since B) |
-| Strength of Earth Totem (rank 4) | any shaman, earth | raid, 30 yd, players | doesn't stack (sim); unverified (shaman_audit 8.46) | the shaman's other earth totems | 5 min, 1 s GCD | `strength_of_earth_totem` |
+| Battle Shout (melee AP, rank 6, 115 at 60) | any warrior | raid, 20 yd, players | one per player (settled, Forever's Warcraft Logs 2027-01-01, on shouts of equal rank); the strongest counts when they differ (sim rule, no case seen) | Furious Howl (settled, 2026-12-25) | 3 min; refreshed once in fights over about 177 s | `battle_shout` |
+| Furious Howl (melee AP, 83 at 60) | hunter with a wolf | raid, 15 yd, players (settled 2027-01-01) and the wolf itself; not other pets or demons (settled 2026-12-26) | unverified (two wolves: no case seen) | Battle Shout (settled 2026-12-25) | the pet's: 60 s, 30 s cooldown | `furious_howl` (read since B) |
+| Strength of Earth Totem (rank 4) | any shaman, earth | raid, 30 yd, players | doesn't stack (settled, Forever's Warcraft Logs 2027-01-01); an improved one beside a plain one not seen | the shaman's other earth totems | 5 min, 1 s GCD | `strength_of_earth_totem` |
 | Grace of Air Totem (rank 2) | any shaman, air | raid, 30 yd, players | doesn't stack (settled, dev notes) | Windfury on the same shaman (air slot) | 5 min | `grace_of_air_totem` |
 | Windfury Totem | any shaman, air | raid, 30 yd, players, main hand only; not for a shaman with Windfury Weapon | doesn't stack (settled, dev notes) | Flametongue Totem; Grace of Air on the same shaman | 5 min; 1.5 s cooldown per receiver | `totem_weapon_buff` |
 | Flametongue Totem | any shaman, fire | raid, 30 yd, players | doesn't stack | Windfury Totem on the same receiver; Flametongue Weapon; the shaman's other fire totems (so Enhancement loses Magma and Elemental loses Searing) | 5 min; only helps Enhancement (standard 25) | `totem_weapon_buff` |
@@ -399,9 +399,9 @@ The debuffs:
 | Dust Cloud (505 armor) | hunter with a Tallstrider | one | the minor armor slot | the pet's, 30 s | `Debuffs.dust_cloud` (M1b) |
 | Curse of Recklessness | warlock | doesn't stack (70425) | the minor armor slot; the warlock's other curse | 2 min | `curse_of_recklessness` |
 | Curse of the Elements (+10%, all magic schools) | warlock | doesn't stack | the warlock's other curse, not its bane | 5 min | `curse_of_elements` |
-| Judgement of the Crusader (+161 Holy) | paladin | one (client-consistent, server-side) | the paladin's other judgement | 40 s; about 2 GCDs to seal and re-seal | `judgement_of_the_crusader` |
-| Judgement of Wisdom | paladin | one | the paladin's other judgement | 40 s; mana for every attacker with mana | `judgement_of_wisdom` |
-| Hunter's Mark (ranged AP for hunters, not pets) | hunter | one per target, the strongest counts (client-consistent, server-side) | | 2 min, a GCD | `hunters_mark` |
+| Judgement of the Crusader (+161 Holy) | paladin | one per target, the strongest counts and an equal one takes over (user ruling 2027-01-01, Forever's Warcraft Logs) | the paladin's other judgement | 40 s; about 2 GCDs to seal and re-seal | `judgement_of_the_crusader` |
+| Judgement of Wisdom | paladin | one per target (settled, Forever's Warcraft Logs 2027-01-01) | the paladin's other judgement | 40 s; mana for every attacker with mana | `judgement_of_wisdom` |
+| Hunter's Mark (ranged AP for hunters, not pets) | hunter | one per target (settled, Forever's Warcraft Logs 2027-01-01), the strongest counts | | 2 min, a GCD | `hunters_mark` |
 
 **Judgement of Wisdom matters.** It is worth 56 to 73 DPS to each mana user at 180 seconds in the report's
 one-buff-at-a-time runs: Beast Mastery 56, fire 59, Ret Undead 73. That makes it the third-largest effect,
@@ -443,10 +443,11 @@ them moves any base build (a done-when of M1).
 - **Nobody provides it.** If no member gives a buff, nobody has it. When two paladins can't cover Kings,
   Might and Wisdom for every class, the result shows who misses out.
 - **What stacks from several providers** follows the tables above. Where the client can't say, the raid sim
-  uses the sim's current rule and lists it as an assumption: Mana Spring, the other totems, Hunter's Mark,
-  Judgement of the Crusader, the pets' effects, and Power Infusion cast onto a mage whose Arcane Power is up
-  (the sim waits; Arcane Power removing Power Infusion is settled). notes.md (Need to Verify, At 60) has the
-  launch checks.
+  uses the sim's current rule and lists it as an assumption: Mana Spring, two wolves' howls, and Power Infusion
+  cast onto a mage whose Arcane Power is up (the sim waits; Arcane Power removing Power Infusion is settled).
+  Forever's Warcraft Logs settled Strength of Earth, Battle Shout, Hunter's Mark and the Judgements of Wisdom and
+  the Crusader on 2027-01-01: one each, and the strongest Crusader counts. notes.md (Need to Verify, At 60) has
+  the numbers and what's left.
 
 ### Sunder Armor
 
@@ -1313,7 +1314,7 @@ So the result says whether the winner holds under each of these:
 | Raid damage at 0 and 10 hits a minute | Demonology loses 63 DPS at 10 a minute; Fury 2H gains 56 | from the assumption data |
 | Light consumes (no flask) | the flask is worth 112 to a fire mage and 38 to a Beast Mastery hunter | from the one-buff-at-a-time runs |
 | Pet uptime about 80%, and Lone Wolf | the pet is 332.7 of a Beast Mastery hunter's DPS and never dies in the sim. At 80% Beast Mastery falls to 1065.3, below Lone Wolf (1094.3) and fire (1089.0), and "29 Beast Mastery" becomes "29 Lone Wolf" | a re-run of the hunter builds |
-| Each unverified stacking rule on and off | Mana Spring from two shamans, Furious Howl against Battle Shout and on pets, Hunter's Mark, the Crusader | a re-run |
+| Each unverified stacking rule on and off | Mana Spring from two shamans, two wolves' howls | a re-run |
 | The Camp Chair excluded only in its spell crit part | how the Chair's exclusion works is unverified | a re-run with camps on |
 | Camp buffs stacking with the group versions of their class buffs | the tooltips name only the single-target spells | a re-run with camps on |
 | Camps on with one Journeyman camp: the 5 features worth most to the winning comp | all 9 needs three Basic camps (the unverified second-camp rule) or an Expert camp, whose Blueprint has no known source | a re-run with camps on |
@@ -1629,7 +1630,8 @@ results at a fixed seed before and after.
    last one's hooks (`aura.go:493-510`).
    - Fix: one shared aura per target, with the last judge, the bonus and the applied bonus kept on the
      environment. A new `core.JudgeTheCrusader(sim, aura, caster, bonus)` lets another paladin's judgement
-     replace it, and a given permanent one stays. It keeps a `judges` list, so the report paladins' log
+     replace it, and a given permanent one stays. (Since 2027-01-01 only an equal or stronger one replaces it, and
+     a stronger one counts over the given one.) It keeps a `judges` list, so the report paladins' log
      lines stay identical.
    - Per-caster auras in one exclusive category would be cleaner, but they would move the report's 6
      paladin requests, which carry a given Crusader and cast their own.
@@ -2059,7 +2061,7 @@ For checking a row of the provider table against a new client:
 - **Several casters:** `Attributes_3 & 0x80` lets copies from different casters stack. Forever added it to
   the debuffs it made per caster (Fire Vulnerability, Winter's Chill, Shadow Weaving, Moonfire, Bane of
   Agony). Hunter's Mark, the Crusader, Mana Spring and Strength of Earth lack it, which is consistent with
-  one per target, but the server decides.
+  one per target. The server decides, and the logs agree on all but Mana Spring (not tested, 2027-01-01).
 - **Totem slots:** a totem summon (Effect 28) names a creature through SummonProperties, whose slot is its
   element (fire 1, water 3, air 4). The client has no link from a totem to the buff spell it casts.
 - The client has no stacking or spell-group table.

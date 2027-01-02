@@ -9,7 +9,7 @@
             "equipment": {
               "items": [
                 {
-                  "id": 278615,
+                  "id": 278280,
                   "enchant": 2543
                 },
                 {
@@ -112,23 +112,397 @@
               ],
               "priorityList": [
                 {
-                  "notes": "Racials and trinkets on cooldown.",
                   "action": {
-                    "autocastOtherCooldowns": {}
-                  }
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 20572
+                      }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 603
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "dotRemainingTime": {
+                                        "spellId": {
+                                          "spellId": 603
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "14.5s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 603
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "spellUsesLostByDelay": {
+                                        "delay": {
+                                          "math": {
+                                            "lhs": {
+                                              "dotRemainingTime": {
+                                                "spellId": {
+                                                  "spellId": 603
+                                                }
+                                              }
+                                            },
+                                            "op": "OpSub",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "5.5s"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "minTimeLeft": {
+                                          "const": {
+                                            "val": "0s"
+                                          }
+                                        },
+                                        "spellId": {
+                                          "spellId": 20572
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "not": {
+                                    "val": {
+                                      "dotIsActive": {
+                                        "spellId": {
+                                          "spellId": 603
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "or": {
+                                    "vals": [
+                                      {
+                                        "cmp": {
+                                          "lhs": {
+                                            "math": {
+                                              "lhs": {
+                                                "remainingTime": {}
+                                              },
+                                              "op": "OpSub",
+                                              "rhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 603
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "op": "OpLe",
+                                          "rhs": {
+                                            "const": {
+                                              "val": "60s"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "cmp": {
+                                          "lhs": {
+                                            "spellUsesLostByDelay": {
+                                              "delay": {
+                                                "math": {
+                                                  "lhs": {
+                                                    "spellTimeToReady": {
+                                                      "spellId": {
+                                                        "spellId": 603
+                                                      }
+                                                    }
+                                                  },
+                                                  "op": "OpAdd",
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "54.5s"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "minTimeLeft": {
+                                                "const": {
+                                                  "val": "0s"
+                                                }
+                                              },
+                                              "spellId": {
+                                                "spellId": 20572
+                                              }
+                                            }
+                                          },
+                                          "op": "OpGt",
+                                          "rhs": {
+                                            "const": {
+                                              "val": "0"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Orc. Blood Fury for the landing of Bane of Doom, which reads spell power when it lands: in its last 14.5 sec, or now if waiting would cost a use. Other races ignore the warning on this line."
                 },
                 {
-                  "notes": "Life Tap when the mana runs low or the filler costs more than is left.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "itemId": 272438
+                      }
+                    },
+                    "condition": {
+                      "or": {
+                        "vals": [
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 603
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "dotRemainingTime": {
+                                        "spellId": {
+                                          "spellId": 603
+                                        }
+                                      }
+                                    },
+                                    "op": "OpLe",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "2s"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "dotIsActive": {
+                                    "spellId": {
+                                      "spellId": 603
+                                    }
+                                  }
+                                },
+                                {
+                                  "cmp": {
+                                    "lhs": {
+                                      "spellUsesLostByDelay": {
+                                        "delay": {
+                                          "math": {
+                                            "lhs": {
+                                              "dotRemainingTime": {
+                                                "spellId": {
+                                                  "spellId": 603
+                                                }
+                                              }
+                                            },
+                                            "op": "OpAdd",
+                                            "rhs": {
+                                              "const": {
+                                                "val": "7s"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "minTimeLeft": {
+                                          "const": {
+                                            "val": "0s"
+                                          }
+                                        },
+                                        "spellId": {
+                                          "itemId": 272438
+                                        }
+                                      }
+                                    },
+                                    "op": "OpGt",
+                                    "rhs": {
+                                      "const": {
+                                        "val": "0"
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "and": {
+                              "vals": [
+                                {
+                                  "not": {
+                                    "val": {
+                                      "dotIsActive": {
+                                        "spellId": {
+                                          "spellId": 603
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "or": {
+                                    "vals": [
+                                      {
+                                        "cmp": {
+                                          "lhs": {
+                                            "math": {
+                                              "lhs": {
+                                                "remainingTime": {}
+                                              },
+                                              "op": "OpSub",
+                                              "rhs": {
+                                                "spellTimeToReady": {
+                                                  "spellId": {
+                                                    "spellId": 603
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "op": "OpLe",
+                                          "rhs": {
+                                            "const": {
+                                              "val": "60s"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "cmp": {
+                                          "lhs": {
+                                            "spellUsesLostByDelay": {
+                                              "delay": {
+                                                "math": {
+                                                  "lhs": {
+                                                    "spellTimeToReady": {
+                                                      "spellId": {
+                                                        "spellId": 603
+                                                      }
+                                                    }
+                                                  },
+                                                  "op": "OpAdd",
+                                                  "rhs": {
+                                                    "const": {
+                                                      "val": "67s"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "minTimeLeft": {
+                                                "const": {
+                                                  "val": "0s"
+                                                }
+                                              },
+                                              "spellId": {
+                                                "itemId": 272438
+                                              }
+                                            }
+                                          },
+                                          "op": "OpGt",
+                                          "rhs": {
+                                            "const": {
+                                              "val": "0"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "notes": "Weakness Analyzer just before Bane of Doom lands, or now if waiting would cost a use. Without the trinket ignore the warning on this line."
+                },
+                {
+                  "action": {
+                    "autocastOtherCooldowns": {}
+                  },
+                  "notes": "Racials and trinkets on cooldown."
+                },
+                {
+                  "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11689
+                      }
+                    },
                     "condition": {
                       "or": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "currentManaPercent": {}
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "const": {
                                   "val": "0.05"
@@ -149,33 +523,33 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11689
-                      }
                     }
-                  }
+                  },
+                  "notes": "Life Tap when the mana runs low or the filler costs more than is left."
                 },
                 {
-                  "notes": "Curse of Recklessness on duty for the raid, recast before it drops.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11717
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "auraRemainingTime": {
-                                  "sourceUnit": {
-                                    "type": "CurrentTarget"
-                                  },
                                   "auraId": {
                                     "spellId": 11717
+                                  },
+                                  "sourceUnit": {
+                                    "type": "CurrentTarget"
                                   }
                                 }
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "const": {
                                   "val": "1.5s"
@@ -185,10 +559,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "2s"
@@ -198,17 +572,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11717
-                      }
                     }
-                  }
+                  },
+                  "notes": "Curse of Recklessness on duty for the raid, recast before it drops."
                 },
                 {
-                  "notes": "Bane of Doom when it lands before the fight ends.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 603
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -225,10 +599,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "60s"
@@ -238,17 +612,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 603
-                      }
                     }
-                  }
+                  },
+                  "notes": "Bane of Doom when it lands before the fight ends."
                 },
                 {
-                  "notes": "Bane of Agony while Bane of Doom is on cooldown or would not land.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11713
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -276,10 +650,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "12s"
@@ -292,7 +666,6 @@
                               "vals": [
                                 {
                                   "cmp": {
-                                    "op": "OpGt",
                                     "lhs": {
                                       "spellTimeToReady": {
                                         "spellId": {
@@ -300,6 +673,7 @@
                                         }
                                       }
                                     },
+                                    "op": "OpGt",
                                     "rhs": {
                                       "const": {
                                         "val": "12s"
@@ -309,10 +683,10 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLe",
                                     "lhs": {
                                       "remainingTime": {}
                                     },
+                                    "op": "OpLe",
                                     "rhs": {
                                       "const": {
                                         "val": "60s"
@@ -325,17 +699,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11713
-                      }
                     }
-                  }
+                  },
+                  "notes": "Bane of Agony while Bane of Doom is on cooldown or would not land."
                 },
                 {
-                  "notes": "Corruption when it is down.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11672
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -352,10 +726,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "9s"
@@ -365,17 +739,17 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11672
-                      }
                     }
-                  }
+                  },
+                  "notes": "Corruption when it is down."
                 },
                 {
-                  "notes": "Immolate when it is down.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 11668
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
@@ -395,7 +769,6 @@
                                 },
                                 {
                                   "cmp": {
-                                    "op": "OpLt",
                                     "lhs": {
                                       "dotRemainingTime": {
                                         "spellId": {
@@ -403,6 +776,7 @@
                                         }
                                       }
                                     },
+                                    "op": "OpLt",
                                     "rhs": {
                                       "spellCastTime": {
                                         "spellId": {
@@ -417,10 +791,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "const": {
                                   "val": "15s"
@@ -430,43 +804,42 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 11668
-                      }
                     }
-                  }
+                  },
+                  "notes": "Immolate when it is down."
                 },
                 {
-                  "notes": "Conflagrate on cooldown.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 18932
+                      }
+                    },
                     "condition": {
                       "dotIsActive": {
                         "spellId": {
                           "spellId": 11668
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 18932
-                      }
                     }
-                  }
+                  },
+                  "notes": "Conflagrate on cooldown."
                 },
                 {
-                  "notes": "Death Coil when the filler would not land before the end.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 17926
+                      }
+                    },
                     "condition": {
                       "cmp": {
-                        "op": "OpLt",
                         "lhs": {
                           "remainingTime": {}
                         },
+                        "op": "OpLt",
                         "rhs": {
                           "math": {
-                            "op": "OpAdd",
                             "lhs": {
                               "spellCastTime": {
                                 "spellId": {
@@ -474,6 +847,7 @@
                                 }
                               }
                             },
+                            "op": "OpAdd",
                             "rhs": {
                               "const": {
                                 "val": "0.25s"
@@ -482,29 +856,28 @@
                           }
                         }
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 17926
-                      }
                     }
-                  }
+                  },
+                  "notes": "Death Coil when the filler would not land before the end."
                 },
                 {
-                  "notes": "Searing Pain when the filler would not land before the end.",
                   "action": {
+                    "castSpell": {
+                      "spellId": {
+                        "spellId": 17923
+                      }
+                    },
                     "condition": {
                       "and": {
                         "vals": [
                           {
                             "cmp": {
-                              "op": "OpLt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpLt",
                               "rhs": {
                                 "math": {
-                                  "op": "OpAdd",
                                   "lhs": {
                                     "spellCastTime": {
                                       "spellId": {
@@ -512,6 +885,7 @@
                                       }
                                     }
                                   },
+                                  "op": "OpAdd",
                                   "rhs": {
                                     "const": {
                                       "val": "0.25s"
@@ -523,10 +897,10 @@
                           },
                           {
                             "cmp": {
-                              "op": "OpGt",
                               "lhs": {
                                 "remainingTime": {}
                               },
+                              "op": "OpGt",
                               "rhs": {
                                 "spellCastTime": {
                                   "spellId": {
@@ -538,37 +912,33 @@
                           }
                         ]
                       }
-                    },
-                    "castSpell": {
-                      "spellId": {
-                        "spellId": 17923
-                      }
                     }
-                  }
+                  },
+                  "notes": "Searing Pain when the filler would not land before the end."
                 },
                 {
-                  "notes": "Troll. Berserking just before a filler, so its 15 sec of cast speed go on the casts it speeds up, not the instants of the opener. Other races ignore the warning on this line.",
                   "action": {
-                    "condition": {
-                      "gcdIsReady": {}
-                    },
                     "castSpell": {
                       "spellId": {
                         "spellId": 26297,
                         "tag": 2
                       }
+                    },
+                    "condition": {
+                      "gcdIsReady": {}
                     }
-                  }
+                  },
+                  "notes": "Troll. Berserking just before a filler, so its 15 sec of cast speed go on the casts it speeds up, not the instants of the opener. Other races ignore the warning on this line."
                 },
                 {
-                  "notes": "Shadow Bolt as the filler.",
                   "action": {
                     "castSpell": {
                       "spellId": {
                         "spellId": 11661
                       }
                     }
-                  }
+                  },
+                  "notes": "Shadow Bolt as the filler."
                 }
               ]
             },
@@ -683,7 +1053,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

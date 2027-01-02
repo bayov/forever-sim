@@ -9,7 +9,7 @@
             "equipment": {
               "items": [
                 {
-                  "id": 12640,
+                  "id": 278488,
                   "enchant": 1506
                 },
                 {
@@ -28,7 +28,7 @@
                   "enchant": 1891
                 },
                 {
-                  "id": 278685,
+                  "id": 278948,
                   "enchant": 1885
                 },
                 {
@@ -36,10 +36,10 @@
                   "enchant": 1248640
                 },
                 {
-                  "id": 279517
+                  "id": 278308
                 },
                 {
-                  "id": 22385,
+                  "id": 278486,
                   "enchant": 1506
                 },
                 {
@@ -47,10 +47,10 @@
                   "enchant": 1887
                 },
                 {
-                  "id": 280212
+                  "id": 278311
                 },
                 {
-                  "id": 278433
+                  "id": 280212
                 },
                 {
                   "id": 11815
@@ -59,12 +59,12 @@
                   "id": 22321
                 },
                 {
-                  "id": 647,
+                  "id": 278217,
                   "enchant": 1900
                 },
                 {},
                 {
-                  "id": 19107
+                  "id": 278666
                 }
               ]
             },
@@ -1052,7 +1052,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

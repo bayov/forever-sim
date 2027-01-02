@@ -9,7 +9,7 @@
             "equipment": {
               "items": [
                 {
-                  "id": 280877,
+                  "id": 278488,
                   "enchant": 1508
                 },
                 {
@@ -43,7 +43,7 @@
                   "enchant": 1508
                 },
                 {
-                  "id": 278930,
+                  "id": 280878,
                   "enchant": 1887
                 },
                 {
@@ -941,7 +941,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {

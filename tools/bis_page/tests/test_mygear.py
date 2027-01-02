@@ -200,6 +200,16 @@ class ExpertiseGainTest(unittest.TestCase):
         self.assertAlmostEqual(e['gain']['oo'], (100 - 115) / 50)
 
 
+class NotedEnchantTest(unittest.TestCase):
+    def test_reads_logchecks_notes(self):
+        self.assertEqual(mygear.noted_enchants([
+            'enchant 1893 on Spiritcaller Armor (Intellect +10) taken from the client data as +10 Intellect',
+            'enchant 8737 on Treads of The Five Thunders (Speed Increase) does more than add stats, left off',
+            "not in the sim's database, left off: Primitive Mantle (154)"]),
+            {'Spiritcaller Armor': (1893, 'Intellect +10'), 'Treads of The Five Thunders': (8737, 'Speed Increase')})
+        self.assertEqual(mygear.noted_enchants(None), {})
+
+
 class GameGearTest(unittest.TestCase):
     def test_bags_win_over_the_bank(self):
         inv = {'bags': {'11815': 1}, 'bank': {'11815': 1, '22150': 1}, 'bankBags': {'13376': 1}, 'mail': {'1': 1}}

@@ -46,7 +46,7 @@
     "Flame Shock when its DoT is down, with at least 9s left",
     "Earth Shock when a Lightning Bolt would not land before the end",
     "Lightning Shield when it is down, above 50% mana with at least 60s left. Its orbs fire at the boss when the shaman takes a hit, about 2 a minute.",
-    "Lightning Bolt rank 10 as filler. No Chain Lightning on one target."
+    "Chain Lightning on cooldown while Lightning Mastery is not up, if the mana left after it still pays for Lightning Bolts to the end or Clearcasting is up. Lightning Bolt rank 10 as filler"
   ],
   "consumes": [
     "Flask of Supreme Power",

@@ -120,7 +120,10 @@ lw70753="$ranged,arcaneFirst=1,arcaneMana=0,serpentLate=1,serpentMana=0,aimedMan
 #   Shot's cut makes two hawks on the cooldown they share worth more than Arcane Shot, +43 combined
 #   (hawk=2; hawk=1, the hawk on every cooldown, -13 under it). With it the weave may cost a shot 0.5 sec
 #   (weaveShotSlack=0.5: +2.6 on the old talents, +4.6 on the hawk talents over 0).
-gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0.5,weaveRaptor=0"
+#   Since 2027-01-01 Rapid Fire goes with Bestial Wrath unless the wait costs a use (rapidWithWrath=1, user ruling
+#   2027-01-01, the rotations played against Forever's Warcraft Logs): nothing up to 300 sec,
+#   +1.8 at 420 and +0.3 at 600, where a last Rapid Fire with under 15 sec left is sometimes lost.
+gen hunter_ranged bm "$bm,$weave,weaveShotSlack=0.5,weaveRaptor=0,rapidWithWrath=1"
 gen hunter_ranged mm "$mm70753,$mmWeave"
 gen hunter_ranged lw "$lw70753,$mmWeave"
 # The Beast Mastery rotation at range, which the hunter Go tests run. The UI dropped the turret

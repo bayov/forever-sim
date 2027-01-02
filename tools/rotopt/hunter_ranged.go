@@ -75,6 +75,9 @@ func (hunterRanged) Knobs() []Knob {
 		// uses them since 2027-01-01 (hunter_presets.sh).
 		{Name: "holdRapid", Default: 0, Min: 0, Max: 1, Step: 1},
 		{Name: "holdElune", Default: 0, Min: 0, Max: 1, Step: 1},
+		// Rapid Fire waits for the pet's Bestial Wrath when the wait costs no use (Beast Mastery). The
+		// one before the pull (rapidPrepull) still goes out there.
+		{Name: "rapidWithWrath", Default: 0, Min: 0, Max: 1, Step: 1},
 		// Every hunter keeps its own Hunter's Mark up (standards 23, user ruling 2026-10-25: Mark duty
 		// is assumed), with the raid's Hunter's Mark debuff off in the request. Seconds before the
 		// pull it casts the mark, 0 not before the pull. Hunter's Mark doesn't pull, so it may go up
@@ -147,6 +150,20 @@ func (hunterRanged) Build(k Knobs) *proto.APLRotation {
 	}
 	if k["holdRapid"] == 1 {
 		items = append(items, cast(hunterRapidFire, alignedWith(hunterRapidFire, hunterRangedOnUse), "Rapid Fire with the on-use trinket, unless waiting would cost a use."))
+	}
+	if k["rapidWithWrath"] == 1 {
+		// The aura is on the pet, and a Bestial Wrath that is ready goes out in the same pass, from the
+		// other cooldowns line below.
+		wrathUp := &proto.APLValue{Value: &proto.APLValue_AuraIsActive{AuraIsActive: &proto.APLValueAuraIsActive{
+			SourceUnit: &proto.UnitReference{Type: proto.UnitReference_Pet},
+			AuraId:     hunterBestialWrath,
+		}}}
+		items = append(items, cast(hunterRapidFire, or(
+			wrathUp,
+			spellIsReady(hunterBestialWrath),
+			eq(spellUsesRemaining(hunterRapidFire, buffDuration), num(0)),
+			gt(spellUsesLostByDelay(hunterRapidFire, spellTimeToReady(hunterBestialWrath), buffDuration), num(0)),
+		), "Rapid Fire with Bestial Wrath, unless waiting would cost a use."))
 	}
 	if k["holdElune"] == 1 {
 		items = append(items, cast(nightElfElunesLight, alignedWith(nightElfElunesLight, hunterRangedOnUse), "Elune's Light with the on-use trinket, unless waiting would cost a use."))

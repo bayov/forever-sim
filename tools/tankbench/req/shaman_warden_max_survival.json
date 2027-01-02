@@ -42,15 +42,15 @@
                   "id": 278497
                 },
                 {
-                  "id": 22673,
-                  "enchant": 2545
+                  "id": 278958,
+                  "enchant": 1306532
                 },
                 {
                   "id": 278444,
                   "enchant": 1306532
                 },
                 {
-                  "id": 278945
+                  "id": 279518
                 },
                 {
                   "id": 275984
@@ -728,7 +728,7 @@
       }
     ],
     "raidDamageHitsPerMinute": 2,
-    "raidDamagePerHit": 1500,
+    "raidDamagePerHit": 2400,
     "naturalFlaskZone": true
   },
   "simOptions": {
