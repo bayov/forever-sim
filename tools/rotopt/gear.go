@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"regexp"
 	"slices"
 	"sort"
 	"strconv"
@@ -328,12 +327,6 @@ func loadUnsourcedItems(path string) (map[int32]bool, error) {
 	return unsourced, nil
 }
 
-// The PvP rank titles that start the names of Forever's rank gear, with or without
-// "Premier" in front. Forever's low rank sets carry "Premier" and no rank title
-// ("Premier Linkmail Helm", set 2092 Lieutenant Commander's Wartide), so any Forever item
-// named "Premier ..." is rank gear too (240 armor pieces, no other item has the word).
-var foreverPvpRankName = regexp.MustCompile(`^(Premier |(Private|Scout|Corporal|Grunt|Sergeant|Senior Sergeant|Master Sergeant|First Sergeant|Sergeant Major|Stone Guard|Knight|Blood Guard|Knight-Lieutenant|Legionnaire|Knight-Captain|Centurion|Knight-Champion|Champion|Lieutenant Commander|Lieutenant General|Commander|General|Marshal|Warlord|Field Marshal|High Warlord|Grand Marshal)'s )`)
-
 // Every option for every slot the player can use at their level, leaving out what only the
 // other faction can get (faction.go).
 func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, level int32, minQuality proto.ItemQuality, maxPhase, minIlvl, maxIlvl int32, exclude, include []int32, hitOnly, synthetic, noRaids bool, factions *factionCheck) ([][]gearOption, error) {
@@ -348,6 +341,9 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 	pvpRank, err := loadPvpRankItems(levelsPath)
 	if err != nil {
 		return nil, err
+	}
+	if factions != nil {
+		factions.rank = rankGearFactions(db.Items)
 	}
 	unsourcedItems, err := loadUnsourcedItems(foreverPath)
 	if err != nil {
@@ -481,11 +477,9 @@ func loadGearPool(dbPath, levelsPath, foreverPath string, player *proto.Player, 
 		if item.RequiredLevel == 0 && item.Ilvl > level+6 {
 			no("level", "no required level, and item level %d is over %d", item.Ilvl, level+6)
 		}
-		// PvP rank gear is a separate grind, it stays out of the pool. Forever's own rank
-		// sets ("Premier High Warlord's Blade", "Warlord's Linked Armor") are not in the wago
-		// export and have no source on wowhead, so their rank title gives them away.
-		if !pooled && (pvpRank[item.Id] || item.Id >= foreverFirstItemID && foreverPvpRankName.MatchString(item.Name)) {
-			no("open", "PvP rank gear")
+		// Forever sells its own rank gear (pvp_rank.go), not Classic's.
+		if !pooled && pvpRank[item.Id] && !foreverRankGear(item) {
+			no("open", "%s", rankGearClassic)
 		}
 		if len(item.ClassAllowlist) > 0 && !contains(item.ClassAllowlist, class) {
 			no("class", "for other classes only")

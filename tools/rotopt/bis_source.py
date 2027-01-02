@@ -337,6 +337,8 @@ def pool_source(row):
             return 'Vendor: ' + w
         if k in ('reputation', 'pvp reputation') and w:
             return w
+        if k == 'pvp rank':
+            return 'PvP rank gear'
         if k == 'world drop':
             return 'World drop'
         if k == 'auction house':

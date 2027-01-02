@@ -159,12 +159,12 @@
 #
 # The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
 # too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening 2026-12-09
-# (Barrow Deeps, Hyjal Summit, Onyxia's Lair, their quest rewards and the crafts of their
-# materials), 2 Molten Core (no date yet) and 3 later content (Blackwing Lair, Zul'Gurub,
+# (Barrow Deeps, Hyjal Summit, Onyxia's Lair, their quest rewards, the crafts of their
+# materials and PvP rank gear), 2 Molten Core (no date yet) and 3 later content (Blackwing Lair, Zul'Gurub,
 # Ahn'Qiraj, Naxxramas, the world bosses, Classic phase 3 and later; no date). The pool's
 # "excluded" list holds what Forever doesn't have at all, with the reason (the Scourge Invasion's
-# rewards, the Armaments of Battle quests, items the client lacks), and PvP rank gear, which stays
-# out as before. Every run writes the pool again first (rotopt -item-pool-write), from db.json and
+# rewards, the Armaments of Battle quests, items the client lacks, Classic's own PvP rank gear).
+# Every run writes the pool again first (rotopt -item-pool-write), from db.json and
 # the hand check, so it follows the data. docs/bis_lists.md (The item pool) has the rules.
 #
 # There is no acquisition budget (user ruling 2026-12-06): any item obtainable in the phase is

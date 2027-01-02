@@ -26,6 +26,7 @@ import (
 //     token's turn-in quest wowhead has only seen one side take (2026-12-17).
 //   - Its own restriction (UIItem.FactionRestriction), from wowhead's side of the item, or of
 //     the quests when quests are its only source, or AtlasLoot's PvP reputation lists.
+//   - It is PvP rank gear of one faction's rank (pvp_rank.go).
 //   - Its sources, when every one of them belongs to the same faction: a reputation for one
 //     faction's players, a quest only that side can take (-quest-sides) or a faction vendor
 //     (factionVendors). An item with one source open to both factions stays.
@@ -45,6 +46,9 @@ type factionCheck struct {
 	// The content check's "faction" by item ID, and the quest sides by quest ID.
 	tags   map[int32]proto.Faction
 	quests map[int32]proto.Faction
+	// The faction of Forever's PvP rank gear by item ID (rankGearFactions), set once the
+	// database is read.
+	rank map[int32]proto.Faction
 	// What loadGearPool left out for it, by item ID, with the reason, for the dry run.
 	dropped map[int32]poolItem
 }
@@ -126,10 +130,13 @@ func (c *factionCheck) sourceFaction(src *proto.UIItemSource) proto.Faction {
 }
 
 // itemFaction is the only faction that can get the item, Unknown when both can, and what says
-// so ("content", "item" or "sources").
+// so ("content", "rank", "item" or "sources").
 func (c *factionCheck) itemFaction(item *proto.UIItem) (proto.Faction, string) {
 	if f, ok := c.tags[item.Id]; ok {
 		return f, "content"
+	}
+	if f, ok := c.rank[item.Id]; ok {
+		return f, "rank"
 	}
 	switch item.FactionRestriction {
 	case proto.UIItem_FACTION_RESTRICTION_ALLIANCE_ONLY:

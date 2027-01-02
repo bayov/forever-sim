@@ -365,7 +365,7 @@ def synthetic_benches():
 
 GEAR_RULES = [
     "Each spec wears its Phase 1 list: the best gear it can get by the end of Phase 1, found by a gear search on the spec's preset. Phase 1 BiS: full raid clears, all recipes and reputation unlocks, 2 Artisan's Tier pieces.",
-    "In: loot from Hyjal Summit, Barrow Deeps and Onyxia's Lair and gear made from their materials, dungeon drops, quest rewards, crafted gear, world drops, vendors, the auction house and reputation rewards at every standing, Exalted and PvP reputations included. Any item a player can get in the phase is fair, however long the grind or high the price.",
+    "In: loot from Hyjal Summit, Barrow Deeps and Onyxia's Lair and gear made from their materials, dungeon drops, quest rewards, crafted gear, world drops, vendors, the auction house and reputation rewards at every standing, Exalted and PvP reputations included, and PvP rank gear. Any item a player can get in the phase is fair, however long the grind or high the price.",
     "The Tier 1 chest, gloves and legs are in, though their source in game is unconfirmed.",
     "Out: Molten Core and later raids, world bosses, and what only the other faction can get, by the preset's race.",
     f"Out until revealed: {gear_doubt.hidden_gear(TREE):,} Forever weapons and armor pieces whose stats the game still hides.",

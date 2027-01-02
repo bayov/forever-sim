@@ -32,6 +32,8 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - There is no acquisition budget. Any item obtainable in the phase is fair, Exalted rewards and long
   grinds included, whatever it costs in gold. This replaced the Exalted no-pick, the 30g per DPS gold
   line and the owned-item exception (user, 2026-12-06).
+- PvP rank gear counts, the rank 14 weapons included: the lists rank it and may pick it. It is open
+  from Phase 1, each piece only to the faction whose rank sells it (user, 2027-01-02).
 - The Phase 1 list is the phase's final list, with every unlock assumed: all reputations (Revered with
   Guardians of Hyjal included), all recipes and all three raids farmed. It honours no skipped items or
   pins. Phase 0 lists stay only as a reference (user, 2026-12-10).

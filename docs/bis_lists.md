@@ -106,17 +106,17 @@ prints the weights and each slot's count before and after.
 the one place to read what is open in which phase (user ruling 2026-12-06). Each row has the
 item's `id`, `name`, `slot` (`twohand`, `onehand` and the like for weapons), `ilvl`,
 `reqLevel`, `quality`, `type` (the armor or weapon type), its `sources` (`kind` and `where`: dungeon,
-raid, world boss, quest, crafted, reputation and standing, PvP reputation, PvP, world drop,
+raid, world boss, quest, crafted, reputation and standing, PvP reputation, PvP rank, PvP, world drop,
 vendor, auction house), its earliest `phase` and `phaseWhy`, the `faction` that alone can get it
 and `factionWhy`, the `profession` it needs, its `classes`, `unique` and `uniqueCategory`, its
 `set`, `avail` `doubtful` when we don't know a way to get it yet, the hand check's `note`, and a
 `doubt` saying what is unsure about the phase tag. `excluded` lists what Forever doesn't have
-at all, with the `reason`, and PvP rank gear, which stays out as before.
+at all, with the `reason`, and Classic's own PvP rank gear (`tools/rotopt/pvp_rank.go`).
 
 The phases: 0 is Forever now (dungeons, quests, crafting, reputation at every standing, Exalted
 too, PvP reputation, world drops, vendors and the auction house), 1 the raids opening on
 2026-12-09 (Barrow Deeps, Hyjal Summit, Onyxia's Lair, Onyxia's head quest, the Malleable
-Essence crafts), 2 Molten Core (no date yet; its loot, quests and material crafts) and 3 later
+Essence crafts, PvP rank gear), 2 Molten Core (no date yet; its loot, quests and material crafts) and 3 later
 content (Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas, the world bosses and what Classic added
 in its phase 3 and later; no date). Our data knows no Forever raid, so a Forever item with no
 source at item level 66 and up is phase 1 with a doubt, likely its raid loot.
