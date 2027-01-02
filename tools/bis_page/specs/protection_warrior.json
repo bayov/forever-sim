@@ -1,6 +1,6 @@
 {
   "title": "Protection Warrior Phase 1 BiS",
-  "search": "Best in slot gear for a level 60 Protection Warrior tank in World of Warcraft Forever, Phase 1. Switch between Balanced, Max threat and Max survival to see each slot's ranked items, trinkets, enchants, talents and consumables with their tank scores and where they come from. A dark game-style gear guide with item tooltips, like a BiS list.",
+  "search": "Best in slot gear for a level 60 Protection Warrior tank in World of Warcraft Forever, Phase 1. Switch between Balanced, Max threat, Max survival and Max DPS to see each slot's ranked items, trinkets, enchants, talents and consumables with their tank scores and where they come from. A dark game-style gear guide with item tooltips, like a BiS list.",
   "class": "warrior",
   "spec_label": "Protection",
   "role": "tank",
@@ -20,7 +20,10 @@
      "request": "tools/tankbench/req/warrior_protection_max_threat.json"},
     {"key": "max_survival", "label": "Max survival", "spec_label": "Protection Max survival",
      "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_max_survival.bis.json",
-     "request": "tools/tankbench/req/warrior_protection_max_survival.json"}
+     "request": "tools/tankbench/req/warrior_protection_max_survival.json"},
+    {"key": "max_dps", "label": "Max DPS", "spec_label": "Protection Max DPS",
+     "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_max_dps.bis.json",
+     "request": "tools/tankbench/req/warrior_protection_max_dps.json"}
   ],
   "talents": {
     "trees": "ui/core/talents/trees/warrior.json",
