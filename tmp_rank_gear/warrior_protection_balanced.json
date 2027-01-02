@@ -1,0 +1,8291 @@
+{
+ "spec": "warrior_protection_balanced",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "8a71c9d27049",
+ "sim": "4390df4f56e66578",
+ "inputs": "5c4d3a304c202303",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_balanced.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1458.44,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 1.37,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1462.35,
+    "ours": 1458.44,
+    "se": 1.37,
+    "diff": -3.91,
+    "listSim": "f9f584b768fd+",
+    "simCommitsSince": null
+   },
+   "iters": 5000,
+   "seeds": 1,
+   "entries": 65,
+   "seconds": 293.6,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "ranged weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1446.67,
+       "blocks": 1,
+       "diff": -11.78,
+       "se": 0.89,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1446.67,
+       "blocks": 1,
+       "diff": -11.78,
+       "se": 0.89,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other wrist",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1438.54,
+       "blocks": 1,
+       "diff": -19.91,
+       "se": 0.84,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1438.54,
+       "blocks": 1,
+       "diff": -19.91,
+       "se": 0.84,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1438.14,
+       "blocks": 1,
+       "diff": -20.3,
+       "se": 0.92,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1438.14,
+       "blocks": 1,
+       "diff": -20.3,
+       "se": 0.92,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1436.91,
+       "blocks": 1,
+       "diff": -21.54,
+       "se": 1.16,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1436.91,
+       "blocks": 1,
+       "diff": -21.54,
+       "se": 1.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1434.13,
+       "blocks": 1,
+       "diff": -24.31,
+       "se": 1.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1434.13,
+       "blocks": 1,
+       "diff": -24.31,
+       "se": 1.1,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1422.9,
+       "blocks": 1,
+       "diff": -35.54,
+       "se": 1.01,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1422.9,
+       "blocks": 1,
+       "diff": -35.54,
+       "se": 1.01,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1420.92,
+       "blocks": 1,
+       "diff": -37.53,
+       "se": 0.94,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1420.92,
+       "blocks": 1,
+       "diff": -37.53,
+       "se": 0.94,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1418.91,
+       "blocks": 1,
+       "diff": -39.53,
+       "se": 0.92,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1418.91,
+       "blocks": 1,
+       "diff": -39.53,
+       "se": 0.92,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1416.14,
+       "blocks": 1,
+       "diff": -42.3,
+       "se": 1.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1416.14,
+       "blocks": 1,
+       "diff": -42.3,
+       "se": 1.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1413.59,
+       "blocks": 1,
+       "diff": -44.85,
+       "se": 1.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1413.59,
+       "blocks": 1,
+       "diff": -44.85,
+       "se": 1.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1411.69,
+       "blocks": 1,
+       "diff": -46.75,
+       "se": 1.24,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1411.69,
+       "blocks": 1,
+       "diff": -46.75,
+       "se": 1.24,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1409.24,
+       "blocks": 1,
+       "diff": -49.2,
+       "se": 0.91,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1409.24,
+       "blocks": 1,
+       "diff": -49.2,
+       "se": 0.91,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1405.0,
+       "blocks": 1,
+       "diff": -53.44,
+       "se": 1.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1405.0,
+       "blocks": 1,
+       "diff": -53.44,
+       "se": 1.26,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1400.34,
+       "blocks": 1,
+       "diff": -58.1,
+       "se": 1.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1400.34,
+       "blocks": 1,
+       "diff": -58.1,
+       "se": 1.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: legs and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1399.96,
+       "blocks": 1,
+       "diff": -58.48,
+       "se": 1.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1399.96,
+       "blocks": 1,
+       "diff": -58.48,
+       "se": 1.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1391.36,
+       "blocks": 1,
+       "diff": -67.08,
+       "se": 1.18,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1391.36,
+       "blocks": 1,
+       "diff": -67.08,
+       "se": 1.18,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1382.36,
+       "blocks": 1,
+       "diff": -76.08,
+       "se": 1.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1382.36,
+       "blocks": 1,
+       "diff": -76.08,
+       "se": 1.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1381.15,
+       "blocks": 1,
+       "diff": -77.3,
+       "se": 1.25,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1381.15,
+       "blocks": 1,
+       "diff": -77.3,
+       "se": 1.25,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1380.65,
+       "blocks": 1,
+       "diff": -77.79,
+       "se": 1.38,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1380.65,
+       "blocks": 1,
+       "diff": -77.79,
+       "se": 1.38,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1372.0,
+       "blocks": 1,
+       "diff": -86.44,
+       "se": 1.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1372.0,
+       "blocks": 1,
+       "diff": -86.44,
+       "se": 1.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Epic set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1288.88,
+       "blocks": 1,
+       "diff": -169.56,
+       "se": 2.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1288.88,
+       "blocks": 1,
+       "diff": -169.56,
+       "se": 2.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Rare set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "offhand",
+       "id": 278658,
+       "name": "Crystalline Rampart"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278658,
+        "name": "Crystalline Rampart",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1195.03,
+       "blocks": 1,
+       "diff": -263.41,
+       "se": 2.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1195.03,
+       "blocks": 1,
+       "diff": -263.41,
+       "se": 2.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280903,
+       "name": "Shoulders of Glory"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278685,
+       "name": "Armplates of Dominion"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 280901,
+       "name": "Legplates of Glory"
+      },
+      {
+       "slot": "feet",
+       "id": 280900,
+       "name": "Greaves of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "mainhand",
+       "id": 280207,
+       "name": "Amalgamation Splitter"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280903,
+        "name": "Shoulders of Glory"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278685,
+        "name": "Armplates of Dominion",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 280901,
+        "name": "Legplates of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280900,
+        "name": "Greaves of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 280207,
+        "name": "Amalgamation Splitter",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 27.33,
+       "blocks": 1,
+       "diff": -1431.11,
+       "se": 13.16,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 27.33,
+       "blocks": 1,
+       "diff": -1431.11,
+       "se": 13.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "chest",
+     "id": 272506,
+     "name": "Premier Warlord's Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1413.62,
+      "blocks": 1,
+      "diff": -44.83,
+      "se": 1.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272507,
+     "name": "Premier Warlord's Mortarplate Headpiece",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1450.49,
+      "blocks": 1,
+      "diff": -7.95,
+      "se": 0.99,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272508,
+     "name": "Premier General's Mortarplate Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1430.18,
+      "blocks": 1,
+      "diff": -28.27,
+      "se": 1.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272509,
+     "name": "Premier General's Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1437.57,
+      "blocks": 1,
+      "diff": -20.88,
+      "se": 1.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272510,
+     "name": "Premier Centurion's Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1446.28,
+      "blocks": 1,
+      "diff": -12.17,
+      "se": 0.91,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272511,
+     "name": "Premier Legionnaire's Mortarplate Armguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1447.19,
+      "blocks": 1,
+      "diff": -11.25,
+      "se": 0.85,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272512,
+     "name": "Premier Legionnaire's Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1454.64,
+      "blocks": 1,
+      "diff": -3.8,
+      "se": 0.66,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272513,
+     "name": "Premier Champion's Mortarplate Gauntlets",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1437.68,
+      "blocks": 1,
+      "diff": -20.76,
+      "se": 1.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272477,
+     "name": "Premier Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1435.66,
+      "blocks": 1,
+      "diff": -22.78,
+      "se": 0.86,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272478,
+     "name": "Premier Mortarplate Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1427.68,
+      "blocks": 1,
+      "diff": -30.76,
+      "se": 1.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272479,
+     "name": "Premier Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1400.4,
+      "blocks": 1,
+      "diff": -58.04,
+      "se": 1.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272480,
+     "name": "Premier Mortarplate Headguard",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1438.89,
+      "blocks": 1,
+      "diff": -19.55,
+      "se": 0.99,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272481,
+     "name": "Premier Mortarplate Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1416.81,
+      "blocks": 1,
+      "diff": -41.63,
+      "se": 0.98,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272579,
+     "name": "Premier Mortarplate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1441.45,
+      "blocks": 1,
+      "diff": -16.99,
+      "se": 0.82,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272637,
+     "name": "Premier Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1427.19,
+      "blocks": 1,
+      "diff": -31.26,
+      "se": 1.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 273324,
+     "name": "Premier Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1445.31,
+      "blocks": 1,
+      "diff": -13.14,
+      "se": 0.7,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1434.13,
+      "blocks": 1,
+      "diff": -24.31,
+      "se": 1.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1439.67,
+      "blocks": 1,
+      "diff": -18.77,
+      "se": 0.99,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1435.15,
+      "blocks": 1,
+      "diff": -23.29,
+      "se": 1.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1439.67,
+      "blocks": 1,
+      "diff": -18.77,
+      "se": 0.99,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1435.15,
+      "blocks": 1,
+      "diff": -23.29,
+      "se": 1.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274968,
+     "name": "Premier Senior Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1438.14,
+      "blocks": 1,
+      "diff": -20.3,
+      "se": 0.92,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272580,
+     "name": "First Sergeant's Plate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other wrist",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18429,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1438.54,
+      "blocks": 1,
+      "diff": -19.91,
+      "se": 0.84,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1436.91,
+      "blocks": 1,
+      "diff": -21.54,
+      "se": 1.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1436.91,
+      "blocks": 1,
+      "diff": -21.54,
+      "se": 1.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1440.81,
+      "blocks": 1,
+      "diff": -17.63,
+      "se": 0.78,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1436.91,
+      "blocks": 1,
+      "diff": -21.54,
+      "se": 1.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1436.91,
+      "blocks": 1,
+      "diff": -21.54,
+      "se": 1.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272602,
+     "name": "Premier High Warlord's Pig Sticker",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1397.75,
+      "blocks": 1,
+      "diff": -60.69,
+      "se": 1.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272682,
+     "name": "Premier High Warlord's Destroyer",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1405.23,
+      "blocks": 1,
+      "diff": -53.21,
+      "se": 0.81,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1442.16,
+      "blocks": 1,
+      "diff": -16.28,
+      "se": 1.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 27.33,
+      "blocks": 1,
+      "diff": -1431.11,
+      "se": 13.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1451.12,
+      "blocks": 1,
+      "diff": -7.32,
+      "se": 0.85,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 27.33,
+      "blocks": 1,
+      "diff": -1431.11,
+      "se": 13.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 62.71,
+      "blocks": 1,
+      "diff": -1395.73,
+      "se": 13.45,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272598,
+     "name": "Premier High Warlord's Left Claw",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 27.33,
+      "blocks": 1,
+      "diff": -1431.11,
+      "se": 13.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 63.6,
+      "blocks": 1,
+      "diff": -1394.84,
+      "se": 12.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272686,
+     "name": "Premier High Warlord's Tome of Mending",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1446.16,
+      "blocks": 1,
+      "diff": -12.28,
+      "se": 0.85,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1446.67,
+      "blocks": 1,
+      "diff": -11.78,
+      "se": 0.89,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1446.67,
+      "blocks": 1,
+      "diff": -11.78,
+      "se": 0.89,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1446.67,
+      "blocks": 1,
+      "diff": -11.78,
+      "se": 0.89,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}

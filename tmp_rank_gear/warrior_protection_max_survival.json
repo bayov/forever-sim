@@ -1,0 +1,8291 @@
+{
+ "spec": "warrior_protection_max_survival",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "8a71c9d27049",
+ "sim": "4390df4f56e66578",
+ "inputs": "a4669b1ca567e633",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/tank_warrior/bis/level60_phase1_warrior_protection_max_survival.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1058.16,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 3.06,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1061.48,
+    "ours": 1058.16,
+    "se": 3.06,
+    "diff": -3.32,
+    "listSim": "f9f584b768fd+",
+    "simCommitsSince": null
+   },
+   "iters": 5000,
+   "seeds": 1,
+   "entries": 65,
+   "seconds": 288.4,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "ranged weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1042.26,
+       "blocks": 1,
+       "diff": -15.9,
+       "se": 1.89,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1042.26,
+       "blocks": 1,
+       "diff": -15.9,
+       "se": 1.89,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1029.74,
+       "blocks": 1,
+       "diff": -28.41,
+       "se": 1.94,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1029.74,
+       "blocks": 1,
+       "diff": -28.41,
+       "se": 1.94,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other wrist",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1027.44,
+       "blocks": 1,
+       "diff": -30.71,
+       "se": 2.08,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1027.44,
+       "blocks": 1,
+       "diff": -30.71,
+       "se": 2.08,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1021.16,
+       "blocks": 1,
+       "diff": -36.99,
+       "se": 2.04,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1021.16,
+       "blocks": 1,
+       "diff": -36.99,
+       "se": 2.04,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1003.39,
+       "blocks": 1,
+       "diff": -54.77,
+       "se": 2.37,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1003.39,
+       "blocks": 1,
+       "diff": -54.77,
+       "se": 2.37,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 997.92,
+       "blocks": 1,
+       "diff": -60.23,
+       "se": 2.54,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 997.92,
+       "blocks": 1,
+       "diff": -60.23,
+       "se": 2.54,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 996.17,
+       "blocks": 1,
+       "diff": -61.98,
+       "se": 2.25,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 996.17,
+       "blocks": 1,
+       "diff": -61.98,
+       "se": 2.25,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 995.83,
+       "blocks": 1,
+       "diff": -62.32,
+       "se": 2.4,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 995.83,
+       "blocks": 1,
+       "diff": -62.32,
+       "se": 2.4,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 993.07,
+       "blocks": 1,
+       "diff": -65.08,
+       "se": 2.45,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 993.07,
+       "blocks": 1,
+       "diff": -65.08,
+       "se": 2.45,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 992.12,
+       "blocks": 1,
+       "diff": -66.03,
+       "se": 2.27,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 992.12,
+       "blocks": 1,
+       "diff": -66.03,
+       "se": 2.27,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 988.65,
+       "blocks": 1,
+       "diff": -69.51,
+       "se": 2.55,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 988.65,
+       "blocks": 1,
+       "diff": -69.51,
+       "se": 2.55,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 988.27,
+       "blocks": 1,
+       "diff": -69.89,
+       "se": 2.47,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 988.27,
+       "blocks": 1,
+       "diff": -69.89,
+       "se": 2.47,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: legs and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 983.95,
+       "blocks": 1,
+       "diff": -74.2,
+       "se": 2.29,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 983.95,
+       "blocks": 1,
+       "diff": -74.2,
+       "se": 2.29,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 978.81,
+       "blocks": 1,
+       "diff": -79.35,
+       "se": 2.44,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 978.81,
+       "blocks": 1,
+       "diff": -79.35,
+       "se": 2.44,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 975.08,
+       "blocks": 1,
+       "diff": -83.08,
+       "se": 2.44,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 975.08,
+       "blocks": 1,
+       "diff": -83.08,
+       "se": 2.44,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 966.17,
+       "blocks": 1,
+       "diff": -91.99,
+       "se": 2.5,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 966.17,
+       "blocks": 1,
+       "diff": -91.99,
+       "se": 2.5,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 964.73,
+       "blocks": 1,
+       "diff": -93.43,
+       "se": 2.76,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 964.73,
+       "blocks": 1,
+       "diff": -93.43,
+       "se": 2.76,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 955.55,
+       "blocks": 1,
+       "diff": -102.61,
+       "se": 2.44,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 955.55,
+       "blocks": 1,
+       "diff": -102.61,
+       "se": 2.44,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 951.46,
+       "blocks": 1,
+       "diff": -106.7,
+       "se": 2.69,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 951.46,
+       "blocks": 1,
+       "diff": -106.7,
+       "se": 2.69,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 943.19,
+       "blocks": 1,
+       "diff": -114.96,
+       "se": 2.64,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 943.19,
+       "blocks": 1,
+       "diff": -114.96,
+       "se": 2.64,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Epic set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 842.11,
+       "blocks": 1,
+       "diff": -216.04,
+       "se": 9.73,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 842.11,
+       "blocks": 1,
+       "diff": -216.04,
+       "se": 9.73,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Rare set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "offhand",
+       "id": 278216,
+       "name": "Bulwark of Lost Seasons"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 278216,
+        "name": "Bulwark of Lost Seasons",
+        "enchant": 1886
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 563.56,
+       "blocks": 1,
+       "diff": -494.6,
+       "se": 7.79,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 563.56,
+       "blocks": 1,
+       "diff": -494.6,
+       "se": 7.79,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280910,
+       "name": "Greathelm of Glory"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278297,
+       "name": "Thundercrest Pauldrons"
+      },
+      {
+       "slot": "back",
+       "id": 278962,
+       "name": "Omenfur Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280902,
+       "name": "Breastplate of Glory"
+      },
+      {
+       "slot": "wrist",
+       "id": 278499,
+       "name": "Kindred Bands"
+      },
+      {
+       "slot": "hands",
+       "id": 280899,
+       "name": "Gauntlets of Glory"
+      },
+      {
+       "slot": "waist",
+       "id": 278926,
+       "name": "Fallen World Girdle"
+      },
+      {
+       "slot": "legs",
+       "id": 278920,
+       "name": "Talusguard Legplates"
+      },
+      {
+       "slot": "feet",
+       "id": 280906,
+       "name": "Sabatons of Glory"
+      },
+      {
+       "slot": "finger",
+       "id": 278426,
+       "name": "Gloomrunner's Ring"
+      },
+      {
+       "slot": "finger",
+       "id": 278269,
+       "name": "Basaltus' Seal"
+      },
+      {
+       "slot": "trinket",
+       "id": 19024,
+       "name": "Arena Grand Master"
+      },
+      {
+       "slot": "trinket",
+       "id": 18466,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280910,
+        "name": "Greathelm of Glory",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 278297,
+        "name": "Thundercrest Pauldrons"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280902,
+        "name": "Breastplate of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280899,
+        "name": "Gauntlets of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278926,
+        "name": "Fallen World Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278920,
+        "name": "Talusguard Legplates",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280906,
+        "name": "Sabatons of Glory",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 278269,
+        "name": "Basaltus' Seal"
+       },
+       {
+        "slot": "trinket",
+        "id": 19024,
+        "name": "Arena Grand Master"
+       },
+       {
+        "slot": "trinket",
+        "id": 18466,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 8721
+       },
+       {
+        "slot": "offhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": -845.47,
+       "blocks": 1,
+       "diff": -1903.62,
+       "se": 21.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": -845.47,
+       "blocks": 1,
+       "diff": -1903.62,
+       "se": 21.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "chest",
+     "id": 272506,
+     "name": "Premier Warlord's Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1012.57,
+      "blocks": 1,
+      "diff": -45.59,
+      "se": 2.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272507,
+     "name": "Premier Warlord's Mortarplate Headpiece",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1037.63,
+      "blocks": 1,
+      "diff": -20.52,
+      "se": 2.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272508,
+     "name": "Premier General's Mortarplate Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1039.8,
+      "blocks": 1,
+      "diff": -18.35,
+      "se": 1.5,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272509,
+     "name": "Premier General's Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1034.24,
+      "blocks": 1,
+      "diff": -23.92,
+      "se": 2.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272510,
+     "name": "Premier Centurion's Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.71,
+      "blocks": 1,
+      "diff": -13.45,
+      "se": 1.96,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272511,
+     "name": "Premier Legionnaire's Mortarplate Armguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1043.37,
+      "blocks": 1,
+      "diff": -14.78,
+      "se": 2.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272512,
+     "name": "Premier Legionnaire's Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.95,
+      "blocks": 1,
+      "diff": -13.21,
+      "se": 1.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272513,
+     "name": "Premier Champion's Mortarplate Gauntlets",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1045.65,
+      "blocks": 1,
+      "diff": -12.51,
+      "se": 2.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272477,
+     "name": "Premier Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1026.09,
+      "blocks": 1,
+      "diff": -32.06,
+      "se": 2.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272478,
+     "name": "Premier Mortarplate Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1027.96,
+      "blocks": 1,
+      "diff": -30.2,
+      "se": 2.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272479,
+     "name": "Premier Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 987.83,
+      "blocks": 1,
+      "diff": -70.33,
+      "se": 2.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272480,
+     "name": "Premier Mortarplate Headguard",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1012.3,
+      "blocks": 1,
+      "diff": -45.86,
+      "se": 2.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272481,
+     "name": "Premier Mortarplate Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1014.27,
+      "blocks": 1,
+      "diff": -43.89,
+      "se": 1.55,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272579,
+     "name": "Premier Mortarplate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1031.75,
+      "blocks": 1,
+      "diff": -26.41,
+      "se": 2.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272637,
+     "name": "Premier Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1016.78,
+      "blocks": 1,
+      "diff": -41.37,
+      "se": 2.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 273324,
+     "name": "Premier Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1028.42,
+      "blocks": 1,
+      "diff": -29.74,
+      "se": 1.45,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1021.16,
+      "blocks": 1,
+      "diff": -36.99,
+      "se": 2.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.55,
+      "blocks": 1,
+      "diff": -33.61,
+      "se": 2.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1022.56,
+      "blocks": 1,
+      "diff": -35.6,
+      "se": 2.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.55,
+      "blocks": 1,
+      "diff": -33.61,
+      "se": 2.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1022.56,
+      "blocks": 1,
+      "diff": -35.6,
+      "se": 2.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274968,
+     "name": "Premier Senior Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1029.74,
+      "blocks": 1,
+      "diff": -28.41,
+      "se": 1.94,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272580,
+     "name": "First Sergeant's Plate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other wrist",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18429,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1027.44,
+      "blocks": 1,
+      "diff": -30.71,
+      "se": 2.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 997.92,
+      "blocks": 1,
+      "diff": -60.23,
+      "se": 2.54,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 997.92,
+      "blocks": 1,
+      "diff": -60.23,
+      "se": 2.54,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1013.66,
+      "blocks": 1,
+      "diff": -44.5,
+      "se": 2.61,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 997.92,
+      "blocks": 1,
+      "diff": -60.23,
+      "se": 2.54,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 997.92,
+      "blocks": 1,
+      "diff": -60.23,
+      "se": 2.54,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272602,
+     "name": "Premier High Warlord's Pig Sticker",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 945.8,
+      "blocks": 1,
+      "diff": -112.36,
+      "se": 2.64,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272682,
+     "name": "Premier High Warlord's Destroyer",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 966.84,
+      "blocks": 1,
+      "diff": -91.31,
+      "se": 2.71,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1023.25,
+      "blocks": 1,
+      "diff": -34.9,
+      "se": 2.29,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": -845.47,
+      "blocks": 1,
+      "diff": -1903.62,
+      "se": 21.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1055.33,
+      "blocks": 1,
+      "diff": -2.82,
+      "se": 1.5,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": -845.47,
+      "blocks": 1,
+      "diff": -1903.62,
+      "se": 21.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": -792.18,
+      "blocks": 1,
+      "diff": -1850.33,
+      "se": 19.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272598,
+     "name": "Premier High Warlord's Left Claw",
+     "status": "rule",
+     "why": "the spec's weapon setup (one-hand) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": -845.47,
+      "blocks": 1,
+      "diff": -1903.62,
+      "se": 21.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "cut",
+     "why": "our search only tries one-hand weapons as the offhand, so it was never simmed there",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": -793.89,
+      "blocks": 1,
+      "diff": -1852.04,
+      "se": 18.42,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272686,
+     "name": "Premier High Warlord's Tome of Mending",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1048.07,
+      "blocks": 1,
+      "diff": -10.09,
+      "se": 1.5,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1042.26,
+      "blocks": 1,
+      "diff": -15.9,
+      "se": 1.89,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1042.26,
+      "blocks": 1,
+      "diff": -15.9,
+      "se": 1.89,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1042.26,
+      "blocks": 1,
+      "diff": -15.9,
+      "se": 1.89,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}
