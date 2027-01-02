@@ -45,6 +45,34 @@ func druidTalents(points map[string]int) string {
 	return strings.Join(trees, "-")
 }
 
+// druidTestGear is the gear these tests wear, whatever the bench's BiS list becomes: the bench's Phase 0
+// list, whose sets leave Swiftmend alone (the Phase 1 list wears five Grovekeeper pieces, 3 sec off its
+// cooldown). It has Idol of Swiftness in the ranged slot, 3 sec off Swiftmend's cooldown, not that
+// list's Idol of Rejuvenation, which adds 5% to Regrowth on a Rejuvenated target. Its staff has the
+// flat Spellblasting enchant (65 spell power), not Insight, whose 10 sec doubling of Spirit would move
+// Bloom.
+func druidTestGear() *proto.EquipmentSpec {
+	return &proto.EquipmentSpec{Items: []*proto.ItemSpec{
+		{Id: 226773, Enchant: 2544},    // Head
+		{Id: 19426, Enchant: 1249058},  // Neck
+		{Id: 226778},                   // Shoulder
+		{Id: 272413, Enchant: 2},       // Back
+		{Id: 226783, Enchant: 18},      // Chest
+		{Id: 226782, Enchant: 2566},    // Wrist
+		{Id: 226777, Enchant: 1255074}, // Hands
+		{Id: 279252},                   // Waist
+		{Id: 279254, Enchant: 1254966}, // Legs
+		{Id: 226774, Enchant: 1254966}, // Feet
+		{Id: 272407},                   // Finger1
+		{Id: 22339},                    // Finger2
+		{Id: 272439},                   // Trinket1
+		{Id: 13968},                    // Trinket2
+		{Id: 22394, Enchant: 1219580},  // MainHand
+		{},
+		{Id: druid.IdolOfSwiftness}, // Ranged
+	}}
+}
+
 // druidRaid is a tank, the bench's Restoration druid (player 1) with these talents and rotation
 // lines, and Frost mages, the boss hitting the tank for about 600 every 2 sec.
 func druidRaid(t *testing.T, talents map[string]int, mages int, items ...string) *proto.RaidSimRequest {
@@ -53,13 +81,7 @@ func druidRaid(t *testing.T, talents map[string]int, mages int, items ...string)
 	healer.TalentsString = druidTalents(talents)
 	// A race without haste, so cast times read as the spells'.
 	healer.Race = proto.Race_RaceNightElf
-	// The tests read Swiftmend's cooldown and Regrowth's heal with Idol of Swiftness in the ranged slot,
-	// whichever idol the bench wears (its Phase 0 set wears Idol of Rejuvenation, which adds 5% to
-	// Regrowth on a Rejuvenated target).
-	healer.Equipment.Items[proto.ItemSlot_ItemSlotRanged] = &proto.ItemSpec{Id: druid.IdolOfSwiftness}
-	// The bench's staff carries Insight (a 10 sec doubling of Spirit), so the tests that read Bloom's Spirit put
-	// back the flat Spellblasting enchant it had before (65 spell power).
-	healer.Equipment.Items[proto.ItemSlot_ItemSlotMainHand].Enchant = 1219580
+	healer.Equipment = druidTestGear()
 	rsr.Raid.Parties[0].Players = append([]*proto.Player{rsr.Raid.Parties[0].Players[0], healer}, rsr.Raid.Parties[0].Players[1:]...)
 	for i, p := range rsr.Raid.Parties[0].Players {
 		p.Name = strconv.Itoa(i)
