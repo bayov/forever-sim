@@ -1,0 +1,8960 @@
+{
+ "spec": "affliction",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "e4a5dc340cb07fd6",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "we have no Alliance copy of this list, so Alliance sets are scored on the Horde one",
+  "2 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 2,
+ "lists": [
+  {
+   "list": "ui/warlock/bis/level60_phase1_affliction.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1047.94,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.12,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1066.79,
+    "ours": 1047.94,
+    "se": 0.12,
+    "diff": -18.85,
+    "listSim": "bb45aef56639",
+    "simCommitsSince": 60
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 62,
+   "seconds": 136.9,
+   "sets": [
+    {
+     "source": "wowforever.be",
+     "url": "https://wowforever.be/bis/forever/p1/warlock-affliction/",
+     "date": "2026-12-25 (header date, not labeled as update)",
+     "variant": "Affliction",
+     "faction": null,
+     "notes": "Phase 1. Page has Alliance and Horde tables, labels unclear, first table recorded. Two-hand and main/off hand both listed. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1046.83,
+       "blocks": 3,
+       "diff": -1.11,
+       "se": 0.07,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1046.83,
+       "blocks": 3,
+       "diff": -1.11,
+       "se": 0.07,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use"
+     ],
+     "copies": [
+      {
+       "source": "wowforever.be",
+       "url": "https://wowforever.be/bis/forever/p1/warlock-affliction/",
+       "date": "2026-12-25",
+       "variant": "Affliction",
+       "faction": "Alliance",
+       "notes": "Date is the header date, no explicit update date. Lists MH, OH and 2H separately (Soulrip Staff is the 2H pick). | page phase label: Phase 1 (Alliance tab) | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467",
+       "also": [
+        {
+         "source": "wowhead.com/forever",
+         "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
+         "date": "2026-12-24",
+         "variant": "affliction",
+         "faction": null,
+         "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever)",
+         "version": "as linked",
+         "skipped": [
+          {
+           "slot": "offhand",
+           "id": 17067,
+           "name": "Ancient Cornerstone Grimoire",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 13353,
+           "name": "Book of the Dead",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 19309,
+           "name": "Tome of Shadow Force",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 19315,
+           "name": "Therazane's Touch",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 15941,
+           "name": "High Councillor's Scepter",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 18316,
+           "name": "Obsidian Bauble",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 11904,
+           "name": "Spirit of Aquementas",
+           "why": "no off hand next to a two-hander"
+          },
+          {
+           "slot": "offhand",
+           "id": 22253,
+           "name": "Tome of the Lost",
+           "why": "no off hand next to a two-hander"
+          }
+         ],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        }
+       ],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire",
+         "why": "no off hand next to a two-hander"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 279484,
+          "name": "Shawl of the Seventh Vision",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 279484,
+          "name": "Shawl of the Seventh Vision",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1022.81,
+         "blocks": 1,
+         "diff": -24.72,
+         "se": 0.18,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1022.81,
+         "blocks": 1,
+         "diff": -24.72,
+         "se": 0.18,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": [
+        "Robe of the Void (chest): the sim doesn't model its Use"
+       ]
+      },
+      {
+       "source": "the forever era",
+       "url": "https://theforeverera.com/en/bis/warlock/",
+       "date": "2026-12-30",
+       "variant": "Affliction",
+       "faction": null,
+       "notes": "Tier 1 raid card. Alternatives are from the level 60 list, not Tier 1 specific. No enchants. Guide site, not a forum or creator source. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467",
+       "also": [
+        {
+         "source": "theforeverera.com",
+         "url": "https://theforeverera.com/en/bis/warlock/",
+         "date": "2026-12-30",
+         "variant": "Affliction",
+         "faction": null,
+         "notes": "Only Affliction item list was readable. Demonology and Destruction lists not on the page text. No enchants. | page phase label: Level 60 / Tier 1 (not labelled Phase 1) | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        },
+        {
+         "source": "wowtbc.gg",
+         "url": "https://wowtbc.gg/warcraftforever/bis-list/affliction-warlock/",
+         "date": null,
+         "variant": "affliction-warlock",
+         "faction": null,
+         "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Silk Leggings 22747 -> 237820; faction twin: Songstone of Ironforge 12543 -> 12545, Stormpike Cloth Girdle 19094 -> 19090, Cleansed Vilebranch Icon 270276 -> 270225",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        },
+        {
+         "source": "wowsims/forever",
+         "url": "https://github.com/wowsims/forever/blob/master/ui/specs/warlock/dps/gear_sets/aff_wrack.gear.json",
+         "date": "2027-01-01",
+         "variant": "affliction",
+         "faction": null,
+         "notes": "sim preset, ids only, names resolved from our db; aff_wrack | page phase label: raid set (bis_*), repo preset",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        }
+       ],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire",
+         "why": "no off hand next to a two-hander"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1021.1,
+         "blocks": 1,
+         "diff": -26.43,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1021.1,
+         "blocks": 1,
+         "diff": -26.43,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": [
+        "Robe of the Void (chest): the sim doesn't model its Use"
+       ]
+      },
+      {
+       "source": "classicwowforever.com",
+       "url": "https://classicwowforever.com/bis-list/affliction-warlock/p1/",
+       "date": "2026-12-28",
+       "variant": "Affliction",
+       "faction": null,
+       "notes": "Sim backed. Talisman of Ascendance noted as sim pick for trinket 2. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467, Royal Seal of Eldre'Thalas 18473 -> 18467; faction twin: Cleansed Vilebranch Icon 270276 -> 270225",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "trinket",
+          "id": 18467,
+          "name": "Royal Seal of Eldre'Thalas"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 1018.52,
+         "blocks": 1,
+         "diff": -29.01,
+         "se": 0.18,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1018.52,
+         "blocks": 1,
+         "diff": -29.01,
+         "se": 0.18,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": [
+        "Robe of the Void (chest): the sim doesn't model its Use"
+       ]
+      },
+      {
+       "source": "sixtysim.com",
+       "url": "https://sixtysim.com/guides/warlock/affliction/gear/",
+       "date": "2026-12-25",
+       "variant": "Affliction",
+       "faction": null,
+       "notes": "Horde. Page says still updating. Alternatives partial (only first 100k chars read). Trinkets differ from all other lists (Shard of the Scale, Bark of the Scale). | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467, Royal Seal of Eldre'Thalas 18473 -> 18467",
+       "also": [
+        {
+         "source": "sixtysim.com",
+         "url": "https://sixtysim.com/guides/warlock/affliction/gear/",
+         "date": "2026-12-25",
+         "variant": "Affliction",
+         "faction": "Horde",
+         "notes": "Sim based. Page was 146k chars, only first 100k read. Shard of the Scale only vs Dragonkin. | page phase label: Phase 1 (Horde) | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467, Royal Seal of Eldre'Thalas 18465 -> 18467",
+         "version": "as linked",
+         "skipped": [],
+         "filled": [],
+         "replaced": [],
+         "unwearable": []
+        }
+       ],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 278280,
+          "name": "Tempestwing Circlet",
+          "enchant": 2544
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 14153,
+          "name": "Robe of the Void",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 19595,
+          "name": "Dryad's Wrist Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 1254966
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2544
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 275982,
+          "name": "Warden's Signet of Brilliance"
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 2568
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 986.28,
+         "blocks": 1,
+         "diff": -61.25,
+         "se": 0.19,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 986.28,
+         "blocks": 1,
+         "diff": -61.25,
+         "se": 0.19,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": [
+        "Robe of the Void (chest): the sim doesn't model its Use"
+       ]
+      }
+     ]
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/warlockaffliction/",
+     "date": "2027-01-01",
+     "variant": "warlockaffliction",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Champion's Dreadweave Cowl 23255 -> 227090, Lieutenant Commander's Dreadweave Cowl 23310 -> 227093; faction twin: Highlander's Cloth Girdle 20047 -> 20163, Sageclaw 20070 -> 20214, Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "finger",
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "why": "one more than its unique-equip limit allows"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 19309,
+        "name": "Tome of Shadow Force",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 19309,
+        "name": "Tome of Shadow Force",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1036.18,
+       "blocks": 1,
+       "diff": -11.35,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1036.18,
+       "blocks": 1,
+       "diff": -11.35,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/affliction-warlock",
+     "date": "2026-12-30 (sim date)",
+     "variant": "Affliction",
+     "faction": null,
+     "notes": "Tier 1 sim-based list. No enchants. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467; faction twin: Cleansed Vilebranch Icon 270276 -> 270225",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 2568
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278280,
+        "name": "Tempestwing Circlet",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 2568
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1009.97,
+       "blocks": 1,
+       "diff": -37.56,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1009.97,
+       "blocks": 1,
+       "diff": -37.56,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/warlock/pve-raid",
+     "date": null,
+     "variant": "Warlock PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page gives one list for several specs, repeated under each | page phase label: Tier 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545 | unmatched: trinket: Soulrip Staff (id 278229) [listed under trinket but db type is 13]; trinket: Key to the Kingdom (id 228166) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278229,
+       "name": "Soulrip Staff",
+       "why": "listed under trinket but db type is 13"
+      },
+      {
+       "slot": "trinket",
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 10249,
+        "name": "Master's Cloak",
+        "suffix": 1851
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 10249,
+        "name": "Master's Cloak",
+        "suffix": 1851
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 965.7,
+       "blocks": 1,
+       "diff": -81.83,
+       "se": 0.21,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 965.7,
+       "blocks": 1,
+       "diff": -81.83,
+       "se": 0.21,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "lootguard.de",
+     "url": "https://www.lootguard.de/en/forever/bis/warlock/affliction",
+     "date": "2026-12-16",
+     "variant": "Affliction",
+     "faction": null,
+     "notes": "Patch 1.60.1. DOUBTFUL: includes Classic-style items (Circle of Flame, Zandalar Signet of Mojo, Darkened Apotheosis Signet, Mindtap Talisman) and no off hand. Probably not the raid list. | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278413,
+        "name": "Mirewoven Mitts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 2568
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278413,
+        "name": "Mirewoven Mitts",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 2568
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 915.05,
+       "blocks": 1,
+       "diff": -132.48,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 915.05,
+       "blocks": 1,
+       "diff": -132.48,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1046.66,
+      "blocks": 1,
+      "diff": -0.87,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 279484,
+     "name": "Shawl of the Seventh Vision",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "ranked",
+     "why": "#8 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.7",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#7 on our list, loses 15.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1036.8,
+      "blocks": 1,
+      "diff": -10.73,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 280882,
+     "name": "Demonheart Spaulders",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.0",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273942,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 279269,
+     "name": "Fel Cape",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.5",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 14153,
+     "name": "Robe of the Void",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "chest",
+     "id": 14136,
+     "name": "Robe of Winter Night",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#22 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 21186,
+     "name": "Rockfury Bracers",
+     "status": "rule",
+     "why": "phase 3: hand check: Quest: Stalwart's Battlegear \u00b7 Revered \u00b7 15 Combat, 20 Logistics, 17 Tactical Badges \u00b7 Mark of Remulos \u00b7 Badge quests \u00b7 Field Duty NPC not in game yet",
+     "obtainable": false,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 18407,
+     "name": "Felcloth Gloves",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278413,
+     "name": "Mirewoven Mitts",
+     "status": "ranked",
+     "why": "#2 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1039.68,
+      "blocks": 1,
+      "diff": -7.85,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1046.5,
+      "blocks": 1,
+      "diff": -1.03,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278986,
+     "name": "Defiance Waistcord",
+     "status": "ranked",
+     "why": "#14 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#15 on our list, loses 10.4",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 22342,
+     "name": "Leggings of Torment",
+     "status": "ranked",
+     "why": "#9 on our list, loses 22.5",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "ranked",
+     "why": "#8 on our list, loses 22.3",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280889,
+     "name": "Demonheart Boots",
+     "status": "ranked",
+     "why": "#15 on our list, loses 21.4",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273943,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278254,
+     "name": "Footwraps of the Fallen Watch",
+     "status": "ranked",
+     "why": "#18 on our list, loses 21.8",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278498,
+     "name": "Astraea's Promise",
+     "status": "ranked",
+     "why": "#17 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#6 on our list, loses 3.4",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.09,
+      "blocks": 1,
+      "diff": -3.44,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.4",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       5
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       7
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       6
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1045.24,
+      "blocks": 1,
+      "diff": -2.29,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#10 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       6
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18467,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1044.97,
+      "blocks": 1,
+      "diff": -2.56,
+      "se": 0.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1032.21,
+      "blocks": 1,
+      "diff": -15.32,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#6 on our list, loses 24.0",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       6
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1024.15,
+      "blocks": 1,
+      "diff": -23.38,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278221,
+     "name": "Eventide Blade",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 22383,
+     "name": "Sageblade",
+     "status": "rule",
+     "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+     "obtainable": false,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       1
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "affliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278305,
+     "name": "Wand of Pale Light",
+     "status": "ranked",
+     "why": "#16 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278667,
+     "name": "Sorrow's Reflection",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "the forever era",
+       "Affliction",
+       3
+      ],
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "theforeverera.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.16,
+      "blocks": 1,
+      "diff": -6.37,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1043.92,
+      "blocks": 1,
+      "diff": -3.61,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280883,
+     "name": "Demonheart Robes",
+     "status": "ranked",
+     "why": "#24 on our list, loses 11.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#10 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1044.95,
+      "blocks": 1,
+      "diff": -2.58,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 280888,
+     "name": "Demonheart Gloves",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273941,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 10255,
+     "name": "Master's Belt",
+     "status": "ranked",
+     "why": "#5 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 20047,
+     "name": "Highlander's Cloth Girdle",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20097,
+       53
+      ],
+      [
+       20098,
+       43
+      ],
+      [
+       20099,
+       33
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#2 on our list, loses 19.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#6 on our list, loses 20.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1019.64,
+      "blocks": 1,
+      "diff": -27.89,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 275977,
+     "name": "Watcher's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#13 on our list, loses 33.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20220,
+     "name": "Ironbark Staff",
+     "status": "ranked",
+     "why": "#15 on our list, loses 35.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 13353,
+     "name": "Book of the Dead",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19309,
+     "name": "Tome of Shadow Force",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1037.03,
+      "blocks": 1,
+      "diff": -10.5,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13396,
+     "name": "Skul's Ghastly Touch",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Affliction",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Affliction",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 10250,
+     "name": "Master's Hat",
+     "status": "ranked",
+     "why": "#6 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18691,
+     "name": "Dark Advisor's Pendant",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1036.54,
+      "blocks": 1,
+      "diff": -10.99,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#10 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 10246,
+     "name": "Master's Vest",
+     "status": "ranked",
+     "why": "#9 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 13409,
+     "name": "Tearfall Bracers",
+     "status": "ranked",
+     "why": "#9 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1045.28,
+      "blocks": 1,
+      "diff": -2.25,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "status": "ranked",
+     "why": "#13 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#18 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1036.2,
+      "blocks": 1,
+      "diff": -11.33,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 10247,
+     "name": "Master's Boots",
+     "status": "ranked",
+     "why": "#4 on our list, loses 14.9",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 11934,
+     "name": "Emperor's Seal",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "suffix": 384
+    },
+    {
+     "slot": "finger",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 20682,
+     "name": "Elemental Focus Band",
+     "status": "rule",
+     "why": "phase 3: Classic phase 5 content",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22678,
+     "name": "Talisman of Ascendance",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "status": "ranked",
+     "why": "#4 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       6
+      ],
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1041.57,
+      "blocks": 1,
+      "diff": -5.96,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#16 on our list, loses 37.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.31,
+      "blocks": 1,
+      "diff": -29.22,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#9 on our list, loses 19.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Affliction",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Affliction",
+       5
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10136,
+     "name": "High Councillor's Bracers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 20163,
+     "name": "Defiler's Cloth Girdle",
+     "status": "ranked",
+     "why": "#10 on our list, loses 8.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20164,
+       33
+      ],
+      [
+       20165,
+       53
+      ],
+      [
+       20166,
+       43
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 11822,
+     "name": "Omnicast Boots",
+     "status": "ranked",
+     "why": "#16 on our list, loses 21.4",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#11 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1032.15,
+      "blocks": 1,
+      "diff": -15.38,
+      "se": 0.0,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13937,
+     "name": "Headmaster's Charge",
+     "status": "ranked",
+     "why": "#20 on our list, loses 50.6",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 11808,
+     "name": "Circle of Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 958.51,
+      "blocks": 1,
+      "diff": -89.02,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18397,
+     "name": "Elder Magus Pendant",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1025.81,
+      "blocks": 1,
+      "diff": -21.72,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 13374,
+     "name": "Soulstealer Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1017.53,
+      "blocks": 1,
+      "diff": -30.0,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18389,
+     "name": "Cloak of the Cosmos",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 13314,
+     "name": "Alanna's Embrace",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 279047,
+     "name": "Black Court Bindings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1032.09,
+      "blocks": 1,
+      "diff": -15.44,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 18693,
+     "name": "Shivery Handwraps",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1011.94,
+      "blocks": 1,
+      "diff": -35.59,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 14577,
+     "name": "Skullsmoke Pants",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1005.13,
+      "blocks": 1,
+      "diff": -42.4,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280213,
+     "name": "Darkened Apotheosis Signet",
+     "status": "ranked",
+     "why": "#19 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1038.84,
+      "blocks": 1,
+      "diff": -8.69,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 18395,
+     "name": "Emerald Flame Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1032.52,
+      "blocks": 1,
+      "diff": -15.01,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 13143,
+     "name": "Mark of the Dragon Lord",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       4
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 18371,
+     "name": "Mindtap Talisman",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1024.96,
+      "blocks": 1,
+      "diff": -22.57,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13360,
+     "name": "Gift of the Elven Magi",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 995.07,
+      "blocks": 1,
+      "diff": -52.46,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13534,
+     "name": "Banshee Finger",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Affliction",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1034.46,
+      "blocks": 1,
+      "diff": -13.07,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 14146,
+     "name": "Gloves of Spell Mastery",
+     "status": "rule",
+     "why": "phase 3: hand check: Tailoring 295 \u00b7 pattern drops only from raid and world bosses \u00b7 10 Mooncloth",
+     "obtainable": false,
+     "on": [
+      [
+       "sixtysim.com",
+       "Affliction",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#9 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278940,
+     "name": "Circlet of Preserved Moments",
+     "status": "ranked",
+     "why": "#17 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 280887,
+     "name": "Demonheart Skullcap",
+     "status": "ranked",
+     "why": "#19 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 18727,
+     "name": "Crimson Felt Hat",
+     "status": "ranked",
+     "why": "#21 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#16 on our list, loses 7.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 23125,
+     "name": "Chains of the Lich",
+     "status": "rule",
+     "why": "Balzaphon \u00b7 Stratholme",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278453,
+     "name": "Whisperchain Amulet",
+     "status": "ranked",
+     "why": "#5 on our list, loses 14.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278913,
+     "name": "Umbrinoth's Heart",
+     "status": "ranked",
+     "why": "#11 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 273942,
+     "name": "Demonheart Spaulders",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       3
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280882,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 14112,
+     "name": "Felcloth Shoulders",
+     "status": "ranked",
+     "why": "#13 on our list, loses 16.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278263,
+     "name": "Spritewing Mantle",
+     "status": "ranked",
+     "why": "#17 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 18681,
+     "name": "Burial Shawl",
+     "status": "ranked",
+     "why": "#20 on our list, loses 18.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#6 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18510,
+     "name": "Hide of the Wild",
+     "status": "ranked",
+     "why": "#23 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1039.56,
+      "blocks": 1,
+      "diff": -7.97,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1034.15,
+      "blocks": 1,
+      "diff": -13.38,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 14106,
+     "name": "Felcloth Robe",
+     "status": "ranked",
+     "why": "#23 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 272555,
+     "name": "Premier Legionnaire's Felweave Bracers",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 18497,
+     "name": "Sublime Wristguards",
+     "status": "ranked",
+     "why": "#20 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 254067,
+     "name": "Netherpearl Cuffs",
+     "status": "ranked",
+     "why": "#18 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278505,
+     "name": "Shackles of Lost Sisters",
+     "status": "ranked",
+     "why": "#19 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 254123,
+     "name": "Runecloth Cuffs",
+     "status": "ranked",
+     "why": "#21 on our list, loses 9.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#16 on our list, loses 16.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 273941,
+     "name": "Demonheart Gloves",
+     "status": "ranked",
+     "why": "#13 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280888,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 254087,
+     "name": "Black Waistcord",
+     "status": "ranked",
+     "why": "#19 on our list, loses 12.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1034.68,
+      "blocks": 1,
+      "diff": -12.85,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 280886,
+     "name": "Demonheart Leggings",
+     "status": "ranked",
+     "why": "#16 on our list, loses 26.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273940,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237820,
+     "name": "Outrider's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22747,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1040.7,
+      "blocks": 1,
+      "diff": -6.83,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272554,
+     "name": "Premier Centurion's Felweave Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 275606,
+     "name": "Venomspew Footpads",
+     "status": "ranked",
+     "why": "#19 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 13001,
+     "name": "Maiden's Circle",
+     "status": "ranked",
+     "why": "#8 on our list, loses 4.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 20534,
+     "name": "Abyss Shard",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 276744,
+     "name": "Zarla's Snack Pouch",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20069,
+     "name": "Ironbark Staff",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "status": "ranked",
+     "why": "#8 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 249385,
+     "name": "Brilliant Wand",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 18761,
+     "name": "Oblivion's Touch",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 18301,
+     "name": "Lethtendris's Wand",
+     "status": "ranked",
+     "why": "#13 on our list, loses 5.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "affliction-warlock",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 14332,
+     "name": "Eternal Crown",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 227090,
+     "name": "Champion's Dreadweave Cowl",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1041.3,
+      "blocks": 1,
+      "diff": -6.23,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 227093,
+     "name": "Lieutenant Commander's Dreadweave Cowl",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1041.3,
+      "blocks": 1,
+      "diff": -6.23,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22657,
+     "name": "Amulet of the Dawn",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12929,
+     "name": "Emberfury Talisman",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10253,
+     "name": "Master's Mantle",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1034.45,
+      "blocks": 1,
+      "diff": -13.08,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 14335,
+     "name": "Eternal Spaulders",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 13386,
+     "name": "Archivist Cape",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 10249,
+     "name": "Master's Cloak",
+     "status": "ranked",
+     "why": "#11 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1042.14,
+      "blocks": 1,
+      "diff": -5.39,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 10254,
+     "name": "Master's Robe",
+     "status": "ranked",
+     "why": "#8 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19596,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10248,
+     "name": "Master's Bracers",
+     "status": "ranked",
+     "why": "#8 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19597,
+     "name": "Dryad's Wrist Bindings",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19596,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 1042.09,
+      "blocks": 1,
+      "diff": -5.44,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 10251,
+     "name": "Master's Gloves",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 14333,
+     "name": "Eternal Gloves",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 14337,
+     "name": "Eternal Cord",
+     "status": "ranked",
+     "why": "#3 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10252,
+     "name": "Master's Leggings",
+     "status": "ranked",
+     "why": "#5 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10141,
+     "name": "High Councillor's Pants",
+     "status": "ranked",
+     "why": "#4 on our list, loses 20.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1027.6,
+      "blocks": 1,
+      "diff": -19.93,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 14329,
+     "name": "Eternal Boots",
+     "status": "ranked",
+     "why": "#2 on our list, loses 14.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278455,
+     "name": "Footwraps of Serenity",
+     "status": "ranked",
+     "why": "#17 on our list, loses 21.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 272807,
+     "name": "Premier Knight-Champion's Dreadweave Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 862,
+     "name": "Runed Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1034.7,
+      "blocks": 1,
+      "diff": -12.83,
+      "se": 0.11,
+      "verdict": "loses"
+     },
+     "suffix": 214
+    },
+    {
+     "slot": "trinket",
+     "id": 219345,
+     "name": "Infernal Lasso",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20214,
+     "name": "Mindfang",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 279513,
+     "name": "Dream's Divide",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#4 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 15942,
+     "name": "Master's Rod",
+     "status": "ranked",
+     "why": "#7 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 15989,
+     "name": "Eternal Rod",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#8 on our list, loses 18.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 11904,
+     "name": "Spirit of Aquementas",
+     "status": "ranked",
+     "why": "#16 on our list, loses 19.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#20 on our list, loses 20.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 279246,
+     "name": "Torch of Light",
+     "status": "ranked",
+     "why": "#17 on our list, loses 8.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 15283,
+     "name": "Lunar Wand",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockaffliction",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 14111,
+     "name": "Felcloth Hood",
+     "status": "ranked",
+     "why": "#20 on our list, loses 9.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22149,
+     "name": "Beads of Ogre Mojo",
+     "status": "ranked",
+     "why": "#9 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 270126,
+     "name": "Conqueror's Pendant",
+     "status": "ranked",
+     "why": "#13 on our list, loses 17.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 274384,
+     "name": "Illegible Dogtags",
+     "status": "ranked",
+     "why": "#15 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 14558,
+     "name": "Lady Maye's Pendant",
+     "status": "ranked",
+     "why": "#12 on our list, loses 17.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 19059,
+     "name": "Argent Shoulders",
+     "status": "ranked",
+     "why": "#18 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 284104,
+     "name": "Cultist's Cuffs",
+     "status": "ranked",
+     "why": "#22 on our list, loses 10.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 10144,
+     "name": "High Councillor's Sash",
+     "status": "ranked",
+     "why": "#4 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 12083,
+     "name": "Valconian Sash",
+     "status": "ranked",
+     "why": "#23 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 13170,
+     "name": "Skyshroud Leggings",
+     "status": "ranked",
+     "why": "#19 on our list, loses 26.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 14107,
+     "name": "Felcloth Pants",
+     "status": "ranked",
+     "why": "#23 on our list, loses 30.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 254113,
+     "name": "Black Sandals",
+     "status": "ranked",
+     "why": "#20 on our list, loses 22.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#12 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#13 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18372,
+     "name": "Blade of the New Moon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "status": "ranked",
+     "why": "#8 on our list, loses 26.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 13964,
+     "name": "Witchblade",
+     "status": "ranked",
+     "why": "#9 on our list, loses 28.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18396,
+     "name": "Mind Carver",
+     "status": "ranked",
+     "why": "#12 on our list, loses 31.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 15941,
+     "name": "High Councillor's Scepter",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
+     "status": "ranked",
+     "why": "#25 on our list, loses 15.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 11662,
+     "name": "Ban'thok Sash",
+     "status": "ranked",
+     "why": "#22 on our list, loses 13.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 273940,
+     "name": "Demonheart Leggings",
+     "status": "ranked",
+     "why": "#22 on our list, loses 29.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280886,
+       72
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273943,
+     "name": "Demonheart Boots",
+     "status": "ranked",
+     "why": "#22 on our list, loses 23.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280889,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 249469,
+     "name": "Frozen Heart of the Mountain",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 18534,
+     "name": "Rod of the Ogre Magi",
+     "status": "ranked",
+     "why": "#21 on our list, loses 57.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 15941,
+     "name": "High Councillor's Scepter",
+     "status": "ranked",
+     "why": "#6 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "affliction",
+       5
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8691 @@
+{
+ "spec": "demonology",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "3209a0c8e939f3a5",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "1 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 1,
+ "lists": [
+  {
+   "list": "ui/warlock/bis/level60_phase1_demonology.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1061.37,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.2,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1078.91,
+    "ours": 1061.37,
+    "se": 0.2,
+    "diff": -17.54,
+    "listSim": "e348e8841a6f",
+    "simCommitsSince": 60
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 75,
+   "seconds": 218.9,
+   "sets": [
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/warlockdemonology/",
+     "date": "2027-01-01",
+     "variant": "warlockdemonology",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Deathmist Mask 22074 -> 226909, Champion's Dreadweave Spaulders 23256 -> 227092, Lieutenant Commander's Dreadweave Spaulders 23311 -> 227091, Deathmist Wraps 22077 -> 226911, Outrider's Silk Leggings 22747 -> 237820, Sentinel's Silk Leggings 22752 -> 237815; faction twin: Highlander's Cloth Girdle 20047 -> 20163, Sageclaw 20070 -> 20214",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 22383,
+       "name": "Sageblade",
+       "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+       "by": 278221,
+       "byName": "Eventide Blade"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 22383,
+        "name": "Sageblade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 13968,
+        "name": "Eye of the Beast"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1024.97,
+       "blocks": 1,
+       "diff": -36.22,
+       "se": 0.38,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1035.37,
+       "blocks": 3,
+       "diff": -26.0,
+       "se": 0.23,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "sixtysim.com",
+       "url": "https://sixtysim.com/guides/warlock/demonology/gear/",
+       "date": "2026-12-25",
+       "variant": "Demonology",
+       "faction": "Horde",
+       "notes": "Sim based. Page was 150k chars, only first 100k read. | page phase label: Phase 1 (Horde) | id fixes: Classic id replaced by the Forever copy: Deathmist Wraps 22077 -> 226911; id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467, Royal Seal of Eldre'Thalas 18465 -> 18467",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [
+        {
+         "slot": "mainhand",
+         "id": 22383,
+         "name": "Sageblade",
+         "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+         "by": 278221,
+         "byName": "Eventide Blade"
+        }
+       ],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 22383,
+          "name": "Sageblade",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 17067,
+          "name": "Ancient Cornerstone Grimoire",
+          "enchant": 1219579
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 279495,
+          "name": "Leggings of Overwhelming Power",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 278463,
+          "name": "Shriekstep Slippers",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 17064,
+          "name": "Shard of the Scale"
+         },
+         {
+          "slot": "trinket",
+          "id": 278476,
+          "name": "Bark of the Scale"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278221,
+          "name": "Eventide Blade",
+          "enchant": 1248805
+         },
+         {
+          "slot": "offhand",
+          "id": 17067,
+          "name": "Ancient Cornerstone Grimoire",
+          "enchant": 1219579
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 999.88,
+         "blocks": 1,
+         "diff": -61.31,
+         "se": 0.38,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1009.81,
+         "blocks": 1,
+         "diff": -51.38,
+         "se": 0.38,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "wowsims/forever",
+     "url": "https://github.com/wowsims/forever/blob/master/ui/specs/warlock/dps/gear_sets/demo_shadow_brand.gear.json",
+     "date": "2027-01-01",
+     "variant": "demonology",
+     "faction": null,
+     "notes": "sim preset, ids only, names resolved from our db; demo_shadow_brand | page phase label: raid set (bis_*), repo preset",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1030.56,
+       "blocks": 1,
+       "diff": -30.63,
+       "se": 0.36,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1030.56,
+       "blocks": 1,
+       "diff": -30.63,
+       "se": 0.36,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowforever.be",
+     "url": "https://wowforever.be/bis/forever/p1/warlock-demonology/",
+     "date": "2026-12-25 (header date, not labeled as update)",
+     "variant": "Demonology",
+     "faction": null,
+     "notes": "Phase 1, Alliance table recorded. Horde differences: Head 3 Shawl of the Seventh Vision, Rune Band of Wizardry in rings, Parallax as two-hand 1. Does not say which Demonology build. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467, Royal Seal of Eldre'Thalas 18473 -> 18467",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 22383,
+       "name": "Sageblade",
+       "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+       "by": 278221,
+       "byName": "Eventide Blade"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280886,
+        "name": "Demonheart Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280889,
+        "name": "Demonheart Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 22383,
+        "name": "Sageblade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 278210,
+        "name": "Moonwake Bands",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280886,
+        "name": "Demonheart Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280889,
+        "name": "Demonheart Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 995.84,
+       "blocks": 1,
+       "diff": -65.35,
+       "se": 0.29,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1005.9,
+       "blocks": 1,
+       "diff": -55.3,
+       "se": 0.3,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": [
+      {
+       "source": "wowhead.com/forever",
+       "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/bis-gear",
+       "date": "2026-12-24",
+       "variant": "demonology",
+       "faction": null,
+       "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever) | id fixes: Classic id replaced by the Forever copy: 22747 -> 237820",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 13353,
+         "name": "Book of the Dead",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 19311,
+         "name": "Tome of Fiery Arcana",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 19315,
+         "name": "Therazane's Touch",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 19309,
+         "name": "Tome of Shadow Force",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 18316,
+         "name": "Obsidian Bauble",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 11904,
+         "name": "Spirit of Aquementas",
+         "why": "no off hand next to a two-hander"
+        },
+        {
+         "slot": "offhand",
+         "id": 22253,
+         "name": "Tome of the Lost",
+         "why": "no off hand next to a two-hander"
+        }
+       ],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 280886,
+          "name": "Demonheart Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 280889,
+          "name": "Demonheart Boots",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 278210,
+          "name": "Moonwake Bands",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 280886,
+          "name": "Demonheart Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 280889,
+          "name": "Demonheart Boots",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 984.68,
+         "blocks": 1,
+         "diff": -76.51,
+         "se": 0.35,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 984.68,
+         "blocks": 1,
+         "diff": -76.51,
+         "se": 0.35,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      },
+      {
+       "source": "wowtbc.gg",
+       "url": "https://wowtbc.gg/warcraftforever/bis-list/demonology-warlock/",
+       "date": null,
+       "variant": "demonology-warlock",
+       "faction": null,
+       "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Silk Leggings 22747 -> 237820; faction twin: Songstone of Ironforge 12543 -> 12545, Stormpike Cloth Girdle 19094 -> 19090, Cleansed Vilebranch Icon 270276 -> 270225",
+       "also": [],
+       "version": "as linked",
+       "filled": [],
+       "replaced": [],
+       "unwearable": [],
+       "skipped": [],
+       "gear": {
+        "listed": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279047,
+          "name": "Black Court Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 280886,
+          "name": "Demonheart Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 280889,
+          "name": "Demonheart Boots",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ],
+        "obtainable": [
+         {
+          "slot": "head",
+          "id": 280887,
+          "name": "Demonheart Skullcap",
+          "enchant": 2543
+         },
+         {
+          "slot": "neck",
+          "id": 278495,
+          "name": "King's Covenant",
+          "enchant": 1249057
+         },
+         {
+          "slot": "shoulder",
+          "id": 278946,
+          "name": "Deepburn Mantle"
+         },
+         {
+          "slot": "back",
+          "id": 278539,
+          "name": "Astral Veil"
+         },
+         {
+          "slot": "chest",
+          "id": 280883,
+          "name": "Demonheart Robes",
+          "enchant": 1254966
+         },
+         {
+          "slot": "wrist",
+          "id": 279047,
+          "name": "Black Court Bindings",
+          "enchant": 1220624
+         },
+         {
+          "slot": "hands",
+          "id": 278971,
+          "name": "Gloves of Distant Self",
+          "enchant": 931
+         },
+         {
+          "slot": "waist",
+          "id": 18405,
+          "name": "Belt of the Archmage"
+         },
+         {
+          "slot": "legs",
+          "id": 280886,
+          "name": "Demonheart Leggings",
+          "enchant": 2543
+         },
+         {
+          "slot": "feet",
+          "id": 280889,
+          "name": "Demonheart Boots",
+          "enchant": 1254966
+         },
+         {
+          "slot": "finger",
+          "id": 278981,
+          "name": "Signet of Darkhallow"
+         },
+         {
+          "slot": "finger",
+          "id": 278395,
+          "name": "Band of the Bound Wyrm"
+         },
+         {
+          "slot": "trinket",
+          "id": 278304,
+          "name": "Prism of Duality"
+         },
+         {
+          "slot": "trinket",
+          "id": 272438,
+          "name": "Weakness Analyzer"
+         },
+         {
+          "slot": "mainhand",
+          "id": 278229,
+          "name": "Soulrip Staff",
+          "enchant": 1248805
+         },
+         {
+          "slot": "ranged",
+          "id": 278226,
+          "name": "Wand of Forgotten Wails"
+         }
+        ]
+       },
+       "scores": {
+        "listed": {
+         "score": 971.01,
+         "blocks": 1,
+         "diff": -90.18,
+         "se": 0.35,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 971.01,
+         "blocks": 1,
+         "diff": -90.18,
+         "se": 0.35,
+         "verdict": "loses"
+        }
+       },
+       "other": [],
+       "doubts": []
+      }
+     ]
+    },
+    {
+     "source": "wowsims/forever",
+     "url": "https://github.com/wowsims/forever/blob/master/ui/specs/warlock/dps/gear_sets/demo_fire_brand.gear.json",
+     "date": "2027-01-01",
+     "variant": "demonology",
+     "faction": null,
+     "notes": "sim preset, ids only, names resolved from our db; demo_fire_brand | page phase label: raid set (bis_*), repo preset",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278389,
+        "name": "Wildweave Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278615,
+        "name": "Crown of the Hollow Queen",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278389,
+        "name": "Wildweave Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 995.87,
+       "blocks": 1,
+       "diff": -65.32,
+       "se": 0.35,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 995.87,
+       "blocks": 1,
+       "diff": -65.32,
+       "se": 0.35,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "classicwowforever.com",
+     "url": "https://classicwowforever.com/bis-list/demonology-warlock/p1/",
+     "date": "2026-12-28",
+     "variant": "Demonology",
+     "faction": null,
+     "notes": "Sim backed. Page says Talisman of Ascendance is the sim pick for trinket 2, about 22 DPS above Weakness Analyzer. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18465 -> 18467",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278389,
+        "name": "Wildweave Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278389,
+        "name": "Wildweave Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 977.14,
+       "blocks": 1,
+       "diff": -84.05,
+       "se": 0.35,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 977.14,
+       "blocks": 1,
+       "diff": -84.05,
+       "se": 0.35,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/demonology-warlock-fire",
+     "date": "2026-12-30 (sim date)",
+     "variant": "Demonology",
+     "faction": null,
+     "notes": "Tier 1, 'fire' variant (Demonology with fire spells). Marked Provisional, 5 drops not confirmed in Forever loot. | page phase label: Phase 1 raid | id fixes: id of another class replaced: Royal Seal of Eldre'Thalas 18473 -> 18467; faction twin: Songstone of Ironforge 12543 -> 12545",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280886,
+        "name": "Demonheart Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280889,
+        "name": "Demonheart Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280887,
+        "name": "Demonheart Skullcap",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280883,
+        "name": "Demonheart Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280886,
+        "name": "Demonheart Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280889,
+        "name": "Demonheart Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278229,
+        "name": "Soulrip Staff",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 968.2,
+       "blocks": 1,
+       "diff": -93.0,
+       "se": 0.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 968.2,
+       "blocks": 1,
+       "diff": -93.0,
+       "se": 0.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "lootguard.de",
+     "url": "https://www.lootguard.de/en/forever/bis/warlock/demonology",
+     "date": "2026-12-16",
+     "variant": "Demonology",
+     "faction": null,
+     "notes": "DOUBTFUL: same Classic-style item mix as its Affliction page. | page phase label: Phase 1 raid",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278413,
+        "name": "Mirewoven Mitts",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278405,
+        "name": "Despair's End",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278546,
+        "name": "Shockseed Amulet",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278441,
+        "name": "Dreamless Sky Epaulets"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 278236,
+        "name": "Robe of Withered Boughs",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278413,
+        "name": "Mirewoven Mitts",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278659,
+        "name": "Webwoven Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 280213,
+        "name": "Darkened Apotheosis Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 278405,
+        "name": "Despair's End",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 936.76,
+       "blocks": 1,
+       "diff": -124.43,
+       "se": 0.36,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 936.76,
+       "blocks": 1,
+       "diff": -124.43,
+       "se": 0.36,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/warlock/pve-raid",
+     "date": null,
+     "variant": "Warlock PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page gives one list for several specs, repeated under each | page phase label: Tier 1 raid | id fixes: faction twin: Songstone of Ironforge 12543 -> 12545 | unmatched: trinket: Soulrip Staff (id 278229) [listed under trinket but db type is 13]; trinket: Key to the Kingdom (id 228166) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278229,
+       "name": "Soulrip Staff",
+       "why": "listed under trinket but db type is 13"
+      },
+      {
+       "slot": "trinket",
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 10249,
+        "name": "Master's Cloak",
+        "suffix": 1851
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 18691,
+        "name": "Dark Advisor's Pendant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 10253,
+        "name": "Master's Mantle",
+        "suffix": 1857
+       },
+       {
+        "slot": "back",
+        "id": 10249,
+        "name": "Master's Cloak",
+        "suffix": 1851
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 13409,
+        "name": "Tearfall Bracers",
+        "suffix": 1851,
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 10141,
+        "name": "High Councillor's Pants",
+        "suffix": 1864,
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 862,
+        "name": "Runed Ring",
+        "suffix": 214
+       },
+       {
+        "slot": "finger",
+        "id": 278921,
+        "name": "Ring of Violet Diamonds"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 935.93,
+       "blocks": 1,
+       "diff": -125.26,
+       "se": 0.46,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 935.93,
+       "blocks": 1,
+       "diff": -125.26,
+       "se": 0.46,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use"
+     ],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280887,
+     "name": "Demonheart Skullcap",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1056.69,
+      "blocks": 1,
+      "diff": -4.5,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1055.71,
+      "blocks": 1,
+      "diff": -5.49,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#3 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1054.4,
+      "blocks": 1,
+      "diff": -6.79,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 280882,
+     "name": "Demonheart Spaulders",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273942,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1061.91,
+      "blocks": 3,
+      "diff": 0.54,
+      "se": 0.27,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280883,
+     "name": "Demonheart Robes",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1055.4,
+      "blocks": 1,
+      "diff": -5.79,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#12 on our list, loses 6.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1052.15,
+      "blocks": 1,
+      "diff": -9.04,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 279047,
+     "name": "Black Court Bindings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1038.87,
+      "blocks": 1,
+      "diff": -22.33,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278413,
+     "name": "Mirewoven Mitts",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1047.7,
+      "blocks": 1,
+      "diff": -13.49,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 7.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1058.6,
+      "blocks": 1,
+      "diff": -2.6,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#3 on our list, loses 11.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1049.47,
+      "blocks": 1,
+      "diff": -11.72,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 11662,
+     "name": "Ban'thok Sash",
+     "status": "ranked",
+     "why": "#9 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 280886,
+     "name": "Demonheart Leggings",
+     "status": "ranked",
+     "why": "#5 on our list, loses 21.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273940,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1037.09,
+      "blocks": 1,
+      "diff": -24.1,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#4 on our list, loses 18.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1040.04,
+      "blocks": 1,
+      "diff": -21.16,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 280889,
+     "name": "Demonheart Boots",
+     "status": "ranked",
+     "why": "#12 on our list, loses 28.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273943,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1037.53,
+      "blocks": 1,
+      "diff": -23.66,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1031.43,
+      "blocks": 1,
+      "diff": -29.76,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "ranked",
+     "why": "#12 on our list, loses 7.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1053.63,
+      "blocks": 1,
+      "diff": -7.56,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#15 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       4
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       5
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       2
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18467,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "ranked",
+     "why": "#3 on our list, loses 0.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       4
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1060.88,
+      "blocks": 3,
+      "diff": -0.5,
+      "se": 0.22,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       4
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 22383,
+     "name": "Sageblade",
+     "status": "rule",
+     "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+     "obtainable": false,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ],
+     "swap": {
+      "score": 1050.53,
+      "blocks": 1,
+      "diff": -10.67,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278221,
+     "name": "Eventide Blade",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 279513,
+     "name": "Dream's Divide",
+     "status": "ranked",
+     "why": "#4 on our list, loses 13.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#12 on our list, loses 26.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#9 on our list, loses 25.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#7 on our list, loses 19.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       6
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1040.51,
+      "blocks": 1,
+      "diff": -20.69,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 13353,
+     "name": "Book of the Dead",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19311,
+     "name": "Tome of Fiery Arcana",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowsims/forever",
+       "demonology",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278667,
+     "name": "Sorrow's Reflection",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowforever.be",
+       "Demonology",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 19426,
+     "name": "Orb of the Darkmoon",
+     "status": "ranked",
+     "why": "#6 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 14153,
+     "name": "Robe of the Void",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use",
+     "swap": {
+      "score": 1057.18,
+      "blocks": 1,
+      "diff": -4.02,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 280888,
+     "name": "Demonheart Gloves",
+     "status": "ranked",
+     "why": "#4 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273941,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 14146,
+     "name": "Gloves of Spell Mastery",
+     "status": "rule",
+     "why": "phase 3: hand check: Tailoring 295 \u00b7 pattern drops only from raid and world bosses \u00b7 10 Mooncloth",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#12 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#2 on our list, loses 18.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1056.06,
+      "blocks": 1,
+      "diff": -5.13,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1041.3,
+      "blocks": 1,
+      "diff": -19.89,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       5
+      ],
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#13 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 279484,
+     "name": "Shawl of the Seventh Vision",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.9",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1059.68,
+      "blocks": 1,
+      "diff": -1.51,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 11808,
+     "name": "Circle of Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 982.88,
+      "blocks": 1,
+      "diff": -78.31,
+      "se": 0.47,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18397,
+     "name": "Elder Magus Pendant",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1039.94,
+      "blocks": 1,
+      "diff": -21.25,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 13374,
+     "name": "Soulstealer Mantle",
+     "status": "ranked",
+     "why": "#22 on our list, loses 27.1",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 13314,
+     "name": "Alanna's Embrace",
+     "status": "ranked",
+     "why": "#20 on our list, loses 17.0",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 14577,
+     "name": "Skullsmoke Pants",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1018.92,
+      "blocks": 1,
+      "diff": -42.28,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280213,
+     "name": "Darkened Apotheosis Signet",
+     "status": "ranked",
+     "why": "#19 on our list, loses 9.5",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1050.81,
+      "blocks": 1,
+      "diff": -10.38,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 18395,
+     "name": "Emerald Flame Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1046.37,
+      "blocks": 1,
+      "diff": -14.82,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 13143,
+     "name": "Mark of the Dragon Lord",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       4
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 18371,
+     "name": "Mindtap Talisman",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1041.87,
+      "blocks": 1,
+      "diff": -19.32,
+      "se": 0.46,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 13360,
+     "name": "Gift of the Elven Magi",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1012.38,
+      "blocks": 1,
+      "diff": -48.81,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 278405,
+     "name": "Despair's End",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1035.54,
+      "blocks": 1,
+      "diff": -25.65,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13534,
+     "name": "Banshee Finger",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "lootguard.de",
+       "Demonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1049.07,
+      "blocks": 1,
+      "diff": -12.12,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 226911,
+     "name": "Deathmist Wraps",
+     "status": "ranked",
+     "why": "#22 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278976,
+     "name": "Footpads of Final Judgment",
+     "status": "ranked",
+     "why": "#8 on our list, loses 25.8",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1048.27,
+      "blocks": 1,
+      "diff": -12.92,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1045.71,
+      "blocks": 1,
+      "diff": -15.48,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#4 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 13396,
+     "name": "Skul's Ghastly Touch",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.7",
+     "obtainable": true,
+     "on": [
+      [
+       "sixtysim.com",
+       "Demonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#2 on our list, loses 10.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "ranked",
+     "why": "#4 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "ranked",
+     "why": "#3 on our list, loses 18.1",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#22 on our list, loses 10.5",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 20682,
+     "name": "Elemental Focus Band",
+     "status": "rule",
+     "why": "phase 3: Classic phase 5 content",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22678,
+     "name": "Talisman of Ascendance",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 18761,
+     "name": "Oblivion's Touch",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "classicwowforever.com",
+       "Demonology",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 226909,
+     "name": "Deathmist Mask",
+     "status": "ranked",
+     "why": "#8 on our list, loses 10.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278940,
+     "name": "Circlet of Preserved Moments",
+     "status": "ranked",
+     "why": "#9 on our list, loses 10.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 3075,
+     "name": "Eye of Flame",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1026.09,
+      "blocks": 1,
+      "diff": -35.1,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 18727,
+     "name": "Crimson Felt Hat",
+     "status": "ranked",
+     "why": "#20 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 23125,
+     "name": "Chains of the Lich",
+     "status": "rule",
+     "why": "Balzaphon \u00b7 Stratholme",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#14 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "status": "ranked",
+     "why": "#8 on our list, loses 19.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 273942,
+     "name": "Demonheart Spaulders",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280882,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#6 on our list, loses 17.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 18681,
+     "name": "Burial Shawl",
+     "status": "ranked",
+     "why": "#14 on our list, loses 23.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278263,
+     "name": "Spritewing Mantle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 19.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278922,
+     "name": "Legion Commander Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1039.17,
+      "blocks": 1,
+      "diff": -22.02,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#5 on our list, loses 7.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "ranked",
+     "why": "#9 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1042.51,
+      "blocks": 1,
+      "diff": -18.69,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18510,
+     "name": "Hide of the Wild",
+     "status": "ranked",
+     "why": "#23 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "ranked",
+     "why": "#19 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 272560,
+     "name": "Premier Warlord's Felweave Robe",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 18497,
+     "name": "Sublime Wristguards",
+     "status": "ranked",
+     "why": "#18 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278505,
+     "name": "Shackles of Lost Sisters",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1051.41,
+      "blocks": 1,
+      "diff": -9.78,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272555,
+     "name": "Premier Legionnaire's Felweave Bracers",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 254123,
+     "name": "Runecloth Cuffs",
+     "status": "ranked",
+     "why": "#20 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273941,
+     "name": "Demonheart Gloves",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280888,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 18408,
+     "name": "Inferno Gloves",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#12 on our list, loses 16.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 20047,
+     "name": "Highlander's Cloth Girdle",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20097,
+       53
+      ],
+      [
+       20098,
+       43
+      ],
+      [
+       20099,
+       33
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278986,
+     "name": "Defiance Waistcord",
+     "status": "ranked",
+     "why": "#10 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 273940,
+     "name": "Demonheart Leggings",
+     "status": "ranked",
+     "why": "#6 on our list, loses 26.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280886,
+       72
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278970,
+     "name": "Legwraps of Gathering Flame",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237820,
+     "name": "Outrider's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22747,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1052.95,
+      "blocks": 1,
+      "diff": -8.24,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 13170,
+     "name": "Skyshroud Leggings",
+     "status": "ranked",
+     "why": "#17 on our list, loses 31.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 273943,
+     "name": "Demonheart Boots",
+     "status": "ranked",
+     "why": "#19 on our list, loses 30.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       3
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280889,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278254,
+     "name": "Footwraps of the Fallen Watch",
+     "status": "ranked",
+     "why": "#10 on our list, loses 28.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 11822,
+     "name": "Omnicast Boots",
+     "status": "ranked",
+     "why": "#13 on our list, loses 28.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 272554,
+     "name": "Premier Centurion's Felweave Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275977,
+     "name": "Watcher's Signet of Brilliance",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#12 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1056.34,
+      "blocks": 1,
+      "diff": -4.85,
+      "se": 0.43,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 249385,
+     "name": "Brilliant Wand",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 11748,
+     "name": "Pyric Caduceus",
+     "status": "ranked",
+     "why": "#23 on our list, loses 13.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 275837,
+     "name": "Felflick's Fire Flicker",
+     "status": "ranked",
+     "why": "#12 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "demonology-warlock",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#6 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 22657,
+     "name": "Amulet of the Dawn",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 227092,
+     "name": "Champion's Dreadweave Spaulders",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1043.25,
+      "blocks": 1,
+      "diff": -17.95,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 227091,
+     "name": "Lieutenant Commander's Dreadweave Spaulders",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1043.25,
+      "blocks": 1,
+      "diff": -17.95,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#7 on our list, loses 11.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 279269,
+     "name": "Fel Cape",
+     "status": "ranked",
+     "why": "#6 on our list, loses 8.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 272805,
+     "name": "Premier Field Marshal's Dreadweave Robe",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 14136,
+     "name": "Robe of Winter Night",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19596,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ]
+     ],
+     "ilvl": 55,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 19597,
+     "name": "Dryad's Wrist Bindings",
+     "status": "never",
+     "why": "no row in the item pool: item level 45, under the floor of 50, and the hand check doesn't let it in",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ]
+     ],
+     "ilvl": 45,
+     "sameName": [
+      [
+       19595,
+       65
+      ],
+      [
+       19596,
+       55
+      ]
+     ],
+     "swap": {
+      "score": 1054.22,
+      "blocks": 1,
+      "diff": -6.97,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272806,
+     "name": "Premier Knight-Captain's Dreadweave Cuffs",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278407,
+     "name": "Gloves of Flourishing Grace",
+     "status": "ranked",
+     "why": "#13 on our list, loses 17.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 20163,
+     "name": "Defiler's Cloth Girdle",
+     "status": "ranked",
+     "why": "#11 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20164,
+       33
+      ],
+      [
+       20165,
+       53
+      ],
+      [
+       20166,
+       43
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 237815,
+     "name": "Sentinel's Silk Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22752,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1052.95,
+      "blocks": 1,
+      "diff": -8.24,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278455,
+     "name": "Footwraps of Serenity",
+     "status": "ranked",
+     "why": "#9 on our list, loses 26.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278556,
+     "name": "Sayaadstep Sandals",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 272807,
+     "name": "Premier Knight-Champion's Dreadweave Boots",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 249469,
+     "name": "Frozen Heart of the Mountain",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "status": "ranked",
+     "why": "#6 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 20214,
+     "name": "Mindfang",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 19309,
+     "name": "Tome of Shadow Force",
+     "status": "ranked",
+     "why": "#3 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#5 on our list, loses 18.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278158,
+     "name": "Premier Grand Marshal's Tome of Power",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 22329,
+     "name": "Scepter of Interminable Focus",
+     "status": "ranked",
+     "why": "#22 on our list, loses 26.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#17 on our list, loses 21.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278305,
+     "name": "Wand of Pale Light",
+     "status": "ranked",
+     "why": "#16 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 279246,
+     "name": "Torch of Light",
+     "status": "ranked",
+     "why": "#17 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "warlockdemonology",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 10250,
+     "name": "Master's Hat",
+     "status": "ranked",
+     "why": "#12 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 14111,
+     "name": "Felcloth Hood",
+     "status": "ranked",
+     "why": "#21 on our list, loses 15.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18691,
+     "name": "Dark Advisor's Pendant",
+     "status": "ranked",
+     "why": "#4 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "swap": {
+      "score": 1049.22,
+      "blocks": 1,
+      "diff": -11.98,
+      "se": 0.21,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 22149,
+     "name": "Beads of Ogre Mojo",
+     "status": "ranked",
+     "why": "#12 on our list, loses 20.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 270126,
+     "name": "Conqueror's Pendant",
+     "status": "ranked",
+     "why": "#18 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 274384,
+     "name": "Illegible Dogtags",
+     "status": "ranked",
+     "why": "#25 on our list, loses 23.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 12929,
+     "name": "Emberfury Talisman",
+     "status": "ranked",
+     "why": "#13 on our list, loses 21.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 14558,
+     "name": "Lady Maye's Pendant",
+     "status": "ranked",
+     "why": "#7 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 10253,
+     "name": "Master's Mantle",
+     "status": "ranked",
+     "why": "#10 on our list, loses 21.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1043.93,
+      "blocks": 1,
+      "diff": -17.27,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 14112,
+     "name": "Felcloth Shoulders",
+     "status": "ranked",
+     "why": "#16 on our list, loses 23.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 19059,
+     "name": "Argent Shoulders",
+     "status": "ranked",
+     "why": "#20 on our list, loses 24.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 10249,
+     "name": "Master's Cloak",
+     "status": "ranked",
+     "why": "#13 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1052.64,
+      "blocks": 1,
+      "diff": -8.55,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 10246,
+     "name": "Master's Vest",
+     "status": "ranked",
+     "why": "#12 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 14106,
+     "name": "Felcloth Robe",
+     "status": "ranked",
+     "why": "#24 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 13409,
+     "name": "Tearfall Bracers",
+     "status": "ranked",
+     "why": "#9 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1056.1,
+      "blocks": 1,
+      "diff": -5.09,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 254067,
+     "name": "Netherpearl Cuffs",
+     "status": "ranked",
+     "why": "#19 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 284104,
+     "name": "Cultist's Cuffs",
+     "status": "ranked",
+     "why": "#22 on our list, loses 11.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 18407,
+     "name": "Felcloth Gloves",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 10251,
+     "name": "Master's Gloves",
+     "status": "ranked",
+     "why": "#8 on our list, loses 15.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 10144,
+     "name": "High Councillor's Sash",
+     "status": "ranked",
+     "why": "#6 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 254087,
+     "name": "Black Waistcord",
+     "status": "ranked",
+     "why": "#19 on our list, loses 18.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 12083,
+     "name": "Valconian Sash",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 10141,
+     "name": "High Councillor's Pants",
+     "status": "ranked",
+     "why": "#8 on our list, loses 27.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1037.8,
+      "blocks": 1,
+      "diff": -23.4,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 14107,
+     "name": "Felcloth Pants",
+     "status": "ranked",
+     "why": "#22 on our list, loses 35.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 10247,
+     "name": "Master's Boots",
+     "status": "ranked",
+     "why": "#4 on our list, loses 25.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 275606,
+     "name": "Venomspew Footpads",
+     "status": "ranked",
+     "why": "#20 on our list, loses 30.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 254113,
+     "name": "Black Sandals",
+     "status": "ranked",
+     "why": "#15 on our list, loses 29.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 862,
+     "name": "Runed Ring",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1047.82,
+      "blocks": 1,
+      "diff": -13.38,
+      "se": 0.21,
+      "verdict": "loses"
+     },
+     "suffix": 214
+    },
+    {
+     "slot": "finger",
+     "id": 13001,
+     "name": "Maiden's Circle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#9 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 20534,
+     "name": "Abyss Shard",
+     "status": "rule",
+     "why": "phase 3: Classic phase 3 content",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "mainhand",
+     "id": 18372,
+     "name": "Blade of the New Moon",
+     "status": "ranked",
+     "why": "#5 on our list, loses 17.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "status": "ranked",
+     "why": "#11 on our list, loses 26.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 13964,
+     "name": "Witchblade",
+     "status": "ranked",
+     "why": "#8 on our list, loses 23.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 18396,
+     "name": "Mind Carver",
+     "status": "ranked",
+     "why": "#14 on our list, loses 30.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 15941,
+     "name": "High Councillor's Scepter",
+     "status": "rule",
+     "why": "goes in offhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 15283,
+     "name": "Lunar Wand",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Warlock PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#11 on our list, loses 20.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 13386,
+     "name": "Archivist Cape",
+     "status": "ranked",
+     "why": "#8 on our list, loses 11.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 10136,
+     "name": "High Councillor's Bracers",
+     "status": "ranked",
+     "why": "#7 on our list, loses 4.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20220,
+     "name": "Ironbark Staff",
+     "status": "ranked",
+     "why": "#16 on our list, loses 35.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 944,
+     "name": "Elemental Mage Staff",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 280082,
+     "name": "Staff of Sorrow",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 11904,
+     "name": "Spirit of Aquementas",
+     "status": "ranked",
+     "why": "#9 on our list, loses 21.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "demonology",
+       7
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

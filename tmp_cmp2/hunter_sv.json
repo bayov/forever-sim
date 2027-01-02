@@ -1,0 +1,6666 @@
+{
+ "spec": "hunter_sv",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "d7d46be407224ab2",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "1 old, partial or pre-raid sets were left out"
+ ],
+ "flaggedOut": 1,
+ "lists": [
+  {
+   "list": "ui/hunter/bis/level60_phase1_hunter_sv.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1163.79,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.18,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1165.87,
+    "ours": 1163.79,
+    "se": 0.18,
+    "diff": -2.08,
+    "listSim": "d5d7997c228a",
+    "simCommitsSince": 55
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 57,
+   "seconds": 389.2,
+   "sets": [
+    {
+     "source": "wowhead.com/forever",
+     "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
+     "date": "2026-12-31",
+     "variant": "hunter_sv",
+     "faction": null,
+     "notes": "Wowhead Forever guide, first table of each slot (rank labels BiS, Great, Good, Pre-BiS in page order). Horde id first where a row gives both sides. | page phase label: Phase 1 (page title: Best in Slot, WoW: Forever) | id fixes: Classic id replaced by the Forever copy: 22673 -> 237824; faction twin: Highlander's Chain Girdle 20043 -> 20150",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "offhand",
+       "id": 18202,
+       "name": "Eskhandar's Left Claw"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1150.29,
+       "blocks": 3,
+       "diff": -13.51,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1150.29,
+       "blocks": 3,
+       "diff": -13.51,
+       "se": 0.15,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverwow.gg",
+     "url": "https://foreverwow.gg/huntersurvival/",
+     "date": "2027-01-01",
+     "variant": "huntersurvival",
+     "faction": null,
+     "notes": "site computes the ranking from its own stat weights (top 10 per slot), rebuilt daily, game build 1.60.1.71619 | page phase label: Level 60 (raid + dungeon, daily computed ranking) | id fixes: Classic id replaced by the Forever copy: Champion's Chain Helm 23251 -> 227067, Lieutenant Commander's Chain Helm 23306 -> 227066, Beastmaster's Tunic 22060 -> 226886, Outrider's Chain Leggings 22673 -> 237824, Sentinel's Chain Leggings 22748 -> 237819, Legionnaire's Chain Legguards 22875 -> 227073; faction twin: Theramore Pauldrons 271955 -> 272105, Theramore Epaulets 271956 -> 272106, Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 17068,
+       "name": "Deathbringer"
+      },
+      {
+       "slot": "offhand",
+       "id": 18202,
+       "name": "Eskhandar's Left Claw"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 252605,
+        "name": "Black Dragonscale Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 18371,
+        "name": "Mindtap Talisman"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1103.96,
+       "blocks": 1,
+       "diff": -59.24,
+       "se": 0.24,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1103.96,
+       "blocks": 1,
+       "diff": -59.24,
+       "se": 0.24,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "foreverchanges.pro",
+     "url": "https://foreverchanges.pro/bis/level-60/hunter/pve-raid",
+     "date": null,
+     "variant": "Hunter PvE, Tier 1 raid",
+     "faction": null,
+     "notes": "site data through the Dec 22 hotfix, build 71619, page shows no own date; unconfirmed (datamined) rows dropped; both factions mixed | page gives one list for several specs, repeated under each | page phase label: Tier 1 raid | id fixes: faction twin: Cleansed Vilebranch Medallion 270275 -> 19120 | unmatched: trinket: Blackmaw Chopper (id 278669) [listed under trinket but db type is 13]",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "mainhand",
+       "id": 17068,
+       "name": "Deathbringer"
+      },
+      {
+       "slot": "offhand",
+       "id": 18202,
+       "name": "Eskhandar's Left Claw"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "trinket",
+       "id": 278669,
+       "name": "Blackmaw Chopper",
+       "why": "listed under trinket but db type is 13"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278951,
+        "name": "Darklash Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278553,
+        "name": "Prestor's Stride",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 272408,
+        "name": "Cutthroat's Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 18537,
+        "name": "Counterattack Lodestone"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278302,
+        "name": "Crown of the Crescent Hunt",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 252483,
+        "name": "Dawn Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278435,
+        "name": "Bands of the Abyss",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278951,
+        "name": "Darklash Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 278553,
+        "name": "Prestor's Stride",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 272408,
+        "name": "Cutthroat's Signet"
+       },
+       {
+        "slot": "trinket",
+        "id": 18537,
+        "name": "Counterattack Lodestone"
+       },
+       {
+        "slot": "trinket",
+        "id": 278939,
+        "name": "The Hanging Thread"
+       },
+       {
+        "slot": "mainhand",
+        "id": 17068,
+        "name": "Deathbringer",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 18202,
+        "name": "Eskhandar's Left Claw",
+        "enchant": 2564
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1047.76,
+       "blocks": 1,
+       "diff": -115.44,
+       "se": 0.24,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1047.76,
+       "blocks": 1,
+       "diff": -115.44,
+       "se": 0.24,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/survival-hunter",
+     "date": "2026-12-30",
+     "variant": "Survival",
+     "faction": null,
+     "notes": "No enchants listed. | page phase label: Phase 1 (Tier 1 raid) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824 | unmatched: mainhand: Temerabor [not in db]",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "mainhand",
+       "id": null,
+       "name": "Temerabor",
+       "why": "not in our database"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278219,
+        "name": "Featherstorm Longbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278219,
+        "name": "Featherstorm Longbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1013.98,
+       "blocks": 1,
+       "diff": -149.22,
+       "se": 0.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1013.98,
+       "blocks": 1,
+       "diff": -149.22,
+       "se": 0.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 991.1,
+         "blocks": 1,
+         "diff": -172.1,
+         "se": 0.33,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 991.1,
+         "blocks": 1,
+         "diff": -172.1,
+         "se": 0.33,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "forever.bisbeard.com",
+     "url": "https://forever.bisbeard.com/guides/hunter-phase-1-bis",
+     "date": "2026-12-31",
+     "variant": "Survival",
+     "faction": null,
+     "notes": "Guide site. Same list as the separate Survival page. | page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824",
+     "also": [
+      {
+       "source": "forever.bisbeard.com",
+       "url": "https://forever.bisbeard.com/guides/survival-hunter-phase-1-bis",
+       "date": "2026-12-31",
+       "variant": "Survival",
+       "faction": null,
+       "notes": "Separate Survival page, same picks as the combined page. Enchant names generic. | page phase label: Phase 1 raid | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824",
+       "version": "with the raid versions",
+       "skipped": [],
+       "filled": [],
+       "replaced": [],
+       "unwearable": []
+      }
+     ],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278935,
+        "name": "Scarletfang Vest",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 278945,
+        "name": "The Uncertain Circle"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1011.29,
+       "blocks": 1,
+       "diff": -151.91,
+       "se": 0.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1011.29,
+       "blocks": 1,
+       "diff": -151.91,
+       "se": 0.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 995.19,
+         "blocks": 1,
+         "diff": -168.01,
+         "se": 0.33,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 995.19,
+         "blocks": 1,
+         "diff": -168.01,
+         "se": 0.33,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "wowtbc.gg",
+     "url": "https://wowtbc.gg/warcraftforever/bis-list/survival-hunter/",
+     "date": null,
+     "variant": "survival-hunter",
+     "faction": null,
+     "notes": "t1 list of the page (pre-raid lists ignored); page shows no date | page phase label: Phase 1 (t1 list) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824; faction twin: Cleansed Vilebranch Medallion 270275 -> 19120",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278259,
+        "name": "Phantom Commander Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 278205,
+        "name": "Longwatch Handguards",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1008.45,
+       "blocks": 1,
+       "diff": -154.75,
+       "se": 0.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1008.45,
+       "blocks": 1,
+       "diff": -154.75,
+       "se": 0.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "skycoach.gg",
+     "url": "https://skycoach.gg/blog/wow-forever/articles/phase-1-bis-gear-guide",
+     "date": "2026-12-30",
+     "variant": "Survival",
+     "faction": null,
+     "notes": "No enchants. | page phase label: Phase 1",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 19325,
+        "name": "Don Julio's Band"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278219,
+        "name": "Featherstorm Longbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278499,
+        "name": "Kindred Bands",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 19325,
+        "name": "Don Julio's Band"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278614,
+        "name": "Strataspike",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278219,
+        "name": "Featherstorm Longbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1004.51,
+       "blocks": 1,
+       "diff": -158.69,
+       "se": 0.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1004.51,
+       "blocks": 1,
+       "diff": -158.69,
+       "se": 0.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 997.69,
+         "blocks": 1,
+         "diff": -165.51,
+         "se": 0.33,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 997.69,
+         "blocks": 1,
+         "diff": -165.51,
+         "se": 0.33,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 252605,
+     "name": "Black Dragonscale Helm",
+     "status": "ranked",
+     "why": "#2 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1151.58,
+      "blocks": 1,
+      "diff": -11.62,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 280898,
+     "name": "Wildstalker's Helm",
+     "status": "ranked",
+     "why": "#4 on our list, loses 16.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1146.38,
+      "blocks": 1,
+      "diff": -16.82,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278271,
+     "name": "Seed of Unreason",
+     "status": "ranked",
+     "why": "#3 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1154.23,
+      "blocks": 1,
+      "diff": -8.97,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 278298,
+     "name": "Skywarden Pendant",
+     "status": "ranked",
+     "why": "#7 on our list, loses 15.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 273902,
+     "name": "Wildstalker's Spaulders",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280897,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1159.74,
+      "blocks": 1,
+      "diff": -3.46,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272105,
+     "name": "Darkspear Pauldrons",
+     "status": "ranked",
+     "why": "#4 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278259,
+     "name": "Phantom Commander Cloak",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.7",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1161.41,
+      "blocks": 1,
+      "diff": -1.79,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278917,
+     "name": "Drape of the Black March",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278935,
+     "name": "Scarletfang Vest",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1163.96,
+      "blocks": 3,
+      "diff": 0.17,
+      "se": 0.12,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1159.75,
+      "blocks": 1,
+      "diff": -3.45,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 278275,
+     "name": "Cuirass of the Broken Oath",
+     "status": "ranked",
+     "why": "#5 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.9",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1160.44,
+      "blocks": 1,
+      "diff": -2.76,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278205,
+     "name": "Longwatch Handguards",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1161.49,
+      "blocks": 1,
+      "diff": -1.71,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 273901,
+     "name": "Wildstalker's Gauntlets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280893,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1160.39,
+      "blocks": 1,
+      "diff": -2.81,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.0",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278951,
+     "name": "Darklash Girdle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.4",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1157.71,
+      "blocks": 1,
+      "diff": -5.49,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278965,
+     "name": "Lover's Guile",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278436,
+     "name": "Leggings of Borrowed Flesh",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1161.32,
+      "blocks": 1,
+      "diff": -1.88,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 237824,
+     "name": "Outrider's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22673,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1171.2,
+      "blocks": 3,
+      "diff": 7.4,
+      "se": 0.12,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 273900,
+     "name": "Wildstalker's Legguards",
+     "status": "ranked",
+     "why": "#4 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280895,
+       72
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273903,
+     "name": "Wildstalker's Greaves",
+     "status": "ranked",
+     "why": "#4 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280894,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1150.48,
+      "blocks": 1,
+      "diff": -12.72,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278444,
+     "name": "Boots of Emerald Lightning",
+     "status": "ranked",
+     "why": "#2 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1151.52,
+      "blocks": 1,
+      "diff": -11.68,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278433,
+     "name": "Loop of Lingering Echoes",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1161.48,
+      "blocks": 1,
+      "diff": -1.72,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       4
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1160.58,
+      "blocks": 1,
+      "diff": -2.62,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "swap": {
+      "score": 1154.68,
+      "blocks": 1,
+      "diff": -8.52,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270275,
+     "name": "Cleansed Vilebranch Medallion",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       4
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278614,
+     "name": "Strataspike",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1033.87,
+      "blocks": 1,
+      "diff": -129.33,
+      "se": 0.33,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278678,
+     "name": "Drazhuul, Harvester of Empires",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278217,
+     "name": "Wyr'raendor, the Rotcleaver",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278957,
+     "name": "Buriza-Do Kyanon",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1158.82,
+      "blocks": 1,
+      "diff": -4.38,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278219,
+     "name": "Featherstorm Longbow",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 21 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "swap": {
+      "score": 1153.27,
+      "blocks": 1,
+      "diff": -9.93,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 278666,
+     "name": "Crystalstring Hornbow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280897,
+     "name": "Wildstalker's Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273902,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280893,
+     "name": "Wildstalker's Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       2
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       2
+      ],
+      [
+       "skycoach.gg",
+       "Survival raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273901,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280895,
+     "name": "Wildstalker's Legguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       3
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Survival raid version",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273900,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "forever.bisbeard.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "skycoach.gg",
+       "Survival raid version",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival raid version",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273903,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1161.56,
+      "blocks": 1,
+      "diff": -1.64,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280896,
+     "name": "Wildstalker's Breastplate",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "skycoach.gg",
+       "Survival",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Survival",
+       1
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       1
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278302,
+     "name": "Crown of the Crescent Hunt",
+     "status": "ranked",
+     "why": "#5 on our list, loses 16.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       4
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1146.76,
+      "blocks": 1,
+      "diff": -16.44,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278410,
+     "name": "Spaulders of the King's Hunt",
+     "status": "ranked",
+     "why": "#5 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278930,
+     "name": "Stillwater Striders",
+     "status": "ranked",
+     "why": "#3 on our list, loses 12.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "ranked",
+     "why": "#7 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       5
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1156.91,
+      "blocks": 1,
+      "diff": -6.29,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "status": "ranked",
+     "why": "#11 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       6
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1154.96,
+      "blocks": 1,
+      "diff": -8.24,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 18537,
+     "name": "Counterattack Lodestone",
+     "status": "ranked",
+     "why": "#7 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1149.08,
+      "blocks": 1,
+      "diff": -14.12,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278669,
+     "name": "Blackmaw Chopper",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       2
+      ],
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278661,
+     "name": "Hexcalibur",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Survival",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278237,
+     "name": "Mask of Festering Madness",
+     "status": "ranked",
+     "why": "#7 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278972,
+     "name": "Hood of Fractured Halls",
+     "status": "ranked",
+     "why": "#6 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 226887,
+     "name": "Beastmaster's Cap",
+     "status": "ranked",
+     "why": "#13 on our list, loses 24.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 279253,
+     "name": "Outlaw's Collar",
+     "status": "ranked",
+     "why": "#8 on our list, loses 20.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "ranked",
+     "why": "#8 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       2
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1145.88,
+      "blocks": 1,
+      "diff": -17.32,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 18404,
+     "name": "Onyxia Tooth Pendant",
+     "status": "ranked",
+     "why": "#5 on our list, loses 14.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22340,
+     "name": "Pendant of Celerity",
+     "status": "ranked",
+     "why": "#13 on our list, loses 22.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22150,
+     "name": "Beads of Ogre Might",
+     "status": "ranked",
+     "why": "#11 on our list, loses 21.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 271956,
+     "name": "Theramore Epaulets",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278421,
+     "name": "Spaulders of Lost Paths",
+     "status": "ranked",
+     "why": "#13 on our list, loses 20.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278925,
+     "name": "Skullforged Pauldrons",
+     "status": "ranked",
+     "why": "#7 on our list, loses 16.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278660,
+     "name": "Twin Fang Mantle",
+     "status": "ranked",
+     "why": "#6 on our list, loses 16.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 12927,
+     "name": "Truestrike Shoulders",
+     "status": "ranked",
+     "why": "#19 on our list, loses 22.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 272414,
+     "name": "Howler's Furs",
+     "status": "ranked",
+     "why": "#10 on our list, loses 6.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#7 on our list, loses 5.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
+     "status": "ranked",
+     "why": "#6 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278215,
+     "name": "Drape of the Black Thorn",
+     "status": "ranked",
+     "why": "#3 on our list, loses 1.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 20068,
+     "name": "Deathguard's Cloak",
+     "status": "ranked",
+     "why": "#9 on our list, loses 5.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278509,
+     "name": "Vest of the Lightless Sky",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278449,
+     "name": "Tunic of the Restless",
+     "status": "ranked",
+     "why": "#14 on our list, loses 16.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278544,
+     "name": "Wildfang Chainmail",
+     "status": "ranked",
+     "why": "#10 on our list, loses 14.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 12757,
+     "name": "Breastplate of Bloodthirst",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278502,
+     "name": "Stillwind's Bindings",
+     "status": "ranked",
+     "why": "#7 on our list, loses 9.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278435,
+     "name": "Bands of the Abyss",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "swap": {
+      "score": 1154.67,
+      "blocks": 1,
+      "diff": -8.53,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 19587,
+     "name": "Forest Stalker's Bracers",
+     "status": "ranked",
+     "why": "#5 on our list, loses 8.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19589,
+       55
+      ],
+      [
+       19590,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278473,
+     "name": "Sky-Shorn Bracers",
+     "status": "ranked",
+     "why": "#9 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 13211,
+     "name": "Slashclaw Bracers",
+     "status": "ranked",
+     "why": "#22 on our list, loses 14.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13963,
+     "name": "Voone's Vice Grips",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 25 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278390,
+     "name": "Godhunter Grips",
+     "status": "ranked",
+     "why": "#10 on our list, loses 13.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 271948,
+     "name": "Theramore Gloves",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       271949,
+       55
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 18349,
+     "name": "Gauntlets of Accuracy",
+     "status": "ranked",
+     "why": "#22 on our list, loses 18.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 22232,
+     "name": "Marksman's Girdle",
+     "status": "ranked",
+     "why": "#12 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278256,
+     "name": "Belt of Endless Marches",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272397,
+     "name": "Ranger's Belt",
+     "status": "ranked",
+     "why": "#10 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "ranked",
+     "why": "#11 on our list, loses 16.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 18393,
+     "name": "Warpwood Binding",
+     "status": "ranked",
+     "why": "#7 on our list, loses 14.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278553,
+     "name": "Prestor's Stride",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       1
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ],
+     "swap": {
+      "score": 1149.96,
+      "blocks": 1,
+      "diff": -13.24,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278294,
+     "name": "Dusksong Dungarees",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 18736,
+     "name": "Plaguehound Leggings",
+     "status": "ranked",
+     "why": "#8 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279488,
+     "name": "Nightsaber Leggings",
+     "status": "ranked",
+     "why": "#10 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278919,
+     "name": "Pulsewalker Boots",
+     "status": "ranked",
+     "why": "#5 on our list, loses 13.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278211,
+     "name": "Grovewalker Treads",
+     "status": "ranked",
+     "why": "#7 on our list, loses 17.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 13967,
+     "name": "Windreaver Greaves",
+     "status": "ranked",
+     "why": "#9 on our list, loses 19.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278480,
+     "name": "Foreststalker Treads",
+     "status": "ranked",
+     "why": "#6 on our list, loses 15.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275981,
+     "name": "Warden's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#6 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 275976,
+     "name": "Watcher's Signet of Ferocity",
+     "status": "ranked",
+     "why": "#9 on our list, loses 7.7",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 27 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       3
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "not modelled: Use"
+    },
+    {
+     "slot": "trinket",
+     "id": 260205,
+     "name": "Highborne Research Tablet",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "ranked",
+     "why": "#16 on our list, loses 17.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278990,
+     "name": "Left Tusk of Umbrinoth",
+     "status": "ranked",
+     "why": "#18 on our list, loses 18.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "status": "ranked",
+     "why": "#10 on our list, loses 15.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ],
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "ranked",
+     "why": "#21 on our list, loses 18.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 13285,
+     "name": "The Blackrock Slicer",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 12784,
+     "name": "Arcanite Reaper",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278478,
+     "name": "Temerabor, Greatsword of Reckoning",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 26 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 12651,
+     "name": "Blackcrow",
+     "status": "ranked",
+     "why": "#15 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 280020,
+     "name": "Deep Jungle Rifle",
+     "status": "ranked",
+     "why": "#9 on our list, loses 3.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       6
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 2099,
+     "name": "Dwarven Hand Cannon",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 21 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 18680,
+     "name": "Ancient Bone Bow",
+     "status": "ranked",
+     "why": "#5 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "wowtbc.gg",
+       "survival-hunter",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 227067,
+     "name": "Champion's Chain Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1149.16,
+      "blocks": 1,
+      "diff": -14.04,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 227066,
+     "name": "Lieutenant Commander's Chain Helm",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1149.16,
+      "blocks": 1,
+      "diff": -14.04,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 19491,
+     "name": "Amulet of the Darkmoon",
+     "status": "ranked",
+     "why": "#10 on our list, loses 18.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 22659,
+     "name": "Medallion of the Dawn",
+     "status": "rule",
+     "why": "Quest: Epic Armaments of Battle - Friend of the Dawn \u00b7 not in Forever: Quartermaster Miranda Breechlock has no quests (user, Nov 26)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 18205,
+     "name": "Eskhandar's Collar",
+     "status": "ranked",
+     "why": "#2 on our list, loses 6.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 272106,
+     "name": "Darkspear Epaulets",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278514,
+     "name": "Shroud of Bygone Thrones",
+     "status": "ranked",
+     "why": "#8 on our list, loses 5.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 226886,
+     "name": "Beastmaster's Tunic",
+     "status": "ranked",
+     "why": "#7 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278973,
+     "name": "Warhide Vest",
+     "status": "ranked",
+     "why": "#15 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 226885,
+     "name": "Beastmaster's Bindings",
+     "status": "ranked",
+     "why": "#13 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278923,
+     "name": "Grips of Tortured Worlds",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278655,
+     "name": "Felclaw Gauntlets",
+     "status": "ranked",
+     "why": "#12 on our list, loses 14.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 279257,
+     "name": "Mourning Handguards",
+     "status": "ranked",
+     "why": "#14 on our list, loses 15.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278616,
+     "name": "Winterhide Cinch",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237819,
+     "name": "Sentinel's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       3
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22748,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1171.2,
+      "blocks": 3,
+      "diff": 7.4,
+      "se": 0.12,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 227073,
+     "name": "Legionnaire's Chain Legguards",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ]
+     ],
+     "hidden": "classic",
+     "swap": {
+      "score": 1155.03,
+      "blocks": 1,
+      "diff": -8.17,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278503,
+     "name": "Boots of Hidden Tracks",
+     "status": "ranked",
+     "why": "#10 on our list, loses 19.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226881,
+     "name": "Beastmaster's Treads",
+     "status": "ranked",
+     "why": "#11 on our list, loses 21.6",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278311,
+     "name": "Ring of Last Light",
+     "status": "ranked",
+     "why": "#5 on our list, loses 3.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 18371,
+     "name": "Mindtap Talisman",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1136.52,
+      "blocks": 1,
+      "diff": -26.68,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278939,
+     "name": "The Hanging Thread",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       2
+      ],
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       2
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1149.08,
+      "blocks": 1,
+      "diff": -14.12,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 280071,
+     "name": "Flamebreak Talisman",
+     "status": "ranked",
+     "why": "#23 on our list, loses 19.7",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       4
+      ],
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272842,
+     "name": "Premier Grand Marshal's Repeater",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 22656,
+     "name": "The Purifier",
+     "status": "rule",
+     "why": "phase 3: Classic phase 6 content",
+     "obtainable": false,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 279273,
+     "name": "Hyper Deluxe Sniper Rifle Mk XVII",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1153.73,
+      "blocks": 1,
+      "diff": -9.47,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 19107,
+     "name": "Bloodseeker",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.5",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverwow.gg",
+       "huntersurvival",
+       8
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 279515,
+     "name": "Howling Peak Helm",
+     "status": "ranked",
+     "why": "#12 on our list, loses 24.3",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 18421,
+     "name": "Backwood Helm",
+     "status": "ranked",
+     "why": "#10 on our list, loses 23.1",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 18742,
+     "name": "Stratholme Militia Shoulderguard",
+     "status": "ranked",
+     "why": "#17 on our list, loses 21.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 18375,
+     "name": "Bracers of the Eclipse",
+     "status": "ranked",
+     "why": "#11 on our list, loses 10.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 18368,
+     "name": "Gordok's Gloves",
+     "status": "ranked",
+     "why": "#11 on our list, loses 14.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 12903,
+     "name": "Legguards of the Chromatic Defier",
+     "status": "ranked",
+     "why": "#9 on our list, loses 15.4",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 260217,
+     "name": "Eagle's Head Signet",
+     "status": "ranked",
+     "why": "#14 on our list, loses 9.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 18473,
+     "name": "Royal Seal of Eldre'Thalas",
+     "status": "ranked",
+     "why": "#15 on our list, loses 17.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 18738,
+     "name": "Carapace Spine Crossbow",
+     "status": "ranked",
+     "why": "#21 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "foreverchanges.pro",
+       "Hunter PvE, Tier 1 raid",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#9 on our list, loses 21.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278475,
+     "name": "Gorget of Remorse",
+     "status": "ranked",
+     "why": "#4 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "ranked",
+     "why": "#12 on our list, loses 20.0",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 252484,
+     "name": "Timbermaw Tunic",
+     "status": "ranked",
+     "why": "#6 on our list, loses 10.8",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "ranked",
+     "why": "#8 on our list, loses 13.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 278941,
+     "name": "Songwood Grasps",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.3",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 20150,
+     "name": "Defiler's Chain Girdle",
+     "status": "ranked",
+     "why": "#8 on our list, loses 14.5",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "ilvl": 63,
+     "sameName": [
+      [
+       20151,
+       53
+      ],
+      [
+       20152,
+       33
+      ],
+      [
+       20153,
+       43
+      ]
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 278414,
+     "name": "Miststalker Leggings",
+     "status": "ranked",
+     "why": "#12 on our list, loses 16.9",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278266,
+     "name": "Legionstriders",
+     "status": "ranked",
+     "why": "#8 on our list, loses 19.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1155.84,
+      "blocks": 1,
+      "diff": -7.36,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280032,
+     "name": "Bolt's Charged Eyeball",
+     "status": "ranked",
+     "why": "#14 on our list, loses 17.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 17068,
+     "name": "Deathbringer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "PvP rank gear: a separate honor grind, left out as before (open: does ruling 2 let it in?)",
+     "obtainable": false,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278218,
+     "name": "Rumination",
+     "status": "ranked",
+     "why": "#8 on our list, loses 42.4",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278224,
+     "name": "Yjn'raathma, Sword of the Still Wind",
+     "status": "ranked",
+     "why": "#3 on our list, loses 24.1",
+     "obtainable": true,
+     "on": [
+      [
+       "wowhead.com/forever",
+       "hunter_sv",
+       6
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

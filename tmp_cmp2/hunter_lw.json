@@ -1,0 +1,1168 @@
+{
+ "spec": "hunter_lw",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "4fcf0e25f4eb40f5",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/hunter/bis/level60_phase1_hunter_lw.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1152.05,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.17,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1153.05,
+    "ours": 1152.05,
+    "se": 0.17,
+    "diff": -1.0,
+    "listSim": "96c4c351e72d+",
+    "simCommitsSince": 15
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 7,
+   "seconds": 66.1,
+   "sets": [
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/marksmanship-hunter-turret",
+     "date": "2026-12-30",
+     "variant": "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+     "faction": null,
+     "notes": "Page labelled turret, reference build MM 5/41/5 with Lone Wolf 1/1. No enchants. | page phase label: Phase 1 (Tier 1 raid) | id fixes: Classic id replaced by the Forever copy: Outrider's Chain Leggings 22673 -> 237824",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280898,
+        "name": "Wildstalker's Helm",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278271,
+        "name": "Seed of Unreason",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280897,
+        "name": "Wildstalker's Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278962,
+        "name": "Omenfur Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280896,
+        "name": "Wildstalker's Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280893,
+        "name": "Wildstalker's Gauntlets",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278436,
+        "name": "Leggings of Borrowed Flesh",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280894,
+        "name": "Wildstalker's Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278669,
+        "name": "Blackmaw Chopper",
+        "enchant": 2646
+       },
+       {
+        "slot": "ranged",
+        "id": 278957,
+        "name": "Buriza-Do Kyanon",
+        "enchant": 8720
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1152.05,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.04,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1152.05,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.04,
+       "verdict": "tie"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 1121.83,
+         "blocks": 1,
+         "diff": -30.02,
+         "se": 0.21,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 1121.83,
+         "blocks": 1,
+         "diff": -30.02,
+         "se": 0.21,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280898,
+     "name": "Wildstalker's Helm",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 252605,
+     "name": "Black Dragonscale Helm",
+     "status": "ranked",
+     "why": "#2 on our list, loses 13.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278488,
+     "name": "Thaloruun, Crown of the Wild King",
+     "status": "ranked",
+     "why": "#4 on our list, loses 21.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278302,
+     "name": "Crown of the Crescent Hunt",
+     "status": "ranked",
+     "why": "#5 on our list, loses 22.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278271,
+     "name": "Seed of Unreason",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 279498,
+     "name": "Locket of Forbidden Love",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 6.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 273902,
+     "name": "Wildstalker's Spaulders",
+     "status": "ranked",
+     "why": "#2 on our list, loses 5.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280897,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1146.73,
+      "blocks": 1,
+      "diff": -5.11,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272105,
+     "name": "Darkspear Pauldrons",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 18204,
+     "name": "Eskhandar's Pelt",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278259,
+     "name": "Phantom Commander Cloak",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280896,
+     "name": "Wildstalker's Breastplate",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278275,
+     "name": "Cuirass of the Broken Oath",
+     "status": "ranked",
+     "why": "#2 on our list, loses 14.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "status": "ranked",
+     "why": "#3 on our list, loses 17.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278499,
+     "name": "Kindred Bands",
+     "status": "ranked",
+     "why": "#2 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 3.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273901,
+     "name": "Wildstalker's Gauntlets",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280893,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1147.66,
+      "blocks": 1,
+      "diff": -4.19,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278205,
+     "name": "Longwatch Handguards",
+     "status": "ranked",
+     "why": "#3 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280209,
+     "name": "Gloves of Stolen Divinity",
+     "status": "ranked",
+     "why": "#4 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278308,
+     "name": "Moonsplitter Cord",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278951,
+     "name": "Darklash Girdle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 11.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278256,
+     "name": "Belt of Endless Marches",
+     "status": "ranked",
+     "why": "#3 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278436,
+     "name": "Leggings of Borrowed Flesh",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 237824,
+     "name": "Outrider's Chain Leggings",
+     "status": "never",
+     "why": "no row in the item pool: a Season of Discovery item, and the hand check doesn't say Forever has it",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "ilvl": 78,
+     "sameName": [
+      [
+       22673,
+       65
+      ]
+     ],
+     "effect": "no tooltip",
+     "hidden": "classic",
+     "swap": {
+      "score": 1147.64,
+      "blocks": 1,
+      "diff": -4.21,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 273900,
+     "name": "Wildstalker's Legguards",
+     "status": "ranked",
+     "why": "#4 on our list, loses 17.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280895,
+       72
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273903,
+     "name": "Wildstalker's Greaves",
+     "status": "ranked",
+     "why": "#2 on our list, loses 14.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280894,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278444,
+     "name": "Boots of Emerald Lightning",
+     "status": "ranked",
+     "why": "#3 on our list, loses 22.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1129.2,
+      "blocks": 1,
+      "diff": -22.64,
+      "se": 0.2,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278930,
+     "name": "Stillwater Striders",
+     "status": "ranked",
+     "why": "#4 on our list, loses 28.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278433,
+     "name": "Loop of Lingering Echoes",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278945,
+     "name": "The Uncertain Circle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 8.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#8 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 18537,
+     "name": "Counterattack Lodestone",
+     "status": "ranked",
+     "why": "#6 on our list, loses 7.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278669,
+     "name": "Blackmaw Chopper",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 278614,
+     "name": "Strataspike",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 280056,
+     "name": "Flameslash Crescent",
+     "status": "ranked",
+     "why": "#4 on our list, loses 18.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278957,
+     "name": "Buriza-Do Kyanon",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278219,
+     "name": "Featherstorm Longbow",
+     "status": "ranked",
+     "why": "#2 on our list, loses 8.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278666,
+     "name": "Crystalstring Hornbow",
+     "status": "ranked",
+     "why": "#3 on our list, loses 16.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 280897,
+     "name": "Wildstalker's Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1) raid version",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273902,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280893,
+     "name": "Wildstalker's Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1) raid version",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273901,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280895,
+     "name": "Wildstalker's Legguards",
+     "status": "ranked",
+     "why": "#2 on our list, loses 13.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1) raid version",
+       3
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273900,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Marksmanship Lone Wolf (5/41/5, Lone Wolf 1/1) raid version",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273903,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3153 @@
+{
+ "spec": "mage_frostfire",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "2156b9201405",
+ "sim": "9d98690a925d9f88",
+ "inputs": "2363777360c61ab6",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [
+  "we have no Horde copy of this list, so Horde sets are scored on the Alliance one"
+ ],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/mage/bis/level60_phase1_mage_frostfire.bis.json",
+   "race": "Human",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 958.14,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.26,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 979.75,
+    "ours": 958.14,
+    "se": 0.26,
+    "diff": -21.61,
+    "listSim": "a8fe1bbe5903",
+    "simCommitsSince": 51
+   },
+   "iters": 20000,
+   "seeds": 3,
+   "entries": 39,
+   "seconds": 106.6,
+   "sets": [
+    {
+     "source": "wowforeverbislist.com",
+     "url": "https://wowforeverbislist.com/raidp1/mage/frostfire/",
+     "date": "2026-12-30",
+     "variant": "Frostfire",
+     "faction": null,
+     "notes": "Labelled Alliance. Partial: only five key pieces read, other slots not extracted. | page phase label: Raid P1",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 279047,
+       "name": "Black Court Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280451,
+       "name": "Manaflare Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 12930,
+       "name": "Briarwood Reed"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 12930,
+        "name": "Briarwood Reed"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 949.96,
+       "blocks": 3,
+       "diff": -8.18,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 949.96,
+       "blocks": 3,
+       "diff": -8.18,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 942.73,
+         "blocks": 1,
+         "diff": -15.6,
+         "se": 0.28,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 942.73,
+         "blocks": 1,
+         "diff": -15.6,
+         "se": 0.28,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "warcrafttavern.com",
+     "url": "https://www.warcrafttavern.com/forever/guides/mage-tier-1-bis/",
+     "date": null,
+     "variant": "Mage (all specs, one list)",
+     "faction": null,
+     "notes": "Page lists ranked candidates per slot, first is pick. Trinket 1/2 and ring order are my reading of the ranked list (first two names), not stated picks. Two-hand options: Soulrip Staff, Key to the Kingdom, Parallax. | page gives one list for several specs, repeated under each | page phase label: Tier 1 | id fixes: faction twin: Sageclaw 20070 -> 20214",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278520,
+        "name": "Moonscribe Trousers",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 22268,
+        "name": "Draconic Infused Emblem"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 278520,
+        "name": "Moonscribe Trousers",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 22268,
+        "name": "Draconic Infused Emblem"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 934.58,
+       "blocks": 1,
+       "diff": -23.75,
+       "se": 0.42,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 934.58,
+       "blocks": 1,
+       "diff": -23.75,
+       "se": 0.42,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "zockify.com",
+     "url": "https://www.zockify.com/forever/mage/frostfire/",
+     "date": "2026-12-26",
+     "variant": "Unclear (Horde list on a Frostfire page)",
+     "faction": "Horde",
+     "notes": "Fetched table was a generic Horde list with Eventide Blade, Arcanite Dragonling, Shard of the Scale and Revelation, which look like Classic/SoD picks. Unsure which spec and Forever validity, treat with doubt. | page phase label: Raid BiS | id fixes: Classic id replaced by the Forever copy: Sorcerer's Crown 22065 -> 226935",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 278395,
+        "name": "Band of the Bound Wyrm"
+       },
+       {
+        "slot": "trinket",
+        "id": 16022,
+        "name": "Arcanite Dragonling"
+       },
+       {
+        "slot": "trinket",
+        "id": 17064,
+        "name": "Shard of the Scale"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 932.99,
+       "blocks": 1,
+       "diff": -25.34,
+       "se": 0.43,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 932.99,
+       "blocks": 1,
+       "diff": -25.34,
+       "se": 0.43,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 890.65,
+         "blocks": 1,
+         "diff": -67.68,
+         "se": 0.45,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 890.65,
+         "blocks": 1,
+         "diff": -67.68,
+         "se": 0.45,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [
+      "Arcanite Dragonling (trinket): the sim doesn't model its Use"
+     ],
+     "copies": []
+    },
+    {
+     "source": "mythicsim.com",
+     "url": "https://mythicsim.com/wow-forever/bis/frostfire-mage",
+     "date": "2026-12-30",
+     "variant": "Frostfire",
+     "faction": null,
+     "notes": "Only Frostfire list found with sim ranking. Page engine link labelled 2027-01-01. | FLAG: two agent reads disagreed on hands,legs,shoulder, re-read: page has several sections (1H/2H, Alliance/Horde), merged as alternatives | page phase label: Tier 1 / raid (sim) | id fixes: Classic id replaced by the Forever copy: Sorcerer's Crown 22065 -> 226935",
+     "also": [],
+     "version": "with the raid versions",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278986,
+        "name": "Defiance Waistcord"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278501,
+        "name": "Blackthorne Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278498,
+        "name": "Astraea's Promise"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 11832,
+        "name": "Burst of Knowledge"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1893
+       },
+       {
+        "slot": "wrist",
+        "id": 279047,
+        "name": "Black Court Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 280451,
+        "name": "Manaflare Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 278986,
+        "name": "Defiance Waistcord"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278501,
+        "name": "Blackthorne Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278498,
+        "name": "Astraea's Promise"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 11832,
+        "name": "Burst of Knowledge"
+       },
+       {
+        "slot": "mainhand",
+        "id": 228166,
+        "name": "Key to the Kingdom",
+        "enchant": 1248805
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 908.25,
+       "blocks": 1,
+       "diff": -50.07,
+       "se": 0.48,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 908.25,
+       "blocks": 1,
+       "diff": -50.07,
+       "se": 0.48,
+       "verdict": "loses"
+      }
+     },
+     "other": [
+      {
+       "version": "as linked",
+       "scores": {
+        "listed": {
+         "score": 877.53,
+         "blocks": 1,
+         "diff": -80.79,
+         "se": 0.49,
+         "verdict": "loses"
+        },
+        "obtainable": {
+         "score": 877.53,
+         "blocks": 1,
+         "diff": -80.79,
+         "se": 0.49,
+         "verdict": "loses"
+        }
+       }
+      }
+     ],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280455,
+     "name": "Manaflare Crown",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "status": "ranked",
+     "why": "#6 on our list, loses 30.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278280,
+     "name": "Tempestwing Circlet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 26.5",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 226935,
+     "name": "Sorcerer's Crown",
+     "status": "ranked",
+     "why": "#3 on our list, loses 27.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "head",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "status": "ranked",
+     "why": "#10 on our list, loses 38.1",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 22403,
+     "name": "Nacreous Shell Necklace",
+     "status": "ranked",
+     "why": "#7 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "status": "ranked",
+     "why": "#18 on our list, loses 17.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280454,
+     "name": "Manaflare Mantle",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire raid version",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page) raid version",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273906,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278441,
+     "name": "Dreamless Sky Epaulets",
+     "status": "ranked",
+     "why": "#5 on our list, loses 26.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 226936,
+     "name": "Sorcerer's Mantle",
+     "status": "ranked",
+     "why": "#14 on our list, loses 36.8",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 19050,
+     "name": "Mantle of the Timbermaw",
+     "status": "ranked",
+     "why": "#6 on our list, loses 30.2",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278539,
+     "name": "Astral Veil",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 955.91,
+      "blocks": 1,
+      "diff": -2.42,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 17078,
+     "name": "Sapphiron Drape",
+     "status": "ranked",
+     "why": "#4 on our list, loses 6.2",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 280450,
+     "name": "Manaflare Robes",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278236,
+     "name": "Robe of Withered Boughs",
+     "status": "ranked",
+     "why": "#4 on our list, loses 29.9",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "status": "ranked",
+     "why": "#3 on our list, loses 26.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "status": "ranked",
+     "why": "#6 on our list, loses 33.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 14152,
+     "name": "Robe of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 22.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 954.66,
+      "blocks": 1,
+      "diff": -3.67,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 226929,
+     "name": "Sorcerer's Bindings",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 278210,
+     "name": "Moonwake Bands",
+     "status": "ranked",
+     "why": "#5 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 19595,
+     "name": "Dryad's Wrist Bindings",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "ilvl": 65,
+     "sameName": [
+      [
+       19596,
+       55
+      ],
+      [
+       19597,
+       45
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 280451,
+     "name": "Manaflare Gloves",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273905,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 226930,
+     "name": "Sorcerer's Gauntlets",
+     "status": "ranked",
+     "why": "#9 on our list, loses 31.9",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 13253,
+     "name": "Hands of Power",
+     "status": "ranked",
+     "why": "#7 on our list, loses 30.5",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 956.72,
+      "blocks": 1,
+      "diff": -1.61,
+      "se": 0.28,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278659,
+     "name": "Webwoven Sash",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 278428,
+     "name": "Cincture of Possession",
+     "status": "ranked",
+     "why": "#3 on our list, loses 8.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "status": "ranked",
+     "why": "#6 on our list, loses 10.0",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278520,
+     "name": "Moonscribe Trousers",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280453,
+     "name": "Manaflare Pants",
+     "status": "ranked",
+     "why": "#4 on our list, loses 2.8",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire raid version",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page) raid version",
+       1
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273904,
+       60
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 956.91,
+      "blocks": 1,
+      "diff": -1.42,
+      "se": 0.24,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 278389,
+     "name": "Wildweave Pants",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278934,
+     "name": "Dreadspun Legwraps",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.3",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280452,
+     "name": "Manaflare Boots",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page) raid version",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273907,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 226931,
+     "name": "Sorcerer's Sandals",
+     "status": "ranked",
+     "why": "#4 on our list, loses 30.2",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 22231,
+     "name": "Kayser's Boots of Precision",
+     "status": "ranked",
+     "why": "#22 on our list, loses 41.5",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278395,
+     "name": "Band of the Bound Wyrm",
+     "status": "ranked",
+     "why": "#17 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 948.91,
+      "blocks": 1,
+      "diff": -9.41,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "status": "ranked",
+     "why": "#16 on our list, loses 8.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "status": "ranked",
+     "why": "#22 on our list, loses 11.4",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "status": "ranked",
+     "why": "#8 on our list, loses 3.1",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 956.28,
+      "blocks": 1,
+      "diff": -2.05,
+      "se": 0.4,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "status": "ranked",
+     "why": "#10 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 954.93,
+      "blocks": 1,
+      "diff": -3.4,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278476,
+     "name": "Bark of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 947.0,
+      "blocks": 1,
+      "diff": -11.33,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "status": "ranked",
+     "why": "#4 on our list, loses 0.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       5
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       6
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 17064,
+     "name": "Shard of the Scale",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       6
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 949.84,
+      "blocks": 1,
+      "diff": -8.48,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 278419,
+     "name": "Old Gloomlurker Eye",
+     "status": "ranked",
+     "why": "#26 on our list, loses 11.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "status": "ranked",
+     "why": "#6 on our list, loses 1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       8
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278221,
+     "name": "Eventide Blade",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278454,
+     "name": "Astralthorn Dagger",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 22383,
+     "name": "Sageblade",
+     "status": "rule",
+     "why": "phase 3: hand check: Blacksmithing craft, plans from Ysondre and Taerar, world bosses",
+     "obtainable": false,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 20214,
+     "name": "Mindfang",
+     "status": "rule",
+     "why": "only the other faction gets it (content)",
+     "obtainable": false,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 17067,
+     "name": "Ancient Cornerstone Grimoire",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 19315,
+     "name": "Therazane's Touch",
+     "status": "ranked",
+     "why": "#4 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 18316,
+     "name": "Obsidian Bauble",
+     "status": "ranked",
+     "why": "#3 on our list, loses 19.1",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "offhand",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "status": "ranked",
+     "why": "#5 on our list, loses 23.2",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "status": "ranked",
+     "why": "#4 on our list, loses 9.6",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       1
+      ],
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 949.21,
+      "blocks": 1,
+      "diff": -9.11,
+      "se": 0.41,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
+     "status": "ranked",
+     "why": "#6 on our list, loses 12.7",
+     "obtainable": true,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 249385,
+     "name": "Brilliant Wand",
+     "status": "rule",
+     "why": "needs Enchanting to make, and it binds on pickup",
+     "obtainable": false,
+     "on": [
+      [
+       "warcrafttavern.com",
+       "Mage (all specs, one list)",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "head",
+     "id": 278247,
+     "name": "Hood of Twisted Renewal",
+     "status": "ranked",
+     "why": "#4 on our list, loses 29.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278913,
+     "name": "Umbrinoth's Heart",
+     "status": "ranked",
+     "why": "#6 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280454,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 954.78,
+      "blocks": 1,
+      "diff": -3.55,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "status": "ranked",
+     "why": "#3 on our list, loses 19.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "shoulder",
+     "id": 278263,
+     "name": "Spritewing Mantle",
+     "status": "ranked",
+     "why": "#7 on our list, loses 31.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 280205,
+     "name": "Cloak of Wild Majesty",
+     "status": "ranked",
+     "why": "#8 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 279047,
+     "name": "Black Court Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 273905,
+     "name": "Manaflare Gloves",
+     "status": "ranked",
+     "why": "#2 on our list, loses 4.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280451,
+       70
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 954.77,
+      "blocks": 1,
+      "diff": -3.55,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "status": "ranked",
+     "why": "#3 on our list, loses 12.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 946.26,
+      "blocks": 1,
+      "diff": -12.07,
+      "se": 0.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 14146,
+     "name": "Gloves of Spell Mastery",
+     "status": "rule",
+     "why": "phase 3: hand check: Tailoring 295 \u00b7 pattern drops only from raid and world bosses \u00b7 10 Mooncloth",
+     "obtainable": false,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278508,
+     "name": "Last Seer's Handwraps",
+     "status": "ranked",
+     "why": "#18 on our list, loses 34.6",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278986,
+     "name": "Defiance Waistcord",
+     "status": "ranked",
+     "why": "#4 on our list, loses 8.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 950.77,
+      "blocks": 1,
+      "diff": -7.56,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 278272,
+     "name": "Belt of Restorative Gales",
+     "status": "ranked",
+     "why": "#5 on our list, loses 9.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 279491,
+     "name": "Stagspeaker Sash",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 941.01,
+      "blocks": 1,
+      "diff": -17.32,
+      "se": 0.23,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 273904,
+     "name": "Manaflare Pants",
+     "status": "ranked",
+     "why": "#5 on our list, loses 6.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280453,
+       72
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 953.02,
+      "blocks": 1,
+      "diff": -5.31,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278501,
+     "name": "Blackthorne Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 921.36,
+      "blocks": 1,
+      "diff": -36.97,
+      "se": 0.32,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 278455,
+     "name": "Footwraps of Serenity",
+     "status": "ranked",
+     "why": "#3 on our list, loses 29.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 278556,
+     "name": "Sayaadstep Sandals",
+     "status": "ranked",
+     "why": "#9 on our list, loses 33.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 273907,
+     "name": "Manaflare Boots",
+     "status": "ranked",
+     "why": "#2 on our list, loses 3.5",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ],
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "ilvl": 60,
+     "sameName": [
+      [
+       280452,
+       70
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278498,
+     "name": "Astraea's Promise",
+     "status": "ranked",
+     "why": "#14 on our list, loses 7.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 951.09,
+      "blocks": 1,
+      "diff": -7.23,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 18403,
+     "name": "Dragonslayer's Signet",
+     "status": "ranked",
+     "why": "#6 on our list, loses 5.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278519,
+     "name": "Votive Ring",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 948.71,
+      "blocks": 1,
+      "diff": -9.61,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "finger",
+     "id": 278921,
+     "name": "Ring of Violet Diamonds",
+     "status": "ranked",
+     "why": "#9 on our list, loses 5.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "status": "ranked",
+     "why": "#18 on our list, loses 7.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 952.09,
+      "blocks": 1,
+      "diff": -6.24,
+      "se": 0.38,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 11819,
+     "name": "Second Wind",
+     "status": "ranked",
+     "why": "#12 on our list, loses 5.7",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "status": "ranked",
+     "why": "#23 on our list, loses 9.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 19288,
+     "name": "Darkmoon Card: Blue Dragon",
+     "status": "ranked",
+     "why": "#17 on our list, loses 7.0",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       7
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 228166,
+     "name": "Key to the Kingdom",
+     "status": "ranked",
+     "why": "#3 on our list, loses 7.1",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       1
+      ],
+      [
+       "wowforeverbislist.com",
+       "Frostfire",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 951.54,
+      "blocks": 1,
+      "diff": -6.79,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "status": "ranked",
+     "why": "#5 on our list, loses 7.8",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 944,
+     "name": "Elemental Mage Staff",
+     "status": "ranked",
+     "why": "#7 on our list, loses 11.3",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278671,
+     "name": "Parallax",
+     "status": "ranked",
+     "why": "#9 on our list, loses 17.9",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 278667,
+     "name": "Sorrow's Reflection",
+     "status": "ranked",
+     "why": "#5 on our list, loses 12.2",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 22254,
+     "name": "Wand of Eternal Light",
+     "status": "ranked",
+     "why": "#16 on our list, loses 17.4",
+     "obtainable": true,
+     "on": [
+      [
+       "mythicsim.com",
+       "Frostfire",
+       3
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 16022,
+     "name": "Arcanite Dragonling",
+     "status": "simmed",
+     "why": "simmed, but under the list's best 27 or no better than an empty slot",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       1
+      ]
+     ],
+     "effect": "not modelled: Use",
+     "swap": {
+      "score": 947.0,
+      "blocks": 1,
+      "diff": -11.33,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 19311,
+     "name": "Tome of Fiery Arcana",
+     "status": "ranked",
+     "why": "#2 on our list, loses 13.8",
+     "obtainable": true,
+     "on": [
+      [
+       "zockify.com",
+       "Unclear (Horde list on a Frostfire page)",
+       2
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
