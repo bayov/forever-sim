@@ -1,0 +1,7646 @@
+{
+ "spec": "mage_frost",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "3f6e2b7d76fe",
+ "sim": "b7f87b878133b04a",
+ "inputs": "d5315688850f5915",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/mage/bis/level60_phase1_mage_frost.bis.json",
+   "race": "SkyborneHighOrder",
+   "faction": "Alliance",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 841.46,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 0.28,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 851.86,
+    "ours": 841.46,
+    "se": 0.28,
+    "diff": -10.4,
+    "listSim": "d1496e188fd6",
+    "simCommitsSince": 73
+   },
+   "iters": 20000,
+   "seeds": 1,
+   "entries": 52,
+   "seconds": 120.5,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [
+      {
+       "source": "PvP rank gear",
+       "url": "",
+       "date": "2027-01-02",
+       "variant": "ranged weapons",
+       "faction": "Alliance",
+       "notes": "",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [
+        {
+         "slot": "head",
+         "id": 280455,
+         "name": "Manaflare Crown"
+        },
+        {
+         "slot": "neck",
+         "id": 278495,
+         "name": "King's Covenant"
+        },
+        {
+         "slot": "shoulder",
+         "id": 280454,
+         "name": "Manaflare Mantle"
+        },
+        {
+         "slot": "back",
+         "id": 278270,
+         "name": "Decayer's Drape"
+        },
+        {
+         "slot": "chest",
+         "id": 280450,
+         "name": "Manaflare Robes"
+        },
+        {
+         "slot": "wrist",
+         "id": 280208,
+         "name": "Bracers of the Unmade King"
+        },
+        {
+         "slot": "hands",
+         "id": 278971,
+         "name": "Gloves of Distant Self"
+        },
+        {
+         "slot": "waist",
+         "id": 18405,
+         "name": "Belt of the Archmage"
+        },
+        {
+         "slot": "legs",
+         "id": 280453,
+         "name": "Manaflare Pants"
+        },
+        {
+         "slot": "feet",
+         "id": 280452,
+         "name": "Manaflare Boots"
+        },
+        {
+         "slot": "finger",
+         "id": 278981,
+         "name": "Signet of Darkhallow"
+        },
+        {
+         "slot": "finger",
+         "id": 275982,
+         "name": "Warden's Signet of Brilliance"
+        },
+        {
+         "slot": "trinket",
+         "id": 278304,
+         "name": "Prism of Duality"
+        },
+        {
+         "slot": "trinket",
+         "id": 272438,
+         "name": "Weakness Analyzer"
+        },
+        {
+         "slot": "mainhand",
+         "id": 278221,
+         "name": "Eventide Blade"
+        },
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire"
+        }
+       ],
+       "replaced": [],
+       "unwearable": [
+        {
+         "slot": "ranged",
+         "id": 272841,
+         "name": "Premier Grand Marshal's Bullseye",
+         "why": "the class can't use a bow",
+         "by": 22408,
+         "byName": "Ritssyn's Wand of Bad Mojo"
+        }
+       ]
+      }
+     ],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [
+      {
+       "slot": "offhand",
+       "id": 272838,
+       "name": "Premier Grand Marshal's Aegis",
+       "why": "the class can't use a shield",
+       "by": 17067,
+       "byName": "Ancient Cornerstone Grimoire"
+      }
+     ],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 272693,
+       "name": "Premier Grand Marshal's Longsword",
+       "why": "goes in mainhand, not here"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 841.46,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.05,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 841.46,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.05,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 823.11,
+       "blocks": 1,
+       "diff": -18.35,
+       "se": 0.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 823.11,
+       "blocks": 1,
+       "diff": -18.35,
+       "se": 0.1,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274969,
+        "name": "Premier Master Sergeant's Insignia",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 274969,
+        "name": "Premier Master Sergeant's Insignia",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 822.23,
+       "blocks": 1,
+       "diff": -19.23,
+       "se": 0.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 822.23,
+       "blocks": 1,
+       "diff": -19.23,
+       "se": 0.1,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: hands and chest",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 809.74,
+       "blocks": 1,
+       "diff": -31.73,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 809.74,
+       "blocks": 1,
+       "diff": -31.73,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: feet and hands",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 807.55,
+       "blocks": 1,
+       "diff": -33.91,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 807.55,
+       "blocks": 1,
+       "diff": -33.91,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: hands and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 806.51,
+       "blocks": 1,
+       "diff": -34.95,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 806.51,
+       "blocks": 1,
+       "diff": -34.95,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: hands and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 806.18,
+       "blocks": 1,
+       "diff": -35.28,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 806.18,
+       "blocks": 1,
+       "diff": -35.28,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: hands and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 805.28,
+       "blocks": 1,
+       "diff": -36.18,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 805.28,
+       "blocks": 1,
+       "diff": -36.18,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: feet and chest",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 804.97,
+       "blocks": 1,
+       "diff": -36.49,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 804.97,
+       "blocks": 1,
+       "diff": -36.49,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: chest and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 803.69,
+       "blocks": 1,
+       "diff": -37.78,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 803.69,
+       "blocks": 1,
+       "diff": -37.78,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: chest and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 802.81,
+       "blocks": 1,
+       "diff": -38.65,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 802.81,
+       "blocks": 1,
+       "diff": -38.65,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: feet and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 801.73,
+       "blocks": 1,
+       "diff": -39.73,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 801.73,
+       "blocks": 1,
+       "diff": -39.73,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: chest and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 801.71,
+       "blocks": 1,
+       "diff": -39.75,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 801.71,
+       "blocks": 1,
+       "diff": -39.75,
+       "se": 0.22,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: feet and legs",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 801.37,
+       "blocks": 1,
+       "diff": -40.09,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 801.37,
+       "blocks": 1,
+       "diff": -40.09,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: feet and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 800.4,
+       "blocks": 1,
+       "diff": -41.06,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 800.4,
+       "blocks": 1,
+       "diff": -41.06,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: legs and shoulder",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 800.28,
+       "blocks": 1,
+       "diff": -41.18,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 800.28,
+       "blocks": 1,
+       "diff": -41.18,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: shoulder and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 799.48,
+       "blocks": 1,
+       "diff": -41.98,
+       "se": 0.2,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 799.48,
+       "blocks": 1,
+       "diff": -41.98,
+       "se": 0.2,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk: legs and head",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 799.18,
+       "blocks": 1,
+       "diff": -42.28,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 799.18,
+       "blocks": 1,
+       "diff": -42.28,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 280455,
+       "name": "Manaflare Crown"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280454,
+       "name": "Manaflare Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "chest",
+       "id": 280450,
+       "name": "Manaflare Robes"
+      },
+      {
+       "slot": "wrist",
+       "id": 280208,
+       "name": "Bracers of the Unmade King"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 18405,
+       "name": "Belt of the Archmage"
+      },
+      {
+       "slot": "legs",
+       "id": 280453,
+       "name": "Manaflare Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280452,
+       "name": "Manaflare Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272693,
+        "name": "Premier Grand Marshal's Longsword",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280455,
+        "name": "Manaflare Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 280454,
+        "name": "Manaflare Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 280450,
+        "name": "Manaflare Robes",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 280208,
+        "name": "Bracers of the Unmade King",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 18405,
+        "name": "Belt of the Archmage"
+       },
+       {
+        "slot": "legs",
+        "id": 280453,
+        "name": "Manaflare Pants",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 280452,
+        "name": "Manaflare Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272693,
+        "name": "Premier Grand Marshal's Longsword",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 777.47,
+       "blocks": 1,
+       "diff": -63.99,
+       "se": 0.07,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 777.47,
+       "blocks": 1,
+       "diff": -63.99,
+       "se": 0.07,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk Epic set",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272750,
+        "name": "Premier Field Marshal's Silk Coronet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272753,
+        "name": "Premier Marshal's Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272752,
+        "name": "Premier Field Marshal's Silk Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272747,
+        "name": "Premier Knight-Captain's Silk Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272749,
+        "name": "Premier Lieutenant Commander's Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 272748,
+        "name": "Premier Knight-Captain's Silk Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 272751,
+        "name": "Premier Marshal's Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272746,
+        "name": "Premier Knight-Champion's Silk Footwraps",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272750,
+        "name": "Premier Field Marshal's Silk Coronet",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272753,
+        "name": "Premier Marshal's Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272752,
+        "name": "Premier Field Marshal's Silk Vestments",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272747,
+        "name": "Premier Knight-Captain's Silk Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272749,
+        "name": "Premier Lieutenant Commander's Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 272748,
+        "name": "Premier Knight-Captain's Silk Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 272751,
+        "name": "Premier Marshal's Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272746,
+        "name": "Premier Knight-Champion's Silk Footwraps",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 739.7,
+       "blocks": 1,
+       "diff": -101.76,
+       "se": 0.25,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 739.7,
+       "blocks": 1,
+       "diff": -101.76,
+       "se": 0.25,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Silk Rare set",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278270,
+       "name": "Decayer's Drape"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "trinket",
+       "id": 278304,
+       "name": "Prism of Duality"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272702,
+        "name": "Premier Silk Cuffs",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 272700,
+        "name": "Premier Silk Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272725,
+        "name": "Premier Silk Crown",
+        "enchant": 2543
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272724,
+        "name": "Premier Silk Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278270,
+        "name": "Decayer's Drape"
+       },
+       {
+        "slot": "chest",
+        "id": 272722,
+        "name": "Premier Silk Raiment",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272702,
+        "name": "Premier Silk Cuffs",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272703,
+        "name": "Premier Silk Gloves",
+        "enchant": 931
+       },
+       {
+        "slot": "waist",
+        "id": 272700,
+        "name": "Premier Silk Sash"
+       },
+       {
+        "slot": "legs",
+        "id": 272723,
+        "name": "Premier Silk Leggings",
+        "enchant": 2543
+       },
+       {
+        "slot": "feet",
+        "id": 272701,
+        "name": "Premier Silk Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "trinket",
+        "id": 278304,
+        "name": "Prism of Duality"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 1248805
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 22408,
+        "name": "Ritssyn's Wand of Bad Mojo"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 709.49,
+       "blocks": 1,
+       "diff": -131.97,
+       "se": 0.25,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 709.49,
+       "blocks": 1,
+       "diff": -131.97,
+       "se": 0.25,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "feet",
+     "id": 272746,
+     "name": "Premier Knight-Champion's Silk Footwraps",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 812.13,
+      "blocks": 1,
+      "diff": -29.33,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272747,
+     "name": "Premier Knight-Captain's Silk Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 833.46,
+      "blocks": 1,
+      "diff": -8.0,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272748,
+     "name": "Premier Knight-Captain's Silk Sash",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 832.8,
+      "blocks": 1,
+      "diff": -8.66,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272749,
+     "name": "Premier Lieutenant Commander's Silk Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 827.26,
+      "blocks": 1,
+      "diff": -14.2,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272750,
+     "name": "Premier Field Marshal's Silk Coronet",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 811.12,
+      "blocks": 1,
+      "diff": -30.34,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272751,
+     "name": "Premier Marshal's Silk Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 813.52,
+      "blocks": 1,
+      "diff": -27.94,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272752,
+     "name": "Premier Field Marshal's Silk Vestments",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 817.24,
+      "blocks": 1,
+      "diff": -24.22,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272753,
+     "name": "Premier Marshal's Silk Spaulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 811.58,
+      "blocks": 1,
+      "diff": -29.88,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272700,
+     "name": "Premier Silk Sash",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 828.64,
+      "blocks": 1,
+      "diff": -12.82,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272701,
+     "name": "Premier Silk Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 808.81,
+      "blocks": 1,
+      "diff": -32.66,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272702,
+     "name": "Premier Silk Cuffs",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 829.97,
+      "blocks": 1,
+      "diff": -11.49,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272703,
+     "name": "Premier Silk Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 825.61,
+      "blocks": 1,
+      "diff": -15.85,
+      "se": 0.07,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272722,
+     "name": "Premier Silk Raiment",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 811.19,
+      "blocks": 1,
+      "diff": -30.27,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272723,
+     "name": "Premier Silk Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: legs and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: legs and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 807.56,
+      "blocks": 1,
+      "diff": -33.9,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272724,
+     "name": "Premier Silk Spaulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: legs and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: shoulder and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 807.91,
+      "blocks": 1,
+      "diff": -33.55,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272725,
+     "name": "Premier Silk Crown",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Silk Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: legs and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Silk: shoulder and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 806.6,
+      "blocks": 1,
+      "diff": -34.86,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 823.11,
+      "blocks": 1,
+      "diff": -18.35,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 823.82,
+      "blocks": 1,
+      "diff": -17.64,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 823.11,
+      "blocks": 1,
+      "diff": -18.35,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 823.82,
+      "blocks": 1,
+      "diff": -17.64,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 823.11,
+      "blocks": 1,
+      "diff": -18.35,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274969,
+     "name": "Premier Master Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 822.25,
+      "blocks": 1,
+      "diff": -19.21,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272693,
+     "name": "Premier Grand Marshal's Longsword",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 777.52,
+      "blocks": 1,
+      "diff": -63.94,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272839,
+     "name": "Premier Grand Marshal's Handaxe",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272840,
+     "name": "Premier Grand Marshal's Sunderer",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272843,
+     "name": "Premier Grand Marshal's Dirk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 777.52,
+      "blocks": 1,
+      "diff": -63.94,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272844,
+     "name": "Premier Grand Marshal's Right Hand Blade",
+     "status": "rule",
+     "why": "the class can't use a fist",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272847,
+     "name": "Premier Grand Marshal's Punisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272848,
+     "name": "Premier Grand Marshal's Battle Hammer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272849,
+     "name": "Premier Grand Marshal's Glaive",
+     "status": "rule",
+     "why": "the class can't use a polearm",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272850,
+     "name": "Premier Grand Marshal's Stave",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 829.41,
+      "blocks": 1,
+      "diff": -12.06,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272851,
+     "name": "Premier Grand Marshal's Claymore",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 748.62,
+      "blocks": 1,
+      "diff": -92.84,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272856,
+     "name": "Premier Grand Marshal's Mageblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 838.76,
+      "blocks": 1,
+      "diff": -2.71,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272857,
+     "name": "Premier Grand Marshal's Warhammer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272858,
+     "name": "Premier Grand Marshal's Demolisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272859,
+     "name": "Premier Grand Marshal's Swiftblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 777.52,
+      "blocks": 1,
+      "diff": -63.94,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272693,
+     "name": "Premier Grand Marshal's Longsword",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272838,
+     "name": "Premier Grand Marshal's Aegis",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272839,
+     "name": "Premier Grand Marshal's Handaxe",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272843,
+     "name": "Premier Grand Marshal's Dirk",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272845,
+     "name": "Premier Grand Marshal's Left Hand Blade",
+     "status": "rule",
+     "why": "the class can't use a fist",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272847,
+     "name": "Premier Grand Marshal's Punisher",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272859,
+     "name": "Premier Grand Marshal's Swiftblade",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278157,
+     "name": "Premier Grand Marshal's Tome of Restoration",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 815.57,
+      "blocks": 1,
+      "diff": -25.89,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 278158,
+     "name": "Premier Grand Marshal's Tome of Power",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 821.24,
+      "blocks": 1,
+      "diff": -20.22,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 278468,
+     "name": "Premier Grand Marshal's Barricade",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272841,
+     "name": "Premier Grand Marshal's Bullseye",
+     "status": "rule",
+     "why": "the class can't use a bow",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272842,
+     "name": "Premier Grand Marshal's Repeater",
+     "status": "rule",
+     "why": "the class can't use a crossbow",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272846,
+     "name": "Premier Grand Marshal's Hand Cannon",
+     "status": "rule",
+     "why": "the class can't use a gun",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    }
+   ]
+  }
+ ]
+}

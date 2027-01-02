@@ -1,0 +1,7698 @@
+{
+ "spec": "affliction",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "3f6e2b7d76fe",
+ "sim": "b7f87b878133b04a",
+ "inputs": "9dcf2cae5d624773",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/warlock/bis/level60_phase1_affliction.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1047.53,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 0.21,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1066.79,
+    "ours": 1047.53,
+    "se": 0.21,
+    "diff": -19.26,
+    "listSim": "bb45aef56639",
+    "simCommitsSince": 61
+   },
+   "iters": 20000,
+   "seeds": 1,
+   "entries": 52,
+   "seconds": 142.6,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [
+      {
+       "source": "PvP rank gear",
+       "url": "",
+       "date": "2027-01-02",
+       "variant": "ranged weapons",
+       "faction": "Horde",
+       "notes": "",
+       "version": "as linked",
+       "skipped": [],
+       "filled": [
+        {
+         "slot": "head",
+         "id": 279484,
+         "name": "Shawl of the Seventh Vision"
+        },
+        {
+         "slot": "neck",
+         "id": 278495,
+         "name": "King's Covenant"
+        },
+        {
+         "slot": "shoulder",
+         "id": 278946,
+         "name": "Deepburn Mantle"
+        },
+        {
+         "slot": "back",
+         "id": 278539,
+         "name": "Astral Veil"
+        },
+        {
+         "slot": "chest",
+         "id": 14153,
+         "name": "Robe of the Void"
+        },
+        {
+         "slot": "wrist",
+         "id": 19595,
+         "name": "Dryad's Wrist Bindings"
+        },
+        {
+         "slot": "hands",
+         "id": 278971,
+         "name": "Gloves of Distant Self"
+        },
+        {
+         "slot": "waist",
+         "id": 228190,
+         "name": "Knowledge of the Timbermaw"
+        },
+        {
+         "slot": "legs",
+         "id": 279495,
+         "name": "Leggings of Overwhelming Power"
+        },
+        {
+         "slot": "feet",
+         "id": 278463,
+         "name": "Shriekstep Slippers"
+        },
+        {
+         "slot": "finger",
+         "id": 275982,
+         "name": "Warden's Signet of Brilliance"
+        },
+        {
+         "slot": "finger",
+         "id": 278981,
+         "name": "Signet of Darkhallow"
+        },
+        {
+         "slot": "trinket",
+         "id": 272438,
+         "name": "Weakness Analyzer"
+        },
+        {
+         "slot": "trinket",
+         "id": 18467,
+         "name": "Royal Seal of Eldre'Thalas"
+        },
+        {
+         "slot": "mainhand",
+         "id": 278221,
+         "name": "Eventide Blade"
+        },
+        {
+         "slot": "offhand",
+         "id": 17067,
+         "name": "Ancient Cornerstone Grimoire"
+        }
+       ],
+       "replaced": [],
+       "unwearable": [
+        {
+         "slot": "ranged",
+         "id": 272594,
+         "name": "Premier High Warlord's Recurve",
+         "why": "the class can't use a bow",
+         "by": 278226,
+         "byName": "Wand of Forgotten Wails"
+        }
+       ]
+      }
+     ],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [
+      {
+       "slot": "offhand",
+       "id": 272591,
+       "name": "Premier High Warlord's Shield Wall",
+       "why": "the class can't use a shield",
+       "by": 17067,
+       "byName": "Ancient Cornerstone Grimoire"
+      }
+     ],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "goes in mainhand, not here"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1047.53,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.05,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1047.53,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.05,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1024.26,
+       "blocks": 1,
+       "diff": -23.27,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1024.26,
+       "blocks": 1,
+       "diff": -23.27,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: chest and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1018.37,
+       "blocks": 1,
+       "diff": -29.16,
+       "se": 0.11,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1018.37,
+       "blocks": 1,
+       "diff": -29.16,
+       "se": 0.11,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1018.06,
+       "blocks": 1,
+       "diff": -29.47,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1018.06,
+       "blocks": 1,
+       "diff": -29.47,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: chest and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1016.24,
+       "blocks": 1,
+       "diff": -31.29,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1016.24,
+       "blocks": 1,
+       "diff": -31.29,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: feet and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1015.23,
+       "blocks": 1,
+       "diff": -32.3,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1015.23,
+       "blocks": 1,
+       "diff": -32.3,
+       "se": 0.15,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: chest and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1014.57,
+       "blocks": 1,
+       "diff": -32.96,
+       "se": 0.13,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1014.57,
+       "blocks": 1,
+       "diff": -32.96,
+       "se": 0.13,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: chest and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1013.78,
+       "blocks": 1,
+       "diff": -33.75,
+       "se": 0.07,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1013.78,
+       "blocks": 1,
+       "diff": -33.75,
+       "se": 0.07,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: shoulder and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1013.71,
+       "blocks": 1,
+       "diff": -33.82,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1013.71,
+       "blocks": 1,
+       "diff": -33.82,
+       "se": 0.15,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: hands and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1012.92,
+       "blocks": 1,
+       "diff": -34.61,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1012.92,
+       "blocks": 1,
+       "diff": -34.61,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: shoulder and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1011.26,
+       "blocks": 1,
+       "diff": -36.27,
+       "se": 0.16,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1011.26,
+       "blocks": 1,
+       "diff": -36.27,
+       "se": 0.16,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: feet and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1010.65,
+       "blocks": 1,
+       "diff": -36.88,
+       "se": 0.13,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1010.65,
+       "blocks": 1,
+       "diff": -36.88,
+       "se": 0.13,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: shoulder and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1008.96,
+       "blocks": 1,
+       "diff": -38.57,
+       "se": 0.14,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1008.96,
+       "blocks": 1,
+       "diff": -38.57,
+       "se": 0.14,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: chest and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1001.95,
+       "blocks": 1,
+       "diff": -45.58,
+       "se": 0.11,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1001.95,
+       "blocks": 1,
+       "diff": -45.58,
+       "se": 0.11,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: legs and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1001.13,
+       "blocks": 1,
+       "diff": -46.4,
+       "se": 0.14,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1001.13,
+       "blocks": 1,
+       "diff": -46.4,
+       "se": 0.14,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: feet and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 998.7,
+       "blocks": 1,
+       "diff": -48.83,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 998.7,
+       "blocks": 1,
+       "diff": -48.83,
+       "se": 0.15,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: shoulder and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 997.35,
+       "blocks": 1,
+       "diff": -50.18,
+       "se": 0.15,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 997.35,
+       "blocks": 1,
+       "diff": -50.18,
+       "se": 0.15,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave: hands and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 996.48,
+       "blocks": 1,
+       "diff": -51.05,
+       "se": 0.12,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 996.48,
+       "blocks": 1,
+       "diff": -51.05,
+       "se": 0.12,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision"
+      },
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278946,
+       "name": "Deepburn Mantle"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "chest",
+       "id": 14153,
+       "name": "Robe of the Void"
+      },
+      {
+       "slot": "wrist",
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278971,
+       "name": "Gloves of Distant Self"
+      },
+      {
+       "slot": "waist",
+       "id": 228190,
+       "name": "Knowledge of the Timbermaw"
+      },
+      {
+       "slot": "legs",
+       "id": 279495,
+       "name": "Leggings of Overwhelming Power"
+      },
+      {
+       "slot": "feet",
+       "id": 278463,
+       "name": "Shriekstep Slippers"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 279484,
+        "name": "Shawl of the Seventh Vision",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 278946,
+        "name": "Deepburn Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 14153,
+        "name": "Robe of the Void",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 19595,
+        "name": "Dryad's Wrist Bindings",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 278971,
+        "name": "Gloves of Distant Self",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 228190,
+        "name": "Knowledge of the Timbermaw"
+       },
+       {
+        "slot": "legs",
+        "id": 279495,
+        "name": "Leggings of Overwhelming Power",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 278463,
+        "name": "Shriekstep Slippers",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 959.3,
+       "blocks": 1,
+       "diff": -88.23,
+       "se": 0.06,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 959.3,
+       "blocks": 1,
+       "diff": -88.23,
+       "se": 0.06,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [
+      "Robe of the Void (chest): the sim doesn't model its Use",
+      "Knowledge of the Timbermaw (waist): Forever hides its real stats"
+     ],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave Epic set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272559,
+        "name": "Premier Warlord's Felweave Hood",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272558,
+        "name": "Premier General's Felweave Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272560,
+        "name": "Premier Warlord's Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272555,
+        "name": "Premier Legionnaire's Felweave Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272556,
+        "name": "Premier Champion's Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 272557,
+        "name": "Premier Legionnaire's Felweave Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 272561,
+        "name": "Premier General's Felweave Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272554,
+        "name": "Premier Centurion's Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272559,
+        "name": "Premier Warlord's Felweave Hood",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272558,
+        "name": "Premier General's Felweave Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272560,
+        "name": "Premier Warlord's Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272555,
+        "name": "Premier Legionnaire's Felweave Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272556,
+        "name": "Premier Champion's Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 272557,
+        "name": "Premier Legionnaire's Felweave Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 272561,
+        "name": "Premier General's Felweave Pants",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272554,
+        "name": "Premier Centurion's Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 911.31,
+       "blocks": 1,
+       "diff": -136.22,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 911.31,
+       "blocks": 1,
+       "diff": -136.22,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Felweave Rare set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 278495,
+       "name": "King's Covenant"
+      },
+      {
+       "slot": "back",
+       "id": 278539,
+       "name": "Astral Veil"
+      },
+      {
+       "slot": "finger",
+       "id": 275982,
+       "name": "Warden's Signet of Brilliance"
+      },
+      {
+       "slot": "finger",
+       "id": 278981,
+       "name": "Signet of Darkhallow"
+      },
+      {
+       "slot": "trinket",
+       "id": 272438,
+       "name": "Weakness Analyzer"
+      },
+      {
+       "slot": "trinket",
+       "id": 18467,
+       "name": "Royal Seal of Eldre'Thalas"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278221,
+       "name": "Eventide Blade"
+      },
+      {
+       "slot": "offhand",
+       "id": 17067,
+       "name": "Ancient Cornerstone Grimoire"
+      },
+      {
+       "slot": "ranged",
+       "id": 278226,
+       "name": "Wand of Forgotten Wails"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272551,
+        "name": "Premier Felweave Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 272550,
+        "name": "Premier Felweave Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272643,
+        "name": "Premier Felweave Cowl",
+        "enchant": 2544
+       },
+       {
+        "slot": "neck",
+        "id": 278495,
+        "name": "King's Covenant",
+        "enchant": 1249057
+       },
+       {
+        "slot": "shoulder",
+        "id": 272549,
+        "name": "Premier Felweave Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 278539,
+        "name": "Astral Veil"
+       },
+       {
+        "slot": "chest",
+        "id": 272548,
+        "name": "Premier Felweave Robe",
+        "enchant": 1254966
+       },
+       {
+        "slot": "wrist",
+        "id": 272551,
+        "name": "Premier Felweave Bracers",
+        "enchant": 1220624
+       },
+       {
+        "slot": "hands",
+        "id": 272553,
+        "name": "Premier Felweave Gloves",
+        "enchant": 1254966
+       },
+       {
+        "slot": "waist",
+        "id": 272550,
+        "name": "Premier Felweave Belt"
+       },
+       {
+        "slot": "legs",
+        "id": 272630,
+        "name": "Premier Felweave Legguards",
+        "enchant": 2544
+       },
+       {
+        "slot": "feet",
+        "id": 272552,
+        "name": "Premier Felweave Boots",
+        "enchant": 1254966
+       },
+       {
+        "slot": "finger",
+        "id": 275982,
+        "name": "Warden's Signet of Brilliance"
+       },
+       {
+        "slot": "finger",
+        "id": 278981,
+        "name": "Signet of Darkhallow"
+       },
+       {
+        "slot": "trinket",
+        "id": 272438,
+        "name": "Weakness Analyzer"
+       },
+       {
+        "slot": "trinket",
+        "id": 18467,
+        "name": "Royal Seal of Eldre'Thalas"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278221,
+        "name": "Eventide Blade",
+        "enchant": 2568
+       },
+       {
+        "slot": "offhand",
+        "id": 17067,
+        "name": "Ancient Cornerstone Grimoire",
+        "enchant": 1219579
+       },
+       {
+        "slot": "ranged",
+        "id": 278226,
+        "name": "Wand of Forgotten Wails"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 862.7,
+       "blocks": 1,
+       "diff": -184.83,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 862.7,
+       "blocks": 1,
+       "diff": -184.83,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "feet",
+     "id": 272554,
+     "name": "Premier Centurion's Felweave Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.73,
+      "blocks": 1,
+      "diff": -21.8,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272555,
+     "name": "Premier Legionnaire's Felweave Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1039.29,
+      "blocks": 1,
+      "diff": -8.24,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272556,
+     "name": "Premier Champion's Felweave Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1022.84,
+      "blocks": 1,
+      "diff": -24.69,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272557,
+     "name": "Premier Legionnaire's Felweave Belt",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1030.85,
+      "blocks": 1,
+      "diff": -16.68,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272558,
+     "name": "Premier General's Felweave Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1027.63,
+      "blocks": 1,
+      "diff": -19.9,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272559,
+     "name": "Premier Warlord's Felweave Hood",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1028.22,
+      "blocks": 1,
+      "diff": -19.31,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272560,
+     "name": "Premier Warlord's Felweave Robe",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1033.92,
+      "blocks": 1,
+      "diff": -13.61,
+      "se": 0.03,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272561,
+     "name": "Premier General's Felweave Pants",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1013.38,
+      "blocks": 1,
+      "diff": -34.15,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272548,
+     "name": "Premier Felweave Robe",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1023.61,
+      "blocks": 1,
+      "diff": -23.92,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272549,
+     "name": "Premier Felweave Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.84,
+      "blocks": 1,
+      "diff": -28.69,
+      "se": 0.12,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272550,
+     "name": "Premier Felweave Belt",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.81,
+      "blocks": 1,
+      "diff": -21.72,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272551,
+     "name": "Premier Felweave Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1034.4,
+      "blocks": 1,
+      "diff": -13.13,
+      "se": 0.01,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272552,
+     "name": "Premier Felweave Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1020.57,
+      "blocks": 1,
+      "diff": -26.97,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272553,
+     "name": "Premier Felweave Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: hands and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.0,
+      "blocks": 1,
+      "diff": -29.53,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272630,
+     "name": "Premier Felweave Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: legs and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1006.36,
+      "blocks": 1,
+      "diff": -41.17,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272643,
+     "name": "Premier Felweave Cowl",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Felweave Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: shoulder and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Felweave: legs and head",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1022.76,
+      "blocks": 1,
+      "diff": -24.77,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.33,
+      "blocks": 1,
+      "diff": -23.2,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.72,
+      "blocks": 1,
+      "diff": -21.81,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.33,
+      "blocks": 1,
+      "diff": -23.2,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.72,
+      "blocks": 1,
+      "diff": -21.81,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1024.33,
+      "blocks": 1,
+      "diff": -23.2,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274968,
+     "name": "Premier Senior Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.15,
+      "blocks": 1,
+      "diff": -29.38,
+      "se": 0.11,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 959.6,
+      "blocks": 1,
+      "diff": -87.93,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 959.6,
+      "blocks": 1,
+      "diff": -87.93,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "rule",
+     "why": "the class can't use a fist",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272602,
+     "name": "Premier High Warlord's Pig Sticker",
+     "status": "rule",
+     "why": "the class can't use a polearm",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1004.87,
+      "blocks": 1,
+      "diff": -42.66,
+      "se": 0.08,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 926.32,
+      "blocks": 1,
+      "diff": -121.21,
+      "se": 0.06,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272682,
+     "name": "Premier High Warlord's Destroyer",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1043.14,
+      "blocks": 1,
+      "diff": -4.39,
+      "se": 0.02,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 959.6,
+      "blocks": 1,
+      "diff": -87.93,
+      "se": 0.04,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the class can't use a axe",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272598,
+     "name": "Premier High Warlord's Left Claw",
+     "status": "rule",
+     "why": "the class can't use a fist",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the class can't use a mace",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "rule",
+     "why": "goes in mainhand, not here",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1025.71,
+      "blocks": 1,
+      "diff": -21.82,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272686,
+     "name": "Premier High Warlord's Tome of Mending",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1018.02,
+      "blocks": 1,
+      "diff": -29.51,
+      "se": 0.05,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "rule",
+     "why": "the class can't use a bow",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "rule",
+     "why": "the class can't use a crossbow",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "rule",
+     "why": "the class can't use a gun",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    }
+   ]
+  }
+ ]
+}
