@@ -1,0 +1,35 @@
+{
+ "list": "ui/healing_priest/bis/level60_phase1_priest_discipline.bis.json",
+ "spec": "priest_discipline",
+ "unit": "healing score",
+ "made": "2027-01-02",
+ "sim": "b36c2f3225",
+ "iters": 10000,
+ "score": 1043.66,
+ "steps": {
+  "HealingPower": 300,
+  "SpellCrit": 10,
+  "SpellHaste": 10,
+  "MP5": 60,
+  "Intellect": 150,
+  "Spirit": 150
+ },
+ "weights": {
+  "HealingPower": 0.0243,
+  "SpellCrit": 0.9838,
+  "SpellHaste": 3.3737,
+  "MP5": 0.0388,
+  "Intellect": 0.0391,
+  "Spirit": 0.019,
+  "SpellPower": 0.0243
+ },
+ "se": {
+  "HealingPower": 0.0044,
+  "SpellCrit": 0.1019,
+  "SpellHaste": 0.137,
+  "MP5": 0.0152,
+  "Intellect": 0.0066,
+  "Spirit": 0.0059,
+  "SpellPower": 0.0044
+ }
+}
