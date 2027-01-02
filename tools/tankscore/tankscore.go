@@ -36,15 +36,14 @@ var Presets = map[string]float64{"max-threat": 1.0 / 3, "balanced": 1, "max-surv
 
 // Weights are what a preset weighs next to threat, which counts once in all of them.
 type Weights struct {
-	Survival float64 // w, the survival weight
-	OwnDps   float64 // the tank's own DPS, 1 is at its full value in raid DPS
-	Floors   bool    // Objective.Floors
+	Survival float64 `json:"survival"` // w, the survival weight
+	OwnDps   float64 `json:"ownDps"`   // the tank's own DPS, 1 is at its full value in raid DPS
+	Floors   bool    `json:"floors"`   // Objective.Floors
 }
 
 // AllGoals are the presets that value survival, threat and the tank's own DPS: balanced counts the three at
-// their value in raid DPS, and each other one counts its own goal three times the other two. The lists of
-// Protection Warrior, bear and Protection Paladin use them (tankPreset in tools/rotopt/phase0_specs.json), the
-// Warden still Presets: no Warden set meets Floors' healing limit at Dusksong.
+// their value in raid DPS, and each other one counts its own goal three times the other two. Which table a spec is
+// scored on is its tankPreset (SpecsFile). The DPS Report reads both tables from here (tools/dps_report/score_scale.py).
 var AllGoals = map[string]Weights{
 	"balanced+dps":     {Survival: 1, OwnDps: 1, Floors: true},
 	"max-threat+dps":   {Survival: 1.0 / 3, OwnDps: 1.0 / 3, Floors: true},
@@ -67,9 +66,9 @@ func PresetWeights(name string) (Weights, error) {
 	return Weights{Survival: w}, nil
 }
 
-// floorPrice is how many times its usual price each point past a floor costs (Objective.Floors): steep enough
+// FloorPrice is how many times its usual price each point past a floor costs (Objective.Floors): steep enough
 // that no set goes past one for damage, and finite so a search starting past it climbs back.
-const floorPrice = 10
+const FloorPrice = 10
 
 // HealerHPS is one healer's effective healing per second on a tank: what a point of healing needed
 // costs, one DPS slot for every HealerHPS (Objective.HealerEach). One number for every boss: the
@@ -421,7 +420,7 @@ type Objective struct {
 	OwnDps        float64      // the weight of the tank's own DPS, 0 leaves it out
 	// Floors keeps a set a tank's whatever the weights: on each boss one healer keeps it alive (healing
 	// needed up to HealerEach), and an average DPS member (DpsSlot) never has to hold back (SafeDPS). Each
-	// point past either costs floorPrice times as much.
+	// point past either costs FloorPrice times as much.
 	Floors bool
 }
 
@@ -501,7 +500,7 @@ func (o Objective) pastFloors(safe, needed float64) float64 {
 	if !o.Floors {
 		return 0
 	}
-	return floorPrice * (o.ThreatMembers*max(0, o.DpsSlot-safe) + o.DpsSlot/o.HealerEach*max(0, needed-o.HealerEach))
+	return FloorPrice * (o.ThreatMembers*max(0, o.DpsSlot-safe) + o.DpsSlot/o.HealerEach*max(0, needed-o.HealerEach))
 }
 
 // threat is the SafeDPS the score counts and its error: f(SafeDPS) and SafeDPS's error times f's

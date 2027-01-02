@@ -15,12 +15,14 @@ BENCH_GOALS: the DPS goals' floors made BENCH_LOOSE (2.5) times looser, put in e
 racial goal keeps the DPS one's 10% of the difference, so a racial that does something real still reads as above or
 below the noise (its error is at most a tenth of it) however loose the floor; only racials smaller than the floor can
 read as noise.
-  tank   the raw score is raid DPS (2 x SafeDPS less the DPS of the healer slots the tank's healing needs), so the
-         floors are the DPS ones times BENCH_LOOSE, in raid DPS: a race 0.875, a racial max(0.625, 10%), times
-         tankscore.ScoreScale in points. The raw score's paired spread between two races is about 130 to 300 raid DPS a
-         fight (healing needed is a 95th percentile), so a race comparison still mostly stops at CEIL fights (an error
-         of 0.7 to 1.5 raid DPS); a racial's spread is far smaller (about 16 raid DPS), so most racials need only the
-         pilot.
+  tank   the raw score is raid DPS (2 x SafeDPS less the DPS of the healer slots the tank's healing needs, plus the tank's
+         own DPS at its setup's weight, less the floors' price; tankscore), so the floors are the DPS ones times
+         BENCH_LOOSE, in raid DPS: a race 0.875, a racial max(0.625, 10%), times tankscore.ScoreScale in points, the
+         same for every setup. Before own DPS counted (2027-01-02) the raw score's paired spread between two races was
+         about 130 to 300 raid DPS a fight (healing needed is a 95th percentile), so a race comparison mostly stops at
+         CEIL fights (an error of 0.7 to 1.5 raid DPS); a racial's spread is far smaller (about 16 raid DPS), so most
+         racials need only the pilot. Past a floor a point costs tankscore.FloorPrice times as much and so does its
+         luck: those comparisons run to CEIL too.
   heal   the raw score is the damage carried, a scale of the encounter's damage (about TYPICAL_CARRY for the typical
          preset), so the floors keep the loosened DPS floors' relative precision at the report's typical DPS: a race
          0.875 / TYPICAL_DPS of TYPICAL_CARRY, a racial max(0.625 / TYPICAL_DPS of TYPICAL_CARRY, 10%), times

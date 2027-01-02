@@ -54,11 +54,14 @@ Tanking: every preset request in tools/tankbench/req (warrior_protection.json is
 boss files of tools/encounters (BOSSES: WoW Forever's own logs, since 2026-12-13; the Classic set they replaced is
 tools/encounters/classic), `tankbench -iters 1000 -labeled -gaps -encounter <boss>`, on tankbench's seed 1 (-seed's
 default, tankscore.Seed(1): it overrides the requests' simOptions.randomSeed), every preset on the same labeled random
-streams so they share their fights. The score is docs/tank_sim.md's objective (ThreatMembers x f(SafeDPS) - w x DpsSlot
-x healing needed / HealerHPS, w = 1/3, 1, 3; f(x) = E[min(x, D)], D tools/tankscore/threat_need.json; SafeDPS the 5th
-percentile of the fights'; tools/tankscore's constants, which bench_races.py reads) and a preset's score is the mean over
+streams so they share their fights. The score is docs/tank_sim.md's objective (ThreatMembers x f(SafeDPS) - s x DpsSlot
+x healing needed / HealerHPS + d x own DPS, less the floors' price; f(x) = E[min(x, D)], D tools/tankscore/threat_need.json;
+SafeDPS the 5th percentile of the fights'; tools/tankscore's constants, which bench_races.py reads), on the goals the
+preset's tankPreset names in tools/rotopt/phase0_specs.json (score_scale.class_goals: s, d and the floors), as the BiS
+lists are, and a preset's score is the mean over
 the four, all scored. What the page shows is each preset's gap to the best of its setup, with the paired error of
-the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary. The presets play ideally (the user's
+the bench's -gaps lines (tank_gaps), not the score, whose zero point is arbitrary. A preset scored on other goals than
+most of its setup, or alone in it (Max DPS), has no gap and no rank: it shows its own score and says why (apart_text). The presets play ideally (the user's
 ruling of 2026-12-21: no log-execution variants), with every raid buff and debuff up, each boss at its logs' median
 kill, the stand-in healer's stream, and the emergency buttons (TankScoring.*_below: Last Stand, Shield Wall, Barkskin,
 Templar's Bulwark, Stoneform) pressed by the survival replay; the Method cards (tankheal_text/tank.md) say so.
@@ -94,6 +97,7 @@ import dashpaths  # noqa: E402
 import adaptive  # noqa: E402
 import bench_races  # noqa: E402
 import timing_cli  # noqa: E402
+from score_scale import SCORE_KEY, SETUPS, class_goals, setup_of, tank_specs  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 D = dashpaths.D
@@ -128,8 +132,6 @@ DEATH_SLOPE = (0.025, 0.10)  # the death shares either side of the 5% line the e
 HEAL_CARRY_CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'forever-sim', 'healbench_carries.json')
 TANK_REQ, HEAL_REQ = 'tools/tankbench/req', 'tools/healbench/req'
 NOT_PRESETS = {'warrior_protection'}  # the healing tools' tank, left as it was (docs/tank_warrior.md, Presets)
-WEIGHT = {'max_threat': 1 / 3, 'balanced': 1.0, 'max_survival': 3.0}
-PRESET_NAME = {'max_threat': 'Max threat', 'balanced': 'Balanced', 'max_survival': 'Max survival'}
 TANK_SPEC = {'warrior_protection': ('Protection', 'protection', 'Protection Warrior'), 'paladin_protection': ('Protection', 'protection', 'Protection Paladin'),
              'druid_bear': ('Feral (Bear)', 'bear', 'Bear Druid'), 'shaman_warden': ('Warden', 'warden', 'Warden Shaman')}
 HEAL_SPEC = {'priest_holy': 'Holy', 'priest_discipline': 'Discipline', 'paladin_holy': 'Holy', 'druid_restoration': 'Restoration',
@@ -145,12 +147,15 @@ def bid_of(stem):
     return f'{c}__{rest}'
 
 
-# The tank presets the page shows, one request each in tools/tankbench/req: a list, not whatever .json files the folder
-# holds, so a stray or missing request file stops the build instead of adding or dropping a preset (presets()).
-TANK_PRESETS = ('druid_bear_balanced', 'druid_bear_max_survival', 'druid_bear_max_threat',
-                'paladin_protection_balanced', 'paladin_protection_max_survival', 'paladin_protection_max_threat',
-                'shaman_warden_balanced', 'shaman_warden_max_survival', 'shaman_warden_max_threat',
-                'warrior_protection_balanced', 'warrior_protection_max_survival', 'warrior_protection_max_threat')
+def tank_presets():
+    """The tank presets the page shows: the tank specs of phase0_specs.json, one request each in tools/tankbench/req. Not
+    whatever .json files the folder holds, so a stray or missing request stops the build (presets())."""
+    return sorted(tank_specs(TREE))
+
+
+def goals_of(stem):
+    """The goals a tank preset's class is scored on at each setup it has: {'max_threat': score_scale.TankGoals, ...}."""
+    return class_goals(TREE)[stem.split('_')[0]]
 
 
 def presets(mode):
@@ -158,11 +163,12 @@ def presets(mode):
     files = sorted(s for s in (os.path.basename(p)[:-5] for p in glob.glob(os.path.join(d, '*.json'))) if s not in NOT_PRESETS)
     if mode != 'tank':
         return files
-    if missing := [s for s in TANK_PRESETS if s not in files]:
-        sys.exit(f'{TANK_REQ}: no request for the tank presets {", ".join(missing)} (tankheal.py TANK_PRESETS)')
-    if extra := [s for s in files if s not in TANK_PRESETS]:
-        sys.exit(f'{TANK_REQ}: {", ".join(extra)} is no tank preset: add it to tankheal.py TANK_PRESETS or NOT_PRESETS')
-    return sorted(TANK_PRESETS)
+    want = tank_presets()
+    if missing := [s for s in want if s not in files]:
+        sys.exit(f'{TANK_REQ}: no request for the tank specs {", ".join(missing)} (tools/rotopt/phase0_specs.json)')
+    if extra := [s for s in files if s not in want]:
+        sys.exit(f'{TANK_REQ}: {", ".join(extra)} is no tank spec: give it a row in tools/rotopt/phase0_specs.json or add it to tankheal.py NOT_PRESETS')
+    return want
 
 
 def req_path(mode, stem):
@@ -232,8 +238,7 @@ def race_sims(mode, stems, out):
         cls = player(req)['class'][5:]
         t = time.time()
         if mode == 'tank':
-            w = WEIGHT[next(k for k in WEIGHT if s.endswith(k))]
-            rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], SCORED, w=w)
+            rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], SCORED, goals=goals_of(s), setup=setup_of(s))
         else:
             start = {b: round(math.log(c) / math.log(bench_races.STEP)) for b, c in main_carries(out, s).items()}
             rows = bench_races.preset(mode, B, s, cls, race_of(req), cr[cls], BOSSES, role=heal_role(s), start=start)
@@ -668,7 +673,7 @@ def file_hash(path):
 
 def probe_key(mode, stem, settings):
     """What a preset's probe is made from (probe.py's _key for the benches): the settings, the bench binary behind any
-    timing link (build_bins.real_bin), the preset's request, the boss files, healbench's tank and filler requests, and
+    timing link (build_bins.real_bin), the preset's request, the boss files, a tank's goals, healbench's tank and filler requests, and
     the scripts. When it is equal, the probe is too."""
     import build_bins
     exe = build_bins.BENCH_BINS[mode]
@@ -676,6 +681,8 @@ def probe_key(mode, stem, settings):
          'encounters': {b: file_hash(os.path.join(TREE, 'tools/encounters', b + '.json')) for b in BOSSES},
          'scripts': {f: file_hash(os.path.join(HERE, f)) for f in PROBE_SCRIPTS},
          'switches': {v: os.environ[v] for v in SWITCH_VARS if v in os.environ}}
+    if mode == 'tank':
+        k['goals'] = goals_of(stem)
     if mode == 'heal':
         k['raid'] = {p: file_hash(os.path.join(TREE, p)) for p in HEAL_RAID}
         k['scoreScale'] = bench_races.HEAL_SCALE
@@ -1120,7 +1127,8 @@ def tank_rows(text):
     surv = tank_survive(text)
     it = re.search(r'(\d+) iterations\.', text)
     for r in table(text):
-        sc = {k: _pm(r[n]) for k, n in (('scoreMaxThreat', 'Max threat'), ('scoreBalanced', 'Balanced'), ('scoreMaxSurvival', 'Max survival'))}
+        # '-' at a setup the class doesn't have (only Protection Warrior has Max DPS), 'none' when no healing saves it
+        sc = {SCORE_KEY[k]: _pm(r.get(n, '-')) for k, n in SETUPS.items()}
         safe = _pm(r['SafeDPS'])
         need = _pm(r['Healing needed'])
         # healing needed as a scale of the logs' healing, k ± its error (tankbench's "Logs' healing x"; '-' without the
@@ -1135,7 +1143,8 @@ def tank_rows(text):
         row.update({'safeDps': safe[0], 'safeDpsSe': safe[1], 'safeDpsMean': _num(r['SafeDPS mean']) if 'SafeDPS mean' in r else None,
                     'healingNeeded': need[0], 'healingNeededSe': need[1], 'nearFloor': 'near the death floor' in r['Healing needed'],
                     'healingNeededX': float(mx.group(1)) if mx else None,
-                    'healingNone': need[0] is None or any(v is None for v, _ in sc.values()),
+                    'healingNone': need[0] is None or any(r.get(n) == 'none' for n in SETUPS.values()),
+                    'goals': r.get('Goals'),
                     'deathFloor': _num(r['Death floor']), 'tps': _num(r['TPS']), 'dps': _num(r['DPS']), 'dtps': _num(r['DTPS']),
                     'tmi': _num(r['TMI']), 'death': _num(r['Death']), 'health': _num(r['Health']), 'eh': _num(r['EH']),
                     'logsScale': logs[0], 'logsScaleSe': logs[1],
@@ -1156,6 +1165,17 @@ def tank_rows(text):
         row['deathSe'] = round(100 * math.sqrt(d / 100 * (1 - d / 100) / fights), 2) if d is not None and fights else None
         out[r['Build']] = row
     return out
+
+
+def check_goals(stems, per):
+    """Stop when the run's outputs (per: {stem: {boss: row}}) aren't scored as the presets are now: a preset they don't have,
+    or other goals than phase0_specs.json's. Its numbers would stand next to a Method text about others."""
+    for s in stems:
+        want = ', '.join(g.name for g in goals_of(s).values())
+        got = {r['goals'] for r in per.get(s, {}).values()}
+        if got != {want}:
+            said = ' and '.join(sorted(map(str, got))) if got - {None} else 'the goals from before own damage counted' if got else 'no row for it'
+            sys.exit(f'the tank run\'s outputs have {said} where {s} is scored on {want} now: sim the mode again (tankheal.py run tank --stale)')
 
 
 def tank_header(text):
@@ -1420,18 +1440,48 @@ def secs(n):
     return f'{n} sec' if n < 60 else f'{n // 60} min {n % 60} sec' if n % 60 else f'{n // 60} min'
 
 
+def goals_text(classes):
+    """The Method text's lines on what the setups are scored on ({setup_weights}, {setup_classes}, {other_goals}), from
+    score_scale.class_goals: the weights of each setup's goals, which classes have a setup not all have, and the classes
+    scored on other goals than most ('' when there are none)."""
+    from fractions import Fraction
+    num = lambda x: {Fraction(1, 2): '½', Fraction(1, 3): '⅓', Fraction(2, 3): '⅔'}.get(Fraction(x).limit_denominator(100), f'{x:g}')  # noqa: E731
+    names = {c: n for c, n in ((k.split('_')[0], v[2]) for k, v in TANK_SPEC.items())}
+    both = lambda xs: ' and '.join([', '.join(xs[:-1]), xs[-1]] if len(xs) > 1 else xs)  # noqa: E731
+    weights, only, others = [], [], {}
+    for k, title in SETUPS.items():
+        have = {c: gs[k] for c, gs in classes.items() if k in gs}
+        if not have:
+            continue
+        most = max(have.values(), key=lambda g: sum(o == g for o in have.values()))
+        weights.append(f'  - **{title}**: {num(most.survival)} for healing, {num(most.own_dps)} for the tank\'s own damage')
+        if len(have) < len(classes):
+            only.append(f'**{title}** is for {both([names[c] + "s" for c in have])} only.')
+        for c, g in have.items():
+            if g != most:
+                others.setdefault(c, []).append((title, g, most))
+    said = []
+    for c, gs in others.items():
+        bits = [*(['its own damage'] if any(m.own_dps and not g.own_dps for _, g, m in gs) else []),
+                *(['the limits on healing and threat'] if any(m.floors and not g.floors for _, g, m in gs) else [])]
+        said.append(f'**{names[c]}** is scored {"without " + " and ".join(bits) if bits else "on weights of its own"} for now'
+                    f'{"" if len(gs) == len(classes[c]) else " at " + both([t for t, _, _ in gs])} (healing counts '
+                    f'{both([f"{num(g.survival)} at {t}" for t, g, _ in gs])}), so its score is shown but not measured against the other tanks.')
+    return {'setup_weights': '\n'.join(weights), 'setup_classes': ' '.join(only), 'other_goals': ' '.join(said)}
+
+
 def objective_text():
     """The Method text's numbers of the tank score ({name} in tankheal_text/tank.md), from tools/tankscore's constants
     and its threat need file (bench_races.go_consts and threat_curve), so the page can't show other numbers than the
     score uses: the score scale (tankscore.ScoreScale) and the raid DPS a point is, the threat need D's 5th, 95th and
-    50th percentiles and its mean, the SafeDPS it counts in full up to (its 1st percentile), and what a few SafeDPS
-    count for."""
+    50th percentiles and its mean, the SafeDPS it counts in full up to (its 1st percentile), what a few SafeDPS
+    count for, the floors' price (tankscore.FloorPrice) and what each setup is scored on (goals_text)."""
     q = bench_races.threat_need_quantiles()
     mean = float(((q[:-1] + q[1:]) / 2).mean())  # E[D], tankscore.ThreatCurve.Mean
     r = lambda x, k: f'{round(x / k) * k:,.0f}'  # noqa: E731
     ex = [f'{x:,} Safe DPS counts as about {float(bench_races.threat_curve(x)):,.0f}' if i == 0 else
           f'{x:,} as {float(bench_races.threat_curve(x)):,.0f}' for i, x in enumerate((1200, 1500, 2000, 3000))]
-    return {'score_scale': f'{bench_races.TANK_SCALE:g}', 'score_point_dps': f'{1 / bench_races.TANK_SCALE:g}',
+    return {**goals_text(class_goals(TREE)), 'floor_price': f'{bench_races.FLOOR_PRICE:g}', 'score_scale': f'{bench_races.TANK_SCALE:g}', 'score_point_dps': f'{1 / bench_races.TANK_SCALE:g}',
             'threat_members': f'{bench_races.THREAT_MEMBERS:g}', 'dps_slot': f'{bench_races.DPS_SLOT:,.0f}',
             'healer_hps': f'{bench_races.HEALER_HPS:,.0f}', 'threat_need_low': r(q[5], 10), 'threat_need_high': r(q[95], 100),
             'threat_need_median': r(q[50], 10), 'threat_need_mean': r(mean, 50), 'threat_full': r(q[1], 100),
@@ -1544,8 +1594,31 @@ def worst_gap(g):
     return {'worstGap': gap, 'worstGapSe': se, 'worstGapBoss': boss}
 
 
-def gap_rows(stems, per, gaps):
-    """Each preset's gap to the best preset of its setup (the presets sharing its weight), on each boss and over the
+def other_goals(stems, goals):
+    """The presets no gap is measured for, and why: {stem: (its goals, the ones most of its setup uses or None when it is
+    alone in it)}. goals: {stem: TankGoals}. Scores on other goals don't compare, and one preset has nothing to compare with."""
+    out = {}
+    for pick in SETUPS:
+        group = [s for s in stems if s.endswith('_' + pick)]
+        most = max(group, key=lambda s: sum(goals[o] == goals[s] for o in group), default=None)
+        for s in group:
+            if len(group) == 1 or goals[s] != goals[most]:
+                out[s] = (goals[s], goals[most] if len(group) > 1 else None)
+    return out
+
+
+def apart_text(stem, goals, most):
+    """What the page says of a preset without a gap (other_goals)."""
+    if most is None:
+        return f'The only tank with a {SETUPS[setup_of(stem)]} setup, so there is no other to measure it against.'
+    diff = [*(['without its own damage'] if most.own_dps and not goals.own_dps else []),
+            *(['without the limits on healing and threat'] if most.floors and not goals.floors else [])]
+    return f'Scored {" and ".join(diff) or "on goals of its own"}, unlike the other tanks, so its score can\'t be set against theirs.'
+
+
+def gap_rows(stems, per, gaps, apart=()):
+    """Each preset's gap to the best preset of its setup (the presets scored on the same goals; `apart`: the ones that
+    aren't, other_goals, which get no gap), on each boss and over the
     four: {stem: {boss or 'mean': (gap, error, about even)}}. The best is the one with the highest score there; the gap
     is its score less the best's (0 for the best), with the bench's paired error (the -gaps lines; per boss), and over
     the four bosses the mean of the per-boss gaps to the mean's best with their errors combined as independent ones
@@ -1553,7 +1626,7 @@ def gap_rows(stems, per, gaps):
     from before the -gaps lines, has no gap (None)."""
     out = {s: {} for s in stems}
     for pick, key in SCORE_KEY.items():
-        group = [s for s in stems if s.endswith(pick)]
+        group = [s for s in stems if s.endswith(pick) and s not in apart]
         for where in SCORED + ['mean']:
             if where == 'mean':
                 sc = {s: mean([per.get(s, {}).get(b, {}).get(key) for b in SCORED]) for s in group}
@@ -1589,9 +1662,9 @@ def dump(name, rows):
     print(f'{name}: {len(rows)} rows')
 
 
-RACE_KEYS = {'tank': ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded', 'dtps', 'tps'),
+TANK_SE = (*SCORE_KEY.values(), 'safeDps', 'healingNeeded')  # a tank's figures with an error of their own
+RACE_KEYS = {'tank': (*TANK_SE, 'dtps', 'tps', 'dps'),
              'heal': ('carry', 'hps', 'ehps', 'overheal', 'manaLeft')}
-SCORE_KEY = {'max_threat': 'scoreMaxThreat', 'balanced': 'scoreBalanced', 'max_survival': 'scoreMaxSurvival'}
 # What each racial part does: the DPS report's text (build_races.py), and Night Elf Quickness, which only a tank feels.
 PART_DODGE = ('Quickness', 'Dodge chance increased by 1%.', 'ability_racial_shadowmeld')
 
@@ -1663,7 +1736,7 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
     own = race_of(req)
     rname = lambda rc: H['race_name'](rc)
     keys = RACE_KEYS[mode]
-    skey = next(v for k, v in SCORE_KEY.items() if s.endswith(k)) if mode == 'tank' else 'carry'
+    skey = SCORE_KEY[setup_of(s)] if mode == 'tank' else 'carry'
     ref = (rs.get(own) or {}).get('race')
     # the other races are put on the main run through the preset race's own race sim; without it they can't be, and
     # their numbers are the race sims' own, unanchored: said here and flagged on every row (raceUnanchored)
@@ -1691,7 +1764,7 @@ def race_rows(mode, H, bid, s, cls, req, cr, main, rs):
             row['pseMissing'] = True
             print(f'race_rows: {bid} {rc}: no paired error to {own}; its error leaves the gap\'s out (pseMissing)', file=sys.stderr)
         if mode == 'tank':
-            for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
+            for k in TANK_SE:
                 row[k + 'Se'] = main.get(k + 'Se') if rc == own else (math.hypot(main.get(k + 'Se') or 0, po) if k == skey and po is not None else main.get(k + 'Se'))
             row['healingNone'] = main['healingNone'] if rc == own or not r else r['none']
         else:
@@ -1787,7 +1860,11 @@ def build():
                            'deathsTanksPerKill': rh.get('deathsTanksPerKill'), 'kills': rh.get('killsWithoutDeath')})
                 encs.append(er)
 
-        gp = gap_rows(stems, per, gaps) if mode == 'tank' else {}
+        goals = {s: goals_of(s)[setup_of(s)] for s in stems} if mode == 'tank' else {}
+        apart = other_goals(stems, goals)
+        gp = gap_rows(stems, per, gaps, apart)
+        if mode == 'tank':
+            check_goals(stems, per)
         for s in stems:
             req = reqs[s]
             bid = bid_of(s)
@@ -1795,12 +1872,12 @@ def build():
             idn = identity(H, bid, cls, req)
             rows = per.get(s, {})
             if mode == 'tank':
-                spec_k = s.rsplit('_', 2)[0] if s.endswith(('max_threat', 'max_survival')) else s.rsplit('_', 1)[0]
-                preset = s[len(spec_k) + 1:]
+                preset = setup_of(s)
+                spec_k = s[:-len(preset) - 1]
                 spec, specKey, label = TANK_SPEC[spec_k]
                 sc = [rows[b] for b in SCORED if b in rows]
                 agg = {}
-                for k in ('scoreMaxThreat', 'scoreBalanced', 'scoreMaxSurvival', 'safeDps', 'healingNeeded'):
+                for k in TANK_SE:
                     agg[k] = mean([r[k] for r in sc]) if len(sc) == len(SCORED) else None
                     agg[k + 'Se'] = mean_se([r[k + 'Se'] for r in sc]) if len(sc) == len(SCORED) else None
                 for k in ('deathFloor', 'death', 'tps', 'dps', 'dtps', 'tmi', 'safeDpsMean', 'logsScale'):
@@ -1821,16 +1898,19 @@ def build():
                 agg['logsScaleMaxBoss'] = wb
                 agg['needsMoreThanLogs'] = bool(worst and more_than_logs(worst))
                 g = gp.get(s, {}).get('mean', (None, None, False, None))
-                agg.update({'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None})
-                agg.update(worst_gap(gp.get(s, {})))
-                builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': PRESET_NAME[preset],
-                               'weight': round(WEIGHT[preset], 4), 'label': label, **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg,
+                if s in apart:  # no gap fields: the page then shows its own score
+                    agg['apart'] = apart_text(s, *apart[s])
+                else:
+                    agg.update({'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None})
+                    agg.update(worst_gap(gp.get(s, {})))
+                builds.append({'id': bid, 'class': cls, 'spec': spec, 'specKey': specKey, 'preset': preset, 'presetName': SETUPS[preset],
+                               'goals': goals[s].name, 'label': label, **idn, 'summary': ' '.join(T['Presets'][bid].split()), **agg,
                                'iterations': info['iterations'], 'seed': TANK_SEED, 'bosses': len(sc)})
                 for b in BOSSES:
                     if b in rows:
                         g = gp.get(s, {}).get(b, (None, None, False, None))
-                        bosses.append({'build': bid, 'boss': b, 'scored': b in SCORED, **rows[b], 'gap': g[0], 'gapSe': g[1], 'even': g[2],
-                                       'gapBest': bid_of(g[3]) if g[3] else None,
+                        bosses.append({'build': bid, 'boss': b, 'scored': b in SCORED, **{k: v for k, v in rows[b].items() if k != 'goals'},
+                                       **({} if s in apart else {'gap': g[0], 'gapSe': g[1], 'even': g[2], 'gapBest': bid_of(g[3]) if g[3] else None}),
                                        'needsMoreThanLogs': more_than_logs(rows[b])})
             else:
                 role = heal_role(s)
@@ -1863,10 +1943,10 @@ def build():
         # ranks
         if mode == 'tank':
             for b in builds:
-                key = {'max_threat': 'scoreMaxThreat', 'balanced': 'scoreBalanced', 'max_survival': 'scoreMaxSurvival'}[b['preset']]
-                peers = [x for x in builds if x['preset'] == b['preset'] and x[key] is not None]
-                b['rank'] = 1 + sum(1 for x in peers if x[key] > (b[key] if b[key] is not None else -1e18)) if b[key] is not None else None
-            builds.sort(key=lambda b: (CLASS_ORDER.index(b['class']), list(WEIGHT).index(b['preset'])))
+                key = SCORE_KEY[b['preset']]
+                peers = [x for x in builds if x['preset'] == b['preset'] and x[key] is not None and 'apart' not in x]
+                b['rank'] = 1 + sum(1 for x in peers if x[key] > b[key]) if b[key] is not None and 'apart' not in b else None
+            builds.sort(key=lambda b: (CLASS_ORDER.index(b['class']), list(SETUPS).index(b['preset'])))
         else:
             # ranked by the mean score; "about even" are the peers within 2 paired errors of the gap
             for b in builds:

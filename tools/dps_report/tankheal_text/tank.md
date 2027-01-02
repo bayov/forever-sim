@@ -11,7 +11,9 @@ Sections (# level), each a list of ## entries:
   Method    ## <card title>, then Markdown; a line {bosses} becomes the list of bosses from the Bosses section
             and {threat_members}, {dps_slot}, {healer_hps}, {score_scale}, {score_point_dps} and the threat curve's {threat_need_low}, {threat_need_high},
             {threat_need_median}, {threat_need_mean}, {threat_full}, {threat_examples} the score's numbers
-            (tools/tankscore's constants and threat_need.json; tankheal.py objective_text)
+            (tools/tankscore's constants and threat_need.json; tankheal.py objective_text), and {floor_price},
+            {setup_weights}, {setup_classes} and {other_goals} what each setup is scored on (tankscore.AllGoals and the
+            specs' tankPreset; tankheal.py goals_text)
   Rotation  from: <regex> / to: <replacement> pairs, applied in order to the rotation's notes (the requests' own)
 Every preset and boss needs its entry: the build stops when one is missing.
 -->
@@ -19,19 +21,27 @@ Every preset and boss needs its entry: the build stops when one is missing.
 # Presets
 
 ## warrior__protection_max_threat
-The most threat a Protection Warrior makes. It moves a few talent points from defense to threat, skips Thunder Clap
-and spends Rage on Heroic Strike sooner. Your DPS can push harder, but you take more damage and need more healing.
-Last Stand under 40% health and Shield Wall under 20%.
+The most threat a Protection Warrior makes. Balanced's rotation with a point moved from Master of Defense to Improved
+Bloodrage, R.O.I.D.S., the Flask of Natural Precision and threat gear. Your DPS can push harder, but you take more
+damage and need more healing. Last Stand under 40% health and Shield Wall under 20%.
 
 ## warrior__protection_balanced
-The all-round Protection Warrior: Deflection, Last Stand, 31 points in Protection with Shield Slam, Shield Block
-whenever it's down, Thunder Clap kept up on the boss and Heroic Strike only from 80 Rage. Last Stand under 40% health
-and Shield Wall under 20%.
+The all-round Protection Warrior: Deflection, Last Stand, 31 points in Protection with Shield Slam, Shield Block from 40
+Rage, Thunder Clap kept up on the boss and Heroic Strike only from 70 Rage. Last Stand under 40% health and Shield Wall
+under 20%.
 
 ## warrior__protection_max_survival
-Balanced's plan with Rage saved for Shield Block: Shield Block from 40 Rage and Heroic Strike only from 70, so a block
-is ready to push the boss's crits off. Bulwark of Lost Seasons for the shield, Last Stand under 40% health and Shield
-Wall under 20%.
+Balanced's plan with Rage saved for Shield Block: Shield Block from 40 Rage, Heroic Strike only from 70 and a spare
+Sunder Armor only from 20, so a block is ready to push the boss's crits off. No Improved Bloodrage, a fourth point in
+Anticipation, a Greater Stoneshield Potion and Bulwark of Lost Seasons for the shield. Last Stand under 40% health and
+Shield Wall under 20%.
+
+## warrior__protection_max_dps
+The most damage a Protection Warrior deals while still tanking: your own damage counts three times as much here.
+Balanced's rotation with Rage spent sooner, Heroic Strike from 60 Rage and a spare Sunder Armor from 10, with both
+points in Improved Bloodrage, R.O.I.D.S., the Flask of Natural Precision and damage gear. You still keep enough threat
+and health to stay within what one healer can handle on an average boss. Shield Block from 40 Rage, Last Stand under
+40% health and Shield Wall under 20%.
 
 ## paladin__protection_max_threat
 Seal of Righteousness and Righteous Fury, Holy Shield on cooldown (and once before the pull), Judgement and Holy Strike
@@ -150,23 +160,30 @@ Raids trade her between two tanks too, and so does the sim.
 # Method
 
 ## How tanks are scored
-A tank has two jobs: hold aggro so your DPS can go all out, and stay alive. We sim each tank on four Hyjal Summit
-bosses and measure both:
+A tank has two jobs: hold aggro so your DPS can go all out, and stay alive. Its own damage helps kill the boss too. We
+sim each tank on four Hyjal Summit bosses and measure all three:
 
 - **Safe DPS**: how much DPS a damage dealer can do behind this tank without pulling aggro.
 - **Healing needed**: how much healing per second the tank needs to stay alive.
+- **Own damage**: the DPS the tank deals itself.
 
-The score turns both into one number: the raid DPS they're worth, times {score_scale} so it reads like a DPS spec's
+The score turns them into one number: the raid DPS they're worth, times {score_scale} so it reads like a DPS spec's
 numbers. More threat lets the raid's top damage dealers go faster, up to
 what they can actually do. Needing more healing costs the raid: each extra healer on the tank takes a slot that could
-hold a DPS player.
+hold a DPS player. And the tank's own DPS counts like anyone's.
+
+**Two limits.** A tank that needs more than {healer_hps} healing, all one healer can do, or whose Safe DPS is under {dps_slot}, an
+average DPS player's, loses {floor_price} times as much for every point past the limit. Extra damage doesn't make up for a tank that
+one healer can't keep up, or that the average DPS player pulls aggro from.
 
 **Only the gaps count.** The score has no natural zero, so the Ranking shows each tank's gap to the best tank of its
 setup: how many points you'd lose taking it instead, a point being {score_point_dps} raid DPS. The ± is how far that gap could move by luck, and tanks within
 twice that of the best are marked about even (≈): the sim can't tell them apart.
 
-The three setups weigh these differently. **Max threat** cares most about aggro, **Max survival** most about needing
-less healing, and **Balanced** weighs them evenly.
+The setups weigh these differently. **Balanced** counts all of them at their full value, **Max threat** cares most
+about aggro, **Max survival** about needing less healing, and **Max DPS** about the tank's own damage. {setup_classes}
+
+{other_goals}
 
 ## How the sim plays
 - **As well as a good player can.** Every button is pressed on time, with nothing lost to moving, latency or
@@ -214,8 +231,7 @@ its healing needed; a flat one (near 0) keeps dying to spikes however much it ge
 lets the tank die in 1 fight out of 10 and the one that lets it die in 1 out of 40.
 
 ## More healing than real raids gave
-The score has no limit on how much healing a tank may need: a tank that needs a lot pays for it in the healers it
-costs. But a raid has the healers it has. The scale above says it directly: 1 is the healing real raids gave their
+A tank that needs a lot of healing pays for it in the healers it costs. But a raid has the healers it has. The scale above says it directly: 1 is the healing real raids gave their
 main tank on that boss. A tank whose scale is over 1, by more than twice the sim's own error, is marked **needs X%
 more healing than real raids gave (± Y%)**, on the boss it needs the most on. With that tank, plan on more healing
 than those raids had.
@@ -240,7 +256,7 @@ one's threat, as a taunt does.
 ## The exact math
 On each boss:
 
-**Score = {score_scale} × ({threat_members} × counted Safe DPS − weight × {dps_slot} × healing needed ÷ {healer_hps})**
+**Score = {score_scale} × ({threat_members} × counted Safe DPS − healing weight × {dps_slot} × healing needed ÷ {healer_hps} + damage weight × own DPS − past the limits)**
 
 - **{threat_members} × counted Safe DPS**: the {threat_members} DPS players closest to the tank's threat can all go that fast. Safe DPS
   counts as the average of min(Safe DPS, need) over the hungriest DPS players' fights, so each point more is worth
@@ -248,7 +264,11 @@ On each boss:
 - **Healing needed ÷ {healer_hps}**: how many healers the tank needs. {healer_hps} is what one healer heals a tank for: the middle of
   our healing sim's tank healers, from about 575 to about 730. It's the same on every boss.
 - **{dps_slot}**: the DPS a player would add in that healer's slot, the middle of the DPS Report's specs.
-- **Weight**: ⅓ for Max threat, 1 for Balanced, 3 for Max survival.
+- **Own DPS**: the tank's average DPS over the fight, with the weight of its setup.
+- **The weights**, next to threat, which always counts once:
+{setup_weights}
+- **Past the limits**: {floor_price} × ({threat_members} × the Safe DPS missing to {dps_slot} + {dps_slot} × the healing needed over {healer_hps} ÷ {healer_hps}). Nothing for a
+  tank within both limits.
 - **{score_scale}**: turns the raid DPS into points, so a good tank scores near a DPS spec's numbers. It is the same for
   every tank and setup and never changes, so a score grows with gear.
 
