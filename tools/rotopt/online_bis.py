@@ -56,7 +56,7 @@ MAINHAND, OFFHAND = 14, 15
 SLOT_NAMES = list(dict.fromkeys(GEAR_SLOTS))
 # The specs whose own sessions run this (docs/spec_sessions.md), so a run without --specs skips them.
 ROUTED = ["enh", "enh_report", "priest_holy", "priest_discipline", "warrior_protection_balanced",
-          "warrior_protection_max_threat", "warrior_protection_max_survival"]
+          "warrior_protection_max_threat", "warrior_protection_max_survival", "warrior_protection_max_dps"]
 # What a score depends on besides the lists and the pool: a result is stale when one of these changed.
 SIM_PATHS = ["sim", "proto", "assets/database", "tools/rotopt/*.go", "tools/rotopt/heal_scale.json", "tools/tankscore",
              "tools/healscore", "tools/encounters", "tools/healbench/req", "tools/dps_report/req", "tools/tankbench/req"]

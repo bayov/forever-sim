@@ -40,7 +40,8 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
   Anniversary realms (Vanilla, then TBC), then Classic Era, then private server cores like vmangos
   (docs/data_sources.md). Since Forever's raids opened (2026-12-09), its own logs come first.
 - **The optimizer's objective** as proposed (see [The optimizer's objective](#the-optimizers-objective)):
-  SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3.
+  SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3. Protection Warrior's
+  presets count own damage too ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
 - **Tanks keep 5% deaths** for healing needed. The healing sim judges healers at under 2% tank deaths, a
   separate line for a separate score. The line is a boss's chance of death a fight, not a night's: a raid that
   pulls a boss five times at 5% loses its tank on about one night in four. The audit of 2026-12-13 raised it, and
@@ -620,6 +621,8 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
 - **Both in raid DPS:** a healer on the tank costs one DPS slot, and SafeDPS frees the DPS of the members
   close to the tank's threat (2 or 3). So w = 1 means one more healer costs one DPS player, which holds
   across bosses and gear. Presets: Max threat w = 1/3, Balanced 1, Max survival 3.
+- **Protection Warrior counts its own DPS too**, with floors on survival and threat
+  ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
 - **One hard reject:** a death floor over 5% (no healing saves it). Deaths at the encounter's own healing don't
   enter the score (no death chance floor, the user's ruling); the report marks a preset that dies in over 5% of
   fights there.
@@ -1313,6 +1316,32 @@ The four-boss errors now match the spread across seeds as they are. Between pres
 hardly helps (the Balanced warrior's gap to the paladin spread 7.7 over the seeds, its two scores 4.7 and 5.1): their
 fights part at the first roll that differs. It helps where builds stay alike, a preset's races and racials and a
 search's candidates, and the paired error is still the right one for a gap.
+
+### Own damage and floors (2027-01-02)
+
+The user's raid goals are to stay alive, hold threat and do damage, and every list has to value all three
+([user_rulings.md](user_rulings.md)). So Protection Warrior's presets (`tankscore.AllGoals`) add the tank's own DPS to
+the bracket, in raid DPS like the rest:
+
+**0.5 × (2 × f(SafeDPS) − s × 1,030 × healing needed / 600 + d × own DPS − past the floors)**
+
+| Preset (`-tank`) | Survival : threat : own DPS | s | d |
+|---|---|---|---|
+| Balanced (`balanced+dps`) | 1 : 1 : 1 | 1 | 1 |
+| Max survival (`max-survival+dps`) | 3 : 1 : 1 | 3 | 1 |
+| Max threat (`max-threat+dps`) | 1 : 3 : 1 | 1/3 | 1/3 |
+| Max DPS (`max-dps`) | 1 : 1 : 3 | 1 | 3 |
+
+Threat always counts once, since f levels off at the raid's own DPS, so "three times the threat" is a third of the other
+two. The floors keep every list a tank's: on each boss healing needed stays within one healer (600 HPS) and SafeDPS at or
+above an average raider's DPS (1,030). A point past either costs 10 times as much (`floorPrice`), so a search backs off
+rather than meets a wall. Own DPS counts in full and isn't scaled to the preset, so Max DPS's score reads higher (about
+2,100) and scores compare only within one preset.
+
+`-tank-variants` scores a file of changed sets against the base and reports healing needed, SafeDPS and own DPS for each.
+`tools/bis_page/tank_parts.py` writes them for each list's first items (`<list>.parts.json`), for the page and BayovCore.
+
+The bear, the paladin and the Warden keep the old presets, and so does the DPS Report's tank part.
 
 ### The scale
 

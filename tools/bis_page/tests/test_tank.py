@@ -9,8 +9,9 @@ import types
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import tank_parts  # noqa: E402
 import tank_weights  # noqa: E402
-from bispage import bench, core  # noqa: E402
+from bispage import bench, core, tankparts  # noqa: E402
 from bispage.steps import cons_sims  # noqa: E402
 from bispage.tabs import consumables  # noqa: E402
 
@@ -28,7 +29,7 @@ def request(consumes):
 class BenchTest(unittest.TestCase):
     def test_flags(self):
         f = bench.flags(ctx('warrior_protection_max_threat'))
-        self.assertEqual(f[f.index('-tank') + 1], 'max-threat')
+        self.assertEqual(f[f.index('-tank') + 1], 'max-threat+dps')
         for b in f[f.index('-tank-encounter') + 1].split(','):
             self.assertTrue(os.path.exists(os.path.join(core.REPO, b)), b)
         self.assertIsNone(bench.flags(ctx(None, (170,))))
@@ -38,6 +39,30 @@ class BenchTest(unittest.TestCase):
         got = bench.lengths(ctx('warrior_protection_balanced'))
         self.assertEqual(len(got), len(bench.bosses()))
         self.assertGreater(min(got), 10)
+
+
+class PartsTest(unittest.TestCase):
+    """Each item's survival, threat and DPS (tank_parts.py, tankparts.py)."""
+
+    def test_variants(self):
+        items = [{'id': i + 1, 'enchant': 50 + i} for i in range(len(cons_sims.ITEM_SLOTS))]
+        lst = {'slots': {'head': [{'id': 1, 'loss': 0, 'bis': True}, {'id': 90, 'loss': 2, 'suffix': 7}, {'id': 91, 'loss': 1}],
+                         'finger': [{'id': 11, 'loss': 0, 'bis': True}, {'id': 12, 'loss': 0, 'bis': True}, {'id': 92, 'loss': 3}]}}
+        got = [(s, k, [i for i, (a, b) in enumerate(zip(items, its)) if a != b]) for s, k, its in tank_parts.variants(lst, items, 2)]
+        self.assertEqual(got, [('head', '91', [0])], 'only the first two of a slot, picks left out')
+        got = tank_parts.variants(lst, items, 5)
+        self.assertEqual([(s, k) for s, k, _ in got], [('head', '91'), ('head', '90:7'), ('finger', '92'), ('finger', '92')])
+        self.assertEqual(got[1][2][0], {'id': 90, 'randomSuffix': 7, 'enchant': 50})
+        self.assertEqual([got[2][2][10]['id'], got[3][2][11]['id']], [92, 92], 'a ring is tried in both places')
+
+    def test_rows(self):
+        parts = {'base': {'healing': 307.2, 'safeDps': 1708, 'dps': 576}, 'items': {'5': [4.2, -8.0, 0.2]}}
+        self.assertIn('Healing <span class="bad">+4</span> · Threat <span class="bad">\u22128</span> · DPS <span class="dim">0</span>',
+                      tankparts.line(parts, {'id': 5}))
+        self.assertEqual(tankparts.line(parts, {'id': 5, 'bis': True}), '', 'a pick is the baseline')
+        self.assertEqual(tankparts.line(None, {'id': 5}), '', 'a DPS list has none')
+        self.assertEqual(len(tankparts.tip_rows(parts, {'id': 5})), 3)
+        self.assertEqual(len(tankparts.sheet(parts)), 3)
 
 
 class ConsumablesTest(unittest.TestCase):

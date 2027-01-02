@@ -49,13 +49,14 @@ func racialCasts(t *testing.T, req string, race proto.Race, seconds float64, spe
 // 180 s one can end on the frame a 3 min cooldown comes back): an Orc casts Blood Fury (20572, 2 min
 // cooldown) at the pull and at 2 min, a Gnome Eureka! (1259812, 2 min) the same, a Troll Berserking
 // (26297, 3 min) and a Night Elf Elune's Light (1259799, 3 min) once at the pull, a Dwarf Stoneform
-// (20594) once after 20 s (Balanced and Max survival; Max threat has no Stoneform line), and a
+// (20594) once after 20 s (Balanced and Max survival; Max threat and Max DPS have no Stoneform line), and a
 // Human none of them. The lines are the same in every race's APL, so a missing or broken line shows
 // here.
 func TestForeverTankRacialLines(t *testing.T) {
 	const bloodFury, berserking, eureka, elunesLight, stoneform = 20572, 26297, 1259812, 1259799, 20594
 	racials := []int32{bloodFury, berserking, eureka, elunesLight, stoneform}
-	for _, req := range []string{"warrior_protection_balanced", "warrior_protection_max_threat", "warrior_protection_max_survival"} {
+	for _, req := range []string{"warrior_protection_balanced", "warrior_protection_max_threat", "warrior_protection_max_survival", "warrior_protection_max_dps"} {
+		noStoneform := req == "warrior_protection_max_threat" || req == "warrior_protection_max_dps"
 		t.Run(req, func(t *testing.T) {
 			for _, c := range []struct {
 				race  proto.Race
@@ -72,7 +73,7 @@ func TestForeverTankRacialLines(t *testing.T) {
 				got := racialCasts(t, req, c.race, 170, racials...)
 				for _, id := range racials {
 					want := 0.0
-					if id == c.spell && !(id == stoneform && req == "warrior_protection_max_threat") {
+					if id == c.spell && !(id == stoneform && noStoneform) {
 						want = c.casts
 					}
 					if got[id] != want {

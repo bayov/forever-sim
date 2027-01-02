@@ -145,6 +145,7 @@ const SPEC_CONFIG = registerSpecConfig(Spec.SpecTankWarrior, {
 			Presets.PresetBuildLevel60Balanced,
 			Presets.PresetBuildLevel60MaxThreat,
 			Presets.PresetBuildLevel60MaxSurvival,
+			Presets.PresetBuildLevel60MaxDps,
 			Presets.PresetBuildTanky,
 			Presets.PresetBuildLevelingProt,
 			Presets.PresetBuildLeveling1to60,

@@ -114,7 +114,13 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
 - Tank scores are scaled by one fixed constant, 0.5 (`tankscore.ScoreScale`), so a good set reads near a DPS
   spec's numbers, just above 1000. It is frozen and never fitted again, so the score grows with gear (user, 2026-12-31).
   See [tank_sim.md](tank_sim.md#the-scale).
-- Every tank spec and weight we sim shares that one constant (Protection Warrior's three presets, bear,
+- A Protection Warrior in a raid has three jobs: stay alive, hold threat and do damage. Every list counts all
+  three, and the presets are only different sweet spots of them, so no list turns the tank into a DPS warrior
+  (user, 2027-01-01). Balanced weighs them alike, Max survival, Max threat and the new Max DPS count their own
+  three times. Every list keeps one-hander and shield, needs at most one healer and lets an average raider go all
+  out, on every boss (user's go-ahead on that proposal, 2027-01-01, and on the four lists, 2027-01-02). The other
+  tanks keep the old score until the user asks. See [tank_sim.md](tank_sim.md#own-damage-and-floors-2027-01-02).
+- Every tank spec and weight we sim shares that one constant (Protection Warrior's four presets, bear,
   Protection Paladin, Warden), so tank scores compare across specs. Healing has its own. A point should feel like a DPS:
   +1 is a tiny upgrade and +50 a big one, about 4% at BiS (user, 2026-12-31).
 

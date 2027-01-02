@@ -393,6 +393,14 @@ func main() {
 		return
 	}
 
+	if *tankVariants != "" {
+		if err := scoreTankVariants(setup, *tankVariants, *tankVariantsOut, int32(*confirmIterations)); err != nil {
+			fmt.Fprintf(os.Stderr, "-tank-variants: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
 	if *healVariants != "" {
 		if err := scoreHealVariants(setup, *healVariants, *healVariantsOut, int32(*confirmIterations)); err != nil {
 			fmt.Fprintf(os.Stderr, "-heal-variants: %v\n", err)

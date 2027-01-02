@@ -9,7 +9,7 @@ doing it (user, 2026-12-30).
 |---|---|---|
 | Enhancement Shaman | `enha-sim` | `ui/enhancement_shaman/bis/level60_phase1.*` (list, dungeon list, near sets, effects, usables) and its gear set, BayovCore's Enhancement data (BiS, Auto Swap, stat weights, Rotation HUD, consumes seeds), the BiS page artifact, consumables |
 | Holy and Discipline Priest | `priest-heal-sim` | `ui/healing_priest/bis/level60_phase1_priest_*` (lists, `.weights.json` stat weights) and their gear sets, BayovCore's priest data (BiS, level 60 stat weights, consumes seeds), the priest BiS page artifact, consumables |
-| Protection Warrior (Balanced, Max threat, Max survival) | `warr-tank-sim` | `ui/tank_warrior/bis/level60_phase1_warrior_protection_*` and their gear sets, BayovCore's warrior data |
+| Protection Warrior (Balanced, Max threat, Max survival, Max DPS) | `warr-tank-sim` | `ui/tank_warrior/bis/level60_phase1_warrior_protection_*` and their gear sets, BayovCore's warrior data |
 
 The spec sessions and `forever-sim` are cloud sessions, so sims don't load the user's PC (user, 2026-12-30). One
 local session, `local-sim` on the user's PC, does only what needs that PC:

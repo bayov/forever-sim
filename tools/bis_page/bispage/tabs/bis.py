@@ -15,7 +15,7 @@ Config: the spec's "bis" object (see specs/enhancement_shaman.json).
 import json
 import os
 
-from bispage import bislist, mygear, score, sitbis, swapsim
+from bispage import bislist, mygear, score, sitbis, swapsim, tankparts
 from bispage.bislist import esc, per_view, vcode
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
@@ -41,6 +41,7 @@ class Tab:
         self.vws = {}
         self.places = {}
         self.mine = {}
+        self.parts = tankparts.load(ctx)
 
     # ------------------------------------------------------------ tooltip rank blocks
     def by_sort(self, f):
@@ -68,6 +69,7 @@ class Tab:
         s_main = sc[view] if sc else None
         tail = f' · {s_main:.1f}' if s_main is not None else ''
         rows = [f'<tr><td class="q">{esc(R.rank_label)}</td><th class="{"gold" if is_pick else ""}">{self.by_sort(main)}{tail}</th></tr>']
+        rows += tankparts.tip_rows(self.parts, x)
         for stat in self.SC.caps:
             other = score.flip(view, stat)
             if other not in vw or not sc:
@@ -160,7 +162,7 @@ class Tab:
                 icon = icon.replace('class="bi"', f'class="bi {"worn" if g["have"] == "worn" else "hv"}"', 1)
             rows.append(f'''<div class="br{dim}{" pk" if is_pick else ""}" data-tip="{x["id"]}|{key}" {attrs}>
   <span class="rk">{rk}</span>{icon}
-  <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick, slot, sit)}{have_chip(g)}</div><div class="l2">{R.src_line(x)}</div></div>
+  <div class="nm"><div class="l1">{R.link(x)}{R.chips(x, is_pick, slot, sit)}{have_chip(g)}</div><div class="l2">{R.src_line(x)}</div>{tankparts.line(self.parts, x)}</div>
   <div class="rt">{right}</div>
 </div>''')
         return ''.join(rows)
@@ -368,7 +370,7 @@ class Tab:
                 f'<span class="ct"><span class="cn q{R.q(c["id"])}">{esc(c["name"])}</span><span class="cnote">{note}</span></span></button>')
 
     def sheet(self):
-        out = []
+        out = tankparts.sheet(self.parts)
         for row in self.cfg['sheet']:
             key, label, dec = row[:3]
             suffix = row[3] if len(row) > 3 else ''
@@ -571,5 +573,5 @@ MINE_CSS = """/* The user's gear (BayovCore: Worn in green, Bags and Bank in blu
 def build(ctx, tab_cfg):
     t = Tab(ctx)
     page = t.html()
-    css = sitbis.CSS + '#tt .tt-sit { margin-top: 4px; }\n' + (asset('bis_sets.css') if ctx.sets else '') + (MINE_CSS if t.G else '')
+    css = sitbis.CSS + (tankparts.CSS if t.parts else '') + '#tt .tt-sit { margin-top: 4px; }\n' + (asset('bis_sets.css') if ctx.sets else '') + (MINE_CSS if t.G else '')
     return {'html': page, 'css': css, 'tips': t.R.tips, 'ranks': t.ranks}

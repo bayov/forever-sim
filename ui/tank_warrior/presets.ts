@@ -42,6 +42,7 @@ import LevelingPlanDualWieldJSON from './apls/leveling_plan_dual_wield.json';
 import LevelingPlanFuryProtJSON from './apls/leveling_plan_fury_prot.json';
 import LevelingPlanProtJSON from './apls/leveling_plan_prot.json';
 import Level60BalancedAPLJSON from './apls/level60_balanced.apl.json';
+import Level60MaxDpsAPLJSON from './apls/level60_max_dps.apl.json';
 import Level60MaxSurvivalAPLJSON from './apls/level60_max_survival.apl.json';
 import Level60MaxThreatAPLJSON from './apls/level60_max_threat.apl.json';
 import ProtectionAPLJSON from './apls/protection.apl.json';
@@ -103,15 +104,17 @@ export const APLNoReck = PresetUtils.makePresetAPLRotation('DPS (No Reck)', APLN
 // cooldown, Revenge, Sunder Armor to 5 stacks, Heroic Strike from 50 Rage and Sunder Armor as the
 // filler from 40, Bloodrage under 30 Rage.
 export const APLProtection = PresetUtils.makePresetAPLRotation('Protection', ProtectionAPLJSON);
-// The three tank presets (docs/tank_warrior.md, Presets): the rotopt template warrior_tank searched on the four
-// Hyjal bosses at the survival weights 1/3, 1 and 3. None reads the tank's health: Shield Wall and Last Stand are the
+// The four tank presets (docs/tank_warrior.md, Presets): the rotopt template warrior_tank searched on the four
+// Hyjal bosses. All four count survival, threat and the tank's own damage, and weigh one of them 3 to 1 (Balanced
+// none), within the floors of docs/tank_sim.md (Own damage and floors). None reads the tank's health: Shield Wall and Last Stand are the
 // player's emergency buttons, which the score presses under 20% and 40% health (docs/tank_sim.md, Emergency buttons).
 export const APLLevel60MaxThreat = PresetUtils.makePresetAPLRotation('Level 60 Max threat', Level60MaxThreatAPLJSON);
 export const APLLevel60Balanced = PresetUtils.makePresetAPLRotation('Level 60 Balanced', Level60BalancedAPLJSON);
 export const APLLevel60MaxSurvival = PresetUtils.makePresetAPLRotation('Level 60 Max survival', Level60MaxSurvivalAPLJSON);
+export const APLLevel60MaxDps = PresetUtils.makePresetAPLRotation('Level 60 Max DPS', Level60MaxDpsAPLJSON);
 
 export const APLPresets = {
-	[Phase.Phase1]: [APLLevel60Balanced, APLLevel60MaxThreat, APLLevel60MaxSurvival, APLProtection, APLNoReck, AplReck],
+	[Phase.Phase1]: [APLLevel60Balanced, APLLevel60MaxThreat, APLLevel60MaxSurvival, APLLevel60MaxDps, APLProtection, APLNoReck, AplReck],
 };
 
 export const DefaultAPL = APLPresets[Phase.Phase1][0];
@@ -125,15 +128,15 @@ export const DefaultAPL = APLPresets[Phase.Phase1][0];
 
 export const TalentsP1Prot = PresetUtils.makePresetTalents('Protection', SavedTalents.create({ talentsString: '35--251533120331221351' }));
 
-// The talent searches' builds (docs/tank_warrior.md, The re-search of 2026-12-21). Since the score's survival replay
+// The talent searches' builds (docs/tank_warrior.md, The four presets of 2027-01-02). Since the score's survival replay
 // presses Last Stand and Shield Wall at low health (docs/tank_sim.md, Emergency buttons), every preset takes Last Stand.
-// Balanced: Deflection 5; Cruelty and Unbridled Wrath 5/5, Enrage 4; Protection 31 with Shield Slam, Last Stand (for a point
-// of Improved Bloodrage) and Improved Sunder Armor 2, no Vanguard.
-export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60 Protection', SavedTalents.create({ talentsString: '05-05050004-150530120320001351' }));
-// Max survival: Blood Craze 3 and Enrage 2, Last Stand for a point of Anticipation.
+// Balanced: Deflection 5; Cruelty, Unbridled Wrath and Enrage 5/5; Protection 31 with Shield Slam, Last Stand, Anticipation 3
+// and Improved Sunder Armor 3, no Vanguard.
+export const TalentsLevel60 = PresetUtils.makePresetTalents('Level 60 Protection', SavedTalents.create({ talentsString: '05-05050005-150330120330001351' }));
+// Max survival: Balanced with Anticipation 4, no Improved Bloodrage.
 export const TalentsLevel60MaxSurvival = PresetUtils.makePresetTalents(
 	'Level 60 Protection (Max survival)',
-	SavedTalents.create({ talentsString: '05-05050032-250430120310001351' }),
+	SavedTalents.create({ talentsString: '05-05050005-050430120330001351' }),
 );
 // Max threat: Deflection 5, no Blood Craze, Anticipation 3, Improved Sunder Armor 3, Last Stand for a point of Master of
 // Defense (Improved Heroic Strike went once Unbridled Wrath stopped proccing on Heroic Strike).
@@ -141,8 +144,13 @@ export const TalentsLevel60MaxThreat = PresetUtils.makePresetTalents(
 	'Level 60 Protection (Max threat)',
 	SavedTalents.create({ talentsString: '05-05050005-250330110330001351' }),
 );
+// Max DPS: Max threat with a point of Anticipation in Master of Defense.
+export const TalentsLevel60MaxDps = PresetUtils.makePresetTalents(
+	'Level 60 Protection (Max DPS)',
+	SavedTalents.create({ talentsString: '05-05050005-250230120330001351' }),
+);
 export const TalentPresets = {
-	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60MaxThreat, TalentsLevel60MaxSurvival, TalentsP1Prot],
+	[Phase.Phase1]: [TalentsLevel60, TalentsLevel60MaxThreat, TalentsLevel60MaxSurvival, TalentsLevel60MaxDps, TalentsP1Prot],
 };
 
 export const DefaultTalents = TalentPresets[Phase.Phase1][0];
@@ -173,8 +181,9 @@ export const DefaultConsumes = Consumes.create({
 	food: Food.FoodFlankAuPoivre,
 	flask: Flask.FlaskOfTheTitans,
 	healthElixir: HealthElixir.ElixirOfGreaterFortitude,
-	// The stone goes on the main hand: a shield can't hold one. The Dense Sharpening Stone is the best stone a phase-1 player can get (the Elemental is within noise of it, 2026-12-28); the Dense Weightstone is -12.
-	mainHandImbue: WeaponImbue.DenseSharpeningStone,
+	// The stone goes on the main hand: a shield can't hold one. The Elemental Sharpening Stone (on the auction
+	// house now, docs/user_rulings.md) beats the Dense by 3 to 9 points on every preset since own damage counts (2027-01-02).
+	mainHandImbue: WeaponImbue.ElementalSharpeningStone,
 	strengthBuff: StrengthBuff.JujuPower,
 	// Round 4's raid set (docs/tank_warrior.md, Round 4 consumables, the full raid set): the Ground Scorpok Assay (+20 to +47 over
 	// none; Balanced and Max survival; Spirit of Zanza isn't in Phase 1, standards 8a), Rumsey Rum Black Label (+11 to +48) and the Goblin Sapper Charge (Engineering;
@@ -201,6 +210,13 @@ export const MaxThreatConsumes = Consumes.create({
 export const MaxSurvivalConsumes = Consumes.create({
 	...DefaultConsumes,
 	food: Food.FoodDirgesKickChimaerokChops,
+	defaultPotion: Potions.GreaterStoneshieldPotion,
+});
+
+// Max DPS is Max threat's with the Greater Stoneshield Potion (+14): the armor keeps its healing well under the floor, which
+// Max threat's Mighty Rage Potion doesn't need to.
+export const MaxDpsConsumes = Consumes.create({
+	...MaxThreatConsumes,
 	defaultPotion: Potions.GreaterStoneshieldPotion,
 });
 
@@ -312,15 +328,27 @@ export const EncounterLevel60TankMaxSurvival = PresetUtils.makePresetEncounter('
 	inFrontOfTarget: true,
 });
 
+// The same fight with Max DPS's consumables.
+export const EncounterLevel60TankMaxDps = PresetUtils.makePresetEncounter('Generic boss, tanking (Max DPS)', EncounterLevel60Tank.encounter, {
+	tanks: EncounterLevel60Tank.tanks,
+	healingModel: EncounterLevel60Tank.healingModel,
+	raidBuffs: DefaultRaidBuffs,
+	debuffs: DefaultDebuffs,
+	buffs: DefaultIndividualBuffs,
+	consumes: MaxDpsConsumes,
+	inFrontOfTarget: true,
+});
+
 ///////////////////////////////////////////////////////////////////////////
 //                                 Builds
 ///////////////////////////////////////////////////////////////////////////
 
 export const PresetBuildTanky = PresetUtils.makePresetBuild('Tanky', { gear: GearP0BISSwordBoard, talents: TalentsP1Prot, rotation: APLProtection });
 
-// The three Level 60 tank presets (the user's ruling: threat against survival as weights, Balanced the default).
+// The four Level 60 tank presets (the user's rulings: sweet spots of survival, threat and own damage, Balanced the
+// default, docs/user_rulings.md).
 export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60 Max threat', {
-	tooltip: 'Scored with survival weighed at 1/3 (docs/tank_sim.md). Its own talents, Thunder Clap kept up, Heroic Strike above 70 Rage, Shield Block from 40 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
+	tooltip: 'Scored with threat counted three times as much as survival and own damage (docs/tank_sim.md). Its own talents, Thunder Clap kept up, Heroic Strike above 70 Rage, Shield Block from 40 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60Synthetic,
 	talents: TalentsLevel60MaxThreat,
 	rotation: APLLevel60MaxThreat,
@@ -328,7 +356,7 @@ export const PresetBuildLevel60MaxThreat = PresetUtils.makePresetBuild('Level 60
 	race: Race.RaceUndead,
 });
 export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 Balanced', {
-	tooltip: 'Scored with survival weighed at 1 (docs/tank_sim.md). Shield Block from 40 Rage, Heroic Strike above 80 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
+	tooltip: 'Scored with survival, threat and own damage counted alike (docs/tank_sim.md). Thunder Clap kept up, Shield Block from 40 Rage, Heroic Strike above 70 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60SyntheticBalanced,
 	talents: TalentsLevel60,
 	rotation: APLLevel60Balanced,
@@ -336,11 +364,19 @@ export const PresetBuildLevel60Balanced = PresetUtils.makePresetBuild('Level 60 
 	race: Race.RaceUndead,
 });
 export const PresetBuildLevel60MaxSurvival = PresetUtils.makePresetBuild('Level 60 Max survival', {
-	tooltip: 'Scored with survival weighed at 3 (docs/tank_sim.md). Its own talents (Blood Craze 3) and Balanced\'s rotation (but Sunder Armor as filler from 30 Rage, not 25, and Heroic Strike above 70 Rage, not 80), Dirge\'s chops, the Greater Stoneshield Potion and the Flask of the Titans, with the armor trinket held for the last 35 sec (it wins only on Broodlord, docs/tank_warrior.md). Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
+	tooltip: 'Scored with survival counted three times as much as threat and own damage (docs/tank_sim.md). Its own talents and Balanced\'s rotation (but Sunder Armor as filler from 20 Rage, not 15), Dirge\'s chops, the Greater Stoneshield Potion and the Flask of the Titans, with the armor trinket held for the last 35 sec (it wins only on Broodlord, docs/tank_warrior.md). Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
 	gear: GearLevel60SyntheticArmorTrinket,
 	talents: TalentsLevel60MaxSurvival,
 	rotation: APLLevel60MaxSurvival,
 	encounter: EncounterLevel60TankMaxSurvival,
+	race: Race.RaceUndead,
+});
+export const PresetBuildLevel60MaxDps = PresetUtils.makePresetBuild('Level 60 Max DPS', {
+	tooltip: 'Scored with own damage counted three times as much as survival and threat (docs/tank_sim.md). Its own talents, Thunder Clap kept up, Heroic Strike above 60 Rage, Shield Block from 40 Rage. Press Shield Wall under 20% health and Last Stand under 40%: the score presses them there.',
+	gear: GearLevel60Synthetic,
+	talents: TalentsLevel60MaxDps,
+	rotation: APLLevel60MaxDps,
+	encounter: EncounterLevel60TankMaxDps,
 	race: Race.RaceUndead,
 });
 

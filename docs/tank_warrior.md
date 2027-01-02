@@ -2,9 +2,37 @@
 
 The Protection warrior (`TankWarrior`: `sim/warrior/tank_warrior`, `ui/tank_warrior`) as a tank, built to the tank
 workers' brief (`orchestration/brief_tanks.md`, 2026-11-03): the rules audit of every ability and talent a tank
-warrior uses or can reach, what was fixed and built, the tests, the rotation template, the synthetic gear, the three
+warrior uses or can reach, what was fixed and built, the tests, the rotation template, the synthetic gear, the four
 presets and their numbers, and the calls only the user can make. `docs/tank_sim.md` has the scoring (the objective,
 the encounters, the bench) and its Rules audit's first pass, which this builds on.
+
+## The four presets of 2027-01-02
+
+Every preset counts survival, threat and own damage now, and Max DPS is new
+([Own damage and floors](tank_sim.md#own-damage-and-floors-2027-01-02)). Gear, talents, rotation and consumables were searched
+again on that score, on the Phase 1 pool and the four Hyjal bosses (sim f9f584b76). Means over the bosses, 20,000 fights
+each; healing is the HPS needed to live 95% of fights, and its limit is 600 on every boss:
+
+| Preset | Healing needed (worst boss) | SafeDPS (worst boss) | Own DPS |
+|---|---|---|---|
+| Max survival | 207 (342) | 1,433 (1,203) | 513 |
+| Balanced | 307 (481) | 1,708 (1,368) | 576 |
+| Max threat | 403 (590) | 1,832 (1,446) | 618 |
+| Max DPS | 364 (529) | 1,735 (1,441) | 646 |
+
+- **Talents:** Balanced takes Enrage and Improved Sunder Armor for 2 points of Anticipation (+9 to +15). Max survival takes
+  Enrage for Blood Craze and Improved Sunder Armor for Improved Bloodrage (+15 to +24). Max DPS is Max threat with a point
+  of Anticipation in Master of Defense (+3). Max threat stays (a point in Improved Thunder Clap is even).
+- **Rotation:** Thunder Clap is refreshed in its last 2 sec in every preset. Heroic Strike from 70 Rage (Max DPS 60), and
+  Sunder Armor as the filler from 15 Rage (Max survival 20, Max DPS 10).
+- **Consumables:** the Elemental Sharpening Stone for the Dense in all four (+3 to +9): the auction house has it
+  ([user_rulings.md](user_rulings.md)). Max DPS drinks the Greater Stoneshield Potion, +14 over Mighty Rage.
+- Max threat is the least tanky of the four: it gives up healing for threat down to the floor (590 on Dusksong), so a set
+  without its Recovery enchant falls past it and loses about 45 points.
+- The sim rules of 2027-01-01 (no Rage or Enrage from self-damage) landed after the searches. On them the picks' talents
+  still win and no set moved by more than 5 points.
+
+The sections below are the older tunings, on the score without own damage.
 
 ## The shipped presets now (re-search of 2026-12-21)
 
@@ -458,8 +486,8 @@ tied for the second; 19024's source is unsure, so the tie went to the Charm. Max
 
 Client 70862 halved the Natural flasks (30 Stamina, a 2% zone bonus), so each preset's flask was re-picked by its own objective (tank_fairness-20261111-1): the request against copies with each other flask, 3,000 iterations at seed 1, the winners at 10,000 on seeds 1 and 2 (`abtest`, paired, six-boss mean at the preset's weight). Max survival takes the Flask of the Titans: +46.5 ± 7.8 / +41.8 ± 7.8, 1,561.5 → **1,608.2** (seed 1).
 Max threat and Balanced keep Natural Precision (its expertise still pays there; every other flask loses). Food, Zanza
-and elixirs re-screened under the Titans: nothing else moves. The Elemental Sharpening Stone's source is raid-only
-(Molten Core plans), which rule 8a rules out for launch phase 1, so since 2026-11-12 (tank_fairness-20261112-1) the main
+and elixirs re-screened under the Titans: nothing else moves. The Elemental Sharpening Stone (back since 2027-01-02, see the top)
+has a raid-only source (Molten Core plans), which rule 8a rules out for launch phase 1, so since 2026-11-12 (tank_fairness-20261112-1) the main
 hand carries the Dense Sharpening Stone, as every DPS preset and the paladin do. Paired, tankbench -labeled, 3,000
 iterations, six-boss mean, own weight: Dense over Solid Stone +3.0 / +3.0 / +2.9, over the Dense Weightstone +12.9 / +12.5 /
 +11.6, and the Elemental ahead by 22.3 / 21.9 / 15.5 (Max threat / Balanced / Max survival), the cost of the rule.
