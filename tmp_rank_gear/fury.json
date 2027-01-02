@@ -1,0 +1,7871 @@
+{
+ "spec": "fury",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "3f6e2b7d76fe",
+ "sim": "b7f87b878133b04a",
+ "inputs": "e66ebae9c1e60eee",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/warrior/bis/level60_phase1_fury.bis.json",
+   "race": "Orc",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1157.68,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 0.5,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1159.86,
+    "ours": 1157.68,
+    "se": 0.5,
+    "diff": -2.18,
+    "listSim": "44549e375fb4+",
+    "simCommitsSince": 4
+   },
+   "iters": 20000,
+   "seeds": 1,
+   "entries": 57,
+   "seconds": 294.5,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "the list only ranks two-handers",
+       "by": 278217,
+       "byName": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 884.31,
+       "blocks": 1,
+       "diff": -273.37,
+       "se": 0.37,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1157.68,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.13,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "offhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "the list only ranks two-handers",
+       "by": 0,
+       "byName": "nothing"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [
+      {
+       "slot": "offhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "the page has no main hand for it, and our pick is a two-hander"
+      }
+     ],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1157.68,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.13,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1157.68,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.13,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "ranged weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1142.59,
+       "blocks": 1,
+       "diff": -15.09,
+       "se": 0.33,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1142.59,
+       "blocks": 1,
+       "diff": -15.09,
+       "se": 0.33,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1130.43,
+       "blocks": 1,
+       "diff": -27.25,
+       "se": 0.3,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1130.43,
+       "blocks": 1,
+       "diff": -27.25,
+       "se": 0.3,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and hands",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1129.86,
+       "blocks": 1,
+       "diff": -27.82,
+       "se": 0.25,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1129.86,
+       "blocks": 1,
+       "diff": -27.82,
+       "se": 0.25,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1125.61,
+       "blocks": 1,
+       "diff": -32.07,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1125.61,
+       "blocks": 1,
+       "diff": -32.07,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other wrist",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272580,
+        "name": "First Sergeant's Plate Bracers",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1122.75,
+       "blocks": 1,
+       "diff": -34.93,
+       "se": 0.37,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1122.75,
+       "blocks": 1,
+       "diff": -34.93,
+       "se": 0.37,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1120.31,
+       "blocks": 1,
+       "diff": -37.37,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1120.31,
+       "blocks": 1,
+       "diff": -37.37,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1118.55,
+       "blocks": 1,
+       "diff": -39.13,
+       "se": 0.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1118.55,
+       "blocks": 1,
+       "diff": -39.13,
+       "se": 0.26,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1116.72,
+       "blocks": 1,
+       "diff": -40.96,
+       "se": 0.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1116.72,
+       "blocks": 1,
+       "diff": -40.96,
+       "se": 0.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1116.41,
+       "blocks": 1,
+       "diff": -41.28,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1116.41,
+       "blocks": 1,
+       "diff": -41.28,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: feet and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1116.26,
+       "blocks": 1,
+       "diff": -41.42,
+       "se": 0.31,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1116.26,
+       "blocks": 1,
+       "diff": -41.42,
+       "se": 0.31,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1113.91,
+       "blocks": 1,
+       "diff": -43.78,
+       "se": 0.27,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1113.91,
+       "blocks": 1,
+       "diff": -43.78,
+       "se": 0.27,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1112.23,
+       "blocks": 1,
+       "diff": -45.45,
+       "se": 0.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1112.23,
+       "blocks": 1,
+       "diff": -45.45,
+       "se": 0.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: hands and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1111.69,
+       "blocks": 1,
+       "diff": -45.99,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1111.69,
+       "blocks": 1,
+       "diff": -45.99,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1104.67,
+       "blocks": 1,
+       "diff": -53.01,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1104.67,
+       "blocks": 1,
+       "diff": -53.01,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: legs and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1102.04,
+       "blocks": 1,
+       "diff": -55.64,
+       "se": 0.36,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1102.04,
+       "blocks": 1,
+       "diff": -55.64,
+       "se": 0.36,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1101.27,
+       "blocks": 1,
+       "diff": -56.41,
+       "se": 0.34,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1101.27,
+       "blocks": 1,
+       "diff": -56.41,
+       "se": 0.34,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: chest and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1100.73,
+       "blocks": 1,
+       "diff": -56.96,
+       "se": 0.32,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1100.73,
+       "blocks": 1,
+       "diff": -56.96,
+       "se": 0.32,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 278486,
+       "name": "Mortal King Legguards"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 278486,
+        "name": "Mortal King Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1098.13,
+       "blocks": 1,
+       "diff": -59.56,
+       "se": 0.36,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1098.13,
+       "blocks": 1,
+       "diff": -59.56,
+       "se": 0.36,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate: head and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 278915,
+       "name": "Pauldrons of Shattered Summits"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 278452,
+       "name": "Warplate of Burden"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 278239,
+       "name": "Grips of Fading Life"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 278459,
+       "name": "Direclaw Greaves"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 278915,
+        "name": "Pauldrons of Shattered Summits"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 278452,
+        "name": "Warplate of Burden",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 278239,
+        "name": "Grips of Fading Life",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 278459,
+        "name": "Direclaw Greaves",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1091.79,
+       "blocks": 1,
+       "diff": -65.89,
+       "se": 0.37,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1091.79,
+       "blocks": 1,
+       "diff": -65.89,
+       "se": 0.37,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Epic set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272507,
+        "name": "Premier Warlord's Mortarplate Headpiece",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272509,
+        "name": "Premier General's Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272506,
+        "name": "Premier Warlord's Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272511,
+        "name": "Premier Legionnaire's Mortarplate Armguards",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272513,
+        "name": "Premier Champion's Mortarplate Gauntlets",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 272512,
+        "name": "Premier Legionnaire's Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272508,
+        "name": "Premier General's Mortarplate Leggings",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272510,
+        "name": "Premier Centurion's Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 977.36,
+       "blocks": 1,
+       "diff": -180.33,
+       "se": 0.43,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 977.36,
+       "blocks": 1,
+       "diff": -180.33,
+       "se": 0.43,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Mortarplate Rare set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278311,
+       "name": "Ring of Last Light"
+      },
+      {
+       "slot": "trinket",
+       "id": 13965,
+       "name": "Blackhand's Breadth"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278217,
+       "name": "Wyr'raendor, the Rotcleaver"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272480,
+        "name": "Premier Mortarplate Headguard",
+        "enchant": 1506
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 272637,
+        "name": "Premier Mortarplate Shoulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272479,
+        "name": "Premier Mortarplate Armor",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272579,
+        "name": "Premier Mortarplate Bracers",
+        "enchant": 1885
+       },
+       {
+        "slot": "hands",
+        "id": 272478,
+        "name": "Premier Mortarplate Gloves",
+        "enchant": 1248640
+       },
+       {
+        "slot": "waist",
+        "id": 273324,
+        "name": "Premier Mortarplate Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272481,
+        "name": "Premier Mortarplate Legguards",
+        "enchant": 1506
+       },
+       {
+        "slot": "feet",
+        "id": 272477,
+        "name": "Premier Mortarplate Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278311,
+        "name": "Ring of Last Light"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278217,
+        "name": "Wyr'raendor, the Rotcleaver",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 930.82,
+       "blocks": 1,
+       "diff": -226.86,
+       "se": 0.43,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 930.82,
+       "blocks": 1,
+       "diff": -226.86,
+       "se": 0.43,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "chest",
+     "id": 272506,
+     "name": "Premier Warlord's Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1132.54,
+      "blocks": 1,
+      "diff": -25.14,
+      "se": 0.18,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272507,
+     "name": "Premier Warlord's Mortarplate Headpiece",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1128.43,
+      "blocks": 1,
+      "diff": -29.25,
+      "se": 0.25,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272508,
+     "name": "Premier General's Mortarplate Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1133.24,
+      "blocks": 1,
+      "diff": -24.44,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272509,
+     "name": "Premier General's Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1128.49,
+      "blocks": 1,
+      "diff": -29.19,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272510,
+     "name": "Premier Centurion's Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1144.7,
+      "blocks": 1,
+      "diff": -12.99,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272511,
+     "name": "Premier Legionnaire's Mortarplate Armguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1128.54,
+      "blocks": 1,
+      "diff": -29.15,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272512,
+     "name": "Premier Legionnaire's Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1135.08,
+      "blocks": 1,
+      "diff": -22.61,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272513,
+     "name": "Premier Champion's Mortarplate Gauntlets",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1140.35,
+      "blocks": 1,
+      "diff": -17.33,
+      "se": 0.15,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272477,
+     "name": "Premier Mortarplate Boots",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.34,
+      "blocks": 1,
+      "diff": -18.34,
+      "se": 0.13,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272478,
+     "name": "Premier Mortarplate Gloves",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and hands",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1134.8,
+      "blocks": 1,
+      "diff": -22.88,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272479,
+     "name": "Premier Mortarplate Armor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1123.68,
+      "blocks": 1,
+      "diff": -34.0,
+      "se": 0.19,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272480,
+     "name": "Premier Mortarplate Headguard",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1120.87,
+      "blocks": 1,
+      "diff": -36.81,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272481,
+     "name": "Premier Mortarplate Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1126.07,
+      "blocks": 1,
+      "diff": -31.62,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272579,
+     "name": "Premier Mortarplate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1125.21,
+      "blocks": 1,
+      "diff": -32.47,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272637,
+     "name": "Premier Mortarplate Shoulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: feet and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: head and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Mortarplate: legs and shoulder",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1121.81,
+      "blocks": 1,
+      "diff": -35.87,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 273324,
+     "name": "Premier Mortarplate Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Mortarplate Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1130.04,
+      "blocks": 1,
+      "diff": -27.64,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1125.92,
+      "blocks": 1,
+      "diff": -31.76,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1136.01,
+      "blocks": 1,
+      "diff": -21.68,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1125.92,
+      "blocks": 1,
+      "diff": -31.76,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1136.01,
+      "blocks": 1,
+      "diff": -21.68,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1125.92,
+      "blocks": 1,
+      "diff": -31.76,
+      "se": 0.3,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274968,
+     "name": "Premier Senior Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1130.66,
+      "blocks": 1,
+      "diff": -27.02,
+      "se": 0.27,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272580,
+     "name": "First Sergeant's Plate Bracers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other wrist",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18429,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1123.22,
+      "blocks": 1,
+      "diff": -34.46,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 886.77,
+      "blocks": 1,
+      "diff": -270.91,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.09,
+      "blocks": 1,
+      "diff": -18.59,
+      "se": 0.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.09,
+      "blocks": 1,
+      "diff": -18.59,
+      "se": 0.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272602,
+     "name": "Premier High Warlord's Pig Sticker",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.09,
+      "blocks": 1,
+      "diff": -18.59,
+      "se": 0.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 984.47,
+      "blocks": 1,
+      "diff": -173.21,
+      "se": 0.35,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1139.09,
+      "blocks": 1,
+      "diff": -18.59,
+      "se": 0.34,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272682,
+     "name": "Premier High Warlord's Destroyer",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1123.91,
+      "blocks": 1,
+      "diff": -33.77,
+      "se": 0.33,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272598,
+     "name": "Premier High Warlord's Left Claw",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272686,
+     "name": "Premier High Warlord's Tome of Mending",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "rule",
+     "why": "the list only ranks two-handers",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1142.89,
+      "blocks": 1,
+      "diff": -14.79,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1142.89,
+      "blocks": 1,
+      "diff": -14.79,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1142.89,
+      "blocks": 1,
+      "diff": -14.79,
+      "se": 0.31,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}

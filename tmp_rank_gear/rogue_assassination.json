@@ -1,0 +1,7896 @@
+{
+ "spec": "rogue_assassination",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "3f6e2b7d76fe",
+ "sim": "b7f87b878133b04a",
+ "inputs": "caee8f790b0732ed",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/rogue/bis/level60_phase1_rogue_assassination.bis.json",
+   "race": "Undead",
+   "faction": "Horde",
+   "kind": "dps",
+   "durations": [
+    170
+   ],
+   "use_dur": 170,
+   "notes": [],
+   "ours": {
+    "score": 1107.26,
+    "blocks": 1,
+    "diff": 0.0,
+    "se": 0.24,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1109.3,
+    "ours": 1107.26,
+    "se": 0.24,
+    "diff": -2.04,
+    "listSim": "96c4c351e72d",
+    "simCommitsSince": 16
+   },
+   "iters": 20000,
+   "seeds": 1,
+   "entries": 54,
+   "seconds": 222.9,
+   "sets": [
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "mainhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "mainhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+       "by": 278670,
+       "byName": "Edge of Obsession"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 386.27,
+       "blocks": 1,
+       "diff": -720.99,
+       "se": 0.26,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1107.26,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "offhand weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [
+      {
+       "slot": "offhand",
+       "id": 272452,
+       "name": "Premier High Warlord's Blade",
+       "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+       "by": 278461,
+       "byName": "Secare'alas, Edge of Shattering Skies"
+      }
+     ],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 272452,
+        "name": "Premier High Warlord's Blade",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 963.53,
+       "blocks": 1,
+       "diff": -143.73,
+       "se": 0.22,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1107.26,
+       "blocks": 1,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "ranged weapons",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 272594,
+        "name": "Premier High Warlord's Recurve"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1102.55,
+       "blocks": 1,
+       "diff": -4.71,
+       "se": 0.09,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1102.55,
+       "blocks": 1,
+       "diff": -4.71,
+       "se": 0.09,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other back",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 272451,
+        "name": "Sergeant's Cloak",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1088.29,
+       "blocks": 1,
+       "diff": -18.97,
+       "se": 0.1,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1088.29,
+       "blocks": 1,
+       "diff": -18.97,
+       "se": 0.1,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "other neck",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 274968,
+        "name": "Premier Senior Sergeant's Insignia",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1083.44,
+       "blocks": 1,
+       "diff": -23.82,
+       "se": 0.14,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1083.44,
+       "blocks": 1,
+       "diff": -23.82,
+       "se": 0.14,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: hands and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1069.9,
+       "blocks": 1,
+       "diff": -37.36,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1069.9,
+       "blocks": 1,
+       "diff": -37.36,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: hands and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1068.29,
+       "blocks": 1,
+       "diff": -38.97,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1068.29,
+       "blocks": 1,
+       "diff": -38.97,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: shoulder and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1067.28,
+       "blocks": 1,
+       "diff": -39.98,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1067.28,
+       "blocks": 1,
+       "diff": -39.98,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: hands and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1062.99,
+       "blocks": 1,
+       "diff": -44.26,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1062.99,
+       "blocks": 1,
+       "diff": -44.26,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: head and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1061.66,
+       "blocks": 1,
+       "diff": -45.59,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1061.66,
+       "blocks": 1,
+       "diff": -45.59,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: hands and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1061.23,
+       "blocks": 1,
+       "diff": -46.03,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1061.23,
+       "blocks": 1,
+       "diff": -46.03,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: hands and chest",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1060.11,
+       "blocks": 1,
+       "diff": -47.15,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1060.11,
+       "blocks": 1,
+       "diff": -47.15,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: shoulder and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1059.87,
+       "blocks": 1,
+       "diff": -47.39,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1059.87,
+       "blocks": 1,
+       "diff": -47.39,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: head and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1059.85,
+       "blocks": 1,
+       "diff": -47.41,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1059.85,
+       "blocks": 1,
+       "diff": -47.41,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: chest and shoulder",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1059.12,
+       "blocks": 1,
+       "diff": -48.14,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1059.12,
+       "blocks": 1,
+       "diff": -48.14,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: legs and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1057.99,
+       "blocks": 1,
+       "diff": -49.27,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1057.99,
+       "blocks": 1,
+       "diff": -49.27,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: chest and feet",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1057.3,
+       "blocks": 1,
+       "diff": -49.96,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1057.3,
+       "blocks": 1,
+       "diff": -49.96,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: head and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "chest",
+       "id": 280879,
+       "name": "Grimstitch Chestpiece"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280879,
+        "name": "Grimstitch Chestpiece",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1052.43,
+       "blocks": 1,
+       "diff": -54.83,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1052.43,
+       "blocks": 1,
+       "diff": -54.83,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: chest and head",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "legs",
+       "id": 280872,
+       "name": "Grimstitch Pants"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 280872,
+        "name": "Grimstitch Pants",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1051.75,
+       "blocks": 1,
+       "diff": -55.5,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1051.75,
+       "blocks": 1,
+       "diff": -55.5,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide: chest and legs",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "head",
+       "id": 278488,
+       "name": "Thaloruun, Crown of the Wild King"
+      },
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "shoulder",
+       "id": 280876,
+       "name": "Grimstitch Spaulders"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "wrist",
+       "id": 278948,
+       "name": "Destructive Bindings"
+      },
+      {
+       "slot": "hands",
+       "id": 280875,
+       "name": "Grimstitch Gloves"
+      },
+      {
+       "slot": "waist",
+       "id": 278308,
+       "name": "Moonsplitter Cord"
+      },
+      {
+       "slot": "feet",
+       "id": 280878,
+       "name": "Grimstitch Boots"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278488,
+        "name": "Thaloruun, Crown of the Wild King",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280876,
+        "name": "Grimstitch Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 280875,
+        "name": "Grimstitch Gloves",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 278308,
+        "name": "Moonsplitter Cord"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 280878,
+        "name": "Grimstitch Boots",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1049.99,
+       "blocks": 1,
+       "diff": -57.26,
+       "se": 0.17,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1049.99,
+       "blocks": 1,
+       "diff": -57.26,
+       "se": 0.17,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide Epic set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272526,
+        "name": "Premier Warlord's Shadowhide Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272527,
+        "name": "Premier General's Shadowhide Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272528,
+        "name": "Premier Warlord's Shadowhide Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272524,
+        "name": "Premier Legionnaire's Shadowhide Armsplints",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272525,
+        "name": "Premier Champion's Shadowhide Mitts",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272522,
+        "name": "Premier Legionnaire's Shadowhide Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272529,
+        "name": "Premier General's Shadowhide Legguards",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272523,
+        "name": "Premier Centurion's Shadowhide Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272526,
+        "name": "Premier Warlord's Shadowhide Helm",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272527,
+        "name": "Premier General's Shadowhide Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272528,
+        "name": "Premier Warlord's Shadowhide Breastplate",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272524,
+        "name": "Premier Legionnaire's Shadowhide Armsplints",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272525,
+        "name": "Premier Champion's Shadowhide Mitts",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272522,
+        "name": "Premier Legionnaire's Shadowhide Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272529,
+        "name": "Premier General's Shadowhide Legguards",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272523,
+        "name": "Premier Centurion's Shadowhide Treads",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 982.03,
+       "blocks": 1,
+       "diff": -125.23,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 982.03,
+       "blocks": 1,
+       "diff": -125.23,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "PvP rank gear",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "Shadowhide Rare set",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [
+      {
+       "slot": "neck",
+       "id": 279498,
+       "name": "Locket of Forbidden Love"
+      },
+      {
+       "slot": "back",
+       "id": 18204,
+       "name": "Eskhandar's Pelt"
+      },
+      {
+       "slot": "finger",
+       "id": 280212,
+       "name": "Band of Fallen Ambition"
+      },
+      {
+       "slot": "finger",
+       "id": 278433,
+       "name": "Loop of Lingering Echoes"
+      },
+      {
+       "slot": "trinket",
+       "id": 22321,
+       "name": "Heart of Wyrmthalak"
+      },
+      {
+       "slot": "trinket",
+       "id": 19289,
+       "name": "Darkmoon Card: Maelstrom"
+      },
+      {
+       "slot": "mainhand",
+       "id": 278670,
+       "name": "Edge of Obsession"
+      },
+      {
+       "slot": "offhand",
+       "id": 278461,
+       "name": "Secare'alas, Edge of Shattering Skies"
+      },
+      {
+       "slot": "ranged",
+       "id": 278666,
+       "name": "Crystalstring Hornbow"
+      }
+     ],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272465,
+        "name": "Premier Shadowhide Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272468,
+        "name": "Premier Shadowhide Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 272474,
+        "name": "Premier Shadowhide Headguard",
+        "enchant": 1508
+       },
+       {
+        "slot": "neck",
+        "id": 279498,
+        "name": "Locket of Forbidden Love",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 272475,
+        "name": "Premier Shadowhide Mantle"
+       },
+       {
+        "slot": "back",
+        "id": 18204,
+        "name": "Eskhandar's Pelt",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 272473,
+        "name": "Premier Shadowhide Hauberk",
+        "enchant": 1891
+       },
+       {
+        "slot": "wrist",
+        "id": 272465,
+        "name": "Premier Shadowhide Armguards",
+        "enchant": 1248599
+       },
+       {
+        "slot": "hands",
+        "id": 272467,
+        "name": "Premier Shadowhide Vices",
+        "enchant": 20012
+       },
+       {
+        "slot": "waist",
+        "id": 272468,
+        "name": "Premier Shadowhide Girdle"
+       },
+       {
+        "slot": "legs",
+        "id": 272476,
+        "name": "Premier Shadowhide Leggings",
+        "enchant": 1508
+       },
+       {
+        "slot": "feet",
+        "id": 272608,
+        "name": "Premier Shadowhide Walkers",
+        "enchant": 1887
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278433,
+        "name": "Loop of Lingering Echoes"
+       },
+       {
+        "slot": "trinket",
+        "id": 22321,
+        "name": "Heart of Wyrmthalak"
+       },
+       {
+        "slot": "trinket",
+        "id": 19289,
+        "name": "Darkmoon Card: Maelstrom"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278670,
+        "name": "Edge of Obsession",
+        "enchant": 1900
+       },
+       {
+        "slot": "offhand",
+        "id": 278461,
+        "name": "Secare'alas, Edge of Shattering Skies",
+        "enchant": 1900
+       },
+       {
+        "slot": "ranged",
+        "id": 278666,
+        "name": "Crystalstring Hornbow"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 951.49,
+       "blocks": 1,
+       "diff": -155.77,
+       "se": 0.19,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 951.49,
+       "blocks": 1,
+       "diff": -155.77,
+       "se": 0.19,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "waist",
+     "id": 272522,
+     "name": "Premier Legionnaire's Shadowhide Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1093.34,
+      "blocks": 1,
+      "diff": -13.92,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272523,
+     "name": "Premier Centurion's Shadowhide Treads",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1078.26,
+      "blocks": 1,
+      "diff": -28.99,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272524,
+     "name": "Premier Legionnaire's Shadowhide Armsplints",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1093.12,
+      "blocks": 1,
+      "diff": -14.14,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272525,
+     "name": "Premier Champion's Shadowhide Mitts",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1082.67,
+      "blocks": 1,
+      "diff": -24.59,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272526,
+     "name": "Premier Warlord's Shadowhide Helm",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1081.3,
+      "blocks": 1,
+      "diff": -25.96,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272527,
+     "name": "Premier General's Shadowhide Spaulders",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1081.65,
+      "blocks": 1,
+      "diff": -25.6,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272528,
+     "name": "Premier Warlord's Shadowhide Breastplate",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1072.52,
+      "blocks": 1,
+      "diff": -34.74,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272529,
+     "name": "Premier General's Shadowhide Legguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Epic set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1068.9,
+      "blocks": 1,
+      "diff": -38.36,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 272465,
+     "name": "Premier Shadowhide Armguards",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1090.11,
+      "blocks": 1,
+      "diff": -17.15,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 272467,
+     "name": "Premier Shadowhide Vices",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1076.95,
+      "blocks": 1,
+      "diff": -30.31,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "waist",
+     "id": 272468,
+     "name": "Premier Shadowhide Girdle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1088.82,
+      "blocks": 1,
+      "diff": -18.44,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 272473,
+     "name": "Premier Shadowhide Hauberk",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and chest",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1066.17,
+      "blocks": 1,
+      "diff": -41.09,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "head",
+     "id": 272474,
+     "name": "Premier Shadowhide Headguard",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and head",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1080.17,
+      "blocks": 1,
+      "diff": -27.09,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "shoulder",
+     "id": 272475,
+     "name": "Premier Shadowhide Mantle",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and shoulder",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: shoulder and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: shoulder and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1075.9,
+      "blocks": 1,
+      "diff": -31.36,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "legs",
+     "id": 272476,
+     "name": "Premier Shadowhide Leggings",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: shoulder and legs",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: legs and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1066.78,
+      "blocks": 1,
+      "diff": -40.48,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "feet",
+     "id": 272608,
+     "name": "Premier Shadowhide Walkers",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "Shadowhide Rare set",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: hands and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: chest and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: head and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: shoulder and feet",
+       1
+      ],
+      [
+       "PvP rank gear",
+       "Shadowhide: legs and feet",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1074.21,
+      "blocks": 1,
+      "diff": -33.04,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272451,
+     "name": "Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       1
+      ]
+     ],
+     "ilvl": 50,
+     "sameName": [
+      [
+       18427,
+       35
+      ],
+      [
+       18461,
+       63
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1088.29,
+      "blocks": 1,
+      "diff": -18.97,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272578,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1095.34,
+      "blocks": 1,
+      "diff": -11.91,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272589,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1088.36,
+      "blocks": 1,
+      "diff": -18.89,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272698,
+     "name": "Premier Sergeant's Cloak",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1095.34,
+      "blocks": 1,
+      "diff": -11.91,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "back",
+     "id": 272699,
+     "name": "Premier Sergeant's Cape",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other back",
+       5
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1088.36,
+      "blocks": 1,
+      "diff": -18.89,
+      "se": 0.1,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "neck",
+     "id": 274968,
+     "name": "Premier Senior Sergeant's Insignia",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "other neck",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1083.44,
+      "blocks": 1,
+      "diff": -23.82,
+      "se": 0.14,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 386.27,
+      "blocks": 1,
+      "diff": -720.99,
+      "se": 0.26,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272593,
+     "name": "Premier High Warlord's Battle Axe",
+     "status": "rule",
+     "why": "the class can't use a two hander",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1113.37,
+      "blocks": 1,
+      "diff": 6.11,
+      "se": 0.17,
+      "verdict": "wins"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272597,
+     "name": "Premier High Warlord's Right Claw",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272601,
+     "name": "Premier High Warlord's Pulverizer",
+     "status": "rule",
+     "why": "the class can't use a two hander",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272602,
+     "name": "Premier High Warlord's Pig Sticker",
+     "status": "rule",
+     "why": "the class can't use a polearm",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272603,
+     "name": "Premier High Warlord's War Staff",
+     "status": "rule",
+     "why": "the class can't use a staff",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272604,
+     "name": "Premier High Warlord's Greatsword",
+     "status": "rule",
+     "why": "the class can't use a two hander",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272681,
+     "name": "Premier High Warlord's Battle Mace",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       11
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272682,
+     "name": "Premier High Warlord's Destroyer",
+     "status": "rule",
+     "why": "the class can't use a two hander",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       12
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "mainhand",
+     "id": 272683,
+     "name": "Premier High Warlord's Spellblade",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       13
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1061.56,
+      "blocks": 1,
+      "diff": -45.69,
+      "se": 0.16,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "mainhand weapons",
+       14
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272452,
+     "name": "Premier High Warlord's Blade",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 963.53,
+      "blocks": 1,
+      "diff": -143.73,
+      "se": 0.22,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272591,
+     "name": "Premier High Warlord's Shield Wall",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272592,
+     "name": "Premier High Warlord's Cleaver",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272596,
+     "name": "Premier High Warlord's Razor",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       4
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1099.94,
+      "blocks": 1,
+      "diff": -7.32,
+      "se": 0.17,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "offhand",
+     "id": 272598,
+     "name": "Premier High Warlord's Left Claw",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       5
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272600,
+     "name": "Premier High Warlord's Bludgeon",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       6
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272684,
+     "name": "Premier High Warlord's Quickblade",
+     "status": "rule",
+     "why": "the spec's weapon setup (dual-wield Dagger Dagger) leaves it out",
+     "obtainable": false,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       7
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272685,
+     "name": "Premier High Warlord's Tome of Destruction",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       8
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 272686,
+     "name": "Premier High Warlord's Tome of Mending",
+     "status": "rule",
+     "why": "the class can't use a offhand",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       9
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "offhand",
+     "id": 278469,
+     "name": "Premier High Warlord's Barricade",
+     "status": "rule",
+     "why": "the class can't use a shield",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "offhand weapons",
+       10
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 272594,
+     "name": "Premier High Warlord's Recurve",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1102.55,
+      "blocks": 1,
+      "diff": -4.71,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272595,
+     "name": "Premier High Warlord's Crossbow",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1102.55,
+      "blocks": 1,
+      "diff": -4.71,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "ranged",
+     "id": 272599,
+     "name": "Premier High Warlord's Street Sweeper",
+     "status": "cut",
+     "why": "in the pool, but its score kept it off the shortlist, so it was never simmed",
+     "obtainable": true,
+     "on": [
+      [
+       "PvP rank gear",
+       "ranged weapons",
+       3
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1102.55,
+      "blocks": 1,
+      "diff": -4.71,
+      "se": 0.09,
+      "verdict": "loses"
+     }
+    }
+   ]
+  }
+ ]
+}
