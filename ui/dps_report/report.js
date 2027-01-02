@@ -3836,7 +3836,10 @@ export function startReport(dash, events) {
     const gaps = o.metric === 'score' && hasGaps(builds);
     // No gap to measure here (Max DPS, one tank's setup): the note says so, and the row shows the tank's own score.
     const alone = o.metric === 'score' && !gaps && builds.find((b) => b.apart);
-    if (alone) note.firstChild.textContent = `${alone.apart} `;
+    if (alone) note.firstChild.textContent = alone.apart;
+    // In a list of gaps, the tanks scored on other goals than the rest and why; their rows show their own score.
+    const others = gaps ? builds.filter((b) => b.apart) : [];
+    if (others.length) how.before(el('b', { text: `${others.map((b) => b.label).join(', ')}: ` }), others[0].apart, ' ');
     const bossName = (boss) => roleEncs().find((e) => e.boss === boss)?.name;
     const rows = builds.map((b) => {
       const r = o.boss === 'mean' ? b : roleBossRow(b.id, o.boss);
@@ -3850,11 +3853,10 @@ export function startReport(dash, events) {
         sub: [tt(raceIco(b.raceIcon), `r:${b.race}:${b.class}`, false, b.id), el('em', { text: b.race }), facIco(b.faction),
           sc && o.boss === 'mean' && b.worstBossScore != null ? el('span', { class: 'fv-muted', text: `lowest: ${bossName(b.worstBoss) || b.worstBoss} ${fmtV(b.worstBossScore, 'pts')}` }) : null,
           gaps && o.boss === 'mean' ? worstGapNote(b) : null,
-          gaps && b.apart ? el('span', { class: 'fv-muted', text: `${b.apart} Its own score: ${fmtV(mval(r, 'score', o.pick))}.` }) : null,
+          gaps && b.apart ? el('span', { class: 'fv-muted', title: b.apart, text: `own score: ${fmtV(mval(r, 'score', o.pick))}` }) : null,
           st.mode === 'heal' && b.utility ? el('span', { class: 'fv-muted', text: `· ${b.utility}` }) : null,
           sc ? cappedNote(r?.carryCapped) : null],
         ...(gaps ? { gapOf: true, tie: evenText(r, best ? best.label : 'the best') } : {}),
-        // in a list of gaps, a tank scored on other goals than the rest: no gap, and why
         none: gaps && b.apart ? '—' : '',
         gap: r && o.metric === 'healingNeeded' && r.healingNeeded == null ? 'no healing saves it' : gaps && r && r.gap === 0 ? 'best' : '', click: () => openSpec(b.id) };
     });
