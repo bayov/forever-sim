@@ -2927,7 +2927,8 @@
           {
             "label": "vs 4 mobs",
             "rank": 1,
-            "loss": -10.71
+            "loss": -10.71,
+            "bis": true
           }
         ],
         "cooldown": {
