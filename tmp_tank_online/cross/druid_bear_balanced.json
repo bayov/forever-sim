@@ -1,0 +1,1439 @@
+{
+ "spec": "druid_bear_balanced",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "4007a4d6601e",
+ "sim": "7cfae8e2a5aadbfa",
+ "inputs": "21959c6f4ab2594d",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/feral_tank_druid/bis/level60_phase1_druid_bear_balanced.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1586.96,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.77,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1591.33,
+    "ours": 1586.96,
+    "se": 0.77,
+    "diff": -4.37,
+    "listSim": "73967cf477e6",
+    "simCommitsSince": 0
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 7,
+   "seconds": 68.4,
+   "sets": [
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Alliance picks",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1586.96,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1586.96,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Horde picks",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278446,
+        "name": "Cloak of the Verdant Conclave",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 13965,
+        "name": "Blackhand's Breadth"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1585.42,
+       "blocks": 1,
+       "diff": -2.72,
+       "se": 0.79,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1585.42,
+       "blocks": 1,
+       "diff": -2.72,
+       "se": 0.79,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280986,
+     "name": "Grovekeeper Headdress",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273897,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278958,
+     "name": "Greatbear Legguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273899,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278208,
+     "name": "Seed of Eternity",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 272440,
+     "name": "Defender's Grip Stabilizer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278228,
+     "name": "Halberd of Regret",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 23198,
+     "name": "Idol of Brutality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278446,
+     "name": "Cloak of the Verdant Conclave",
+     "status": "ranked",
+     "why": "#4 on our list, loses 1.8",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1587.23,
+      "blocks": 3,
+      "diff": 0.27,
+      "se": 0.36,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "ranked",
+     "why": "#2 on our list, loses 2.2",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1585.57,
+      "blocks": 3,
+      "diff": -1.39,
+      "se": 0.44,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "status": "ranked",
+     "why": "#7 on our list, loses 0.8",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1587.3,
+      "blocks": 3,
+      "diff": 0.34,
+      "se": 0.92,
+      "verdict": "tie"
+     }
+    }
+   ]
+  },
+  {
+   "list": "ui/feral_tank_druid/bis/level60_phase1_druid_bear_balanced_horde.bis.json",
+   "race": "Tauren",
+   "faction": "Horde",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1580.64,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.73,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1582.9,
+    "ours": 1580.64,
+    "se": 0.73,
+    "diff": -2.26,
+    "listSim": "73967cf477e6",
+    "simCommitsSince": 0
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 6,
+   "seconds": 64.4,
+   "sets": [
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Alliance picks",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 280986,
+        "name": "Grovekeeper Headdress",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249019
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278412,
+        "name": "Cloak of the Unerring",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278948,
+        "name": "Destructive Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 278958,
+        "name": "Greatbear Legguards",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "trinket",
+        "id": 272440,
+        "name": "Defender's Grip Stabilizer"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 23198,
+        "name": "Idol of Brutality"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1580.46,
+       "blocks": 3,
+       "diff": -0.18,
+       "se": 0.44,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1580.46,
+       "blocks": 3,
+       "diff": -0.18,
+       "se": 0.44,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 280986,
+     "name": "Grovekeeper Headdress",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278412,
+     "name": "Cloak of the Unerring",
+     "status": "ranked",
+     "why": "#1 on our list, loses -0.1",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1580.52,
+      "blocks": 3,
+      "diff": -0.13,
+      "se": 0.37,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "chest",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278948,
+     "name": "Destructive Bindings",
+     "status": "ranked",
+     "why": "#1 on our list, loses -1.4",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1581.08,
+      "blocks": 3,
+      "diff": 0.44,
+      "se": 0.49,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "hands",
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273897,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 278958,
+     "name": "Greatbear Legguards",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273899,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 278208,
+     "name": "Seed of Eternity",
+     "status": "ranked",
+     "why": "#3 on our list, loses -1.6",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1580.86,
+      "blocks": 3,
+      "diff": 0.22,
+      "se": 0.29,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 272440,
+     "name": "Defender's Grip Stabilizer",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278228,
+     "name": "Halberd of Regret",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 23198,
+     "name": "Idol of Brutality",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

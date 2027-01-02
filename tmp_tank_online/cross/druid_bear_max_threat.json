@@ -1,0 +1,1428 @@
+{
+ "spec": "druid_bear_max_threat",
+ "phase": 1,
+ "made": "2027-01-02",
+ "commit": "4007a4d6601e",
+ "sim": "7cfae8e2a5aadbfa",
+ "inputs": "6ee7bb449b003914",
+ "sure": 3.0,
+ "floor": 0.5,
+ "notes": [],
+ "flaggedOut": 0,
+ "lists": [
+  {
+   "list": "ui/feral_tank_druid/bis/level60_phase1_druid_bear_max_threat.bis.json",
+   "race": "NightElf",
+   "faction": "Alliance",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1541.7,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.36,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1547.21,
+    "ours": 1541.7,
+    "se": 0.36,
+    "diff": -5.51,
+    "listSim": "73967cf477e6",
+    "simCommitsSince": 0
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 7,
+   "seconds": 44.3,
+   "sets": [
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Alliance picks",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1541.7,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      },
+      "obtainable": {
+       "score": 1541.7,
+       "blocks": 3,
+       "diff": 0.0,
+       "se": 0.0,
+       "verdict": "tie"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    },
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Horde picks",
+     "faction": "Alliance",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "trinket",
+        "id": 19287,
+        "name": "Darkmoon Card: Heroism"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 1504
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 278426,
+        "name": "Gloomrunner's Ring"
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "trinket",
+        "id": 19287,
+        "name": "Darkmoon Card: Heroism"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1530.31,
+       "blocks": 1,
+       "diff": -10.86,
+       "se": 2.98,
+       "verdict": "loses"
+      },
+      "obtainable": {
+       "score": 1530.31,
+       "blocks": 1,
+       "diff": -10.86,
+       "se": 2.98,
+       "verdict": "loses"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278273,
+     "name": "Roostkeeper's Visage",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278550,
+     "name": "Regent's Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273897,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280989,
+     "name": "Grovekeeper Leggings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273896,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273899,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 279518,
+     "name": "Nordrassil's Ward",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "trinket",
+     "id": 14557,
+     "name": "The Lion Horn of Stormwind",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278208,
+     "name": "Seed of Eternity",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ]
+    },
+    {
+     "slot": "mainhand",
+     "id": 278228,
+     "name": "Halberd of Regret",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 279251,
+     "name": "Idol of the Ursine Twins",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ],
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "finger",
+     "id": 278426,
+     "name": "Gloomrunner's Ring",
+     "status": "ranked",
+     "why": "#3 on our list, loses 2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1544.46,
+      "blocks": 3,
+      "diff": 2.76,
+      "se": 1.73,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 19287,
+     "name": "Darkmoon Card: Heroism",
+     "status": "ranked",
+     "why": "#9 on our list, loses 14.6",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Horde picks",
+       1
+      ]
+     ],
+     "swap": {
+      "score": 1523.93,
+      "blocks": 1,
+      "diff": -17.24,
+      "se": 3.01,
+      "verdict": "loses"
+     }
+    }
+   ]
+  },
+  {
+   "list": "ui/feral_tank_druid/bis/level60_phase1_druid_bear_max_threat_horde.bis.json",
+   "race": "Tauren",
+   "faction": "Horde",
+   "kind": "tank",
+   "durations": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "use_dur": 0,
+   "notes": [],
+   "ours": {
+    "score": 1530.27,
+    "blocks": 3,
+    "diff": 0.0,
+    "se": 0.45,
+    "verdict": "tie"
+   },
+   "stored": {
+    "list": 1534.69,
+    "ours": 1530.27,
+    "se": 0.45,
+    "diff": -4.42,
+    "listSim": "73967cf477e6",
+    "simCommitsSince": 0
+   },
+   "iters": 5000,
+   "seeds": 3,
+   "entries": 6,
+   "seconds": 47.8,
+   "sets": [
+    {
+     "source": "our other list",
+     "url": "",
+     "date": "2027-01-02",
+     "variant": "our Alliance picks",
+     "faction": "Horde",
+     "notes": "",
+     "also": [],
+     "version": "as linked",
+     "filled": [],
+     "replaced": [],
+     "unwearable": [],
+     "skipped": [],
+     "gear": {
+      "listed": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ],
+      "obtainable": [
+       {
+        "slot": "head",
+        "id": 278273,
+        "name": "Roostkeeper's Visage",
+        "enchant": 2545
+       },
+       {
+        "slot": "neck",
+        "id": 278980,
+        "name": "Hunter's Trophy",
+        "enchant": 1249059
+       },
+       {
+        "slot": "shoulder",
+        "id": 280987,
+        "name": "Grovekeeper Spaulders"
+       },
+       {
+        "slot": "back",
+        "id": 278550,
+        "name": "Regent's Veil",
+        "enchant": 1219587
+       },
+       {
+        "slot": "chest",
+        "id": 280988,
+        "name": "Grovekeeper Armor",
+        "enchant": 1306532
+       },
+       {
+        "slot": "wrist",
+        "id": 278977,
+        "name": "Nightwarden Bindings",
+        "enchant": 1248665
+       },
+       {
+        "slot": "hands",
+        "id": 280991,
+        "name": "Grovekeeper Gauntlets",
+        "enchant": 1306532
+       },
+       {
+        "slot": "waist",
+        "id": 278497,
+        "name": "Cord of Ancient Burden"
+       },
+       {
+        "slot": "legs",
+        "id": 280989,
+        "name": "Grovekeeper Leggings",
+        "enchant": 1306532
+       },
+       {
+        "slot": "feet",
+        "id": 280990,
+        "name": "Grovekeeper Treads",
+        "enchant": 1306532
+       },
+       {
+        "slot": "finger",
+        "id": 279518,
+        "name": "Nordrassil's Ward"
+       },
+       {
+        "slot": "finger",
+        "id": 280212,
+        "name": "Band of Fallen Ambition"
+       },
+       {
+        "slot": "trinket",
+        "id": 14557,
+        "name": "The Lion Horn of Stormwind"
+       },
+       {
+        "slot": "trinket",
+        "id": 278208,
+        "name": "Seed of Eternity"
+       },
+       {
+        "slot": "mainhand",
+        "id": 278228,
+        "name": "Halberd of Regret",
+        "enchant": 8721
+       },
+       {
+        "slot": "ranged",
+        "id": 279251,
+        "name": "Idol of the Ursine Twins"
+       }
+      ]
+     },
+     "scores": {
+      "listed": {
+       "score": 1538.1,
+       "blocks": 3,
+       "diff": 7.83,
+       "se": 2.49,
+       "verdict": "wins"
+      },
+      "obtainable": {
+       "score": 1538.1,
+       "blocks": 3,
+       "diff": 7.83,
+       "se": 2.49,
+       "verdict": "wins"
+      }
+     },
+     "other": [],
+     "doubts": [],
+     "copies": []
+    }
+   ],
+   "items": [
+    {
+     "slot": "head",
+     "id": 278273,
+     "name": "Roostkeeper's Visage",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "neck",
+     "id": 278980,
+     "name": "Hunter's Trophy",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273898,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "back",
+     "id": 278550,
+     "name": "Regent's Veil",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "chest",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "wrist",
+     "id": 278977,
+     "name": "Nightwarden Bindings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "hands",
+     "id": 280991,
+     "name": "Grovekeeper Gauntlets",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273897,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "waist",
+     "id": 278497,
+     "name": "Cord of Ancient Burden",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "legs",
+     "id": 280989,
+     "name": "Grovekeeper Leggings",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 72,
+     "sameName": [
+      [
+       273896,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "feet",
+     "id": 280990,
+     "name": "Grovekeeper Treads",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "ilvl": 70,
+     "sameName": [
+      [
+       273899,
+       60
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 279518,
+     "name": "Nordrassil's Ward",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "finger",
+     "id": 280212,
+     "name": "Band of Fallen Ambition",
+     "status": "ranked",
+     "why": "#1 on our list, loses -2.6",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ],
+     "effect": "no tooltip",
+     "swap": {
+      "score": 1525.8,
+      "blocks": 1,
+      "diff": -6.66,
+      "se": 1.85,
+      "verdict": "loses"
+     }
+    },
+    {
+     "slot": "trinket",
+     "id": 14557,
+     "name": "The Lion Horn of Stormwind",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    },
+    {
+     "slot": "trinket",
+     "id": 278208,
+     "name": "Seed of Eternity",
+     "status": "ranked",
+     "why": "#2 on our list, loses -1.0",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       2
+      ]
+     ],
+     "swap": {
+      "score": 1535.58,
+      "blocks": 3,
+      "diff": 5.32,
+      "se": 2.78,
+      "verdict": "tie"
+     }
+    },
+    {
+     "slot": "mainhand",
+     "id": 278228,
+     "name": "Halberd of Regret",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ],
+     "effect": "no tooltip"
+    },
+    {
+     "slot": "ranged",
+     "id": 279251,
+     "name": "Idol of the Ursine Twins",
+     "status": "pick",
+     "why": "our pick",
+     "obtainable": true,
+     "on": [
+      [
+       "our other list",
+       "our Alliance picks",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
