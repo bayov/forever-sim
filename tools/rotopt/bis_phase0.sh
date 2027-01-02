@@ -878,9 +878,11 @@ mv "$tmp/list.json" "$out"
 python3 tools/rotopt/bis_source.py "$out"
 
 # The unchecked items and enchants: picks and top 5s the content checks don't list (see above).
-unlisted="$(jq -r --slurpfile content "$content" --slurpfile enchants "$enchants" '
-	[.slots | to_entries[] | .key as $slot | .value | to_entries[]
-		| select(.key < 5 or .value.bis) | .value | select($content[0][.id | tostring] == null)
+# PvP rank gear needs no check of its own: pvp_rank.go decides what counts, by rule.
+unlisted="$(jq -r --slurpfile content "$content" --slurpfile enchants "$enchants" --slurpfile pool "$pool" '
+	([$pool[0].items[] | select(any(.sources[]?; .kind == "pvp rank")) | {key: (.id | tostring), value: true}] | from_entries) as $rank
+	| [.slots | to_entries[] | .key as $slot | .value | to_entries[]
+		| select(.key < 5 or .value.bis) | .value | select($content[0][.id | tostring] == null and ($rank[.id | tostring] | not))
 		| "item \(.id) \(.name) (\($slot)\(if .bis then ", pick" else "" end))"]
 	+ [(.enchants // {}) | to_entries[] | .key as $slot | .value | to_entries[]
 		| select(.key < 5 or .value.bis) | .value | select($enchants[0][.spell | tostring] == null)
