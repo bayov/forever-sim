@@ -15,8 +15,9 @@ Rejuvenation, Swiftmend, Tranquility, Wild Growth and Bloom were missing, and th
   `sim/raid_healing_druid_more_test.go` (plus `sim/druid/healing_ranks_test.go`, every rank against the client), a test per heal and
   per healing talent on small healing fights, most of them reading one iteration's debug log (each heal's base,
   healing power and caster multiplier, each cast's cost and cast time).
-- **Gear**: the Restoration druid synthetic set (`tools/database/forever_synthetic_items_druid_restoration.go`,
-  ids 990401 to 990413) on the Restoration druid row of `orchestration/gear_targets.md`.
+- **Gear**: the Phase 1 list's set (`ui/restoration_druid/bis/level60_phase1_druid_restoration.bis.json`) since
+  2027-01-02. What this page measured before then wore the synthetic set
+  (`tools/database/forever_synthetic_items_druid_restoration.go`, ids 990401 to 990413).
 - **Presets**: a tank healer and a raid healer rotation (`ui/restoration_druid/apls`,
   `tools/healbench/req/druid_restoration*.json`), tuned on `tools/healbench`. The spec page stays unlaunched.
 
