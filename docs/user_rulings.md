@@ -120,8 +120,10 @@ See [bis_lists.md](bis_lists.md#the-item-pool) for how the pool works.
   three, and the presets are only different sweet spots of them, so no list turns the tank into a DPS warrior
   (user, 2027-01-01). Balanced weighs them alike, Max survival, Max threat and the new Max DPS count their own
   three times. Every list keeps one-hander and shield, needs at most one healer and lets an average raider go all
-  out, on every boss (user's go-ahead on that proposal, 2027-01-01, and on the four lists, 2027-01-02). The other
-  tanks keep the old score until the user asks. See [tank_sim.md](tank_sim.md#own-damage-and-floors-2027-01-02).
+  out, on every boss (user's go-ahead on that proposal, 2027-01-01, and on the four lists, 2027-01-02). See
+  [tank_sim.md](tank_sim.md#own-damage-and-floors-2027-01-02).
+- Bear, Protection Paladin and Warden count their own damage too, scored like the warrior's lists (user, 2027-01-02,
+  passed on by local-sim).
 - Every tank spec and weight we sim shares that one constant (Protection Warrior's four presets, bear,
   Protection Paladin, Warden), so tank scores compare across specs. Healing has its own. A point should feel like a DPS:
   +1 is a tiny upgrade and +50 a big one, about 4% at BiS (user, 2026-12-31).
