@@ -1,0 +1,86 @@
+{
+ "gearSet": "level60_phase1_rogue_combat_daggers_alliance",
+ "equipment": {
+  "items": [
+   {
+    "id": 278488,
+    "enchant": 2543
+   },
+   {
+    "id": 279498,
+    "enchant": 1249059
+   },
+   {
+    "id": 280876
+   },
+   {
+    "id": 278962,
+    "enchant": 1219587
+   },
+   {
+    "id": 280879,
+    "enchant": 1891
+   },
+   {
+    "id": 278948,
+    "enchant": 1248599
+   },
+   {
+    "id": 280875,
+    "enchant": 20012
+   },
+   {
+    "id": 278308
+   },
+   {
+    "id": 280872,
+    "enchant": 2543
+   },
+   {
+    "id": 280878,
+    "enchant": 1887
+   },
+   {
+    "id": 280212
+   },
+   {
+    "id": 278433
+   },
+   {
+    "id": 19289
+   },
+   {
+    "id": 22321
+   },
+   {
+    "id": 272843,
+    "enchant": 1900
+   },
+   {
+    "id": 278555,
+    "enchant": 1900
+   },
+   {
+    "id": 278666
+   }
+  ]
+ },
+ "bonusStats": {
+  "MeleeHit": -1.0,
+  "MeleeCrit": 0.179,
+  "Strength": 2.03,
+  "Agility": 4.119,
+  "Intellect": 0.438,
+  "AttackPower": 1.811,
+  "RangedAttackPower": 1.811
+ },
+ "note": "Alliance: wears level60_phase1_rogue_combat_daggers_alliance, the set without the Horde rewards; 1% hit over the cap re-spent as 4.1 Agility, 0.18% crit, 2.0 Strength and 1.8 attack power",
+ "gain": {
+  "dps": 0.62,
+  "se": 0.09,
+  "iterations": 20000,
+  "seed": 1,
+  "duration": 170
+ },
+ "how": "race_gear.py: Dwarf is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_rogue_combat_daggers. It wears level60_phase1_rogue_combat_daggers_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim. On it, Dwarf hit 17.7% against the 8% yellow cap, the set's own hit 10.7%: 1% (10 budget points) re-spent over the set's shares at the 1b prices (Agility 41.2%, CritRating 25.1%, Strength 20.3%, AttackPowerBoth 9.1%, Intellect 4.4%). Hit and crit are one pool for the gear, so each is written once. Dwarf 1109.9 with the set, 1110.5 with the swap; gain.se is the paired error (the same seeded fights), 0.37 unpaired."
+}

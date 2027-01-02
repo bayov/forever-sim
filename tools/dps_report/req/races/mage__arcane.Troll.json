@@ -1,0 +1,69 @@
+{
+ "gearSet": "level60_phase1_mage_arcane_horde",
+ "equipment": {
+  "items": [
+   {
+    "id": 278280,
+    "enchant": 2544
+   },
+   {
+    "id": 278495,
+    "enchant": 1249057
+   },
+   {
+    "id": 280454
+   },
+   {
+    "id": 278270
+   },
+   {
+    "id": 280450,
+    "enchant": 1893
+   },
+   {
+    "id": 280208,
+    "enchant": 1220624
+   },
+   {
+    "id": 280451,
+    "enchant": 1213626
+   },
+   {
+    "id": 228190
+   },
+   {
+    "id": 280453,
+    "enchant": 2544
+   },
+   {
+    "id": 280452,
+    "enchant": 1254966
+   },
+   {
+    "id": 278981
+   },
+   {
+    "id": 272406
+   },
+   {
+    "id": 278304
+   },
+   {
+    "id": 272438
+   },
+   {
+    "id": 272683,
+    "enchant": 1248805
+   },
+   {
+    "id": 17067,
+    "enchant": 1219579
+   },
+   {
+    "id": 22408
+   }
+  ]
+ },
+ "note": "Horde: wears level60_phase1_mage_arcane_horde, the set without the Alliance rewards",
+ "how": "race_gear.py: Troll is Horde, so it can't wear the Alliance rewards of the preset's level60_phase1_mage_arcane. It wears level60_phase1_mage_arcane_horde, the same set with those slots re-ranked at a Horde race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
+}

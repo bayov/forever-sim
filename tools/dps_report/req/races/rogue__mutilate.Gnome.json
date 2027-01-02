@@ -696,5 +696,73 @@
   "seed": 1,
   "duration": 180
  },
- "how": "rotopt template rogue_mut, eurekaCp=0 on the preset's knobs, re-made on 2026-12-05 after the Blizzard 2026-12-04 class tuning (the preset dropped its Vanish, vanishCp=9): 952.6 against the preset rotation's 952.0 at Gnome, -race Gnome -durs 180 -eval -confirm-iters 20000 -seed 1 (seed 1000003: 952.8 against 952.0, +0.8), settings tools/dps_report/req/rogue__mutilate.json; preset knobs arEnergy=59,arSnd=0,berserkingHoldForBf=0,bfHoldForAr=0,bfPrepull=0,bfSnd=0,bloodFuryHoldForAr=1,bloodFurySnd=0,bsAfterSwing=0,bsEnergy=0,cbPool=0,cbSnd=6,deathMarkCp=0,eluneHoldForAr=1,eurekaCp=5,eurekaSnd=8,evisCp=4,evisEnergy=79,evisPreSwing=0,ghostly=0,ghostlyAmbush=0,ghostlyGarrote=0,hemoFiller=0,hemoForRupture=1,meldCp=3,mhGap=0,mutilate=1,preSwing=0,preSwingEnergy=80,premedCp=9,ruptureCp=0,ruptureSnd=6,shankEnergy=75,sndCp=3,sndRefresh=1,sndRefreshCp=3,teaEnergy=10,trinketHoldForAr=0,trinketSnd=0,vanishCp=9,vanishGarrote=0,vanishPool=0. se = sqrt(se_a^2 + se_b^2)."
+ "how": "rotopt template rogue_mut, eurekaCp=0 on the preset's knobs, re-made on 2026-12-05 after the Blizzard 2026-12-04 class tuning (the preset dropped its Vanish, vanishCp=9): 952.6 against the preset rotation's 952.0 at Gnome, -race Gnome -durs 180 -eval -confirm-iters 20000 -seed 1 (seed 1000003: 952.8 against 952.0, +0.8), settings tools/dps_report/req/rogue__mutilate.json; preset knobs arEnergy=59,arSnd=0,berserkingHoldForBf=0,bfHoldForAr=0,bfPrepull=0,bfSnd=0,bloodFuryHoldForAr=1,bloodFurySnd=0,bsAfterSwing=0,bsEnergy=0,cbPool=0,cbSnd=6,deathMarkCp=0,eluneHoldForAr=1,eurekaCp=5,eurekaSnd=8,evisCp=4,evisEnergy=79,evisPreSwing=0,ghostly=0,ghostlyAmbush=0,ghostlyGarrote=0,hemoFiller=0,hemoForRupture=1,meldCp=3,mhGap=0,mutilate=1,preSwing=0,preSwingEnergy=80,premedCp=9,ruptureCp=0,ruptureSnd=6,shankEnergy=75,sndCp=3,sndRefresh=1,sndRefreshCp=3,teaEnergy=10,trinketHoldForAr=0,trinketSnd=0,vanishCp=9,vanishGarrote=0,vanishPool=0. se = sqrt(se_a^2 + se_b^2).",
+ "gearSet": "level60_phase1_rogue_assassination_alliance",
+ "equipment": {
+  "items": [
+   {
+    "id": 278488,
+    "enchant": 1508
+   },
+   {
+    "id": 279498,
+    "enchant": 1249059
+   },
+   {
+    "id": 280876
+   },
+   {
+    "id": 18204,
+    "enchant": 1219587
+   },
+   {
+    "id": 280879,
+    "enchant": 1891
+   },
+   {
+    "id": 278948,
+    "enchant": 1248599
+   },
+   {
+    "id": 280875,
+    "enchant": 20012
+   },
+   {
+    "id": 278308
+   },
+   {
+    "id": 280872,
+    "enchant": 1508
+   },
+   {
+    "id": 280878,
+    "enchant": 1887
+   },
+   {
+    "id": 280212
+   },
+   {
+    "id": 278433
+   },
+   {
+    "id": 22321
+   },
+   {
+    "id": 19289
+   },
+   {
+    "id": 272843,
+    "enchant": 1900
+   },
+   {
+    "id": 278461,
+    "enchant": 1900
+   },
+   {
+    "id": 278666
+   }
+  ]
+ },
+ "gearNote": "Alliance: wears level60_phase1_rogue_assassination_alliance, the set without the Horde rewards",
+ "gearHow": "race_gear.py: Gnome is Alliance, so it can't wear the Horde rewards of the preset's level60_phase1_rogue_assassination. It wears level60_phase1_rogue_assassination_alliance, the same set with those slots re-ranked at a Alliance race (bis_phase0.sh RANK_ONLY SLOTS), kept by the rule, without a sim."
 }
