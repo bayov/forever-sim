@@ -156,7 +156,7 @@ func (paladin *Paladin) registerSealOfFury() {
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				result := spell.CalcAndDealDamage(sim, target, rank.damage, spell.OutcomeMeleeSpecialCritOnly)
 				if paladin.PseudoStats.CanBlock && result.Damage > 0 {
-					shield.Apply(sim, shieldSpell, result.Damage*shieldShare)
+					shield.Apply(sim, shieldSpell, result.Damage*shieldShare*paladin.RaidLevelPayoutShare(result.Target))
 				}
 			},
 		})

@@ -9,6 +9,7 @@ import (
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
 	"github.com/wowsims/classic/sim/core/simsignals"
+	"github.com/wowsims/classic/sim/core/stats"
 	"github.com/wowsims/classic/sim/priest"
 )
 
@@ -69,5 +70,33 @@ func TestForeverDec15PriestTuning(t *testing.T) {
 	pi.Deactivate(sim)
 	if self.PseudoStats.ShieldDealtMultiplier != was {
 		t.Errorf("Power Infusion left shields at %.3f of before", self.PseudoStats.ShieldDealtMultiplier/was)
+	}
+}
+
+// Improved Power Word: Shield's 20% raises the shield's base alone, not what healing power adds (user
+// ruling 2027-01-02, Forever's Warcraft Logs: 157 of 177 pairs of absorbs at 3/3 fit only that).
+func TestImprovedPowerWordShieldRaisesTheBase(t *testing.T) {
+	sim, p := dec15Priest(t, "")
+	if p.Talents.ImprovedPowerWordShield != 3 {
+		t.Fatalf("Improved Power Word: Shield %d/3 in DiscTalents", p.Talents.ImprovedPowerWordShield)
+	}
+	self, mult := &p.Unit, p.PseudoStats.ShieldDealtMultiplier
+	rank := len(p.PowerWordShield) - 1
+	spell := p.PowerWordShield[rank]
+	absorb := func() float64 {
+		p.WeakenedSouls.Get(self).Deactivate(sim)
+		p.PowerWordShieldAbsorbs.Get(self).Aura.Deactivate(sim)
+		spell.ApplyEffects(sim, self, spell)
+		return p.PowerWordShieldAbsorbs.Get(self).Remaining()
+	}
+	low, _ := priest.PowerWordShieldRanks[rank].At(p.Level)
+	power := spell.HealingPower(self)
+	if got, want := absorb(), (low*1.2+spell.BonusCoefficient*power)*mult; math.Abs(got-want) > 1e-6 {
+		t.Errorf("rank %d absorbs %.2f at %.0f healing power, want %.2f", rank, got, power, want)
+	}
+	before := absorb()
+	p.AddStatDynamic(sim, stats.HealingPower, 300)
+	if got, want := absorb()-before, 300*spell.BonusCoefficient*mult; want == 0 || math.Abs(got-want) > 1e-6 {
+		t.Errorf("rank %d: 300 healing power adds %.2f, want %.2f", rank, got, want)
 	}
 }

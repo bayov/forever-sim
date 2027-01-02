@@ -40,7 +40,7 @@ func init() {
 			ThreatMultiplier: 1,
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				result := spell.CalcAndDealDamage(sim, target, sim.Roll(185, 215), spell.OutcomeMagicHit)
-				character.GainHealth(sim, result.Damage, healthMetrics)
+				character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
 			},
 		})
 	})

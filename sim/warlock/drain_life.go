@@ -67,7 +67,8 @@ func (warlock *Warlock) getDrainLifeBaseConfig(rank int) core.SpellConfig {
 			OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 				result := warlock.soulSiphonTick(sim, target, dot, dot.OutcomeTick)
 				dot.Spell.DealPeriodicDamage(sim, result)
-				health := result.Damage
+				// What it drains heals for less on a higher level target (core.LevelPayoutShare).
+				health := result.Damage * warlock.RaidLevelPayoutShare(target)
 				healingSpell.CalcAndDealHealing(sim, healingSpell.Unit, health, healingSpell.OutcomeHealing)
 			},
 		},

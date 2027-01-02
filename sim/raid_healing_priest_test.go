@@ -599,7 +599,8 @@ func TestHealingPriestTalentValues(t *testing.T) {
 			}
 		}},
 		{"improved_power_word_shield", 3, func(hp *healing.HealingPriest) []check {
-			return []check{{"the shield", absorb(hp), 1.2 * absorb(base)}}
+			// The base alone, 928 at 60, not healing power's part (user ruling 2027-01-02).
+			return []check{{"the shield", absorb(hp), absorb(base) + 0.2*928}}
 		}},
 		{"soul_warding", 1, func(hp *healing.HealingPriest) []check {
 			return []check{

@@ -517,7 +517,12 @@ func (priest *Priest) registerPowerWordShieldSpell() {
 		Duration: PowerWordShieldDuration,
 	})
 
-	// Improved Power Word: Shield: 7, 14 and 20% more absorbed (client 14748, its curve).
+	// Improved Power Word: Shield: 7, 14 and 20% more absorbed (client 14748, its curve), of the base
+	// alone, not of what healing power adds (user ruling 2027-01-02, two checks of Forever's Warcraft
+	// Logs: 157 of 177 pairs of absorbs at 3/3, one with Insight's Spirit up and one without, fit
+	// only the base; the spell power's part reads 1.01 [0.95, 1.06] times its coefficient, where
+	// raising the whole shield gives 1.20). Before, and in wowsims/forever, it raised the whole
+	// shield.
 	absorbMultiplier := 1 + []float64{0, 0.07, 0.14, 0.20}[priest.Talents.ImprovedPowerWordShield]
 	cooldown := PowerWordShieldCooldown
 	if priest.Talents.SoulWarding {
@@ -540,7 +545,7 @@ func (priest *Priest) registerPowerWordShieldSpell() {
 		var spell *core.Spell
 		// spell.BonusCoefficient is the rank's after Forever's downranking (sim/core/downrank.go).
 		amount := func(target *core.Unit) float64 {
-			return (low + spell.BonusCoefficient*spell.HealingPower(target)) * absorbMultiplier * priest.PseudoStats.ShieldDealtMultiplier
+			return (low*absorbMultiplier + spell.BonusCoefficient*spell.HealingPower(target)) * priest.PseudoStats.ShieldDealtMultiplier
 		}
 		priest.powerWordShieldAbsorbs[rank] = amount
 		spell = priest.RegisterSpell(core.SpellConfig{

@@ -249,6 +249,11 @@ func (wp *WarlockPet) Initialize() {
 		// every 1984 ms against 2000. wowsims/forever: pets.go HasDynamicMeleeSpeedInheritance and
 		// HasDynamicCastSpeedInheritance. Before, a demon had neither.
 		wp.FollowsOwnerCastSpeed = true
+		// A higher level target takes nothing off the crit of a demon's spells (user ruling 2027-01-02,
+		// two checks of Forever's Warcraft Logs: at level 63 -0.1 points [-1.4, +1.4] where the same
+		// warlocks' own spells lose 2.4; wowsims/forever takes no cut off any spell). Its swings take
+		// the whole melee cut.
+		wp.AbilitiesSkipLevelCritCut = true
 		wp.FollowsOwnerMeleeSpeed = wp.AutoAttacks.AutoSwingMelee
 		if wp.AutoAttacks.AutoSwingMelee {
 			// The weapon takes push 114504's x1.2: the Succubus's and Voidwalker's level 60 weapons are
@@ -262,6 +267,13 @@ func (wp *WarlockPet) Initialize() {
 			mh.BaseDamageMin *= ForeverCreatureAutoAttackDpsHotfix
 			mh.BaseDamageMax *= ForeverCreatureAutoAttackDpsHotfix
 			wp.AutoAttacks.MHConfig().DamageMultiplier *= ForeverDemonAutoAttackMultiplier
+			// The swing has the hunter pets' 5% crit of its own over the warlock's (user ruling
+			// 2027-01-02, two sets of warlocks in Forever's Warcraft Logs; the second, 18 in 16 reports of
+			// Dec 14 to Jan 2, 10,274 swings at level 63: crit less the owner's sheet spell crit -0.1
+			// points [-0.9, +0.7], where the 5% and the cut of 4.8 give +0.2; the fitted base over all 42
+			// owners is 4.5 [3.6, 5.5]). Read on the Succubus, Incubus and Felhunter, the Voidwalker by
+			// analogy. Before, as in wowsims/forever, it had none.
+			wp.AutoAttacks.MHConfig().BonusCritRating += core.PetSwingBaseCritRating
 			wp.AddStat(stats.AttackPower, foreverDemonAttackPower(wp.owner.Level)-wp.ownAttackPower)
 		}
 	} else if wp.apPerStrength > 0 {
@@ -339,13 +351,14 @@ func (wp *WarlockPet) ExecuteCustomRotation(sim *core.Simulation) {
 //     "Increases your pet's Attack Power by 5 and Spell Damage by 3", and a Sayaad logged with 3 Spell
 //     Damage at the warlock's 30 and 9 at ~96; measured on the Sayaad only).
 //   - Hit: the warlock's spell hit whole for the demon's spells and 8/17 of it as melee hit (9ce48b6aba,
-//     forever-bugs #394; not yet read on a pet sheet).
+//     forever-bugs #394). Forever's Warcraft Logs (2027-01-02) read 1.009 and 0.458 [0.421, 0.480].
 //   - Health: 2 a point of the warlock's Stamina (Blizzard's development notes of 2026-11-02, "was 7.5",
 //     which the 2026-10-13 Sayaad sheets had shown, 19922b122e). Armor: 35%
 //     of the warlock's, Demon Armor included (7097a63bc9, a level 30 Imp's sheet).
 //   - MP5: a share of the warlock's Intellect, 0.30 for the Imp and 0.10 for the others (f5b2f7ef33, level
-//     30 pet panes; the Felhunter's not read).
-//   - Crit: the warlock's spell crit as the demon's melee and spell crit, none of the demon's own. The
+//     30 pet panes). Forever's Warcraft Logs (2027-01-02) read the same at 60, the Felhunter's too.
+//   - Crit: the warlock's spell crit as the demon's melee and spell crit, none of the demon's own but the
+//     swing's 5% (Initialize). The
 //     user's logs (build 1.60.1): after the 2026-11-24 hotfix a Succubus crit 297 of 2,888 swings
 //     (10.28%, 1.00% before), a Voidwalker 7.82% and a Felhunter 7.60%, beside the same owners' Lash
 //     of Pain at 7.9%. wowsims/forever models it the same (pets.go). Before the hotfix wowsims/forever's

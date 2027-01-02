@@ -824,7 +824,9 @@ func TestForeverPetAutocastStepsAndPicks(t *testing.T) {
 }
 
 // Under Forever the pet's white swing and its abilities both take the crit the pet inherits from the
-// hunter, since the 2026-11-24 hotfix (EV-0134), through changes to the hunter's crit in the fight.
+// hunter, since the 2026-11-24 hotfix (EV-0134), through changes to the hunter's crit in the fight. The
+// swing has 5% of its own on top and loses the whole 4.8 to a level 63 target; the abilities have
+// neither (user ruling 2027-01-02, Forever's Warcraft Logs, 53 hunters).
 func TestForeverPetWhiteSwingTakesInheritedCrit(t *testing.T) {
 	sim, hunter := newHunterPetSimOpts(t, &proto.Hunter_Options{PetType: proto.Hunter_Options_Wolf, PetUptime: 1}, proto.Ruleset_RulesetForever, nil, 0, 1)
 	pet := hunter.pet
@@ -840,10 +842,10 @@ func TestForeverPetWhiteSwingTakesInheritedCrit(t *testing.T) {
 		white.ApplyEffects(sim, target, white)
 		inherited := hunter.GetStat(stats.MeleeCrit) / (core.CritRatingPerCritChance * 100)
 		own := (pet.GetStat(stats.MeleeCrit) - hunter.GetStat(stats.MeleeCrit)) / (core.CritRatingPerCritChance * 100)
-		if got, want := white.PhysicalCritChance(attackTable), own+inherited-attackTable.MeleeCritSuppression; math.Abs(got-want) > 1e-9 {
+		if got, want := white.PhysicalCritChance(attackTable), own+inherited+0.05-0.048; math.Abs(got-want) > 1e-9 {
 			t.Errorf("hunter crit %.2f: white swing crit %.4f, want %.4f with the hunter's", inherited, got, want)
 		}
-		if got, want := bite.PhysicalCritChance(attackTable), own+inherited-attackTable.MeleeCritSuppression; math.Abs(got-want) > 1e-9 {
+		if got, want := bite.PhysicalCritChance(attackTable), own+inherited; math.Abs(got-want) > 1e-9 {
 			t.Errorf("hunter crit %.2f: Bite crit %.4f, want %.4f with the hunter's", inherited, got, want)
 		}
 	}
@@ -893,14 +895,14 @@ func TestHawkHitTable(t *testing.T) {
 	}
 }
 
-// Lacerating Strikes bleeds 0.367 of the landed bite against a level 63 target (0.4 x 0.9175, a
-// measured fit: user ruling 2026-12-27, 3,343 non-crit ticks of 18 hunters in the Dec 11 to 21
-// raids) and the full 0.4 below it (level 60 targets read about 0.40).
+// Lacerating Strikes bleeds 0.367 of the landed bite against a level 63 target and the full 0.4 at level
+// 60: 0.4 x core.LevelPayoutShare (user ruling 2027-01-02; 3,343 non-crit ticks of 18 hunters in the
+// Dec 11 to 21 raids read 0.3670 at 63).
 func TestLaceratingStrikesShareByTargetLevel(t *testing.T) {
 	for _, c := range []struct {
 		level int32
 		want  float64
-	}{{63, 0.367}, {62, 0.4}, {60, 0.4}} {
+	}{{63, 0.4 * 4365 / 4763}, {62, 0.4 * 4365 / 4629}, {61, 0.4 * 4365 / 4496}, {60, 0.4}} {
 		target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
 		target.Level = c.level
 		sim, hunter := newHunterSimAgainst(t, SurvivalTalents, &proto.Debuffs{}, target)
@@ -913,5 +915,36 @@ func TestLaceratingStrikesShareByTargetLevel(t *testing.T) {
 		if got := dot.SnapshotBaseDamage * float64(dot.NumberOfTicks) / bite.Damage; math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("against a level %d target the bleed is %.4f of the bite, want %.4f", c.level, got, c.want)
 		}
+	}
+}
+
+// A tamed pet's swing crits by the owner's sheet crit, Ferocity and 5% of its own less the level cut
+// (0, 1, 2 and 4.8 points at 60 to 63), its abilities and spells by the owner's crit and Ferocity whole,
+// and a hawk's swing as the pet's (user ruling 2027-01-02). The hawk's dive is the hunter's own attack
+// and keeps the cut.
+func TestForeverPetCritByTargetLevel(t *testing.T) {
+	for level, cut := range map[int32]float64{60: 0, 61: 0.01, 62: 0.02, 63: 0.048} {
+		target := googleProto.Clone(core.NewDefaultTarget()).(*proto.Target)
+		target.Level = level
+		_, hunter := newHunterSimAgainst(t, BeastMasteryHawkTalents, &proto.Debuffs{}, target)
+		owner := hunter.GetStat(stats.MeleeCrit)/(100*core.CritRatingPerCritChance) + 0.02*float64(hunter.Talents.Ferocity)
+		check := func(name string, got, want float64) {
+			if math.Abs(got-want) > 1e-9 {
+				t.Errorf("level %d: %s crits %.4f, want %.4f", level, name, got, want)
+			}
+		}
+		pet, boss := hunter.pet, hunter.CurrentTarget
+		table := pet.AttackTables[boss.UnitIndex][proto.CastType_CastTypeMainHand]
+		check("the pet's swing", pet.AutoAttacks.MHAuto().PhysicalCritChance(table), owner+0.05-cut)
+		check("the pet's Claw", foreverPetSpell(hunter, 3009).PhysicalCritChance(table), owner)
+		spell := *foreverPetSpell(hunter, 3009)
+		spell.DefenseType = core.DefenseTypeMagic
+		check("a pet's spell", spell.SpellCritChance(boss), pet.GetStat(stats.SpellCrit)/(100*core.SpellCritRatingPerCritChance))
+		// The hawk isn't out yet, so it hasn't taken the hunter's crit (hawkStatInheritance).
+		hawk := hunter.hawks[0]
+		check("the hawk's swing", hawk.AutoAttacks.MHAuto().PhysicalCritChance(hawk.AttackTables[boss.UnitIndex][proto.CastType_CastTypeMainHand]), hawk.GetStat(stats.MeleeCrit)/(100*core.CritRatingPerCritChance)+0.05-cut)
+		dive := hunter.SummonHawk
+		check("the hawk's dive", dive.PhysicalCritChance(hunter.AttackTables[boss.UnitIndex][dive.CastType]),
+			(hunter.GetStat(stats.MeleeCrit)+dive.BonusCritRating)/(100*core.CritRatingPerCritChance)-cut)
 	}
 }

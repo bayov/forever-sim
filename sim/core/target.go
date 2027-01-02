@@ -403,13 +403,43 @@ func NewAttackTable(attacker *Unit, defender *Unit, weapon *Item) *AttackTable {
 	return newWeaponAttackTable(attacker, defender, weapon, 0)
 }
 
-// LevelPayoutShare is the share that Forever keeps of what is made of a hit's damage (an Ignite, the
-// heal of Touch of the Grave) on a target above the attacker's level: 1/36 less a level, up to 3.
-// Measured on Ignite (sim/mage/ignite.go); wowsims/forever's EV-0355 reads the same on other bleeds,
-// copies and leeches, as a level 60 creature's health over one of the target's level (0.971, 0.943
-// and 0.916).
+// creatureHealthByLevel is ExpectedStat's CreatureHealth (ExpansionID -2, ContentSetID 0) at levels 1
+// to 63, index 0 is level 1 (client 1.60.1.71619 on wago.tools).
+var creatureHealthByLevel = [63]float64{
+	42, 55, 71, 86, 102, 120, 137, 156, 180, 208,
+	239, 272, 307, 345, 385, 427, 473, 521, 572, 629,
+	677, 731, 787, 846, 909, 975, 1040, 1109, 1177, 1242,
+	1308, 1374, 1443, 1512, 1586, 1660, 1737, 1814, 1897, 1981,
+	2061, 2146, 2231, 2317, 2402, 2495, 2587, 2681, 2779, 2909,
+	3040, 3174, 3317, 3458, 3602, 3755, 3909, 4105, 4234, 4365,
+	4496, 4629, 4763,
+}
+
+// LevelPayoutShare is the share that Forever keeps of what is made of a hit's damage (an Ignite, a
+// copy, a shield, the heal of a leech) on a target above the attacker's level: a creature's health at
+// the attacker's level over one at the target's, up to 3 levels above. For a level 60 it is 0.9709,
+// 0.9430 and 0.9164 at 61, 62 and 63.
+//
+// User ruling 2027-01-02, Forever's Warcraft Logs (level 60 players in raids): Siphon Life's heal is
+// 0.9126 of its tick at level 63 (5,984 ticks), 0.9397 at 62, 0.9752 at 61 and all of it at 60, each
+// payout rounded down; wowsims/forever's EV-0355 has the same rule. Before, it was 1/36 less a level,
+// read off Ignite alone. Below 60 nobody has measured it.
 func LevelPayoutShare(attackerLevel int32, targetLevel int32) float64 {
-	return 1 - float64(min(max(targetLevel-attackerLevel, 0), 3))/36
+	top := int32(len(creatureHealthByLevel))
+	attackerLevel = min(max(attackerLevel, 1), top)
+	targetLevel = min(max(targetLevel, attackerLevel), attackerLevel+3, top)
+	return creatureHealthByLevel[attackerLevel-1] / creatureHealthByLevel[targetLevel-1]
+}
+
+// RaidLevelPayoutShare is LevelPayoutShare where it was measured, a level 60 fighting in a raid under
+// Forever, and 1 in a leveling session and below 60: open world mobs took nothing off these payouts in
+// the same logs. Dungeons lose by the gap to their own base level (a level 60's payouts were cut on
+// mobs under 60 too), which the sim doesn't know, so it takes them as raids.
+func (unit *Unit) RaidLevelPayoutShare(target *Unit) float64 {
+	if !unit.Env.IsForever() || unit.Level < 60 || unit.Env.Encounter.IsLeveling() {
+		return 1
+	}
+	return LevelPayoutShare(unit.Level, target.Level)
 }
 
 // newWeaponAttackTable is the attack table for a weapon whose skill is skillGap below the most

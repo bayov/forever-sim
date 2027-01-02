@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/wowsims/classic/sim/core"
+	"github.com/wowsims/classic/sim/core/proto"
 )
 
 // Create a simple weapon proc that deals damage.
@@ -28,6 +29,20 @@ type WeaponProc struct {
 	ExecuteMultiplier float64
 	NoSelfProc        bool
 	NoSpellPower      bool
+}
+
+// ProcCastType is the attack table that a proc spell of that defense type rolls on. Under Forever a
+// ranged one takes the ranged weapon's, with the wearer's ranged hit and crit (scopes included),
+// as Hurricane's Frost Arrow does (user ruling 2027-01-02, Forever's Warcraft Logs; wowsims/forever
+// does the same). Before, and in Classic, it took the main hand's. It goes by the spell's row, not by
+// the weapon's slot: Whipfang's Skinsearer and Jom-jom's Gabbar are daggers whose Fire Blast (1316039)
+// and Bolder'ok Boulder (1295736) have the ranged DefenseType (3), so they roll it too. No log has
+// shown those two.
+func ProcCastType(character *core.Character, defenseType core.DefenseType) proto.CastType {
+	if defenseType == core.DefenseTypeRanged && character.Env.IsForever() {
+		return proto.CastType_CastTypeRanged
+	}
+	return proto.CastType_CastTypeMainHand
 }
 
 // Creates a "Chance on Hit" weapon proc whose damage the Forever client changed: classic and
@@ -79,6 +94,7 @@ func createWeaponProcDamage(itemId int32, itemName string, school core.SpellScho
 			ActionID:    core.ActionID{SpellID: spellId},
 			SpellSchool: school,
 			DefenseType: defType,
+			CastType:    ProcCastType(character, defType),
 			ProcMask:    core.ProcMaskEmpty,
 			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
 

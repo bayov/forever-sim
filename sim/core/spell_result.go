@@ -200,8 +200,18 @@ func (spell *Spell) PhysicalHitChance(attackTable *AttackTable) float64 {
 func (spell *Spell) PhysicalCritChance(attackTable *AttackTable) float64 {
 	critRating := spell.Unit.stats[stats.MeleeCrit] +
 		spell.BonusCritRating
-	return critRating/(CritRatingPerCritChance*100) - attackTable.MeleeCritSuppression +
+	suppression := attackTable.MeleeCritSuppression
+	if suppression > 0 && spell.skipsLevelCritCut() {
+		suppression = 0
+	}
+	return critRating/(CritRatingPerCritChance*100) - suppression +
 		spell.Unit.critChanceAgainst(attackTable.Defender)
+}
+
+// skipsLevelCritCut is whether a higher level target takes nothing off this spell's crit: an ability
+// of a pet marked with AbilitiesSkipLevelCritCut. Its white swings take the whole cut.
+func (spell *Spell) skipsLevelCritCut() bool {
+	return spell.Unit.AbilitiesSkipLevelCritCut && !spell.ProcMask.Matches(ProcMaskMeleeWhiteHit)
 }
 
 // critChanceAgainst is our extra chance to crit the target from a mark of ours on it.
@@ -335,13 +345,14 @@ func (spell *Spell) spellCritRating(_ *Unit) float64 {
 
 // SpellCritChance is the spell's chance to crit the target, less what a higher level target takes
 // off it under Forever (SpellCritSuppression in NewAttackTable, which is 0 in Classic and for a
-// friendly target, so a HoT's ticks lose nothing).
+// friendly target, so a HoT's ticks lose nothing). Tamed pets' and demons' spells lose none
+// (AbilitiesSkipLevelCritCut).
 func (spell *Spell) SpellCritChance(target *Unit) float64 {
 	critChance := spell.spellCritRating(target)/(SpellCritRatingPerCritChance*100) +
 		target.GetSchoolCritTakenChance(spell) +
 		(spell.Unit.GetSchoolBonusCritChance(spell) / (SpellCritRatingPerCritChance * 100)) +
 		spell.Unit.critChanceAgainst(target)
-	if suppression := spell.Unit.AttackTables[target.UnitIndex][spell.CastType].SpellCritSuppression; suppression > 0 {
+	if suppression := spell.Unit.AttackTables[target.UnitIndex][spell.CastType].SpellCritSuppression; suppression > 0 && !spell.skipsLevelCritCut() {
 		return max(0, critChance-suppression)
 	}
 	return critChance

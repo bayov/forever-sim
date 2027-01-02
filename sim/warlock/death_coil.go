@@ -59,7 +59,8 @@ func (warlock *Warlock) getDeathCoilBaseConfig(rank int) core.SpellConfig {
 			spell.WaitTravelTime(sim, func(s *core.Simulation) {
 				spell.DealDamage(sim, results)
 				if results.Landed() {
-					healingSpell.CalcAndDealHealing(sim, healingSpell.Unit, results.Damage, healingSpell.OutcomeHealing)
+					// What it drains heals for less on a higher level target (core.LevelPayoutShare).
+					healingSpell.CalcAndDealHealing(sim, healingSpell.Unit, results.Damage*warlock.RaidLevelPayoutShare(target), healingSpell.OutcomeHealing)
 				}
 			})
 		},

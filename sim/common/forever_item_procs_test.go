@@ -16,7 +16,7 @@ import (
 )
 
 // A level 60 mage on ruleset wearing item in slot and nothing else, against a target of mobType.
-func newMageVs(t *testing.T, ruleset proto.Ruleset, mobType proto.MobType, slot proto.ItemSlot, item int32) (*core.Simulation, *mage.Mage) {
+func newMageVs(t *testing.T, ruleset proto.Ruleset, mobType proto.MobType, slot proto.ItemSlot, item int32, moreTargets ...*proto.Target) (*core.Simulation, *mage.Mage) {
 	t.Helper()
 	specs := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
 	for i := range specs {
@@ -35,7 +35,7 @@ func newMageVs(t *testing.T, ruleset proto.Ruleset, mobType proto.MobType, slot 
 	target.MobType = mobType
 	s := core.NewSim(&proto.RaidSimRequest{
 		Raid:       core.SinglePlayerRaidProto(player, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
-		Encounter:  &proto.Encounter{Duration: 600, Targets: []*proto.Target{target}},
+		Encounter:  &proto.Encounter{Duration: 600, Targets: append([]*proto.Target{target}, moreTargets...)},
 		SimOptions: &proto.SimOptions{Ruleset: ruleset, RandomSeed: 1},
 	}, simsignals.CreateSignals())
 	s.Reset()
@@ -228,5 +228,151 @@ func TestForeverOnHitEquipsMiss(t *testing.T) {
 		if got := proc.CritMultiplier(m.AttackTables[target.UnitIndex][proc.CastType]); got != c.crit {
 			t.Errorf("%s %s: crits for %.2f times, want %.2f", c.ruleset, c.name, got, c.crit)
 		}
+	}
+}
+
+// What Smokey's Lighter and Flames of Shahram roll under Forever (user ruling 2027-01-02, Forever's
+// Warcraft Logs): the lighter the wearer's spell hit and crit, the Flames Shahram's own, 17% miss at
+// level 63, 2% at 62 and none at 59, and 5% crit for 1.5 times 90 to 160, whatever the wearer has.
+func TestForeverLighterAndShahramRolls(t *testing.T) {
+	const casts = 20000
+	for _, c := range []struct {
+		name      string
+		slot      proto.ItemSlot
+		item      int32
+		action    core.ActionID
+		level     int32
+		hit, crit float64
+		miss      float64
+		critShare float64 // of the hits that land
+		min, max  float64
+	}{
+		{"Smokey's Lighter", proto.ItemSlot_ItemSlotTrinket1, common.SmokeysLighter, core.ActionID{ItemID: common.SmokeysLighter}, 63, 0, 20, 0.17, 0.179, 210, 315},
+		{"Smokey's Lighter with hit", proto.ItemSlot_ItemSlotTrinket1, common.SmokeysLighter, core.ActionID{ItemID: common.SmokeysLighter}, 63, 10, 20, 0.07, 0.179, 210, 315},
+		{"Flames of Shahram", proto.ItemSlot_ItemSlotMainHand, common.BlackbladeOfShahram, core.ActionID{SpellID: 16596}, 63, 0, 0, 0.17, 0.05, 90, 240},
+		{"Flames of Shahram with hit and crit", proto.ItemSlot_ItemSlotMainHand, common.BlackbladeOfShahram, core.ActionID{SpellID: 16596}, 63, 20, 50, 0.17, 0.05, 90, 240},
+		{"Flames of Shahram", proto.ItemSlot_ItemSlotMainHand, common.BlackbladeOfShahram, core.ActionID{SpellID: 16596}, 62, 0, 0, 0.02, 0.05, 90, 240},
+		{"Flames of Shahram", proto.ItemSlot_ItemSlotMainHand, common.BlackbladeOfShahram, core.ActionID{SpellID: 16596}, 59, 0, 0, 0, 0.05, 90, 240},
+	} {
+		sim, m := newMageVs(t, proto.Ruleset_RulesetForever, proto.MobType_MobTypeHumanoid, c.slot, c.item)
+		target := m.CurrentTarget
+		target.Level = c.level
+		m.AddStatDynamic(sim, stats.SpellHit, c.hit*core.SpellHitRatingPerHitChance-m.GetStat(stats.SpellHit))
+		m.AddStatDynamic(sim, stats.SpellCrit, c.crit*core.SpellCritRatingPerCritChance-m.GetStat(stats.SpellCrit))
+		spell := m.GetSpell(c.action)
+		if spell == nil {
+			t.Fatalf("%s: no spell %s", c.name, c.action)
+		}
+		low, high := math.Inf(1), 0.0
+		metrics := &spell.SpellMetrics()[target.UnitIndex]
+		for range casts {
+			before := metrics.TotalDamage
+			spell.ApplyEffects(sim, target, spell)
+			if dealt := metrics.TotalDamage - before; dealt > 0 {
+				low, high = min(low, dealt), max(high, dealt)
+			}
+		}
+		if got := float64(metrics.Misses) / casts; math.Abs(got-c.miss) > 0.01 {
+			t.Errorf("%s at level %d missed %.3f, want %.3f", c.name, c.level, got, c.miss)
+		}
+		if got := float64(metrics.Crits) / float64(metrics.Crits+metrics.Hits); math.Abs(got-c.critShare) > 0.01 {
+			t.Errorf("%s at level %d crit %.3f of its hits, want %.3f", c.name, c.level, got, c.critShare)
+		}
+		if math.Abs(low-c.min) > 1 || math.Abs(high-c.max) > 2 {
+			t.Errorf("%s at level %d deals %.0f to %.0f, want %.0f to %.0f", c.name, c.level, low, high, c.min, c.max)
+		}
+	}
+}
+
+// Under Forever Curse of Shahram goes to every enemy, each with Shahram's own miss, 17% at level 63, 2%
+// at 60 to 62 and none below, whatever the wearer's hit (user ruling 2027-01-02, Forever's Warcraft
+// Logs). In Classic it lands on the proc's target alone.
+func TestCurseOfShahramHitsEveryEnemy(t *testing.T) {
+	const casts = 20000
+	for _, c := range []struct {
+		ruleset      proto.Ruleset
+		level        int32
+		landed       float64 // of the casts, on the proc's target
+		landedSecond float64
+	}{
+		{proto.Ruleset_RulesetForever, 63, 0.83, 0.83},
+		{proto.Ruleset_RulesetForever, 61, 0.98, 0.98},
+		{proto.Ruleset_RulesetForever, 59, 1, 1},
+		{proto.Ruleset_RulesetClassic, 63, 1, 0},
+	} {
+		sim, m := newMageVs(t, c.ruleset, proto.MobType_MobTypeHumanoid, proto.ItemSlot_ItemSlotMainHand, common.BlackbladeOfShahram, core.NewDefaultTarget())
+		m.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
+		curse := m.GetSpell(core.ActionID{SpellID: 16597})
+		targets := sim.Encounter.TargetUnits
+		if len(targets) != 2 {
+			t.Fatalf("%d targets, want 2", len(targets))
+		}
+		var auras [2]*core.Aura
+		for i, target := range targets {
+			target.Level = c.level
+			auras[i] = target.GetAura("Curse of Shahram")
+		}
+		var landed [2]float64
+		both, neither := 0, 0
+		for range casts {
+			curse.ApplyEffects(sim, targets[0], curse)
+			for i, aura := range auras {
+				if aura.IsActive() {
+					landed[i]++
+				}
+			}
+			switch {
+			case auras[0].IsActive() && auras[1].IsActive():
+				both++
+			case !auras[0].IsActive() && !auras[1].IsActive():
+				neither++
+			}
+			for _, aura := range auras {
+				aura.Deactivate(sim)
+			}
+		}
+		for i, want := range []float64{c.landed, c.landedSecond} {
+			if got := landed[i] / casts; math.Abs(got-want) > 0.01 {
+				t.Errorf("%s level %d: the Curse lands on target %d on %.3f of its casts, want %.3f", c.ruleset, c.level, i, got, want)
+			}
+		}
+		// Each enemy has its own roll.
+		if want := (1 - c.landed) * (1 - c.landedSecond); math.Abs(float64(neither)/casts-want) > 0.01 {
+			t.Errorf("%s level %d: the Curse misses both on %.3f of its casts, want %.3f", c.ruleset, c.level, float64(neither)/casts, want)
+		}
+		if want := c.landed * c.landedSecond; math.Abs(float64(both)/casts-want) > 0.015 {
+			t.Errorf("%s level %d: the Curse lands on both on %.3f of its casts, want %.3f", c.ruleset, c.level, float64(both)/casts, want)
+		}
+	}
+}
+
+// Under Forever a weapon proc whose spell has the ranged DefenseType takes the ranged attack table, with
+// the wearer's ranged hit and crit, by the spell's row and not the weapon's slot: Whipfang's Skinsearer
+// and Jom-jom's Gabbar are daggers, and a mage with no wand still rolls it (user ruling 2027-01-02).
+func TestForeverRangedWeaponProcsRollRanged(t *testing.T) {
+	for _, c := range []struct {
+		name        string
+		ruleset     proto.Ruleset
+		slot        proto.ItemSlot
+		item, spell int32
+		want        proto.CastType
+	}{
+		{"Bow of Searing Arrows", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotRanged, common.BowOfSearingArrows, 29638, proto.CastType_CastTypeRanged},
+		{"Bow of Searing Arrows", proto.Ruleset_RulesetClassic, proto.ItemSlot_ItemSlotRanged, common.BowOfSearingArrows, 29638, proto.CastType_CastTypeMainHand},
+		{"Heartseeking Crossbow", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotRanged, common.HeartseekingCrossbow, 29640, proto.CastType_CastTypeRanged},
+		{"Dwarven Hand Cannon", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotRanged, common.DwarvenHandCannon, 29639, proto.CastType_CastTypeRanged},
+		{"Whipfang's Skinsearer", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotMainHand, 284386, 1316039, proto.CastType_CastTypeRanged},
+		{"Jom-jom's Gabbar", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotMainHand, 274952, 1295736, proto.CastType_CastTypeRanged},
+		{"Brain Hacker", proto.Ruleset_RulesetForever, proto.ItemSlot_ItemSlotMainHand, common.BrainHacker, 17148, proto.CastType_CastTypeMainHand},
+	} {
+		sim, m := newMageVs(t, c.ruleset, proto.MobType_MobTypeHumanoid, c.slot, c.item)
+		proc := m.GetSpell(core.ActionID{SpellID: c.spell})
+		if proc == nil {
+			t.Fatalf("%s: no spell %d", c.name, c.spell)
+		}
+		if proc.CastType != c.want {
+			t.Errorf("%s %s rolls %s, want %s", c.ruleset, c.name, proc.CastType, c.want)
+		}
+		proc.ApplyEffects(sim, m.CurrentTarget, proc)
 	}
 }

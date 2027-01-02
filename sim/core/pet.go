@@ -9,6 +9,16 @@ import (
 	"github.com/wowsims/classic/sim/core/stats"
 )
 
+// PetSwingBaseCritRating is the 5% crit of its own that a pet's white swing has under Forever, on top
+// of what it inherits. It goes on the swing (AutoAttacks.MHConfig().BonusCritRating), not on the
+// pet's crit, since its abilities don't have it. The swing still takes the whole level cut, 4.8 at 63.
+// User ruling 2027-01-02, two checks of Forever's Warcraft Logs, the second on 53 level 60 hunters in
+// 21 reports of Dec 12 to 30: at level 63, with this 5 and the cut, 66,521 tamed pets' swings crit
+// -0.25 points off the rule [-1.5, +0.9], 34,774 hawks' -0.3 [-1.1, +0.8]. It is there since about
+// Dec 2: before, swings had none of their own. The warlock's demons have it too (sim/warlock/pet.go has
+// their numbers), and not the Infernal or other guardians. wowsims/forever has none.
+const PetSwingBaseCritRating = 5 * CritRatingPerCritChance
+
 // Extension of Agent interface, for Pets.
 type PetAgent interface {
 	Agent

@@ -719,14 +719,15 @@ func TestForeverWarriorTwoHandedSpecialization(t *testing.T) {
 // TestForeverWarriorSweepingStrikesCopiesFinalDamage checks that under Forever Sweeping Strikes
 // copies the first hit's damage to the second target and the attacker's damage bonuses apply to the
 // copy a second time (wowsims/forever EV-0182: Enrage counts twice). The two bosses have the same
-// armor, so the copy is the hit times the attacker's Physical multiplier.
+// armor, so the copy is the hit times the attacker's Physical multiplier and the level share, 0.9164
+// on a boss (core.LevelPayoutShare; user ruling 2027-01-02).
 func TestForeverWarriorSweepingStrikesCopiesFinalDamage(t *testing.T) {
 	sim, war := newForeverWarriorTargets(t, "00000000000010000", 991016, 0, 2) // Sweeping Strikes, a two-hander
 	war.AutoAttacks.CancelAutoSwing(sim)
 	first, second := sim.Encounter.TargetUnits[0], sim.Encounter.TargetUnits[1]
 	ss := war.GetAura("Sweeping Strikes")
 	war.PseudoStats.DamageDealtMultiplier *= 1.5
-	attacker := war.PseudoStats.DamageDealtMultiplier * war.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical]
+	attacker := war.PseudoStats.DamageDealtMultiplier * war.PseudoStats.SchoolDamageDealtMultiplier[stats.SchoolIndexPhysical] * 4365 / 4763
 
 	slam := war.Slam.Spell
 	copies := 0

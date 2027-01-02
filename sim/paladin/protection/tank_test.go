@@ -194,11 +194,12 @@ func TestSealOfFury(t *testing.T) {
 		if !shield.IsActive() {
 			t.Fatalf("no Seal of Fury absorb with a shield on")
 		}
-		// The absorb is the whole hit: a boss swing bigger than it loses exactly that much.
+		// The absorb is the hit less the level share (core.LevelPayoutShare): a boss swing bigger than
+		// it loses exactly that much.
 		shield.Deactivate(sim)
 		raw := bossHit(sim, pal, 1000)
 		aura.OnSpellHitDealt(aura, sim, mh, white)
-		near(t, "Seal of Fury absorb", raw-bossHit(sim, pal, 1000), dealt, 2)
+		near(t, "Seal of Fury absorb", raw-bossHit(sim, pal, 1000), dealt*4365/4763, 2)
 		if shield.IsActive() {
 			t.Errorf("the absorb is still up after a hit bigger than it")
 		}
@@ -765,13 +766,13 @@ func TestSealHitsAndTouchOfTheGrave(t *testing.T) {
 }
 
 // TestTouchOfTheGraveHeal checks the drain's damage, 4% of maximum health, and its heal: 1.25 times
-// the damage on a level 60 target and 11/12 of that on a level 63 one (user ruling 2027-01-01,
+// the damage on a level 60 target and 0.9164 of that on a level 63 one (user ruling 2027-01-01,
 // Forever's Warcraft Logs).
 func TestTouchOfTheGraveHeal(t *testing.T) {
 	for _, c := range []struct {
 		level int32
 		want  float64
-	}{{60, 1.25}, {63, 1.25 * 11 / 12}} {
+	}{{60, 1.25}, {63, 1.25 * 4365 / 4763}} {
 		sim, pal := protSimRace(t, proto.Ruleset_RulesetForever, proto.Race_RaceUndead, "", nil)
 		target := pal.CurrentTarget
 		target.Level = c.level

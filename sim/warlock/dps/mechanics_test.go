@@ -776,3 +776,83 @@ func TestWarlockImprovedSayaadRaisesOnlyTheBase(t *testing.T) {
 		}
 	}
 }
+
+// A demon's spells lose no crit to a level 63 target, where the warlock's own lose 2.1 points, and its
+// swings have 5% crit of their own and take the whole 4.8 (user ruling 2027-01-02, Forever's Warcraft
+// Logs: -0.1 points [-1.4, +1.4] for the demons' spells against 2.4 for their owners', and the swings
+// -0.1 [-0.9, +0.7] off the warlock's crit).
+func TestWarlockDemonCritAgainstABoss(t *testing.T) {
+	for _, c := range []struct {
+		summon proto.WarlockOptions_Summon
+		spell  int32
+		melee  bool
+	}{
+		{proto.WarlockOptions_Succubus, 11780, true},
+		{proto.WarlockOptions_Felhunter, 0, true},
+		{proto.WarlockOptions_Voidwalker, 0, true},
+		{proto.WarlockOptions_Imp, 11763, false},
+	} {
+		_, lock := newWarlockSim(t, "", &proto.WarlockOptions{Summon: c.summon})
+		boss, demon := lock.CurrentTarget, lock.ActivePet
+		owner := lock.GetStat(stats.SpellCrit) / (100 * core.SpellCritRatingPerCritChance)
+		if c.spell != 0 {
+			spell := demon.GetSpell(core.ActionID{SpellID: c.spell})
+			if spell == nil {
+				t.Fatalf("%s has no spell %d", c.summon, c.spell)
+			}
+			if got := spell.SpellCritChance(boss); math.Abs(got-owner) > 1e-9 {
+				t.Errorf("%s's spell crits %.4f, want the warlock's whole %.4f", c.summon, got, owner)
+			}
+		}
+		bolt := last(lock.ShadowBolt)
+		if got, want := bolt.SpellCritChance(boss), owner+bolt.BonusCritRating/(100*core.SpellCritRatingPerCritChance)-0.021; math.Abs(got-want) > 1e-9 {
+			t.Errorf("Shadow Bolt crits %.4f, want %.4f", got, want)
+		}
+		if c.melee {
+			table := demon.AttackTables[boss.UnitIndex][proto.CastType_CastTypeMainHand]
+			if got := demon.AutoAttacks.MHAuto().PhysicalCritChance(table); math.Abs(got-(owner+0.05-0.048)) > 1e-9 {
+				t.Errorf("%s's swing crits %.4f, want %.4f", c.summon, got, owner+0.05-0.048)
+			}
+		}
+	}
+}
+
+// The heals of Siphon Life and Drain Life are what they drain times core.LevelPayoutShare, 0.9164 on a
+// level 63 target (user ruling 2027-01-02, Forever's Warcraft Logs).
+func TestWarlockLeechHealsLoseByLevel(t *testing.T) {
+	sim, lock := newWarlockSim(t, "00000000000001", &proto.WarlockOptions{})
+	target := lock.CurrentTarget
+	siphonLife, drainLife, deathCoil := last(lock.SiphonLife), last(lock.DrainLife), last(lock.DeathCoil)
+	at(sim, 0.5, func(sim *core.Simulation) {
+		lock.AddStatDynamic(sim, stats.SpellHit, 20*core.SpellHitRatingPerHitChance)
+		lock.AddStatDynamic(sim, stats.Health, 100000)
+		castNow(t, sim, lock, siphonLife)
+	})
+	at(sim, 2, func(sim *core.Simulation) { castNow(t, sim, lock, deathCoil) })
+	at(sim, 35, func(sim *core.Simulation) { castNow(t, sim, lock, drainLife) })
+	runSim(sim)
+
+	healed := func(spell *core.Spell, tag int32) float64 {
+		if tag == 0 {
+			total := 0.0
+			for _, m := range lock.Metrics.ToProto().Resources {
+				if m.Type == proto.ResourceType_ResourceTypeHealth && m.Id.GetSpellId() == spell.SpellID {
+					total += m.Gain
+				}
+			}
+			return total
+		}
+		return lock.GetSpell(spell.ActionID.WithTag(tag)).SpellMetrics()[lock.UnitIndex].TotalHealing
+	}
+	for _, c := range []struct {
+		name  string
+		spell *core.Spell
+		tag   int32
+	}{{"Siphon Life", siphonLife, 0}, {"Drain Life", drainLife, 1}, {"Death Coil", deathCoil, 1}} {
+		dealt := c.spell.SpellMetrics()[target.UnitIndex].TotalDamage
+		// Each heal is booked in whole points.
+		if got, want := healed(c.spell, c.tag), dealt*4365/4763; dealt == 0 || math.Abs(got-want) > 10 {
+			t.Errorf("%s dealt %.0f and healed %.1f, want %.1f", c.name, dealt, got, want)
+		}
+	}
+}

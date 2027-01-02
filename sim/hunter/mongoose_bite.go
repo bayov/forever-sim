@@ -101,7 +101,7 @@ func (hunter *Hunter) registerMongooseBiteSpell() {
 
 // Lacerating Strikes, the 31 point Survival talent: a landed Mongoose Bite also bleeds the target for
 // 40% of its damage over 21 sec, a tick every 3 sec (client 1310536); 36.7% against level 63 targets
-// under Forever (laceratingStrikesLevel63Fit). The ticks can crit since the
+// under Forever (laceratingStrikesShare). The ticks can crit since the
 // 2026-10-01 build. A new bite replaces the bleed. The 40% is of the bite as it landed, so the ticks
 // skip the damage modifiers it already took.
 func (hunter *Hunter) registerLaceratingStrikes() {
@@ -138,25 +138,19 @@ func (hunter *Hunter) registerLaceratingStrikes() {
 	})
 }
 
-// laceratingStrikesLevel63Fit is a measured fit, not a mechanism: against level 63 targets the bleed
-// totals 0.367 of the landed bite, 0.4 x 0.9175 (user ruling 2026-12-27; Forever's Warcraft Logs of the
-// Dec 11 to 21 raids, 18 hunters, about 1,100 bites and 3,343 non-crit ticks: 0.3670 after non-crit
-// bites, 0.3674 after crits, players' bootstrap 0.3667 to 0.3675, and bosses at 4 to 25% armor
-// mitigation all 0.365 to 0.368, so armor doesn't move it). Level 60 targets read about 0.40, and
-// levels 61 and 62 0.371 to 0.378 from mixed mobs, which give no clean rule, so they keep the 0.40.
-// The cause is unknown.
-const laceratingStrikesLevel63Fit = 0.9175
-
-func laceratingStrikesShare(env *core.Environment, target *core.Unit) float64 {
-	if env.IsForever() && target.Level >= 63 {
-		return 0.4 * laceratingStrikesLevel63Fit
-	}
-	return 0.4
+// laceratingStrikesShare is the share of the landed bite that its bleed deals: 40%, less what a higher
+// level target takes off what is made of a hit (core.LevelPayoutShare), 36.7% at level 63. Forever's
+// Warcraft Logs of the Dec 11 to 21 raids (18 hunters, about 1,100 bites and 3,343 non-crit ticks) read
+// 0.3670 after non-crit bites and 0.3674 after crits at level 63, 0.371 to 0.378 at 61 and 62 from
+// mixed mobs and about 0.40 at 60. The health ratio gives 0.3666, 0.377 and 0.388 (user ruling
+// 2027-01-02). From 2026-12-27 to then it was a fitted 0.9175 at 63 and the whole 40% at 61 and 62.
+func (hunter *Hunter) laceratingStrikesShare(target *core.Unit) float64 {
+	return 0.4 * hunter.RaidLevelPayoutShare(target)
 }
 
 func (hunter *Hunter) procLaceratingStrikes(sim *core.Simulation, result *core.SpellResult) {
 	dot := hunter.LaceratingStrikes.Dot(result.Target)
 	hunter.LaceratingStrikes.Cast(sim, result.Target)
-	dot.SnapshotBaseDamage = result.Damage * laceratingStrikesShare(hunter.Env, result.Target) / float64(dot.NumberOfTicks)
+	dot.SnapshotBaseDamage = result.Damage * hunter.laceratingStrikesShare(result.Target) / float64(dot.NumberOfTicks)
 	dot.SnapshotAttackerMultiplier = 1
 }

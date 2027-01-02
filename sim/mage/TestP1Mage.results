@@ -53,18 +53,18 @@ stat_weights_results: {
   weights: 0
   weights: 0
   weights: 0
-  weights: 0.53298
+  weights: 0.53296
   weights: 0
-  weights: 0.69604
+  weights: 0.69602
   weights: 0
-  weights: 0.23692
-  weights: 0.45912
-  weights: 0
-  weights: 0
+  weights: 0.23691
+  weights: 0.45911
   weights: 0
   weights: 0
-  weights: 12.01412
-  weights: 12.45551
+  weights: 0
+  weights: 0
+  weights: 12.01374
+  weights: 12.45442
   weights: 0
   weights: 0
   weights: 0
@@ -99,224 +99,224 @@ stat_weights_results: {
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-ArcanistRegalia"
  value: {
-  dps: 805.96183
-  tps: 618.06923
+  dps: 805.9355
+  tps: 618.04599
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Champion'sArcanum"
  value: {
-  dps: 796.52717
-  tps: 701.82099
+  dps: 796.49917
+  tps: 701.7945
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Champion'sRegalia"
  value: {
-  dps: 739.32667
-  tps: 652.04561
+  dps: 739.30217
+  tps: 652.02159
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Champion'sRegalia-546"
  value: {
-  dps: 717.5255
-  tps: 630.96782
+  dps: 717.5005
+  tps: 630.94499
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-EnigmaVestments"
  value: {
-  dps: 937.60017
-  tps: 821.62719
+  dps: 937.56867
+  tps: 821.59536
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-FieldMarshal'sRegalia"
  value: {
-  dps: 760.8235
-  tps: 669.99656
+  dps: 760.79983
+  tps: 669.97168
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-FrostfireRegalia"
  value: {
-  dps: 1003.47967
-  tps: 740.28587
+  dps: 1003.4445
+  tps: 740.25698
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Illusionist'sAttire"
  value: {
-  dps: 835.68983
-  tps: 731.57375
+  dps: 835.664
+  tps: 731.54739
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-IronweaveBattlesuit"
  value: {
-  dps: 683.43267
-  tps: 603.02051
+  dps: 683.41017
+  tps: 602.99926
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-LieutenantCommander'sArcanum"
  value: {
-  dps: 796.52717
-  tps: 701.82099
+  dps: 796.49917
+  tps: 701.7945
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-LieutenantCommander'sRegalia"
  value: {
-  dps: 717.5255
-  tps: 630.96782
+  dps: 717.5005
+  tps: 630.94499
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-MageSynthetic(Phase1)"
  value: {
-  dps: 897.07167
-  tps: 786.12065
+  dps: 897.042
+  tps: 786.09124
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-ManaflareRegalia"
  value: {
-  dps: 912.0225
-  tps: 798.05481
+  dps: 911.99167
+  tps: 798.02319
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-NetherwindRegalia"
  value: {
-  dps: 811.5595
-  tps: 705.52154
+  dps: 811.5345
+  tps: 705.49416
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-RobeoftheArchmage-14152"
  value: {
-  dps: 899.56067
-  tps: 790.13868
+  dps: 899.53167
+  tps: 790.10828
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Sorcerer'sRegalia"
  value: {
-  dps: 754.4055
-  tps: 663.3308
+  dps: 754.38183
+  tps: 663.30617
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Sorcerer'sRegalia-1671"
  value: {
-  dps: 763.41867
-  tps: 673.64724
+  dps: 763.39683
+  tps: 673.62255
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-AllItems-Warlord'sRegalia"
  value: {
-  dps: 760.8235
-  tps: 669.99656
+  dps: 760.79983
+  tps: 669.97168
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Average-Default"
  value: {
-  dps: 915.64258
-  tps: 801.85016
+  dps: 915.61222
+  tps: 801.81956
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 900.63867
-  tps: 787.10159
+  dps: 900.61067
+  tps: 787.07254
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 900.63867
-  tps: 787.10159
+  dps: 900.61067
+  tps: 787.07254
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 983.15917
-  tps: 894.31556
+  dps: 983.12917
+  tps: 894.28426
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 599.6725
-  tps: 515.92838
+  dps: 599.65583
+  tps: 515.9104
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 599.6725
-  tps: 515.92838
+  dps: 599.65583
+  tps: 515.9104
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Human-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 862.17167
-  tps: 779.70318
+  dps: 862.15167
+  tps: 779.67716
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 919.4815
-  tps: 804.87805
+  dps: 919.45133
+  tps: 804.84827
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 919.4815
-  tps: 804.87805
+  dps: 919.45133
+  tps: 804.84827
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-FullBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 989.63417
-  tps: 902.96582
+  dps: 989.59583
+  tps: 902.93497
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongMultiTarget"
  value: {
-  dps: 595.83717
-  tps: 512.24377
+  dps: 595.81917
+  tps: 512.22647
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-LongSingleTarget"
  value: {
-  dps: 595.83717
-  tps: 512.24377
+  dps: 595.81917
+  tps: 512.22647
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-Settings-Undead-level60_phase1_synthetic-DPS-level60_frostfire-NoBuffs-P1-Consumes-ShortSingleTarget"
  value: {
-  dps: 848.90417
-  tps: 766.90938
+  dps: 848.88167
+  tps: 766.8856
  }
 }
 dps_results: {
  key: "TestP1Mage-Phase1-SwitchInFrontOfTarget-Default"
  value: {
-  dps: 911.2365
-  tps: 794.91334
+  dps: 911.20567
+  tps: 794.88323
  }
 }

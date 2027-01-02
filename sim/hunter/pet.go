@@ -254,6 +254,15 @@ func (hp *HunterPet) applyForeverRules() {
 	// 2026-11-17 to this hotfix the sim took the inherited crit back off each white swing, from the
 	// logs before it (0.6% of 154,361 at Ferocity 0).
 
+	// Since about Dec 2 the swing also has 5% crit of its own, which the abilities don't, and the
+	// abilities take no level cut off their crit, where the swing takes it all (user ruling
+	// 2027-01-02, core.PetSwingBaseCritRating). Forever's Warcraft Logs, 53 level 60 hunters: 25,860
+	// Claws, Bites and other specials at level 63 crit the owner's sheet crit plus Ferocity, -0.5
+	// points off it [-1.2, +0.3], where the owners' own Auto Shots lost 3.9. wowsims/forever takes the
+	// whole cut off both.
+	hp.AutoAttacks.MHConfig().BonusCritRating += core.PetSwingBaseCritRating
+	hp.AbilitiesSkipLevelCritCut = true
+
 	// The pet swings at its owner's melee and attack speed on top of its own: in wowsims/forever's
 	// Nov 8 combat log (d729b13992) a pet swings every 1.965 sec over its owner's 2% Wind Blessed,
 	// 1.40 sec with the owner's Rapid Fire up (+40% melee haste) and 1.08 sec with its own Frenzy as
@@ -298,8 +307,8 @@ func (hp *HunterPet) applyForeverRules() {
 	mh.BaseDamageMax = foreverPetSwingAverage * (1 + 0.2) * hitSeconds / 2
 
 	// The pet's attack power is its own fixed share and the hunter's 10% (makeStatInheritance), with
-	// none from Strength; Classic's 2 a point less 20 is not added (Initialize). Its crit is all the
-	// hunter's, with none from Agility: wowsims/forever's Ragefire Chasm logs of a level 30 pet
+	// none from Strength; Classic's 2 a point less 20 is not added (Initialize). Its crit is the
+	// hunter's (and the swing's own 5%, above), with none from Agility: wowsims/forever's Ragefire Chasm logs of a level 30 pet
 	// (e56aaeb1a9) read the owner's sheet crit plus the pet's skill over the mobs' defense and nothing
 	// of the pet's own (a staff at 1 skill and a bow at 150: pet 3.5% in 964 swings, a knife and a bow
 	// at 150 with 5.96% on the sheet: 9.6% in 2,516).

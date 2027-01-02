@@ -133,7 +133,7 @@ Other heal rules (client 70753 unless said):
 |---|---|---|
 | Renew: 5 ticks, 3 s apart (15 s) | SpellMisc DurationIndex, EffectAuraPeriod 3000 | `RenewTicks`, `RenewTickLength`; a new rank replaces another rank's Renew of ours |
 | Power Word: Shield: 30 s, 4 s cooldown (Soul Warding takes it off), Weakened Soul 15 s (6788) | client | as client |
-| Power Word: Shield absorb: the rank's base + 10% of healing power (coefficient 0.1, downranked), Improved PW:S 7/14/20% | client | as client |
+| Power Word: Shield absorb: the rank's base + 10% of healing power (coefficient 0.1, downranked), Improved PW:S 7/14/20% on the base only | client; logs 2027-01-02 (notes.md, Priest) | as client |
 | Power Word: Shield replaced only by an equal or higher rank | notes ("can now correctly be replaced by a Power Word: Shield of equal or greater rank"); no client field | `ExtraCastCondition`: a lower rank can't be cast over our shield still up. Test `TestHealingPriestShieldReplaceRank` |
 | Prayer of Mending: 5 charges, 30 s, 10 s cooldown, jumps on damage taken to a random raid member without it | client (401859 auras; heal 401863) | `registerPrayerOfMendingSpell` |
 | Prayer of Healing: its target's party | deep dive 2026-09-30, ImplicitTarget 132/31 | `partyOf(target)` |
@@ -159,7 +159,7 @@ masks. Forever's percent spell modifiers multiply each other (as the cost ones d
 | Twin Disciplines (1225132) | 1% a rank: Holy Nova, Prayer of Mending, Penance's heal bolts (direct mask), Renew (periodic mask); not PW:S | damage only | as client | TalentValues |
 | Mental Agility | 3/7/10% off the instants in its mask: of the heals Renew, PW:S, Holy Nova, Prayer of Mending | damage spells only | as client | TalentValues |
 | Twilight Focus (14913) | 23/47/70% pushback protection on the heals with a cast | damage spells only | as client | (pushback only) |
-| Improved Power Word: Shield | 7/14/20% absorb | missing | as client | TalentValues |
+| Improved Power Word: Shield | 7/14/20% more of the absorb's base, not of healing power's part (since 2027-01-02, user ruling, Forever's Warcraft Logs) | missing | as client | TalentValues, ImprovedPowerWordShieldRaisesTheBase |
 | Soul Warding | PW:S no cooldown, 15% cost (60% from 2026-12-15, `core.ForeverDec15Tuning`) | missing | as client | TalentValues, TestForeverDec15PriestTuning |
 | Meditation | 17/33/50% Spirit regen while casting | in | unchanged | TalentValues |
 | Inner Focus | next spell free, 25% crit if not periodic | in | heals too | InnerFocusAndPowerInfusion |

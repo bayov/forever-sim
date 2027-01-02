@@ -1333,13 +1333,13 @@ func TestMageWintersChillFrostboltRank(t *testing.T) {
 	// TestMageConeOfColdAndWintersChill has the top rank's sure stack at Winter's Chill 5.
 }
 
-// Forever's Warcraft Logs (2026-12-21): Ignite loses 1/36 for each level the target is above the
-// mage, 11/12 of its share on a raid boss.
+// Forever's Warcraft Logs (2026-12-21, user ruling 2027-01-02): Ignite keeps a creature's health at the
+// mage's level over one at the target's, 0.9164 of its share on a raid boss.
 func TestMageIgniteLevelMultiplier(t *testing.T) {
 	for _, c := range []struct {
 		targetLevel int32
 		want        float64
-	}{{58, 1}, {60, 1}, {62, 17.0 / 18}, {63, 11.0 / 12}} {
+	}{{58, 1}, {60, 1}, {61, 4365.0 / 4496}, {62, 4365.0 / 4629}, {63, 4365.0 / 4763}} {
 		if got := core.LevelPayoutShare(60, c.targetLevel); math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("Ignite on a level %d target is %.4f of its share, want %.4f", c.targetLevel, got, c.want)
 		}

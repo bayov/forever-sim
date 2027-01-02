@@ -53,10 +53,11 @@ func newForeverRogueSimBuffs(t *testing.T, race proto.Race, talents string, item
 	return sim, sim.Raid.Parties[0].Players[0].(*DpsRogue)
 }
 
-// Under Forever Blade Flurry copies the first hit's final damage to the second target, so the
-// damage multipliers that went into the hit don't apply a second time (wowsims/forever's
-// talents_combat.go copies result.Damage with IgnoreResists and IgnoreModifiers).
-func TestForeverBladeFlurryCopiesFinalDamage(t *testing.T) {
+// Under Forever Blade Flurry copies the first hit's damage to the second target on that target's armor,
+// less the level share (0.9164 on a boss, core.LevelPayoutShare), and the damage multipliers that went
+// into the hit don't apply a second time (user ruling 2027-01-02, Forever's Warcraft Logs). With no
+// armor the second target takes the copy whole.
+func TestForeverBladeFlurryCopiesDamage(t *testing.T) {
 	sim, rogue := newForeverRogueSim(t, CombatSwordsTalents, 18832, 18805, 2) // Brutality Blade, Core Hound Tooth
 	if rogue.BladeFlurryAura == nil {
 		t.Fatal("the talents give no Blade Flurry")
@@ -64,6 +65,11 @@ func TestForeverBladeFlurryCopiesFinalDamage(t *testing.T) {
 	first, second := sim.Encounter.TargetUnits[0], sim.Encounter.TargetUnits[1]
 	rogue.PseudoStats.DamageDealtMultiplier *= 1.5
 	rogue.BladeFlurryAura.Activate(sim)
+	// The first hit meets the boss's armor; the second target has none.
+	first.AddStatDynamic(sim, stats.Armor, 3731-first.GetStat(stats.Armor))
+	armored := rogue.AttackTables[first.UnitIndex][proto.CastType_CastTypeMainHand].GetArmorDamageModifier()
+	second.AddStatDynamic(sim, stats.Armor, -second.GetStat(stats.Armor))
+	hits := 0
 	for i := 0; i < 50; i++ {
 		rogue.AddEnergy(sim, 100, rogue.EnergyRefundMetrics)
 		rogue.SetGCDTimer(sim, sim.CurrentTime)
@@ -74,11 +80,14 @@ func TestForeverBladeFlurryCopiesFinalDamage(t *testing.T) {
 	for _, spell := range rogue.Spellbook {
 		if spell.ProcMask.Matches(core.ProcMaskMelee) {
 			meleeDamage += spell.SpellMetrics()[first.UnitIndex].TotalDamage
+			hits += int(spell.SpellMetrics()[first.UnitIndex].Hits + spell.SpellMetrics()[first.UnitIndex].Crits)
 		}
 	}
+	want := meleeDamage / armored * 4365 / 4763
 	copied := rogue.GetSpell(core.ActionID{SpellID: 22482}).SpellMetrics()[second.UnitIndex].TotalDamage
-	if meleeDamage == 0 || math.Abs(copied-meleeDamage) > 1e-6*meleeDamage {
-		t.Errorf("Blade Flurry copied %.1f damage of %.1f", copied, meleeDamage)
+	// Forever rounds damage to whole numbers, so each copy comes within 1 of its share.
+	if meleeDamage == 0 || armored > 0.95 || math.Abs(copied-want) > float64(hits) {
+		t.Errorf("Blade Flurry copied %.1f damage of %.1f past x%.3f armor, want %.1f", copied, meleeDamage, armored, want)
 	}
 }
 

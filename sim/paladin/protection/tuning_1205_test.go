@@ -55,7 +55,8 @@ func TestTuning1205FuryAndHolyShieldDamage(t *testing.T) {
 	}
 }
 
-// "Seal of Fury will now convert 100% of the damage it deals into an absorb (was 50%)."
+// "Seal of Fury will now convert 100% of the damage it deals into an absorb (was 50%)." A boss's level
+// takes its share off (core.LevelPayoutShare, 0.9164; user ruling 2027-01-02).
 func TestTuning1205SealOfFuryAbsorb(t *testing.T) {
 	sim, pal := protSim(t, "", withoutRighteousFury)
 	spell(t, pal, 20423).Cast(sim, pal.CurrentTarget)
@@ -74,9 +75,9 @@ func TestTuning1205SealOfFuryAbsorb(t *testing.T) {
 	if dealt <= 0 || !shield.IsActive() {
 		t.Fatalf("Seal of Fury hit %.1f with shield up %v, want a hit and an absorb", dealt, shield.IsActive())
 	}
-	// A boss swing bigger than the absorb loses all of the hit's damage (both booked in whole
-	// points, so within one), where it lost half before.
-	near(t, "Seal of Fury absorb", unabsorbed-bossHit(sim, pal, 2000), dealt, 1)
+	// A boss swing bigger than the absorb loses the hit's damage less the level share (both booked in
+	// whole points, so within one), where it lost half before.
+	near(t, "Seal of Fury absorb", unabsorbed-bossHit(sim, pal, 2000), dealt*4365/4763, 1)
 }
 
 // "Improved Righteous Fury now reduces damage taken while Righteous Fury is active by 4/8/12%

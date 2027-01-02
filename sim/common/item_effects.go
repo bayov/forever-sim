@@ -544,6 +544,11 @@ func init() {
 			return aura
 		})
 
+		// Under Forever the Curse goes to every enemy near Shahram (2.35 a cast over 278 casts), each with
+		// Shahram's own miss as the Flames' below (shahramOutcome; user ruling 2027-01-02, two checks of
+		// Forever's Warcraft Logs: 46 of 222 missed at level 63, 9 of 391 at 60 to 62, whatever the
+		// wearer's hit). Before, it took the proc's target alone and never missed; wowsims/forever takes
+		// every enemy and rolls the wearer's hit.
 		curseOfShahram := character.GetOrRegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 16597},
 			SpellSchool: core.SpellSchoolArcane,
@@ -552,7 +557,15 @@ func init() {
 			Flags:       core.SpellFlagNoOnCastComplete | core.SpellFlagPassiveSpell,
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				curseOfShahramAuras.Get(target).Activate(sim)
+				if !sim.IsForever() {
+					curseOfShahramAuras.Get(target).Activate(sim)
+					return
+				}
+				for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
+					if result := spell.CalcAndDealOutcome(sim, aoeTarget, shahramOutcome(spell, 0)); result.Landed() {
+						curseOfShahramAuras.Get(aoeTarget).Activate(sim)
+					}
+				}
 			},
 		})
 
@@ -689,6 +702,11 @@ func init() {
 			},
 		})
 
+		// Under Forever Shahram itself casts the Flames: 90 to 160 damage, with the creature's own miss
+		// (shahramMissChance) and 5% crit for 1.5 times, nothing of the wearer's (user ruling 2027-01-02,
+		// two checks of Forever's Warcraft Logs, 47 wearers in 43 reports: 221 of 1,307 missed at level
+		// 63 whatever the wearer's hit). Before, 90 flat that never missed, on the wearer's crit;
+		// wowsims/forever rolls the wearer's hit and crit.
 		flamesOfShahram := character.GetOrRegisterSpell(core.SpellConfig{
 			ActionID:    core.ActionID{SpellID: 16596},
 			SpellSchool: core.SpellSchoolFire,
@@ -701,6 +719,10 @@ func init() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				for _, aoeTarget := range sim.Encounter.ActiveTargetUnits {
+					if sim.IsForever() {
+						spell.CalcAndDealDamage(sim, aoeTarget, sim.Roll(90, 160), shahramOutcome(spell, shahramCritChance))
+						continue
+					}
 					spell.CalcAndDealDamage(sim, aoeTarget, 90, spell.OutcomeMagicCrit)
 				}
 			},
@@ -1023,6 +1045,7 @@ func init() {
 			ActionID:    core.ActionID{SpellID: 29638},
 			SpellSchool: core.SpellSchoolFire,
 			DefenseType: core.DefenseTypeRanged,
+			CastType:    itemhelpers.ProcCastType(character, core.DefenseTypeRanged),
 			ProcMask:    core.ProcMaskEmpty,
 
 			DamageMultiplier: 1,
@@ -2825,7 +2848,7 @@ func init() {
 			BonusCoefficient: core.TernaryFloat64(character.Env.IsForever(), 0, 1.0),
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				result := spell.CalcAndDealDamage(sim, target, sim.Roll(100, 180), spell.OutcomeMagicHit)
-				character.GainHealth(sim, result.Damage, healthMetrics)
+				character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
 			},
 		})
 	})
@@ -2858,7 +2881,7 @@ func init() {
 				},
 				OnTick: func(sim *core.Simulation, target *core.Unit, dot *core.Dot) {
 					result := dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
-					character.GainHealth(sim, result.Damage, healthMetrics)
+					character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
 				},
 			},
 			DamageMultiplier: 1,
@@ -3472,7 +3495,7 @@ func init() {
 					damage = core.TernaryFloat64(target.MobType == proto.MobType_MobTypeUndead, 98, 49)
 				}
 				result := spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeAlwaysHit)
-				character.GainHealth(sim, result.Damage, healthMetrics)
+				character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
 			},
 		})
 	})
@@ -4844,9 +4867,10 @@ func init() {
 	// We take it that every enemy is in front of us, as we do for Adaptive Combat Assistant. A
 	// Plant is a target with mob_family Plant. Classic's lighter (125 Fire, 5 min) has no use here.
 	//
-	// The flick never misses and is never resisted in part. In the user's logs of 2026-12-01 and
-	// 02 it hit 347 times with no miss and no partial resist, about 70 of them on mobs of level 59
-	// to 62. The only hits that didn't land were 2 immunes. So we roll only its crit (1.5x).
+	// The flick rolls the wearer's spell hit and crit (1.5x) and is never resisted in part (user ruling
+	// 2027-01-02, Forever's Warcraft Logs: 26 of 300 missed at level 63; wowsims/forever rolls the
+	// same). Before, it never missed: in the user's logs of 2026-12-01 and 02 it hit 347 times with no
+	// miss and no partial resist, but only about 70 of them on mobs of level 59 to 62 and none higher.
 	core.NewItemEffect(SmokeysLighter, func(agent core.Agent) {
 		character := agent.GetCharacter()
 		if !character.Env.IsForever() {
@@ -4880,7 +4904,7 @@ func init() {
 					if target.MobFamily == proto.MobFamily_MobFamilyPlant {
 						damage *= 2
 					}
-					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicCrit)
+					spell.CalcAndDealDamage(sim, target, damage, spell.OutcomeMagicHitAndCrit)
 				}
 			},
 		})
@@ -5573,7 +5597,7 @@ func init() {
 
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 				result := spell.CalcAndDealDamage(sim, target, 35, spell.OutcomeAlwaysHit)
-				character.GainHealth(sim, result.Damage, healthMetrics)
+				character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
 			},
 		})
 
@@ -5902,6 +5926,44 @@ const MasterworkStormhammerForeverJump = 0.7
 
 // EV-0179: the heal each tick of Barovian Family Sword's drain gives under Forever.
 const BarovianFamilySwordForeverTickHeal = 49
+
+// shahramMissChance is how often Shahram's own spells miss a target of that level, whatever the
+// wearer's hit: 17% at 63 (Flames 221 of 1,307, Curse 46 of 222), 2% at 60 to 62 and never below (user
+// ruling 2027-01-02, Forever's Warcraft Logs). It is a level 60 creature's roll, not the players' spell
+// table. Might of Shahram, which raid bosses are immune to, doesn't roll it: its miss wasn't measured.
+func shahramMissChance(targetLevel int32) float64 {
+	switch {
+	case targetLevel >= 63:
+		return 0.17
+	case targetLevel >= 60:
+		return 0.02
+	default:
+		return 0
+	}
+}
+
+// shahramCritChance is how often the Flames of Shahram crit, for 1.5 times.
+const shahramCritChance = 0.05
+
+// shahramOutcome rolls the miss and the crit of a spell Shahram casts, with nothing of the wearer's.
+func shahramOutcome(spell *core.Spell, critChance float64) core.OutcomeApplier {
+	return func(sim *core.Simulation, result *core.SpellResult, _ *core.AttackTable) {
+		metrics := &spell.SpellMetrics()[result.Target.UnitIndex]
+		switch {
+		case sim.Proc(shahramMissChance(result.Target.Level), "Shahram Miss"):
+			result.Outcome = core.OutcomeMiss
+			result.Damage = 0
+			metrics.Misses++
+		case critChance > 0 && sim.Proc(critChance, "Shahram Crit"):
+			result.Outcome = core.OutcomeCrit
+			result.Damage *= 1.5
+			metrics.Crits++
+		default:
+			result.Outcome = core.OutcomeHit
+			metrics.Hits++
+		}
+	}
+}
 
 // EV-0125: under Forever Shahram picks Flames, Will, Might, Blessing, Fist and Curse about 7:5:2:2:2:2
 // (wowsims/forever, Warcraft Logs). ShahramForeverSpell turns a roll in [0, 1) into the index in

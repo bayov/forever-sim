@@ -701,3 +701,55 @@ func TestShadowWordDeathSelfDamage(t *testing.T) {
 		t.Fatalf("no miss and hit in 200 casts (missed %v, landed %v)", missed, landed)
 	}
 }
+
+// Necropile Drain (1299735, the set's 3-piece) rolls the wearer's general spell hit and crit, 1.5 times
+// on a crit, without Shadow Focus's hit, and heals for what lands less the level share (user ruling
+// 2027-01-02, Forever's Warcraft Logs: 11 of 90 missed at level 63, 89 of 1,301 crit).
+func TestNecropileDrainRolls(t *testing.T) {
+	items := make([]*proto.ItemSpec, proto.ItemSlot_ItemSlotRanged+1)
+	for i := range items {
+		items[i] = &proto.ItemSpec{}
+	}
+	for slot, id := range map[proto.ItemSlot]int32{
+		proto.ItemSlot_ItemSlotChest: 14626, proto.ItemSlot_ItemSlotShoulder: 14633, proto.ItemSlot_ItemSlotLegs: 14632,
+	} {
+		items[slot] = &proto.ItemSpec{Id: id}
+	}
+	sim := core.NewSim(&proto.RaidSimRequest{
+		Raid: core.SinglePlayerRaidProto(&proto.Player{
+			Race: proto.Race_RaceHuman, Class: proto.Class_ClassPriest, Level: 60,
+			Equipment: &proto.EquipmentSpec{Items: items}, TalentsString: P1Talents, Rotation: &proto.APLRotation{}, Spec: PlayerOptionsBasic,
+		}, &proto.PartyBuffs{}, &proto.RaidBuffs{}, &proto.Debuffs{}),
+		Encounter:  &proto.Encounter{Duration: 60, Targets: []*proto.Target{core.NewDefaultTarget()}},
+		SimOptions: &proto.SimOptions{Ruleset: proto.Ruleset_RulesetForever, RandomSeed: 1},
+	}, simsignals.CreateSignals())
+	sim.Reset()
+	sp := sim.Raid.Parties[0].Players[0].(*ShadowPriest)
+	if sp.Talents.ShadowFocus == 0 {
+		t.Fatal("no Shadow Focus in the talents")
+	}
+	drain := sp.GetSpell(core.ActionID{SpellID: 1299735})
+	if drain == nil {
+		t.Fatal("no Necropile Drain")
+	}
+	target := sp.CurrentTarget
+	if drain.BonusHitRating != 0 || drain.BonusCritRating != 0 {
+		t.Errorf("the drain has %.1f hit and %.1f crit of its own, want none", drain.BonusHitRating, drain.BonusCritRating)
+	}
+	sp.AddStatDynamic(sim, stats.SpellHit, 4*core.SpellHitRatingPerHitChance-sp.GetStat(stats.SpellHit))
+	sp.AddStatDynamic(sim, stats.SpellCrit, 20*core.SpellCritRatingPerCritChance-sp.GetStat(stats.SpellCrit))
+	const casts = 20000
+	metrics := &drain.SpellMetrics()[target.UnitIndex]
+	for range casts {
+		drain.ApplyEffects(sim, target, drain)
+	}
+	if got := float64(metrics.Misses) / casts; math.Abs(got-0.13) > 0.01 {
+		t.Errorf("the drain missed %.3f at 4%% hit, want 0.13", got)
+	}
+	if got := float64(metrics.Crits) / float64(metrics.Crits+metrics.Hits); math.Abs(got-0.179) > 0.01 {
+		t.Errorf("the drain crit %.3f at 20%% crit, want 0.179", got)
+	}
+	if got := drain.CritMultiplier(sp.AttackTables[target.UnitIndex][drain.CastType]); got != 1.5 {
+		t.Errorf("the drain crits for %.2f times, want 1.5", got)
+	}
+}

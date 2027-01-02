@@ -81,6 +81,13 @@ type Unit struct {
 	// else only check its length.
 	CritChanceAgainst []float64
 
+	// AbilitiesSkipLevelCritCut: a higher level target takes nothing off the crit of this pet's
+	// abilities and spells, only off its white swings' (spell.skipsLevelCritCut). Set on the pets it
+	// was measured on, tamed hunter pets and warlock demons under Forever (user ruling 2027-01-02,
+	// Forever's Warcraft Logs; each pet kind's numbers are where it is set). The hunter's hawks,
+	// guardians and the other classes' pets keep the cut.
+	AbilitiesSkipLevelCritCut bool
+
 	// Amount of time it takes for the human agent to react to in-game events.
 	// Used by certain APL values and actions.
 	ReactionTime time.Duration

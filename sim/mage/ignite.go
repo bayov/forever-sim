@@ -15,8 +15,8 @@ const IgniteTicks = 2
 // Ignites, 12,845 ticks): ticks match this up to 7 crits, past Classic's 5, never crit, and each
 // mage keeps their own. Fireball's and Pyroblast's DoT crits add nothing.
 //
-// The ticks lose 1/36 for each level the target is above the mage (core.LevelPayoutShare): 11/12 of 40% on a raid boss,
-// 17/18 on a level 62 mob and all of it at level 60 (the same logs; the mage's other Fire hits lose
+// The ticks lose by the target's level (core.LevelPayoutShare): they keep 0.916 of their 40% on a raid
+// boss, 0.943 on a level 62 mob and all of it at level 60 (the same logs; the mage's other Fire hits lose
 // nothing). Only level 60 mages were measured.
 //
 // Since the 2026-09-24 build Ignite "no longer counts damage bonuses twice". The crit it comes

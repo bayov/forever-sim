@@ -172,6 +172,9 @@ func (warrior *Warrior) registerSweepingStrikesCD() {
 			if !whirlwind && !executeOnHealthy {
 				curDmg = result.Damage
 				curDmg /= result.ResistanceMultiplier // Undo armor reduction to get the raw damage value.
+				// The copy loses by the level of the target its hit landed on (core.LevelPayoutShare; user
+				// ruling 2027-01-02). The normalized strikes are hits of their own and lose nothing.
+				curDmg *= warrior.RaidLevelPayoutShare(result.Target)
 				spellToUse = hitSchoolDamagWithValue
 			}
 			if whirlwind {

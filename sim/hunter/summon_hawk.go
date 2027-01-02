@@ -118,7 +118,7 @@ func (hunter *Hunter) hawkWeaponAP() float64 {
 // Shots and Rapid Fire included, following each change while it is up; attack speed (Berserking)
 // does not reach it (0fc13fcb30, e759dc1802: 2.277 sec with a 10% quiver, 1.764 sec with Quick Shots
 // too, 2.27 and 2.22 sec under Berserking alone). Its crit is the tamed pet's: all of the hunter's
-// (pet.go), none from Agility, plus Ferocity whole (EV-0074: 407 Warcraft Logs reports of
+// (pet.go), none from Agility, 5% of its own since about Dec 2 (Initialize), plus Ferocity whole (EV-0074: 407 Warcraft Logs reports of
 // 2026-11-25 to 11-26, after the hotfix that raised it; at Ferocity 5 hawks crit 22.8% of 119,911
 // and tamed pets 23.8% under 60, 27.7% and 28.9% at 60, 0.2 to 2.5 points under the tamed pet at
 // every rank. It was half the hunter's before, b89878e6f9). Its melee hit and expertise are the
@@ -145,8 +145,13 @@ type HawkPet struct {
 	core.Pet
 }
 
-func (hawk *HawkPet) GetPet() *core.Pet             { return &hawk.Pet }
-func (hawk *HawkPet) Initialize()                   {}
+func (hawk *HawkPet) GetPet() *core.Pet { return &hawk.Pet }
+func (hawk *HawkPet) Initialize() {
+	// Its swing has the tamed pet's 5% crit of its own (34,774 swings at level 63).
+	if hawk.Env.IsForever() {
+		hawk.AutoAttacks.MHConfig().BonusCritRating += core.PetSwingBaseCritRating
+	}
+}
 func (hawk *HawkPet) Reset(_ *core.Simulation)      {}
 func (hawk *HawkPet) OnGCDReady(_ *core.Simulation) {}
 func (hawk *HawkPet) ExecuteCustomRotation(sim *core.Simulation) {

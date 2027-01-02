@@ -579,8 +579,8 @@ func applyEureka(spell *Spell, scope uint8, pct eurekaPercent, sign float64) {
 // take SpellEffect 1269533/1269548/1269551 of 1260189/1260198/1260201 from 5 to 4 base points:
 // 4% of maximum health. The same post raised its healing by 25%.
 // It is Shadow damage that cannot crit, cannot proc anything and heals the caster for 1.25 times
-// what it deals, less the 1/36 a level a target above the caster's level takes off what is made of
-// a hit (LevelPayoutShare; user ruling 2027-01-01, Forever's Warcraft Logs: the heal is 1.25 times
+// what it deals, less what a target above the caster's level takes off what is made of a hit
+// (LevelPayoutShare; user ruling 2027-01-01, Forever's Warcraft Logs: the heal is 1.25 times
 // the damage at level 60 and 1.143 times at 63, and wowsims/forever's EV-0355 reads 1.14 over 4,113
 // drains of 105 players). Before, it healed what it dealt.
 //

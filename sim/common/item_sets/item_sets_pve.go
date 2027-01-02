@@ -833,7 +833,11 @@ func foreverDeathboneSurge(character *core.Character) {
 
 // EV-0168: under Forever Necropile Raiment's 3-piece (1299737) casts Necropile Drain (1299735), 28
 // Shadow taken from the target and given to the wearer, on 13.9% of landed harmful spells that are
-// not ticks, with no hit roll of its own (wowsims/forever, Warcraft Logs).
+// not ticks (wowsims/forever, Warcraft Logs). The drain rolls the wearer's general spell hit and crit,
+// 1.5 times on a crit, and heals for what it deals, less the level share (user ruling 2027-01-02, two
+// checks of Forever's Warcraft Logs: 11 of 90 missed at level 63, and 89 of 1,301 crit where the
+// wearers' crit gives 85.6; Shadow Focus doesn't count). Before, and in wowsims/forever, it always
+// hit and never crit.
 func foreverNecropileDrain(character *core.Character) {
 	healthMetrics := character.NewHealthMetrics(core.ActionID{SpellID: 1299735})
 	var drain *core.Spell
@@ -846,8 +850,10 @@ func foreverNecropileDrain(character *core.Character) {
 		DamageMultiplier: 1,
 		ThreatMultiplier: 1,
 		ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-			result := spell.CalcAndDealDamage(sim, target, 28, spell.OutcomeAlwaysHit)
-			character.GainHealth(sim, result.Damage, healthMetrics)
+			result := spell.CalcAndDealDamage(sim, target, 28, spell.OutcomeMagicHitAndCrit)
+			if result.Landed() {
+				character.GainHealth(sim, result.Damage*character.RaidLevelPayoutShare(target), healthMetrics)
+			}
 		},
 	})
 	core.MakePermanent(character.RegisterAura(core.Aura{

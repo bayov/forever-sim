@@ -273,15 +273,15 @@ func (rogue *Rogue) registerBladeFlurryCD() {
 	}
 
 	var curDmg float64
-	// Under Forever the second target takes the first hit's final damage as it is: the damage
-	// multipliers and armor already went into it, so the copy skips both (wowsims/forever
-	// talents_combat.go copies result.Damage with IgnoreResists and IgnoreModifiers). Classic
-	// takes the armor back out and lets the copy through the second target's armor and the
-	// damage multipliers again.
-	forever := rogue.Env.IsForever()
+	// Under Forever the copy is the first hit's damage with the first target's armor taken out, less
+	// the level share (core.LevelPayoutShare), on the second target's armor. The damage multipliers
+	// already went into the hit, so the copy skips them (user ruling 2027-01-02, Forever's Warcraft
+	// Logs; wowsims/forever talents_combat.go has the same). Before, it was the first hit's final
+	// damage past both targets' armor and level. Classic lets the copy through the damage multipliers
+	// again.
 	bfFlags := core.SpellFlagMeleeMetrics | core.SpellFlagNoOnCastComplete
-	if forever {
-		bfFlags |= core.SpellFlagIgnoreResists | core.SpellFlagIgnoreModifiers
+	if rogue.Env.IsForever() {
+		bfFlags |= core.SpellFlagIgnoreModifiers
 	}
 	bfHit := rogue.RegisterSpell(core.SpellConfig{
 		ActionID:    core.ActionID{SpellID: 22482},
@@ -316,11 +316,8 @@ func (rogue *Rogue) registerBladeFlurryCD() {
 				return
 			}
 
-			curDmg = result.Damage
-			if !forever {
-				// Undo armor reduction to get the raw damage value.
-				curDmg /= result.ResistanceMultiplier
-			}
+			// Undo armor reduction to get the raw damage value.
+			curDmg = result.Damage / result.ResistanceMultiplier * rogue.RaidLevelPayoutShare(result.Target)
 
 			bfHit.Cast(sim, rogue.Env.NextTargetUnit(result.Target))
 			bfHit.SpellMetrics()[result.Target.UnitIndex].Casts--

@@ -69,7 +69,8 @@ func (warlock *Warlock) getSiphonLifeBaseConfig(rank int) core.SpellConfig {
 				// up (1.12's Siphon Life took them when it was cast).
 				result := dot.CalcAndDealPeriodicSnapshotDamage(sim, target, dot.OutcomeTick)
 
-				health := result.Damage
+				// What it drains heals for less on a higher level target (core.LevelPayoutShare).
+				health := result.Damage * warlock.RaidLevelPayoutShare(target)
 				warlock.GainHealth(sim, health, healthMetrics)
 			},
 		},
