@@ -1341,7 +1341,11 @@ rather than meets a wall. Own DPS counts in full and isn't scaled to the preset,
 `-tank-variants` scores a file of changed sets against the base and reports healing needed, SafeDPS and own DPS for each.
 `tools/bis_page/tank_parts.py` writes them for each list's first items (`<list>.parts.json`), for the page and BayovCore.
 
-The bear, the paladin and the Warden keep the old presets, and so does the DPS Report's tank part.
+The bear's and the Protection Paladin's lists use the same presets since 2027-01-02 (user). The Warden is meant to as
+well, but the healing floor doesn't fit it: in the gear of its Phase 1 lists on the old score it needs 700 to 887 HPS at
+Dusksong, Max survival included, and Max threat needs 659 at Gharalis. The
+bears' and paladins' sets keep within it, but for the Max threat bear's 628 HPS at Dusksong. All of them stay far above the SafeDPS floor (`tankbench`, 1,000
+fights). So the Warden's lists and the DPS Report's tank part keep the old presets for now.
 
 ### The scale
 
