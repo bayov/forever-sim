@@ -1,5 +1,5 @@
 {
-"meta": {"build": "1.60.1.71542", "fetched": "2026-12-22T03:21Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
+"meta": {"build": "1.60.1.71619", "fetched": "2027-01-02T16:49Z", "source": "BayovCore in game (forever)", "tool": "bayovui/build/seen_items.py"},
 "items": {
 "77": {"name": "Deprecated Outfitter Cloth Armor", "ilvl": 4, "quality": 1, "stats": {"Armor": 8}, "inventoryType": 5, "classID": 4, "subclassID": 1, "seen": "2026-12-21", "by": "Bayov Rageless"},
 "86": {"name": "Deprecated Old Belt", "ilvl": 1, "quality": 1, "stats": {}, "inventoryType": 6, "classID": 4, "subclassID": 0, "seen": "2026-12-21", "by": "Bayov Rageless"},
@@ -1843,7 +1843,7 @@
 "284061": {"name": "Berserker's Wraps", "ilvl": 50, "requiredLevel": 45, "quality": 2, "stats": {"Strength": 16, "Agility": 5, "Stamina": 8, "Armor": 132}, "inventoryType": 5, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},
 "284066": {"name": "Husk of the Husk", "ilvl": 64, "requiredLevel": 59, "quality": 2, "stats": {"Spirit": 12, "SpellPower": 6, "BlockValue": 37, "Armor": 1946, "HealingPower": 12}, "inventoryType": 14, "classID": 4, "subclassID": 6, "seen": "2026-11-24", "by": "Bayov"},
 "284070": {"name": "Dreadwhisper's Touch", "ilvl": 60, "requiredLevel": 55, "quality": 2, "stats": {"Stamina": 11}, "weaponDamageMin": 59, "weaponDamageMax": 111, "weaponSpeed": 1.6, "inventoryType": 26, "classID": 2, "subclassID": 19, "seen": "2026-11-24", "by": "Bayov"},
-"284072": {"name": "Scarlet Judge's Mace", "ilvl": 62, "requiredLevel": 57, "stats": {"Intellect": 8}, "weaponDamageMin": 31, "weaponDamageMax": 58, "weaponSpeed": 2.0, "inventoryType": 13, "classID": 2, "subclassID": 4, "seen": "2026-11-24", "by": "Bayov"},
+"284072": {"name": "Scarlet Judge's Mace", "ilvl": 62, "requiredLevel": 57, "quality": 3, "stats": {"Intellect": 11}, "weaponDamageMin": 57, "weaponDamageMax": 106, "weaponSpeed": 2.0, "inventoryType": 13, "classID": 2, "subclassID": 4, "seen": "2027-01-01", "by": "Bayov Oom"},
 "284079": {"name": "High Clerist's Seal", "ilvl": 65, "requiredLevel": 60, "quality": 3, "stats": {"Stamina": 11, "Spirit": 14, "SpellPower": 5, "HealingPower": 11}, "inventoryType": 11, "classID": 4, "subclassID": 0, "seen": "2026-11-24", "by": "Bayov"},
 "284086": {"name": "Scarlet Executioner's Guise", "ilvl": 62, "requiredLevel": 57, "quality": 3, "stats": {"Strength": 24, "Spirit": 17, "Armor": 141}, "hitRating": 15, "inventoryType": 1, "classID": 4, "subclassID": 2, "seen": "2026-11-24", "by": "Bayov"},
 "284091": {"name": "Scarlet Forgemaster's Bindings", "ilvl": 64, "requiredLevel": 59, "quality": 3, "stats": {"Agility": 11, "Stamina": 11, "Armor": 292}, "inventoryType": 9, "classID": 4, "subclassID": 4, "seen": "2026-11-24", "by": "Bayov"},
