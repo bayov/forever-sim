@@ -473,7 +473,7 @@ class Tab:
         ctx, cfg = self.ctx, self.cfg
         t = (f"Click a slot for its ranked list. {self.R.unit} is behind the BiS pick, on the list's score "
              f"({bislist.fight_text(ctx)}). Hover a row for its tooltip and condition ranks."
-             f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, with its procs and use.")
+             f"<br>Score is the item's value in {esc(cfg['score_unit'])} by the {esc(self.lst['name'])} stat weights, {esc(cfg.get('score_with', 'with its procs and use'))}.")
         if self.G:
             t += ("<br>My gear shows each row's gain over what you wear, or for trinkets over the two best you own. "
                   f"Sim swaps the item into your gear for the top {ctx.spec['plan'].get('bulk_ranks', 8)} of each slot "

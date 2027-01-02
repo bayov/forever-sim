@@ -1,0 +1,114 @@
+{
+ "_about": "The Consumables tab config of the Holy and Discipline presets, as data/enhancement_shaman/consumables/slots.json (its _about has the fields). Everything is simmed in healing score, on the tank and the raid request alike for Holy. cur_from_request: the consumables each preset's own requests have are the ones the list uses.",
+ "cur_from_request": true,
+ "groups": [
+  [
+   "Recovery",
+   [
+    "potion",
+    "conj"
+   ]
+  ],
+  [
+   "Buffs 1h+",
+   [
+    "flask"
+   ]
+  ],
+  [
+   "Buffs <1h",
+   [
+    "heal",
+    "mp5",
+    "spirit",
+    "int",
+    "zanza",
+    "food",
+    "mh"
+   ]
+  ]
+ ],
+ "extra": {},
+ "slots": [
+  {"key": "flask", "title": "Flask", "items": [
+   {"id": 13511, "what": "+2000 mana", "sim": ["flask_FlaskOfDistilledWisdom", "flask_none"]},
+   {"id": 274276, "what": "+30 Stamina · +2% haste in Hyjal", "sim": ["flask_FlaskOfNaturalSwiftness", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"},
+   {"id": 274274, "what": "+30 Stamina · +2% crit in Hyjal", "sim": ["flask_FlaskOfNaturalAggression", "flask_none"], "note": "The 2% works only in Mount Hyjal and the Barrow Deeps, where this score is measured"}
+  ]},
+  {"key": "food", "title": "Food", "items": [
+   {"id": 18254, "what": "+15 Intellect", "sim": ["food_FoodRunnTumTuberSurprise", "food_none"]},
+   {"id": 249870, "what": "+44 healing", "sim": ["food_FoodSagesTea", "food_none"]},
+   {"id": 249869, "what": "+33 healing", "sim": ["food_FoodSunnyTea", "food_none"]},
+   {"id": 13928, "what": "+1% crit", "sim": ["food_FoodGrilledSquid", "food_none"]},
+   {"id": 249876, "what": "+20 Spirit", "sim": ["food_FoodWickedSmoothie", "food_none"]}
+  ]},
+  {"key": "heal", "title": "Healing elixir", "items": [
+   {"id": 250333, "what": "+40 healing", "sim": ["heal_GreaterClericsElixir", "heal_none"]},
+   {"id": 250332, "what": "+30 healing", "sim": ["heal_ClericsElixir", "heal_none"]}
+  ]},
+  {"key": "mp5", "title": "Mana regen elixir", "items": [
+   {"id": 250341, "what": "20 mana per 5 sec", "sim": ["mp5_GreaterMagebloodElixir", "mp5_none"]},
+   {"id": 250336, "what": "10 mana per 5 sec", "sim": ["mp5_ElixirOfWickedRegeneration", "mp5_none"]}
+  ]},
+  {"key": "spirit", "title": "Spirit elixir", "note": "Only one elixir's 2% crit counts", "items": [
+   {"id": 250338, "what": "+25 Spirit · +2% crit", "sim": ["spirit_ElixirOfSages", "spirit_none"]},
+   {"id": 250348, "what": "+25 Spirit · +2% crit", "sim": ["spirit_ElixirOfTheWhale", "spirit_none"]},
+   {"id": 250347, "what": "+18 Spirit", "sim": ["spirit_ElixirOfGreaterSpirit", "spirit_none"]}
+  ]},
+  {"key": "int", "title": "Intellect elixir", "items": [
+   {"id": 9179, "what": "+25 Intellect", "sim": ["int_ElixirOfGreaterIntellect", "int_none"]},
+   {"id": 250337, "what": "+25 Intellect · +2% crit", "sim": ["int_ElixirOfTheOwl", "int_none"], "note": "Sages or Whale already gives the 2% crit"}
+  ]},
+  {"key": "zanza", "title": "Blasted Lands buff", "note": "Only one counts", "items": [
+   {"id": 8423, "what": "+25 Intellect", "sim": ["zanza_CerebralCortexCompound", "zanza_none"]},
+   {"id": 8424, "what": "+25 Spirit", "sim": ["zanza_GizzardGum", "zanza_none"]}
+  ]},
+  {"key": "mh", "title": "Main hand oil", "items": [
+   {"id": 20747, "what": "+20 healing · 10 mana per 5 sec", "sim": ["mh_LesserManaOil", "mh_none"]},
+   {"id": 20750, "what": "+24 healing and spell power", "sim": ["mh_WizardOil", "mh_none"]}
+  ]},
+  {"key": "potion", "title": "Potion", "note": "2 min shared cooldown · Mender's potions aren't in the sim", "use": true, "uses": {"every": 120, "src": "2 min cooldown"}, "items": [
+   {"id": 13444, "what": "1350-2250 mana", "sim": ["potion_MajorManaPotion", "potion_none"]}
+  ]},
+  {"key": "conj", "title": "Rune", "note": "2 min cooldown, apart from potions", "use": true, "uses": {"every": 120, "src": "2 min cooldown"}, "items": [
+   {"id": 12662, "what": "900-1500 mana for health", "sim": ["conj_ConjuredDemonicRune", "conj_none"]},
+   {"id": 20520, "what": "900-1500 mana for health", "sim": ["conj_ConjuredDemonicRune", "conj_none"], "note": "Same effect as Demonic Rune"}
+  ]}
+ ],
+ "jobs": {
+  "base": {},
+  "flask_none": {"player.consumes.flask": null},
+  "flask_FlaskOfDistilledWisdom": {"player.consumes.flask": "FlaskOfDistilledWisdom"},
+  "flask_FlaskOfNaturalSwiftness": {"player.consumes.flask": "FlaskOfNaturalSwiftness"},
+  "flask_FlaskOfNaturalAggression": {"player.consumes.flask": "FlaskOfNaturalAggression"},
+  "food_none": {"player.consumes.food": null},
+  "food_FoodRunnTumTuberSurprise": {"player.consumes.food": "FoodRunnTumTuberSurprise"},
+  "food_FoodSagesTea": {"player.consumes.food": "FoodSagesTea"},
+  "food_FoodSunnyTea": {"player.consumes.food": "FoodSunnyTea"},
+  "food_FoodGrilledSquid": {"player.consumes.food": "FoodGrilledSquid"},
+  "food_FoodWickedSmoothie": {"player.consumes.food": "FoodWickedSmoothie"},
+  "heal_none": {"player.consumes.healingPowerBuff": null},
+  "heal_GreaterClericsElixir": {"player.consumes.healingPowerBuff": "GreaterClericsElixir"},
+  "heal_ClericsElixir": {"player.consumes.healingPowerBuff": "ClericsElixir"},
+  "mp5_none": {"player.consumes.manaRegenElixir": null},
+  "mp5_GreaterMagebloodElixir": {"player.consumes.manaRegenElixir": "GreaterMagebloodElixir"},
+  "mp5_ElixirOfWickedRegeneration": {"player.consumes.manaRegenElixir": "ElixirOfWickedRegeneration"},
+  "spirit_none": {"player.consumes.spiritElixir": null},
+  "spirit_ElixirOfSages": {"player.consumes.spiritElixir": "ElixirOfSages"},
+  "spirit_ElixirOfTheWhale": {"player.consumes.spiritElixir": "ElixirOfTheWhale"},
+  "spirit_ElixirOfGreaterSpirit": {"player.consumes.spiritElixir": "ElixirOfGreaterSpirit"},
+  "int_none": {"player.consumes.intellectElixir": null},
+  "int_ElixirOfGreaterIntellect": {"player.consumes.intellectElixir": "ElixirOfGreaterIntellect"},
+  "int_ElixirOfTheOwl": {"player.consumes.intellectElixir": "ElixirOfTheOwl"},
+  "zanza_none": {"player.consumes.zanzaBuff": null},
+  "zanza_CerebralCortexCompound": {"player.consumes.zanzaBuff": "CerebralCortexCompound"},
+  "zanza_GizzardGum": {"player.consumes.zanzaBuff": "GizzardGum"},
+  "mh_none": {"player.consumes.mainHandImbue": null},
+  "mh_LesserManaOil": {"player.consumes.mainHandImbue": "LesserManaOil"},
+  "mh_WizardOil": {"player.consumes.mainHandImbue": "WizardOil"},
+  "potion_none": {"player.consumes.defaultPotion": null},
+  "potion_MajorManaPotion": {"player.consumes.defaultPotion": "MajorManaPotion"},
+  "conj_none": {"player.consumes.defaultConjured": null},
+  "conj_ConjuredDemonicRune": {"player.consumes.defaultConjured": "ConjuredDemonicRune"}
+ }
+}

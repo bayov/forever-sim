@@ -4,7 +4,7 @@ Each job is the spec's request with the list's BiS picks, race and professions, 
 consumables config's "jobs" (set a consume, remove one, turn on a debuff). We sim only the jobs that a
 slot's item names in its "sim" or "zone_sim" pair, plus "base" (the request as it is). Each runs at the
 list's fight length and use valuation, on one core, ctx.jobs at a time (at most 8, since other sims may
-share the machine). The result is {job: {"dps", "se"}}, in the list's score for a tank list (bench.py).
+share the machine). The result is {job: {"dps", "se"}}, in the list's score for a tank or healer list (bench.py).
 Jobs that leave the same request (a preset that already has the consumable) run once.
 """
 import copy
@@ -51,11 +51,7 @@ def bis_request(ctx):
     req = json.load(open(ctx.path(ctx.spec['request'])))
     pl = req['raid']['parties'][0]['players'][0]
     pl['equipment']['items'] = bis_items(ctx.list)
-    if ctx.spec.get('race'):
-        pl['race'] = ctx.spec['race']
-    for i, p in enumerate(ctx.spec.get('professions') or [], 1):
-        pl[f'profession{i}'] = p
-    return req
+    return bench.as_player(ctx, req)
 
 
 def apply_job(req, changes):
@@ -122,6 +118,20 @@ def inputs(ctx):
             ctx.spec.get('race'), ctx.spec.get('professions'), ctx.dur, ctx.use_dur, cfg.get('iters', 100000), *bench.inputs(ctx)]
 
 
+def heal_run(ctx, data, req, names, iters, work):
+    """A healer's jobs, each on its tank and its raid request, scored in one paired run (bench.heal_scores)."""
+    raid = bench.raid_request(ctx)
+    first, same, variants = {}, {}, {}
+    for n in names:
+        job = data['jobs'][n]
+        v = apply_job(req, job), apply_job(raid, job) if raid else None
+        same[n] = first.setdefault(json.dumps(v, sort_keys=True), n)
+        if same[n] == n and n != 'base':
+            variants[n] = v
+    got = bench.heal_scores(ctx, req, variants, iters, work)
+    return {n: got[same[n]] for n in names}
+
+
 def run(ctx, work):
     data = slots_data(ctx)
     iters = cfg_of(ctx).get('iters', 100000)
@@ -130,6 +140,9 @@ def run(ctx, work):
     missing = [n for n in names if n not in data['jobs']]
     if missing:
         raise SystemExit(f'consumables: no job for {", ".join(missing)} in {cfg_of(ctx)["slots"]}')
+
+    if bench.healer(ctx):
+        return heal_run(ctx, data, req, names, iters, work)
 
     # Presets share one slots file, so a job can be what another job (often base) sims already.
     same, first = {}, {}

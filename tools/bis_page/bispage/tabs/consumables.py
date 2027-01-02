@@ -189,7 +189,7 @@ def slot_rows(ctx, cfg, data):
     by_weights = any(it.get(k) for s in data['slots'] for it in s['items'] for k in ('stats', 'zone_stats'))
     w, dps_per = weights_of(ctx, cfg) if by_weights else ({}, 0)
     info = research(ctx, cfg, [it['id'] for s in data['slots'] for it in s['items']])
-    req = cons_sims.bis_request(ctx) if data.get('cur_from_request') else None
+    reqs = [r for r in (cons_sims.bis_request(ctx), bench.raid_request(ctx)) if r] if data.get('cur_from_request') else []
     min_gain = cfg.get('min_gain', 0.05)
     share = {'full_secs': 600, 'kept': 0.95, 'lost': 0.80, **cfg.get('share', {})}
     fights = bench.lengths(ctx)
@@ -220,7 +220,7 @@ def slot_rows(ctx, cfg, data):
                 price_exact=(inf.get('price_exact') or pg or 0.01) if pg is not None else None,
                 price_date=inf.get('price_date'), price_kind=inf.get('price_kind') or 'ah',
                 price_how=inf.get('price_how', ''), note=it.get('note', ''),
-                cur=cons_sims.in_request(req, data['jobs'][it['sim'][0]]) if req and it.get('sim') else bool(it.get('cur')),
+                cur=any(cons_sims.in_request(r, data['jobs'][it['sim'][0]]) for r in reqs) if reqs and it.get('sim') else bool(it.get('cur')),
                 blocks=it.get('blocks'), _it=it))
         rows.sort(key=lambda r: (-round(r['dps'], 1), AV_RANK[r['avail']]))
         now = sorted([r for r in rows if r['avail'] == 'now'], key=lambda r: (-round(r['dps'], 1), not r['cur'], r['price'] or 0))

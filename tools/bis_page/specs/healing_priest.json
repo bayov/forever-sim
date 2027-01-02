@@ -1,0 +1,137 @@
+{
+  "title": "Priest Healer Phase 1 BiS",
+  "class": "priest",
+  "spec_label": "Healer",
+  "role": "healer",
+  "race": "RaceUndead",
+  "professions": ["Enchanting", "Tailoring"],
+  "status": "Healing score: {presets} · Undead · Barrow Deeps, Hyjal Summit, Onyxia · every unlock",
+  "fight": "healing score, mean of 4 Hyjal bosses",
+  "loss": {
+    "unit": "pts",
+    "label": "Score",
+    "what": "behind the BiS pick"
+  },
+  "hit_toggle": false,
+  "weights_run": "weights",
+  "presets": [
+    {
+      "key": "holy",
+      "label": "Holy",
+      "spec_label": "Holy",
+      "list": "ui/healing_priest/bis/level60_phase1_priest_holy.bis.json",
+      "request": "tools/healbench/req/priest_holy.json",
+      "fight": "healing score as tank and raid healer, mean of 4 Hyjal bosses"
+    },
+    {
+      "key": "discipline",
+      "label": "Discipline",
+      "spec_label": "Discipline",
+      "list": "ui/healing_priest/bis/level60_phase1_priest_discipline.bis.json",
+      "request": "tools/healbench/req/priest_discipline.json",
+      "fight": "healing score as tank healer, mean of 4 Hyjal bosses"
+    }
+  ],
+  "talents": {
+    "trees": "ui/core/talents/trees/priest.json",
+    "client_trees": "tools/forever_talents/client/priest.json"
+  },
+  "bis": {
+    "slot_names": {
+      "head": "Head",
+      "neck": "Neck",
+      "shoulder": "Shoulder",
+      "back": "Back",
+      "chest": "Chest",
+      "wrist": "Wrist",
+      "hands": "Hands",
+      "waist": "Waist",
+      "legs": "Legs",
+      "feet": "Feet",
+      "finger": "Rings",
+      "trinket": "Trinkets",
+      "mainhand": "Main hand",
+      "offhand": "Off hand",
+      "ranged": "Ranged"
+    },
+    "cell_names": {
+      "finger1": "Ring",
+      "finger2": "Ring",
+      "trinket1": "Trinket",
+      "trinket2": "Trinket",
+      "mainhand": "Main hand",
+      "offhand": "Off hand",
+      "ranged": "Ranged"
+    },
+    "doll": {
+      "left": ["head", "neck", "shoulder", "back", "chest", "wrist"],
+      "right": ["hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2"],
+      "weapons": ["mainhand", "offhand", "ranged"]
+    },
+    "set_slots": [],
+    "set_words": ["Conviction", "Virtuous", "Devout"],
+    "sheet": [
+      ["Health", "Health", 0],
+      ["Mana", "Mana", 0],
+      ["Stamina", "Stamina", 0],
+      ["Intellect", "Intellect", 0],
+      ["Spirit", "Spirit", 0],
+      ["HealingPower", "Healing", 0],
+      ["SpellPower", "Spell power", 0],
+      ["SpellCrit", "Spell crit", 1, "%"],
+      ["SpellHaste", "Haste", 1, "%"],
+      ["MP5", "Mana per 5 sec", 0],
+      ["Armor", "Armor", 0]
+    ],
+    "score_unit": "healing score points",
+    "note_fixes": [
+      [
+        "(Skipped for now|Five Thunders \\d+ kept) \\(user, [\\d-]+\\)( · )?",
+        ""
+      ],
+      ["\\(item level 65, (set \\d+)\\)", "(\\1)"],
+      [
+        "( · )?open from Phase 0 \\(user, [\\d-]+\\)",
+        ""
+      ]
+    ],
+    "score_with": "without procs, uses and set bonuses"
+  },
+  "consumables": {
+    "slots": "tools/bis_page/data/healing_priest/consumables/slots.json",
+    "items": ["tools/bis_page/data/enhancement_shaman/consumables/items.json", "tools/bis_page/data/healing_priest/consumables/items.json"],
+    "iters": 10000,
+    "zone_label": "Hyjal",
+    "ah_prices": true,
+    "gold_points": 10,
+    "min_gain": 1,
+    "share": {
+      "full_secs": 600,
+      "kept": 0.95,
+      "lost": 0.8
+    },
+    "gold_default": 4
+  },
+  "tabs": [
+    {
+      "id": "bis",
+      "label": "BiS"
+    },
+    {
+      "id": "trinkets",
+      "label": "Trinkets"
+    },
+    {
+      "id": "enchants",
+      "label": "Enchants"
+    },
+    {
+      "id": "talents",
+      "label": "Talents"
+    },
+    {
+      "id": "consumables",
+      "label": "Consumables"
+    }
+  ]
+}
