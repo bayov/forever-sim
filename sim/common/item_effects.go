@@ -5460,6 +5460,9 @@ func init() {
 
 	// https://www.wowhead.com/classic/item=17111/blazefury-medallion
 	// Equip: Adds 2 fire damage to your melee attacks.
+	//
+	// Under Forever it can miss by the spell table, as the gauntlets' on-hit fire does
+	// (newForeverOnHitDamage; user ruling 2027-01-01, by its client row: no log has one).
 	core.NewItemEffect(BlazefuryMedallion, func(agent core.Agent) {
 		character := agent.GetCharacter()
 
@@ -5472,7 +5475,7 @@ func init() {
 			DamageMultiplier: 1,
 			ThreatMultiplier: 1,
 			ApplyEffects: func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
-				spell.CalcAndDealDamage(sim, target, 2, spell.OutcomeMagicCrit)
+				spell.CalcAndDealDamage(sim, target, 2, core.Ternary(sim.IsForever(), spell.OutcomeMagicHitAndCrit, spell.OutcomeMagicCrit))
 			},
 		})
 
