@@ -21,11 +21,12 @@ already stops an inert racial at its pilot (same() compares every fight), and ta
 way (Skyborne High Order and Windshaper, off:windblessed and off).
 
 The scores and their paired errors:
-  tank   a preset's score at its own weight w: TANK_SCALE x (THREAT_MEMBERS x f(SafeDPS) - w x DPS_SLOT x healing needed /
-         HEALER_HPS), in points as tankbench's (tankscore.ScoreScale, score_scale.py),
+  tank   a preset's score on its own goals (score_scale.class_goals: s and d, and whether the floors count): TANK_SCALE x
+         (THREAT_MEMBERS x f(SafeDPS) - s x DPS_SLOT x healing needed / HEALER_HPS + d x its own DPS - past_floors), in points as
+         tankbench's (tankscore.ScoreScale, score_scale.py),
          f(x) = E[min(x, D)], D the threat the hungriest DPS members need (tools/tankscore/threat_need.json, threat_curve),
          averaged over the four bosses (tools/tankscore). SafeDPS is the 5th percentile of each fight's SafeDPS and
-         healing needed the 95th percentile of each fight's least healing it lives through, so the paired error is a
+         healing needed the 95th percentile of each fight's least healing it lives through, and own DPS the fights' mean, so the paired error is a
          bootstrap: the same resampled fights for both sides, per boss.
   heal   HEAL_SCALE x the damage carried, in points (heal_scale.json, score_scale.py): the scale of all the damage at which the deaths reach their line (a fixed number of deaths
          a fight: the tanks' for tank healers, the others' for raid healers, docs/healing_sim.md The score), averaged over
@@ -56,9 +57,9 @@ import adaptive  # noqa: E402
 import build_bins  # noqa: E402
 from dashpaths import D, RNG  # noqa: E402
 from race_gear import FACTION  # noqa: E402
-from score_scale import SCALE, go_consts  # noqa: E402
+from score_scale import SCALE, SCORE_KEY, SPECS, go_consts  # noqa: E402
 
-SPECS = 'tools/rotopt/phase0_specs.json'  # the Phase 0 specs: a bench spec's requests (reqFile, raidReqFile) and gearOut
+# SPECS: the Phase 0 specs: a bench spec's requests (reqFile, raidReqFile) and gearOut
 
 # Racial parts a tank or healer can feel, by race: run_races.py's PARTS (the DPS ones) plus Night Elf dodge. The boss
 # type parts (beast, insight) are left out: no tank or healing boss has a creature type.
@@ -80,10 +81,10 @@ DEATH = 0.05  # the tank's chance of death healing needed aims at (tankbench -de
 
 # tools/tankscore's objective, read from its source: one healer's HPS on the tank (HealerHPS), a raid DPS member's DPS
 # that a healer slot costs (DpsSlot), the raid members close to the tank's threat (ThreatMembers), and the share of
-# fights SafeDPS is the bad case of (SafeShare). The threat curve's D, the threat the hungriest DPS members need, is
+# fights SafeDPS is the bad case of (SafeShare), and how many times its price a point past a floor costs (FloorPrice). The threat curve's D, the threat the hungriest DPS members need, is
 # read from tankscore's own file (ThreatNeeds), its one source. The score's raid DPS is in points times ScoreScale
 # (score_scale.SCALE, read from tankscore too), as tankbench's own scores are.
-HEALER_HPS, DPS_SLOT, THREAT_MEMBERS, SAFE_SHARE = go_consts(['HealerHPS', 'DpsSlot', 'ThreatMembers', 'SafeShare'])
+HEALER_HPS, DPS_SLOT, THREAT_MEMBERS, SAFE_SHARE, FLOOR_PRICE = go_consts(['HealerHPS', 'DpsSlot', 'ThreatMembers', 'SafeShare', 'FloorPrice'])
 TANK_SCALE = SCALE['tank']
 # A healer's score is its damage carried times heal_scale.json's pointsPerCarry. The lattice, the lines and the stored
 # vectors stay raw; a side's score and resamples are in points, so every gap, error and goal is too.
@@ -220,13 +221,13 @@ class Bench:
         return {'req': req, 'boss': boss, 'encounter': json.load(open(self.enc(boss))), 'extra': extra}, {'off': off or '', 'bin': self.binsha}
 
     def tank(self, stem, race, off, boss, n):
-        """[(safeDps, surviveHps (inf: none), dtps, tps)] for the first n fights."""
+        """[(safeDps, surviveHps (inf: none), dtps, tps, own dps)] for the first n fights."""
         def sim(seed, count):
             v = self._run(stem, race, off, ['-encounter', self.enc(boss)], seed, count)[0]
             v['surviveHps'] = [x if x >= 0 else math.inf for x in v['surviveHps']]
-            return fight_values(v, ('safeDps', 'surviveHps', 'dtps', 'tps'), count, f'{stem} {race} {off} {boss}')
+            return fight_values(v, ('safeDps', 'surviveHps', 'dtps', 'tps', 'dps'), count, f'{stem} {race} {off} {boss}')
         k, e = self.key(stem, race, off, boss)
-        return np.array(adaptive.values('bench_tank', k, e, n, sim, width=4)).reshape(-1, 4)
+        return np.array(adaptive.values('bench_tank', k, e, n, sim, width=5)).reshape(-1, 5)
 
     def heal(self, stem, race, off, boss, role, scale, n):
         """[(failure, hps, useful hps, mana left)] for the first n fights at this damage scale: the failure is the fight's
@@ -274,10 +275,19 @@ def threat_curve(x):
     return seg.mean(axis=-1)
 
 
-def tank_score(safe, need, w):
-    """tankscore's Objective.Score from SafeDPS's low quantile and healing needed (arrays or floats): SafeDPS counts
-    as f(x) = E[min(x, D)] (threat_curve), and the raid DPS is in points times ScoreScale (TANK_SCALE)."""
-    return TANK_SCALE * (THREAT_MEMBERS * threat_curve(safe) - w * DPS_SLOT / HEALER_HPS * need)
+def past_floors(safe, need):
+    """What a tank past a floor pays in raid DPS (tankscore's pastFloors): SafeDPS under a raid DPS member's, and healing
+    needed over one healer's."""
+    return FLOOR_PRICE * (THREAT_MEMBERS * np.maximum(0, DPS_SLOT - np.asarray(safe)) + DPS_SLOT / HEALER_HPS * np.maximum(0, np.asarray(need) - HEALER_HPS))
+
+
+def tank_score(safe, need, dps, g):
+    """tankscore's Objective.Score on the goals g (score_scale.TankGoals) from SafeDPS's low quantile, healing needed and the
+    tank's own DPS (arrays or floats): SafeDPS counts as f(x) = E[min(x, D)] (threat_curve), and the raid DPS is in
+    points times ScoreScale (TANK_SCALE). tankscore's testdata/score_cases.json checks it against the Go one
+    (test_tankheal.py TankScoreCases)."""
+    raw = THREAT_MEMBERS * threat_curve(safe) - g.survival * DPS_SLOT / HEALER_HPS * need + g.own_dps * dps
+    return TANK_SCALE * (raw - past_floors(safe, need) if g.floors else raw)
 
 
 @functools.lru_cache(maxsize=4)
@@ -295,24 +305,25 @@ def boot_idx(bosses, n):
 
 
 class TankSide:
-    """A race or racial of a tank preset on the scored bosses: {boss: (fights, 4) array}."""
+    """A race or racial of a tank preset on the scored bosses: {boss: (fights, 5) array}, scored on the goals g."""
 
-    def __init__(self, per_boss, w):
-        self.b, self.w = per_boss, w
+    def __init__(self, per_boss, g):
+        self.b, self.g = per_boss, g
 
     def n(self):
         return min(len(a) for a in self.b.values())
 
-    def score(self, n=None, w=None):
-        """{score, safeDps, healingNeeded, dtps, tps}: means over the bosses of the first n fights (score None when no
+    def score(self, n=None, g=None):
+        """{score, safeDps, healingNeeded, dtps, tps, dps}: means over the bosses of the first n fights (score None when no
         healing saves it on a boss)."""
-        n, w = n or self.n(), self.w if w is None else w
+        n, g = n or self.n(), g or self.g
         safe = [float(low_safe(self.b[b][:n, 0])) for b in self.b]
         need = [float(needed(self.b[b][:n, 1])) for b in self.b]
-        sc = [float(tank_score(s, q, w)) for s, q in zip(safe, need)]
+        dtps, tps, dps = ([float(self.b[b][:n, k].mean()) for b in self.b] for k in (2, 3, 4))
+        sc = [float(tank_score(s, q, d, g)) for s, q, d in zip(safe, need, dps)]
         f = lambda xs: None if any(math.isnan(x) for x in xs) else float(np.mean(xs))  # noqa: E731
-        return {'score': f(sc), 'safeDps': f(safe), 'healingNeeded': f(need), 'dtps': f([self.b[b][:n, 2].mean() for b in self.b]),
-                'tps': f([self.b[b][:n, 3].mean() for b in self.b]), 'none': sum(math.isnan(x) for x in need)}
+        return {'score': f(sc), 'safeDps': f(safe), 'healingNeeded': f(need), 'dtps': f(dtps), 'tps': f(tps), 'dps': f(dps),
+                'none': sum(math.isnan(x) for x in need)}
 
     def boot(self, n):
         """The score over each resample of the first n fights (NaN where a resample has no score)."""
@@ -322,7 +333,7 @@ class TankSide:
         out = 0
         for b, a in self.b.items():
             ii = idx[b]
-            out = out + tank_score(low_safe(a[:n, 0][ii]), needed(a[:n, 1][ii]), self.w)
+            out = out + tank_score(low_safe(a[:n, 0][ii]), needed(a[:n, 1][ii]), a[:n, 4][ii].mean(axis=1), self.g)
         self._boot = (n, out / len(self.b))
         return self._boot[1]
 
@@ -482,15 +493,16 @@ def heal_side(bench, stem, race, off, role, bosses, start, n, one_n):
 
 # ---------------------------------------------------------------- a preset
 
-def preset(mode, bench, stem, cls, own, races, bosses, w=None, role=None, start=None, log=print):
-    """Every race of a preset and its racials left out, at the fights the goals ask for: result rows."""
+def preset(mode, bench, stem, cls, own, races, bosses, goals=None, setup=None, role=None, start=None, log=print):
+    """Every race of a preset and its racials left out, at the fights the luck goals ask for: result rows. A tank is scored on
+    `goals`, its class's at each setup it has (score_scale.class_goals), its own score at `setup`."""
     g = GOALS[mode]
     ceil = adaptive.CEIL if mode == 'tank' else g['ceil']
     rows = []
 
     def side(race, off, n, at=None):
         if mode == 'tank':
-            return TankSide({b: bench.tank(stem, race, off, b, n) for b in bosses}, w), None
+            return TankSide({b: bench.tank(stem, race, off, b, n) for b in bosses}, goals[setup]), None
         return heal_side(bench, stem, race, off, role, bosses, at or start, n, adaptive.PILOT)
 
     # the preset race first: on the healing lattice its crossing is where every other side starts
@@ -520,8 +532,8 @@ def preset(mode, bench, stem, cls, own, races, bosses, w=None, role=None, start=
         row = {'build': stem, 'race': rc, 'variant': 'race', 'iters': n, **sides[rc].score(n),
                'pse': {o: pse(sides[rc], sides[o], n) for o in races if o != rc}}
         if mode == 'tank':
-            for k, ww in (('scoreMaxThreat', 1 / 3), ('scoreBalanced', 1.0), ('scoreMaxSurvival', 3.0)):
-                row[k] = sides[rc].score(n, ww)['score']
+            for k, gg in goals.items():
+                row[SCORE_KEY[k]] = sides[rc].score(n, gg)['score']
         rows.append(row)
 
     # each race's racials left out, against the race
@@ -564,8 +576,8 @@ def preset(mode, bench, stem, cls, own, races, bosses, w=None, role=None, start=
                     row[key] = None if alike is False and (a[key] is None or z[key] is None) else x + ((z[key] - a[key]) if not alike else 0.0)
             if mode == 'tank':
                 row['none'] = z['none']
-                for key, ww in (('scoreMaxThreat', 1 / 3), ('scoreBalanced', 1.0), ('scoreMaxSurvival', 3.0)):
-                    za, zz = base.score(k, ww)['score'], sv.score(k, ww)['score']
+                for s, gg in goals.items():
+                    key, za, zz = SCORE_KEY[s], base.score(k, gg)['score'], sv.score(k, gg)['score']
                     row[key] = race_row[key] + (zz - za) if None not in (za, zz, race_row[key]) else None
             row['diff'] = row.get('score' if mode == 'tank' else 'carry') - race_row['score' if mode == 'tank' else 'carry'] \
                 if row.get('score' if mode == 'tank' else 'carry') is not None and race_row['score' if mode == 'tank' else 'carry'] is not None else None

@@ -181,6 +181,26 @@ test('a preset request stales that preset alone, the healing tank request the ta
 	assert.deepEqual(staleOf(j, 'tank'), []);
 });
 
+test("a tank spec's tankPreset stales its class's tank presets alone", () => {
+	const r = repo();
+	const specs = warden => ({
+		specs: {
+			shaman_warden_balanced: { bench: 'tank', tankPreset: warden, reqFile: 'tools/tankbench/req/shaman_warden_balanced.json' },
+			warrior_protection_balanced: { bench: 'tank', tankPreset: 'balanced+dps', reqFile: 'tools/tankbench/req/warrior_protection_balanced.json' },
+		},
+	});
+	r.put('tools/rotopt/phase0_specs.json', specs('balanced'));
+	r.commit('specs');
+	r.stale('--record-bench', 'tank');
+	r.commit('record');
+	assert.deepEqual(staleOf(r.json(), 'tank'), []);
+	r.put('tools/rotopt/phase0_specs.json', specs('balanced+dps'));
+	r.commit('the Warden switched');
+	const j = r.json();
+	assert.deepEqual(staleOf(j, 'tank'), ['shaman_warden_balanced']);
+	assert.deepEqual(staleOf(j, 'heal'), []);
+});
+
 test('record-bench <mode>:<stems> records only those presets', () => {
 	const r = repo();
 	edit(r, 'sim/shaman/shaman.go');
