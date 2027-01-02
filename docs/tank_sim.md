@@ -40,8 +40,8 @@ tank_mechanics and tank_rotations audits run on the bench (`orchestration/audit/
   Anniversary realms (Vanilla, then TBC), then Classic Era, then private server cores like vmangos
   (docs/data_sources.md). Since Forever's raids opened (2026-12-09), its own logs come first.
 - **The optimizer's objective** as proposed (see [The optimizer's objective](#the-optimizers-objective)):
-  SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3. Protection Warrior's
-  presets count own damage too ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
+  SafeDPS against healing needed in raid DPS, healing needed by replay, presets at w = 1/3, 1 and 3. Most tanks'
+  presets count own damage too, with floors ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
 - **Tanks keep 5% deaths** for healing needed. The healing sim judges healers at under 2% tank deaths, a
   separate line for a separate score. The line is a boss's chance of death a fight, not a night's: a raid that
   pulls a boss five times at 5% loses its tank on about one night in four. The audit of 2026-12-13 raised it, and
@@ -505,7 +505,9 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
 - **The healing model** every caller hands the engine (tankbench, rotopt and abtest's `MakeTank`) is
   `Encounter.HealingModel`: the healer flags' model plus the encounter's `reactiveHealing` rates. Until 2026-12-14
   rotopt and abtest left the rates out, so their handoffs and badge deaths ran on the flat HPS.
-- **It prints** the objective at the three presets, SafeDPS (its 5th percentile, and its mean), healing needed at
+- **It prints** the objective at each setup (Max threat, Balanced, Max survival, Max DPS; `tankscore.Setups`) on the goals
+  its class uses ([Own damage and floors](#own-damage-and-floors-2027-01-02); `-` for a setup the class doesn't have, and
+  the last column names the goals), SafeDPS (its 5th percentile, and its mean), healing needed at
   `-death` (5%) and the death floor, all from the one sim, then TPS, DPS, DTPS, TMI (`-tmi-window` 6 s), the chance
   of death (at the encounter's `reactiveHealing` when it has it, else at the flat HPS), the sheet,
   and how the boss's swings landed over the fight. `-actions` adds threat by ability, `-bisect` checks the
@@ -514,7 +516,7 @@ go run -tags=with_db ./tools/tankbench -iters 3000 tools/tankbench/req/*.json
   `-dps-slot` (1,030, `tankscore.DpsSlot`), `-healer-each` (600, `tankscore.HealerHPS`) and `-threat-curve` (on:
   `tankscore.ThreatNeeds`; off counts all of SafeDPS) set the objective; `-hps`, the stand-in healer without an
   encounter, defaults to HealerHPS. `-gaps` prints
-  every two builds' paired gap at each preset's weight (builds named for the preset), with `-labeled` so they
+  every two builds' paired gap at each setup (builds named for it, on the same goals), with `-labeled` so they
   share their fights: the report's gaps.
 
 ### The stand-in healer
@@ -621,7 +623,7 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
 - **Both in raid DPS:** a healer on the tank costs one DPS slot, and SafeDPS frees the DPS of the members
   close to the tank's threat (2 or 3). So w = 1 means one more healer costs one DPS player, which holds
   across bosses and gear. Presets: Max threat w = 1/3, Balanced 1, Max survival 3.
-- **Protection Warrior counts its own DPS too**, with floors on survival and threat
+- **Every tank but the Warden counts its own DPS too**, with floors on survival and threat
   ([Own damage and floors](#own-damage-and-floors-2027-01-02)).
 - **One hard reject:** a death floor over 5% (no healing saves it). Deaths at the encounter's own healing don't
   enter the score (no death chance floor, the user's ruling); the report marks a preset that dies in over 5% of
@@ -643,7 +645,7 @@ no ceiling, over each encounter's `hpsEach`). Only gaps between two scores mean 
 - **The objective** (`tools/tankscore`): the encounter files, setting a request up as a tank, and the score
   with its standard error, shared by the bench and rotopt. A build no healing saves at 5% scores far below
   any other (−1,000,000, lower the more often it dies), so a search still climbs out of it.
-- **rotopt** `-tank max-threat|balanced|max-survival` (or a weight) scores the player as a tank in place of
+- **rotopt** `-tank` with a preset of `tankscore.AllGoals` or `Presets` (or a weight) scores the player as a tank in place of
   DPS, so every search (rotation knobs, gear, talents) maximizes it, against `-tank-encounter` (whose fight
   length is the default `-durs`) or a 600 HPS healer (`-tank-hps`, HealerHPS). `-tank-threat-members`,
   `-tank-dps-slot` and `-tank-death` set the rest, defaulting to tankscore's constants. Those constants are the one
@@ -1320,7 +1322,7 @@ search's candidates, and the paired error is still the right one for a gap.
 ### Own damage and floors (2027-01-02)
 
 The user's raid goals are to stay alive, hold threat and do damage, and every list has to value all three
-([user_rulings.md](user_rulings.md)). So Protection Warrior's presets (`tankscore.AllGoals`) add the tank's own DPS to
+([user_rulings.md](user_rulings.md)). So the presets of `tankscore.AllGoals` add the tank's own DPS to
 the bracket, in raid DPS like the rest:
 
 **0.5 × (2 × f(SafeDPS) − s × 1,030 × healing needed / 600 + d × own DPS − past the floors)**
@@ -1334,7 +1336,7 @@ the bracket, in raid DPS like the rest:
 
 Threat always counts once, since f levels off at the raid's own DPS, so "three times the threat" is a third of the other
 two. The floors keep every list a tank's: on each boss healing needed stays within one healer (600 HPS) and SafeDPS at or
-above an average raider's DPS (1,030). A point past either costs 10 times as much (`floorPrice`), so a search backs off
+above an average raider's DPS (1,030). A point past either costs 10 times as much (`FloorPrice`), so a search backs off
 rather than meets a wall. Own DPS counts in full and isn't scaled to the preset, so Max DPS's score reads higher (about
 2,100) and scores compare only within one preset.
 
@@ -1345,15 +1347,28 @@ The bear's and the Protection Paladin's lists use the same presets since 2027-01
 well, but the healing floor doesn't fit it: in the gear of its Phase 1 lists on the old score it needs 700 to 887 HPS at
 Dusksong, Max survival included, and Max threat needs 659 at Gharalis. The
 bears' and paladins' sets keep within it, but for the Max threat bear's 628 HPS at Dusksong. All of them stay far above the SafeDPS floor (`tankbench`, 1,000
-fights). So the Warden's lists and the DPS Report's tank part keep the old presets for now.
+fights). So the Warden keeps the old presets, without own damage and floors, until the user decides.
+
+**One setting says which goals a spec uses:** its rows' `tankPreset` in `tools/rotopt/phase0_specs.json`
+(`tankscore.LoadClassGoals`, and `score_scale.py` `class_goals` for the report). The lists, `tankbench`, `abtest` and the DPS
+Report's Tanking mode all read it, so switching the Warden is a change to that file (its three rows to `balanced+dps`,
+`max-threat+dps` and `max-survival+dps`), then a new search of its lists and a new sim of its report builds (stale.mjs
+marks them).
+
+**The DPS Report** scores each tank on those goals. Max DPS is a fourth setup that only Protection Warrior has: the other
+tanks' Max DPS score is empty. A gap needs two tanks on the same goals, so a tank alone in its setup (Max DPS) or on
+other goals than the rest of it (the Warden) has no gap and no rank. The page shows its own score and says why
+(tankheal.py `other_goals`). The report works the score out for races in Python (`bench_races.py` `tank_score`).
+`tools/tankscore/testdata/score_cases.json` holds fights within and past each floor with their score on every preset:
+tankscore's `TestScoreCases` and the report's `TankScoreCases` test both check it, so neither side can change alone.
 
 ### The scale
 
 The user wants tank scores near the DPS numbers they know, just above 1,000 for a good set (user,
 2026-12-31). So the score is multiplied by one constant, 0.5, picked once on the Phase 1 Balanced Protection
 Warrior set of 2026-12-31 (2,306 raid DPS, 1,153 points). It is frozen: it isn't fitted again to a new set, so a
-score grows with gear like DPS does. All three weights and every class share it, because the report scores each
-build at all three weights and compares classes. Rejected (-1e6) isn't scaled. Scores written before
+score grows with gear like DPS does. Every setup and every class share it, because the report scores each
+build at every setup its class has and compares classes. Rejected (-1e6) isn't scaled. Scores written before
 2026-12-31, here and in the notes, are the old raid DPS: halve them to compare.
 The committed tank lists and shortlists were halved with it, not ranked again.
 
