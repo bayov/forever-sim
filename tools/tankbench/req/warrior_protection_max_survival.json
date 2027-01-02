@@ -7,19 +7,19 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassWarrior",
-            "talentsString": "05-05050032-250430120310001351",
+            "talentsString": "05-05050005-050430120330001351",
             "equipment": {
               "items": [
                 {
-                  "id": 16963,
+                  "id": 280910,
                   "enchant": 2545
                 },
                 {
-                  "id": 278538,
+                  "id": 279498,
                   "enchant": 1249059
                 },
                 {
-                  "id": 280909
+                  "id": 278297
                 },
                 {
                   "id": 278962,
@@ -859,7 +859,7 @@
                               "op": "OpLt",
                               "rhs": {
                                 "const": {
-                                  "val": "8s"
+                                  "val": "2s"
                                 }
                               }
                             }
@@ -1009,7 +1009,7 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "30"
+                            "val": "20"
                           }
                         }
                       }
@@ -1048,7 +1048,7 @@
               "healthElixir": "ElixirOfGreaterFortitude",
               "strengthBuff": "JujuPower",
               "attackPowerBuff": "JujuMight",
-              "mainHandImbue": "DenseSharpeningStone",
+              "mainHandImbue": "ElementalSharpeningStone",
               "defaultPotion": "GreaterStoneshieldPotion",
               "dragonBreathChili": true,
               "zanzaBuff": "GroundScorpokAssay",

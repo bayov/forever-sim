@@ -7,7 +7,7 @@
             "inFrontOfTarget": true,
             "race": "RaceUndead",
             "class": "ClassWarrior",
-            "talentsString": "05-05050004-150530120320001351",
+            "talentsString": "05-05050005-150330120330001351",
             "equipment": {
               "items": [
                 {
@@ -31,7 +31,7 @@
                 },
                 {
                   "id": 278685,
-                  "enchant": 1248665
+                  "enchant": 1248599
                 },
                 {
                   "id": 280899,
@@ -58,7 +58,7 @@
                   "id": 18466
                 },
                 {
-                  "id": 18370
+                  "id": 13965
                 },
                 {
                   "id": 280207,
@@ -751,7 +751,7 @@
                               "op": "OpLt",
                               "rhs": {
                                 "const": {
-                                  "val": "8s"
+                                  "val": "2s"
                                 }
                               }
                             }
@@ -878,7 +878,7 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "80"
+                            "val": "70"
                           }
                         }
                       }
@@ -901,7 +901,7 @@
                         "op": "OpGe",
                         "rhs": {
                           "const": {
-                            "val": "25"
+                            "val": "15"
                           }
                         }
                       }
@@ -940,7 +940,7 @@
               "healthElixir": "ElixirOfGreaterFortitude",
               "strengthBuff": "JujuPower",
               "attackPowerBuff": "JujuMight",
-              "mainHandImbue": "DenseSharpeningStone",
+              "mainHandImbue": "ElementalSharpeningStone",
               "defaultPotion": "MightyRagePotion",
               "dragonBreathChili": true,
               "zanzaBuff": "GroundScorpokAssay",
